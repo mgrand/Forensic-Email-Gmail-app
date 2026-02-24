@@ -88,6 +88,23 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    #popup-footer {
+      padding: 8px 16px;
+      border-top: 1px solid #e8eaed;
+      text-align: right;
+    }
+    #settings-btn {
+      background: none;
+      border: none;
+      color: #80868b;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 2px 4px;
+      width: auto;
+      margin: 0;
+    }
+    #settings-btn:hover { color: #1a73e8; }
+    #status-msg.error { color: #c5221f; }
   </style>
 </head>
 <body>
@@ -101,6 +118,9 @@
       <span id="result-badge" class="risk-badge"></span>
       <p id="result-summary"></p>
     </div>
+  </div>
+  <div id="popup-footer">
+    <button id="settings-btn">&#x2699;&#xFE0F; Settings</button>
   </div>
   <script src="popup.js"></script>
 </body>

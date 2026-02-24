@@ -1,7 +1,6 @@
 // background.js - Service Worker
 // Handles Gemini AI API calls for email security analysis.
 
-const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
 const GEMINI_ENDPOINT =
   'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent';
 
@@ -67,9 +66,16 @@ ${linksText.substring(0, 2000)}`;
 }
 
 async function analyzeEmail(emailData) {
+  const { geminiApiKey } = await chrome.storage.local.get('geminiApiKey');
+  if (!geminiApiKey) {
+    throw new Error(
+      'No API key configured. Open the extension settings to add your Gemini API key.'
+    );
+  }
+
   const prompt = buildPrompt(emailData);
 
-  const response = await fetch(`${GEMINI_ENDPOINT}?key=${GEMINI_API_KEY}`, {
+  const response = await fetch(`${GEMINI_ENDPOINT}?key=${geminiApiKey}`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({

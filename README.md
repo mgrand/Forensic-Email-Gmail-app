@@ -34,13 +34,11 @@ The extension is not yet published to the Chrome Web Store. Load it manually in 
 A Gemini API key is required. The extension will not function without one.
 
 1. Get a free key at [https://aistudio.google.com/app/apikey](https://aistudio.google.com/app/apikey)
-2. Open `background.js` and replace the placeholder on the first line:
+2. Click the Forensic Email icon in the Chrome toolbar and choose **⚙ Settings**
+   — or right-click the icon and choose **Options**
+3. Paste your key into the field and click **Save**
 
-```js
-const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
-```
-
-3. Save the file, then click the **refresh icon** on the extension card at `chrome://extensions`
+The key is stored in `chrome.storage.local` — it stays in your browser and is never transmitted anywhere other than the Gemini API.
 
 ---
 
@@ -72,7 +70,7 @@ All analysis results are stored in `chrome.storage.session` — they are never s
 
 | Permission | Reason |
 |---|---|
-| `storage` | Passes analysis results between the Gmail tab and the detail page |
+| `storage` | Stores the API key (`chrome.storage.local`) and passes analysis results between the Gmail tab and the detail page (`chrome.storage.session`) |
 | `activeTab` | Lets the popup identify and communicate with the current Gmail tab |
 | `https://mail.google.com/*` | Allows the content script to run inside Gmail |
 | `https://generativelanguage.googleapis.com/*` | Allows the service worker to call the Gemini API |
@@ -88,6 +86,7 @@ manifest.json        Extension manifest (MV3)
 background.js        Service worker — Gemini API integration
 content.js           Content script — Gmail DOM injection, sidebar, analysis trigger
 popup.html / .js     Toolbar popup
+options.html / .js   Settings page — API key entry and storage
 detail.html / .js    Full analysis report page
 styles/detail.css    Detail page styles
 icons/               Extension icons (16×16, 48×48, 128×128)

@@ -17,11 +17,9 @@ After editing any file, click the refresh icon on the extension card at `chrome:
 
 ## Gemini API Key
 
-The API key is hardcoded at the top of `background.js`:
-```js
-const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE';
-```
-Replace that placeholder before the extension will work. Get a key at https://aistudio.google.com/app/apikey.
+The API key is entered by the user and stored in `chrome.storage.local` (persists across browser sessions, never leaves the browser). To set it up, click the extension icon → **⚙ Settings**, or right-click the extension icon → **Options**. Get a key at https://aistudio.google.com/app/apikey.
+
+`background.js` reads the key from storage on each request. The popup disables the Analyze button and prompts the user to open Settings if no key is stored.
 
 ## Icons
 
@@ -38,7 +36,8 @@ content.js           Content script injected into mail.google.com:
                        - Injects "Analyze" button into Gmail's message toolbar
                        - Manages the sidebar (fixed panel, right side of Gmail)
                        - Handles POPUP_TRIGGER_ANALYSIS messages from popup.js
-popup.html/js        Extension toolbar popup — checks active tab, triggers analysis
+popup.html/js        Extension toolbar popup — checks API key + active tab, triggers analysis
+options.html/js      Settings page — user enters and saves their Gemini API key
 detail.html/js       Full analysis report page (opens in a new window)
 styles/detail.css    Styles for the detail page
 icons/               16×16, 48×48, 128×128 PNG icons
@@ -63,7 +62,7 @@ icons/               16×16, 48×48, 128×128 PNG icons
 - `return true` in `background.js` message listener is required for async `sendResponse`.
 - Sidebar CSS is inlined as a template-literal string in `content.js` and injected as a `<style>` tag (not a `<link>`) to avoid Gmail's Content Security Policy.
 - Gmail DOM selectors (`.a3s.aiL`, `.gD`, `h2.hP`, `.ade`) are heuristic — multiple fallbacks are used with a retry loop in case Gmail hasn't finished rendering.
-- `chrome.storage.session` (MV3, session-scoped) passes analysis results from content.js to the detail page, since they run in separate contexts.
+- `chrome.storage.local` holds the user's Gemini API key (persistent). `chrome.storage.session` (cleared on browser restart) passes analysis results from content.js to the detail page, since they run in separate contexts.
 - The popup closes itself after triggering analysis; results appear in the Gmail tab's sidebar.
 
 ### Gemini response schema
