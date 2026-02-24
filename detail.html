@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forensic Email &ndash; Full Analysis</title>
+  <link rel="stylesheet" href="styles/detail.css">
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Forensic Email Analysis</h1>
+      <span id="risk-badge" class="risk-badge"></span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="card">
+      <h2>Summary</h2>
+      <p id="summary-text"></p>
+    </section>
+
+    <section class="card">
+      <h2>Threat Indicators</h2>
+      <div id="indicators-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Suspicious Links</h2>
+      <div id="links-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Recommendations</h2>
+      <ul id="recommendations-list"></ul>
+    </section>
+  </main>
+
+  <div id="no-data">
+    <div class="no-data-inner">
+      <p class="no-data-icon">&#x1F50D;</p>
+      <p>No analysis data found.</p>
+      <p>Open an email in Gmail and click <strong>Analyze</strong> first.</p>
+    </div>
+  </div>
+
+  <script src="detail.js"></script>
+</body>
+</html>

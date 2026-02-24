@@ -1,0 +1,6 @@
+# Claude Code local settings
+.claude/
+
+# Editor backup files
+*~
+*.orig

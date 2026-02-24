@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Forensic Email",
+  "version": "1.0.0",
+  "description": "Analyze Gmail emails for phishing, spoofing, and security threats using Gemini AI.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Forensic Email"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["detail.html", "detail.js", "styles/detail.css"],
+      "matches": ["https://mail.google.com/*"]
+    }
+  ]
+}
