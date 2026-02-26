@@ -82,9 +82,8 @@ function buildResultCard(result) {
   var riskSection = CardService.newCardSection()
     .setHeader('Risk Assessment')
     .addWidget(
-      CardService.newDecoratedText()
-        .setTopLabel('Risk Rating')
-        .setText('<b>' + riskRating + '</b>')
+      CardService.newTextParagraph()
+        .setText('Risk Rating:  ' + _formatRiskRating(riskRating))
     )
     .addWidget(
       CardService.newTextParagraph().setText(summary)
@@ -104,13 +103,13 @@ function buildResultCard(result) {
     );
   } else {
     indicators.forEach(function(ind) {
-      // Label format: [Module] Category · SEVERITY
+      // Label: [Module] Category
       var moduleTag = ind.module ? '[' + ind.module + '] ' : '';
-      var label = moduleTag + _formatCategory(ind.category) + ' \u00B7 ' + (ind.severity || '').toUpperCase();
+      var label = moduleTag + _formatCategory(ind.category);
       indicatorsSection.addWidget(
         CardService.newDecoratedText()
           .setTopLabel(label)
-          .setText(ind.description || '')
+          .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
           .setWrapText(true)
       );
     });
@@ -202,4 +201,32 @@ function buildHomepageCard() {
 function _formatCategory(cat) {
   if (!cat) return 'Unknown';
   return cat.replace(/_/g, ' ').replace(/\b\w/g, function(c) { return c.toUpperCase(); });
+}
+
+/**
+ * Returns an HTML-formatted risk rating string with color coding.
+ * CardService TextParagraph supports <b>, <i>, <font color="...">.
+ * Background colors and animations are not supported by the platform.
+ */
+function _formatRiskRating(rating) {
+  switch ((rating || '').toUpperCase()) {
+    case 'LOW':      return '<font color="#B8860B">LOW</font>';
+    case 'MEDIUM':   return '<font color="#CC6600"><b>\u26A0\uFE0F MEDIUM</b></font>';
+    case 'HIGH':     return '<font color="#CC0000"><b>\u26A0\uFE0F HIGH \u26A0\uFE0F</b></font>';
+    case 'CRITICAL': return '<font color="#8B0000"><b>\uD83D\uDEA8 CRITICAL \uD83D\uDEA8</b></font>';
+    default:         return rating || 'UNKNOWN';
+  }
+}
+
+/**
+ * Returns a colored severity badge for use inside indicator widget text.
+ */
+function _formatSeverityBadge(severity) {
+  switch ((severity || '').toLowerCase()) {
+    case 'low':      return '<font color="#B8860B">[LOW]</font>';
+    case 'medium':   return '<font color="#CC6600"><b>[\u26A0\uFE0F MEDIUM]</b></font>';
+    case 'high':     return '<font color="#CC0000"><b>[\u26A0\uFE0F HIGH \u26A0\uFE0F]</b></font>';
+    case 'critical': return '<font color="#8B0000"><b>[\uD83D\uDEA8 CRITICAL \uD83D\uDEA8]</b></font>';
+    default:         return '[' + (severity || '?').toUpperCase() + ']';
+  }
 }
