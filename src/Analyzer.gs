@@ -277,12 +277,15 @@ function checkSenderSpoofing(headers, from) {
     }
   }
 
-  // Check 3: From domain ≠ Reply-To domain
+  // Check 3: From domain ≠ Reply-To domain (compared at registered-domain level so that
+  // subdomains of the same organisation — e.g. adk.capitalone.com vs capitalone.com,
+  // or dore.house.co.uk vs house.co.uk — are not flagged as mismatches).
   var replyTo = headers.replyTo || '';
   if (replyTo) {
     var replyToEmail = (replyTo.match(/<([^>]+)>/) || [null, replyTo])[1].trim().toLowerCase();
     var replyToDomain = _extractDomain(replyToEmail);
-    if (replyToDomain && fromDomain && replyToDomain !== fromDomain) {
+    if (replyToDomain && fromDomain &&
+        _registeredDomain(replyToDomain) !== _registeredDomain(fromDomain)) {
       indicators.push({
         module: 'Sender Spoofing', severity: 'medium',
         category: 'Reply-To Mismatch',
@@ -768,4 +771,60 @@ function _topN(arr, n) {
 
 function _concat(target, source) {
   source.forEach(function(item) { target.push(item); });
+}
+
+/**
+ * Returns the registered domain (eTLD+1) for a given hostname, stripping any
+ * subdomains. Handles both single-part TLDs (.com, .org) and common two-part
+ * public suffixes (.co.uk, .com.au, etc.) so that subdomain siblings of the
+ * same organisation are recognised as equivalent.
+ *
+ * Examples:
+ *   capitalone.com          → capitalone.com
+ *   adk.capitalone.com      → capitalone.com
+ *   divur.capitalone.com    → capitalone.com
+ *   house.co.uk             → house.co.uk
+ *   dore.house.co.uk        → house.co.uk
+ *   okw.house.co.uk         → house.co.uk
+ *
+ * @param {string} domain
+ * @returns {string}
+ */
+function _registeredDomain(domain) {
+  if (!domain) return '';
+  var labels = domain.toLowerCase().split('.');
+  if (labels.length <= 2) return domain.toLowerCase();
+
+  // Two-part public suffixes where the organisational label is the third-from-last.
+  var TWO_PART_TLDS = [
+    'co.uk', 'org.uk', 'me.uk', 'net.uk', 'ltd.uk', 'plc.uk', 'gov.uk', 'sch.uk',
+    'co.au', 'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au', 'asn.au', 'id.au',
+    'co.nz', 'com.nz', 'net.nz', 'org.nz', 'govt.nz', 'school.nz',
+    'co.jp', 'ne.jp', 'or.jp', 'ac.jp', 'ad.jp', 'ed.jp', 'go.jp',
+    'co.in', 'net.in', 'org.in', 'gov.in', 'ac.in', 'res.in',
+    'co.za', 'org.za', 'net.za', 'gov.za', 'edu.za',
+    'com.br', 'net.br', 'org.br', 'gov.br', 'edu.br',
+    'com.mx', 'net.mx', 'org.mx', 'gob.mx',
+    'co.kr', 'or.kr', 'ne.kr', 'go.kr', 're.kr',
+    'com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn',
+    'com.hk', 'net.hk', 'org.hk', 'gov.hk', 'edu.hk',
+    'com.sg', 'net.sg', 'org.sg', 'edu.sg', 'gov.sg',
+    'co.il', 'net.il', 'org.il', 'gov.il', 'ac.il',
+    'com.ar', 'net.ar', 'org.ar', 'gov.ar',
+    'com.tr', 'net.tr', 'org.tr', 'gov.tr',
+    'com.vn', 'net.vn', 'org.vn', 'gov.vn',
+    'com.my', 'net.my', 'org.my', 'gov.my', 'edu.my',
+    'com.ph', 'net.ph', 'org.ph', 'gov.ph',
+    'co.ke', 'or.ke', 'go.ke', 'ac.ke',
+    'com.ng', 'org.ng', 'net.ng', 'gov.ng'
+  ];
+
+  var lastTwo = labels.slice(-2).join('.');
+  if (TWO_PART_TLDS.indexOf(lastTwo) !== -1 && labels.length >= 3) {
+    // Registered domain = third-from-last + two-part TLD
+    return labels.slice(-3).join('.');
+  }
+
+  // Default: registered domain = second-from-last label + TLD
+  return labels.slice(-2).join('.');
 }
