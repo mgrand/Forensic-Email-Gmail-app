@@ -14,64 +14,6 @@ var MODULE_CONFIG = [
 ];
 
 // ---------------------------------------------------------------------------
-// buildReadyCard — shown when an email is open
-// ---------------------------------------------------------------------------
-function buildReadyCard(e) {
-  var messageId   = e.gmail && e.gmail.messageId;
-  var accessToken = e.gmail && e.gmail.accessToken;
-
-  var sender  = '';
-  var subject = '';
-  if (messageId && accessToken) {
-    try {
-      GmailApp.setCurrentMessageAccessToken(accessToken);
-      var msg = GmailApp.getMessageById(messageId);
-      sender  = msg.getFrom();
-      subject = msg.getSubject();
-    } catch (err) {
-      // Non-fatal — we'll still show the Analyze button
-    }
-  }
-
-  var analyzeAction = CardService.newAction()
-    .setFunctionName('analyzeEmail');
-
-  var analyzeButton = CardService.newTextButton()
-    .setText('Analyze This Email')
-    .setOnClickAction(analyzeAction)
-    .setTextButtonStyle(CardService.TextButtonStyle.FILLED);
-
-  var section = CardService.newCardSection();
-
-  if (subject) {
-    section.addWidget(
-      CardService.newDecoratedText()
-        .setTopLabel('Subject')
-        .setText(subject)
-        .setWrapText(true)
-    );
-  }
-  if (sender) {
-    section.addWidget(
-      CardService.newDecoratedText()
-        .setTopLabel('From')
-        .setText(sender)
-        .setWrapText(true)
-    );
-  }
-
-  section.addWidget(CardService.newButtonSet().addButton(analyzeButton));
-
-  return CardService.newCardBuilder()
-    .setHeader(
-      CardService.newCardHeader()
-        .setTitle('Forensic Email')
-        .setSubtitle('Ready to analyze')
-    )
-    .addSection(section);
-}
-
-// ---------------------------------------------------------------------------
 // buildResultCard — the main analysis output
 // ---------------------------------------------------------------------------
 function buildResultCard(result) {
