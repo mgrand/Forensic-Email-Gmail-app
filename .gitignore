@@ -1,6 +1,12 @@
 # Claude Code local settings
 .claude/
 
+# CLASP OAuth credentials (created by clasp login)
+.clasprc.json
+
+# Node / CLASP dependencies
+node_modules/
+
 # Editor backup files
 *~
 *.orig

@@ -1,0 +1,771 @@
+// Analyzer.gs — Local rule-based email security engine.
+// Replaces the Gemini API with deterministic checks that run entirely in Apps Script.
+// No external network calls; no API key required.
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Shared constants
+// ─────────────────────────────────────────────────────────────────────────────
+
+var KNOWN_BRANDS = [
+  'paypal', 'microsoft', 'google', 'apple', 'amazon', 'netflix', 'facebook',
+  'instagram', 'twitter', 'linkedin', 'dropbox', 'docusign', 'zoom', 'adobe',
+  'ebay', 'walmart', 'fedex', 'ups', 'dhl', 'usps', 'irs', 'ssa',
+  'chase', 'citibank', 'wellsfargo', 'bankofamerica', 'barclays', 'hsbc'
+];
+
+var FREE_EMAIL_PROVIDERS = [
+  'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
+  'mail.com', 'protonmail.com', 'icloud.com', 'me.com', 'yandex.com',
+  'gmx.com', 'zoho.com', 'live.com', 'msn.com', 'ymail.com'
+];
+
+var PHISHING_TARGET_DOMAINS = [
+  'paypal.com', 'microsoft.com', 'google.com', 'apple.com', 'amazon.com',
+  'facebook.com', 'netflix.com', 'chase.com', 'bankofamerica.com', 'wellsfargo.com',
+  'irs.gov', 'linkedin.com', 'dropbox.com', 'docusign.com', 'instagram.com',
+  'twitter.com', 'yahoo.com', 'ebay.com', 'fedex.com', 'ups.com',
+  'usps.com', 'dhl.com', 'zoom.us', 'adobe.com', 'citibank.com'
+];
+
+var URL_SHORTENER_DOMAINS = [
+  'bit.ly', 'tinyurl.com', 't.co', 'ow.ly', 'goo.gl', 'buff.ly',
+  'rebrand.ly', 'cutt.ly', 'short.io', 'is.gd', 'v.gd',
+  'tiny.cc', 'rb.gy', 'shorturl.at', 'lnkd.in', 'smarturl.it'
+];
+
+var HIGH_RISK_EXTENSIONS = [
+  '.exe', '.bat', '.cmd', '.vbs', '.vba', '.ps1', '.psm1',
+  '.jar', '.msi', '.scr', '.hta', '.ws', '.wsf', '.jse',
+  '.vbe', '.pif', '.reg', '.com', '.dll'
+];
+
+var MACRO_EXTENSIONS = ['.xlsm', '.docm', '.pptm', '.xlam', '.dotm', '.potm', '.ppam'];
+
+var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
+
+var URGENCY_CHECKS = [
+  {
+    label: 'Urgency Tactics',
+    severity: 'medium',
+    patterns: [
+      /act\s+now\b/i, /immediate\s+action\s+required/i, /within\s+24\s+hours?/i,
+      /account\s+(has\s+been\s+)?suspended/i, /verify\s+immediately/i,
+      /expires?\s+today/i, /respond\s+immediately/i, /\baction\s+required\b/i,
+      /urgent\s+notice/i, /\blast\s+chance\b/i, /limited\s+time\s+offer/i,
+      /act\s+fast/i, /don'?t\s+delay/i
+    ]
+  },
+  {
+    label: 'Threats & Intimidation',
+    severity: 'high',
+    patterns: [
+      /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
+      /permanently\s+deleted/i, /account\s+terminated/i, /will\s+be\s+prosecuted/i,
+      /criminal\s+charges/i, /your\s+account\s+will\s+be\s+closed/i,
+      /face\s+penalties/i, /debt\s+collect/i, /report\s+you\s+to\b/i
+    ]
+  },
+  {
+    label: 'Prize / Lottery Scam',
+    severity: 'medium',
+    patterns: [
+      /you\s+have\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
+      /lottery\s+winner/i, /congratulations.{0,40}prize/i,
+      /you('ve| have)\s+been\s+selected/i, /unclaimed\s+(prize|reward|funds)/i,
+      /inheritance\s+fund/i, /million\s+dollar/i
+    ]
+  },
+  {
+    label: 'Fear / Security Alert',
+    severity: 'medium',
+    patterns: [
+      /unauthorized\s+access\s+detected/i, /suspicious\s+activity\s+detected/i,
+      /account.{0,25}compromised/i, /security\s+alert\b/i,
+      /unusual\s+(sign.?in|login|activity)/i, /your\s+account\s+has\s+been\s+hacked/i,
+      /data\s+breach/i, /intrusion\s+detected/i
+    ]
+  }
+];
+
+var CREDENTIAL_CHECKS = [
+  {
+    category: 'Password Request',
+    severity: 'high',
+    patterns: [
+      /enter\s+your\s+password/i, /provide\s+your\s+password/i,
+      /confirm\s+your\s+password/i, /verify\s+your\s+password/i,
+      /type\s+your\s+password/i, /input\s+your\s+password/i
+    ]
+  },
+  {
+    category: 'SSN Request',
+    severity: 'high',
+    patterns: [
+      /social\s+security\s+number/i, /\bssn\b/i, /national\s+id\s+number/i
+    ]
+  },
+  {
+    category: 'Credit / Debit Card Request',
+    severity: 'high',
+    patterns: [
+      /credit\s+card\s+number/i, /debit\s+card\s+number/i,
+      /card\s+details/i, /\bcvv\b/i, /card\s+verification/i,
+      /billing\s+information/i, /payment\s+card\s+number/i
+    ]
+  },
+  {
+    category: 'OTP / Verification Code Request',
+    severity: 'medium',
+    patterns: [
+      /(?:enter|provide|share|send|submit)\s+(?:your\s+)?(?:otp|one.time\s+(?:code|password)|verification\s+code)/i,
+      /authentication\s+code/i, /2fa\s+code/i
+    ]
+  },
+  {
+    category: 'PIN Request',
+    severity: 'medium',
+    patterns: [
+      /(?:enter|provide|type)\s+your\s+pin\b/i, /your\s+\d{4}.digit\s+pin/i,
+      /\batm\s+pin\b/i
+    ]
+  },
+  {
+    category: 'Bank Account Request',
+    severity: 'high',
+    patterns: [
+      /bank\s+account\s+number/i, /routing\s+number/i,
+      /account\s+and\s+routing/i, /wire\s+transfer\s+details/i
+    ]
+  }
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Entry point
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Runs all enabled detection modules and returns a result object.
+ *
+ * @param {{ subject, from, date, body, htmlBody, links, headers }} emailData
+ * @param {GmailMessage} message - Raw GmailMessage (needed for attachments)
+ * @param {{ auth, spoofing, typosquatting, links, urgency, credentials, attachments, html }} mods
+ * @returns {{ riskRating: string, summary: string, indicators: Array }}
+ */
+function analyzeEmailLocally(emailData, message, mods) {
+  var indicators = [];
+  var fromDomain = _extractDomain(emailData.from);
+
+  if (mods.auth)          _concat(indicators, checkAuthentication(emailData.headers));
+  if (mods.spoofing)      _concat(indicators, checkSenderSpoofing(emailData.headers, emailData.from));
+  if (mods.typosquatting) _concat(indicators, checkTyposquatting(emailData.from, fromDomain));
+  if (mods.links)         _concat(indicators, checkLinks(emailData.links));
+  if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.body));
+  if (mods.credentials)   _concat(indicators, checkCredentialHarvesting(emailData.body));
+  if (mods.attachments)   _concat(indicators, checkAttachments(message));
+  if (mods.html)          _concat(indicators, checkHtmlManipulation(emailData.htmlBody));
+
+  var riskRating = _aggregateRisk(indicators);
+  var summary    = _buildSummary(riskRating, indicators, mods);
+
+  return { riskRating: riskRating, summary: summary, indicators: indicators };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 1 — Email Authentication (SPF / DKIM / DMARC)
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkAuthentication(headers) {
+  var indicators = [];
+  var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
+
+  if (!headers.authResults && !headers.arcAuthResults) {
+    indicators.push({
+      module: 'Authentication', severity: 'medium',
+      category: 'No Authentication Headers',
+      description: 'No Authentication-Results header was found. The email may have bypassed standard SPF/DKIM/DMARC checks.'
+    });
+    return indicators;
+  }
+
+  // SPF
+  if (/spf=fail/.test(authStr)) {
+    indicators.push({
+      module: 'Authentication', severity: 'high',
+      category: 'SPF Failure',
+      description: 'SPF check failed — the sending server is not authorized to send mail for this domain, which is a strong indicator of spoofing.'
+    });
+  } else if (/spf=(softfail|neutral|none)/.test(authStr)) {
+    var spfResult = (authStr.match(/spf=(softfail|neutral|none)/) || [])[1] || '';
+    indicators.push({
+      module: 'Authentication', severity: 'medium',
+      category: 'SPF Warning',
+      description: 'SPF check returned "' + spfResult + '" — the domain does not strictly restrict which servers may send on its behalf.'
+    });
+  }
+
+  // DKIM
+  if (/dkim=fail/.test(authStr)) {
+    indicators.push({
+      module: 'Authentication', severity: 'high',
+      category: 'DKIM Failure',
+      description: 'DKIM signature failed — the email content may have been tampered with in transit, or it was not sent by the claimed domain.'
+    });
+  } else if (/dkim=none/.test(authStr)) {
+    indicators.push({
+      module: 'Authentication', severity: 'medium',
+      category: 'DKIM Missing',
+      description: 'No DKIM signature was found. The sender\'s domain does not cryptographically sign outgoing mail.'
+    });
+  }
+
+  // DMARC
+  if (/dmarc=fail/.test(authStr)) {
+    indicators.push({
+      module: 'Authentication', severity: 'high',
+      category: 'DMARC Failure',
+      description: 'DMARC policy check failed — the email violates the sender domain\'s published authentication policy.'
+    });
+  } else if (/dmarc=none/.test(authStr)) {
+    indicators.push({
+      module: 'Authentication', severity: 'medium',
+      category: 'DMARC Missing',
+      description: 'No DMARC policy was found for this sender domain. There is no published rule for how to handle authentication failures.'
+    });
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 2 — Sender Spoofing
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkSenderSpoofing(headers, from) {
+  var indicators = [];
+
+  // Parse "Display Name <email@domain.com>" or bare "email@domain.com"
+  var displayNameMatch = from.match(/^"?([^"<]+?)"?\s*<([^>]+)>/);
+  var displayName  = displayNameMatch ? displayNameMatch[1].trim().toLowerCase() : '';
+  var emailAddress = displayNameMatch ? displayNameMatch[2].trim().toLowerCase() : from.toLowerCase();
+  var fromDomain   = _extractDomain(emailAddress);
+
+  // Check 1: display name contains a known brand but email comes from a free provider
+  if (displayName) {
+    var brandInName = _findBrand(displayName);
+    if (brandInName && FREE_EMAIL_PROVIDERS.indexOf(fromDomain) !== -1) {
+      indicators.push({
+        module: 'Sender Spoofing', severity: 'high',
+        category: 'Display Name Spoofing',
+        description: 'Display name "' + displayNameMatch[1].trim() + '" suggests ' + brandInName +
+                     ' but the email was sent from ' + fromDomain + ', a free email provider.'
+      });
+    }
+  }
+
+  // Check 2: email local-part contains a brand keyword while domain is a free provider
+  var localPart = (emailAddress.split('@')[0] || '').replace(/[.\-_0-9]/g, '');
+  var brandInLocal = _findBrand(localPart);
+  if (brandInLocal && FREE_EMAIL_PROVIDERS.indexOf(fromDomain) !== -1) {
+    var alreadyFlagged = indicators.some(function(i) { return i.category === 'Display Name Spoofing'; });
+    if (!alreadyFlagged) {
+      indicators.push({
+        module: 'Sender Spoofing', severity: 'high',
+        category: 'Address Local-Part Spoofing',
+        description: 'The email address local-part suggests ' + brandInLocal +
+                     ' (e.g. "' + emailAddress + '") but is sent from ' + fromDomain + ', a free email provider.'
+      });
+    }
+  }
+
+  // Check 3: From domain ≠ Reply-To domain
+  var replyTo = headers.replyTo || '';
+  if (replyTo) {
+    var replyToEmail = (replyTo.match(/<([^>]+)>/) || [null, replyTo])[1].trim().toLowerCase();
+    var replyToDomain = _extractDomain(replyToEmail);
+    if (replyToDomain && fromDomain && replyToDomain !== fromDomain) {
+      indicators.push({
+        module: 'Sender Spoofing', severity: 'medium',
+        category: 'Reply-To Mismatch',
+        description: 'Email is from ' + fromDomain + ' but replies will be sent to ' +
+                     replyToDomain + '. This redirects your reply to a different party.'
+      });
+    }
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 3 — Typosquatting / Lookalike Domains
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkTyposquatting(from, fromDomain) {
+  var indicators = [];
+  if (!fromDomain) return indicators;
+
+  for (var i = 0; i < PHISHING_TARGET_DOMAINS.length; i++) {
+    var target     = PHISHING_TARGET_DOMAINS[i];
+    var targetBase = target.replace(/\.[^.]+$/, ''); // strip TLD (e.g. 'paypal')
+
+    // Skip if sender IS the legitimate domain
+    if (fromDomain === target || fromDomain.endsWith('.' + target)) continue;
+
+    // Trick 1: legitimate domain embedded as sub-part of sender domain
+    // e.g. sender is "paypal.com.evil.com"
+    if (fromDomain.indexOf('.' + target + '.') !== -1 ||
+        fromDomain.indexOf(target + '.') === 0) {
+      indicators.push({
+        module: 'Typosquatting', severity: 'high',
+        category: 'Domain Embedding Trick',
+        description: '"' + fromDomain + '" embeds "' + target + '" in the domain path — a common trick to appear legitimate while actually pointing to a different domain.'
+      });
+      return indicators;
+    }
+
+    var senderBase = fromDomain.split('.')[0];
+
+    // Trick 2: brand name used as prefix or suffix with a hyphen
+    // e.g. "paypal-security.com", "secure-microsoft.com"
+    if (senderBase !== targetBase &&
+        (senderBase.indexOf(targetBase + '-') === 0 ||
+         senderBase.indexOf('-' + targetBase) !== -1)) {
+      indicators.push({
+        module: 'Typosquatting', severity: 'high',
+        category: 'Lookalike Domain',
+        description: '"' + fromDomain + '" appears to impersonate "' + target + '" by surrounding the brand name with extra words.'
+      });
+      return indicators;
+    }
+
+    // Trick 3: character-substitution lookalike, caught by Levenshtein distance
+    var normSender = _normalizeForTypo(senderBase);
+    var normTarget = _normalizeForTypo(targetBase);
+    if (normSender !== normTarget &&
+        normSender.length >= 4 &&
+        Math.abs(normSender.length - normTarget.length) <= 2 &&
+        _levenshtein(normSender, normTarget) <= 2) {
+      indicators.push({
+        module: 'Typosquatting', severity: 'high',
+        category: 'Lookalike Domain',
+        description: '"' + fromDomain + '" closely resembles "' + target +
+                     '" and may be impersonating it using character substitution or minor misspelling.'
+      });
+      return indicators;
+    }
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 4 — Suspicious Links
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkLinks(links) {
+  var indicators = [];
+  if (!links || links.length === 0) return indicators;
+
+  var ipLinks              = [];
+  var shortenerLinks       = [];
+  var punycodeLinks        = [];
+  var httpLinks            = [];
+  var anchorMismatchLinks  = [];
+  var deepSubdomainLinks   = [];
+
+  links.forEach(function(link) {
+    var url  = (link.href || '').trim();
+    var text = (link.text || '').trim();
+    if (!url) return;
+
+    var urlLower    = url.toLowerCase();
+    var domainMatch = urlLower.match(/^https?:\/\/([^/?#:]+)/);
+    if (!domainMatch) return;
+
+    var linkDomain = domainMatch[1];
+
+    // 1. IP-address link
+    if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(linkDomain)) {
+      ipLinks.push(url);
+    }
+
+    // 2. URL shortener
+    var isShortener = URL_SHORTENER_DOMAINS.some(function(s) {
+      return linkDomain === s || linkDomain.endsWith('.' + s);
+    });
+    if (isShortener) {
+      shortenerLinks.push(url);
+    }
+
+    // 3. Punycode / IDN homograph
+    if (linkDomain.indexOf('xn--') !== -1) {
+      punycodeLinks.push(url);
+    }
+
+    // 4. Plain HTTP
+    if (urlLower.indexOf('http://') === 0) {
+      httpLinks.push(url);
+    }
+
+    // 5. Anchor text domain mismatch
+    // If the visible text looks like a domain, verify it matches the actual destination
+    var textDomainMatch = text.match(/\b([\w-]+\.(?:com|org|net|gov|edu|io|co|uk|au|de|fr))\b/i);
+    if (textDomainMatch) {
+      var textDomain = textDomainMatch[1].toLowerCase();
+      var linkRoot   = linkDomain.split('.').slice(-2).join('.');
+      var textRoot   = textDomain.split('.').slice(-2).join('.');
+      if (linkRoot !== textRoot) {
+        anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
+      }
+    }
+
+    // 6. Excessive subdomain nesting (4+ labels, e.g. a.b.c.evil.com)
+    if (linkDomain.split('.').length >= 4) {
+      deepSubdomainLinks.push(url);
+    }
+  });
+
+  // Build indicators — one per issue type, listing up to 2 examples
+  if (ipLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'IP Address Links',
+      description: ipLinks.length + ' link(s) point directly to an IP address rather than a domain. ' +
+                   'Example: ' + _topN(ipLinks, 2)
+    });
+  }
+  if (shortenerLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'medium',
+      category: 'URL Shorteners',
+      description: shortenerLinks.length + ' link(s) use URL shortening services that hide the real destination. ' +
+                   'Example: ' + _topN(shortenerLinks, 2)
+    });
+  }
+  if (punycodeLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Homograph / Punycode Domains',
+      description: punycodeLinks.length + ' link(s) use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites. ' +
+                   'Example: ' + _topN(punycodeLinks, 2)
+    });
+  }
+  if (anchorMismatchLinks.length > 0) {
+    var ex = anchorMismatchLinks[0];
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Anchor Text Mismatch',
+      description: anchorMismatchLinks.length + ' link(s) display a domain ("' + ex.textDomain +
+                   '") that differs from where the link actually goes ("' + ex.urlDomain + '"). ' +
+                   'This is a classic phishing technique.'
+    });
+  }
+  if (deepSubdomainLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'medium',
+      category: 'Excessive Subdomains',
+      description: deepSubdomainLinks.length + ' link(s) have unusually deep subdomain nesting, a technique used to bury the real domain at the end. ' +
+                   'Example: ' + _topN(deepSubdomainLinks, 2)
+    });
+  }
+  if (httpLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'low',
+      category: 'Unencrypted HTTP Links',
+      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted. ' +
+                   'Example: ' + _topN(httpLinks, 2)
+    });
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 5 — Urgency & Threat Language
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkUrgencyLanguage(body) {
+  var indicators = [];
+  if (!body) return indicators;
+
+  URGENCY_CHECKS.forEach(function(check) {
+    var matched = [];
+    check.patterns.forEach(function(pattern) {
+      var m = body.match(pattern);
+      if (m && matched.indexOf(m[0]) === -1) {
+        matched.push(m[0]);
+      }
+    });
+    if (matched.length > 0) {
+      indicators.push({
+        module: 'Urgency Language', severity: check.severity,
+        category: check.label,
+        description: 'Found ' + matched.length + ' phrase(s): "' + matched.slice(0, 3).join('", "') + '"'
+      });
+    }
+  });
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 6 — Credential Harvesting Language
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkCredentialHarvesting(body) {
+  var indicators = [];
+  if (!body) return indicators;
+
+  CREDENTIAL_CHECKS.forEach(function(check) {
+    var found   = false;
+    var example = '';
+    check.patterns.forEach(function(pattern) {
+      if (!found) {
+        var m = body.match(pattern);
+        if (m) { found = true; example = m[0]; }
+      }
+    });
+    if (found) {
+      indicators.push({
+        module: 'Credential Harvesting', severity: check.severity,
+        category: check.category,
+        description: 'The email appears to request ' + check.category.toLowerCase() +
+                     '. Matched: "' + example + '"'
+      });
+    }
+  });
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 7 — Dangerous Attachments
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkAttachments(message) {
+  var indicators = [];
+  var attachments;
+
+  try {
+    attachments = message.getAttachments();
+  } catch (e) {
+    return indicators;
+  }
+  if (!attachments || attachments.length === 0) return indicators;
+
+  var highRisk  = [];
+  var macros    = [];
+  var archives  = [];
+  var doubleExt = [];
+
+  attachments.forEach(function(att) {
+    var name    = att.getName() || '';
+    var nameLow = name.toLowerCase();
+
+    // Double extension trick  (e.g. invoice.pdf.exe)
+    if (/\.\w{2,4}\.(exe|bat|cmd|vbs|ps1|scr|hta|jar|msi|pif)$/i.test(nameLow)) {
+      doubleExt.push(name);
+      return; // already flagged at highest severity
+    }
+
+    var ext = nameLow.lastIndexOf('.') !== -1 ? nameLow.substring(nameLow.lastIndexOf('.')) : '';
+
+    if (HIGH_RISK_EXTENSIONS.indexOf(ext) !== -1) {
+      highRisk.push(name);
+    } else if (MACRO_EXTENSIONS.indexOf(ext) !== -1) {
+      macros.push(name);
+    } else if (ARCHIVE_EXTENSIONS.indexOf(ext) !== -1) {
+      archives.push(name);
+    }
+  });
+
+  if (doubleExt.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'high',
+      category: 'Double Extension Trick',
+      description: 'Attachment(s) use a double extension to disguise an executable file: ' + doubleExt.join(', ')
+    });
+  }
+  if (highRisk.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'high',
+      category: 'High-Risk File Type',
+      description: 'Attachment(s) with dangerous executable extensions: ' + highRisk.join(', ')
+    });
+  }
+  if (macros.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'medium',
+      category: 'Macro-Enabled Document',
+      description: 'Attachment(s) are macro-enabled Office files that can execute arbitrary code when opened: ' + macros.join(', ')
+    });
+  }
+  if (archives.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'low',
+      category: 'Archive File',
+      description: 'Attachment(s) are compressed archives whose contents cannot be inspected here: ' + archives.join(', ')
+    });
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Module 8 — HTML Manipulation
+// ─────────────────────────────────────────────────────────────────────────────
+
+function checkHtmlManipulation(htmlBody) {
+  var indicators = [];
+  if (!htmlBody) return indicators;
+
+  // 1. Hidden text — white-on-white, font-size:0, display:none, visibility:hidden
+  var hiddenTextPattern = /style\s*=\s*["'][^"']*(?:color\s*:\s*(?:#fff(?:fff)?|white|rgba?\([^)]*,\s*0\))|font-size\s*:\s*0\s*(?:px|pt|em)?|display\s*:\s*none|visibility\s*:\s*hidden)[^"']*["']/gi;
+  var hiddenMatches = htmlBody.match(hiddenTextPattern);
+  if (hiddenMatches && hiddenMatches.length > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'medium',
+      category: 'Hidden Text',
+      description: hiddenMatches.length + ' element(s) found with hidden-text styles (white text, zero font size, or display:none). ' +
+                   'This technique is used to include content invisible to readers but readable by spam filters.'
+    });
+  }
+
+  // 2. Tracking pixels — 1×1 pixel images
+  var pixelPattern = /<img[^>]*(?:width=["']?0*1["']?[^>]*height=["']?0*1["']?|height=["']?0*1["']?[^>]*width=["']?0*1["']?)[^>]*\/?>/gi;
+  var pixelMatches = htmlBody.match(pixelPattern);
+  if (pixelMatches && pixelMatches.length > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'low',
+      category: 'Tracking Pixels',
+      description: pixelMatches.length + ' 1×1 pixel image(s) found. These are used to silently notify the sender when you open the email, confirming your address is active.'
+    });
+  }
+
+  // 3. Image-heavy / image-only email — few readable words, many images
+  var imgCount   = (htmlBody.match(/<img/gi) || []).length;
+  var stripped   = htmlBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  var wordCount  = stripped.split(' ').filter(function(w) { return w.length > 2; }).length;
+  if (imgCount >= 2 && wordCount < 30) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'medium',
+      category: 'Image-Heavy Email',
+      description: 'This email contains ' + imgCount + ' images and only ~' + wordCount +
+                   ' readable words. Phishing emails often embed text in images to bypass text-based content filters.'
+    });
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Risk aggregation
+// ─────────────────────────────────────────────────────────────────────────────
+
+function _aggregateRisk(indicators) {
+  var counts = { critical: 0, high: 0, medium: 0, low: 0 };
+  indicators.forEach(function(ind) {
+    var s = (ind.severity || 'low').toLowerCase();
+    if (counts.hasOwnProperty(s)) counts[s]++;
+  });
+  if (counts.critical > 0)               return 'CRITICAL';
+  if (counts.high > 0 || counts.medium >= 3) return 'HIGH';
+  if (counts.medium > 0 || counts.low >= 3)  return 'MEDIUM';
+  return 'LOW';
+}
+
+function _buildSummary(riskRating, indicators, mods) {
+  var activeModules = [];
+  var modLabels = {
+    auth: 'authentication', spoofing: 'sender spoofing', typosquatting: 'typosquatting',
+    links: 'link analysis', urgency: 'urgency language', credentials: 'credential harvesting',
+    attachments: 'attachments', html: 'HTML manipulation'
+  };
+  Object.keys(modLabels).forEach(function(k) {
+    if (mods[k]) activeModules.push(modLabels[k]);
+  });
+
+  if (indicators.length === 0) {
+    return 'No security issues detected across ' + activeModules.length + ' active check(s): ' +
+           activeModules.join(', ') + '.';
+  }
+
+  var highCount = indicators.filter(function(i) {
+    return i.severity === 'high' || i.severity === 'critical';
+  }).length;
+
+  var categories = indicators.map(function(i) { return i.category; });
+  // Deduplicate
+  var unique = categories.filter(function(c, idx) { return categories.indexOf(c) === idx; });
+
+  var lead;
+  if (riskRating === 'CRITICAL' || riskRating === 'HIGH') {
+    lead = highCount > 1
+      ? 'This email shows multiple strong signs of being malicious.'
+      : 'This email shows strong signs of being malicious.';
+  } else if (riskRating === 'MEDIUM') {
+    lead = 'This email has suspicious characteristics that warrant caution.';
+  } else {
+    lead = 'This email has minor concerns but appears relatively low risk.';
+  }
+
+  return lead + ' Found ' + indicators.length + ' indicator(s): ' +
+         unique.slice(0, 4).join(', ') + (unique.length > 4 ? ', and more' : '') + '.';
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Internal helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+function _extractDomain(emailOrFrom) {
+  if (!emailOrFrom) return '';
+  var atIdx = emailOrFrom.lastIndexOf('@');
+  if (atIdx === -1) return '';
+  return emailOrFrom.substring(atIdx + 1).split(/[>?\s]/)[0].toLowerCase().trim();
+}
+
+function _findBrand(text) {
+  for (var i = 0; i < KNOWN_BRANDS.length; i++) {
+    if (text.indexOf(KNOWN_BRANDS[i]) !== -1) return KNOWN_BRANDS[i];
+  }
+  return null;
+}
+
+function _normalizeForTypo(s) {
+  return s
+    .replace(/0/g, 'o')
+    .replace(/1/g, 'l')
+    .replace(/3/g, 'e')
+    .replace(/4/g, 'a')
+    .replace(/5/g, 's')
+    .replace(/vv/g, 'w')
+    .replace(/rn/g, 'm')
+    .replace(/cl/g, 'd')
+    .replace(/\|/g, 'l');
+}
+
+/**
+ * Iterative Levenshtein distance.
+ */
+function _levenshtein(a, b) {
+  var m = a.length, n = b.length;
+  var prev = [], curr = [];
+  for (var j = 0; j <= n; j++) prev[j] = j;
+  for (var i = 1; i <= m; i++) {
+    curr[0] = i;
+    for (var j = 1; j <= n; j++) {
+      curr[j] = a[i - 1] === b[j - 1]
+        ? prev[j - 1]
+        : 1 + Math.min(prev[j], curr[j - 1], prev[j - 1]);
+    }
+    prev = curr.slice();
+  }
+  return prev[n];
+}
+
+function _topN(arr, n) {
+  return arr.slice(0, n).join(', ');
+}
+
+function _concat(target, source) {
+  source.forEach(function(item) { target.push(item); });
+}

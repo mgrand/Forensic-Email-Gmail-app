@@ -4,66 +4,86 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Forensic Email** is a Chrome Extension (Manifest V3) that integrates with Gmail to analyze emails for security threats using Google's Gemini AI (`gemini-1.5-flash`). No build tools — plain JavaScript, no TypeScript, no bundler.
+**Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using Google's Gemini AI (`gemini-2.0-flash`). It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
 
-## Loading the Extension
+## Dev commands
 
-1. Open `chrome://extensions` in Chrome
-2. Enable **Developer mode** (top-right toggle)
-3. Click **Load unpacked** and select this directory
-4. Open Gmail, open an email — an **Analyze** button appears in the toolbar
+```bash
+clasp push          # upload local src/*.gs + appsscript.json to Apps Script
+clasp pull          # download remote changes back to local files
+clasp logs          # stream Stackdriver execution logs
+clasp open          # open the Apps Script project in the browser editor
+```
 
-After editing any file, click the refresh icon on the extension card at `chrome://extensions`.
+After `clasp push`, refresh Gmail to see changes (no re-deployment needed for test deployments).
+
+## First-time setup
+
+```bash
+npm install -g @google/clasp
+clasp login
+clasp create --type addon --title "Forensic Email"
+# paste the printed scriptId into .clasp.json
+clasp push
+# In script.google.com: Deploy → Test deployments → install in Gmail
+```
 
 ## Gemini API Key
 
-The API key is entered by the user and stored in `chrome.storage.local` (persists across browser sessions, never leaves the browser). To set it up, click the extension icon → **⚙ Settings**, or right-click the extension icon → **Options**. Get a key at https://aistudio.google.com/app/apikey.
-
-`background.js` reads the key from storage on each request. The popup disables the Analyze button and prompts the user to open Settings if no key is stored.
+The API key is entered by the user via the **⚙ Settings** card (universal action, always accessible) and stored with `PropertiesService.getUserProperties()` — scoped per Google account, persists across sessions and redeployments. `Settings.gs` owns all key reads and writes.
 
 ## Icons
 
-Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. The source files for the custom icons are the canonical reference — do not overwrite them with the procedural blue-square generator used during initial scaffolding.
+Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. The `logoUrl` in `appsscript.json` points to the 128×128 icon served from this GitHub repo's `main` branch. Do not overwrite the custom icons.
 
 ## Architecture
 
 ```
-manifest.json        Extension config — permissions, content script, service worker
-background.js        Service worker: receives ANALYZE_EMAIL messages, calls Gemini API
-content.js           Content script injected into mail.google.com:
-                       - MutationObserver detects when Gmail opens an email
-                       - Reads email data from the DOM (subject, sender, body, links)
-                       - Injects "Analyze" button into Gmail's message toolbar
-                       - Manages the sidebar (fixed panel, right side of Gmail)
-                       - Handles POPUP_TRIGGER_ANALYSIS messages from popup.js
-popup.html/js        Extension toolbar popup — checks API key + active tab, triggers analysis
-options.html/js      Settings page — user enters and saves their Gemini API key
-detail.html/js       Full analysis report page (opens in a new window)
-styles/detail.css    Styles for the detail page
-icons/               16×16, 48×48, 128×128 PNG icons
+appsscript.json      Manifest — OAuth scopes, contextual trigger, universal action, homepage trigger
+.clasp.json          CLASP config — scriptId placeholder + rootDir → ./src
+src/
+  Main.gs            Trigger entry points (see below)
+  GeminiApi.gs       callGemini() via UrlFetchApp + buildPrompt()
+  Cards.gs           All CardService card/widget builders
+  Settings.gs        getApiKey() / saveApiKey() via PropertiesService
+icons/               128×128 icon referenced in appsscript.json logoUrl
 ```
+
+### Trigger functions (Main.gs)
+
+| Function | Trigger | Purpose |
+|---|---|---|
+| `onGmailMessage(e)` | Contextual trigger | Fires when user opens an email; returns setup or ready card |
+| `onHomepage(e)` | Homepage trigger | Fires when panel opened outside an email |
+| `onSettings(e)` | Universal action | Always accessible; pushes settings card |
+| `analyzeEmail(e)` | Button action | Reads email, calls Gemini, returns result card |
 
 ### Data flow
 
 ```
-[Gmail toolbar "Analyze" button]  or  [popup.js → content.js via sendMessage]
-  → content.js: extractEmailData() reads DOM
-  → chrome.runtime.sendMessage({ type: 'ANALYZE_EMAIL', payload })
-  → background.js: callGemini() → fetch Gemini API → JSON.parse response
-  → sendResponse({ result })
-  → content.js: showResult() updates sidebar
-  → chrome.storage.session.set({ lastAnalysis: result })
-  → "View Full Analysis" button → window.open(detail.html)
-  → detail.js: chrome.storage.session.get('lastAnalysis') → render
+User opens email → onGmailMessage(e)
+  → no key: buildSetupCard()
+  → key present: buildReadyCard(e)  [shows sender/subject + Analyze button]
+
+User clicks "Analyze This Email" → analyzeEmail(e)
+  → GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)
+  → GmailApp.getMessageById(e.gmail.messageId)
+  → reads subject, from, date, plainBody, links (parsed from HTML body)
+  → callGemini(emailData, apiKey)  [UrlFetchApp.fetch → Gemini API]
+  → buildResultCard(result)  [risk, summary, indicators, links, recommendations]
+  → ActionResponse.updateCard()
+
+User clicks ⚙ Settings → onSettings(e)
+  → buildSettingsCard()  [TextInput + Save button → saveApiKey()]
 ```
 
 ### Key implementation notes
 
-- `return true` in `background.js` message listener is required for async `sendResponse`.
-- Sidebar CSS is inlined as a template-literal string in `content.js` and injected as a `<style>` tag (not a `<link>`) to avoid Gmail's Content Security Policy.
-- Gmail DOM selectors (`.a3s.aiL`, `.gD`, `h2.hP`, `.ade`) are heuristic — multiple fallbacks are used with a retry loop in case Gmail hasn't finished rendering.
-- `chrome.storage.local` holds the user's Gemini API key (persistent). `chrome.storage.session` (cleared on browser restart) passes analysis results from content.js to the detail page, since they run in separate contexts.
-- The popup closes itself after triggering analysis; results appear in the Gmail tab's sidebar.
+- `GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)` must be called before any `GmailApp.getMessageById()` call — the token is message-scoped.
+- `UrlFetchApp` calls require the `script.external_request` OAuth scope; there are no CORS restrictions server-side.
+- `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for a personal API key.
+- CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator/link lists manageable.
+- Apps Script execution limit is 6 minutes; Gemini 2.0 Flash typically responds in a few seconds.
 
 ### Gemini response schema
 
