@@ -49,24 +49,26 @@ function buildResultCard(result) {
       var moduleTag = ind.module ? '[' + ind.module + '] ' : '';
       var label = moduleTag + _formatCategory(ind.category);
 
-      var widget = CardService.newDecoratedText()
-        .setTopLabel(label)
-        .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
-        .setWrapText(true);
+      indicatorsSection.addWidget(
+        CardService.newDecoratedText()
+          .setTopLabel(label)
+          .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
+          .setWrapText(true)
+      );
 
-      // Hidden-text indicators get a "View Elements" button that pushes a
-      // detail card showing the tag name, style, class, and text content of
-      // each flagged element collected during analysis.
+      // Hidden-text indicators get a "View Elements" button below the description.
+      // Added as a separate ButtonSet so it sits at the bottom rather than inline.
       if (ind.module === 'HTML Manipulation' &&
           (ind.category === 'Hidden Text' || ind.category === 'Possible Hidden Text')) {
-        widget.setButton(
-          CardService.newTextButton()
-            .setText('View Elements')
-            .setOnClickAction(CardService.newAction().setFunctionName('showHiddenElements'))
+        indicatorsSection.addWidget(
+          CardService.newButtonSet()
+            .addButton(
+              CardService.newTextButton()
+                .setText('View Elements')
+                .setOnClickAction(CardService.newAction().setFunctionName('showHiddenElements'))
+            )
         );
       }
-
-      indicatorsSection.addWidget(widget);
     });
   }
 
