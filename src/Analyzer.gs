@@ -646,12 +646,24 @@ function checkHtmlManipulation(htmlBody) {
   var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
   var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
 
+  // [A] Preheader pattern: display:none combined with max-height:0 or overflow:hidden
+  // is the canonical way email senders inject inbox-preview text that is not shown
+  // in the rendered body. Every commercial and transactional email uses this.
+  // No spam injection needs this specific combination of properties.
+  var PREHEADER_RE = /(?:max-height\s*:\s*0(?:px)?|overflow\s*:\s*hidden|mso-hide\s*:\s*all)/i;
+
   // HTML void elements — they can never contain text, so skip them even if
   // they carry a hidden style (e.g. <br style="display:none">).
   var VOID_ELEMENTS = {
     area:1, base:1, br:1, col:1, embed:1, hr:1, img:1, input:1,
     link:1, meta:1, param:1, source:1, track:1, wbr:1
   };
+
+  // [B] Entity-stripping pattern applied before word-splitting.
+  // Without this, &nbsp; (6 chars), &#8203; (zero-width space), &zwnj; and
+  // similar entities are counted as words, causing false positives on
+  // layout-spacer elements that contain nothing but whitespace entities.
+  var ENTITY_RE = /&(?:[a-zA-Z]{1,10}|#x?[\da-fA-F]{1,6});/g;
 
   var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
   var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
@@ -664,8 +676,22 @@ function checkHtmlManipulation(htmlBody) {
   // elements are nested inside the flagged element.
   var tokens = _tokenizeHtml(htmlBody);
 
+  // [C] consumedUntil holds the endIndex of the last matched closing tag.
+  // Any token whose opening '<' falls at or before this position is nested
+  // inside an already-flagged element and must not be counted again.
+  // This prevents a hidden outer <div> and the hidden <span> it wraps from
+  // each producing a separate indicator for the same injected content.
+  // Note: consumedUntil is only advanced when an element is actually flagged,
+  // not when it is skipped (preheader / a11y), so inner suspicious elements
+  // inside a legitimately-hidden wrapper are still examined.
+  var consumedUntil = -1;
+
   for (var ti = 0; ti < tokens.length; ti++) {
     var tok = tokens[ti];
+
+    // [C] Skip tokens nested inside an already-flagged hidden element
+    if (tok.index <= consumedUntil) continue;
+
     if (tok.type !== 'open') continue;        // skip close / selfclose tokens
     if (VOID_ELEMENTS[tok.name]) continue;    // void elements contain no text
 
@@ -673,6 +699,12 @@ function checkHtmlManipulation(htmlBody) {
     var attrs    = _parseTagAttrs(tok.attrsStr);
     var styleVal = attrs['style'] || '';
     if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
+
+    // ── [A] Preheader skip ────────────────────────────────────────────────────
+    // display:none + overflow:hidden / max-height:0 / mso-hide:all is the
+    // standard email preheader pattern — intentionally hidden from rendering
+    // but visible as inbox preview text. Skip without flagging.
+    if (/display\s*:\s*none/i.test(styleVal) && PREHEADER_RE.test(styleVal)) continue;
 
     // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
     if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
@@ -690,8 +722,15 @@ function checkHtmlManipulation(htmlBody) {
     var innerHtml = closePos !== -1
       ? htmlBody.substring(tok.endIndex + 1, tokens[closePos].index)
       : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
-    var innerText = innerHtml.replace(/<[^>]+>/g, ' ').trim();
-    var words     = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
+
+    // [B] Strip tags then decode HTML entities before word-splitting so that
+    // elements containing only &nbsp; / &#8203; / &zwnj; etc. yield 0 words
+    // and are correctly skipped rather than flagged as hidden content.
+    var innerText = innerHtml
+      .replace(/<[^>]+>/g, ' ')
+      .replace(ENTITY_RE, ' ')
+      .trim();
+    var words = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
 
     if (ariaHidden || words.length > 10) {
       // Definitely suspicious: hidden from everyone, or too long to be an a11y label
@@ -704,6 +743,8 @@ function checkHtmlManipulation(htmlBody) {
         text:  innerText.substring(0, 250),
         type:  'suspicious'
       });
+      // [C] Consume this element's byte range to suppress its nested children
+      if (closePos !== -1) consumedUntil = tokens[closePos].endIndex;
     } else if (words.length > 0) {
       // Short hidden text with no a11y class — could be either; flag at LOW
       ambiguousHidden++;
@@ -715,6 +756,8 @@ function checkHtmlManipulation(htmlBody) {
         text:  innerText.substring(0, 250),
         type:  'ambiguous'
       });
+      // [C] Consume this element's byte range to suppress its nested children
+      if (closePos !== -1) consumedUntil = tokens[closePos].endIndex;
     }
     // words.length === 0 → empty element or purely nested markup; skip
   }
@@ -751,27 +794,62 @@ function checkHtmlManipulation(htmlBody) {
     });
   }
 
-  // 2. Tracking pixels — 1×1 pixel images
-  var pixelPattern = /<img[^>]*(?:width=["']?0*1["']?[^>]*height=["']?0*1["']?|height=["']?0*1["']?[^>]*width=["']?0*1["']?)[^>]*\/?>/gi;
-  var pixelMatches = htmlBody.match(pixelPattern);
-  if (pixelMatches && pixelMatches.length > 0) {
+  // 2 & 3. Tracking pixels [F] and image-heavy check [D] — single pass over
+  // the already-computed token list.
+  //
+  // [F] Pixel detection uses the tokenizer rather than the old /<img[^>]*>/
+  // regex so that '>' inside quoted attribute values cannot corrupt the match.
+  //
+  // [D] Alt-text words are extracted from each <img> token and added to the
+  // visible word count. Alt text represents real content (screen readers read
+  // it; it often describes the image) and should count against the
+  // "image-only" heuristic to avoid false positives on emails that have good
+  // image descriptions but little body text.
+  var pixelCount = 0;
+  var imgCount   = 0;
+  var altWords   = 0;
+
+  tokens.forEach(function(tok) {
+    if (tok.name !== 'img') return;
+    imgCount++;
+    var imgAttrs = _parseTagAttrs(tok.attrsStr);
+
+    // [F] Tracking pixel: both width and height HTML attributes equal 1
+    var w = (imgAttrs['width']  || '').trim();
+    var h = (imgAttrs['height'] || '').trim();
+    if (/^0*1$/.test(w) && /^0*1$/.test(h)) pixelCount++;
+
+    // [D] Decode alt-text entities, then count words with length > 2
+    var alt = (imgAttrs['alt'] || '').replace(ENTITY_RE, ' ').trim();
+    if (alt) {
+      altWords += alt.split(/\s+/).filter(function(w) { return w.length > 2; }).length;
+    }
+  });
+
+  if (pixelCount > 0) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Tracking Pixels',
-      description: pixelMatches.length + ' 1×1 pixel image(s) found. These are used to silently notify the sender when you open the email, confirming your address is active.'
+      description: pixelCount + ' 1\u00D71 pixel image(s) found. These are used to silently notify the sender when you open the email, confirming your address is active.'
     });
   }
 
-  // 3. Image-heavy / image-only email — few readable words, many images
-  var imgCount   = (htmlBody.match(/<img/gi) || []).length;
-  var stripped   = htmlBody.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  var wordCount  = stripped.split(' ').filter(function(w) { return w.length > 2; }).length;
+  // [D] Visible word count: strip tags, decode entities, then add alt-text
+  // words so that emails with meaningful image descriptions are not penalised.
+  var stripped  = htmlBody
+    .replace(/<[^>]+>/g, ' ')
+    .replace(ENTITY_RE, ' ')
+    .replace(/\s+/g, ' ').trim();
+  var wordCount = stripped.split(' ').filter(function(w) { return w.length > 2; }).length
+                + altWords;
+
   if (imgCount >= 2 && wordCount < 30) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'medium',
       category: 'Image-Heavy Email',
       description: 'This email contains ' + imgCount + ' images and only ~' + wordCount +
-                   ' readable words. Phishing emails often embed text in images to bypass text-based content filters.'
+                   ' readable words (including image alt text). Phishing emails often embed ' +
+                   'text in images to bypass text-based content filters.'
     });
   }
 
