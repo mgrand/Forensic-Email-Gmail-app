@@ -713,10 +713,14 @@ function checkHtmlManipulation(htmlBody) {
   }
 
   // Persist snippets so the "View Elements" button can display them later.
-  // Stored per-user; overwritten on every analysis.
+  // Stored in two separate keys so each button only shows its own elements.
+  // Overwritten on every analysis.
   try {
-    PropertiesService.getUserProperties()
-      .setProperty('fe_hidden_snippets', JSON.stringify(hiddenSnippets));
+    var props = PropertiesService.getUserProperties();
+    props.setProperty('fe_hidden_snippets_suspicious',
+      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; })));
+    props.setProperty('fe_hidden_snippets_ambiguous',
+      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; })));
   } catch (err) {
     // Non-fatal — the detail card will show a "no data" message if read fails
   }

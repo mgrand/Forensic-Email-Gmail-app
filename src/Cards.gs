@@ -58,14 +58,20 @@ function buildResultCard(result) {
 
       // Hidden-text indicators get a "View Elements" button below the description.
       // Added as a separate ButtonSet so it sits at the bottom rather than inline.
+      // The 'type' parameter tells showHiddenElements which snippet bucket to load.
       if (ind.module === 'HTML Manipulation' &&
           (ind.category === 'Hidden Text' || ind.category === 'Possible Hidden Text')) {
+        var snippetType = (ind.category === 'Hidden Text') ? 'suspicious' : 'ambiguous';
         indicatorsSection.addWidget(
           CardService.newButtonSet()
             .addButton(
               CardService.newTextButton()
                 .setText('View Elements')
-                .setOnClickAction(CardService.newAction().setFunctionName('showHiddenElements'))
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('showHiddenElements')
+                    .setParameters({ type: snippetType })
+                )
             )
         );
       }
@@ -163,16 +169,24 @@ function buildHomepageCard() {
  * whether aria-hidden="true" was set, and its visible text content.
  */
 function showHiddenElements(e) {
+  // Determine which bucket to display based on the button's 'type' parameter.
+  // 'suspicious' → Hidden Text (MEDIUM); 'ambiguous' → Possible Hidden Text (LOW).
+  var snippetType = ((e.commonEventObject || {}).parameters || {}).type || 'suspicious';
+  var propKey = snippetType === 'ambiguous'
+    ? 'fe_hidden_snippets_ambiguous'
+    : 'fe_hidden_snippets_suspicious';
+
+  var cardTitle = snippetType === 'ambiguous' ? 'Possible Hidden Elements' : 'Hidden Elements';
   var cardBuilder = CardService.newCardBuilder()
     .setHeader(
       CardService.newCardHeader()
-        .setTitle('Hidden Elements')
+        .setTitle(cardTitle)
         .setSubtitle('Detected during last analysis')
     );
 
   var raw;
   try {
-    raw = PropertiesService.getUserProperties().getProperty('fe_hidden_snippets');
+    raw = PropertiesService.getUserProperties().getProperty(propKey);
   } catch (err) {
     raw = null;
   }
