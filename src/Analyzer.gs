@@ -645,52 +645,59 @@ function checkHtmlManipulation(htmlBody) {
   var SR_ONLY_STYLE_RE = /position\s*:\s*absolute/i;
   var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
   var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
-  var ARIA_HIDDEN_RE   = /aria-hidden\s*=\s*["']true["']/i;
-  var STYLE_ATTR_RE    = /style\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
-  var CLASS_ATTR_RE    = /class\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+
+  // HTML void elements — they can never contain text, so skip them even if
+  // they carry a hidden style (e.g. <br style="display:none">).
+  var VOID_ELEMENTS = {
+    area:1, base:1, br:1, col:1, embed:1, hr:1, img:1, input:1,
+    link:1, meta:1, param:1, source:1, track:1, wbr:1
+  };
 
   var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
   var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
   var hiddenSnippets   = [];  // collected for the "View Elements" detail card
 
-  var openTagRe = /<(\w+)(\s[^>]*)?>/gi;
-  var tagMatch;
+  // Tokenize the HTML once. _tokenizeHtml() scans character-by-character so
+  // that '>' inside quoted attribute values (e.g. data-x="a>b") is never
+  // mistaken for a tag-end marker. _findMatchingCloseIdx() then uses nesting
+  // depth counting so the correct outer </tag> is found even when same-name
+  // elements are nested inside the flagged element.
+  var tokens = _tokenizeHtml(htmlBody);
 
-  while ((tagMatch = openTagRe.exec(htmlBody)) !== null) {
-    var tagAttrs = tagMatch[2] || '';
+  for (var ti = 0; ti < tokens.length; ti++) {
+    var tok = tokens[ti];
+    if (tok.type !== 'open') continue;        // skip close / selfclose tokens
+    if (VOID_ELEMENTS[tok.name]) continue;    // void elements contain no text
 
     // Only examine tags that carry a hidden-text style
-    var styleAttrM = tagAttrs.match(STYLE_ATTR_RE);
-    if (!styleAttrM) continue;
-    var styleVal = styleAttrM[1] || styleAttrM[2] || '';
+    var attrs    = _parseTagAttrs(tok.attrsStr);
+    var styleVal = attrs['style'] || '';
     if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
-
-    var fullTag = tagMatch[0];
 
     // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
     if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
 
     // ── Signal 2: a11y class name (not aria-hidden="true") → accessibility ───
-    var classAttrM  = tagAttrs.match(CLASS_ATTR_RE);
-    var classVal    = classAttrM ? (classAttrM[1] || classAttrM[2] || '') : '';
-    var ariaHidden  = ARIA_HIDDEN_RE.test(fullTag);
+    var classVal   = attrs['class'] || '';
+    var ariaHidden = (attrs['aria-hidden'] || '').toLowerCase() === 'true';
 
     if (A11Y_CLASS_RE.test(classVal) && !ariaHidden) continue;
 
     // ── Signal 3 / Signal 4: classify by aria-hidden and word count ──────────
-    // Extract text content: find closing tag and strip all inner tags
-    var tagName    = tagMatch[1].toLowerCase();
-    var afterTag   = htmlBody.substring(tagMatch.index + fullTag.length);
-    var closeIdx   = afterTag.search(new RegExp('<\\/' + tagName + '\\s*>', 'i'));
-    var inner      = closeIdx > 0 ? afterTag.substring(0, closeIdx) : afterTag.substring(0, 300);
-    var innerText  = inner.replace(/<[^>]+>/g, ' ').trim();
-    var words      = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
+    // _findMatchingCloseIdx() counts nesting depth so that a hidden <div> that
+    // contains inner <div> elements still has its content extracted correctly.
+    var closePos  = _findMatchingCloseIdx(tokens, ti);
+    var innerHtml = closePos !== -1
+      ? htmlBody.substring(tok.endIndex + 1, tokens[closePos].index)
+      : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
+    var innerText = innerHtml.replace(/<[^>]+>/g, ' ').trim();
+    var words     = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
 
     if (ariaHidden || words.length > 10) {
       // Definitely suspicious: hidden from everyone, or too long to be an a11y label
       suspiciousHidden++;
       hiddenSnippets.push({
-        tag:   tagName,
+        tag:   tok.name,
         style: styleVal.substring(0, 300),
         cls:   classVal ? classVal.substring(0, 100) : '',
         aria:  ariaHidden,
@@ -701,7 +708,7 @@ function checkHtmlManipulation(htmlBody) {
       // Short hidden text with no a11y class — could be either; flag at LOW
       ambiguousHidden++;
       hiddenSnippets.push({
-        tag:   tagName,
+        tag:   tok.name,
         style: styleVal.substring(0, 300),
         cls:   classVal ? classVal.substring(0, 100) : '',
         aria:  ariaHidden,
@@ -938,4 +945,152 @@ function _registeredDomain(domain) {
 
   // Default: registered domain = second-from-last label + TLD
   return labels.slice(-2).join('.');
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HTML tokenizer helpers  (used by checkHtmlManipulation)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Tokenizes an HTML string into an array of tag tokens.
+ *
+ * Unlike a simple /<tag ...>/ regex, this function scans the source
+ * character-by-character so that a '>' appearing inside a quoted attribute
+ * value — e.g. data-value="a>b" — is never mistaken for the tag-end marker.
+ *
+ * Each token in the returned array has the shape:
+ *   { type: 'open'|'close'|'selfclose',
+ *     name: string,       // lower-cased tag name
+ *     attrsStr: string,   // raw text after the tag name (for _parseTagAttrs)
+ *     raw: string,        // the full tag text including < and >
+ *     index: number,      // byte offset of '<' in the source
+ *     endIndex: number }  // byte offset of '>' in the source
+ *
+ * Text nodes, HTML comments (<!-- -->), DOCTYPE declarations, and processing
+ * instructions are silently skipped — only element tags are returned.
+ */
+function _tokenizeHtml(html) {
+  var tokens = [];
+  var i      = 0;
+  var len    = html.length;
+
+  while (i < len) {
+    // Advance to the next '<'
+    var lt = html.indexOf('<', i);
+    if (lt === -1) break;
+
+    // ── Skip HTML comments: <!-- ... --> ──────────────────────────────────────
+    if (html.substr(lt, 4) === '<!--') {
+      var ce = html.indexOf('-->', lt + 4);
+      i = (ce !== -1) ? ce + 3 : len;
+      continue;
+    }
+
+    // ── Skip DOCTYPE / processing instructions / CDATA ────────────────────────
+    var ch1 = html.charAt(lt + 1);
+    if (ch1 === '!' || ch1 === '?') {
+      var ge = html.indexOf('>', lt + 1);
+      i = (ge !== -1) ? ge + 1 : len;
+      continue;
+    }
+
+    // ── Scan to the real tag-end '>', honouring quoted attribute values ────────
+    var j      = lt + 1;
+    var inQ    = '';   // current quote character, or '' when not inside a quote
+    var tagEnd = -1;
+
+    while (j < len) {
+      var ch = html.charAt(j);
+      if (inQ) {
+        if (ch === inQ) inQ = '';          // closing quote — leave quoted section
+      } else {
+        if      (ch === '"' || ch === "'") inQ = ch;   // enter quoted section
+        else if (ch === '>')               { tagEnd = j; break; }
+      }
+      j++;
+    }
+
+    if (tagEnd === -1) break;  // unclosed tag — malformed HTML, stop scanning
+
+    var raw     = html.substring(lt, tagEnd + 1);  // includes < and >
+    var content = raw.slice(1, -1);                 // strips < and >
+
+    var type, name, attrsStr;
+
+    if (content.charAt(0) === '/') {
+      // ── Closing tag: </tagname> ───────────────────────────────────────────
+      type     = 'close';
+      name     = ((content.slice(1).match(/^\s*(\w+)/) || [])[1] || '').toLowerCase();
+      attrsStr = '';
+    } else {
+      // ── Opening or self-closing tag ───────────────────────────────────────
+      // A trailing '/' before '>' marks an XHTML self-closing tag (<br/>).
+      var selfClose = content.charAt(content.length - 1) === '/';
+      var body      = selfClose ? content.slice(0, -1) : content;
+      var nmMatch   = body.match(/^\s*(\w+)/);
+      if (!nmMatch) { i = tagEnd + 1; continue; }  // not a real element (e.g. <![CDATA[)
+      name     = nmMatch[1].toLowerCase();
+      attrsStr = body.slice(nmMatch[0].length);     // everything after the tag name
+      type     = selfClose ? 'selfclose' : 'open';
+    }
+
+    if (name) {
+      tokens.push({ type: type, name: name, attrsStr: attrsStr,
+                    raw: raw, index: lt, endIndex: tagEnd });
+    }
+    i = tagEnd + 1;
+  }
+
+  return tokens;
+}
+
+/**
+ * Parses a tag's attribute string (the text that follows the tag name, before
+ * the closing '>' or '/>') into a lower-cased key → value plain object.
+ *
+ * Handles double-quoted, single-quoted, and unquoted attribute values.
+ * Attribute names containing hyphens (e.g. aria-hidden, data-value) are
+ * preserved in full and lower-cased.
+ *
+ * Example:
+ *   _parseTagAttrs(' class="foo" aria-hidden="true" style=\'display:none\'')
+ *   → { class: 'foo', 'aria-hidden': 'true', style: 'display:none' }
+ */
+function _parseTagAttrs(attrsStr) {
+  var attrs = {};
+  // Matches: optional-whitespace  attr-name  optional(= value)
+  // Value can be "double-quoted", 'single-quoted', or an unquoted token.
+  var re = /\s*([\w:.-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?/g;
+  var m;
+  while ((m = re.exec(attrsStr)) !== null) {
+    if (!m[1]) continue;
+    attrs[m[1].toLowerCase()] =
+      m[2] !== undefined ? m[2] :
+      m[3] !== undefined ? m[3] :
+      m[4] !== undefined ? m[4] : '';
+  }
+  return attrs;
+}
+
+/**
+ * Returns the index within `tokens` of the closing tag that correctly matches
+ * the opening tag at `tokens[openPos]`.
+ *
+ * Depth counting ensures correctness for nested same-name elements:
+ *
+ *   <div style="display:none">          ← openPos (depth starts at 1)
+ *     <div class="inner">text</div>     ← depth goes to 2 then back to 1
+ *   </div>                              ← depth reaches 0 → this index returned
+ *
+ * Returns -1 if no matching closing tag is found (e.g. malformed HTML).
+ */
+function _findMatchingCloseIdx(tokens, openPos) {
+  var name  = tokens[openPos].name;
+  var depth = 1;
+  for (var k = openPos + 1; k < tokens.length; k++) {
+    if (tokens[k].name !== name) continue;
+    if      (tokens[k].type === 'open')  { depth++; }
+    else if (tokens[k].type === 'close') { if (--depth === 0) return k; }
+  }
+  return -1;
 }
