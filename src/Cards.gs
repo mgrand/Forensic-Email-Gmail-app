@@ -48,12 +48,25 @@ function buildResultCard(result) {
       // Label: [Module] Category
       var moduleTag = ind.module ? '[' + ind.module + '] ' : '';
       var label = moduleTag + _formatCategory(ind.category);
-      indicatorsSection.addWidget(
-        CardService.newDecoratedText()
-          .setTopLabel(label)
-          .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
-          .setWrapText(true)
-      );
+
+      var widget = CardService.newDecoratedText()
+        .setTopLabel(label)
+        .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
+        .setWrapText(true);
+
+      // Hidden-text indicators get a "View Elements" button that pushes a
+      // detail card showing the tag name, style, class, and text content of
+      // each flagged element collected during analysis.
+      if (ind.module === 'HTML Manipulation' &&
+          (ind.category === 'Hidden Text' || ind.category === 'Possible Hidden Text')) {
+        widget.setButton(
+          CardService.newTextButton()
+            .setText('View Elements')
+            .setOnClickAction(CardService.newAction().setFunctionName('showHiddenElements'))
+        );
+      }
+
+      indicatorsSection.addWidget(widget);
     });
   }
 
@@ -135,6 +148,95 @@ function buildHomepageCard() {
         .setSubtitle('Rule-based email security')
     )
     .addSection(section);
+}
+
+// ---------------------------------------------------------------------------
+// showHiddenElements — detail card pushed by the "View Elements" button
+// ---------------------------------------------------------------------------
+
+/**
+ * Button action handler. Reads the hidden-element snippets stored during
+ * the most recent analysis and pushes a card that shows, for each element:
+ * its tag name, the full style attribute, the class attribute (if any),
+ * whether aria-hidden="true" was set, and its visible text content.
+ */
+function showHiddenElements(e) {
+  var cardBuilder = CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle('Hidden Elements')
+        .setSubtitle('Detected during last analysis')
+    );
+
+  var raw;
+  try {
+    raw = PropertiesService.getUserProperties().getProperty('fe_hidden_snippets');
+  } catch (err) {
+    raw = null;
+  }
+
+  var snippets = raw ? JSON.parse(raw) : [];
+
+  if (snippets.length === 0) {
+    cardBuilder.addSection(
+      CardService.newCardSection()
+        .addWidget(
+          CardService.newTextParagraph()
+            .setText('No element data available. Re-open the email to refresh the analysis.')
+        )
+    );
+  } else {
+    snippets.forEach(function(s, idx) {
+      var severityLabel = s.type === 'suspicious'
+        ? _formatSeverityBadge('medium')
+        : _formatSeverityBadge('low');
+
+      var section = CardService.newCardSection()
+        .setHeader('Element ' + (idx + 1) + ' \u00B7 <' + s.tag + '>  ' + severityLabel)
+        .setCollapsible(idx > 0)   // first element open, rest collapsed
+        .setNumUncollapsibleWidgets(0);
+
+      section.addWidget(
+        CardService.newDecoratedText()
+          .setTopLabel('style')
+          .setText(s.style || '(none)')
+          .setWrapText(true)
+      );
+
+      if (s.cls) {
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('class')
+            .setText(s.cls)
+            .setWrapText(true)
+        );
+      }
+
+      if (s.aria) {
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('aria-hidden')
+            .setText('<font color="#CC0000"><b>true</b></font>  \u2014 hidden from screen readers too')
+            .setWrapText(true)
+        );
+      }
+
+      section.addWidget(
+        CardService.newDecoratedText()
+          .setTopLabel('text content')
+          .setText(s.text ? s.text : '(empty)')
+          .setWrapText(true)
+      );
+
+      cardBuilder.addSection(section);
+    });
+  }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
 }
 
 // ---------------------------------------------------------------------------

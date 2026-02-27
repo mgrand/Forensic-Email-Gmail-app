@@ -651,6 +651,7 @@ function checkHtmlManipulation(htmlBody) {
 
   var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
   var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
+  var hiddenSnippets   = [];  // collected for the "View Elements" detail card
 
   var openTagRe = /<(\w+)(\s[^>]*)?>/gi;
   var tagMatch;
@@ -688,11 +689,36 @@ function checkHtmlManipulation(htmlBody) {
     if (ariaHidden || words.length > 10) {
       // Definitely suspicious: hidden from everyone, or too long to be an a11y label
       suspiciousHidden++;
+      hiddenSnippets.push({
+        tag:   tagName,
+        style: styleVal.substring(0, 300),
+        cls:   classVal ? classVal.substring(0, 100) : '',
+        aria:  ariaHidden,
+        text:  innerText.substring(0, 250),
+        type:  'suspicious'
+      });
     } else if (words.length > 0) {
       // Short hidden text with no a11y class — could be either; flag at LOW
       ambiguousHidden++;
+      hiddenSnippets.push({
+        tag:   tagName,
+        style: styleVal.substring(0, 300),
+        cls:   classVal ? classVal.substring(0, 100) : '',
+        aria:  ariaHidden,
+        text:  innerText.substring(0, 250),
+        type:  'ambiguous'
+      });
     }
     // words.length === 0 → empty element or purely nested markup; skip
+  }
+
+  // Persist snippets so the "View Elements" button can display them later.
+  // Stored per-user; overwritten on every analysis.
+  try {
+    PropertiesService.getUserProperties()
+      .setProperty('fe_hidden_snippets', JSON.stringify(hiddenSnippets));
+  } catch (err) {
+    // Non-fatal — the detail card will show a "no data" message if read fails
   }
 
   if (suspiciousHidden > 0) {
