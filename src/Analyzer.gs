@@ -621,15 +621,96 @@ function checkHtmlManipulation(htmlBody) {
   var indicators = [];
   if (!htmlBody) return indicators;
 
-  // 1. Hidden text — white-on-white, font-size:0, display:none, visibility:hidden
-  var hiddenTextPattern = /style\s*=\s*["'][^"']*(?:color\s*:\s*(?:#fff(?:fff)?|white|rgba?\([^)]*,\s*0\))|font-size\s*:\s*0\s*(?:px|pt|em)?|display\s*:\s*none|visibility\s*:\s*hidden)[^"']*["']/gi;
-  var hiddenMatches = htmlBody.match(hiddenTextPattern);
-  if (hiddenMatches && hiddenMatches.length > 0) {
+  // 1. Hidden text — accessibility-aware detection
+  //
+  // Three signals separate malicious hidden text from legitimate screen-reader
+  // accessibility patterns:
+  //
+  //  Signal 1 (skip — accessibility): style contains the sr-only combination:
+  //    position:absolute  +  (clip:rect | clip-path:inset | width:1px)
+  //    No phishing email needs this specific combination.
+  //
+  //  Signal 2 (skip — accessibility): element has a well-known a11y class name
+  //    (.sr-only, .visually-hidden, .screen-reader-text, etc.) AND does NOT
+  //    carry aria-hidden="true" (which would hide it from screen readers too,
+  //    making it accessibility-defeating rather than accessibility-providing).
+  //
+  //  Signal 3 (severity): word count of the element's text content.
+  //    aria-hidden="true" on a visually-hidden element → MEDIUM (hidden from all)
+  //    word count > 10 → MEDIUM (too long to be a button label or skip link)
+  //    word count 1–10, no a11y class → LOW  (short, ambiguous; note but don't alarm)
+  //    word count 0 (empty / nested-only) → skip (nothing to inject)
+
+  var HIDDEN_STYLE_RE  = /(?:color\s*:\s*(?:#fff(?:fff)?|white|rgba?\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
+  var SR_ONLY_STYLE_RE = /position\s*:\s*absolute/i;
+  var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
+  var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
+  var ARIA_HIDDEN_RE   = /aria-hidden\s*=\s*["']true["']/i;
+  var STYLE_ATTR_RE    = /style\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+  var CLASS_ATTR_RE    = /class\s*=\s*(?:"([^"]*)"|'([^']*)')/i;
+
+  var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
+  var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
+
+  var openTagRe = /<(\w+)(\s[^>]*)?>/gi;
+  var tagMatch;
+
+  while ((tagMatch = openTagRe.exec(htmlBody)) !== null) {
+    var tagAttrs = tagMatch[2] || '';
+
+    // Only examine tags that carry a hidden-text style
+    var styleAttrM = tagAttrs.match(STYLE_ATTR_RE);
+    if (!styleAttrM) continue;
+    var styleVal = styleAttrM[1] || styleAttrM[2] || '';
+    if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
+
+    var fullTag = tagMatch[0];
+
+    // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
+    if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
+
+    // ── Signal 2: a11y class name (not aria-hidden="true") → accessibility ───
+    var classAttrM  = tagAttrs.match(CLASS_ATTR_RE);
+    var classVal    = classAttrM ? (classAttrM[1] || classAttrM[2] || '') : '';
+    var ariaHidden  = ARIA_HIDDEN_RE.test(fullTag);
+
+    if (A11Y_CLASS_RE.test(classVal) && !ariaHidden) continue;
+
+    // ── Signal 3 / Signal 4: classify by aria-hidden and word count ──────────
+    // Extract text content: find closing tag and strip all inner tags
+    var tagName    = tagMatch[1].toLowerCase();
+    var afterTag   = htmlBody.substring(tagMatch.index + fullTag.length);
+    var closeIdx   = afterTag.search(new RegExp('<\\/' + tagName + '\\s*>', 'i'));
+    var inner      = closeIdx > 0 ? afterTag.substring(0, closeIdx) : afterTag.substring(0, 300);
+    var innerText  = inner.replace(/<[^>]+>/g, ' ').trim();
+    var words      = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
+
+    if (ariaHidden || words.length > 10) {
+      // Definitely suspicious: hidden from everyone, or too long to be an a11y label
+      suspiciousHidden++;
+    } else if (words.length > 0) {
+      // Short hidden text with no a11y class — could be either; flag at LOW
+      ambiguousHidden++;
+    }
+    // words.length === 0 → empty element or purely nested markup; skip
+  }
+
+  if (suspiciousHidden > 0) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'medium',
       category: 'Hidden Text',
-      description: hiddenMatches.length + ' element(s) found with hidden-text styles (white text, zero font size, or display:none). ' +
-                   'This technique is used to include content invisible to readers but readable by spam filters.'
+      description: suspiciousHidden + ' hidden element(s) found whose style and content are inconsistent with ' +
+                   'standard accessibility patterns (sr-only). This technique is typically used to inject ' +
+                   'invisible content to manipulate spam filters.'
+    });
+  }
+  if (ambiguousHidden > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'low',
+      category: 'Possible Hidden Text',
+      description: ambiguousHidden + ' short hidden element(s) found that may be accessibility labels ' +
+                   '(e.g. screen-reader button descriptions) or minor invisible content. ' +
+                   'No recognised accessibility class was present.'
     });
   }
 
