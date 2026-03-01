@@ -56,7 +56,7 @@ tests/               Jest test runner and supporting libraries
 | `onHomepage(e)` | Gmail homepage trigger | Fires when the add-on panel is opened outside an email context |
 | `onSettings(e)` | Universal action | Always accessible from ⋮ menu; pushes the settings card |
 
-`homepageTrigger` is registered under `addOns.gmail` (not `addOns.common`) so that Gmail maintains independent card stacks for contextual and homepage cards. Using `addOns.common` causes the contextual result card to be pushed on top of the homepage card, which adds a back-navigation arrow.
+`homepageTrigger` is registered under `addOns.common` (not `addOns.gmail`) so that Gmail uses a **single** navigation stack for both the homepage card and the contextual result card. Using `addOns.gmail` causes Gmail to manage the two card types as independent stacks and injects system Cancel/View stack-switching buttons on the homepage card that cannot be removed or styled through the Card API.
 
 ### Data flow
 

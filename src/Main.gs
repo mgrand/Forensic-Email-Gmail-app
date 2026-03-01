@@ -1,19 +1,17 @@
 // Main.gs — Trigger entry points for the Forensic Email Workspace Add-on.
 //
 // Trigger functions referenced in appsscript.json:
-//   onGmailMessage  — contextual trigger (gmail), fires when user opens an email;
-//                     runs analysis immediately and returns the result card
-//   onHomepage      — gmail-specific homepage trigger, fires when the add-on
-//                     panel is opened outside of an email context
-//   onSettings      — universal action, opens the settings card
-//   onViewAnalysis  — button action on the homepage card's "View Analysis" button;
-//                     pops the homepage card so Gmail re-activates the contextual
-//                     result card (the email is still open)
+//   onGmailMessage — contextual trigger (gmail), fires when user opens an email;
+//                    runs analysis immediately and returns the result card
+//   onHomepage     — common homepage trigger, fires when the add-on panel is
+//                    opened outside of an email context
+//   onSettings     — universal action, opens the settings card
 //
-// homepageTrigger is defined under addOns.gmail (not addOns.common) so that
-// Gmail can manage homepage and contextual card stacks independently.  If they
-// share a stack the contextual result card is pushed on top of the homepage
-// card, which creates a back arrow; keeping them gmail-scoped avoids this.
+// homepageTrigger is registered under addOns.common (not addOns.gmail) so that
+// Gmail uses a single navigation stack for both the homepage card and the
+// contextual result card.  With addOns.gmail the two card types use independent
+// stacks and Gmail injects Cancel/View stack-switching buttons on the homepage
+// card that cannot be removed or styled through the Card API.
 
 /**
  * Gmail contextual trigger — called whenever the user opens an email.
@@ -77,19 +75,6 @@ function onSettings(e) {
     .setNavigation(
       CardService.newNavigation().pushCard(buildSettingsCard().build())
     )
-    .build();
-}
-
-/**
- * Button action for the homepage card's "View Analysis" fixed footer button.
- * Pops the homepage card from the navigation stack; Gmail then re-activates
- * the contextual result card because the email is still open.
- *
- * @returns {Object} ActionResponse
- */
-function onViewAnalysis() {
-  return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().popCard())
     .build();
 }
 
