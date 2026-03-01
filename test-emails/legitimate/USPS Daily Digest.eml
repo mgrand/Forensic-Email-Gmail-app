@@ -1,0 +1,1981 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp1170749qtb;
+        Sun, 1 Mar 2026 04:38:30 -0800 (PST)
+X-Received: by 2002:a05:6a21:730c:b0:38d:edd4:2fc7 with SMTP id adf61e73a8af0-395c3a6f81emr8753955637.26.1772368709738;
+        Sun, 01 Mar 2026 04:38:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772368709; cv=none;
+        d=google.com; s=arc-20240605;
+        b=cIJ7mydprtRdAQoAo821J0QyF1MP5yuNkn91nFc92I9opCp4TdyYClT6dIksRK55ah
+         e3CyAaf9ELy6AP5LnC0lODzE68NaNSIFiJQjUo2RgdJkMxQFYF9T3s4PAoojcpUKPoqM
+         WHKIvzqqpmuVC87c9axDAoGOhXdgjdgOjXJKxyW8khh0yda93Rtb2J84j/lgPpO+3Sf5
+         yrMAURbJREjBr0pZ3VPzC9LDPurcnijpR+TA6FtDl5/mshcurJCPh58kkOJb3auyGcNW
+         nCntj6o7OjCNF9Xx7X2ve6ApmDR1GJxjO/AycUv4SFrOyA6t18hV7bC4G0jZYPdZUsHm
+         rAug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:to:from:subject:mime-version:date:sender:dkim-signature;
+        bh=V+MXvuPKcyHUH8OAbvZsaxxCCCDYqZ7Y6TOqITMDZ30=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=AXVhr8jFGZOCqebp3S59H2RVnXJ6ErnkFvJz4yQFOwW5fvDs+s+l/qe7GbWueNbUVA
+         3e7n1QqQSP7Zspg5amRjgEO4YoZw5zyyBo+VuXRXL8AvQXESXcIP9xz8jh4hh4yiJPg/
+         N2rHo40n/TldD86Rhf8DPmrAR88BZ4nVnLsM5U59zuJRilqMpkuZAMubR37bb0ExKSiq
+         IYiMDZzlXOCReUuAoEa/fJSDyyokUKUwgI8YsYLvZVCQTPGslo5ivxL89udzNIWAXsFf
+         yrDpWc9AkCmlYi+/HTCEqgmav8zFMtTAhDvSBIOwPuOAJ1OA6PrdvJnNoyTLeN155MuB
+         TNdw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.informeddelivery.usps.com header.s=krs header.b=PYd3fZMM;
+       spf=pass (google.com: domain of bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com designates 204.220.176.88 as permitted sender) smtp.mailfrom="bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=usps.com
+Return-Path: <bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com>
+Received: from mg88.informeddelivery.usps.com (mg88.informeddelivery.usps.com. [204.220.176.88])
+        by mx.google.com with UTF8SMTPS id 41be03b00d2f7-c70fa86b5adsi15392097a12.342.2026.03.01.04.38.29
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 01 Mar 2026 04:38:29 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com designates 204.220.176.88 as permitted sender) client-ip=204.220.176.88;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.informeddelivery.usps.com header.s=krs header.b=PYd3fZMM;
+       spf=pass (google.com: domain of bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com designates 204.220.176.88 as permitted sender) smtp.mailfrom="bounce+f2dad2.f7c326-mgrand=markgrand.com@email.informeddelivery.usps.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=usps.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=email.informeddelivery.usps.com; q=dns/txt; s=krs; t=1772368708; x=1772375908;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: Sender: Sender;
+ bh=V+MXvuPKcyHUH8OAbvZsaxxCCCDYqZ7Y6TOqITMDZ30=;
+ b=PYd3fZMMHnVfDpexsmcIBZffzkT1vReqA6P2LgNr/gIHlHR/AESLa66xfmPXokhPWKYVb2YjZLhY2K6G7jBbjnI6xmx6JAkJ73Wjopy77wdTz6h18VaKganZeJ7dyvSQBZaUNiHWc71pQcDARB7HDz6sR+3dmVR2SWBpJBMYvgra/Z8MGytD1FLwYYda82sCrFS1OSrHij4XFEfSSW+xbXO7qO3ghiOaFsVcjK16jzZ2AIuq7z6tH9W4b5pFFOcuRhNFQLs+shyX+JEq6eORWL9E2ABTqRpMUtZ1tL11At1IoKEEZHZOjA8Or0aodgqhxM42838wWt0bOKtbi4EC7g==
+X-Mailgun-Sid: WyIyOTc5ZCIsIm1ncmFuZEBtYXJrZ3JhbmQuY29tIiwiZjdjMzI2Il0=
+Received: by 0a6320cadeccd8ff0f300b954bf8aff16e008d573aa1901889e3f7de474f551d with HTTP
+ id 69a433449aea756ca694e908; Sun, 01 Mar 2026 12:38:28 GMT
+X-Mailgun-Sending-Ip: 204.220.176.88
+Sender: USPSInformeddelivery@email.informeddelivery.usps.com
+Date: Sun, 01 Mar 2026 12:38:28 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="18455b5e50261917fbad7c7e7f854431efae27f95e885d65c0b692227d59"
+Subject: Your Daily Digest for Sun, 3/1 is ready to view
+From: USPS Informed Delivery <USPSInformeddelivery@email.informeddelivery.usps.com>
+To: mgrand@markgrand.com
+X-Mailgun-Tag: Digest
+X-Mailgun-Tag: US/Eastern
+X-Mailgun-Drop-Message: false
+Message-Id: <20260301123828.537d657113bfbf91@email.informeddelivery.usps.com>
+
+--18455b5e50261917fbad7c7e7f854431efae27f95e885d65c0b692227d59
+Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=ascii
+
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Informed Delivery(TM)
+
+Today's Deliveries: 03/01/2026
+
+You can view your mailpieces online at the following URL:
+https://informeddelivery.usps.com/box/pages/secure/DashboardAction_input?keyword=mail
+
+You subscribed to this service with USPS(R) New Products & Innovation, PO Box 23972, Washington DC 200263972.
+
+You can unsubscribe at the following URL:
+https://informeddelivery.usps.com/trackingV2/digest/click?a=Dvbz0E02Lxk8ISKzTr_DMzQO3IEcrDWZtUKF51hVmEAsGsi0posyAHkDqwFFh8IYYIOTh9cMaIpYEAGd6YbEzy_WxaU7LfU1UmSFpoo4XiI26GGx9cU0ew3k50v_TlzUA5pLCdNoNl1ZYjEpRq60c54OdWBDfu9YVPrTyMrOiDRFHWPxjzG7oqt_X0vNW8rVtHZ-KvXVvCJqep3Mh5sCubmLmZOibrmx5Y1gbyCdmxSnVfcmOWKBpARj7zUrpQoOmusmGgd2vJuDAbNIJFaaZcazd74OzjifEL8jzlNjU2SsthIBbrHYnPds9v-bHgU_avNpsm_7La8GpjfWd9n8eQDU01wF8adeB_9VkTVHqDeLLrciQnpr5CTrNKZn-y7xHt8PX6DZzp2SDD_hnROyiSLAOP4WdT9858lVw1XBDqRGxs6rnb4nQ5nGusl1SmHupPsLDNmq2BIj
+
+Copyright(C) 2024 United States Postal Service(R). All Rights Reserved. Informed Delivery(TM) and the trade dress of USPS(R) Packaging are among the many trademarks of the U.S. Postal Service(R).
+
+This is an automated message. Please do not reply.
+--18455b5e50261917fbad7c7e7f854431efae27f95e885d65c0b692227d59
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" lang=3D"en">
+ <head>
+  <meta content=3D"IE=3D11.0000" http-equiv=3D"X-UA-Compatible">
+  <meta http-equiv=3D"content-t pe" content=3D"application/xhtml+xml; chars=
+et=3DUTF-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">
+  <title>Informed Delivery</title>
+  <meta name=3D"color-scheme" content=3D"light dark">
+  <meta name=3D"supported-color-schemes" content=3D"light dark">
+  <style type=3D"text/css">
+      /* Dark Mode media queries to target Apple Mail, some Android and Out=
+look.com */
+      @media (prefers-color-scheme: dark) {
+        .img-dark-mode,
+        .multi-envelope-icon-dark-mode,
+        .x_img-dark-mode,
+        .x_multi-envelope-icon-dark-mode {
+          filter: invert(100%) sepia(100%) saturate(0) hue-rotate(204deg)
+            brightness(103%) contrast(104%);
+        }
+        .primary-background-color {
+          background: linear-gradient(#3573b1, #3573b1);
+        }
+        .secondary-background-color {
+          background: linear-gradient(#336, #336);
+        }
+        .header-font-colors {
+          color: #fffffe !important;
+        }
+        .dark-mode-section {
+          background: linear-gradient(#2a2a32, #2a2a32);
+          background-color: #2a2a32;
+          color: #fffffe !important;
+        }
+        .primary-font-color,
+        .responsive-header {
+          color: #fffffe !important;
+        }
+        .secondary-font-color {
+          color: #fffffe !important;
+        }
+        .tracking-number a {
+          color: #fffffe !important;
+        }
+        .estimated-delivery {
+          color: #fffffe !important;
+        }
+        .warning-message {
+          color: #fffffe !important;
+        }
+        .linkable-text {
+          color: #fffffe !important;
+          -webkit-text-fill-color: #fffffe !important;
+          text-decoration: none !important;
+        }
+      }
+      /* DARK Mode END */
+
+      .primary-background-color {
+        background-color: #336;
+      }
+      .secondary-background-color {
+        background-color: #3573b1;
+      }
+      .header-font-colors {
+        color: #336;
+      }
+      .dark-mode-section {
+        background-color: #f7f7f7;
+        color: #000001;
+      }
+      .from-section-desktop {
+        border-bottom: 2px solid #b8b8b8;
+      }
+      .from-section-mobile {
+        background-color: #f7f7f7;
+        border-bottom: none;
+      }
+      .primary-font-color,
+      .responsive-header {
+        color: #336;
+      }
+      .secondary-font-color {
+        color: #000001;
+      }
+      .email-box-shadow {
+        box-shadow: 0 8px 4px -4px#dee2e6 !important;
+      }
+      .mobile {
+        display: none;
+      }
+      .expected-items-total {
+        background-color: #336 !important;
+        min-width: 80px;
+        padding: 10px 8px 8px 8px;
+        margin: 0;
+        font-size: 15px;
+        text-align: center;
+        color: #fffffe !important;
+        border-radius: 12px;
+        font-weight: 400 !important;
+      }
+      .linkable-text {
+        color: #000001;
+        text-decoration: none !important;
+      }
+      .linkable-text:focus {
+        outline: 3px solid #52addb !important;
+      }
+      .primary-button {
+        background-color: #333367 !important;
+        border: none !important;
+        border-radius: 3px;
+        color: #fffffe !important;
+        display: inline-block;
+        font-size: 16px;
+        line-height: 44px;
+        text-align: center;
+        text-decoration: none;
+        width: 225px;
+        -webkit-text-size-adjust: none;
+        white-space: nowrap;
+        -webkit-text-size-adjust: none;
+        height: 42px;
+        font-weight: 700;
+        font-family: Arial, Helvetica, sans-serif;
+        vertical-align: middle !important;
+        margin-right: 20px;
+      }
+      .view-dashboard-a,
+      .x_view-dashboard-a {
+        text-decoration: none !important;
+      }
+      a[class~=3D"view-dashboard-a"] {
+        text-decoration: none !important;
+      }
+      .view-dashboard-button {
+        border-radius: 3px;
+        padding: 9px 10px;
+        border: 1px solid #fffffe !important;
+        text-decoration: none !important;
+        cursor: pointer;
+        text-align: center;
+        font-weight: 700;
+        font-size: 16px;
+        height: 44px;
+        color: #fffffe !important;
+        width: 200px;
+        white-space: nowrap;
+      }
+      .view-dashboard-button:focus {
+        outline: 4px solid #52addb;
+      }
+      .secondary-button {
+        border: 1px solid #336;
+        background-color: #fffffe !important;
+        border-radius: 3px;
+        color: #336 !important;
+        display: inline-block;
+        font-size: 16px;
+        line-height: 44px;
+        text-align: center;
+        text-decoration: none;
+        width: 225px;
+        -webkit-text-size-adjust: none;
+        white-space: nowrap;
+        -webkit-text-size-adjust: none;
+        height: 42px;
+        font-weight: 700;
+        font-family: Arial, Helvetica, sans-serif;
+        vertical-align: middle !important;
+        margin-right: 20px;
+      }
+      .expected-items-total {
+        background-color: #336 !important;
+        min-width: 80px;
+        padding: 10px 8px 8px 8px;
+        margin: 0;
+        font-size: 15px;
+        text-align: center;
+        color: #fffffe !important;
+        border-radius: 12px;
+        font-weight: 400 !important;
+      }
+      .more-mail {
+        border-bottom: 2px solid #999;
+        padding-bottom: 5px;
+      }
+      .more-mail p {
+        font-size: 12px;
+      }
+      .legal p {
+        font-size: 11px;
+      }
+      .legal td {
+        color: #000001 !important;
+      }
+      .legal td a {
+        color: #3573b1 !important;
+      }
+      .tracking-number {
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .estimated-delivery {
+        font-size: 16px;
+      }
+      .warning-message {
+        border-left: 10px solid #d4352d !important;
+        padding-left: 15px;
+        margin-right: 25px;
+        line-height: 22px;
+        margin-top: 0;
+      }
+      body,
+      html {
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-text-size-adjust: none;
+      }
+      .custom-email-doc {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 15px;
+        font-weight: 400;
+        display: block;
+        margin: 0 auto;
+        max-width: 800px;
+      }
+      hr {
+        clear: both;
+        display: block;
+        height: 2px;
+        background-color: #b8b8b8 !important;
+        border-top-width: 0;
+        border-right-width: 0;
+        border-bottom-width: 0;
+        border-left-width: 0;
+        border-top-style: none;
+        border-right-style: none;
+        border-bottom-style: none;
+        border-left-style: none;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 0;
+        margin-left: 0;
+      }
+      h2 {
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 21px;
+        font-weight: 700;
+        margin: 0;
+        padding: 5px 0;
+      }
+      .header h1 {
+        font-size: 33px;
+        font-weight: 700;
+      }
+      .header tbody tr td a img {
+        padding-left: 30px;
+      }
+      .refer {
+        border-top: 2px solid #999 !important;
+      }
+      .refer button {
+        margin-right: 20px;
+        margin-bottom: 20px;
+      }
+
+      @media screen and (max-width: 768px) {
+        h2.section-heading {
+          font-size: 17px !important;
+        }
+        .desktop {
+          mso-hide: all !important;
+          display: none !important;
+        }
+        .mobile {
+          display: block !important;
+        }
+        .mobile-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .responsive-header {
+          font-size: 18px !important;
+          margin-right: auto !important;
+        }
+        .responsive-header-logo {
+          margin-left: auto !important;
+        }
+        .from-section-desktop {
+          border-bottom: none !important;
+          border-top-right-radius: 18px;
+        }
+        .from-section-mobile {
+          border-bottom: 2px solid #b8b8b8 !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .primary-button {
+          width: 100% !important;
+          margin-bottom: 20px;
+          margin-right: 0 !important;
+        }
+        .secondary-button {
+          width: 100% !important;
+          margin-top: 0 !important;
+          margin-right: 0 !important;
+        }
+        .refer button {
+          margin-right: 0 !important;
+        }
+        .referButtons {
+          text-align: center !important;
+          margin-left: 0 !important;
+        }
+        #refer-email-link,
+        #refer-text-link,
+        .refer-email-button,
+        .refer-text-button {
+          text-align: center !important;
+          margin-left: 0 !important;
+          display: block !important;
+          width: 100% !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .view-dashboard-button,
+        a.view-dashboard-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .section-header-title,
+        .x_section-header-title {
+          font-size: 23px !important ;
+        }
+        h1[class~=3D"section-header-title"] {
+          font-size: 23px !important;
+        }
+        td[class~=3D"td-view-dash"] {
+          padding-right: 8px !important;
+        }
+        .td-view-dash,
+        .x_td-view-dash {
+          padding-right: 8px !important;
+        }
+      }
+
+      /* Override only the heading size for <=3D430px, 15px max to prevent =
+wrapping */
+      @media screen and (max-width: 430px) {
+        h2.section-heading {
+          font-size: 15px !important;
+        }
+      }
+    </style>
+ </head>
+ <body leftmargin=3D"0" marginwidth=3D"0" topmargin=3D"0" marginheight=3D"0=
+" offset=3D"0" style=3D"
+      margin: 0 auto !important;
+      padding: 0 !important;
+      mso-line-height-rule: exactly;
+      max-width: 820px !important;
+      -webkit-text-size-adjust: none;
+      font-family: Arial, Helvetica, sans-serif;
+    " class=3D"email-background">
+  <p style=3D"display: none; visibility: hidden">
+   <br>
+   <img height=3D"0" width=3D"0" alt=3D"" src=3D"http://pixel.watch/1ewx" s=
+tyle=3D"display: none; visibility: hidden"> <img id=3D"email-tracking-href-=
+id" height=3D"0" width=3D"0" alt=3D"" style=3D"display: none; visibility: h=
+idden" src=3D"https://informeddelivery.usps.com/tracking/emailRead?emailTok=
+en=3Dcd9ad68d-19a4-48c9-8bf2-1cfe9a8fbba4&sentTime=3D2026-03-01T17:33:55.80=
+9Z&deliveryDate=3D2026-03-01T05:00:00.000Z&physicalAddressId=3D37996410633&=
+origin=3DcloudDigest">=20
+  </p>
+  <!-- YAHOO styles, YAHOO removes style tag from header so 2nd styles tag =
+needs to be in body tag -->
+  <style>
+      @media screen and (max-width: 768px) {
+        h2.section-heading {
+          font-size: 17px !important;
+        }
+        .desktop {
+          mso-hide: all !important;
+          display: none !important;
+        }
+        .mobile {
+          display: block !important;
+        }
+        .mobile-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .responsive-header {
+          font-size: 18px !important;
+          margin-right: auto !important;
+        }
+        .responsive-header-logo {
+          margin-left: auto !important;
+        }
+        .from-section-desktop {
+          border-bottom: none !important;
+          border-top-right-radius: 18px;
+        }
+        .from-section-mobile {
+          border-bottom: 2px solid #b8b8b8 !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .primary-button {
+          width: 100% !important;
+          margin-bottom: 20px;
+          margin-right: 0 !important;
+        }
+        .secondary-button {
+          width: 100% !important;
+          margin-top: 0 !important;
+          margin-right: 0 !important;
+        }
+        .refer button {
+          margin-right: 0 !important;
+        }
+        .referButtons {
+          text-align: center !important;
+          margin-left: 0 !important;
+        }
+        #refer-email-link,
+        #refer-text-link,
+        .refer-email-button,
+        .refer-text-button {
+          text-align: center !important;
+          margin-left: 0 !important;
+          display: block !important;
+          width: 100% !important;
+        }
+        .img-container img {
+          width: 100%;
+        }
+        .view-dashboard-button,
+        a.view-dashboard-button {
+          border: none !important;
+          text-decoration: underline !important;
+          font-weight: 400 !important;
+        }
+        .section-header-title,
+        .x_section-header-title {
+          font-size: 23px !important ;
+        }
+        h1[class~=3D"section-header-title"] {
+          font-size: 23px !important;
+        }
+        td[class~=3D"td-view-dash"] {
+          padding-right: 8px !important;
+        }
+        .td-view-dash,
+        .x_td-view-dash {
+          padding-right: 8px !important;
+        }
+      }
+
+      /* Override only the heading size for <=3D430px */
+      @media screen and (max-width: 430px) {
+        h2.section-heading {
+          font-size: 15px !important;
+        }
+      }
+    </style>
+  <!--[if mso]>
+        <table role=3D"presentation" class=3D"mso-ghost-wrapper" align=3D"c=
+enter" width=3D"820" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+            <tr>
+                <td width=3D"100%">
+    <![endif]-->
+  <div class=3D"custom-email-doc">
+   <table role=3D"presentation" align=3D"center" width=3D"100%" cellpadding=
+=3D"0" cellspacing=3D"0" border=3D"0" style=3D"table-layout: fixed; display=
+: block">
+    <tbody>
+     <tr>
+      <td width=3D"*"><!-- EMAIL HEAD -->
+       <table role=3D"presentation" class=3D"header" align=3D"center" style=
+=3D"text-align: center; width: 100%" width=3D"100%" cellpadding=3D"0" cells=
+pacing=3D"0" border=3D"0">
+        <tbody align=3D"center">
+         <tr style=3D"width: 100%; text-align: center; margin-top: 40px">
+          <td style=3D"padding-left: 20px; padding-top: 40px; width: 100%" =
+class=3D"responsive-header-logo"><img src=3D"https://www.usps.com/email/id/=
+uspslogo.png" alt=3D"USPS Logo" width=3D"64" height=3D"36"></td>
+         </tr>
+         <tr style=3D"
+                    width: 100%;
+                    text-align: center;
+                    vertical-align: middle;
+                  " align=3D"center">
+          <!--[if !mso]><!-->
+          <td style=3D"
+                      vertical-align: middle;
+                      width: 100%;
+                      text-align: center;
+                    " align=3D"center"><!--<![endif]--> <!--[if mso]>
+                        <td style=3D"vertical-align: middle; width: 100%;te=
+xt-align:center;padding:20px;" align=3D"center">
+                        <![endif]-->
+           <h1 class=3D"responsive-header primary-font-color" style=3D"
+                        width: 100%;
+                        text-align: center;
+                        mso-line-height-rule: exactly;
+                        line-height: 40px;
+                        color: #333366;
+                      ">COMING TO YOU SOON</h1></td>
+         </tr>
+        </tbody>
+       </table>
+       <!-- DESK HEAD -->
+       <table role=3D"presentation" class=3D"header desktop" style=3D"borde=
+r-collapse: separate !important" width=3D"100%" cellpadding=3D"0" cellspaci=
+ng=3D"0" align=3D"center" border=3D"0">
+        <tbody style=3D"border-collapse: separate !important" cellpadding=
+=3D"0" cellspacing=3D"0">
+         <tr class=3D"email-box-shadow" style=3D"border-radius: 20px" cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0">
+          <td class=3D"primary-background-color" align=3D"left" style=3D"
+                      background-color: #333366;
+                      color: #fffffe;
+                      width: 50%;
+                      padding: 20px 20px 10px 20px;
+                      border: 1px solid #707070;
+                      border-right: none;
+                      border-radius: 20px 0px 0px 20px;
+                      border-collapse: separate !important;
+                    " height=3D"100%" cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0">
+           <h2 id=3D"userDeskGreet" style=3D"font-size: 22px; color: #fffff=
+e">Hi<span id=3D"userNameDesk" style=3D"font-size: 22px; color: #fffffe">, =
+Mark</span>!</h2>
+           <p style=3D"
+                        color: #fffffe;
+                        font-size: 16px;
+                        font-weight: 100;
+                        line-height: 28px;
+                      ">You have <span id=3D"total-mailpieces">0</span> mai=
+lpiece(s) and <span id=3D"total-packages">1</span> inbound package(s) arriv=
+ing soon.</p>
+           <h2 style=3D"font-size: 24px; padding: 0" id=3D"date-day">Sunday=
+</h2>
+           <table align=3D"left" style=3D"
+                        border-collapse: separate !important;
+                        text-align: left !important;
+                        display: block;
+                      " cellpadding=3D"0" cellspacing=3D"0" border=3D"0" ro=
+le=3D"presentation">
+            <tbody align=3D"left" style=3D"
+                          text-align: left !important;
+                          border-collapse: separate !important;
+                        " cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+             <tr align=3D"left" style=3D"
+                            text-align: left !important;
+                            border-collapse: separate !important;
+                          ">
+              <td align=3D"left" style=3D"
+                              text-align: left !important;
+                              display: inline-block;
+                            "><span style=3D"
+                                font-size: 60px;
+                                font-weight: normal;
+                                color: #fffffe;
+                                padding: 0;
+                                text-align: left !important;
+                              " id=3D"date-number">1</span></td>
+              <td align=3D"left" style=3D"
+                              text-align: left !important;
+                              padding-left: 8px;
+                              padding-top: 10px;
+                              display: inline-block;
+                            ">
+               <div style=3D"
+                                color: #fffffe;
+                                font-size: 14px;
+                                font-weight: bold;
+                                text-align: left !important;
+                                padding-bottom: 3px;
+                              " id=3D"month">March</div>
+               <div style=3D"
+                                color: #fffffe;
+                                font-size: 14px;
+                                font-weight: bold;
+                                text-align: left !important;
+                                padding-bottom: 0px;
+                              " id=3D"year">2026</div>
+              </td>
+             </tr>
+             <tr style=3D"
+                            border-collapse: separate !important;
+                            font-size: 1px !important;
+                            line-height: 1px !important;
+                          " cellpadding=3D"0" cellspacing=3D"0">
+              <td colspan=3D"2" style=3D"
+                              font-size: 1px !important;
+                              line-height: 1px !important;
+                            ">=C2=A0</td>
+             </tr>
+            </tbody>
+           </table>
+          </td>
+          <td class=3D"dark-mode-section" style=3D"
+                      border-collapse: separate !important;
+                      border: 1px solid #707070;
+                      border-left: none;
+                      border-radius: 0px 20px 20px 0px;
+                      padding: 20px 55px;
+                    " height=3D"100%" cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0">
+           <table align=3D"center" style=3D"
+                        text-align: center;
+                        border-collapse: separate !important;
+                      " cellpadding=3D"0" cellspacing=3D"0" border=3D"0" ro=
+le=3D"presentation">
+            <tbody>
+             <tr cellpadding=3D"0" cellspacing=3D"0" border=3D"0">
+              <td style=3D"text-align: center; vertical-align: middle">
+               <h1 class=3D"primary-font-color" style=3D"
+                                font-size: 56px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              " id=3D"bg-total-mailpieces">0</h1>
+               <p class=3D"numbers"><strong>Mailpiece(s)</strong></p>
+              </td>
+              <td width=3D"40px" style=3D"padding: 30px">=C2=A0</td>
+              <td style=3D"text-align: center; vertical-align: middle">
+               <h1 class=3D"primary-font-color" style=3D"
+                                font-size: 56px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              " id=3D"bg-total-packages">1</h1>
+               <p class=3D"numbers"><strong>Package(s)</strong></p>
+              </td>
+             </tr>
+            </tbody>
+           </table>
+          </td>
+         </tr>
+        </tbody>
+       </table>
+       <!-- END DESK HEAD --><!-- MOB HEAD -->
+       <table role=3D"presentation" class=3D"header mobile" style=3D"
+                mso-hide: all;
+                display: none;
+                border-collapse: separate !important;
+              " width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" align=3D=
+"center" border=3D"0">
+        <tbody>
+         <tr class=3D"email-box-shadow" style=3D"border-radius: 20px">
+          <td class=3D"primary-background-color" style=3D"
+                      background-color: #333366;
+                      mso-hide: all;
+                      color: #fffffe;
+                      width: 50%;
+                      padding: 20px;
+                      border-radius: 20px 20px 0px 00px;
+                    ">
+           <h2 id=3D"userMobileGreet" style=3D"
+                        font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem);
+                        color: #fffffe;
+                      ">Hi<span id=3D"userNameMobile" style=3D"
+                          font-size: clamp(1.125rem, 2.2vw + 0.5rem, 1.6rem=
+);
+                          color: #fffffe;
+                        ">, Mark</span>!</h2>
+           <p style=3D"
+                        color: #fffffe;
+                        font-size: clamp(1rem, 2vw + 0.5rem, 1.5rem);
+                        font-weight: 100;
+                        line-height: 28px;
+                      ">You have <span id=3D"total-mailpieces-secondary">0<=
+/span> mailpiece(s) and <span id=3D"total-packages-secondary">1</span> inbo=
+und package(s) arriving soon.</p>
+          </td>
+         </tr>
+         <tr style=3D"mso-line-height-rule: exactly">
+          <td align=3D"center" class=3D"dark-mode-section email-box-shadow =
+header-font-colors" style=3D"
+                      mso-hide: all;
+                      border-radius: 0 0 20px 20px;
+                      margin: 0 auto !important;
+                      display: block;
+                      mso-line-height-rule: exactly;
+                    ">
+           <table cellpadding=3D"0" cellspacing=3D"0" style=3D"border-colla=
+pse: separate !important">
+            <tbody>
+             <tr>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                              mso-line-height-rule: exactly;
+                              line-height: 20px;
+                              padding-top: 0px;
+                            ">
+               <h1 style=3D"
+                                mso-line-height-rule: exactly;
+                                mso-hide: all;
+                                font-size: 27px;
+                                padding-top: 8px;
+                                text-transform: uppercase;
+                              " id=3D"date-month-secondary">Mar</h1>
+               <h1 class=3D"header-font-colors" style=3D"
+                                mso-line-height-rule: exactly;
+                                mso-hide: all;
+                                font-size: 26px;
+                                padding-top: 0px;
+                              " id=3D"date-day-secondary"><strong></strong>=
+ 1</h1>
+              </td>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                            ">
+               <h1 id=3D"bg-total-mailpieces-secondary" style=3D"
+                                mso-hide: all;
+                                font-size: 32px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              ">0</h1>
+               <p class=3D"header-font-colors" style=3D"mso-hide: all; font=
+-size: 15px"><strong>Mailpiece(s)</strong></p>
+              </td>
+              <td style=3D"
+                              mso-hide: all;
+                              text-align: center;
+                              padding: 20px;
+                            ">
+               <h1 id=3D"bg-total-packages-secondary" style=3D"
+                                mso-hide: all;
+                                font-size: 32px;
+                                margin-bottom: 5px;
+                                margin-top: 0;
+                              ">1</h1>
+               <p class=3D"header-font-colors" style=3D"mso-hide: all; font=
+-size: 15px"><strong>Package(s)</strong></p>
+              </td>
+             </tr>
+             <tr class=3D"desktop"></tr>
+            </tbody>
+           </table>
+          </td>
+         </tr>
+         <tr height=3D"10px" style=3D"mso-hide: all"></tr>
+        </tbody>
+       </table>
+       <!-- END MOB HEAD --><!-- END HEAD CONT -->
+       <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-la=
+yout: fixed">
+        <tbody>
+         <tr>
+          <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" b=
+gcolor=3D""></td>
+         </tr>
+        </tbody>
+       </table>
+       <!-- START MAIL SECT -->
+       <div id=3D"mail-section" style=3D"display: block">
+        <table role=3D"presentation" class=3D"mail section-header primary-b=
+ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"
+                  background-color: #333366;
+                  color: #fffffe;
+                  border-top-left-radius: 18px;
+                  border-top-right-radius: 18px;
+                  width: 100% !important;
+                  table-layout: fixed;
+                ">
+         <tbody>
+          <tr>
+           <td class=3D"primary-background-color" height=3D"80" width=3D"50=
+" style=3D"
+                        background-color: #333366;
+                        width: 50px;
+                        min-width: 50px;
+                        padding-left: 20px;
+                        border-top-left-radius: 18px;
+                      "><a id=3D"mailbox-url-icon" href=3D"#"> <img style=
+=3D"
+                            filter: saturate(1000%) brightness(1003%) !impo=
+rtant;
+                            width: 50px !important;
+                            min-width: 50px;
+                          " src=3D"https://www.usps.com/email/id/icon-envel=
+ope.png" alt=3D"Icon Envelope" width=3D"50" height=3D"34"> </a></td>
+           <td class=3D"primary-background-color" style=3D"
+                        background-color: #333366;
+                        vertical-align: middle;
+                        width: auto;
+                      "><span>=20
+             <h1 class=3D"section-header-title" style=3D"
+                            display: inline;
+                            vertical-align: middle;
+                            font-size: clamp(1.25rem, 3.56vw, 2.2rem);
+                          ">=C2=A0=C2=A0MAIL</h1>=20
+            </span></td>
+           <td class=3D"primary-background-color td-view-dash" style=3D"
+                        background-color: #333366;
+                        border-top-right-radius: 18px;
+                        padding-right: 20px;
+                        text-align: right;
+                      "><a id=3D"mailbox-url-link" class=3D"view-dashboard-=
+a" href=3D"https://informeddelivery.usps.com/trackingV2/digest/click?a=3DDv=
+bz0E02Lxk8ISKzTr_DM3Fw4pLFJNlPM8_2-cMKrISkH4L5mGKbRkqbnX2LavlARDUuIyZ9YY28R=
+PF07kofUK7LaESI6Mb2rMenYOKql42ZvANMQi9wF044djy3qQ6OzGJrnd0mXyp1Soa78zGhgG6m=
+fXapHkjXL1cMkKjz09y3-Ujj0nSmfJi2kgX7YdzQKmmBrDZ3X9GNfDdQ1Gs" style=3D"text-=
+decoration: none"> <span class=3D"mobile-button primary-background-color vi=
+ew-dashboard-button" tabindex=3D"0" style=3D"
+                            background-color: #333366;
+                            border-radius: 3px;
+                            padding: 9px 10px;
+                            border: 1px solid #fffffe;
+                            text-decoration: none;
+                            cursor: pointer;
+                            text-align: center;
+                            font-weight: bold;
+                            font-size: 16px;
+                            height: 44px;
+                            color: #fffffe;
+                            width: 200px;
+                            white-space: nowrap;
+                          ">View Dashboard</span> </a></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- EXPECTED TODAY SUB SECTION -->
+        <div id=3D"expected-today">
+         <!-- Campaigns -->
+         <table border=3D"0" align=3D"center" width=3D"100%" role=3D"module=
+" data-type=3D"columns" style=3D"max-width: 820px; display: block" cellpadd=
+ing=3D"0" cellspacing=3D"0">
+          <tbody style=3D"display: block">
+           <tr role=3D"module-content" style=3D"display: block">
+            <td id=3D"campaign-div-id" style=3D"
+                          height: 100%;
+                          vertical-align: top;
+                          display: block;
+                        "><!-- Multiple Campaigns --></td>
+           </tr>
+          </tbody>
+         </table>
+         <!-- Single Mailpiece-->
+         <table border=3D"0" role=3D"module" data-type=3D"columns" style=3D=
+"max-width: 820px; display: block" width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0">
+          <tbody style=3D"display: block">
+           <tr role=3D"module-content" style=3D"display: block">
+            <td style=3D"
+                          height: 100%;
+                          vertical-align: top;
+                          display: block;
+                        " id=3D"mailpiece-div-id"><!-- Attach multiple imag=
+es using template--></td>
+           </tr>
+          </tbody>
+         </table>
+         <!-- START NO MAIL TODAY SECTION -->
+         <div id=3D"no-mail">
+          <table class=3D"module" role=3D"module" data-type=3D"spacer" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-=
+layout: fixed">
+           <tbody>
+            <tr>
+             <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content=
+" bgcolor=3D""></td>
+            </tr>
+           </tbody>
+          </table>
+          <table class=3D"mail email-box-shadow dark-mode-section" width=3D=
+"100%" height=3D"100" style=3D"
+                      border-radius: 18px;
+                      border-collapse: separate !important;
+                      height: 100px;
+                    ">
+           <tbody>
+            <tr>
+             <td class=3D"secondary-font-color" height=3D"100" style=3D"
+                            border: 1px solid #999999;
+                            border-radius: 18px;
+                            padding: 0 40px;
+                            font-size: 16px;
+                            line-height: 24px;
+                            height: 100px;
+                          "><strong>No mailpieces are available to display.=
+</strong></td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+         <!-- END NO MAIL SECTION -->
+         <!-- START MAILPIECE WITH NO IMAGE -->
+        </div>
+        <!-- END MAILPIECE WITH NO IMAGE -->
+        <!-- START EXPECTED THIS WEEK SUB SECTION -->
+        <div id=3D"thisweek-saturation">
+         <table class=3D"module" role=3D"module" data-type=3D"spacer" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-l=
+ayout: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+         <!-- START NO MAIL SAT SECTION -->
+         <!-- END NO MAIL SECTION -->
+        </div>
+        <!-- END EXPECTED THIS WEEK SUB SECTION -->
+       </div>
+       <!-- END MAIL SECTION --><!-- START PACKAGES SECTION -->
+       <div id=3D"packages-section" style=3D"display: block">
+        <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-la=
+yout: fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" class=3D"mail section-header primary-b=
+ackground-color" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"
+                  background-color: #333366;
+                  color: #fffffe;
+                  border-top-left-radius: 18px;
+                  border-top-right-radius: 18px;
+                  table-layout: fixed;
+                ">
+         <tbody>
+          <tr>
+           <td class=3D"primary-background-color" height=3D"80" width=3D"50=
+" style=3D"
+                        background-color: #333366;
+                        width: 50px;
+                        min-width: 50px;
+                        padding-left: 20px;
+                        border-top-left-radius: 18px;
+                      "><a id=3D"view-all-package-link-icon" href=3D"https:=
+//informeddelivery.usps.com/box/pages/secure/DashboardAction_input?keyword=
+=3Dpack"> <img src=3D"https://www.usps.com/email/id/packages-icon.png" styl=
+e=3D"
+                            filter: saturate(1000%) brightness(1003%) !impo=
+rtant;
+                            width: 46px !important;
+                            max-width: 46px;
+                          " alt=3D"Package Icon" width=3D"46" height=3D"36"=
+> </a></td>
+           <td class=3D"primary-background-color" style=3D"
+                        background-color: #333366;
+                        vertical-align: middle;
+                        width: auto;
+                      "><span>=20
+             <h1 class=3D"section-header-title" style=3D"
+                            vertical-align: middle;
+                            display: inline;
+                            font-size: clamp(1.25rem, 3.56vw, 2.2rem);
+                            word-wrap: normal;
+                          ">=C2=A0=C2=A0PACKAGES</h1>=20
+            </span></td>
+           <td class=3D"primary-background-color td-view-dash" style=3D"
+                        background-color: #333366;
+                        border-top-right-radius: 18px;
+                        padding-right: 20px;
+                        text-align: right;
+                      "><a id=3D"view-all-package-link-id" class=3D"view-da=
+shboard-a" href=3D"https://informeddelivery.usps.com/trackingV2/digest/clic=
+k?a=3DDvbz0E02Lxk8ISKzTr_DM-ypywC-iolS4NV2S_5rBIrtQlbjExgO-09pvMrAmYDPy0cIo=
+ur2FKnGKYmUn7yNg-wAjy3U_ZJgC17G2xAAfxgrTPd7P_4Ci1muN8RT91jdzZEVI9LPjIar1B4f=
+vVKuQhnZ-Is1jMGHchWVRh5-KYSjFGRXbwJHQgZfaJhQR7DSCfg8q9eEnKynt9iZcsjh1-0" st=
+yle=3D"text-decoration: none"> <span class=3D"mobile-button primary-backgro=
+und-color view-dashboard-button" tabindex=3D"0" style=3D"
+                            background-color: #333366;
+                            border-radius: 3px;
+                            padding: 9px 10px;
+                            border: 1px solid #fffffe;
+                            text-decoration: none;
+                            cursor: pointer;
+                            text-align: center;
+                            font-weight: bold;
+                            font-size: 16px;
+                            height: 44px;
+                            color: #fffffe;
+                            width: 200px;
+                            white-space: nowrap;
+                          ">View Dashboard</span> </a></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- EXPECT TODAY SUB SECT -->
+        <table class=3D"package" id=3D"expected_today_header" width=3D"100%=
+" style=3D"
+                  color: #fffffe;
+                  border-collapse: separate !important;
+                  border-spacing: 0 !important;
+                  width: 100% !important;
+                " cellpadding=3D"0" cellspacing=3D"0">
+         <tbody>
+          <tr>
+           <td align=3D"left" class=3D"secondary-background-color" style=3D=
+"
+                        background-color: #3573b1;
+                        padding: 20px;
+                        margin-bottom: 30px;
+                        vertical-align: middle;
+                        width: 100%;
+                      ">
+            <h2 class=3D"section-heading" style=3D"
+                          font-size: 22px;
+                          vertical-align: middle;
+                          display: inline;
+                        ">Expected Today</h2>
+           </td>
+           <td align=3D"right" class=3D"secondary-background-color" style=
+=3D"
+                        background-color: #3573b1;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        padding: 20px;
+                      "><!--[if mso]>
+                                               <v:roundrect xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word=
+" style=3D"width:125px;height:38px;padding-right:8px;padding-left:8px;paddi=
+ng-top:0px;padding-bottom:0px" arcsize=3D"12%" strokecolor=3D"#3573B1" fill=
+color=3D"#FFFFFE">
+                                                   <w:anchorlock/><center s=
+tyle=3D"color:#3573B1;font-family:sans-serif;font-size:16px;font-weight:bol=
+d;padding:0px;white-space: nowrap;" class=3D"primary-font-color">
+                                           <![endif]--> <!--[if !mso]><!-->
+            <p style=3D"
+                          display: block;
+                          white-space: nowrap;
+                          min-width: 106px;
+                          width: max-content;
+                          max-width: 100%;
+                          padding: 10px 8px 8px 8px;
+                          margin: 0;
+                          font-size: 18px;
+                          text-align: center;
+                          color: #3573b1;
+                          border-radius: 12px;
+                          font-weight: bold;
+                          background: linear-gradient(
+                            #fffffe,
+                            #fffffe
+                          ) !important;
+                          background-color: #fffffe !important;
+                        "><!--<![endif]--> <span id=3D"today-package-item-n=
+umber" style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">0</span> <span style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">item(s)</span> <!--[if !mso]><!--></p>
+            <!--<![endif]--><!--[if mso]>
+                                            </center></v:roundrect>
+                                        <![endif]--></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- START NO PACK SECT -->
+        <div id=3D"no-packages-today">
+         <table class=3D"module" role=3D"module" data-type=3D"spacer" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-l=
+ayout: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+         <table class=3D"packages email-box-shadow dark-mode-section" width=
+=3D"100%" height=3D"100" style=3D"
+                    border-radius: 18px;
+                    border-collapse: separate !important;
+                    height: 100px;
+                  ">
+          <tbody>
+           <tr>
+            <td class=3D"secondary-font-color" height=3D"100" style=3D"
+                          border: 1px solid #999999;
+                          border-radius: 18px;
+                          padding: 0 40px;
+                          font-size: 16px;
+                          line-height: 24px;
+                          height: 100px;
+                        "><strong>No packages are available to display.</st=
+rong></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <!-- END NO PACK SECT -->
+        <div id=3D"today-package-div"></div>
+        <!-- END EXPECT TODAY SUB SECT -->
+        <!-- EXPECT 1-2 DAY SUB SECT -->
+        <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-la=
+yout: fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table id=3D"expected_1-2_days_header" class=3D"mail" width=3D"100%=
+" style=3D"
+                  color: #fffffe;
+                  border-collapse: separate !important;
+                  border-spacing: 0 !important;
+                  width: 100% !important;
+                " cellpadding=3D"0" cellspacing=3D"0">
+         <tbody>
+          <tr>
+           <td align=3D"left" class=3D"secondary-background-color" style=3D=
+"
+                        background-color: #3573b1;
+                        padding: 20px;
+                        margin-bottom: 30px;
+                        vertical-align: middle;
+                        width: 100%;
+                      ">
+            <h2 class=3D"section-heading" style=3D"
+                          font-size: 22px;
+                          vertical-align: middle;
+                          display: inline;
+                        ">Expected 1-2 Days</h2>
+           </td>
+           <td align=3D"right" class=3D"secondary-background-color" style=
+=3D"
+                        background-color: #3573b1;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        padding: 20px;
+                      "><!--[if mso]>
+                                               <v:roundrect xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word=
+" style=3D"width:125px;height:38px;padding-right:8px;padding-left:8px;paddi=
+ng-top:0px;padding-bottom:0px" arcsize=3D"12%" strokecolor=3D"#3573B1" fill=
+color=3D"#FFFFFE">
+                                                   <w:anchorlock/><center s=
+tyle=3D"color:#3573B1;font-family:sans-serif;font-size:16px;font-weight:bol=
+d;padding:0px;white-space: nowrap;" class=3D"primary-font-color">
+                                           <![endif]--> <!--[if !mso]><!-->
+            <p style=3D"
+                          display: block;
+                          white-space: nowrap;
+                          min-width: 106px;
+                          width: max-content;
+                          max-width: max-content;
+                          padding: 10px 8px 8px 8px;
+                          margin: 0;
+                          font-size: 18px;
+                          text-align: center;
+                          color: #3573b1;
+                          border-radius: 12px;
+                          font-weight: bold;
+                          background: linear-gradient(
+                            #fffffe,
+                            #fffffe
+                          ) !important;
+                          background-color: #fffffe !important;
+                        "><!--<![endif]--> <span id=3D"onetwodays-package-i=
+tem-number" style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">1</span> <span style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">item(s)</span> <!--[if !mso]><!--></p>
+            <!--<![endif]--><!--[if mso]>
+                                            </center></v:roundrect>
+                                        <![endif]--></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- START NO PACK SECT -->
+        <!-- END NO PACK SECT -->
+        <div id=3D"soon-package-div">
+         <!-- PACKAGE TEMPLATE --> =20
+         <div>
+          <table class=3D"module" role=3D"presentation" data-type=3D"spacer=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"=
+table-layout: fixed">
+           <tbody>
+            <tr>
+             <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content=
+"></td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+         <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%">
+          <tbody>
+           <tr>
+            <td width=3D"100%" style=3D"padding-right: 1px" cellpadding=3D"=
+0" cellspacing=3D"0"><!--[if !mso]><!-->
+             <div class=3D"email-box-shadow dark-mode-section" style=3D"
+          border: 2px solid #999999;
+          mso-border-alt: 2px solid #999999;
+          border-collapse: separate !important;
+          border-radius: 18px;
+          padding-left: 13px;
+          padding-top: 0px;
+          padding-bottom: 0px;
+          padding-right: 13px;
+        ">
+              <!--<![endif]-->
+              <!--[if mso]>
+<div class=3D"email-box-shadow dark-mode-section"
+style=3D"border: 2px solid #999999; mso-border-alt: 2px solid #999999; bord=
+er-collapse: separate !important; padding:0px;background-color:#f7f7f7 !imp=
+ortant;">
+<![endif]-->
+              <table role=3D"presentation" style=3D"
+            display: block !important;
+            padding: 0px;
+            margin: 0px;
+            border: none;
+            border-collapse: separate !important;
+            overflow: hidden !important;
+            font-family: Arial, Helvetica, sans-serif;
+          " cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+               <tbody>
+                <tr class=3D"dark-mode-section">
+                 <td class=3D"dark-mode-section">
+                  <table class=3D"dark-mode-section" role=3D"presentation" =
+width=3D"100%" style=3D"color: #fffffe; table-layout: fixed" cellpadding=3D=
+"0" cellspacing=3D"0">
+                   <tbody>
+                    <tr class=3D"dark-mode-section">
+                     <td class=3D"dark-mode-section from-section-desktop" s=
+tyle=3D"
+                        padding: 20px 10px 20px 10px;
+                        vertical-align: top;
+                        border-bottom: 2px solid #b8b8b8;
+                      ">
+                      <p class=3D"primary-font-color" style=3D"
+                          font-size: 18px;
+                          margin: 0;
+                          margin-top: 3px;
+                          font-family: Arial, Helvetica, sans-serif;
+                          color: #333366;
+                        ">FROM: <b><span id=3D"pra-shipper-name-id" class=
+=3D"primary-font-color" style=3D"color: #333366">PITNEY BOWES PC POSTAGE</s=
+pan></b></p>
+                     </td>
+                     <td style=3D"
+                        padding: 20px 10px 20px 10px;
+                        vertical-align: top;
+                        border-bottom: 2px solid #b8b8b8;
+                      " class=3D"dark-mode-section desktop from-section-des=
+ktop">
+                      <p class=3D"tracking-number" style=3D"
+                          font-size: 18px;
+                          text-align: right;
+                          margin: 0;
+                          margin-top: 3px;
+                        "><a id=3D"tracking-number-href-id" href=3D"https:/=
+/informeddelivery.usps.com/trackingV2/digest/click?a=3DDvbz0E02Lxk8ISKzTr_D=
+M529FLKEPAyt0PxDqRhDjTnY9e6SPguiQoSD-JUC8eDOsOMr2x0YhQ9QlJQLUAUrJ-ZAQfdDGU2=
+gtKRzjGM6NMgm8EFLXkw81wMFo2AzLRe8SMB_mBIxp7LV67emWkJXHR-ed6Q1He51tvpg8MAWsf=
+aT2K8ef8yV6osfjyhTLq3CWObViHXzzflQd0m0HaRVadsdApTyHFmX5X70nsOzp0i53Giw2M0XA=
+hIWnNs2HmxG_t5eLNurXTJ8U8oV2WFSY9_52AlnTmbkb7LI2NsTtQ"><span id=3D"pra-trac=
+king-number-id" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            ">9434608106244853913293</span></a></p>
+                     </td>
+                    </tr>
+                    <tr class=3D"dark-mode-section">
+                     <td style=3D"
+                        padding: 10px 20px 10px 10px;
+                        mso-hide: all;
+                        display: none;
+                      " class=3D"dark-mode-section mobile from-section-mobi=
+le">
+                      <p class=3D"tracking-number dark-mode-section" style=
+=3D"font-size: 18px; margin: 0; margin-top: 3px"><a id=3D"tracking-number-h=
+ref-id-secondary" href=3D"https://informeddelivery.usps.com/trackingV2/dige=
+st/click?a=3DDvbz0E02Lxk8ISKzTr_DM529FLKEPAyt0PxDqRhDjTnY9e6SPguiQoSD-JUC8e=
+DOsOMr2x0YhQ9QlJQLUAUrJ-ZAQfdDGU2gtKRzjGM6NMgm8EFLXkw81wMFo2AzLRe8SMB_mBIxp=
+7LV67emWkJXHR-ed6Q1He51tvpg8MAWsfaT2K8ef8yV6osfjyhTLq3CWObViHXzzflQd0m0HaRV=
+adsdApTyHFmX5X70nsOzp0i53Giw2M0XAhIWnNs2HmxG_t5eLNurXTJ8U8oV2WFSY9_52AlnTmb=
+kb7LI2NsTtQ"><span class=3D"dark-mode-section" id=3D"pra-tracking-number-id=
+-secondary" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            ">9434608106244853913293</span></a></p>
+                     </td>
+                    </tr>
+                   </tbody>
+                  </table>
+                  <table role=3D"presentation" id=3D"qr-code-content" class=
+=3D"package dark-mode-section" width=3D"100%" cellpadding=3D"0" cellspacing=
+=3D"0">
+                   <tbody>
+                    <tr class=3D"dark-mode-section" id=3D"pra-expected-deli=
+very-date-tr">
+                     <td class=3D"dark-mode-section" style=3D"padding: 5px =
+10px; color: #000001">
+                      <p id=3D"pra-expected-delivery-date" class=3D"estimat=
+ed-delivery">Estimated Delivery on: Monday, Mar 02</p>
+                     </td>
+                     <td class=3D"dark-mode-section"></td>
+                    </tr>
+                   </tbody>
+                  </table>
+                 </td>
+                </tr>
+               </tbody>
+              </table>
+             </div></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <!-- END 1-2 DAY SUB SECT -->
+        <!-- AWAIT SENDER SUB SECT -->
+        <div id=3D"awaiting_section">
+         <table class=3D"module" role=3D"module" data-type=3D"spacer" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-l=
+ayout: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+         <table id=3D"awaiting_header" class=3D"mail" width=3D"100%" style=
+=3D"
+                    color: #fffffe;
+                    border-collapse: separate !important;
+                    border-spacing: 0 !important;
+                    width: 100% !important;
+                  " cellpadding=3D"0" cellspacing=3D"0">
+          <tbody>
+           <tr>
+            <td align=3D"left" class=3D"secondary-background-color" style=
+=3D"
+                          background-color: #3573b1;
+                          padding: 20px;
+                          margin-bottom: 30px;
+                          vertical-align: middle;
+                          width: 100%;
+                        ">
+             <h2 class=3D"section-heading" style=3D"
+                            font-size: 22px;
+                            vertical-align: middle;
+                            display: inline;
+                          ">Awaiting From Sender</h2>
+            </td>
+            <td align=3D"right" class=3D"secondary-background-color" style=
+=3D"
+                          background-color: #3573b1;
+                          border-collapse: separate !important;
+                          border-spacing: 0 !important;
+                          padding: 20px;
+                        "><!--[if mso]>
+                                               <v:roundrect xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word=
+" style=3D"width:125px;height:38px;padding-right:8px;padding-left:8px;paddi=
+ng-top:0px;padding-bottom:0px" arcsize=3D"12%" strokecolor=3D"#3573B1" fill=
+color=3D"#FFFFFE">
+                                                   <w:anchorlock/><center s=
+tyle=3D"color:#3573B1;font-family:sans-serif;font-size:16px;font-weight:bol=
+d;padding:0px;white-space: nowrap;" class=3D"primary-font-color">
+                                           <![endif]--> <!--[if !mso]><!-->
+             <p style=3D"
+                            display: block;
+                            white-space: nowrap;
+                            min-width: 106px;
+                            width: max-content;
+                            max-width: max-content;
+                            padding: 10px 8px 8px 8px;
+                            margin: 0;
+                            font-size: 18px;
+                            text-align: center;
+                            color: #3573b1;
+                            border-radius: 12px;
+                            font-weight: bold;
+                            background: linear-gradient(
+                              #fffffe,
+                              #fffffe
+                            ) !important;
+                            background-color: #fffffe !important;
+                          "><!--<![endif]--> <span id=3D"awaiting-package-i=
+tem-number" style=3D"
+                              color: #3573b1;
+                              white-space: nowrap;
+                              display: inline;
+                            ">0</span> <span style=3D"
+                              color: #3573b1;
+                              white-space: nowrap;
+                              display: inline;
+                            ">item(s)</span> <!--[if !mso]><!--></p>
+             <!--<![endif]--><!--[if mso]>
+                                            </center></v:roundrect>
+                                        <![endif]--></td>
+           </tr>
+          </tbody>
+         </table>
+         <!-- AWAIT START NO PACK SECT -->
+         <div id=3D"no-awaiting-sender-packages">
+          <table class=3D"module" role=3D"module" data-type=3D"spacer" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-=
+layout: fixed">
+           <tbody>
+            <tr>
+             <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content=
+" bgcolor=3D""></td>
+            </tr>
+           </tbody>
+          </table>
+          <table class=3D"packages email-box-shadow dark-mode-section" widt=
+h=3D"100%" height=3D"100" style=3D"
+                      border-radius: 18px;
+                      border-collapse: separate !important;
+                      height: 100px;
+                    ">
+           <tbody>
+            <tr>
+             <td class=3D"secondary-font-color" height=3D"100" style=3D"
+                            border: 1px solid #999999;
+                            border-radius: 18px;
+                            padding: 0 40px;
+                            font-size: 16px;
+                            line-height: 24px;
+                            height: 100px;
+                          "><strong>No packages are available to display.</=
+strong></td>
+            </tr>
+           </tbody>
+          </table>
+         </div>
+         <!-- END NO PACK SECT -->
+         <div id=3D"awaiting-sender-package-div"></div>
+        </div>
+        <!-- END AWAIT SENDER SUB SECT -->
+        <!-- OUTB SECT -->
+        <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-la=
+yout: fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table id=3D"outbound_header" class=3D"package" width=3D"100%" styl=
+e=3D"
+                  color: #fffffe;
+                  border-collapse: separate !important;
+                  border-spacing: 0 !important;
+                  width: 100% !important;
+                " cellpadding=3D"0" cellspacing=3D"0">
+         <tbody>
+          <tr>
+           <td align=3D"left" class=3D"secondary-background-color" style=3D=
+"
+                        background-color: #3573b1;
+                        padding: 20px;
+                        margin-bottom: 30px;
+                        vertical-align: middle;
+                        width: 100%;
+                      ">
+            <h2 class=3D"section-heading" style=3D"
+                          font-size: 22px;
+                          vertical-align: middle;
+                          display: inline;
+                        ">Outbound</h2>
+           </td>
+           <td align=3D"right" class=3D"secondary-background-color" style=
+=3D"
+                        background-color: #3573b1;
+                        border-collapse: separate !important;
+                        border-spacing: 0 !important;
+                        padding: 20px;
+                      "><!--[if mso]>
+                                           <v:roundrect xmlns:v=3D"urn:sche=
+mas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word" st=
+yle=3D"width:125px;height:38px;padding-right:8px;padding-left:8px;padding-t=
+op:0px;padding-bottom:0px" arcsize=3D"12%" strokecolor=3D"#3573B1" fillcolo=
+r=3D"#FFFFFE">
+                                               <w:anchorlock/>
+                                               <center style=3D"color:#3573=
+B1;font-family:sans-serif;font-size:16px;font-weight:bold;padding:0px;white=
+-space: nowrap;" class=3D"primary-font-color">
+                                       <![endif]--> <!--[if !mso]><!-->
+            <p style=3D"
+                          display: block;
+                          white-space: nowrap;
+                          min-width: 106px;
+                          width: max-content;
+                          max-width: max-content;
+                          padding: 10px 8px 8px 8px;
+                          margin: 0;
+                          font-size: 18px;
+                          text-align: center;
+                          color: #3573b1;
+                          border-radius: 12px;
+                          font-weight: bold;
+                          background: linear-gradient(
+                            #fffffe,
+                            #fffffe
+                          ) !important;
+                          background-color: #fffffe !important;
+                        "><!--<![endif]--> <span id=3D"outbound-package-ite=
+m-number" style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">0</span> <span style=3D"
+                            color: #3573b1;
+                            white-space: nowrap;
+                            display: inline;
+                          ">item(s)</span> <!--[if !mso]><!--></p>
+            <!--<![endif]--><!--[if mso]>
+                                            </center></v:roundrect>
+                                        <![endif]--></td>
+          </tr>
+         </tbody>
+        </table>
+        <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" width=3D"100%" style=3D"width: 100%; max-width: 820px" cellpadding=
+=3D"0" cellspacing=3D"0">
+         <tbody>
+          <tr id=3D"outbound-packages-spaces-tr">
+           <td style=3D"padding: 0px 0px 0px 0px" role=3D"module-content" b=
+gcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- START NO PACK SECT -->
+        <div id=3D"no-packages-outbound">
+         <table class=3D"module" role=3D"module" data-type=3D"spacer" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-l=
+ayout: fixed">
+          <tbody>
+           <tr>
+            <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content"=
+ bgcolor=3D""></td>
+           </tr>
+          </tbody>
+         </table>
+         <table class=3D"packages email-box-shadow dark-mode-section" width=
+=3D"100%" height=3D"100" style=3D"
+                    border-radius: 18px;
+                    border-collapse: separate !important;
+                    height: 100px;
+                  ">
+          <tbody>
+           <tr>
+            <td class=3D"secondary-font-color" height=3D"100" style=3D"
+                          border: 1px solid #999999;
+                          border-radius: 18px;
+                          padding: 0 40px;
+                          font-size: 16px;
+                          line-height: 24px;
+                          height: 100px;
+                        "><strong>No packages are available to display.</st=
+rong></td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+        <div id=3D"outbound-package-div"></div>
+        <!-- END OB and Main SECT -->
+        <!-- FOOT ADVERT CONT -->
+        <table class=3D"module" role=3D"module" data-type=3D"spacer" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"table-la=
+yout: fixed">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" id=3D"refer-friend-package" class=3D"r=
+efer" style=3D"border-top: 2px solid #999999" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0">
+         <tbody>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+          <tr>
+           <td align=3D"center" style=3D"margin: 0 auto"><img id=3D"footer-=
+banner-img-id" style=3D"width: 100%" src=3D"https://www.usps.com/email/id/r=
+efer-friends-and-family-banner.png" alt=3D"footer banner"></td>
+          </tr>
+          <tr>
+           <td style=3D"padding: 0px 0px 30px 0px" role=3D"module-content" =
+bgcolor=3D""></td>
+          </tr>
+          <!--[if !mso]><!-->
+          <tr>
+           <!--<![endif]-->
+           <!--[if mso]>
+                                    <tr style=3D"padding-left:20px;padding-=
+right:20px;">
+                                    <![endif]-->
+           <td style=3D"
+                        padding-top: 0px;
+                        display: inline;
+                        vertical-align: middle;
+                      ">
+            <div class=3D"referButtons" style=3D"
+                          text-align: left;
+                          padding-left: 2px;
+                          padding-right: 4px;
+                        ">
+             <span id=3D"refer-email-button" class=3D"refer-email-button" s=
+tyle=3D"
+                            display: inline-block;
+                            margin-bottom: 10px;
+                            margin-right: 20px;
+                            text-align: left;
+                            vertical-align: middle !important;
+                          "> <!--[if mso]>
+                                                 <v:roundrect xmlns:v=3D"ur=
+n:schemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:wo=
+rd" style=3D"display:inline-block;padding-top:5px;margin-bottom:10px;margin=
+-right:30px;height:42px;v-text-anchor:middle;width:225px;background-color:#=
+333367 !important;background-image: linear-gradient(#333367,#333367);" arcs=
+ize=3D"10%" strokecolor=3D"#333367" fillcolor=3D"#333367">
+                                              <w:anchorlock/><v:textbox ins=
+et=3D"0,0,0,0"><center style=3D"color:#fffffe !important;-webkit-text-fill-=
+color: #fffffe";font-family:sans-serif;font-size:16px;font-weight:normal;">
+                                              <![endif]--> <span class=3D"p=
+rimary-button" style=3D"
+                              background-color: #333367 !important;
+                              border: 1px solid #333367 !important;
+                              border-radius: 3px;
+                              color: #fffffe !important;
+                              display: inline-block;
+                              vertical-align: middle !important;
+                            "> <a id=3D"refer-email-link" target=3D"_blank"=
+ href=3D"https://informeddelivery.usps.com/tracking/Referral?a=3DAXahvKvY4v=
+RHkj91Cr-c3RVH-VjvP3OPg5YOa1dy15FOIckAfR1Er2OJkyxQ5gJJkaYmPZOWhh2iyFsBgXLK5=
+ce5qkwclrHr46Am0O8rrwRLQ94wELCk" style=3D"
+                                background-color: #333367 !important;
+                                border: none !important;
+                                border-radius: 5px;
+                                color: #fffffe !important;
+                                display: inline-block;
+                                font-family: sans-serif;
+                                font-size: 16px !important;
+                                line-height: 40px;
+                                text-align: center;
+                                text-decoration: none;
+                                width: 225px;
+                                -webkit-text-size-adjust: none;
+                                white-space: nowrap;
+                                -webkit-text-size-adjust: none;
+                                min-height: 42px;
+                                height: 42px;
+                                max-height: 42px;
+                                font-weight: bold !important;
+                                font-family: Arial, Helvetica, sans-serif;
+                                text-align: center;
+                                vertical-align: middle !important;
+                              ">Refer via Email</a> </span> <!--[if mso]>
+                                              </center></v:textbox></v:roun=
+drect>
+                                              <![endif]--> </span> <!--[if =
+mso]>
+                          <v:rect
+                            fillcolor=3D"none"
+                            strokecolor=3D"none"
+                            opacity=3D"0%"
+                            style=3D"top: 1; left: 1; width: 20; height: 42=
+"
+                          ></v:rect>
+                        <![endif]-->
+             <span id=3D"refer-text-button" class=3D"refer-text-button" sty=
+le=3D"
+                            display: inline-block;
+                            margin-bottom: 10px;
+                            margin-right: 30px;
+                            text-align: left;
+                            vertical-align: middle !important;
+                          "> <!--[if mso]>
+                                              <v:roundrect xmlns:v=3D"urn:s=
+chemas-microsoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word"=
+ style=3D"display:inline-block;padding-top:5px;margin-bottom:10px;margin-ri=
+ght:30px;height:42px;v-text-anchor:middle;width:225px;background-color:#fff=
+ffe !important;background-image: linear-gradient(#fffffe,#fffffe);" arcsize=
+=3D"10%" strokecolor=3D"#333367" fillcolor=3D"#fffffe">
+                                              <w:anchorlock/><v:textbox ins=
+et=3D"0,0,0,0"><center style=3D"color:#333367 !important;-webkit-text-fill-=
+color: #333367";font-family:sans-serif;font-size:16px;font-weight:normal;">
+                                              <![endif]--> <span class=3D"s=
+econdary-button" style=3D"
+                              background-color: #fffffe !important;
+                              border: 1px solid #333367 !important;
+                              border-radius: 3px;
+                              color: #333367 !important;
+                              display: inline-block;
+                              vertical-align: middle !important;
+                              padding-right: 1px;
+                            "> <a id=3D"refer-text-link" target=3D"_blank" =
+href=3D"https://informeddelivery.usps.com/tracking/Referral?a=3DcZdYTyVqO03=
+AlHaSVQxceau85xZU5EaeVkC0lYFbG7xaEtmZoMr7aOLfWcfp2iagymQeV7PesplryBlBC9E9yV=
+GG7PpKEUwjROEIzO20FRnC5h2yig=3D=3D" style=3D"
+                                background-color: #fffffe !important;
+                                border: none !important;
+                                border-radius: 5px;
+                                color: #333367 !important;
+                                display: inline-block;
+                                font-family: sans-serif;
+                                font-size: 16px !important;
+                                line-height: 40px;
+                                text-align: center;
+                                text-decoration: none;
+                                width: 225px;
+                                -webkit-text-size-adjust: none;
+                                white-space: nowrap;
+                                -webkit-text-size-adjust: none;
+                                min-height: 42px;
+                                height: 42px;
+                                max-height: 42px;
+                                font-weight: bold !important;
+                                font-family: Arial, Helvetica, sans-serif;
+                                text-align: center;
+                                vertical-align: top !important;
+                                overflow: hidden !important;
+                                margin-left: 1px !important;
+                                margin-right: 1px !important;
+                              ">Refer via Text</a> </span> <!--[if mso]>
+                                              </center></v:textbox></v:roun=
+drect>
+                                              <![endif]--> </span>
+            </div>
+           </td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- END FOOT ADVERT CONT -->
+        <!-- EMAIL LEGAL CONT -->
+        <table role=3D"presentation" class=3D"more-mail" style=3D"border-bo=
+ttom: 2px solid #999999" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"=
+ border=3D"0">
+         <tbody>
+          <tr>
+           <!--[if !mso]><!-->
+           <td width=3D"100%" style=3D"
+                        padding: 20px 0px 5px 0px;
+                        font-size: 12px;
+                        line-height: 22px;
+                      "><!--<![endif]--> <!--[if mso]>
+                                            <td width=3D"100%" style=3D"pad=
+ding:20px 20px 5px 20px;font-size: 12px; line-height: 22px;">
+                                            <![endif]-->
+            <p class=3D"secondary-font-color">You may have more mail or pac=
+kages than are shown in your Daily Digest. To check, <strong><a class=3D"an=
+chored-text" id=3D"mailbox-url-link-2" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            " href=3D"https://informeddelivery.usps.com/tra=
+ckingV2/digest/click?a=3DDvbz0E02Lxk8ISKzTr_DM8f5ZS_vLTwccED1pwn6J1ZQb9j39U=
+H0i0vflckrPnfFqzAJEImUjGxOo-zzZOUREXhf7fwj672j7-_i-wbrxdR6InctUBtgFZvDdHRZa=
+pBFZIHYS4yueQsz6lNfEWCkyhJuSH7VEdchMAsAeSEzCyZaLKOBOw877mzmIw5aymZjImCgjfpk=
+rw_4wmGS3NpzeGA">go to your Dashboard</a></strong>.</p>
+            <p class=3D"secondary-font-color">Mail may arrive several days =
+after you receive the notification. Please allow up to a week for delivery =
+before reporting missing mail. <strong> <a class=3D"anchored-text" id=3D"mi=
+ssing-mailpiece-href-id" href=3D"https://informeddelivery.usps.com/tracking=
+V2/digest/click?a=3DDvbz0E02Lxk8ISKzTr_DM7aoqveH1zO7MgmKYKMyAFEv6-gJ2gZ5nry=
+1WUwUqWnKHK0cAPDkhVEtS9HIDcd0HxGxWwiFDd-roRpjeJcxEpfCRh2iCKeQghK2ClaA7E3Vpb=
+EioGf80mtC4qPV2VIQbfPkbBHffztDrKpKAkemr7Dq8a-34wqvxoWN0XCQ7TNHxKiAXnK0_sZ4C=
+NIjk0H6w7Nn9ZQ-XUMTYxaaAwO4CzjXZ35cSVK-nn4UwznVqKkxt2gi_ce5-W57W48nvryXwy4t=
+WdpBgYq8iWB0vmTfo2qvnQ5rqbhtGiUiqhJbPPn5Fytx0nzC7L9lkJcD48zc59P8C7HZm4PsJrj=
+czu5tl9l00ue6UeHTIuzQ1X6b8Lr6mQVqoDeVLljZV9Tgf4p7RE7yrA" style=3D"
+                              text-decoration: underline !important;
+                              color: #3573b1;
+                              font-weight: bold;
+                            ">Report missing mail</a></strong>.</p></td>
+          </tr>
+         </tbody>
+        </table>
+        <table role=3D"presentation" class=3D"legal" width=3D"100%" cellpad=
+ding=3D"0" cellspacing=3D"0" border=3D"0">
+         <tbody>
+          <tr>
+           <!--[if !mso]><!-->
+           <td width=3D"100%" style=3D"
+                        padding: 20px 0px;
+                        font-size: 11px;
+                        line-height: 14px;
+                      "><!--<![endif]--> <!--[if mso]>
+                                        <td width=3D"100%" style=3D"padding=
+: 20px 20px; font-size: 11px; line-height: 14px;">
+                                        <![endif]-->
+            <p class=3D"secondary-font-color">*These images represent mail =
+pieces that are sorted on USPS<sup>=C2=AE</sup> automated equipment. Some o=
+f your mail may not be shown here.</p>
+            <p class=3D"secondary-font-color">You subscribed to this servic=
+e with USPS<sup>=C2=AE</sup> Product Technology Innovation, 475 L`Enfant Pl=
+aza SW, Washington, DC 20260.</p>
+            <p class=3D"secondary-font-color">If you no longer wish to rece=
+ive daily email notifications, <a class=3D"anchored-text" id=3D"unsubscribe=
+-url-link" href=3D"https://informeddelivery.usps.com/trackingV2/digest/clic=
+k?a=3DDvbz0E02Lxk8ISKzTr_DMwq4ALn226t-Owx3AXHYR6xqsUG-6FlmtClWDILM1VBp6sF7I=
+sk-xfO2hzioErce34d_MXr9lfIttEK3PLcTzlRC3OcbXiwkuIMTfTBahvI00r2IiBviK9RqFOQ_=
+v3mhXZokot7DV8CLmjMbUDIY3knyUKxdyIwH0LJg-Oy1zEuAPT1RuNZQvCd9bKCQWYKeZjCk_nf=
+wJrTkxbr2jdlvs8LA9reUUYel5WkZOGnnJyy3OmSaCCq_VBdc6acWxn_mhyURp9CEaVdss-hpFY=
+HwouHYb_skpwQ4CISnpfjyDzE3syDZQiiOIU1eR_kAQGYjMvTiDX0IWrkdCfRhR2LBIP8AlBDsF=
+j_NmF078HKuwvVsso3SBlUz3Kj2Bl0tROiDZOz_-egP9i3nj_TzOm4G8Zf2iOdTKdX3tgs6tzKH=
+_MwUsW31paIQ87pY" target=3D"_blank" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">unsubscribe here</a>.</p>
+            <p class=3D"secondary-font-color">If you need support, please v=
+isit <a class=3D"anchored-text" href=3D"https://informeddelivery.usps.com/t=
+rackingV2/digest/click?a=3DDvbz0E02Lxk8ISKzTr_DM45NZ8X8RB_d4iJWwm6p-Nmfwl6R=
+ZUc53rnhVWKvcJPPpoD8XO0KuV3GKMrUz-1-rTafBAqhO1EDCXZp3ph3rGArQYyg-XJ1CsG2j-i=
+OgZWvXVJ5mBZJDfGsIZYDvbPWGMHaztLwH-wHdaBkWOFK_QZ7lEzGtVESvQ_ppJqkKFbR5HPbYO=
+R4W1IMbd9PaJqavw" target=3D"_blank" id=3D"user-support-href-id" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">user support for Informed Delivery<sup>=C2=AE</=
+sup></a>.</p>
+            <p class=3D"secondary-font-color">For more information about th=
+is service, please visit <a class=3D"anchored-text" id=3D"faq-href-id" targ=
+et=3D"_blank" href=3D"https://informeddelivery.usps.com/trackingV2/digest/c=
+lick?a=3DDvbz0E02Lxk8ISKzTr_DM1OU_YYfPqINM5K7v7fTDWqqACc5mt0j7RyJDg6hVqp9uu=
+dSfs239vOKiHlDu8l6up4R-wUI3_7qf2S9js4SdxFO2_0Z9tXOap9uNdJY6BW0_RHzzk3Y_A51B=
+s5BXsbTZRCbw2MLvcVJVH1jIu5wsTEVpo3lvxVLEffLcDZ8UIkMDiPChQ" style=3D"
+                            text-decoration: underline !important;
+                            color: #3573b1;
+                            font-weight: bold;
+                          ">general information about Informed Delivery</a>=
+=2E</p>
+            <p class=3D"secondary-font-color">Copyright =C2=A9 <span id=3D"=
+copyright-year">2026</span> United States Postal Service<sup>=C2=AE</sup>. =
+All Rights Reserved. The Eagle Logo and the trade dress of USPS<sup>=C2=AE<=
+/sup> Packaging are among the many trademarks of the U.S. Postal Service<su=
+p>=C2=AE</sup>.</p>
+            <p class=3D"secondary-font-color">This is an automated email, p=
+lease do not reply to this message. This message is for the designated reci=
+pient only and may contain privileged, proprietary, or otherwise private in=
+formation. If you have received it in error, please delete. Any other use o=
+f the email by you is prohibited.</p></td>
+          </tr>
+         </tbody>
+        </table>
+        <!-- END EMAIL LEGAL CONT -->
+       </div></td>
+     </tr>
+    </tbody>
+   </table>
+  </div>
+  <!--[if mso]>
+                </td>
+            </tr>
+        </table>
+    <![endif]-->
+ </body>
+</html>
+--18455b5e50261917fbad7c7e7f854431efae27f95e885d65c0b692227d59--

@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/USPS Daily Digest.eml",
+  "_description": "USPS Informed Delivery digest — white-on-dark text (#fffffe on #333366) must not trigger hidden-text false positive",
+  "modules": {
+    "html": { "noIndicators": true }
+  }
+}

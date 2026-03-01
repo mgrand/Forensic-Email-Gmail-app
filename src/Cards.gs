@@ -99,6 +99,33 @@ function buildResultCard(result) {
   // Single line at the bottom of the last section (no framework separator follows it).
   indicatorsSection.addWidget(CardService.newDivider());
 
+  // ── Disclaimer ────────────────────────────────────────────────────────────
+  // Legal notice clarifying that the app cannot guarantee email safety.
+  // When threat indicators are present the text additionally notes that any
+  // or all of them may be false positives.
+  var disclaimerText = indicators.length > 0
+    ? 'This application is provided for informational purposes only and does not constitute ' +
+      'a comprehensive security assessment. The threat indicators identified above are generated ' +
+      'by automated heuristic analysis and may include false positives \u2014 items flagged as ' +
+      'potentially suspicious that are, in fact, legitimate. Conversely, the absence of ' +
+      'additional threat indicators does not guarantee that this or any email is free from ' +
+      'security risks, malicious content, or other threats. Additional risks may exist that are ' +
+      'beyond the detection capabilities of this application. The user assumes sole responsibility ' +
+      'for evaluating the safety of any email and for any actions taken in reliance upon the ' +
+      'information provided herein.'
+    : 'This application is provided for informational purposes only and does not constitute ' +
+      'a comprehensive security assessment. The absence of threat indicators does not guarantee ' +
+      'that this or any email is free from security risks, malicious content, or other threats. ' +
+      'Additional risks may exist that are beyond the detection capabilities of this application. ' +
+      'The user assumes sole responsibility for evaluating the safety of any email and for any ' +
+      'actions taken in reliance upon the information provided herein.';
+
+  var disclaimerSection = CardService.newCardSection()
+    .setHeader('Disclaimer')
+    .addWidget(
+      CardService.newTextParagraph().setText(disclaimerText)
+    );
+
   return CardService.newCardBuilder()
     .setHeader(
       CardService.newCardHeader()
@@ -109,7 +136,8 @@ function buildResultCard(result) {
         .setImageAltText('Forensic Email')
     )
     .addSection(riskSection)
-    .addSection(indicatorsSection);
+    .addSection(indicatorsSection)
+    .addSection(disclaimerSection);
 }
 
 // ---------------------------------------------------------------------------
