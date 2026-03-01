@@ -83,14 +83,7 @@ function buildResultCard(result) {
     });
   }
 
-  // DisplayStyle.REPLACE causes the result card to replace the homepage card
-  // in the navigation stack rather than being pushed on top of it.  Without
-  // this, a back arrow appears that returns to the homepage card; with it,
-  // the result card has no parent in the stack so no back arrow is shown.
-  // Returning to the homepage card when no email is selected is handled
-  // automatically by Gmail when the contextual trigger is no longer active.
   return CardService.newCardBuilder()
-    .setDisplayStyle(CardService.DisplayStyle.REPLACE)
     .setHeader(
       CardService.newCardHeader()
         .setTitle('Forensic Email')
@@ -143,38 +136,6 @@ function buildSettingsCard(statusMessage) {
       CardService.newCardHeader()
         .setTitle('Settings')
         .setSubtitle('Forensic Email')
-    )
-    .addSection(section);
-}
-
-// ---------------------------------------------------------------------------
-// buildHomepageCard — shown when add-on is opened outside an email context
-// ---------------------------------------------------------------------------
-function buildHomepageCard() {
-  // The icon URL is the same 128×128 PNG already referenced by logoUrl in
-  // appsscript.json, so it is guaranteed to be accessible from Apps Script.
-  var ICON_URL = 'https://drive.google.com/uc?export=view&id=1dd9l8CZUZfGswYvRIZJvDQpRHelenHJS';
-
-  var section = CardService.newCardSection()
-    .addWidget(
-      CardService.newTextParagraph()
-        .setText('Open an email in Gmail, then click <b>Analyze This Email</b> to scan it for phishing, spoofing, suspicious links, and other security threats.')
-    )
-    .addWidget(
-      CardService.newTextParagraph()
-        .setText('Use <b>\u2699 Settings</b> to enable or disable individual detection modules.')
-    )
-    .addWidget(
-      CardService.newImage()
-        .setImageUrl(ICON_URL)
-        .setAltText('Forensic Email icon')
-    );
-
-  return CardService.newCardBuilder()
-    .setHeader(
-      CardService.newCardHeader()
-        .setTitle('Forensic Email')
-        .setSubtitle('Rule-based email security')
     )
     .addSection(section);
 }

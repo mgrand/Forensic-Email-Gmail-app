@@ -3,8 +3,12 @@
 // Trigger functions referenced in appsscript.json:
 //   onGmailMessage  — contextual trigger, fires when user opens an email;
 //                     runs analysis immediately and returns the result card
-//   onHomepage      — homepage trigger, fires when add-on opened outside email
 //   onSettings      — universal action, opens the settings card
+//
+// There is no homepageTrigger defined in appsscript.json.  Without one the
+// result card returned by onGmailMessage is the root of the navigation stack
+// (nothing below it) so no back arrow appears while an email is selected.
+// Gmail automatically returns to an empty panel when the email is closed.
 
 /**
  * Gmail contextual trigger — called whenever the user opens an email.
@@ -43,16 +47,6 @@ function onGmailMessage(e) {
   var result = analyzeEmailLocally(emailData, msg, mods);
 
   return buildResultCard(result).build();
-}
-
-/**
- * Homepage trigger — shown when the add-on panel is opened outside an email.
- *
- * @param {Object} e
- * @returns {CardService.Card}
- */
-function onHomepage(e) {
-  return buildHomepageCard().build();
 }
 
 /**

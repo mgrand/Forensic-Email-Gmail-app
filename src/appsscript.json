@@ -11,9 +11,6 @@
     "common": {
       "name": "Forensic Email",
       "logoUrl": "https://drive.google.com/uc?export=view&id=1dd9l8CZUZfGswYvRIZJvDQpRHelenHJS",
-      "homepageTrigger": {
-        "runFunction": "onHomepage"
-      },
       "universalActions": [
         {
           "label": "⚙ Settings",
