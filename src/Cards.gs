@@ -126,6 +126,16 @@ function buildHomepageCard() {
         .setText('Use <b>\u2699 Settings</b> to enable or disable individual detection modules.')
     );
 
+  // Fixed footer: only the primary "View Analysis" button (FILLED = visually
+  // larger).  No secondary button, which removes the "Cancel" that Gmail
+  // would otherwise inject.  Clicking the button pops the homepage card from
+  // the stack so Gmail re-activates the contextual (analysis) result card,
+  // since the email is still open.
+  var viewButton = CardService.newTextButton()
+    .setText('View Analysis')
+    .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+    .setOnClickAction(CardService.newAction().setFunctionName('onViewAnalysis'));
+
   return CardService.newCardBuilder()
     .setHeader(
       CardService.newCardHeader()
@@ -135,7 +145,10 @@ function buildHomepageCard() {
         .setImageStyle(CardService.ImageStyle.SQUARE)
         .setImageAltText('Forensic Email')
     )
-    .addSection(section);
+    .addSection(section)
+    .setFixedFooter(
+      CardService.newFixedFooter().setPrimaryButton(viewButton)
+    );
 }
 
 // ---------------------------------------------------------------------------

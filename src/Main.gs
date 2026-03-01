@@ -6,6 +6,9 @@
 //   onHomepage      — gmail-specific homepage trigger, fires when the add-on
 //                     panel is opened outside of an email context
 //   onSettings      — universal action, opens the settings card
+//   onViewAnalysis  — button action on the homepage card's "View Analysis" button;
+//                     pops the homepage card so Gmail re-activates the contextual
+//                     result card (the email is still open)
 //
 // homepageTrigger is defined under addOns.gmail (not addOns.common) so that
 // Gmail can manage homepage and contextual card stacks independently.  If they
@@ -74,6 +77,19 @@ function onSettings(e) {
     .setNavigation(
       CardService.newNavigation().pushCard(buildSettingsCard().build())
     )
+    .build();
+}
+
+/**
+ * Button action for the homepage card's "View Analysis" fixed footer button.
+ * Pops the homepage card from the navigation stack; Gmail then re-activates
+ * the contextual result card because the email is still open.
+ *
+ * @returns {Object} ActionResponse
+ */
+function onViewAnalysis() {
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().popCard())
     .build();
 }
 
