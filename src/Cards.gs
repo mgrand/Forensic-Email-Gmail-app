@@ -29,6 +29,8 @@ function buildResultCard(result) {
   var summary    = result.summary    || '';
 
   // ── Risk + Summary ────────────────────────────────────────────────────────
+  // The Divider widget at the end combines with the framework's section
+  // separator above Threat Indicators to produce a double line at the bottom.
   var riskSection = CardService.newCardSection()
     .setHeader('Risk Assessment')
     .addWidget(
@@ -37,7 +39,8 @@ function buildResultCard(result) {
     )
     .addWidget(
       CardService.newTextParagraph().setText(summary)
-    );
+    )
+    .addWidget(CardService.newDivider());
 
   // ── Threat Indicators ─────────────────────────────────────────────────────
   // Collapsible so the card stays compact; first 3 indicators always visible.
@@ -86,6 +89,9 @@ function buildResultCard(result) {
       }
     });
   }
+
+  // Single line at the bottom of the last section (no framework separator follows it).
+  indicatorsSection.addWidget(CardService.newDivider());
 
   return CardService.newCardBuilder()
     .setHeader(
