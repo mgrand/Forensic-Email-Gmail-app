@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using Google's Gemini AI (`gemini-2.0-flash`). It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
+**Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely inside Apps Script — no external API calls, no API key required. It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
 
 ## Dev commands
 
@@ -28,10 +28,6 @@ clasp push
 # In script.google.com: Deploy → Test deployments → install in Gmail
 ```
 
-## Gemini API Key
-
-The API key is entered by the user via the **⚙ Settings** card (universal action, always accessible) and stored with `PropertiesService.getUserProperties()` — scoped per Google account, persists across sessions and redeployments. `Settings.gs` owns all key reads and writes.
-
 ## Icons
 
 Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. The `logoUrl` in `appsscript.json` points to the 128×128 icon served from this GitHub repo's `main` branch. Do not overwrite the custom icons.
@@ -43,56 +39,145 @@ appsscript.json      Manifest — OAuth scopes, contextual trigger, universal ac
 .clasp.json          CLASP config — scriptId placeholder + rootDir → ./src
 src/
   Main.gs            Trigger entry points (see below)
-  GeminiApi.gs       callGemini() via UrlFetchApp + buildPrompt()
+  Analyzer.gs        Local rule-based engine — all 8 check*() modules + aggregateRisk()
   Cards.gs           All CardService card/widget builders
-  Settings.gs        getApiKey() / saveApiKey() via PropertiesService
+  Settings.gs        getModuleSettings() / saveModuleSettings() via PropertiesService
 icons/               128×128 icon referenced in appsscript.json logoUrl
+test-emails/         .eml fixture files (excluded from clasp push by .claspignore)
+test-specs/          JSON spec files — one per test scenario, auto-discovered by Jest
+tests/               Jest test runner and supporting libraries
 ```
 
 ### Trigger functions (Main.gs)
 
 | Function | Trigger | Purpose |
 |---|---|---|
-| `onGmailMessage(e)` | Contextual trigger | Fires when user opens an email; returns setup or ready card |
-| `onHomepage(e)` | Homepage trigger | Fires when panel opened outside an email |
-| `onSettings(e)` | Universal action | Always accessible; pushes settings card |
-| `analyzeEmail(e)` | Button action | Reads email, calls Gemini, returns result card |
+| `onGmailMessage(e)` | Contextual trigger | Fires when user opens an email; runs all enabled detection modules immediately and returns the result card |
+| `onHomepage(e)` | Gmail homepage trigger | Fires when the add-on panel is opened outside an email context |
+| `onSettings(e)` | Universal action | Always accessible from ⋮ menu; pushes the settings card |
+
+`homepageTrigger` is registered under `addOns.gmail` (not `addOns.common`) so that Gmail maintains independent card stacks for contextual and homepage cards. Using `addOns.common` causes the contextual result card to be pushed on top of the homepage card, which adds a back-navigation arrow.
 
 ### Data flow
 
 ```
 User opens email → onGmailMessage(e)
-  → no key: buildSetupCard()
-  → key present: buildReadyCard(e)  [shows sender/subject + Analyze button]
-
-User clicks "Analyze This Email" → analyzeEmail(e)
   → GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)
   → GmailApp.getMessageById(e.gmail.messageId)
-  → reads subject, from, date, plainBody, links (parsed from HTML body)
-  → callGemini(emailData, apiKey)  [UrlFetchApp.fetch → Gemini API]
-  → buildResultCard(result)  [risk, summary, indicators, links, recommendations]
-  → ActionResponse.updateCard()
+  → reads subject, from, date, plainBody, htmlBody, links, headers
+  → getModuleSettings()      [reads mod_* keys from UserProperties]
+  → analyzeEmailLocally(emailData, msg, mods)
+      → checkAuthentication()       — SPF / DKIM / DMARC headers
+      → checkSenderSpoofing()       — display name and Reply-To tricks
+      → checkTyposquatting()        — lookalike sender domain
+      → checkLinks()                — IP links, shorteners, anchor mismatch
+      → checkUrgencyLanguage()      — pressure tactics and threats
+      → checkCredentialHarvesting() — requests for sensitive data
+      → checkAttachments()          — dangerous file types
+      → checkHtmlManipulation()     — hidden text and tracking pixels
+  → aggregateRisk(indicators) → riskRating
+  → buildResultCard(result) → Gmail sidebar updated
 
 User clicks ⚙ Settings → onSettings(e)
-  → buildSettingsCard()  [TextInput + Save button → saveApiKey()]
+  → buildSettingsCard()  [8 module-toggle switches + Save → saveModuleSettings()]
 ```
 
-### Key implementation notes
-
-- `GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)` must be called before any `GmailApp.getMessageById()` call — the token is message-scoped.
-- `UrlFetchApp` calls require the `script.external_request` OAuth scope; there are no CORS restrictions server-side.
-- `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for a personal API key.
-- CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator/link lists manageable.
-- Apps Script execution limit is 6 minutes; Gemini 2.0 Flash typically responds in a few seconds.
-
-### Gemini response schema
+### Result schema (from analyzeEmailLocally)
 
 ```json
 {
   "riskRating": "LOW | MEDIUM | HIGH | CRITICAL",
-  "summary": "string",
-  "indicators": [{ "category": "string", "severity": "low|medium|high", "description": "string" }],
-  "suspiciousLinks": [{ "displayText": "string", "actualUrl": "string", "reason": "string" }],
-  "recommendations": ["string"]
+  "summary": "auto-generated sentence from indicator count and severity",
+  "indicators": [
+    {
+      "module":      "Authentication",
+      "severity":    "low | medium | high | critical",
+      "category":    "Human-readable label",
+      "description": "Specific finding details"
+    }
+  ]
 }
 ```
+
+Risk roll-up logic in `aggregateRisk()`:
+- Any `critical` → CRITICAL
+- Any `high`, or 3+ `medium` → HIGH
+- Any `medium`, or 3+ `low` → MEDIUM
+- Otherwise → LOW
+
+### Module toggle system
+
+`PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_spoofing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
+
+### Key implementation notes
+
+- `GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)` must be called before any `GmailApp.getMessageById()` call — the token is message-scoped.
+- `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for per-account module preferences.
+- CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator lists manageable.
+- Apps Script execution limit is 6 minutes; local analysis of a typical email completes in well under one second.
+
+## Testing
+
+The test suite uses Jest to run `Analyzer.gs` against real `.eml` files inside a Node.js `vm` sandbox with mocked Google APIs. Tests are spec-driven: each JSON spec file declares which email to load and what each detection module is expected to produce. The Jest entry point (`tests/specs/all-specs.test.js`) auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
+
+### Directory layout
+
+```
+test-emails/         Raw .eml files downloaded from Gmail (⋮ → Download message)
+  phishing/          Known phishing and malicious email samples
+  legitimate/        Known-good emails for false-positive regression tests
+  edge-cases/        Edge-case and boundary condition samples
+test-specs/          JSON spec files — one per test scenario
+tests/
+  specs/
+    all-specs.test.js  Single Jest entry point — auto-discovers all test-specs/**/*.json
+  lib/
+    email-loader.js    Parses .eml via mailparser; builds emailData + msgMock
+    spec-loader.js     Recursively finds all .json files under test-specs/
+    matcher.js         matchIndicators() — compares expected vs actual with regex support
+  setup/
+    context.js         createAnalyzerContext() — loads Analyzer.gs into a vm sandbox
+  mocks/
+    gmail-app.js             GmailApp stub
+    properties-service.js    In-memory UserProperties store (fresh per context)
+    logger.js                Logger.log → console.log
+  package.json
+  jest.config.js
+```
+
+### Running tests
+
+```bash
+cd tests
+npm install           # first time only
+npm test              # run all specs
+npm test -- --verbose # show individual test names
+npm test -- --watch   # re-run on file changes
+```
+
+### Spec format
+
+```json
+{
+  "email": "phishing/example.eml",
+  "_description": "Optional label shown in Jest output",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "high", "description": "spf=fail" }
+      ]
+    },
+    "spoofing": { "noIndicators": true },
+    "links":    {}
+  }
+}
+```
+
+**Module keys:** `auth`, `spoofing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
+
+**Assertion options per module entry:**
+- `"noIndicators": true` — assert zero indicators returned
+- `"indicators": [...]` — assert at least one actual indicator matches each entry
+- `{}` (empty) — assert only that the function runs without error and returns an array
+
+String values in indicator entries may be plain strings (exact match for `category`/`severity`; substring match for `description`) or `/pattern/flags` regex strings.

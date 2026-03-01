@@ -1,6 +1,6 @@
 # Forensic Email
 
-A Google Workspace Add-on that appears in Gmail's native sidebar panel and analyzes emails for security threats using a built-in rule-based detection engine. Open any email, click **Analyze This Email**, and get an instant risk assessment — no API key required, no data sent to external services.
+A Google Workspace Add-on that appears in Gmail's native sidebar panel and analyzes emails for security threats using a built-in rule-based detection engine. Open any email and get an instant risk assessment — no API key required, no data sent to external services.
 
 ---
 
@@ -74,8 +74,7 @@ All 8 detection modules are enabled by default. To adjust:
 
 1. Open Gmail and navigate to any email
 2. Click the **Forensic Email** icon in the right sidebar panel
-3. Click **Analyze This Email**
-4. The card updates with the risk rating, summary, and all detected threat indicators
+3. The card displays the risk rating, summary, and all detected threat indicators automatically
 
 ---
 
@@ -120,23 +119,81 @@ After `clasp push`, refresh Gmail to pick up changes (no re-deployment needed fo
 
 ---
 
+## Testing
+
+The test suite runs the detection modules against real `.eml` files using Jest. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
+
+### Setup
+
+```bash
+cd tests
+npm install
+```
+
+### Running tests
+
+```bash
+cd tests
+npm test                   # run all specs
+npm test -- --verbose      # show individual test names
+npm test -- --watch        # re-run on file changes
+```
+
+### Adding a test
+
+1. Download the email from Gmail (⋮ → **Download message**) and save it under `test-emails/` (e.g. `test-emails/phishing/example.eml`)
+2. Create a spec file under `test-specs/` (e.g. `test-specs/phishing/example.json`)
+3. Run `npm test` — no changes to the test runner are needed
+
+### Spec format
+
+```json
+{
+  "email": "phishing/example.eml",
+  "_description": "Optional label shown in Jest output",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "high", "description": "spf=fail" }
+      ]
+    },
+    "spoofing": { "noIndicators": true },
+    "links":    {}
+  }
+}
+```
+
+**Module keys:** `auth`, `spoofing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
+
+**Assertion options per module entry:**
+
+| Option | Meaning |
+|---|---|
+| `"noIndicators": true` | Assert the module returns zero indicators |
+| `"indicators": [...]` | Assert at least one actual indicator matches each entry in the array |
+| `{}` (empty object) | Assert only that the function runs without error and returns an array |
+
+String values in an indicator entry may be a plain string (exact match for `category` and `severity`; substring match for `description`) or a `/pattern/flags` regex string (e.g. `"/spf.*(fail|softfail)/i"`).
+
+---
+
 ## How it works
 
-The add-on runs entirely server-side on Google's infrastructure — no local server required. When the user clicks Analyze, Apps Script reads the email via the Gmail API, runs the enabled detection modules locally, and renders the result as a native Gmail card. No email content is transmitted to any external service.
+The add-on runs entirely server-side on Google's infrastructure — no local server required. When the user opens an email, Apps Script reads it via the Gmail API, runs the enabled detection modules locally, and renders the result as a native Gmail card automatically. No email content is transmitted to any external service.
 
 ```
-User clicks "Analyze This Email"
-  → analyzeEmail() runs in Apps Script (server-side)
+User opens an email
+  → onGmailMessage() runs in Apps Script (server-side)
   → GmailApp reads subject, from, body, HTML, headers, links, attachments
   → analyzeEmailLocally() runs all enabled detection modules
-      → checkAuthentication()      — SPF / DKIM / DMARC headers
-      → checkSenderSpoofing()      — display name and Reply-To tricks
-      → checkTyposquatting()       — lookalike sender domain
-      → checkLinks()               — IP links, shorteners, anchor mismatch
-      → checkUrgencyLanguage()     — pressure tactics and threats
-      → checkCredentialHarvesting()— requests for sensitive data
-      → checkAttachments()         — dangerous file types
-      → checkHtmlManipulation()    — hidden text and tracking pixels
+      → checkAuthentication()       — SPF / DKIM / DMARC headers
+      → checkSenderSpoofing()       — display name and Reply-To tricks
+      → checkTyposquatting()        — lookalike sender domain
+      → checkLinks()                — IP links, shorteners, anchor mismatch
+      → checkUrgencyLanguage()      — pressure tactics and threats
+      → checkCredentialHarvesting() — requests for sensitive data
+      → checkAttachments()          — dangerous file types
+      → checkHtmlManipulation()     — hidden text and tracking pixels
   → aggregateRisk() → riskRating (LOW / MEDIUM / HIGH / CRITICAL)
   → buildResultCard() → Gmail sidebar updated
 ```
@@ -160,11 +217,21 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 appsscript.json      Apps Script manifest — scopes, triggers, add-on config
 .clasp.json          CLASP config — scriptId and rootDir
 src/
-  Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings, analyzeEmail
+  Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
   Analyzer.gs        Local rule-based analysis engine — all 8 detection modules
   Cards.gs           All CardService card/widget builders
   Settings.gs        Module toggle storage via PropertiesService.getUserProperties()
 icons/               Add-on icons (16×16, 48×48, 128×128)
+test-emails/         .eml fixture files used by the test suite (not pushed to Apps Script)
+  phishing/          Known phishing and malicious email samples
+  legitimate/        Known-good emails for false-positive regression tests
+  edge-cases/        Edge-case and boundary condition samples
+test-specs/          JSON spec files — one per test scenario (auto-discovered by Jest)
+tests/               Jest test runner and supporting libraries
+  specs/             Test entry point: all-specs.test.js
+  lib/               email-loader.js, spec-loader.js, matcher.js
+  setup/             context.js — vm sandbox loading Analyzer.gs with mocked Google APIs
+  mocks/             gmail-app.js, properties-service.js, logger.js
 ```
 
 ---
