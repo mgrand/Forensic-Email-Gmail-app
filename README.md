@@ -121,7 +121,10 @@ After `clasp push`, refresh Gmail to pick up changes (no re-deployment needed fo
 
 ## Testing
 
-The test suite runs the detection modules against real `.eml` files using Jest. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
+The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are two categories of tests:
+
+- **Spec-driven module tests** run the detection modules in `Analyzer.gs` against real `.eml` files. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
+- **Card-building tests** run `Cards.gs` with a recording `CardService` mock to verify the card structure (e.g. that the disclaimer section is present and shows the correct text variant based on whether threat indicators were found).
 
 ### Setup
 
@@ -228,10 +231,10 @@ test-emails/         .eml fixture files used by the test suite (not pushed to Ap
   edge-cases/        Edge-case and boundary condition samples
 test-specs/          JSON spec files — one per test scenario (auto-discovered by Jest)
 tests/               Jest test runner and supporting libraries
-  specs/             Test entry point: all-specs.test.js
+  specs/             all-specs.test.js (module specs), disclaimer.test.js (card-building)
   lib/               email-loader.js, spec-loader.js, matcher.js
-  setup/             context.js — vm sandbox loading Analyzer.gs with mocked Google APIs
-  mocks/             gmail-app.js, properties-service.js, logger.js
+  setup/             context.js (Analyzer.gs sandbox), cards-context.js (Cards.gs sandbox)
+  mocks/             card-service.js, gmail-app.js, properties-service.js, logger.js
 ```
 
 ---

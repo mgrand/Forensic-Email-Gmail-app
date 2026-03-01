@@ -118,7 +118,11 @@ Risk roll-up logic in `aggregateRisk()`:
 
 ## Testing
 
-The test suite uses Jest to run `Analyzer.gs` against real `.eml` files inside a Node.js `vm` sandbox with mocked Google APIs. Tests are spec-driven: each JSON spec file declares which email to load and what each detection module is expected to produce. The Jest entry point (`tests/specs/all-specs.test.js`) auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
+The test suite uses Jest to run source files (`Analyzer.gs`, `Cards.gs`) inside a Node.js `vm` sandbox with mocked Google APIs.
+
+**Spec-driven module tests** (`all-specs.test.js`) run `Analyzer.gs` detection modules against real `.eml` files. Each JSON spec file declares which email to load and what each module is expected to produce. The Jest entry point auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
+
+**Card-building tests** (`disclaimer.test.js`) run `Cards.gs` inside a vm sandbox with a recording `CardService` mock. The mock captures every fluent builder call (`setHeader`, `addWidget`, `setText`, etc.) into inspectable underscore-prefixed properties (`_header`, `_widgets`, `_text`, etc.) so tests can assert on the resulting card structure.
 
 ### Directory layout
 
@@ -130,17 +134,20 @@ test-emails/         Raw .eml files downloaded from Gmail (⋮ → Download mess
 test-specs/          JSON spec files — one per test scenario
 tests/
   specs/
-    all-specs.test.js  Single Jest entry point — auto-discovers all test-specs/**/*.json
+    all-specs.test.js    Single Jest entry point — auto-discovers all test-specs/**/*.json
+    disclaimer.test.js   Verifies disclaimer section presence and correct text variant
   lib/
-    email-loader.js    Parses .eml via mailparser; builds emailData + msgMock
-    spec-loader.js     Recursively finds all .json files under test-specs/
-    matcher.js         matchIndicators() — compares expected vs actual with regex support
+    email-loader.js      Parses .eml via mailparser; builds emailData + msgMock
+    spec-loader.js       Recursively finds all .json files under test-specs/
+    matcher.js           matchIndicators() — compares expected vs actual with regex support
   setup/
-    context.js         createAnalyzerContext() — loads Analyzer.gs into a vm sandbox
+    context.js           createAnalyzerContext() — loads Analyzer.gs into a vm sandbox
+    cards-context.js     createCardsContext() — loads Cards.gs into a vm sandbox
   mocks/
-    gmail-app.js             GmailApp stub
-    properties-service.js    In-memory UserProperties store (fresh per context)
-    logger.js                Logger.log → console.log
+    card-service.js      Recording CardService mock — fluent builders store data for inspection
+    gmail-app.js         GmailApp stub
+    properties-service.js  In-memory UserProperties store (fresh per context)
+    logger.js            Logger.log → console.log
   package.json
   jest.config.js
 ```
