@@ -1,0 +1,19 @@
+{
+  "name": "forensic-email-tests",
+  "version": "1.0.0",
+  "description": "Test suite for Forensic Email Gmail Add-on analysis modules",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:verbose": "jest --verbose"
+  },
+  "dependencies": {
+    "mailparser": "^3.7.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

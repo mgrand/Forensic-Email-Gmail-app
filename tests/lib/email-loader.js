@@ -1,0 +1,128 @@
+'use strict';
+
+const fs           = require('fs');
+const path         = require('path');
+const { simpleParser } = require('mailparser');
+
+const EMAIL_DIR = path.resolve(__dirname, '../../../test-emails');
+
+/**
+ * Parses a raw .eml file and returns the { emailData, msgMock } pair that
+ * Forensic Email's analysis modules expect.
+ *
+ * emailData mirrors the object built by onGmailMessage() in Main.gs.
+ * msgMock  mirrors the GmailMessage object — only the methods called by the
+ *          analysis modules are implemented (primarily getAttachments(), used
+ *          by checkDangerousAttachments).
+ *
+ * @param {string} relativePath Path to the .eml file relative to test-emails/.
+ * @returns {Promise<{ emailData: Object, msgMock: Object }>}
+ */
+async function loadEmail(relativePath) {
+  var fullPath = path.join(EMAIL_DIR, relativePath);
+
+  if (!fs.existsSync(fullPath)) {
+    throw new Error(
+      'Email fixture not found: ' + fullPath + '\n' +
+      'Download the email from Gmail (⋮ → Download message) and save it to test-emails/' + relativePath
+    );
+  }
+
+  var raw    = fs.readFileSync(fullPath);
+  var parsed = await simpleParser(raw);
+
+  var htmlBody = parsed.html || parsed.textAsHtml || '';
+  var body     = (parsed.text || '').substring(0, 8000);
+
+  var emailData = {
+    subject:  parsed.subject  || '',
+    from:     parsed.from     ? parsed.from.text : '',
+    date:     parsed.date     ? parsed.date.toDateString() : '',
+    body:     body,
+    htmlBody: htmlBody,
+    links:    _extractLinks(htmlBody),
+    headers: {
+      // Use headers.get() for raw string values — these headers are not
+      // structured by mailparser and are returned as plain strings.
+      authResults:    _getHeader(parsed, 'authentication-results'),
+      arcAuthResults: _getHeader(parsed, 'arc-authentication-results'),
+      // Reply-To is a structured address header in mailparser; use the
+      // pre-parsed .replyTo property when available, fall back to the raw
+      // header string if not.
+      replyTo: parsed.replyTo
+        ? parsed.replyTo.text
+        : _getHeader(parsed, 'reply-to'),
+    },
+  };
+
+  var msgMock = _buildMsgMock(parsed, emailData, body, htmlBody);
+
+  return { emailData: emailData, msgMock: msgMock };
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Returns the raw string value of a header, or '' if absent.
+ * mailparser stores headers in a Map; values are strings for most headers.
+ */
+function _getHeader(parsed, name) {
+  var val = parsed.headers.get(name.toLowerCase());
+  if (val === undefined || val === null) return '';
+  if (typeof val === 'string') return val;
+  // Fallback: coerce structured objects to string
+  return val.text || val.value || String(val);
+}
+
+/**
+ * Mirrors the subset of GmailMessage that analysis modules call.
+ * Only methods actually used by check*() functions are implemented;
+ * any unexpected call will throw, making the gap visible immediately.
+ */
+function _buildMsgMock(parsed, emailData, body, htmlBody) {
+  return {
+    getSubject:   function () { return emailData.subject; },
+    getFrom:      function () { return emailData.from; },
+    getDate:      function () { return parsed.date || new Date(0); },
+    getPlainBody: function () { return body; },
+    getBody:      function () { return htmlBody; },
+    getHeader:    function (name) { return _getHeader(parsed, name.toLowerCase()); },
+
+    /**
+     * Returns an array of attachment mock objects.
+     * Each exposes the three methods checkDangerousAttachments() calls:
+     *   getName(), getContentType(), getSize().
+     */
+    getAttachments: function () {
+      return (parsed.attachments || []).map(function (att) {
+        return {
+          getName:        function () { return att.filename    || ''; },
+          getContentType: function () { return att.contentType || ''; },
+          getSize:        function () { return att.size        || 0;  },
+        };
+      });
+    },
+  };
+}
+
+/**
+ * Replicates the _extractLinks() logic from Main.gs so that emailData.links
+ * is populated the same way the production code populates it.
+ * Capped at 30 links; skips mailto: and javascript: hrefs.
+ */
+function _extractLinks(html) {
+  var links = [];
+  var re = /<a[^>]+href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  var m;
+  while ((m = re.exec(html)) !== null && links.length < 30) {
+    var href = m[1];
+    if (href.indexOf('mailto:') === 0 || href.indexOf('javascript:') === 0) continue;
+    var text = m[2].replace(/<[^>]+>/g, '').trim().substring(0, 100);
+    links.push({ href: href, text: text });
+  }
+  return links;
+}
+
+module.exports = { loadEmail: loadEmail };
