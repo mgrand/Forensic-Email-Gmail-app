@@ -139,6 +139,10 @@ function buildSettingsCard(statusMessage) {
 // buildHomepageCard — shown when add-on is opened outside an email context
 // ---------------------------------------------------------------------------
 function buildHomepageCard() {
+  // The icon URL is the same 128×128 PNG already referenced by logoUrl in
+  // appsscript.json, so it is guaranteed to be accessible from Apps Script.
+  var ICON_URL = 'https://drive.google.com/uc?export=view&id=1dd9l8CZUZfGswYvRIZJvDQpRHelenHJS';
+
   var section = CardService.newCardSection()
     .addWidget(
       CardService.newTextParagraph()
@@ -147,6 +151,11 @@ function buildHomepageCard() {
     .addWidget(
       CardService.newTextParagraph()
         .setText('Use <b>\u2699 Settings</b> to enable or disable individual detection modules.')
+    )
+    .addWidget(
+      CardService.newImage()
+        .setImageUrl(ICON_URL)
+        .setAltText('Forensic Email icon')
     );
 
   return CardService.newCardBuilder()
