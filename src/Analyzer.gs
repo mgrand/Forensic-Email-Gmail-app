@@ -427,55 +427,62 @@ function checkLinks(links) {
     }
   });
 
-  // Build indicators — one per issue type, listing up to 2 examples
+  // Persist all flagged link arrays so the "View Links" button can display them.
+  // Stored as a single JSON object keyed by category name. Overwritten on every
+  // analysis; non-fatal if storage fails.
+  try {
+    var linkData = {};
+    if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
+    if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
+    if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
+    if (anchorMismatchLinks.length > 0) linkData['Anchor Text Mismatch']         = anchorMismatchLinks;
+    if (deepSubdomainLinks.length > 0)  linkData['Excessive Subdomains']         = deepSubdomainLinks;
+    if (httpLinks.length > 0)           linkData['Unencrypted HTTP Links']        = httpLinks;
+    PropertiesService.getUserProperties()
+      .setProperty('fe_link_indicators', JSON.stringify(linkData));
+  } catch (err) { /* non-fatal — detail card shows a "no data" message on read failure */ }
+
+  // Build indicators — one per issue type.
   if (ipLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'IP Address Links',
-      description: ipLinks.length + ' link(s) point directly to an IP address rather than a domain. ' +
-                   'Example: ' + _topN(ipLinks, 2)
+      description: ipLinks.length + ' link(s) point directly to an IP address rather than a domain.'
     });
   }
   if (shortenerLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'URL Shorteners',
-      description: shortenerLinks.length + ' link(s) use URL shortening services that hide the real destination. ' +
-                   'Example: ' + _topN(shortenerLinks, 2)
+      description: shortenerLinks.length + ' link(s) use URL shortening services that hide the real destination.'
     });
   }
   if (punycodeLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Homograph / Punycode Domains',
-      description: punycodeLinks.length + ' link(s) use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites. ' +
-                   'Example: ' + _topN(punycodeLinks, 2)
+      description: punycodeLinks.length + ' link(s) use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites.'
     });
   }
   if (anchorMismatchLinks.length > 0) {
-    var ex = anchorMismatchLinks[0];
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Anchor Text Mismatch',
-      description: anchorMismatchLinks.length + ' link(s) display a domain ("' + ex.textDomain +
-                   '") that differs from where the link actually goes ("' + ex.urlDomain + '"). ' +
-                   'This is a classic phishing technique.'
+      description: anchorMismatchLinks.length + ' link(s) display a domain name that differs from where the link actually goes. This is a classic phishing technique.'
     });
   }
   if (deepSubdomainLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'Excessive Subdomains',
-      description: deepSubdomainLinks.length + ' link(s) have unusually deep subdomain nesting, a technique used to bury the real domain at the end. ' +
-                   'Example: ' + _topN(deepSubdomainLinks, 2)
+      description: deepSubdomainLinks.length + ' link(s) have unusually deep subdomain nesting, a technique used to bury the real domain at the end.'
     });
   }
   if (httpLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Unencrypted HTTP Links',
-      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted. ' +
-                   'Example: ' + _topN(httpLinks, 2)
+      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted.'
     });
   }
 
@@ -963,10 +970,6 @@ function _levenshtein(a, b) {
     prev = curr.slice();
   }
   return prev[n];
-}
-
-function _topN(arr, n) {
-  return arr.slice(0, n).join(', ');
 }
 
 function _concat(target, source) {

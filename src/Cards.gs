@@ -93,6 +93,24 @@ function buildResultCard(result) {
             )
         );
       }
+
+      // Link Analysis indicators get a "View Links" button that pushes a card
+      // listing every flagged URL for this category, separated by dividers.
+      // The category parameter is the lookup key in the stored fe_link_indicators object.
+      if (ind.module === 'Link Analysis') {
+        indicatorsSection.addWidget(
+          CardService.newButtonSet()
+            .addButton(
+              CardService.newTextButton()
+                .setText('View Links')
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('showFlaggedLinks')
+                    .setParameters({ category: ind.category })
+                )
+            )
+        );
+      }
     });
   }
 
@@ -302,6 +320,83 @@ function showHiddenElements(e) {
       cardBuilder.addSection(section);
     });
   }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// showFlaggedLinks — detail card pushed by the "View Links" button
+// ---------------------------------------------------------------------------
+
+/**
+ * Button action handler. Reads the flagged-link data stored during the most
+ * recent analysis and pushes a card listing every link for the requested
+ * category, separated by horizontal dividers.
+ *
+ * For most categories each item is a plain URL string. For Anchor Text
+ * Mismatch each item is an object { display, actual, textDomain, urlDomain }
+ * and two rows are shown: the text the link displayed and the actual URL.
+ *
+ * @param {Object} e - Add-on event object; e.commonEventObject.parameters.category
+ *   must equal one of the Link Analysis category strings.
+ */
+function showFlaggedLinks(e) {
+  var category = ((e.commonEventObject || {}).parameters || {}).category || '';
+
+  var cardBuilder = CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle(category || 'Flagged Links')
+        .setSubtitle('Detected during last analysis')
+    );
+
+  var raw;
+  try {
+    raw = PropertiesService.getUserProperties().getProperty('fe_link_indicators');
+  } catch (err) { raw = null; }
+
+  var linkData = raw ? JSON.parse(raw) : {};
+  var links    = linkData[category] || [];
+
+  var section = CardService.newCardSection();
+
+  if (links.length === 0) {
+    section.addWidget(
+      CardService.newTextParagraph()
+        .setText('No link data available. Re-open the email to refresh the analysis.')
+    );
+  } else {
+    links.forEach(function(link, idx) {
+      if (idx > 0) section.addWidget(CardService.newDivider());
+
+      if (typeof link === 'string') {
+        // Plain URL — all categories except Anchor Text Mismatch.
+        section.addWidget(
+          CardService.newTextParagraph().setText(link)
+        );
+      } else {
+        // Anchor Text Mismatch: { display, actual, textDomain, urlDomain }
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('Displayed as')
+            .setText(link.display || link.textDomain || '(unknown)')
+            .setWrapText(true)
+        );
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('Actual URL')
+            .setText(link.actual || '(unknown)')
+            .setWrapText(true)
+        );
+      }
+    });
+  }
+
+  cardBuilder.addSection(section);
 
   return CardService.newActionResponseBuilder()
     .setNavigation(

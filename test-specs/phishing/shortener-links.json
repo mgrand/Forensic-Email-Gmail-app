@@ -1,0 +1,15 @@
+{
+  "email": "phishing/shortener-links.eml",
+  "_description": "Email with a shortened URL — links module must flag URL Shorteners; description must not contain 'Example:'",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "URL Shorteners",
+          "description": "/^(?!.*Example:).*link\\(s\\) use URL shortening/"
+        }
+      ]
+    }
+  }
+}

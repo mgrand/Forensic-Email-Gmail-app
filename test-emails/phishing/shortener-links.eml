@@ -1,0 +1,10 @@
+From: Suspicious Sender <sender@suspicious-domain.com>
+To: victim@example.com
+Subject: Click this link
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>You have a pending package. Click below to confirm delivery:</p>
+<a href="https://bit.ly/3xAmPle">Click here to confirm</a>
+</body></html>
