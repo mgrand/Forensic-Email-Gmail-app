@@ -1,14 +1,16 @@
 // Main.gs — Trigger entry points for the Forensic Email Workspace Add-on.
 //
 // Trigger functions referenced in appsscript.json:
-//   onGmailMessage  — contextual trigger, fires when user opens an email;
+//   onGmailMessage  — contextual trigger (gmail), fires when user opens an email;
 //                     runs analysis immediately and returns the result card
+//   onHomepage      — gmail-specific homepage trigger, fires when the add-on
+//                     panel is opened outside of an email context
 //   onSettings      — universal action, opens the settings card
 //
-// There is no homepageTrigger defined in appsscript.json.  Without one the
-// result card returned by onGmailMessage is the root of the navigation stack
-// (nothing below it) so no back arrow appears while an email is selected.
-// Gmail automatically returns to an empty panel when the email is closed.
+// homepageTrigger is defined under addOns.gmail (not addOns.common) so that
+// Gmail can manage homepage and contextual card stacks independently.  If they
+// share a stack the contextual result card is pushed on top of the homepage
+// card, which creates a back arrow; keeping them gmail-scoped avoids this.
 
 /**
  * Gmail contextual trigger — called whenever the user opens an email.
@@ -47,6 +49,17 @@ function onGmailMessage(e) {
   var result = analyzeEmailLocally(emailData, msg, mods);
 
   return buildResultCard(result).build();
+}
+
+/**
+ * Gmail-specific homepage trigger — shown when the add-on panel is opened
+ * in Gmail outside of an email context (no email selected).
+ *
+ * @param {Object} e
+ * @returns {CardService.Card}
+ */
+function onHomepage(e) {
+  return buildHomepageCard().build();
 }
 
 /**

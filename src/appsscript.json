@@ -19,6 +19,9 @@
       ]
     },
     "gmail": {
+      "homepageTrigger": {
+        "runFunction": "onHomepage"
+      },
       "contextualTriggers": [
         {
           "unconditional": {},

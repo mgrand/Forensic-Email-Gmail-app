@@ -101,6 +101,32 @@ function buildResultCard(result) {
 }
 
 // ---------------------------------------------------------------------------
+// buildHomepageCard — shown when add-on panel is opened outside an email
+// ---------------------------------------------------------------------------
+function buildHomepageCard() {
+  var section = CardService.newCardSection()
+    .addWidget(
+      CardService.newTextParagraph()
+        .setText('Open an email in Gmail to scan it automatically for phishing, spoofing, suspicious links, and other security threats.')
+    )
+    .addWidget(
+      CardService.newTextParagraph()
+        .setText('Use <b>\u2699 Settings</b> to enable or disable individual detection modules.')
+    );
+
+  return CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle('Forensic Email')
+        .setSubtitle('Rule-based email security')
+        .setImageUrl(FORENSIC_EMAIL_ICON_URL)
+        .setImageStyle(CardService.ImageStyle.SQUARE)
+        .setImageAltText('Forensic Email')
+    )
+    .addSection(section);
+}
+
+// ---------------------------------------------------------------------------
 // buildSettingsCard — module toggle switches, shown via ⚙ Settings
 // ---------------------------------------------------------------------------
 function buildSettingsCard(statusMessage) {
