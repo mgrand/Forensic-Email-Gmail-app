@@ -83,7 +83,14 @@ function buildResultCard(result) {
     });
   }
 
+  // DisplayStyle.REPLACE causes the result card to replace the homepage card
+  // in the navigation stack rather than being pushed on top of it.  Without
+  // this, a back arrow appears that returns to the homepage card; with it,
+  // the result card has no parent in the stack so no back arrow is shown.
+  // Returning to the homepage card when no email is selected is handled
+  // automatically by Gmail when the contextual trigger is no longer active.
   return CardService.newCardBuilder()
+    .setDisplayStyle(CardService.DisplayStyle.REPLACE)
     .setHeader(
       CardService.newCardHeader()
         .setTitle('Forensic Email')
