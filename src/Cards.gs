@@ -17,6 +17,10 @@ var MODULE_CONFIG = [
 // buildResultCard — the main analysis output
 // ---------------------------------------------------------------------------
 
+// Icon served from Google Drive; matches the logoUrl in appsscript.json.
+var FORENSIC_EMAIL_ICON_URL =
+  'https://drive.google.com/uc?export=view&id=1dd9l8CZUZfGswYvRIZJvDQpRHelenHJS';
+
 /**
  * Builds the analysis result card.
  */
@@ -88,6 +92,9 @@ function buildResultCard(result) {
       CardService.newCardHeader()
         .setTitle('Forensic Email')
         .setSubtitle('Analysis complete')
+        .setImageUrl(FORENSIC_EMAIL_ICON_URL)
+        .setImageStyle(CardService.ImageStyle.SQUARE)
+        .setImageAltText('Forensic Email')
     )
     .addSection(riskSection)
     .addSection(indicatorsSection);
