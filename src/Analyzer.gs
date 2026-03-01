@@ -718,9 +718,13 @@ function checkHtmlManipulation(htmlBody) {
     // ── Signal 3 / Signal 4: classify by aria-hidden and word count ──────────
     // _findMatchingCloseIdx() counts nesting depth so that a hidden <div> that
     // contains inner <div> elements still has its content extracted correctly.
+    // _innerHtmlExcludingOverrides() then removes child subtrees that carry an
+    // explicit display or visibility override — those children are rendered by
+    // the browser and their text is not actually hidden, so including them in
+    // the word count would produce false positives.
     var closePos  = _findMatchingCloseIdx(tokens, ti);
     var innerHtml = closePos !== -1
-      ? htmlBody.substring(tok.endIndex + 1, tokens[closePos].index)
+      ? _innerHtmlExcludingOverrides(htmlBody, tokens, ti, closePos, styleVal)
       : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
 
     // [B] Strip tags then decode HTML entities before word-splitting so that
@@ -1171,4 +1175,82 @@ function _findMatchingCloseIdx(tokens, openPos) {
     else if (tokens[k].type === 'close') { if (--depth === 0) return k; }
   }
   return -1;
+}
+
+/**
+ * Returns the inner HTML of a hidden element with the byte ranges of any
+ * child elements that explicitly override the parent's hiding style removed.
+ *
+ * Only display:none → display:<non-none> and visibility:hidden →
+ * visibility:visible overrides are detected.  These are the CSS properties
+ * where a single child attribute reliably overrules the ancestor's value and
+ * makes the child's content visible to the user.  color and font-size
+ * overrides are not detected — without a full CSS cascade they cannot be
+ * determined reliably, and they are far less commonly legitimately overridden.
+ *
+ * @param {string} html          Full HTML source string.
+ * @param {Array}  tokens        Token array produced by _tokenizeHtml().
+ * @param {number} openPos       Index in tokens[] of the outer open tag.
+ * @param {number} closePos      Index in tokens[] of the matching close tag.
+ * @param {string} hidingStyleVal style attribute value of the outer element.
+ * @returns {string} Inner HTML with overriding child subtrees excised.
+ */
+function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingStyleVal) {
+  var isDisplayNone      = /display\s*:\s*none/i.test(hidingStyleVal);
+  var isVisibilityHidden = /visibility\s*:\s*hidden/i.test(hidingStyleVal);
+
+  // Fast path: neither property we can track is hiding this element.
+  if (!isDisplayNone && !isVisibilityHidden) {
+    return html.substring(tokens[openPos].endIndex + 1, tokens[closePos].index);
+  }
+
+  // A child overrides display:none if it sets display to any value other than
+  // none/inherit/initial/unset (all of which continue to hide the element).
+  // A child overrides visibility:hidden only if it explicitly sets
+  // visibility:visible (visibility:inherit would continue to hide it).
+  var OVERRIDE_DISPLAY_RE =
+    /display\s*:\s*(?!none\b|inherit\b|initial\b|unset\b)[\w-]+/i;
+  var OVERRIDE_VIS_RE = /visibility\s*:\s*visible/i;
+
+  // Walk child tokens and collect byte ranges that belong to overriding subtrees.
+  var skipRanges = [];
+  var skipUntil  = -1;
+
+  for (var i = openPos + 1; i < closePos; i++) {
+    var tok = tokens[i];
+    if (tok.index <= skipUntil) continue;  // already inside a skipped subtree
+    if (tok.type !== 'open') continue;
+
+    var childStyle = (_parseTagAttrs(tok.attrsStr)['style'] || '');
+    var overrides  =
+      (isDisplayNone      && OVERRIDE_DISPLAY_RE.test(childStyle)) ||
+      (isVisibilityHidden && OVERRIDE_VIS_RE.test(childStyle));
+
+    if (overrides) {
+      var childClose = _findMatchingCloseIdx(tokens, i);
+      var rangeEnd   = childClose !== -1 ? tokens[childClose].endIndex : tok.endIndex;
+      skipRanges.push([tok.index, rangeEnd]);
+      skipUntil = rangeEnd;
+    }
+  }
+
+  var startOffset = tokens[openPos].endIndex + 1;
+  var endOffset   = tokens[closePos].index;
+
+  if (skipRanges.length === 0) {
+    return html.substring(startOffset, endOffset);
+  }
+
+  // Stitch together the inner HTML with the overriding child ranges excised.
+  var parts = [];
+  var pos   = startOffset;
+  for (var j = 0; j < skipRanges.length; j++) {
+    var skipStart = skipRanges[j][0];
+    var skipEnd   = skipRanges[j][1] + 1;  // +1: exclusive upper bound
+    if (skipStart > pos) parts.push(html.substring(pos, skipStart));
+    pos = skipEnd;
+  }
+  if (pos < endOffset) parts.push(html.substring(pos, endOffset));
+
+  return parts.join('');
 }
