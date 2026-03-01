@@ -42,6 +42,14 @@ function onGmailMessage(e) {
   var mods   = getModuleSettings();
   var result = analyzeEmailLocally(emailData, msg, mods);
 
+  // Cache the result so toggleDisplayMode() can rebuild the card when the
+  // user switches between side and wide display modes without re-running
+  // the full analysis.
+  try {
+    PropertiesService.getUserProperties()
+      .setProperty('fe_last_result', JSON.stringify(result));
+  } catch (err) { /* non-fatal — toggle falls back to empty result */ }
+
   return buildResultCard(result).build();
 }
 

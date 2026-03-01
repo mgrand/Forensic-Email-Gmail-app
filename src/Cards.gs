@@ -16,9 +16,48 @@ var MODULE_CONFIG = [
 // ---------------------------------------------------------------------------
 // buildResultCard — the main analysis output
 // ---------------------------------------------------------------------------
+
+/**
+ * Builds the analysis result card.
+ *
+ * Display mode is read from UserProperties ('fe_display_mode'):
+ *   side (default) — standard narrow panel; Threat Indicators section is
+ *                    collapsible with the first 3 indicators always visible.
+ *   wide           — all indicators expanded and always visible, matching
+ *                    the wider-panel style toggled by the Side/Wide buttons.
+ */
 function buildResultCard(result) {
-  var riskRating = result.riskRating || 'UNKNOWN';
-  var summary    = result.summary    || '';
+  var riskRating  = result.riskRating || 'UNKNOWN';
+  var summary     = result.summary    || '';
+  var displayMode = PropertiesService.getUserProperties()
+                      .getProperty('fe_display_mode') || 'side';
+  var isWide      = (displayMode === 'wide');
+
+  // ── Side / Wide mode toggle ───────────────────────────────────────────────
+  // Appears directly below the card header, mimicking the top-bar toggle
+  // found in other Gmail add-ons.  FILLED style = currently active mode.
+  var toggleAction = CardService.newAction().setFunctionName('toggleDisplayMode');
+
+  var modeToggleSection = CardService.newCardSection()
+    .addWidget(
+      CardService.newButtonSet()
+        .addButton(
+          CardService.newTextButton()
+            .setText('Side')
+            .setOnClickAction(toggleAction)
+            .setTextButtonStyle(isWide
+              ? CardService.TextButtonStyle.TEXT
+              : CardService.TextButtonStyle.FILLED)
+        )
+        .addButton(
+          CardService.newTextButton()
+            .setText('Wide')
+            .setOnClickAction(toggleAction)
+            .setTextButtonStyle(isWide
+              ? CardService.TextButtonStyle.FILLED
+              : CardService.TextButtonStyle.TEXT)
+        )
+    );
 
   // ── Risk + Summary ────────────────────────────────────────────────────────
   var riskSection = CardService.newCardSection()
@@ -32,10 +71,16 @@ function buildResultCard(result) {
     );
 
   // ── Threat Indicators ─────────────────────────────────────────────────────
+  // In side mode the section is collapsible so the card stays compact.
+  // In wide mode all indicators are always visible.
   var indicatorsSection = CardService.newCardSection()
-    .setHeader('Threat Indicators')
-    .setCollapsible(true)
-    .setNumUncollapsibleWidgets(3);
+    .setHeader('Threat Indicators');
+
+  if (!isWide) {
+    indicatorsSection
+      .setCollapsible(true)
+      .setNumUncollapsibleWidgets(3);
+  }
 
   var indicators = result.indicators || [];
   if (indicators.length === 0) {
@@ -84,6 +129,7 @@ function buildResultCard(result) {
         .setTitle('Forensic Email')
         .setSubtitle('Analysis complete')
     )
+    .addSection(modeToggleSection)
     .addSection(riskSection)
     .addSection(indicatorsSection);
 }
@@ -260,6 +306,36 @@ function showHiddenElements(e) {
   return CardService.newActionResponseBuilder()
     .setNavigation(
       CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// toggleDisplayMode — handler for the Side / Wide button bar
+// ---------------------------------------------------------------------------
+
+/**
+ * Flips the stored display mode between 'side' and 'wide', then rebuilds
+ * the result card from the cached last-analysis result so the user sees the
+ * new layout without waiting for the email to be re-analysed.
+ *
+ * If no cached result is available (e.g. first run after an install), the
+ * card is rebuilt with a placeholder result that prompts the user to re-open
+ * their email.
+ */
+function toggleDisplayMode(e) {
+  var props   = PropertiesService.getUserProperties();
+  var current = props.getProperty('fe_display_mode') || 'side';
+  props.setProperty('fe_display_mode', current === 'wide' ? 'side' : 'wide');
+
+  var raw    = props.getProperty('fe_last_result');
+  var result = raw
+    ? JSON.parse(raw)
+    : { riskRating: 'UNKNOWN', summary: 'No cached result — please re-open the email.', indicators: [] };
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
     )
     .build();
 }
