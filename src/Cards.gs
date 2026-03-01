@@ -56,7 +56,13 @@ function buildResultCard(result) {
         .setText('No threat indicators detected. This email passed all active checks.')
     );
   } else {
-    indicators.forEach(function(ind) {
+    indicators.forEach(function(ind, idx) {
+      // Separator between indicators; the closing divider at the section
+      // bottom handles the line after the last one.
+      if (idx > 0) {
+        indicatorsSection.addWidget(CardService.newDivider());
+      }
+
       // Label: [Module] Category
       var moduleTag = ind.module ? '[' + ind.module + '] ' : '';
       var label = moduleTag + _formatCategory(ind.category);
