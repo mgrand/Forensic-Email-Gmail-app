@@ -4,7 +4,7 @@ const fs           = require('fs');
 const path         = require('path');
 const { simpleParser } = require('mailparser');
 
-const EMAIL_DIR = path.resolve(__dirname, '../../../test-emails');
+const EMAIL_DIR = path.resolve(__dirname, '../../test-emails');
 
 /**
  * Parses a raw .eml file and returns the { emailData, msgMock } pair that

@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/clean-newsletter.eml",
+  "_description": "Simple legitimate newsletter — expects zero indicators from all modules",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "spoofing":      { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         { "noIndicators": true },
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html":          { "noIndicators": true }
+  }
+}

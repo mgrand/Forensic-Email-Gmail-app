@@ -1,0 +1,63 @@
+MIME-Version: 1.0
+Date: Sat, 28 Feb 2026 10:00:00 +0000
+Message-ID: <20260228100000.abc12345@readingclub.org>
+From: Alice Thornfield <alice@readingclub.org>
+To: subscriber@example.com
+Subject: Reading Club - February 2026 Newsletter
+Authentication-Results: mail.readingclub.org;
+  spf=pass smtp.mailfrom=readingclub.org;
+  dkim=pass header.d=readingclub.org header.s=mail;
+  dmarc=pass action=none header.from=readingclub.org
+Content-Type: multipart/alternative; boundary="----=_alt_boundary_001"
+
+------=_alt_boundary_001
+Content-Type: text/plain; charset=UTF-8
+
+Reading Club Monthly Newsletter - February 2026
+
+Welcome to the February edition of the Reading Club Newsletter.
+This month we finished "The Lighthouse Keeper" by James Harrington,
+and our members shared thoughtful reflections on the themes of
+solitude and community.
+
+Our next meeting will be held on Saturday, March 7th at 3:00 PM at
+the Oak Street Community Centre. We will be starting "River of Stars"
+by Margaret Lowe for our March session. Copies are available at the
+local library.
+
+We hope to see you there. If you have any questions or topic
+suggestions for our next meeting, please reply to this email.
+
+Best regards,
+Alice Thornfield
+Club Coordinator
+
+------=_alt_boundary_001
+Content-Type: text/html; charset=UTF-8
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Reading Club Newsletter</title>
+</head>
+<body style="font-family: Arial, sans-serif; color: #333333; padding: 20px;">
+  <h1 style="color: #444444;">Reading Club Monthly Newsletter</h1>
+  <h2>February 2026</h2>
+  <p>Welcome to the February edition of the Reading Club Newsletter.
+  This month we finished <em>The Lighthouse Keeper</em> by James Harrington,
+  and our members shared thoughtful reflections on the themes of solitude
+  and community.</p>
+  <p>Our next meeting will be held on Saturday, March 7th at 3:00&nbsp;PM at
+  the Oak Street Community Centre. We will be starting <em>River of Stars</em>
+  by Margaret Lowe for our March session. Copies are available at the
+  local library.</p>
+  <p>We hope to see you there. If you have any questions or topic suggestions
+  for our next meeting, please reply to this email.</p>
+  <p>Best regards,<br>
+  Alice Thornfield<br>
+  Club Coordinator</p>
+</body>
+</html>
+
+------=_alt_boundary_001--

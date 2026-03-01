@@ -13,7 +13,8 @@
  *      listed in spec.modules.
  *   4. Each module describe block has a beforeAll that loads the .eml fixture,
  *      builds a fresh vm context with Google API mocks, and calls the relevant
- *      check*() function from Analyzer.gs.
+ *      check*() function from Analyzer.gs using that function's exact signature
+ *      (each module receives different arguments — headers, body, links, etc.).
  *   5. One or two test() calls assert the output against the expected values
  *      defined in the spec.
  *
@@ -37,10 +38,10 @@ var MODULE_FUNCTION = {
   auth:          'checkAuthentication',
   spoofing:      'checkSenderSpoofing',
   typosquatting: 'checkTyposquatting',
-  links:         'checkSuspiciousLinks',
+  links:         'checkLinks',
   urgency:       'checkUrgencyLanguage',
   credentials:   'checkCredentialHarvesting',
-  attachments:   'checkDangerousAttachments',
+  attachments:   'checkAttachments',
   html:          'checkHtmlManipulation',
 };
 
@@ -110,13 +111,38 @@ if (allSpecs.length === 0) {
           beforeAll(function () {
             var ctx = createAnalyzerContext();
 
+            // Each check*() function in Analyzer.gs has its own signature.
+            // Extract the sender domain once for modules that need it.
+            var _fromDomainMatch = /<[^@]*@([^>]+)>/.exec(emailData.from || '') ||
+                                   /@([^\s>]+)/.exec(emailData.from || '');
+            var _fromDomain = _fromDomainMatch ? _fromDomainMatch[1].toLowerCase() : '';
+
             var result;
-            if (moduleKey === 'attachments') {
-              result = ctx[fnName](emailData, msgMock);
-            } else if (moduleKey === 'html') {
-              result = ctx[fnName](emailData.htmlBody);
-            } else {
-              result = ctx[fnName](emailData);
+            switch (moduleKey) {
+              case 'auth':
+                result = ctx[fnName](emailData.headers);
+                break;
+              case 'spoofing':
+                result = ctx[fnName](emailData.headers, emailData.from);
+                break;
+              case 'typosquatting':
+                result = ctx[fnName](emailData.from, _fromDomain);
+                break;
+              case 'links':
+                result = ctx[fnName](emailData.links);
+                break;
+              case 'urgency':
+              case 'credentials':
+                result = ctx[fnName](emailData.body);
+                break;
+              case 'attachments':
+                result = ctx[fnName](msgMock);
+                break;
+              case 'html':
+                result = ctx[fnName](emailData.htmlBody);
+                break;
+              default:
+                result = ctx[fnName](emailData);
             }
 
             indicators = Array.isArray(result) ? result : [];
