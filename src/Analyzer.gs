@@ -131,6 +131,25 @@ var URGENCY_CHECKS = [
   }
 ];
 
+// _NEGATION_RE — matches words and phrases that negate an apparent credential
+// request, indicating the surrounding text is a warning rather than a solicitation.
+// Used by _isNegatedInContext() as a second line of defence after pattern matching.
+var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|shouldn't|should\s+not)\b/i;
+
+// CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
+//
+// Each entry defines one indicator category.  Patterns in the same entry are tested
+// in order; the first match wins.  Two strategies keep false-positive rates low:
+//
+//   1. Verb-anchored patterns: most patterns require an explicit request verb
+//      (enter, provide, send, share, submit, confirm, verify, input, give, supply,
+//      update, type) in the same clause as the credential term.  This prevents bare
+//      mentions in security-awareness text ("your SSN is protected") from matching.
+//
+//   2. Negation guard: checkCredentialHarvesting() calls _isNegatedInContext() after
+//      every match.  If a negation signal (never, not, won't, …) appears within
+//      80 characters before the match the indicator is suppressed, catching
+//      protective phrasing such as "We will never ask for your SSN or ATM PIN".
 var CREDENTIAL_CHECKS = [
   {
     category: 'Password Request',
@@ -145,16 +164,20 @@ var CREDENTIAL_CHECKS = [
     category: 'SSN Request',
     severity: 'high',
     patterns: [
-      /social\s+security\s+number/i, /\bssn\b/i, /national\s+id\s+number/i
+      /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?(?:ssn|social\s+security\s+number)/i,
+      /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?national\s+id(?:\s+number)?/i
     ]
   },
   {
     category: 'Credit / Debit Card Request',
     severity: 'high',
     patterns: [
-      /credit\s+card\s+number/i, /debit\s+card\s+number/i,
-      /card\s+details/i, /\bcvv\b/i, /card\s+verification/i,
-      /billing\s+information/i, /payment\s+card\s+number/i
+      /credit\s+card\s+number/i,
+      /debit\s+card\s+number/i,
+      /payment\s+card\s+number/i,
+      /(?:enter|provide|send|share|submit|type)\s+(?:your\s+)?card\s+(?:details|information)/i,
+      /(?:enter|provide|send|share|submit|type)\s+(?:your\s+)?cvv\b/i,
+      /card\s+verification/i
     ]
   },
   {
@@ -169,16 +192,19 @@ var CREDENTIAL_CHECKS = [
     category: 'PIN Request',
     severity: 'medium',
     patterns: [
-      /(?:enter|provide|type)\s+your\s+pin\b/i, /your\s+\d{4}.digit\s+pin/i,
-      /\batm\s+pin\b/i
+      /(?:enter|provide|type)\s+your\s+pin\b/i,
+      /your\s+\d{4}.digit\s+pin/i,
+      /(?:enter|provide|send|share|submit|type)\s+(?:your\s+)?atm\s+pin\b/i
     ]
   },
   {
     category: 'Bank Account Request',
     severity: 'high',
     patterns: [
-      /bank\s+account\s+number/i, /routing\s+number/i,
-      /account\s+and\s+routing/i, /wire\s+transfer\s+details/i
+      /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?bank\s+account(?:\s+number)?/i,
+      /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?routing\s+number/i,
+      /account\s+and\s+routing/i,
+      /wire\s+transfer\s+(?:details|information)/i
     ]
   }
 ];
@@ -590,6 +616,21 @@ function checkUrgencyLanguage(body) {
 // Module 6 — Credential Harvesting Language
 // ─────────────────────────────────────────────────────────────────────────────
 
+/**
+ * Scans the plain-text body for phrases that indicate the email is soliciting
+ * sensitive credentials.
+ *
+ * Two defences reduce false positives:
+ *   1. Patterns require an explicit request verb (enter, provide, share, etc.)
+ *      in the same clause as the credential term, so bare mentions in warnings
+ *      or informational text do not match.
+ *   2. After a pattern match, _isNegatedInContext() checks whether a negation
+ *      signal (never, not, won't, etc.) appears within 80 characters before the
+ *      match.  If so, the match is treated as a protective mention and suppressed.
+ *
+ * @param {string} body - Plain-text email body (max 8 000 chars).
+ * @returns {Array} indicators
+ */
 function checkCredentialHarvesting(body) {
   var indicators = [];
   if (!body) return indicators;
@@ -599,8 +640,11 @@ function checkCredentialHarvesting(body) {
     var example = '';
     check.patterns.forEach(function(pattern) {
       if (!found) {
-        var m = body.match(pattern);
-        if (m) { found = true; example = m[0]; }
+        var m = pattern.exec(body);
+        if (m && !_isNegatedInContext(body, m.index, 80)) {
+          found = true;
+          example = m[0];
+        }
       }
     });
     if (found) {
@@ -1043,6 +1087,18 @@ function _levenshtein(a, b) {
 
 function _concat(target, source) {
   source.forEach(function(item) { target.push(item); });
+}
+
+// Returns true if a negation signal (_NEGATION_RE) appears within windowSize
+// characters immediately before matchIndex in body.  A negation signal indicates
+// that the matched credential term is being mentioned in a protective or warning
+// context rather than as an actual solicitation (e.g. "We will never ask for your
+// SSN").  The window is kept short (default 80 chars — roughly one sentence) to
+// avoid suppressing genuine requests that happen to follow an unrelated negation.
+function _isNegatedInContext(body, matchIndex, windowSize) {
+  var start  = Math.max(0, matchIndex - windowSize);
+  var window = body.substring(start, matchIndex);
+  return _NEGATION_RE.test(window);
 }
 
 // Returns the true public suffix string for the given hostname labels array,
