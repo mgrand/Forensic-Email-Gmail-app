@@ -1,0 +1,10 @@
+From: Phishing Sender <noreply@phishing.com>
+To: victim@example.com
+Subject: Secure your PayPal UK account
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Action required on your PayPal account. Click to secure it:</p>
+<a href="https://secure.paypal.co.uk.phishing.com/login">Secure account</a>
+</body></html>

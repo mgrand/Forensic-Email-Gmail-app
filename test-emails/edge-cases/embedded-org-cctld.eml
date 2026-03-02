@@ -1,0 +1,10 @@
+From: Phishing Sender <phish@org.tv>
+To: victim@example.com
+Subject: Donate to Red Cross
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Support our cause. Donate today:</p>
+<a href="https://redcross.org.tv/donate">Donate now</a>
+</body></html>

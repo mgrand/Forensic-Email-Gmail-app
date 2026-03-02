@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/embedded-ccsld.eml",
+  "_description": "Domain embeds the two-label ccSLD .co.uk before the true .com suffix — tests 2-label suffix detection",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" }
+      ]
+    }
+  }
+}

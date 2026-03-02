@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/normal-subdomain.eml",
+  "_description": "Two labels before .com (abc.example) — boundary case, must produce no link indicators",
+  "modules": {
+    "links": { "noIndicators": true }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/embedded-org-cctld.eml",
+  "_description": "Domain embeds .org before the unknown ccTLD .tv — must flag Embedded Public Suffix",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" }
+      ]
+    }
+  }
+}

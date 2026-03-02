@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/normal-subdomain-ccsld.eml",
+  "_description": "Two labels before .co.uk (abc.example) — boundary case, must produce no link indicators",
+  "modules": {
+    "links": { "noIndicators": true }
+  }
+}

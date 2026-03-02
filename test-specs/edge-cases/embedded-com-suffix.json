@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/embedded-com-suffix.eml",
+  "_description": "Domain embeds .com mid-hostname before the true .com suffix — classic paypal.com.evil.com phishing pattern",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+From: Phishing Sender <phish@evil.com>
+To: victim@example.com
+Subject: Verify your MIT account
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Your MIT account requires verification. Please click below:</p>
+<a href="https://registrar.mit.edu.evil.com/login">Verify account</a>
+</body></html>

@@ -33,6 +33,50 @@ var URL_SHORTENER_DOMAINS = [
   'tiny.cc', 'rb.gy', 'shorturl.at', 'lnkd.in', 'smarturl.it'
 ];
 
+// PUBLIC_SUFFIXES_SET — O(1) lookup set of known public suffixes used by the
+// embedded-suffix detector and the true-suffix extractor.  A public suffix is
+// a domain under which individual domains can be registered (e.g. .com, .co.uk).
+// Keys are dot-joined label strings without a leading dot (e.g. 'com', 'co.uk').
+//
+// Four groups are maintained:
+//   1. Generic TLDs      — global top-level domains open to general registration
+//   2. Common ccTLDs     — country-code TLDs commonly seen in links
+//   3. Common ccSLDs     — two-label country-code second-level public suffixes
+//   4. Hosting platforms — operator-managed effective TLDs (e.g. github.io)
+var PUBLIC_SUFFIXES_SET = (function () {
+  var s = [
+    // ── 1. Generic TLDs ───────────────────────────────────────────────────────
+    'com', 'org', 'net', 'edu', 'gov', 'mil', 'int',
+    'io',  'ai',  'app', 'dev', 'co',  'info','biz',
+
+    // ── 2. Common ccTLDs ──────────────────────────────────────────────────────
+    'us', 'uk', 'ca', 'au', 'de', 'fr', 'it', 'es', 'nl',
+    'ch', 'se', 'no', 'dk', 'pl', 'ru', 'cn', 'jp', 'kr',
+    'in', 'br', 'mx', 'za', 'nz', 'sg', 'hk', 'tw',
+
+    // ── 3. Common ccSLDs ──────────────────────────────────────────────────────
+    'co.uk',  'org.uk', 'me.uk',  'ac.uk',  'gov.uk',
+    'com.au', 'org.au', 'net.au', 'edu.au', 'gov.au', 'id.au',
+    'co.jp',  'or.jp',  'ne.jp',  'ac.jp',  'go.jp',
+    'com.br', 'org.br', 'net.br', 'edu.br', 'gov.br',
+    'co.in',  'org.in', 'net.in',
+    'com.cn', 'org.cn', 'net.cn', 'edu.cn', 'gov.cn',
+    'com.mx', 'org.mx', 'gob.mx',
+    'com.ar', 'org.ar', 'gob.ar',
+    'co.nz',  'org.nz', 'govt.nz','ac.nz',
+    'co.za',  'org.za', 'net.za', 'edu.za', 'gov.za',
+    'com.sg', 'edu.sg', 'gov.sg',
+    'com.hk', 'edu.hk', 'gov.hk',
+    'com.tr', 'org.tr', 'edu.tr', 'gov.tr',
+
+    // ── 4. Hosting-platform effective TLDs ────────────────────────────────────
+    'github.io', 'gitlab.io', 'vercel.app', 'netlify.app'
+  ];
+  var set = {};
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
+
 var HIGH_RISK_EXTENSIONS = [
   '.exe', '.bat', '.cmd', '.vbs', '.vba', '.ps1', '.psm1',
   '.jar', '.msi', '.scr', '.hta', '.ws', '.wsf', '.jse',
@@ -373,7 +417,8 @@ function checkLinks(links) {
   var punycodeLinks        = [];
   var httpLinks            = [];
   var anchorMismatchLinks  = [];
-  var deepSubdomainLinks   = [];
+  var embeddedSuffixLinks    = [];
+  var excessiveSubdomainLinks = [];
 
   links.forEach(function(link) {
     var url  = (link.href || '').trim();
@@ -421,9 +466,21 @@ function checkLinks(links) {
       }
     }
 
-    // 6. Excessive subdomain nesting (4+ labels, e.g. a.b.c.evil.com)
-    if (linkDomain.split('.').length >= 4) {
-      deepSubdomainLinks.push(url);
+    // 6a. Embedded public suffix — a known public suffix appears at a non-terminal
+    //     position in the domain, used to impersonate a trusted namespace
+    //     (e.g. registrar.mit.edu.evil.com embeds .edu before the true suffix .com).
+    // 6b. Excessive subdomain nesting — more than two labels precede the true
+    //     public suffix (e.g. abc.xyz.example.com has three: abc, xyz, example).
+    var domainLabels = linkDomain.split('.');
+    var trueSuffix   = _getTrueSuffix(domainLabels);
+    var suffixLabels = trueSuffix.split('.');
+    var prefixLabels = domainLabels.slice(0, domainLabels.length - suffixLabels.length);
+
+    if (_hasEmbeddedPublicSuffix(prefixLabels)) {
+      embeddedSuffixLinks.push(url);
+    }
+    if (prefixLabels.length > 2) {
+      excessiveSubdomainLinks.push(url);
     }
   });
 
@@ -436,7 +493,8 @@ function checkLinks(links) {
     if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
     if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
     if (anchorMismatchLinks.length > 0) linkData['Anchor Text Mismatch']         = anchorMismatchLinks;
-    if (deepSubdomainLinks.length > 0)  linkData['Excessive Subdomains']         = deepSubdomainLinks;
+    if (embeddedSuffixLinks.length > 0)     linkData['Embedded Public Suffix'] = embeddedSuffixLinks;
+    if (excessiveSubdomainLinks.length > 0) linkData['Excessive Subdomains']   = excessiveSubdomainLinks;
     if (httpLinks.length > 0)           linkData['Unencrypted HTTP Links']        = httpLinks;
     PropertiesService.getUserProperties()
       .setProperty('fe_link_indicators', JSON.stringify(linkData));
@@ -471,11 +529,22 @@ function checkLinks(links) {
       description: anchorMismatchLinks.length + ' link(s) display a domain name that differs from where the link actually goes. This is a classic phishing technique.'
     });
   }
-  if (deepSubdomainLinks.length > 0) {
+  if (embeddedSuffixLinks.length > 0) {
     indicators.push({
-      module: 'Link Analysis', severity: 'medium',
+      module: 'Link Analysis', severity: 'high',
+      category: 'Embedded Public Suffix',
+      description: embeddedSuffixLinks.length + ' link(s) embed a public suffix (such as .com, ' +
+                   '.edu, or .co.uk) at a non-terminal position in the domain name \u2014 a technique ' +
+                   'used to make a malicious domain appear to belong to a trusted namespace.'
+    });
+  }
+  if (excessiveSubdomainLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'low',
       category: 'Excessive Subdomains',
-      description: deepSubdomainLinks.length + ' link(s) have unusually deep subdomain nesting, a technique used to bury the real domain at the end.'
+      description: excessiveSubdomainLinks.length + ' link(s) have more than two subdomain ' +
+                   'segments before the public suffix, a technique used to bury the real ' +
+                   'registered domain at the end of a long hostname.'
     });
   }
   if (httpLinks.length > 0) {
@@ -974,6 +1043,31 @@ function _levenshtein(a, b) {
 
 function _concat(target, source) {
   source.forEach(function(item) { target.push(item); });
+}
+
+// Returns the true public suffix string for the given hostname labels array,
+// preferring the longest match in PUBLIC_SUFFIXES_SET.  Falls back to the
+// last label when the TLD is not in the known-suffix list.
+function _getTrueSuffix(labels) {
+  if (labels.length >= 2) {
+    var two = labels[labels.length - 2] + '.' + labels[labels.length - 1];
+    if (PUBLIC_SUFFIXES_SET[two]) return two;
+  }
+  var one = labels[labels.length - 1];
+  if (PUBLIC_SUFFIXES_SET[one]) return one;
+  return one; // unknown TLD — treat last label as the suffix
+}
+
+// Returns true if any 1- or 2-label window in prefixLabels matches a known
+// public suffix, indicating that a public suffix has been deliberately embedded
+// in the hostname to impersonate a trusted namespace.
+function _hasEmbeddedPublicSuffix(prefixLabels) {
+  for (var i = 0; i < prefixLabels.length; i++) {
+    if (PUBLIC_SUFFIXES_SET[prefixLabels[i]]) return true;
+    if (i + 1 < prefixLabels.length &&
+        PUBLIC_SUFFIXES_SET[prefixLabels[i] + '.' + prefixLabels[i + 1]]) return true;
+  }
+  return false;
 }
 
 /**

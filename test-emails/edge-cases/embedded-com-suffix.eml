@@ -1,0 +1,10 @@
+From: Phishing Sender <noreply@evil.com>
+To: victim@example.com
+Subject: Verify your PayPal account
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Your PayPal account has been limited. Verify now to restore access:</p>
+<a href="https://paypal.com.login.evil.com/verify">Verify account</a>
+</body></html>

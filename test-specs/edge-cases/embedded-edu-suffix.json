@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/embedded-edu-suffix.eml",
+  "_description": "Domain embeds .edu before the true .com suffix — must flag Embedded Public Suffix",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" }
+      ]
+    }
+  }
+}

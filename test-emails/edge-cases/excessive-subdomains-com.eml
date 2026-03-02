@@ -1,0 +1,10 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Visit our site
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Click the link below:</p>
+<a href="https://abc.xyz.example.com/page">Visit site</a>
+</body></html>
