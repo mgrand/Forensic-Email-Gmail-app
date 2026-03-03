@@ -12,7 +12,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 clasp push          # upload local src/*.gs + appsscript.json to Apps Script
 clasp pull          # download remote changes back to local files
 clasp logs          # stream Stackdriver execution logs
-clasp open          # open the Apps Script project in the browser editor
+clasp open-script   # open the Apps Script project in the browser editor
 ```
 
 After `clasp push`, refresh Gmail to see changes (no re-deployment needed for test deployments).
@@ -115,6 +115,24 @@ Risk roll-up logic in `aggregateRisk()`:
 - `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for per-account module preferences.
 - CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator lists manageable.
 - Apps Script execution limit is 6 minutes; local analysis of a typical email completes in well under one second.
+
+#### `checkCredentialHarvesting()` — false-positive reduction
+
+Two defences prevent protective or informational text from triggering credential indicators:
+
+1. **Verb-anchored patterns** — most `CREDENTIAL_CHECKS` patterns require an explicit request verb (`enter`, `provide`, `send`, `share`, `submit`, `confirm`, `verify`, `input`, `give`, `supply`, `update`, `type`) in the same clause as the credential term. Bare noun mentions ("your SSN is protected") do not match.
+2. **Negation guard** — after every pattern match, `_isNegatedInContext(body, matchIndex, 80)` checks the 80 characters immediately before the match for a negation signal (`_NEGATION_RE`: `never`, `not`, `don't`, `won't`, etc.). A match preceded by negation is treated as a warning phrase ("We will never ask for your SSN") and suppressed.
+
+`checkCredentialHarvesting()` uses `pattern.exec(body)` (not `body.match()`) to obtain `m.index` for the negation window.
+
+#### `checkHtmlManipulation()` — false-positive suppression
+
+Several techniques prevent legitimate HTML conventions from triggering hidden-text indicators:
+
+- **`(?<!-)` lookbehind in `HIDDEN_STYLE_RE`** — the pattern for white/transparent colour (`color\s*:\s*#fff…`) is prefixed with `(?<!-)` so that `background-color: #fff` does not match (the substring `color: #fff` appears inside `background-color`).
+- **`visibility:hidden` preheader** — the preheader guard accepts either `display:none` or `visibility:hidden` as the hiding mechanism, covering LinkedIn-style preheader spans that use `visibility` rather than `display`.
+- **`font-size:0` layout cells** — `_innerHtmlExcludingOverrides` tracks a third hiding path (`isFontSizeZero`) alongside `isDisplayNone` and `isVisibilityHidden`. When a parent element has `font-size:0`, only child subtrees that explicitly declare a non-zero `font-size` (`OVERRIDE_FONT_RE`) are considered visible; the rest are stripped, preventing whitespace-collapse layout cells from flagging their visible children.
+- **Styled-button skip** — when an element has white text (`color:#fff` or `color:white`) the analyser checks three signals before flagging it: (1) `cursor:pointer` in the element's style, (2) a non-white `bgcolor` HTML attribute (hex containing at least one digit 0–9), or (3) a non-white `background` or `background-color` CSS value. Any one signal identifies the element as a visible coloured button. `consumedUntil` is advanced to the element's closing tag so that nested label spans are also suppressed.
 
 ## Testing
 
