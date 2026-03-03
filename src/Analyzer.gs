@@ -761,7 +761,7 @@ function checkHtmlManipulation(htmlBody) {
   //    word count 1–10, no a11y class → LOW  (short, ambiguous; note but don't alarm)
   //    word count 0 (empty / nested-only) → skip (nothing to inject)
 
-  var HIDDEN_STYLE_RE  = /(?:color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white|rgba?\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
+  var HIDDEN_STYLE_RE  = /(?:(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white|rgba?\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
   var SR_ONLY_STYLE_RE = /position\s*:\s*absolute/i;
   var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
   var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
