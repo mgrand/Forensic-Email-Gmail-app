@@ -1,0 +1,19 @@
+{
+  "email": "legitimate/Quora Gerichte.eml",
+  "_description": "Quora digest email — two tracking pixels expected, no other indicators",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "spoofing":      { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         { "noIndicators": true },
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" },
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}
