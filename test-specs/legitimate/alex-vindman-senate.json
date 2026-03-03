@@ -1,10 +1,9 @@
 {
   "email": "legitimate/Alex Vindman for Senate.eml",
-  "_description": "Political fundraising email with background-color:#fff — background-color must not trigger hidden-text false positive; real tracking pixel and font-size:0 layout cell are expected at LOW",
+  "_description": "Political fundraising email — background-color:#fff and bgcolor=#ff8400 donation buttons must not trigger hidden-text false positives; real tracking pixel is expected",
   "modules": {
     "html": {
       "indicators": [
-        { "severity": "low", "category": "Possible Hidden Text" },
         { "severity": "low", "category": "Tracking Pixels" }
       ]
     }

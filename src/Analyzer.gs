@@ -830,13 +830,29 @@ function checkHtmlManipulation(htmlBody) {
                    /visibility\s*:\s*hidden/i.test(styleVal);
     if (isHiding && PREHEADER_RE.test(styleVal)) continue;
 
-    // ── [B] Styled interactive element ───────────────────────────────────────
-    // cursor:pointer in an element's style reliably marks it as an
-    // intentionally styled button or link.  White/transparent text colour on
-    // such an element is visible against its coloured background — not hidden.
-    // Phishing hidden-text injection has no reason to set cursor:pointer.
-    if (/cursor\s*:\s*pointer/i.test(styleVal) &&
-        /(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white\b)/i.test(styleVal)) continue;
+    // ── [B] Styled button or themed element with a coloured background ───────
+    // White text colour is only invisible against a white/transparent
+    // background.  Three signals indicate the background is non-white and
+    // the element is a visible styled component, not a hidden-text injection:
+    //   • cursor:pointer in the style — marks a clickable element
+    //   • bgcolor="<non-white-hex>" HTML attribute — legacy table cell colouring
+    //   • background(-color):<non-white-hex> in the style — CSS background
+    // A non-white hex is identified by containing at least one digit 0–9 (all
+    // white/near-white hex values consist entirely of the letters a–f).
+    // consumedUntil is advanced to suppress nested label spans (e.g.
+    // <span style="color:#fff">) that would otherwise be examined separately.
+    if (/(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white\b)/i.test(styleVal)) {
+      var bgcolorAttr = attrs['bgcolor'] || '';
+      var hasNonWhiteBackground =
+        /cursor\s*:\s*pointer/i.test(styleVal) ||
+        (bgcolorAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcolorAttr)) ||
+        /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(styleVal);
+      if (hasNonWhiteBackground) {
+        var btnClose = _findMatchingCloseIdx(tokens, ti);
+        if (btnClose !== -1) consumedUntil = tokens[btnClose].endIndex;
+        continue;
+      }
+    }
 
     // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
     if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
