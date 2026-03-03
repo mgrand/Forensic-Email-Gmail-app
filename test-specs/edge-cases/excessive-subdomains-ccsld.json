@@ -1,11 +1,7 @@
 {
   "email": "edge-cases/excessive-subdomains-ccsld.eml",
-  "_description": "Three labels before .co.uk (abc.xyz.example) — must flag Excessive Subdomains using ccSLD-aware suffix extraction",
+  "_description": "Three labels before .co.uk (abc.xyz.example) — below the 4-label threshold, no Excessive Subdomains indicator",
   "modules": {
-    "links": {
-      "indicators": [
-        { "severity": "low", "category": "Excessive Subdomains" }
-      ]
-    }
+    "links": {}
   }
 }

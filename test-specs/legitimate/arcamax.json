@@ -1,0 +1,18 @@
+{
+  "email": "legitimate/Arcamax.eml",
+  "_description": "Arcamax newsletter — one tracking pixel expected, no other indicators",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "spoofing":      { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         { "noIndicators": true },
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}

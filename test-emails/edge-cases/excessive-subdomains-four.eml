@@ -1,0 +1,10 @@
+From: Phishing Sender <phish@evil.com>
+To: victim@example.com
+Subject: Check this deeply nested domain
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Click the link below:</p>
+<a href="https://a.b.c.example.com/page">Verify account</a>
+</body></html>

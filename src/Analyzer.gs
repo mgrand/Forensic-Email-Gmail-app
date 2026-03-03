@@ -495,8 +495,8 @@ function checkLinks(links) {
     // 6a. Embedded public suffix — a known public suffix appears at a non-terminal
     //     position in the domain, used to impersonate a trusted namespace
     //     (e.g. registrar.mit.edu.evil.com embeds .edu before the true suffix .com).
-    // 6b. Excessive subdomain nesting — more than two labels precede the true
-    //     public suffix (e.g. abc.xyz.example.com has three: abc, xyz, example).
+    // 6b. Excessive subdomain nesting — more than three labels precede the true
+    //     public suffix (e.g. a.b.c.example.com has four: a, b, c, example).
     var domainLabels = linkDomain.split('.');
     var trueSuffix   = _getTrueSuffix(domainLabels);
     var suffixLabels = trueSuffix.split('.');
@@ -505,7 +505,7 @@ function checkLinks(links) {
     if (_hasEmbeddedPublicSuffix(prefixLabels)) {
       embeddedSuffixLinks.push(url);
     }
-    if (prefixLabels.length > 2) {
+    if (prefixLabels.length > 3) {
       excessiveSubdomainLinks.push(url);
     }
   });
@@ -806,6 +806,11 @@ function checkHtmlManipulation(htmlBody) {
   // inside a legitimately-hidden wrapper are still examined.
   var consumedUntil = -1;
 
+  // [D] darkBgEndIdx tracks the endIndex of the outermost ancestor element
+  // that has a non-white background (bgcolor attribute or background-color
+  // style).  White text inside such an ancestor is visible, not hidden.
+  var darkBgEndIdx = -1;
+
   for (var ti = 0; ti < tokens.length; ti++) {
     var tok = tokens[ti];
 
@@ -818,6 +823,20 @@ function checkHtmlManipulation(htmlBody) {
     // Only examine tags that carry a hidden-text style
     var attrs    = _parseTagAttrs(tok.attrsStr);
     var styleVal = attrs['style'] || '';
+
+    // [D] Track ancestors with non-white backgrounds so that descendant
+    // white-text elements are recognised as visible themed content.
+    var bgcAttr = attrs['bgcolor'] || '';
+    var hasAncestorBg =
+      (bgcAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcAttr)) ||
+      /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(styleVal);
+    if (hasAncestorBg) {
+      var bgClose = _findMatchingCloseIdx(tokens, ti);
+      if (bgClose !== -1) {
+        var bgEnd = tokens[bgClose].endIndex;
+        if (bgEnd > darkBgEndIdx) darkBgEndIdx = bgEnd;
+      }
+    }
     if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
 
     // ── [A] Preheader skip ────────────────────────────────────────────────────
@@ -847,7 +866,7 @@ function checkHtmlManipulation(htmlBody) {
         /cursor\s*:\s*pointer/i.test(styleVal) ||
         (bgcolorAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcolorAttr)) ||
         /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(styleVal);
-      if (hasNonWhiteBackground) {
+      if (hasNonWhiteBackground || tokens[ti].index < darkBgEndIdx) {
         var btnClose = _findMatchingCloseIdx(tokens, ti);
         if (btnClose !== -1) consumedUntil = tokens[btnClose].endIndex;
         continue;

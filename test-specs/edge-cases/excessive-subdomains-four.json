@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/excessive-subdomains-four.eml",
+  "_description": "Four labels before .com (a.b.c.example) — must flag Excessive Subdomains",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Excessive Subdomains" }
+      ]
+    }
+  }
+}

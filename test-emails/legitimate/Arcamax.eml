@@ -1,0 +1,787 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp2231054qtb;
+        Mon, 2 Mar 2026 22:01:33 -0800 (PST)
+X-Received: by 2002:a05:620a:6ccc:b0:8cb:3d7a:c002 with SMTP id af79cd13be357-8cd50952ce5mr102419185a.13.1772517693754;
+        Mon, 02 Mar 2026 22:01:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772517693; cv=none;
+        d=google.com; s=arc-20240605;
+        b=AnXqFrofrhx4hYYEegx5UUausZGu0Zk2kwecJ59o5SvzLeGcfOLx/uyHJbdV7dnaJT
+         ud2MiEFwTWbCww1/IJS6Lutz2WNQ0sNbwCEHsFg+58k7DWEZz2loQK9wvSI0+osg1NFv
+         S3tbkzxb0BU21O4mhQdqkSvQqVBxC1hh27tCAh23N50fOc0ubAnJ7r30u5TOQ9ALVAzt
+         qvCKD2GCyLRO+fQyMpjLTG2vuvaxFZAPKpWrQ5ECqcG1SRCEFjZrtPS7++P2/h9Oi0/A
+         fqWMaBwPq0CQKpRmwRdIpSi5B77yOVuyweRpGZQJiI2KKA1YNNFo20QH5SxrwKI2OjIN
+         cEqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe-post:list-unsubscribe
+         :content-transfer-encoding:mime-version:subject:to:from:message-id
+         :date:dkim-signature;
+        bh=EuOehFOR3olAWGw4SUXwHvt6xxI+NAGAlnQXjfBCF44=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=OAHlsUNrPAaJYpubnV2PpM24BAT+rU4Q+jE1KY+sAlzbVjpHbQyBAWTbg/B46QXs9q
+         3c41hV5KJP5jkvCB9ABwLO0LrSe+n4nXBOFsjUsX+rancG3eQ3FpL4aAqau1fT8u6enz
+         0N6JLE47Bf0R45JjovwAaQO8PU0N+z15uGkq4ZmajR3WICi6ogtL74Am3TgXbevP4Gvi
+         j+3N5EdYA7OpX8MOUUNwNZHeC9fbTz0iQ11jONfserf2oEaOTu3sHToj1veT2AFLq+5o
+         ISzFEa9jazLgdBCZ8MKW5mHHv9226Fpu08XHiD5A0bd4nhbeUTyAlUZ0VL0/QkTifyYm
+         2/VQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@finance.arcamax.com header.s=dk013119 header.b="B5EAOH/j";
+       spf=pass (google.com: domain of newsletters@finance.arcamax.com designates 216.174.43.184 as permitted sender) smtp.mailfrom=newsletters@finance.arcamax.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=finance.arcamax.com
+Return-Path: <newsletters@finance.arcamax.com>
+Received: from mx0.finance.arcamax.com (mx0.finance.arcamax.com. [216.174.43.184])
+        by mx.google.com with ESMTPS id af79cd13be357-8cbbf65901fsi1738516885a.129.2026.03.02.22.01.33
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 02 Mar 2026 22:01:33 -0800 (PST)
+Received-SPF: pass (google.com: domain of newsletters@finance.arcamax.com designates 216.174.43.184 as permitted sender) client-ip=216.174.43.184;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@finance.arcamax.com header.s=dk013119 header.b="B5EAOH/j";
+       spf=pass (google.com: domain of newsletters@finance.arcamax.com designates 216.174.43.184 as permitted sender) smtp.mailfrom=newsletters@finance.arcamax.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=finance.arcamax.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=dk013119; d=finance.arcamax.com;
+ h=Date:Message-ID:From:To:Subject:Mime-Version:Content-Type:
+ Content-transfer-encoding:List-Unsubscribe:List-Unsubscribe-Post;
+ i=ezines@finance.arcamax.com;
+ bh=EuOehFOR3olAWGw4SUXwHvt6xxI+NAGAlnQXjfBCF44=;
+ b=B5EAOH/joiSJRMAwBx+NY+Xq2WsdZ4ijJFaEhbptHmRixIyyLoGCcig1xRhKmjfVUNHm5Dm8ZLB7
+   3J8cEwueQNfNxGqb69hOlEdEoUL0VwTugeHhs9cyNOxX864DusaUH2NKwTbNkelPEx3pT/9AdOjW
+   NS8ckBYD8014Qb2MM08=
+Received: by mx0.finance.arcamax.com id hkpsjq3bg2k7 for <mgrand@markgrand.com>; Tue, 3 Mar 2026 00:59:26 -0500 (envelope-from <newsletters@finance.arcamax.com>)
+Date: Tue, 03 Mar 2026 00:59:26 -0500
+Message-ID: <bmi5.t3029434.c1839451.1772517566@mx0.finance.arcamax.com>
+From: "Aunty Acid" <ezines@finance.arcamax.com>
+To: mgrand@markgrand.com
+Subject: Aunty Acid for Tuesday March 3, 2026
+Mime-Version: 1.0
+Content-Type: text/html; charset=ISO-8859-1
+Content-transfer-encoding: QUOTED-PRINTABLE
+List-Unsubscribe: <https://finance.arcamax.com/unsub?lu=1&pk=aeaaaaupaaobcwzfnjk2kqaivun2lcnkeegsmkob35aq>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-campaignid: arcamax2480718
+Feedback-ID:  C1000:L655-J2480718:trans:arcamax
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://=
+www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xml:lang=3D"en">
+<head>
+  <meta http-equiv=3D"Content-Language" content=3D"en-us">
+  <meta http-equiv=3D"Content-Type" content=3D"text/html;charset=3DUTF-=
+8" />
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scal=
+e=3D1.0" />
+  <title>FREE Ezine from ArcaMax, Inc.</title>
+
+=09<style>
+
+=09body { width: 100% !important; height: 100%; -webkit-font-smoothing:=
+ antialiased; -webkit-text-size-adjust:none; -ms-text-size-adjust:none;=
+ }
+=09table { border-collapse: collapse; }
+=09.addr { color: #fff; }
+=09.noapplelinkplz a { color: #fff !important; text-decoration:none !im=
+portant; }
+=09.ednote a { color: #0a6bcd !important; }
+=09.fliptext {filter:  progid:DXImageTransform.Microsoft.BasicImage(rot=
+ation=3D2); ms-filter: "progid:DXImageTransform.Microsoft.BasicImage(ro=
+tation=3D2)"; -moz-transform: rotate(-180deg); -o-transform: rotate(-18=
+0deg);  -webkit-transform: rotate(-180deg); -ms-transform: rotate(-180d=
+eg); position: absolute; }
+  .container { margin: 0 auto; }
+=09@media only screen and (max-width: 639px), screen and (max-device-wi=
+dth: 639px) {
+  =09.container {width: 100%;}
+=09=09.content {width:100%;}
+    .brand { padding: 16px 18px 0; }
+=09=09.block { display: block; width: 100%; }
+=09=09.list-block { width: 100% !important; border-left: 0 !important; =
+border-top:1px solid #ddddd8 !important; padding-top: 14px; padding:14p=
+x 0 0 !important; }
+=09=09.ocsubs { width: 80%; margin: 0 auto; clear:both; }
+=09=09.one-click {display: block; background-color: #ffe9e6;}
+=09=09.inner-content .comic img.strip {width: 100%;}
+=09=09.comic-content { padding: 0px 10px !important; }
+=09=09.comic-wrapper td { padding: 0 !important; }
+=09=09.comic-links { font-size:13px !important; text-align:left !import=
+ant; }
+=09=09.subscribe {font: 11px/14px Arial, Verdana, Sans-serif;}
+=09=09.column-icon { display: none; }
+=09=09.column-header { padding-left: 0 !important; }
+=09=09/**.story-pic { display:none; }*/
+=09=09.story-video-pic img { width: 75px; height: auto }
+=09=09.flavor-icon { width: 100px; height: auto }
+=09=09.app-icon { width: 90px; height: auto; }
+=09=09.comic-pic img { width: 100%; height: auto; }
+=09=09.job-but {width: 80px !important; height: 29px !important;}
+=09=09.forecast-img-bg { background:#f5f5ed; }
+=09=09.forecast-img { margin: 10px auto; width: 75%; }
+=09=09.sudoku-story { padding: 0 !important; }
+=09=09.sudoku-story table { width: 300px; margin: 0 auto; }
+=09=09.sudoku-story td { width: auto; height: auto; }
+    .photowords-story { padding: 0 !important; }
+    .photowords-story table { width: 300px; margin: 0 auto; }
+    .photowords-story td { width: auto; height: auto; }
+=09=09.ad-drop {display: none !important; width: 100px; padding: 0 14px=
+ 0 0;}
+  }
+  @media only screen and (max-width: 380px) {
+      .lihide {
+          display: none !important;
+      }
+      .lishow {
+          display: table-row !important;
+      }
+  }
+
+=09</style>
+
+</head>
+<body bgcolor=3D"#f4f2f2" style=3D"background-color:#f4f2f2; padding:0;=
+ margin:0;">
+
+<span style=3D"display: none !important; visibility: hidden; opacity: 0=
+; color: transparent; height: 0; width: 0; mso-hide:all">Ged Backland's=
+ random and witty thoughts on everyday life as told by Aunty Acid and h=
+er husband Walt in this Web comic</span>
+
+<table width=3D"640" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" a=
+lign=3D"center" class=3D"container">
+=09<tr>
+=09=09<td>
+
+=09<div style=3D"margin:0 auto; width: 100%; font: normal normal normal=
+ 12px normal Verdana, Arial, Helvetica, sans-serif; padding:10px 0; tex=
+t-align:center; color:#898072;">Having trouble viewing this newsletter?=
+ <a href=3D"https://finance.arcamax.com/ezinesamples/655.html" style=3D=
+"color:#668ac4;">click here</a></div>
+=09<table width=3D"640" cellpadding=3D"0" cellspacing=3D"0" border=3D"0=
+" style=3D"border: solid 1px #dcdada; background-color:#FFF;" align=3D"=
+center" class=3D"content">
+=09=09<tr>
+=09=09=09<td style=3D"border-bottom: solid 1px #f4f2f2; padding: 16px 1=
+5px; font: bold 16px/16px Arial, Verdana, sans-serif; color:#595959; pa=
+dding-bottom: 4px" class=3D"title">
+=09=09=09=09<table>
+=09=09=09=09=09<tr>
+=09=09=09=09=09=09<td width=3D"55">
+=09=09=09=09=09=09=09<img src=3D"https://finance.arcamax.com/jsnews/ima=
+ges/comics/auntyacid.png" border=3D"0" alt=3D"Aunty Acid" width=3D"50" =
+align=3D"left" valign=3D"top"  />
+=09=09=09=09=09=09</td>
+=09=09=09=09=09=09<td style=3D"font: bold 16px/16px Arial, Verdana, san=
+s-serif; color:#595959;border:0;padding:0;">
+=09=09=09=09=09=09=09Aunty Acid by <a href=3D"https://finance.arcamax.c=
+om?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-=
+J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rr=
+e4d8bvVo&r=3DvDbWYgEHpl-eW2pOXKKeMaedHRI439rfWyn9hip7fIVDOjE4Mzk0NTE6Sj=
+oyNDgwNzE4Okw6NjU1OlI6MTY3NDI1OlY6MTc4" style=3D"color:#ca4f3e; text-de=
+coration:none;" class=3D"brand">ArcaMax</a>
+=09=09=09=09=09=09=09<p style=3D"text-align:left;font: normal 11px/13px=
+ Arial,Helvetica,sans-serif; color:#7d7d7d;margin: 2px 0 0">Sponsored t=
+oday by:</span>
+=09=09=09=09=09=09</td>
+=09=09=09=09=09=09<td width=3D"106" style=3D"font-family:Arial, Helveti=
+ca, sans-serif; text-align: center;" class=3D"block">
+
+=09&nbsp;
+=09=09=09=09=09=09</td>
+=09=09=09=09=09</tr>
+=09=09=09=09</table>
+
+=09=09=09</td>
+=09=09</tr>
+=09=09<tr>
+=09=09=09<td style=3D"padding: 0 15px" class=3D"inner-content comic-con=
+tent">
+
+=09=09=09=09<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" b=
+order=3D"0">
+=09=09=09=09=09<tr>
+=09=09=09=09=09=09<td style=3D"border-bottom: solid 1px #dcdada; paddin=
+g: 10px 0; font: 14px/19px Arial, Verdana, sans-serif;">
+
+=09=09=09=09=09=09=09<table width=3D"100%" cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0">
+=09=09=09=09=09=09=09=09<tr>
+=09=09=09=09=09=09=09=09=09<td width=3D"100%" align=3D"center" valign=3D=
+"top" style=3D"padding-right:10px;padding-bottom: 20px">
+
+  <center>
+  <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" data-lt-version=3D"3.0.0">
+    <tr><td colspan=3D"2" align=3D"center" style=3D"line-height: 1px">
+      <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846523&li=3D&=
+m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgik=
+VoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=3D=
+"display: block; max-height: 12px !important" /></td></tr>
+    <tr><td colspan=3D"2" style=3D"line-height: 1px">
+      <a href=3D"https://sli.finance.arcamax.com/click?s=3D25301&li=3D&=
+m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgik=
+VoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" t=
+arget=3D"_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D25301&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Ddesktop=
+&collapse_width=3D600" border=3D"0" width=3D"600" style=3D"display: blo=
+ck; width: 100% !important; max-width: 600px !important;" class=3D"lihi=
+de"/></a></td></tr>
+    <!--[if !mso]>-->
+    <tr style=3D"display: none" class=3D"lishow">
+      <td colspan=3D"2" style=3D"line-height: 1px">
+        <a href=3D"https://sli.finance.arcamax.com/click?s=3D25301&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" =
+target=3D"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D25301&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Dmobile&=
+collapse_width=3D380" border=3D"0" width=3D"380" style=3D"display: bloc=
+k !important; width: 100% !important; max-width: 380px !important;"/></=
+a></td></tr>
+    <!--<![endif]-->
+    <tr><td align=3D"left" style=3D"line-height: 1px">
+      <a style=3D"display: block; max-width: 116px; max-height: 15px;" =
+href=3D"https://sli.finance.arcamax.com/click?s=3D453711&li=3D&m=3D0ac5=
+8b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D"=
+_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D453711&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=
+=3D"display: block; min-height: 1px"/></a></td>
+      <td align=3D"right" style=3D"line-height: 1px">
+        <a style=3D"display: block; max-width: 19px; max-height: 15px;"=
+ href=3D"https://sli.finance.arcamax.com/click?s=3D584781&li=3D&m=3D0ac=
+58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4=
+KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D=
+"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D584781&li=
+=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1b=
+SgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" st=
+yle=3D"display: block; min-height: 1px"/></a></td></tr>
+  </table>
+</center>
+
+<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"40" he=
+ight=3D"6"><tbody><tr><td><img src=3D"https://sli.finance.arcamax.com/i=
+mp?s=3D25289&li=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D20260303248=
+0718&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dpixel" w=
+idth=3D"2" height=3D"6" border=3D"0" /></td><td><img src=3D"https://sli=
+.finance.arcamax.com/imp?s=3D25290&li=3D&m=3D0ac58b13888254bd438707901e=
+4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4=
+d8bvVo&stpe=3Dpixel" width=3D"2" height=3D"6" border=3D"0" /></td><td><=
+img src=3D"https://sli.finance.arcamax.com/imp?s=3D25291&li=3D&m=3D0ac5=
+8b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dpixel" width=3D"2" height=3D"6" bor=
+der=3D"0" /></td><td><img src=3D"https://sli.finance.arcamax.com/imp?s=3D=
+25292&li=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lc=
+tg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dpixel" width=3D=
+"2" height=3D"6" border=3D"0" /></td><td><img src=3D"https://sli.financ=
+e.arcamax.com/imp?s=3D25293&li=3D&m=3D0ac58b13888254bd438707901e4ed086&=
+p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&=
+stpe=3Dpixel" width=3D"2" height=3D"6" border=3D"0"/></td></tr></tbody>=
+</table>
+
+=09=09=09=09=09=09=09=09=09</td>
+=09=09=09=09=09=09=09=09</tr>
+=09=09=09=09=09=09=09</table>
+=09=09=09=09=09=09</td>
+=09=09=09=09=09</tr>
+
+=09=09=09=09  <tr>
+=09=09=09=09    <td style=3D"padding:14px 0px;">
+
+=09<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D"100=
+%" style=3D"padding: 10px 0; font: 14px/19px Arial, Verdana, sans-serif=
+;" align=3D"center" class=3D"comic-wrapper">
+
+    <tr>
+      <td style=3D"">
+
+        <p style=3D"padding:10px 0; margin:0 auto; text-align:center;ma=
+x-width:px">
+          <a href=3D"https://finance.arcamax.com/auntyacid/s-4023195?ez=
+ine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480=
+718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8b=
+vVo&r=3DCT3SIZzXYjp97-08K0DOTnO-zJG-KBovzfVyRVc4IapDOjE4Mzk0NTE6SjoyNDg=
+wNzE4Okw6NjU1OlI6ODU4NTkxOlM6NDAyMzE5NTpWOjE3OA" class=3D"comic-pic"><i=
+mg src=3D"https://finance.arcamax.com/newspics/374/37497/3749757.gif" a=
+lt=3D" Aunty Acid for 3/3/2026
+
+" border=3D"0"  ></a>
+        </p>
+
+=09=09=09  <p style=3D"font: 12px/15px Arial, Verdana, sans-serif; marg=
+in-bottom: 0; color:#5d5d5d">COPYRIGHT 2026 Andrews McMeel Syndication.=
+ This feature may not be reproduced or distributed electronically, in p=
+rint or otherwise without the written permission of Andrews McMeel Synd=
+ication.</p>
+
+      </td>
+    </tr>
+    <tr>
+      <td style=3D" font: normal 14px/16px Arial, Helvetica, sans-serif=
+;text-align: right;" class=3D"comic-links">
+
+<a href=3D"https://finance.arcamax.com/auntyacid/s-4023195?print&ezine=3D=
+655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&ut=
+m_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D=
+4jM-Y7c7p1ZsXuVUtMSr8ENNIbFyoD_nLDdgQTm40sJDOjE4Mzk0NTE6SjoyNDgwNzE4Okw=
+6NjU1OlI6MzIwMDA4OlY6MTc4" style=3D"color:#0a6bcd;">Print</a>
+ |
+
+<a href=3D"https://finance.arcamax.com/auntyacid/s-4023195?ezine=3D655&=
+utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&utm_ca=
+mpaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DIS=
+oUNQ2Di0ybWJ_axyTTXiP0rOCtZcoQF13hjbiEtDBDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6N=
+jU1OlI6NTMyNTkxOlM6NDAyMzE5NTpWOjE3OA#comments" style=3D"color:#0a6bcd;=
+">Comment</a>
+ |
+
+<a style=3D"color:#0a6bcd;" href=3D"https://www.facebook.com/dialog/sha=
+re?app_id=3D181830548533623&display=3Dpopup&href=3Dhttps://finance.arca=
+max.com/auntyacid/s-4023195&redirect_uri=3Dhttps%3A%2F%2Fwww.facebook.c=
+om">Facebook</a>
+ |
+
+<a href=3D"https://twitter.com/intent/tweet?url=3Dhttps%3A%2F%2Ffinance=
+.arcamax.com%2Fauntyacid%2Fs-4023195&text=3DAunty+Acid+for+3%2F3%2F2026=
+&hashtags=3Darcamax" style=3D"color:#0a6bcd;">Twitter</a>
+
+      </td>
+    </tr>
+  </table>
+
+=09=09=09=09    </td>
+=09=09=09=09  </tr>
+=09=09=09=09  <tr>
+=09=09=09=09    <td>
+
+=09=09<div style=3D"margin-top: 10px;padding-top:10px;border-top:1px da=
+shed #d2cdc5">
+        <div>
+  <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" data-lt-version=3D"3.0.0">
+    <tr><td colspan=3D"2" align=3D"center" style=3D"line-height: 1px">
+      <img src=3D"https://sli.finance.arcamax.com/imp?s=3D850678&li=3D&=
+m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgik=
+VoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=3D=
+"display: block; max-height: 12px !important" /></td></tr>
+    <tr><td colspan=3D"2" style=3D"line-height: 1px">
+      <a href=3D"https://sli.finance.arcamax.com/click?s=3D850674&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" =
+target=3D"_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D850674&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Ddesktop=
+&collapse_width=3D600" border=3D"0" width=3D"600" style=3D"display: blo=
+ck; width: 100% !important; max-width: 600px !important;" class=3D"lihi=
+de"/></a></td></tr>
+    <!--[if !mso]>-->
+    <tr style=3D"display: none" class=3D"lishow">
+      <td colspan=3D"2" style=3D"line-height: 1px">
+        <a href=3D"https://sli.finance.arcamax.com/click?s=3D850674&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" =
+target=3D"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D850674&li=
+=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1b=
+SgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Dmobi=
+le&collapse_width=3D380" border=3D"0" width=3D"380" style=3D"display: b=
+lock !important; width: 100% !important; max-width: 380px !important;"/=
+></a></td></tr>
+    <!--<![endif]-->
+    <tr><td align=3D"left" style=3D"line-height: 1px">
+      <a style=3D"display: block; max-width: 116px; max-height: 15px;" =
+href=3D"https://sli.finance.arcamax.com/click?s=3D850675&li=3D&m=3D0ac5=
+8b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D"=
+_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D850675&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=
+=3D"display: block; min-height: 1px"/></a></td>
+      <td align=3D"right" style=3D"line-height: 1px">
+        <a style=3D"display: block; max-width: 19px; max-height: 15px;"=
+ href=3D"https://sli.finance.arcamax.com/click?s=3D850677&li=3D&m=3D0ac=
+58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4=
+KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D=
+"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D850677&li=
+=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1b=
+SgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" st=
+yle=3D"display: block; min-height: 1px"/></a></td></tr>
+  </table>
+</div>
+
+=09=09</div>
+
+=09=09=09=09    </td>
+=09=09=09=09  </tr>
+=09=09=09=09  <tr>
+=09=09=09=09   =09<td style=3D"padding:14px 0px;">
+
+      <table cellpadding=3D"0" cellspacing=3D"5" border=3D"0" width=3D"=
+100%" align=3D"center">
+        <tr>
+          <th align=3D"left" colspan=3D"2" style=3D"border-top:1px dash=
+ed #d2cdc5;padding: 20px 0 5px 0;text-align:left">
+            <h2 style=3D"font: normal normal bold 15px normal Arial, He=
+lvetica, sans-serif; margin-bottom: 5px">More Comics from <a href=3D"ht=
+tps://finance.arcamax.com?ezine=3D655&utm_source=3Dauntyacid&utm_medium=
+=3Demail&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Z=
+f4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DUiDqJJa75oTDy7FFqkUZXnHjC7OLVPNiwI6=
+RTkDfG2xDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6NzU4NDg1OlY6MTc4" style=3D=
+"text-decoration:none;color:#b53e2d">ArcaMax</a></h2>
+          </th>
+        </tr>
+
+        <tr>
+
+=09=09=09=09=09<td width=3D"50%" style=3D"width:300px;text-align:left">
+=09=09=09=09=09=09<a href=3D"https://finance.arcamax.com/thefunnies/bc?=
+ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J24=
+80718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d=
+8bvVo&r=3DZzn42LPSIht3Ac0WJ1S_PSoiIIzKmuAv4aLb7p7rzixDOjE4Mzk0NTE6SjoyN=
+DgwNzE4Okw6NjU1OlI6MzE2OTc0OlY6MTc4" style=3D"text-decoration:none;">
+=09=09=09=09=09=09<table cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" border=3D"0" style=3D"padding: 7px 8px; margin-bottom:14px;">
+              <tr>
+                <td width=3D"64" align=3D"right" style=3D"padding:2px 0=
+px;">
+                 <img src=3D"https://finance.arcamax.com/jsnews/images/=
+comics/bc.png" alt=3D"" border=3D"0" height=3D"50" width=3D"50">
+                </td>
+                <td align=3D"left" style=3D"font: 13px/15px Arial, Helv=
+etica, sans-serif; color:#6a6154; padding:0 10px; text-align:left">
+                  <span style=3D"font: bold 14px/17px Arial,Helvetica,s=
+ans-serif;color:#222">BC</span><br>
+                  <span style=3D"font: 11px/13px Arial,Helvetica,sans-s=
+erif">By Mastroianni and Hart</span><br>
+                  <div style=3D"padding:2px 0">
+                                   <a href=3D"https://finance.arcamax.c=
+om/cgi-bin/reg?ocsub=3DXo6lNtLlPUznvxg2KiQ-5Qs2ZgoWWQ0_4RVcNn3cvVZjdXN0=
+aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2OmNhbXBpZDoxOTIwOnN1YnM6bDExNg&ezine=3D=
+655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&ut=
+m_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D=
+oYRGxk8nCUU2HY-cHklTDAG9Ym-weQXV_q8eced0VUBDOjE4Mzk0NTE6SjoyNDgwNzE4Okw=
+6NjU1OlI6MTY1MjA4OlY6MTc4" style=3D"color:#2181ff;">Subscribe Instantly=
+</a> |
+                                   <a href=3D"https://finance.arcamax.c=
+om/thefunnies/bc?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&=
+utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L=
+6z13cPrmfNi_rre4d8bvVo&r=3Dvdsr8UFKiiA91q9uZPUeHKT9Mh96JFSj5PlHFRqBUSVD=
+OjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6MTU3NjExOlY6MTc4" style=3D"color:#2=
+181ff;">Read Now</a>
+                                    </div>
+                </td>
+              </tr>
+            </table>
+=09=09=09=09=09=09</a>
+=09=09=09=09=09</td>
+
+=09=09=09=09=09<td width=3D"50%" style=3D"width:300px;text-align:left">
+=09=09=09=09=09=09<a href=3D"https://finance.arcamax.com/thefunnies/hea=
+thcliff?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3D=
+L655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmf=
+Ni_rre4d8bvVo&r=3D3efENuCTEtO-8V6glMfJTMWzEOw75IQxVZq2olfn_zNDOjE4Mzk0N=
+TE6SjoyNDgwNzE4Okw6NjU1OlI6NDkwMDg2OlY6MTc4" style=3D"text-decoration:n=
+one;">
+=09=09=09=09=09=09<table cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" border=3D"0" style=3D"padding: 7px 8px; margin-bottom:14px;">
+              <tr>
+                <td width=3D"64" align=3D"right" style=3D"padding:2px 0=
+px;">
+                 <img src=3D"https://finance.arcamax.com/jsnews/images/=
+comics/heathcliff.png" alt=3D"" border=3D"0" height=3D"50" width=3D"50"=
+>
+                </td>
+                <td align=3D"left" style=3D"font: 13px/15px Arial, Helv=
+etica, sans-serif; color:#6a6154; padding:0 10px; text-align:left">
+                  <span style=3D"font: bold 14px/17px Arial,Helvetica,s=
+ans-serif;color:#222">Heathcliff</span><br>
+                  <span style=3D"font: 11px/13px Arial,Helvetica,sans-s=
+erif">By George Gallagher</span><br>
+                  <div style=3D"padding:2px 0">
+                                   <a href=3D"https://finance.arcamax.c=
+om/cgi-bin/reg?ocsub=3Dev14kcPur6c-2CcMWapdTvh81do6j5m8_psbS49CEctjdXN0=
+aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2OmNhbXBpZDoxOTIwOnN1YnM6bDEyMA&ezine=3D=
+655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&ut=
+m_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D=
+1MXzP88CxPffu5eI_TYZFgg3MZCVTB3Q-IV545TaYSVDOjE4Mzk0NTE6SjoyNDgwNzE4Okw=
+6NjU1OlI6NDMwMzMxOlY6MTc4" style=3D"color:#2181ff;">Subscribe Instantly=
+</a> |
+                                   <a href=3D"https://finance.arcamax.c=
+om/thefunnies/heathcliff?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3D=
+email&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DlJXEBsakmssPIvWYOSvW0ibL5uEFmaCzr9-CXN=
+mb0IRDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6NzE4MDAwOlY6MTc4" style=3D"co=
+lor:#2181ff;">Read Now</a>
+                                    </div>
+                </td>
+              </tr>
+            </table>
+=09=09=09=09=09=09</a>
+=09=09=09=09=09</td>
+
+        </tr>
+
+        <tr>
+
+=09=09=09=09=09<td width=3D"50%" style=3D"width:300px;text-align:left">
+=09=09=09=09=09=09<a href=3D"https://finance.arcamax.com/thefunnies/fam=
+ilycircus?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3D=
+L655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmf=
+Ni_rre4d8bvVo&r=3Dc1YAFGGEv7E8hZOurFh8wkramCsmnRwENwf-Gh8E3npDOjE4Mzk0N=
+TE6SjoyNDgwNzE4Okw6NjU1OlI6OTc1NzM4OlY6MTc4" style=3D"text-decoration:n=
+one;">
+=09=09=09=09=09=09<table cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" border=3D"0" style=3D"padding: 7px 8px; margin-bottom:14px;">
+              <tr>
+                <td width=3D"64" align=3D"right" style=3D"padding:2px 0=
+px;">
+                 <img src=3D"https://finance.arcamax.com/jsnews/images/=
+comics/familycircus.png" alt=3D"" border=3D"0" height=3D"50" width=3D"5=
+0">
+                </td>
+                <td align=3D"left" style=3D"font: 13px/15px Arial, Helv=
+etica, sans-serif; color:#6a6154; padding:0 10px; text-align:left">
+                  <span style=3D"font: bold 14px/17px Arial,Helvetica,s=
+ans-serif;color:#222">Family Circus</span><br>
+                  <span style=3D"font: 11px/13px Arial,Helvetica,sans-s=
+erif">By Bil Keane</span><br>
+                  <div style=3D"padding:2px 0">
+                                   <a href=3D"https://finance.arcamax.c=
+om/cgi-bin/reg?ocsub=3DKvUPEdRwScZ51CO-jQ6tDdxWv_SLUhOlgXopd6MIVXVjdXN0=
+aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2OmNhbXBpZDoxOTIwOnN1YnM6bDExNQ&ezine=3D=
+655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&ut=
+m_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D=
+vhQpSfmfgAvB4Nk43aqkxTY0QJICc37Vw8PRwVm715ZDOjE4Mzk0NTE6SjoyNDgwNzE4Okw=
+6NjU1OlI6MTkzMjY4OlY6MTc4" style=3D"color:#2181ff;">Subscribe Instantly=
+</a> |
+                                   <a href=3D"https://finance.arcamax.c=
+om/thefunnies/familycircus?ezine=3D655&utm_source=3Dauntyacid&utm_mediu=
+m=3Demail&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2=
+Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DgHsXldUChkjGHu6vpRLnxNDDxh0HoVGvR-=
+81s_6TTn9DOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6MzcwMDAyOlY6MTc4" style=3D=
+"color:#2181ff;">Read Now</a>
+                                    </div>
+                </td>
+              </tr>
+            </table>
+=09=09=09=09=09=09</a>
+=09=09=09=09=09</td>
+
+=09=09=09=09=09<td width=3D"50%" style=3D"width:300px;text-align:left">
+=09=09=09=09=09=09<a href=3D"https://finance.arcamax.com/thefunnies/doo=
+nesbury?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3D=
+L655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmf=
+Ni_rre4d8bvVo&r=3DEzHzqgauV4qHIcze-nB9IikGP6lxLTtPjt6LzFWuLbtDOjE4Mzk0N=
+TE6SjoyNDgwNzE4Okw6NjU1OlI6OTU5MTUyOlY6MTc4" style=3D"text-decoration:n=
+one;">
+=09=09=09=09=09=09<table cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%" border=3D"0" style=3D"padding: 7px 8px; margin-bottom:14px;">
+              <tr>
+                <td width=3D"64" align=3D"right" style=3D"padding:2px 0=
+px;">
+                 <img src=3D"https://finance.arcamax.com/jsnews/images/=
+comics/doonesbury.png" alt=3D"" border=3D"0" height=3D"50" width=3D"50"=
+>
+                </td>
+                <td align=3D"left" style=3D"font: 13px/15px Arial, Helv=
+etica, sans-serif; color:#6a6154; padding:0 10px; text-align:left">
+                  <span style=3D"font: bold 14px/17px Arial,Helvetica,s=
+ans-serif;color:#222">Doonesbury</span><br>
+                  <span style=3D"font: 11px/13px Arial,Helvetica,sans-s=
+erif">By Garry Trudeau</span><br>
+                  <div style=3D"padding:2px 0">
+                                   <a href=3D"https://finance.arcamax.c=
+om/cgi-bin/reg?ocsub=3DR29RqC7iRpKozlqQ__cjC5PcxCVZQp6D7FHoFcGxETtjdXN0=
+aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2OmNhbXBpZDoxOTIwOnN1YnM6bDU1&ezine=3D65=
+5&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&utm_=
+campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D=
+KQAKRGd-kBrUAIMOzi2pMqW00ZqFQPQx_h1NwORrQnhDOjE4Mzk0NTE6SjoyNDgwNzE4Okw=
+6NjU1OlI6NTg0Mzc2OlY6MTc4" style=3D"color:#2181ff;">Subscribe Instantly=
+</a> |
+                                   <a href=3D"https://finance.arcamax.c=
+om/thefunnies/doonesbury?ezine=3D655&utm_source=3Dauntyacid&utm_medium=3D=
+email&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DKnMCWMJzdcYCbzsCZdKiiC51WH-DURQl5W6ay_=
+cgnvBDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6NTg1OTc5OlY6MTc4" style=3D"co=
+lor:#2181ff;">Read Now</a>
+                                    </div>
+                </td>
+              </tr>
+            </table>
+=09=09=09=09=09=09</a>
+=09=09=09=09=09</td>
+
+        </tr>
+
+        <tr>
+          <td colspan=3D"5" style=3D"padding:4px 0 0 0;text-align:right=
+">
+            <a href=3D"https://finance.arcamax.com/comics?ezine=3D655&u=
+tm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&utm_cam=
+paign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DvdD=
+p7DsxdbYTrHYyoB3QPmHyycj7lo9SSa1N2Qp9KVlDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6Nj=
+U1OlI6NTcwODAxOlY6MTc4" style=3D"font: bold 14px Arial, Helvetica, sans=
+-serif;color:#2181ff">See All Comics &raquo;</a>
+          </td>
+        </tr>
+
+      </table>
+
+=09=09=09=09    </td>
+=09=09=09=09  </tr>
+=09=09=09=09  <tr>
+=09=09=09=09    <td>
+
+=09=09<div style=3D"margin-top: 10px;padding-top:10px;border-top:1px da=
+shed #d2cdc5">
+        <div>
+  <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" data-lt-version=3D"3.0.0">
+    <tr><td colspan=3D"2" align=3D"center" style=3D"line-height: 1px">
+      <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846421&li=3D&=
+m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgik=
+VoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=3D=
+"display: block; max-height: 12px !important" /></td></tr>
+    <tr><td colspan=3D"2" style=3D"line-height: 1px">
+      <a href=3D"https://sli.finance.arcamax.com/click?s=3D846417&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" =
+target=3D"_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846417&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Ddesktop=
+&collapse_width=3D600" border=3D"0" width=3D"600" style=3D"display: blo=
+ck; width: 100% !important; max-width: 600px !important;" class=3D"lihi=
+de"/></a></td></tr>
+    <!--[if !mso]>-->
+    <tr style=3D"display: none" class=3D"lishow">
+      <td colspan=3D"2" style=3D"line-height: 1px">
+        <a href=3D"https://sli.finance.arcamax.com/click?s=3D846417&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault" rel=3D"nofollow" =
+target=3D"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846417&li=
+=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1b=
+SgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Ddefault&li_coord=3Dmobi=
+le&collapse_width=3D380" border=3D"0" width=3D"380" style=3D"display: b=
+lock !important; width: 100% !important; max-width: 380px !important;"/=
+></a></td></tr>
+    <!--<![endif]-->
+    <tr><td align=3D"left" style=3D"line-height: 1px">
+      <a style=3D"display: block; max-width: 116px; max-height: 15px;" =
+href=3D"https://sli.finance.arcamax.com/click?s=3D846418&li=3D&m=3D0ac5=
+8b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4K=
+bpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D"=
+_blank">
+        <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846418&li=3D=
+&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" style=
+=3D"display: block; min-height: 1px"/></a></td>
+      <td align=3D"right" style=3D"line-height: 1px">
+        <a style=3D"display: block; max-width: 19px; max-height: 15px;"=
+ href=3D"https://sli.finance.arcamax.com/click?s=3D846420&li=3D&m=3D0ac=
+58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1bSgikVoR2Zf4=
+KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" rel=3D"nofollow" target=3D=
+"_blank">
+          <img src=3D"https://sli.finance.arcamax.com/imp?s=3D846420&li=
+=3D&m=3D0ac58b13888254bd438707901e4ed086&p=3D202603032480718&lctg=3Dx1b=
+SgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&stpe=3Dstatic" border=3D"0" st=
+yle=3D"display: block; min-height: 1px"/></a></td></tr>
+  </table>
+</div>
+
+=09=09</div>
+
+=09=09=09=09    </td>
+=09=09=09=09  </tr>
+
+=09=09=09=09</table>
+
+=09=09=09</td>
+=09=09</tr>
+
+=09=09<tr>
+=09=09=09<td bgcolor=3D"#696666" style=3D"background:#696666; color:#88=
+8; padding: 10px 0; font: normal 13px/18px Arial, Verdana, sans-serif;"=
+ align=3D"center">
+
+=09<a href=3D"https://finance.arcamax.com/unsubscribe?data=3DP2X-qnZtha=
+CWI5JmRj-8SGzdM0u-XF6dBCfYb-wvG-VjdXN0aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2O=
+mNhbXBpZDoyNDI3Omxpc3RpZDo2NTU&ezine=3D655&utm_source=3Dauntyacid&utm_m=
+edium=3Demail&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgik=
+VoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D2WAXIxez3HyouuHcaM2t-2AJvZBCgV=
+2c_lBfs3HPyC5DOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6NjIxMTU0OlY6MTc4" sty=
+le=3D"text-decoration: none; color:#ffffff;font-size:12px;padding: 0 2p=
+x;">Click To Unsubscribe</a> |
+=09<a href=3D"https://finance.arcamax.com/feedback/custserv?ezine=3D655=
+&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&utm_c=
+ampaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DQ=
+TbiRIyOk2-Nwz5C3uYSl3bK2m9DRGN9xnwPyzZuPDNDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6=
+NjU1OlI6OTMwNDc3OlY6MTc4" style=3D"text-decoration: none; color:#ffffff=
+;font-size:12px;padding: 0 2px;">Customer Service</a> |
+=09<a href=3D"https://finance.arcamax.com/reference/privacy?ezine=3D655=
+&utm_source=3Dauntyacid&utm_medium=3Demail&utm_id=3DL655-J2480718&utm_c=
+ampaign=3D1000&lctg=3Dx1bSgikVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3D5=
+rXui8y6-mLGFvykxYynqCKExHxHsp0udGicpaaf7JdDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6=
+NjU1OlI6MTY4Nzc5OlY6MTc4" style=3D"text-decoration: none; color:#ffffff=
+;font-size:12px;padding: 0 2px;">Privacy Policy</a>
+
+=09<br />
+=09<span class=3D"addr noapplelinkplz">1706 Todds Lane, Box 311, Hampto=
+n, VA 23666</span>
+
+<a href=3D"https://finance.arcamax.com/unsubscribe?data=3DrHSARk0yOhBFD=
+miKw7wpq4LqOfhSV3AD2M5aIRTXc99jdXN0aWQ6MTgzOTQ1MTp0czoxNzcyNTE3NTY2Om1h=
+c3RlcnVuc3ViOjE6Y2FtcGlkOjM5NDA&ezine=3D655&utm_source=3Dauntyacid&utm_=
+medium=3Demail&utm_id=3DL655-J2480718&utm_campaign=3D1000&lctg=3Dx1bSgi=
+kVoR2Zf4KbpOm6L6z13cPrmfNi_rre4d8bvVo&r=3DepN1YeTUaBl8krvdJzFupCXm0R5Tk=
+wZBHzHUcbrlg2tDOjE4Mzk0NTE6SjoyNDgwNzE4Okw6NjU1OlI6NzMyNTkzOlY6MTc4" st=
+yle=3D"text-decoration: none;">&nbsp;</a>
+
+=09=09=09</td>
+=09=09</tr>
+=09</table>
+
+=09=09</td>
+=09</tr>
+=09<tr>
+=09=09<td>
+=09=09=09<table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=3D=
+"100%">
+=09=09=09=09<tr>
+=09=09=09=09=09<td width=3D"55%" align=3D"left" style=3D"padding: 5px; =
+color:#777777; font: 14px/14px Arial, Verdana, sans-serif;">Copyright &=
+copy; 2026 ArcaMax Publishing</td>
+=09=09=09=09=09<td width=3D"45%" align=3D"right" style=3D"padding: 5px;=
+ white-space: nowrap;" class=3D"social">
+=09=09=09=09=09=09<a href=3D"https://www.facebook.com/pages/ArcaMax-Pub=
+lishing/159910080741104"><img src=3D"https://finance.arcamax.com/jsnews=
+/images/shared/facebook-ezine-icon.png" border=3D"0" alt=3D"Facebook" /=
+></a>
+=09=09=09=09=09=09&nbsp;&nbsp;<a href=3D"http://x.com/ArcaMax"><img src=
+=3D"https://finance.arcamax.com/jsnews/images/shared/x-app-icon.png" bo=
+rder=3D"0" alt=3D"Twitter" /></a>
+=09=09=09=09=09</td>
+=09=09=09=09</tr>
+=09=09=09</table>
+=09=09</td>
+=09</tr>
+</table>
+
+=09<div>&nbsp;
+<img rel=3D"amx-opencount" src=3D"https://finance.arcamax.com/cgi-bin/a=
+rd?p=3D%24AMX%3ApsdPww0ubdXkGVpX5REekEBmhQunaxpT6fzGxdYpBqQ5SuGJFgeCJUA=
+dCGlp3oXQ5YO5v1a98vijuA9Lw6NHdQ&s=3D9324389EA171BBB138534F58D047B724" w=
+idth=3D"1" height=3D"1" border=3D"0" />
+</div>
+
+</body>
+</html>
+

@@ -1,11 +1,7 @@
 {
   "email": "edge-cases/excessive-subdomains-com.eml",
-  "_description": "Three labels before .com (abc.xyz.example) — must flag Excessive Subdomains",
+  "_description": "Three labels before .com (abc.xyz.example) — below the 4-label threshold, no Excessive Subdomains indicator",
   "modules": {
-    "links": {
-      "indicators": [
-        { "severity": "low", "category": "Excessive Subdomains" }
-      ]
-    }
+    "links": {}
   }
 }
