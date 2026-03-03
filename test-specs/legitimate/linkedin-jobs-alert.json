@@ -1,0 +1,11 @@
+{
+  "email": "legitimate/LinkedIn Jobs Alert.eml",
+  "_description": "LinkedIn job alert email — visibility:hidden preheader and font-size:0 layout cells must not trigger hidden-text false positives; real tracking pixel is expected",
+  "modules": {
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}

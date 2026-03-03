@@ -821,10 +821,14 @@ function checkHtmlManipulation(htmlBody) {
     if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
 
     // ── [A] Preheader skip ────────────────────────────────────────────────────
-    // display:none + overflow:hidden / max-height:0 / mso-hide:all is the
-    // standard email preheader pattern — intentionally hidden from rendering
-    // but visible as inbox preview text. Skip without flagging.
-    if (/display\s*:\s*none/i.test(styleVal) && PREHEADER_RE.test(styleVal)) continue;
+    // display:none or visibility:hidden combined with overflow:hidden /
+    // max-height:0 / mso-hide:all is the standard email preheader pattern —
+    // a collapsed invisible container used only for inbox-preview text.
+    // Some senders (e.g. LinkedIn) use visibility:hidden instead of
+    // display:none; both forms are equally safe to skip.
+    var isHiding = /display\s*:\s*none/i.test(styleVal) ||
+                   /visibility\s*:\s*hidden/i.test(styleVal);
+    if (isHiding && PREHEADER_RE.test(styleVal)) continue;
 
     // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
     if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
@@ -1351,9 +1355,14 @@ function _findMatchingCloseIdx(tokens, openPos) {
 function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingStyleVal) {
   var isDisplayNone      = /display\s*:\s*none/i.test(hidingStyleVal);
   var isVisibilityHidden = /visibility\s*:\s*hidden/i.test(hidingStyleVal);
+  // font-size:0 is used as a whitespace-collapse layout trick in email HTML
+  // (prevents gaps between display:inline-block children).  Any child that
+  // declares its own non-zero font-size is fully visible, so its subtree must
+  // be stripped before the word count is taken to avoid false positives.
+  var isFontSizeZero     = /font-size\s*:\s*0\s*(?:px|pt|em|rem)?(?!\d)/i.test(hidingStyleVal);
 
-  // Fast path: neither property we can track is hiding this element.
-  if (!isDisplayNone && !isVisibilityHidden) {
+  // Fast path: none of the properties we can track are hiding this element.
+  if (!isDisplayNone && !isVisibilityHidden && !isFontSizeZero) {
     return html.substring(tokens[openPos].endIndex + 1, tokens[closePos].index);
   }
 
@@ -1361,9 +1370,11 @@ function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingSty
   // none/inherit/initial/unset (all of which continue to hide the element).
   // A child overrides visibility:hidden only if it explicitly sets
   // visibility:visible (visibility:inherit would continue to hide it).
+  // A child overrides font-size:0 if it sets any non-zero font-size.
   var OVERRIDE_DISPLAY_RE =
     /display\s*:\s*(?!none\b|inherit\b|initial\b|unset\b)[\w-]+/i;
-  var OVERRIDE_VIS_RE = /visibility\s*:\s*visible/i;
+  var OVERRIDE_VIS_RE  = /visibility\s*:\s*visible/i;
+  var OVERRIDE_FONT_RE = /font-size\s*:\s*(?!0\b)\d/i;
 
   // Walk child tokens and collect byte ranges that belong to overriding subtrees.
   var skipRanges = [];
@@ -1377,7 +1388,8 @@ function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingSty
     var childStyle = (_parseTagAttrs(tok.attrsStr)['style'] || '');
     var overrides  =
       (isDisplayNone      && OVERRIDE_DISPLAY_RE.test(childStyle)) ||
-      (isVisibilityHidden && OVERRIDE_VIS_RE.test(childStyle));
+      (isVisibilityHidden && OVERRIDE_VIS_RE.test(childStyle))     ||
+      (isFontSizeZero     && OVERRIDE_FONT_RE.test(childStyle));
 
     if (overrides) {
       var childClose = _findMatchingCloseIdx(tokens, i);
