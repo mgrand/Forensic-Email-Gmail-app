@@ -180,6 +180,16 @@ npm test -- --verbose # show individual test names
 npm test -- --watch   # re-run on file changes
 ```
 
+### Committing test emails
+
+Whenever a new test is added, check whether all files in `test-emails/` are committed:
+
+1. Run `git status` to find untracked or modified files inside `test-emails/`.
+2. Stage any untracked `.eml` files with `git add`.
+3. Commit them — bundled with the spec commit or separately — so the repo always contains every `.eml` fixture the test suite needs.
+
+This prevents the repo from reaching a state where a spec references an `.eml` file that a fresh clone cannot find.
+
 ### Spec format
 
 ```json
