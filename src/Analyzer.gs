@@ -830,6 +830,14 @@ function checkHtmlManipulation(htmlBody) {
                    /visibility\s*:\s*hidden/i.test(styleVal);
     if (isHiding && PREHEADER_RE.test(styleVal)) continue;
 
+    // ── [B] Styled interactive element ───────────────────────────────────────
+    // cursor:pointer in an element's style reliably marks it as an
+    // intentionally styled button or link.  White/transparent text colour on
+    // such an element is visible against its coloured background — not hidden.
+    // Phishing hidden-text injection has no reason to set cursor:pointer.
+    if (/cursor\s*:\s*pointer/i.test(styleVal) &&
+        /(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white\b)/i.test(styleVal)) continue;
+
     // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
     if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
 
