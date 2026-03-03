@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/embedded-suffix-both-types.eml",
+  "_description": "Links with 1-segment (com) and 2-segment (co.uk) embedded public suffixes — both must be flagged",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" }
+      ]
+    }
+  }
+}

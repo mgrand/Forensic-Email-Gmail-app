@@ -1144,9 +1144,11 @@ function _getTrueSuffix(labels) {
 
 // Returns true if any 1- or 2-label window in prefixLabels matches a known
 // public suffix, indicating that a public suffix has been deliberately embedded
-// in the hostname to impersonate a trusted namespace.
+// in the hostname to impersonate a trusted namespace.  The loop starts at i = 1
+// so that a public suffix at position 0 (the beginning of the hostname) is not
+// flagged — only suffixes with at least one label on each side are embedded.
 function _hasEmbeddedPublicSuffix(prefixLabels) {
-  for (var i = 0; i < prefixLabels.length; i++) {
+  for (var i = 1; i < prefixLabels.length; i++) {
     if (PUBLIC_SUFFIXES_SET[prefixLabels[i]]) return true;
     if (i + 1 < prefixLabels.length &&
         PUBLIC_SUFFIXES_SET[prefixLabels[i] + '.' + prefixLabels[i + 1]]) return true;

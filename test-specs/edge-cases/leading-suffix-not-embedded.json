@@ -1,0 +1,12 @@
+{
+  "email": "edge-cases/leading-suffix-not-embedded.eml",
+  "_description": "de.example.com has de at position 0 so it is not embedded; co.uk.example.com has uk genuinely embedded at position 1 and 3 prefix labels",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Embedded Public Suffix" },
+        { "severity": "low", "category": "Excessive Subdomains" }
+      ]
+    }
+  }
+}

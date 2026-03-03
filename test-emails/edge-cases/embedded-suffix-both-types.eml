@@ -1,0 +1,11 @@
+From: Phishing Sender <phish@evil.example.net>
+To: victim@example.com
+Subject: Verify your account immediately
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Please verify your account using the links below:</p>
+<a href="https://login.com.evil.example.net/verify">Verify via primary</a>
+<a href="https://login.co.uk.evil.example.net/verify">Verify via secondary</a>
+</body></html>

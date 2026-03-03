@@ -1,0 +1,11 @@
+From: Legitimate Sender <info@example.com>
+To: recipient@example.com
+Subject: Check out our regional pages
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Visit our regional pages:</p>
+<a href="https://de.example.com/page">German site</a>
+<a href="https://co.uk.example.com/page">UK site</a>
+</body></html>
