@@ -1,0 +1,262 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp820074qtb;
+        Sat, 28 Feb 2026 09:46:38 -0800 (PST)
+X-Received: by 2002:a05:690c:9686:b0:796:2fde:5df5 with SMTP id 00721157ae682-7988559cb05mr66060427b3.32.1772300798374;
+        Sat, 28 Feb 2026 09:46:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772300798; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JZy9jzFFnoFXZJVh/QEw2OmKuLnMoUPGH5KAkAVffin/wHlRPoKI59rYR8G+UcwhLD
+         WVUOta11ItndWKZHP/C3XLGNsYXExK0n2WghY7y3lPF9B86cnBteOMbIWji1bnGKBkUQ
+         ho7y2LrZtFPRZljBjJ+6x0CbO7pCiBUro/P5K80CMNfQF/9e1CkcVQ+M6WcaGqmc6Pkk
+         ieNQsLIJlZTMiWsZZgd2yMz+bir0NXBpACc4/Kn5J9geyuJt24Sk974i9AjILCvNdppk
+         vBZzg+WoSpbxyyVhy3FZ4Q/oTZ5BrjIY0f/RMoCMj1AnZ0HxSt7ilvq44bE1FpSXsMHZ
+         ET3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe-post:list-unsubscribe:feedback-id:list-id:reply-to
+         :message-id:to:from:subject:mime-version:date:dkim-signature;
+        bh=BVYr1SWcDUw3GGXmjJsJQwHmXrckXtuOD7J+sC+TUEA=;
+        fh=6V468dzgUMpaviJZqaz1vA6AjmBSft9uH2GkYKAj4yk=;
+        b=darF8ulPa1rRaQIhePyK1ppkEKpuaexbxhC//FF8rBag7vds4JQr4014zDxw9nu1gM
+         pZ79/NLMZqXQ4Rge0ZqSFi6OJyN9wear7Z91IvTSBNA4qUua3/43r7QU3DDHEPsvDiAy
+         7EWUWWx0NAr7j4TRLhrwNgY8szsNQnF3Lkv2t9ueiOQQMWlNm901dDLl2vbo5tPmsskF
+         aMxYZuTnvkHxD2Qj7wizJ+Wb5+Ar4KmFw1a4ifDay6KNG5vXpW/vNiMjMb4i7VW4rLtG
+         Okoc8UdUgkzaNJ6uC1AVSdJPfJiAh/oWb5Im+a1bP3u0DSfK0ZQy0jc2dRW5mbOGTAt2
+         08+A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@e.alexvindman.com header.s=ak01 header.b=RzOcykLn;
+       spf=pass (google.com: domain of bounces@bounces.e.alexvindman.com designates 156.70.63.237 as permitted sender) smtp.mailfrom=bounces@bounces.e.alexvindman.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=e.alexvindman.com
+Return-Path: <bounces@bounces.e.alexvindman.com>
+Received: from mta-70-63-237.sparkpostmail.com (mta-70-63-237.sparkpostmail.com. [156.70.63.237])
+        by mx.google.com with ESMTPS id 00721157ae682-79876cd958bsi82503377b3.195.2026.02.28.09.46.37
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 28 Feb 2026 09:46:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces@bounces.e.alexvindman.com designates 156.70.63.237 as permitted sender) client-ip=156.70.63.237;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@e.alexvindman.com header.s=ak01 header.b=RzOcykLn;
+       spf=pass (google.com: domain of bounces@bounces.e.alexvindman.com designates 156.70.63.237 as permitted sender) smtp.mailfrom=bounces@bounces.e.alexvindman.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=e.alexvindman.com
+Return-Path: <bounces@bounces.e.alexvindman.com>
+X-MSFBL: 2asr76Xev0fMeYPa5vBpkJee602+OS8WlYKkH+hnGQk=|eyJtZXNzYWdlX2lkIjo
+	iNjlhMWZiMjlhMzY5MGI3YzdlOWMiLCJzdWJhY2NvdW50X2lkIjoiNDAwIiwiciI
+	6Im1ncmFuZEBtYXJrZ3JhbmQuY29tIiwiY3VzdG9tZXJfaWQiOiIxIiwidGVuYW5
+	0X2lkIjoid2F3ZCJ9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=e.alexvindman.com;
+	s=ak01; t=1772300795; i=@e.alexvindman.com;
+	bh=BVYr1SWcDUw3GGXmjJsJQwHmXrckXtuOD7J+sC+TUEA=;
+	h=Date:Content-Type:Subject:From:To:Message-ID:List-Unsubscribe:
+	 List-Unsubscribe-Post:From:To:Cc:Subject;
+	b=RzOcykLnw74d0fK1tm49xnOSnrPxy8HD1IgrYFlq5uAdy+HPKwwJ7eMVGZ4HJiLK/
+	 j62DOlx61ilMKSekMrLe3Kaby1k53MHo0Kw7XRtPFdwsRKPauBXGt8K0Pm00DL/H5d
+	 EtOC7Qj8NVPusozCYx3lXFK+UMnb1IN8Noifp9/I=
+Received: from [10.90.28.41] ([10.90.28.41])
+	by i-0f6016afbd7659ccd.mta2vrest.sd.prd.sparkpost (ecelerity 5.2.0.75190 r(msys-ecelerity:tags/5.2.0.2)) with REST
+	id C9/EF-18384-BF923A96; Sat, 28 Feb 2026 17:46:35 +0000
+Date: Sat, 28 Feb 2026 17:46:35 +0000
+Content-Type: multipart/alternative;
+	boundary="----=_943263e326673e9c633ba23da6f4ce5"
+MIME-Version: 1.0
+Subject: Iran
+From: "Alex Vindman" <info@e.alexvindman.com>
+To: "Mark Grand" <mgrand@markgrand.com>
+Message-ID: <47cfa-73-69a329f7@e.alexvindman.com>
+Reply-To: info@alexvindman.com
+List-ID: 
+Feedback-ID: 300283f3:b:115.mailingid:actionkit
+X-Provider: sp_rest
+List-Unsubscribe: <mailto:unsubscribe@sp.actionkit.com?subject=unsubscribe:tWlr_I7jJmrBefoc6-1FxIxU-HlJ9L45lIr01cVxy9o~|eyAicmNwdF90byI6ICJtZ3JhbmRAbWFya2dyYW5kLmNvbSIsICJ0ZW5hbnRfaWQiOiAid2F3ZCIsICJjdXN0b21lcl9pZCI6ICIxIiwgIm1lc3NhZ2VfaWQiOiAiNjlhMWZiMjlhMzY5MGI3YzdlOWMiLCAic3ViYWNjb3VudF9pZCI6ICI0MDAiIH0~>,<https://unsubscribe.spmta.com/u/CDB1tgvz90ebh1733VguQg~~/AAAAARA~/96BGuVk_q12duZIlTtkieiTNH1YUjEQ1QES7cAsz9TRxK-nVXfOIjdxcPAfR113wQ1mJmkYUJ3jpAdJifUKdyg~~>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+This is a multi-part message in MIME format.
+
+
+------=_943263e326673e9c633ba23da6f4ce5
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+
+<head>=0D=0A=09<style type=3D"text/css">=0D=0A=09=09html,body{=0D=0A=09=09=
+=09background-color:#FFFFFF;=0D=0A=09=09=09color: #24292e;=0D=0A=09=09}=0D=
+=0A=09=09/* Yahoo! Mail workarounds */=0D=0A=09=09td p { margin: 0em; }=0D=
+=0A=09=09p { margin: 1em 0em; }=0D=0A=09=09td div p { margin: 1em 0em; }=0D=
+=0A=09=09/* Gmail workaround */=0D=0A=09=09.X0uMP p { margin: 1em 0; }=0D=
+=0A=09=09div, p{=0D=0A=09=09=09font-family: system-ui, -apple-system, Blink=
+MacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;=0D=
+=0A=09=09=09font-weight:400;=0D=0A=09=09=09font-size:17px;=0D=0A=09=09=09li=
+ne-height:150%;=0D=0A=09=09}=0D=0A=09=09@media (min-width: 500px) { =0D=0A=
+=09=09=09.overridetable { display:block !important;mso-hide: all; }=0D=0A=
+=09=09}=0D=0A=09</style>=0D=0A=09<!--[if gte mso 9]>=0D=0A=09<style type=3D=
+"text/css">=0D=0A=09=09.overridetable { display:none !important;mso-hide: a=
+ll; }=0D=0A=09=09@media (min-width: 500px) { =0D=0A=09=09  .overridetable {=
+ display:none !important;mso-hide: all; }=0D=0A=09=09}=0D=0A=09</style>=0D=
+=0A=09<![endif]-->=0D=0A</head>=0D=0A=0D=0A<body>=0D=0A=09=0D=0A=09=0D=0A  =
+<h1 class=3D"mso-hide-all" style=3D"text-align: center; padding: 24px 0 28p=
+x 0; font-weight: 400; font-size: 14px; border: 0; margin: 0;">=0D=0A=09=09=
+<a href=3D"https://act.alexvindman.com/go/73=3Ft=3D1&akid=3D115%2E294138%2E=
+Ygzisg"><img class=3D"mso-hide-all" style=3D"width: 300px; max-width: 90%;"=
+ src=3D"https://alexvindman.cdn.actionkit.com/images/AV4FL_Logo_-_AK.png" a=
+lt=3D"Alex Vindman for Florida" /></a>=0D=0A  </h1>=0D=0A=0D=0A=09<!--[if m=
+so]>=0D=0A=09<div style=3D"width:100%;height:12px;color:#FFFFFF;font-size:1=
+2px;">&nbsp;</div>=0D=0A  =09<center>=0D=0A    =09<table>=0D=0A      =09<tr=
+>=0D=0A        =09<td width=3D"650">=0D=0A=09<![endif]-->=0D=0A=09=0D=0A   =
+         <div style=3D"max-width: 650px; margin: 0 auto; font-weight: 400; =
+font-size: 17px; line-height: 150%;">=0D=0A              <style> =0D=0A    =
+            p { margin-bottom:1em; }=0D=0A                @media (min-width=
+: 600px) { =0D=0A                  .overridetable { display:block; }=0D=0A =
+               }=0D=0A              </style>=0D=0A            =0D=0A       =
+       <div style=3D"display: none; font-size: 1px; color: #333333; line-he=
+ight: 1px; max-height: 0px; max-width: 0px; opacity: 0; overflow: hidden;">=
+=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=
+=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =
+=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=
+=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =
+=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=
+=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =
+=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=
+=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =
+=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=
+=80=8C =E2=80=8C=E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C=
+ =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C =E2=80=8C</div=
+>=0D=0A<p></p>=0D=0A=0D=0A<p style=3D"font-size: 17px; font-family: Arial; =
+line-height: 140%;">The Iranian regime is evil. </p>=0D=0A=09=0D=0A<p style=
+=3D"font-size: 17px; font-family: Arial; line-height: 140%;">For nearly hal=
+f a century, it has inflicted death and destruction on Americans and our al=
+lies.</p> =0D=0A=09=0D=0A<p style=3D"font-size: 17px; font-family: Arial; l=
+ine-height: 140%;">I know that firsthand. I was wounded by an Iranian-made =
+bomb while serving in Iraq.</p> =0D=0A=09=0D=0A<p style=3D"font-size: 17px;=
+ font-family: Arial; line-height: 140%;">I also know this: wars without a p=
+lan are dangerous.</p> =0D=0A=09=0D=0A<p style=3D"font-size: 17px; font-fam=
+ily: Arial; line-height: 140%;">Forever wars drain American strength, put o=
+ur troops at risk without clear purpose, distract from real strategic prior=
+ities, and divert resources we should be investing at home. </p>=0D=0A=09=
+=0D=0A<p style=3D"font-size: 17px; font-family: Arial; line-height: 140%;">=
+With American troops in harm=E2=80=99s way, the President owes Congress and=
+ the American people immediate answers. </p>=0D=0A=09=0D=0A<p style=3D"font=
+-size: 17px; font-family: Arial; line-height: 140%;">What is the mission=3F=
+ What is the strategy=3F </p>=0D=0A=09=0D=0A<p style=3D"font-size: 17px; fo=
+nt-family: Arial; line-height: 140%;">What is the end state=3F </p>=0D=0A=
+=09=0D=0A<p style=3D"font-size: 17px; font-family: Arial; line-height: 140%=
+;"><strong>The Constitution requires it.</strong></p>=0D=0A=0D=0A<p style=
+=3D"font-size: 17px; font-family: Arial; line-height: 140%;">Thank you for =
+reading,</p>=0D=0A=0D=0A<p style=3D"font-size: 17px; font-family: Arial; li=
+ne-height: 140%;">Alex Vindamn</p>=0D=0A=0D=0A=0D=0A=0D=0A<hr>=0D=0A<br>=0D=
+=0A=0D=0A=0D=0A<center>=0D=0A<div style=3D"width: 90%; background-color: #f=
+ff; border: 3px; border-color: #003da7; border-style: solid; font-size: 17p=
+x; line-height: 140%; padding: 15px;">=0D=0A<p style=3D"font-size: 17px; fo=
+nt-family: arial; sans-serif; line-height: 140%;">=F0=9F=87=BA=F0=9F=87=B8 =
+Wait! Please don't click away just yet... =F0=9F=87=BA=F0=9F=87=B8</p>=0D=
+=0A<p style=3D"font-size: 17px; font-family: arial; sans-serif; line-height=
+: 140%;"><strong>Alex Vindman is running in what will be one of the most co=
+mpetitive and expensive Senate elections of the cycle. </strong></p>=0D=0A=
+=0D=0A<p style=3D"font-size: 17px; font-family: arial; sans-serif; line-hei=
+ght: 140%;">This is the Patriot vs. the Politician, and Alex's history of p=
+utting Country First gives him a real chance to win this race. But he can't=
+ do it alone. There is only one way to win this Senate race in Florida, and=
+ that is if we all do our part to help whenever we can. </p>=0D=0A=09=0D=0A=
+<p style=3D"font-size: 17px; font-family: arial; sans-serif; line-height: 1=
+40%;">Alex's first FEC fundraising deadline is coming up fast. When it ends=
+ we're legally required to report what we've raised. Everyone will be looki=
+ng. So we are asking for your help - today. </p>=0D=0A=0D=0A<p style=3D"tex=
+t-decoration: underline;"><a href=3D"https://act.alexvindman.com/go/1074=3F=
+t=3D2&akid=3D115%2E294138%2EYgzisg"><strong>Please make a contribution to h=
+elp Alex Vindman win this race. He can't do it alone and this is a place yo=
+ur donation will go much further than most. So please chip-in today. It'd m=
+ean a lot.</strong></a></p>=0D=0A<table style=3D"max-width: 650px; backgrou=
+nd: #ffffff;" border=3D"0" width=3D"100%" cellspacing=3D"0" cellpadding=3D"=
+0" align=3D"center">=0D=0A<tbody>=0D=0A<tr>=0D=0A<td align=3D"center" valig=
+n=3D"top" style=3D"font-size: 0;">=0D=0A<div style=3D"display: inline-block=
+; max-width: 49%; min-width: 280px; vertical-align: top;">=0D=0A<table styl=
+e=3D"margin: 0 auto; width: 250; max-width: 250px; border-collapse: separat=
+e;" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center">=0D=
+=0A<tbody>=0D=0A<tr>=0D=0A<td align=3D"center">=0D=0A<table style=3D"margin=
+: 0 auto; width: 250px; max-width: 250px; border-collapse: separate;" borde=
+r=3D"0" cellspacing=3D"6" cellpadding=3D"0">=0D=0A<tbody>=0D=0A<tr>=0D=0A<t=
+d align=3D"center" bgcolor=3D"#ff8400" style=3D"-moz-border-radius: 5px; -w=
+ebkit-border-radius: 5px; border-bottom: 3px solid #ee9427; border-top: 0px=
+; border-right: 0px; border-left: 0px; border-radius: 5px; letter-spacing: =
+0.075em; font-family: sans-serif; color: #ffffff; font-weight: bold; width:=
+ 50%;"><strong><a style=3D"padding: 6px 6px 6px 6px; mso-padding-alt: 6px 6=
+px; display: block; text-decoration: none; border: 0px solid #ff8400; text-=
+align: center; text-transform: uppercase; font-weight: bold; font-size: 17p=
+x; color: #ffffff; mso-line-height-rule: exactly; line-height: 36px;" href=
+=3D"https://act.alexvindman.com/go/1075=3Fsource=3Dem260228-1&t=3D3&akid=3D=
+115%2E294138%2EYgzisg">CONTRIBUTE $35</a></strong></td>=0D=0A</tr>=0D=0A</t=
+body>=0D=0A</table>=0D=0A</td>=0D=0A</tr>=0D=0A</tbody>=0D=0A</table>=0D=0A=
+</div>=0D=0A<div style=3D"display: inline-block; max-width: 49%; min-width:=
+ 280px; vertical-align: top;">=0D=0A<table style=3D"margin: 0 auto; width: =
+250px; max-width: 250px; border-collapse: separate;" border=3D"0" cellspaci=
+ng=3D"0" cellpadding=3D"0" align=3D"center">=0D=0A<tbody>=0D=0A<tr>=0D=0A<t=
+d align=3D"center">=0D=0A<table style=3D"margin: 0 auto; width: 250px; max-=
+width: 250px; border-collapse: separate;" border=3D"0" cellspacing=3D"6" ce=
+llpadding=3D"0">=0D=0A<tbody>=0D=0A<tr>=0D=0A<td align=3D"center" bgcolor=
+=3D"#ff8400" style=3D"-moz-border-radius: 5px; -webkit-border-radius: 5px; =
+border-bottom: 3px solid #ee9427; border-top: 0px; border-right: 0px; borde=
+r-left: 0px; border-radius: 5px; letter-spacing: 0.075em; font-family: sans=
+-serif; color: #ffffff; font-weight: bold; width: 50%;"><strong><a style=3D=
+"padding: 6px 6px 6px 6px; mso-padding-alt: 6px 6px; display: block; text-d=
+ecoration: none; border: 0px solid #ff8400; text-align: center; text-transf=
+orm: uppercase; font-weight: bold; font-size: 17px; color: #ffffff; mso-lin=
+e-height-rule: exactly; line-height: 36px;" href=3D"https://act.alexvindman=
+=2Ecom/go/1074=3Ft=3D4&akid=3D115%2E294138%2EYgzisg">CONTRIBUTE OTHER</a></=
+strong></td>=0D=0A</tr>=0D=0A</tbody>=0D=0A</table>=0D=0A</td>=0D=0A</tr>=
+=0D=0A</tbody>=0D=0A</table>=0D=0A</div>=0D=0A</td>=0D=0A</tr>=0D=0A</tbody=
+>=0D=0A</table>=0D=0A</div>=0D=0A</center>=0D=0A=0D=0A=0D=0A=0D=0A<p></p>=
+=0D=0A=0D=0A<!-- ak.wysiwyg=3Dcode --><img src=3D"https://act.alexvindman.c=
+om/o.gif=3Fakid=3D115.294138.Ygzisg" alt=3D""/>=0D=0A=0D=0A              <b=
+r/>=0D=0A              &nbsp;=0D=0A              </div>=0D=0A=0D=0A=09<!--[=
+if mso]>=0D=0A=09=09=09=09=09</td>=0D=0A=09=09=09=09</tr>=0D=0A      </tabl=
+e>=0D=0A    </center>=0D=0A  </div>=0D=0A=09<![endif]-->=0D=0A<div style=3D=
+"border-top: 1px solid #ECECEC; text-align: center; margin-top: 40px; paddi=
+ng-top: 15px; max-width: 550px; =0D=0A  margin-left: auto; margin-right: au=
+to; line-height: 130%;">=0D=0A    =0D=0A  <p style=3D"color: #586069; borde=
+r: 1px solid #6A737D; max-width: 340px; =0D=0A    width: 100%; font-size: 1=
+5px; box-sizing: border-box; padding: 10px; margin-right: auto; margin-left=
+: auto; text-align: center; line-height: 1;">=0D=0A    Paid For By Alex Vin=
+dman for Florida=0D=0A  </p>=0D=0A=0D=0A<p style=3D"color: #586069; font-si=
+ze: 12px;">This email was sent to <a style=3D"color: #24292E !important; te=
+xt-decoration: none !important;" href=3D"#">mgrand@markgrand.com</a>. Small=
+-dollar donations from people like you are the primary way Alex Vindman fun=
+ds this campaign =E2=80=94 if you would like to make a contribution, you ca=
+n do so by <a href=3D"https://secure.actblue.com/donate/av-em-q12026=3Frefc=
+ode=3Dem_footer&t=3D5&refcode2=3D115_294138_Ygzisg&akid=3D115%2E294138%2EYg=
+zisg">clicking this link</a>.</p>=0D=0A=09=0D=0A<p style=3D"color: #586069;=
+ font-size: 12px;">Email is a very important way we communicate with suppor=
+ters like you. If you would like to recieve fewer emails, <a href=3D"https:=
+//act.alexvindman.com/signup/avfl_feweremails/=3Ft=3D6&akid=3D115%2E294138%=
+2EYgzisg">sign up here</a> or if you must, you can <a href=3D"https://act.a=
+lexvindman.com/unsubscribe/unsubscribe/=3Ft=3D7&akid=3D115%2E294138%2EYgzis=
+g">unsubscribe here</a>.</p>=0D=0A=09=0D=0A<p style=3D"color: #586069; font=
+-size: 12px;">Alexander Vindman is a former member of the United States Arm=
+y. Use of his military rank, job titles, and photographs in uniform does no=
+t imply endorsement by the U.S. Army, the Department of Defense or any bran=
+ch of the U.S. government.=0D=0A=0D=0A</p>=0D=0A=09=0D=0A=09=0D=0A=0D=0A</d=
+iv>=0D=0A<img border=3D"0" width=3D"1" height=3D"1" alt=3D"" src=3D"https:/=
+/track.sp.actionkit.com/q/NT-DItVEjnhoOTEf9b2Uog~~/AAAAARA~/xfeQ96nIVI7X83I=
+QSSuPiJSS0I6r-8zPlYzxGpVzvJ-ooLEX1MwlMpQ5hMr4HOGhA28tzE0Wypn2o7KdaXeQVQ~~">=
+=0D=0A</body>=0D=0A
+------=_943263e326673e9c633ba23da6f4ce5--

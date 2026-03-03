@@ -1,0 +1,311 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp883911qtb;
+        Sat, 28 Feb 2026 12:25:45 -0800 (PST)
+X-Received: by 2002:a05:7022:61d:b0:119:e56c:18ae with SMTP id a92af1059eb24-1278fc24c90mr2453584c88.22.1772310344670;
+        Sat, 28 Feb 2026 12:25:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772310344; cv=none;
+        d=google.com; s=arc-20240605;
+        b=TPPOozArR0eN8NWegswluh6uKLbllUyd9gk+QR0191SVP5ZngxFElecIuH3cyLRbYw
+         e3YjPOPbPylJVgFTcjgw5EuV2wp9fC603mqGNE7TagExMAiDbqxdQoSi8HOnnfGw1YoD
+         Bh/JOjOx3EJ7pbLKzZ1ViLfIWvrTuZDYUFsHeU4nYaW7pXuvfPM+pUSFtgD2Bus4G+0c
+         Iz+6NiYWxKh2suFekATvABjYjq1wb5zJhQCCUlH0VZr4Qxq7dieIsF2FqfV2h//7MBYC
+         doQDE4R2KR0MGnCT0OkHlEVJY4fN+QATHQv3O8OioEIhz3zfiYrTEY2l4nekYCqIK5ud
+         0XWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:subject:message-id:to
+         :reply-to:from:date:dkim-signature;
+        bh=++tx8x7MwR6AQ1Q8VuQyU4fevJbcm6WO/PgX8qGpRaQ=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=kFrg5G99AImgHbudk5J8J7om9C8ilouGnpHY+tA0v7bJ/Du7uEMQ28LFfo0yQ1ifpO
+         qRtGmUHl7Y44tqOmKnwDO4kWoKW7nx6G/CI2edQ/WnPsNHe5q1T0xfMh/tMlNmw9oKIt
+         zT0PJBvjb/Y1xGWfCVRCGf3N3UIPsC7QQK8EGMyEcnaeLEnKlcgPLQGO+WHwGR4oyASN
+         sVHqsRMnq22zkecQZWVzMsF9IgRxm2xCbvsAHER66oQLYU0nS5fmJUYeRXSxxH9tgiFz
+         EoNhf91OPcRuScwtOgp0Y0x8CEIDOCZntxQ+DIPhABGAuv/vWYP8P/3xWjnhReMCAk1J
+         nZ4w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@billpay.bankofamerica.com header.s=iron.johnscreek2 header.b="cuw/neCr";
+       spf=pass (google.com: domain of billpay@billpay.bankofamerica.com designates 205.220.171.228 as permitted sender) smtp.mailfrom=billpay@billpay.bankofamerica.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=bankofamerica.com
+Return-Path: <billpay@billpay.bankofamerica.com>
+Received: from mx0a-0090d002.pphosted.com (mx0a-0090d002.pphosted.com. [205.220.171.228])
+        by mx.google.com with ESMTPS id 5a478bee46e88-2bdfb997bcbsi4458245eec.85.2026.02.28.12.25.44
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 28 Feb 2026 12:25:44 -0800 (PST)
+Received-SPF: pass (google.com: domain of billpay@billpay.bankofamerica.com designates 205.220.171.228 as permitted sender) client-ip=205.220.171.228;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@billpay.bankofamerica.com header.s=iron.johnscreek2 header.b="cuw/neCr";
+       spf=pass (google.com: domain of billpay@billpay.bankofamerica.com designates 205.220.171.228 as permitted sender) smtp.mailfrom=billpay@billpay.bankofamerica.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=bankofamerica.com
+Received: from pps.filterd (m0381475.ppops.net [127.0.0.1])
+	by mx0a-0090d002.pphosted.com (8.18.1.2/8.18.1.2) with ESMTP id 61SJqARQ006043
+	for <mgrand@markgrand.com>; Sat, 28 Feb 2026 15:25:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	billpay.bankofamerica.com; h=content-transfer-encoding
+	:content-type:date:from:message-id:mime-version:reply-to:subject
+	:to; s=iron.johnscreek2; bh=++tx8x7MwR6AQ1Q8VuQyU4fevJbcm6WO/PgX
+	8qGpRaQ=; b=cuw/neCrKW584/0NjAZKmG9sPj/XgBzb4cu8z9/K6n+WDgK0Znfm
+	C8LEYHzdTiW6QlD8Zz6AY+w9U9T42BKSkBtKHsYOio0CaDhnbTw5WQ89Wc5clPRO
+	+9qCyGJhu+j6qHShV8VkbpnB2ax+aVlrKJqlFcj0JBwUceCY5m7MNSg=
+Received: from rfxp2mgwppa0007.fiserv.one ([166.73.6.17])
+	by mx0a-0090d002.pphosted.com (PPS) with ESMTPS id 4cguexay3y-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT)
+	for <mgrand@markgrand.com>; Sat, 28 Feb 2026 15:25:43 -0500 (EST)
+Received: from pps.filterd (rfxp2mgwppa0007.fiserv.one [127.0.0.1])
+	by rfxp2mgwppa0007.fiserv.one (8.18.1.2/8.18.1.2) with ESMTP id 61SISGM4028204
+	for <mgrand@markgrand.com>; Sat, 28 Feb 2026 20:25:42 GMT
+Received: from 9156db88-9708-462e-5d11-2b2e ([10.30.21.20])
+	by rfxp2mgwppa0007.fiserv.one (PPS) with ESMTP id 4cfqxevbyk-1
+	for <mgrand@markgrand.com>; Sat, 28 Feb 2026 20:25:42 +0000
+Date: Sat, 28 Feb 2026 20:25:42 +0000 (UTC)
+From: Bank of America <billpay@billpay.bankofamerica.com>
+Reply-To: billpay.reply@billpay.bankofamerica.com
+To: mgrand@markgrand.com
+Message-ID: <350332334.960278.1772310342499@9156db88-9708-462e-5d11-2b2e>
+Subject: Automatic payment scheduled for MR. COOPER as requested
+MIME-Version: 1.0
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: quoted-printable
+X-Priority: 2 (Normal)
+X-Mailer: smasend
+X-MessageId:#620258023132722090350_
+X-Authority-Analysis: v=2.4 cv=LeUxKzfi c=1 sm=1 tr=0 ts=69a34f47 cx=c_pps
+ a=xVPXSjJ2nXe8ry0prniCVA==:117 a=xVPXSjJ2nXe8ry0prniCVA==:17
+ a=1q0E6kO-dPScLV43:21 a=kj9zAlcOel0A:10 a=HzLeVaNsDn8A:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=zfp4tCMFH705SNgPz8Vs:22 a=8Lc-5k9ccB2nsADQFMuF:22
+ a=V2p9s2bUAAAA:8 a=vpfcCZlgAAAA:8 a=EvZqa6KAAAAA:8 a=Q-wIkBtqtwJFy9ZNBK8A:9
+ a=NUwulK1Fgq8eJ1ss:21 a=frz4AuCg-hUA:10 a=_W_S_7VecoQA:10 a=lqcHg5cX4UMA:10
+ a=CjuIK1q_8ugA:10 a=wMajbuXJWfDHFAdzSnqu:22 a=mEWTPwhFdQ8Szzrsn4Mx:22
+ a=BYxIYPZs4jminZZM69mP:22
+X-Proofpoint-GUID: D-4pn6HcDcltjDwKG20OUcoBwyqMscgc
+X-Proofpoint-ORIG-GUID: D-4pn6HcDcltjDwKG20OUcoBwyqMscgc
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYwMjI4MDE4NyBTYWx0ZWRfX3z0FAnyh6gSa
+ lS9QWH+UqkFlZ/DHOHQz7WUuVCVOT8GX+V8P/gNaHUDg/1wcWI91MOYorJ/4cQ5WNK6JDrVV/Uv
+ XJCZFwT7ZmeSIAVzZMbxFCrQROOEzQ3unu2GMfjHj4lmzTJTZft23Voehl3oMNctx9rIyxZIZ5I
+ ReNEzkw2/531IHwcKYhe0McVKRUgQarvNuDblaCuLH4L6kTm3Xz0NAHIIe/wzc8Iqohi3l/vNd4
+ gSoywKHV+CGIWAD3pTjEjj6vNky7OTnK4hp02h4dSV+rKpxeUAcyzgzx3wHHlk0O/HTgWp17TVZ
+ 9Lrw9fJSqbH/Yr3XEiX6UnhJIm9DLN5aOUr1vrD71kMun+psoL12JoIRp1zVDKW1wm9Tes/Snn3
+ HVpgEqvT9sYGq0RlzA5mTDo5uTpUvA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.51,FMLib:17.12.100.49
+ definitions=2026-02-28_06,2026-02-27_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 suspectscore=0
+ adultscore=0 spamscore=0 malwarescore=0 bulkscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.19.0-2602130000
+ definitions=main-2602280187
+
+<html><body><!DOCTYPE html>  <head> <meta http-equiv=3D"Content-Type" conte=
+nt=3D"text/html; charset=3Dutf-8"> <meta name=3D"viewport" content=3D"width=
+=3Ddevice-width, initial-scale=3D1.0"> <meta name=3D"x-apple-disable-messag=
+e-reformatting"><meta name=3D"format-detection" content=3D"telephone=3Dno">=
+ <title>New bill from MR. COOPER</title><style>/* ///////// CLIENT-SPECIFIC=
+ STYLES ///////// */@font-face{font-family: 'Connections';font-style: norma=
+l;font-weight: 400;src: local('Connections-Regular'),url('https://billpay-u=
+i.bankofamerica.com/billpay_static/generic-bofa/images/connections_regular-=
+web.woff') format('woff');}table, td{mso-table-lspace: 0pt; mso-table-rspac=
+e: 0pt;}/* Remove spacing between tables in Outlook 2007 and up. */ #outloo=
+k a{padding: 0;}/* Force Outlook 2007 and up to provide a "view in browser"=
+ message. */ img{-ms-interpolation-mode: bicubic; height: auto;}/* Force IE=
+ to smoothly render resized images. */ body, table, td, p, a, li, blockquot=
+e{-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;}*, *:after, *=
+:before{-webkit-box-sizing: border-box; -moz-box-sizing: border-box; box-si=
+zing: border-box;}*{-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 1=
+00%;}html, body, .document{width: 100% !important; height: 100% !important;=
+ margin: 0; padding: 0; font-family: Connections, sans-serif;}body{-webkit-=
+font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rende=
+ring: optimizeLegibility;}div[style*=3D"margin: 16px 0"]{margin: 0 !importa=
+nt;}table, td{mso-table-lspace: 0pt; mso-table-rspace: 0pt;}table{border-sp=
+acing: 0; border-collapse: collapse; table-layout: fixed; margin: 0 auto;}i=
+mg{-ms-interpolation-mode: bicubic; max-width: 100%; border: 0; outline: no=
+ne; text-decoration: none;}a, a:visited{color: #0052c2;}a:hover{color: #006=
+6ff;}*[x-apple-data-detectors]{color: inherit !important; text-decoration: =
+none !important;}p{Margin: 0 0 0 0;}.x-gmail-data-detectors, .x-gmail-data-=
+detectors *, .aBn{border-bottom: 0 !important; cursor: default !important;}=
+/*START=3D=3D=3D=3D=3Dcomponent specific styles*/ .btn{-webkit-transition: =
+all 200ms ease; transition: all 200ms ease; background-color: #0052c2; -web=
+kit-border-radius:3px; border-radius:3px; padding: 12px 20px 12px 20px;}.bt=
+n:hover{background-color: #0162e6;}@media screen and (max-width: 600px){.co=
+ntainer{width: 100% !important; margin: auto;}.stack{display: block; width:=
+ 100%; max-width: 100%;}.paragraph-txt{padding: 15px 35px 15px 35px !import=
+ant;}/*adds extra horizontal space around text on smaller screens*/ .btn{pa=
+dding: 20px 50px !important;}/* makes button bigger on smaller screens in m=
+ost clients*/}/*short bodied emails need this added*/ @media screen and (mi=
+n-height: 800px){.document{height: auto !important;}#content{min-height: 27=
+5px !important;}}@media screen and (max-width: 600px){.container{width: 100=
+%; margin: auto;}.stack{display: block; width: 100%; max-width: 100%;}.labe=
+l-side,/* details table each row has a label side(left) and a value side(ri=
+ght) --- */ .value-side{max-width: none !important; width: 100% !important;=
+}.label-side > table,/* details table each row has a label side(left) and a=
+ value side(right) --- */ .value-side > table{max-width: 100% !important; w=
+idth: 100% !important;}.headline{font-size: 36px !important}.label-side{pad=
+ding-bottom: 0 !important;}/* details table each row has a label side(left)=
+ and a value side(right) --- */ .value-side{padding-top: 0 !important;}.l-s=
+ide,.r-side{/*top details table title and logo to the right --- */ max-widt=
+h: none !important; width: 50% !important;}.details-header, .pararagh-txt, =
+.link-txt{padding-left: 20px !important; padding-right: 20px !important;}.c=
+ta-container{padding: 20px 0 !important; width: 75% !important;}.cta-contai=
+ner a{padding: 20px 40px !important; font-size: 30px !important;}}@media sc=
+reen and (min-width: 800px){.email-headline td{font-size: 36px !important; =
+padding: 30px 10px 40px !important;}.label-side, .value-side{font-size: 22p=
+x !important;}.details-table td{padding: 8px 20px 9px !important;}.details-=
+table .details-first{padding: 40px 20px 10px !important;}.label-cell, .data=
+-cell{width: 50%;}.paragraph-txt{padding: 20px 55px 20px !important; font-s=
+ize: 22px !important;}.paragraph-txt.small-paragraph{padding: 10px 10px !im=
+portant; font-size: 18px !important;}.cta-container table{width: 75% !impor=
+tant;}}</style><!--[if mso]>     <style type=3D"text/css">.btn-td {padding:=
+ 12px 20px 12px 20px !important;}</style><![endif]--><!--[if gte mso 9]><xm=
+l><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerIn=
+ch></o:OfficeDocumentSettings></xml><![endif]--></head><!--[if mso]><style>=
+*, td, p, a, div { font-family: sans-serif !important; }</style><![endif]--=
+> <table role=3D"presentation" aria-hidden=3D"true" width=3D"100%" cellspac=
+ing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center" class=3D"document=
+"> <tr> <td valign=3D"top"> <table id=3D"header" role=3D"presentation" aria=
+-hidden=3D"true" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=
+=3D"0" align=3D"center"> <tr> <td valign=3D"top" > <div role=3D"banner" cla=
+ss=3D"container" > <table role=3D"presentation" aria-hidden=3D"true" cellsp=
+acing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center" width=3D"600" c=
+lass=3D"container"> <tr> <td valign=3D"top"> <table role=3D"presentation" a=
+ria-hidden=3D"true" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=
+=3D"center" width=3D"100%"> <tr> <td> <table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" width=3D"100%" role=3D"presentation"> <tr> <td class=3D"=
+details-header desktop-spacer" align=3D"center" valign=3D"middle" style=3D"=
+padding: 30px 0px 30px;"> <div class=3D"header-logo-cont" style=3D" vertica=
+l-align: middle; text-align: center; width: 100%; max-width: 310px;"><img s=
+rc=3D"https://billpay-ui.bankofamerica.com/billpay_static/generic-bofa/imag=
+es/2019logo.png" alt=3D"Bank of America"/></div></td></tr></table></td></tr=
+></table> </td></tr></table> </div></td></tr></table> </td></tr><tr> <td va=
+lign=3D"top"> <table id=3D"content" role=3D"presentation" aria-hidden=3D"tr=
+ue" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=
+=3D"center"> <tr> <td valign=3D"top"> <table border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" width=3D"100%" role=3D"presentation"> <tr> <td class=3D"=
+details-header desktop-spacer" align=3D"center" valign=3D"middle" style=3D"=
+padding: 10px 0px;"> <div class=3D"body-logo-cont" style=3D" vertical-align=
+: middle; text-align: center; width: 100%; max-width: 300px;"> <img src=3D"=
+https://billpay-ui.bankofamerica.com/billpay_static/generic-bofa/images/201=
+9redarrow.png" alt=3D"pay icon"/> </div></td></tr></table> </td></tr><tr> <=
+td valign=3D"top" > <table role=3D"presentation" aria-hidden=3D"true" cells=
+pacing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"center" width=3D"600" =
+class=3D"container"> <tr> <td valign=3D"top"> <table role=3D"presentation" =
+aria-hidden=3D"true" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=
+=3D"center" width=3D"100%"> <tr> <td valign=3D"top"> <table border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation" clas=
+s=3D"email-headline"> <tr> <td align=3D"center" class=3D"headline" style=3D=
+"padding: 20px 10px 30px; font-family: Connections, sans-serif; font-size: =
+24px; line-height: 120%; font-weight: normal;" valign=3D"top"> <p class=3D"=
+pc-fb-font" style=3D"color: #000000;">Automatic payment scheduled for MR. C=
+OOPER as requested</p></td></tr></table> </td></tr><tr> <td valign=3D"top" =
+align=3D"center"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"95%" role=3D"presentation" class=3D"details-table">  <tr> <td align=
+=3D"left" style=3D"padding: 30px 20px 6px; border-top: 1px solid #D3D3D6;" =
+class=3D"details-first"> <div class=3D"label-side" style=3D" max-width: 600=
+px;"> <table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+" width=3D"100%" role=3D"presentation"> <tr> <td align=3D"left" valign=3D"t=
+op" width=3D"50%" class=3D"label-cell"> <div class=3D"label-side" style=3D"=
+text-align: left; font-weight: normal; display: inline-block; vertical-alig=
+n: top; width: 100%; font-family: Connections, sans-serif; font-size: 16px;=
+ line-height: 20px;">Account number:</div></td><td align=3D"left" valign=3D=
+"top" width=3D"50%" class=3D"data-cell"> <div class=3D"value-side" style=3D=
+"text-align: left; display: inline-block; vertical-align: top; width: 100%;=
+ font-family: Connections,  sans-serif; font-size: 16px; font-weight: bold;=
+ line-height: 20px;">******8384</div></td></tr></table> </div></td></tr>  <=
+tr> <td align=3D"left" style=3D"padding: 6px 20px; " class=3D"details-cell"=
+> <div class=3D"label-side" style=3D"max-width: 600px;"> <table align=3D"le=
+ft" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"100%" role=3D=
+"presentation"> <tr> <td align=3D"left" valign=3D"top" width=3D"50%" class=
+=3D"label-cell"> <div class=3D"label-side" style=3D"text-align: left; font-=
+weight: normal; display: inline-block; vertical-align: top; width: 100%; fo=
+nt-family: Connections, sans-serif; font-size: 16px; line-height: 20px;">Au=
+toPay Amount:</div></td><td align=3D"left" valign=3D"top" width=3D"50%" cla=
+ss=3D"data-cell"> <div class=3D"value-side" style=3D"text-align: left; disp=
+lay: inline-block; vertical-align: top; width: 100%; font-family: Connectio=
+ns, sans-serif; font-size: 16px;font-weight: bold; line-height: 20px;">$ 2,=
+400.00</div></td></tr></table> </div></td></tr>  <tr> <td align=3D"left" st=
+yle=3D"padding: 6px 20px; " class=3D"details-cell"> <div class=3D"label-sid=
+e" style=3D"max-width: 600px;"> <table align=3D"left" border=3D"0" cellspac=
+ing=3D"0" cellpadding=3D"0" width=3D"100%" role=3D"presentation"> <tr> <td =
+align=3D"left" valign=3D"top" width=3D"50%" class=3D"label-cell"> <div clas=
+s=3D"label-side" style=3D"text-align: left; font-weight: normal; display: i=
+nline-block; vertical-align: top; width: 100%; font-family: Connections, sa=
+ns-serif; font-size: 16px; line-height: 20px;">Deliver by:</div></td><td al=
+ign=3D"left" valign=3D"top" width=3D"50%" class=3D"data-cell"> <div class=
+=3D"value-side" style=3D"text-align: left; display: inline-block; vertical-=
+align: top; width: 100%; font-family: Connections, sans-serif; font-size: 1=
+6px;font-weight: bold; line-height: 20px;">04/01/2026</div></td></tr></tabl=
+e> </div></td></tr>  <tr> <td align=3D"left" style=3D"padding: 6px 20px; " =
+class=3D"details-cell"> <div class=3D"label-side" style=3D"max-width: 600px=
+;"> <table align=3D"left" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+width=3D"100%" role=3D"presentation"> <tr> <td align=3D"left" valign=3D"top=
+" width=3D"50%" class=3D"label-cell"> <div class=3D"label-side" style=3D"te=
+xt-align: left; font-weight: normal; display: inline-block; vertical-align:=
+ top; width: 100%; font-family: Connections, sans-serif; font-size: 16px; l=
+ine-height: 20px;">Confirmation number:</div></td><td align=3D"left" valign=
+=3D"top" width=3D"50%" class=3D"data-cell"> <div class=3D"value-side" style=
+=3D"text-align: left; display: inline-block; vertical-align: top; width: 10=
+0%; font-family: Connections, sans-serif; font-size: 16px;font-weight: bold=
+; line-height: 20px;">YC8N086KXC</div></td></tr></table> </div></td></tr> <=
+tr> <td align=3D"left" style=3D"padding: 6px 20px;" class=3D"details-cell">=
+ <div class=3D"label-side" style=3D"max-width: 600px;"> <table align=3D"lef=
+t" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" width=3D"100%" role=3D"=
+presentation"> <tr> <td align=3D"left" valign=3D"top" width=3D"50%" class=
+=3D"label-cell"> <div class=3D"label-side" style=3D"text-align: left; font-=
+weight: normal; display: inline-block; vertical-align: top; width: 100%; fo=
+nt-family: Connections, sans-serif; font-size: 16px; line-height: 20px;">Pa=
+y from account:</div></td><td align=3D"left" valign=3D"top" width=3D"50%" c=
+lass=3D"data-cell"> <div class=3D"value-side" style=3D"text-align: left; di=
+splay: inline-block; vertical-align: top; width: 100%; font-family: Connect=
+ions, sans-serif; font-size: 16px;font-weight: bold; line-height: 20px;">**=
+******3900</div></td></tr></table> </div></td></tr>  <tr> <td align=3D"left=
+" style=3D"padding: 6px 20px;" class=3D"details-cell"> <div class=3D"label-=
+side" style=3D"max-width: 600px;"> <table align=3D"left" border=3D"0" cells=
+pacing=3D"0" cellpadding=3D"0" width=3D"100%" role=3D"presentation"> <tr> <=
+td align=3D"left" valign=3D"top" width=3D"50%" class=3D"label-cell"> <div c=
+lass=3D"label-side" style=3D"text-align: left; font-weight: normal; display=
+: inline-block; vertical-align: top; width: 100%; font-family: Connections,=
+ sans-serif; font-size: 16px; line-height: 20px;">Account name:</div></td><=
+td align=3D"left" valign=3D"top" width=3D"50%" class=3D"data-cell"> <div cl=
+ass=3D"value-side" style=3D"text-align: left; display: inline-block; vertic=
+al-align: top; width: 100%; font-family: Connections, sans-serif; font-size=
+: 16px;font-weight: bold; line-height: 20px;">ADV PLUS BANKING</div></td></=
+tr></table> </div></td></tr> </table> </td></tr><tr> <td valign=3D"top"></t=
+d></tr></table> </td></tr></table> </td></tr></table> </td></tr><tr> <td va=
+li0gn=3D"top" > </td></tr><tr> <td valign=3D"top"><table id=3D"footer" role=
+=3D"presentation" aria-hidden=3D"true" width=3D"100%" cellspacing=3D"0" cel=
+lpadding=3D"0" border=3D"0" align=3D"center"> <tr> <td valign=3D"top" style=
+=3D"padding: 0px 20px; width: 100%;vertical-align: top;"><div role=3D"conte=
+ntinfo" class=3D"container" style=3D""> <table role=3D"presentation" aria-h=
+idden=3D"true" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" align=3D"ce=
+nter" width=3D"600" class=3D"container"><tr><td align=3D"center" ><table bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"> <tbod=
+y><tr><td style=3D"padding: 50px 40px 10px;" valign=3D"top"> <table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"> <tbody>  =
+ <tr><td style=3D"text-align: center;font-family: Connections, sans-serif; =
+font-size: 13px; line-height: 20px; letter-spacing: -0.2px; color: #222222;=
+ padding: 15px 10px 0;" valign=3D"top"> <p>We'll never ask for your persona=
+l information such as SSN or ATM PIN in email messages. If you get an email=
+ that looks suspicious or you are not the intended recipient of this email,=
+ don't click on any links. Instead, forward to <a id=3D"abuseAtBankOfAmeric=
+aSuspiciousEmail" href=3D"mailto:abuse@bofa.com">abuse@bofa.com</a> then de=
+lete it.</p></td></tr><tr><td class=3D"pc-fb-font" style=3D"text-align: cen=
+ter;padding: 15px 0 0; font-family: Connections, sans-serif; font-size: 13p=
+x; font-weight: 500; line-height: 20px;" valign=3D"top"> <p>Please don't re=
+ply to this automatically generated service email.</p></td></tr><tr><TD cla=
+ss=3D"pc-fb-font" style=3D"text-align: center; padding: 15px 0 0; font-size=
+: 13px; line-height: 20px; letter-spacing: -0.2px; color: #D8D8D8;" valign=
+=3D"top"><a href=3D"https://www.bankofamerica.com/security-center/privacy-o=
+verview/" style=3D"text-decoration: none; color: #0052c2;" title=3D"" targe=
+t=3D"_blank">Privacy Notice</a> &nbsp; &nbsp; &nbsp; &nbsp;<a style=3D"text=
+-decoration: none; color: #0052c2;" href=3D"https://www.bankofamerica.com/h=
+elp/equalhousing-popup/" target=3D"_blank">Equal Housing Lender</a>&nbsp; &=
+nbsp;<img alt=3D"Housing Icon" src=3D"https://billpay-ui.bankofamerica.com/=
+billpay_static/generic-bofa/images/house_14x9.gif" /></TD></tr><tr><td clas=
+s=3D"pc-fb-font" style=3D"text-align: center; padding: 15px 0 0; font-size:=
+ 13px; line-height: 20px; letter-spacing: -0.2px; color: #D8D8D8;" valign=
+=3D"top"><p style=3D"color: #222222;">Bank of America, N.A. Member FDIC. <b=
+r />&copy; 2026 Bank of America Corporation. All rights reserved. <br />Msg=
+ ID: ALT02</p></td></tr></tbody></table></td></tr></tbody></table></td></tr=
+></table></div></td></tr></table></td></tr></table>  <FONT face=3D"verdana,=
+ arial, helvetica" color=3D#333333 size=3D-1>This email was sent to mgrand@=
+markgrand.com</FONT><p><br>Please do not delete this section.<br>Email_ID:#=
+620258023132722090350_<br><br></p></body></html>
