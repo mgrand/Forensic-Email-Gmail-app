@@ -394,9 +394,25 @@ function showFlaggedLinks(e) {
       if (idx > 0) section.addWidget(CardService.newDivider());
 
       if (typeof link === 'string') {
-        // Plain URL — all categories except Anchor Text Mismatch.
+        // Legacy plain URL string — fallback for older stored data.
         section.addWidget(
           CardService.newTextParagraph().setText(link)
+        );
+      } else if (link.url !== undefined) {
+        // Standard link object: { url, text }
+        if (link.text && link.text !== link.url) {
+          section.addWidget(
+            CardService.newDecoratedText()
+              .setTopLabel('Display text')
+              .setText(link.text)
+              .setWrapText(true)
+          );
+        }
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('URL')
+            .setText(link.url)
+            .setWrapText(true)
         );
       } else {
         // Anchor Text Mismatch: { display, actual, textDomain, urlDomain }

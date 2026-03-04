@@ -25,7 +25,7 @@ function checkLinks(links) {
 
     // 1. IP-address link
     if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(linkDomain)) {
-      ipLinks.push(url);
+      ipLinks.push({ url: url, text: text });
     }
 
     // 2. URL shortener
@@ -33,17 +33,17 @@ function checkLinks(links) {
       return linkDomain === s || linkDomain.endsWith('.' + s);
     });
     if (isShortener) {
-      shortenerLinks.push(url);
+      shortenerLinks.push({ url: url, text: text });
     }
 
     // 3. Punycode / IDN homograph
     if (linkDomain.indexOf('xn--') !== -1) {
-      punycodeLinks.push(url);
+      punycodeLinks.push({ url: url, text: text });
     }
 
     // 4. Plain HTTP
     if (urlLower.indexOf('http://') === 0) {
-      httpLinks.push(url);
+      httpLinks.push({ url: url, text: text });
     }
 
     // 5. Anchor text domain mismatch
@@ -69,10 +69,10 @@ function checkLinks(links) {
     var prefixLabels = domainLabels.slice(0, domainLabels.length - suffixLabels.length);
 
     if (_hasEmbeddedPublicSuffix(prefixLabels)) {
-      embeddedSuffixLinks.push(url);
+      embeddedSuffixLinks.push({ url: url, text: text });
     }
     if (prefixLabels.length >= CONFIG.EXCESSIVE_SUBDOMAIN_THRESHOLD) {
-      excessiveSubdomainLinks.push(url);
+      excessiveSubdomainLinks.push({ url: url, text: text });
     }
   });
 
