@@ -59,5 +59,21 @@ function checkAuthentication(headers) {
     });
   }
 
+  // Complete authentication failure with enforced DMARC policy
+  var hasSpfFail = indicators.some(function(i) { return i.category === 'SPF Failure'; });
+  var hasDkimFail = indicators.some(function(i) { return i.category === 'DKIM Failure'; });
+  var hasDmarcFail = indicators.some(function(i) { return i.category === 'DMARC Failure'; });
+  var hasDmarcReject = /dmarc=fail\s*\([^)]*p=reject/i.test(authStr);
+
+  if (hasSpfFail && hasDkimFail && hasDmarcFail && hasDmarcReject) {
+    indicators.push({
+      module: 'Authentication', severity: 'critical',
+      category: 'Complete Authentication Failure',
+      description: 'You should assume that this email is not who it appears to be from and that its contents are not authentic. '
+        + 'SPF, DKIM, and DMARC all failed, and the sender domain\'s DMARC policy is p=reject. '
+        + 'The domain owner has explicitly declared that this email should be rejected.'
+    });
+  }
+
   return indicators;
 }

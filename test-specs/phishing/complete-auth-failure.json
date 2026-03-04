@@ -1,0 +1,14 @@
+{
+  "email": "phishing/complete-auth-failure.eml",
+  "_description": "SPF+DKIM+DMARC all fail with p=reject → critical indicator",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "high", "category": "SPF Failure" },
+        { "severity": "high", "category": "DKIM Failure" },
+        { "severity": "high", "category": "DMARC Failure" },
+        { "severity": "critical", "category": "Complete Authentication Failure", "description": "not who it appears to be from" }
+      ]
+    }
+  }
+}

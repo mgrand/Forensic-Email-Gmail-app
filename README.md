@@ -4,6 +4,22 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 
 ---
 
+## Table of Contents
+
+- [Features](#features)
+- [Requirements](#requirements)
+- [Setup](#setup)
+- [Usage](#usage)
+- [Detection Modules](#detection-modules)
+- [Development workflow](#development-workflow)
+- [Testing](#testing)
+- [How it works](#how-it-works)
+- [Permissions](#permissions)
+- [Project structure](#project-structure)
+- [Limitations](#limitations)
+
+---
+
 ## Features
 
 - **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
@@ -84,26 +100,88 @@ All 8 detection modules are enabled by default. To adjust:
 ### Email Authentication
 Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to check the results of SPF, DKIM, and DMARC verification. SPF verifies that the sending server is authorized to send mail for the claimed domain. DKIM verifies that the message was not tampered with in transit. DMARC checks whether the email aligns with the domain owner's published policy. Failures or missing results are the strongest indicators that an email has been forged or spoofed.
 
+| Severity | Threat Indicator |
+|---|---|
+| Critical | Complete Authentication Failure |
+| High | SPF Failure |
+| High | DKIM Failure |
+| High | DMARC Failure |
+| Medium | No Authentication Headers |
+| Medium | SPF Warning |
+| Medium | DKIM Missing |
+| Medium | DMARC Not Configured |
+
 ### Sender Spoofing
 Examines the From header for three common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; and (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address.
+
+| Severity | Threat Indicator |
+|---|---|
+| High | Display Name Spoofing |
+| High | Address Local-Part Spoofing |
+| Medium | Reply-To Mismatch |
 
 ### Typosquatting / Lookalike Domains
 Compares the sender's domain against ~25 commonly impersonated targets (PayPal, Microsoft, Google, Apple, Amazon, major banks, and others). Uses three techniques: detecting the legitimate domain embedded as a subdomain (e.g. `paypal.com.evil.com`), detecting the brand name used as a prefix or suffix with hyphens (e.g. `paypal-security.com`), and computing Levenshtein edit distance after normalizing common character substitutions (`0→o`, `1→l`, `rn→m`, `vv→w`, etc.) to catch variants like `paypa1.com` or `micosoft.com`.
 
+| Severity | Threat Indicator |
+|---|---|
+| High | Domain Embedding Trick |
+| High | Lookalike Domain |
+
 ### Suspicious Links
 Analyzes every link extracted from the email HTML for six issue types: (1) links that go directly to an IP address rather than a domain name; (2) links using known URL shortening services that hide the real destination; (3) internationalized domain names using punycode (`xn--` prefix) that can visually impersonate legitimate sites using look-alike Unicode characters; (4) links using plain HTTP instead of HTTPS; (5) anchor text that displays one domain while the actual link goes to a different domain; and (6) links with an unusually deep subdomain chain (4+ levels) used to bury the real domain.
+
+| Severity | Threat Indicator |
+|---|---|
+| High | IP Address Links |
+| High | Homograph / Punycode Domains |
+| High | Anchor Text Mismatch |
+| High | Embedded Public Suffix |
+| Medium | URL Shorteners |
+| Low | Excessive Subdomains |
+| Low | Unencrypted HTTP Links |
 
 ### Urgency Language
 Scans the email plain-text body for four categories of manipulative language using regular-expression pattern matching: urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended"), threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated"), prize and lottery scam language (e.g. "you have won", "claim your prize"), and fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised").
 
+| Severity | Threat Indicator |
+|---|---|
+| High | Threats & Intimidation |
+| Medium | Urgency Tactics |
+| Medium | Prize / Lottery Scam |
+| Medium | Fear / Security Alert |
+
 ### Credential Harvesting
 Identifies language in the email body that requests sensitive personal or financial information. Checks for requests targeting passwords, Social Security numbers, credit and debit card numbers, one-time codes or OTPs, PINs, and bank account or routing numbers. This module catches both direct requests and softer phrasing (e.g. "please verify your password", "provide your billing information").
+
+| Severity | Threat Indicator |
+|---|---|
+| High | Password Request |
+| High | SSN Request |
+| High | Credit / Debit Card Request |
+| High | Bank Account Request |
+| Medium | OTP / Verification Code Request |
+| Medium | PIN Request |
 
 ### Dangerous Attachments
 Inspects every attachment's file name and extension. High-risk executable types (`.exe`, `.bat`, `.cmd`, `.vbs`, `.ps1`, `.jar`, `.msi`, `.scr`, and others) are flagged at high severity. Macro-enabled Office documents (`.xlsm`, `.docm`, `.pptm`) are flagged at medium severity. Double-extension tricks — where a file is named something like `invoice.pdf.exe` to disguise its true type — are flagged at high severity. Password-protected archives (`.zip`, `.rar`, `.7z`) are flagged at low severity because their contents cannot be inspected.
 
+| Severity | Threat Indicator |
+|---|---|
+| High | Double Extension Trick |
+| High | High-Risk File Type |
+| Medium | Macro-Enabled Document |
+| Low | Archive File |
+
 ### HTML Manipulation
 Examines the raw HTML source of the email for three structural deception techniques: hidden text elements styled with white-on-white color, zero font size, `display:none`, or `visibility:hidden` (used to inject content that readers cannot see but that may be read by scanners); 1×1 pixel images used as tracking pixels to silently notify the sender when you open the email; and emails composed almost entirely of images with very little readable text, a technique used to bypass text-based content filters.
+
+| Severity | Threat Indicator |
+|---|---|
+| Medium | Hidden Text |
+| Medium | Image-Heavy Email |
+| Low | Possible Hidden Text |
+| Low | Tracking Pixels |
 
 ---
 

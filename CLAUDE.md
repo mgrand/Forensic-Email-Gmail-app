@@ -28,6 +28,10 @@ clasp push
 # In script.google.com: Deploy → Test deployments → install in Gmail
 ```
 
+## README table of contents
+
+`README.md` contains a table of contents with anchor links to each section. When adding, removing, or renaming a section heading in the README, update the table of contents to match.
+
 ## Icons
 
 Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. The `logoUrl` in `appsscript.json` points to the 128×128 icon served from this GitHub repo's `main` branch. Do not overwrite the custom icons.

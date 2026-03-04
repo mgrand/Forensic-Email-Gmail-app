@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Tue, 03 Mar 2026 10:00:00 +0000
+Message-ID: <20260303100000.authfail@spoofed-example.com>
+From: Security Team <security@trusted-bank.com>
+To: user@example.com
+Subject: Action Required: Verify Your Identity
+Authentication-Results: mx.google.com;
+  spf=fail smtp.mailfrom=spoofed-example.com;
+  dkim=fail header.i=@trusted-bank.com;
+  dmarc=fail (p=REJECT sp=REJECT dis=REJECT) header.from=trusted-bank.com
+Content-Type: text/plain; charset=UTF-8
+
+Your account has been flagged for suspicious activity. Please review your recent transactions.
