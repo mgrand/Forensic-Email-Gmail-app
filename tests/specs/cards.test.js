@@ -109,6 +109,36 @@ describe('buildResultCard()', function () {
     expect(button._onClickAction._parameters.type).toBe('suspicious');
   });
 
+  test('displays indicators sorted by severity (critical → high → medium → low)', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'CRITICAL',
+      summary:    'Multiple issues found.',
+      indicators: [
+        { module: 'Link Analysis',     severity: 'medium', category: 'URL Shorteners',    description: '1 shortened URL(s)' },
+        { module: 'Authentication',    severity: 'critical', category: 'Complete Auth Failure', description: 'SPF, DKIM, and DMARC all fail' },
+        { module: 'HTML Manipulation', severity: 'low',    category: 'Tracking Pixels',   description: '1 tracking pixel(s)' },
+        { module: 'Urgency Language',  severity: 'high',   category: 'Threats',           description: 'legal action' }
+      ]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    expect(indSection).toBeDefined();
+
+    var decorated = widgetsOfType(indSection, 'DecoratedText');
+    expect(decorated.length).toBe(4);
+
+    // Verify sorted order: critical, high, medium, low
+    expect(decorated[0]._topLabel).toContain('Authentication');
+    expect(decorated[0]._text).toContain('CRITICAL');
+    expect(decorated[1]._topLabel).toContain('Urgency');
+    expect(decorated[1]._text).toContain('HIGH');
+    expect(decorated[2]._topLabel).toContain('Link Analysis');
+    expect(decorated[2]._text).toContain('MEDIUM');
+    expect(decorated[3]._topLabel).toContain('HTML Manipulation');
+    expect(decorated[3]._text).toContain('LOW');
+  });
+
   test('shows "View Links" button for Link Analysis indicator', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildResultCard({

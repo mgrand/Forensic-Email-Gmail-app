@@ -1,0 +1,50 @@
+From: Security Team <alerts@paypa1.com>
+To: victim@example.com
+Subject: Urgent: Your account will be closed
+Date: Mon, 03 Mar 2026 10:00:00 +0000
+MIME-Version: 1.0
+Reply-To: attacker@evil-domain.com
+Authentication-Results: mx.google.com; spf=fail smtp.mailfrom=paypa1.com; dkim=fail header.d=paypa1.com; dmarc=fail (p=reject) header.from=paypa1.com
+Content-Type: multipart/mixed; boundary="boundary123"
+
+--boundary123
+Content-Type: multipart/alternative; boundary="altboundary"
+
+--altboundary
+Content-Type: text/plain; charset="UTF-8"
+
+Dear Customer,
+
+We have detected unauthorized access on your account. Immediate action is required to avoid legal action against your account.
+
+Please verify your identity by clicking the link below.
+
+You must enter your password and confirm your SSN to proceed.
+
+If you do not respond within 24 hours, your account will be closed permanently.
+
+--altboundary
+Content-Type: text/html; charset="UTF-8"
+
+<html>
+<body>
+<p>Dear Customer,</p>
+<p>We have detected unauthorized access on your account. Immediate action is required to avoid legal action against your account.</p>
+<p>Please verify your identity by clicking the link below:</p>
+<p><a href="https://bit.ly/3xYzAbC">Click here to verify</a></p>
+<p>You must enter your password and confirm your SSN to proceed.</p>
+<p>If you do not respond within 24 hours, your account will be closed permanently.</p>
+<img src="https://tracker.evil.com/pixel.gif" width="1" height="1" />
+</body>
+</html>
+
+--altboundary--
+
+--boundary123
+Content-Type: application/zip; name="documents.zip"
+Content-Disposition: attachment; filename="documents.zip"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAIAA==
+
+--boundary123--

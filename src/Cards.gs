@@ -66,7 +66,9 @@ function buildResultCard(result) {
   var indicators = result.indicators || [];
   var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
   indicators.sort(function(a, b) {
-    return (_severityOrder[a.severity] || 3) - (_severityOrder[b.severity] || 3);
+    var aOrder = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
+      var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
+      return aOrder - bOrder;
   });
   if (indicators.length === 0) {
     indicatorsSection.addWidget(

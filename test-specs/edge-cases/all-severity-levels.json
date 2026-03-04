@@ -1,0 +1,37 @@
+{
+  "email": "edge-cases/all-severity-levels.eml",
+  "_description": "Triggers indicators at all four severity levels (critical, high, medium, low)",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "critical", "description": "SPF, DKIM, and DMARC all fail" }
+      ]
+    },
+    "urgency": {
+      "indicators": [
+        { "severity": "high", "category": "Threats & Intimidation" },
+        { "severity": "medium", "category": "Urgency Tactics" }
+      ]
+    },
+    "credentials": {
+      "indicators": [
+        { "severity": "high", "description": "/password/i" }
+      ]
+    },
+    "links": {
+      "indicators": [
+        { "severity": "medium", "category": "URL Shorteners" }
+      ]
+    },
+    "attachments": {
+      "indicators": [
+        { "severity": "low", "category": "Archive File" }
+      ]
+    },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}
