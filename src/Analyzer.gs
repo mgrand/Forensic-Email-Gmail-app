@@ -33,7 +33,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);
 
-  return { riskRating: riskRating, summary: summary, indicators: indicators };
+  return { riskRating: riskRating, summary: summary, indicators: indicators, wasTruncated: !!emailData.wasTruncated };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

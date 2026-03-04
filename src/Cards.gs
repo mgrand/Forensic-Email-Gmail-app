@@ -39,8 +39,22 @@ function buildResultCard(result) {
     )
     .addWidget(
       CardService.newTextParagraph().setText(summary)
-    )
-    .addWidget(CardService.newDivider());
+    );
+
+  if (result.wasTruncated) {
+    riskSection.addWidget(
+      CardService.newButtonSet()
+        .addButton(
+          CardService.newTextButton()
+            .setText('Analyze full email')
+            .setOnClickAction(
+              CardService.newAction().setFunctionName('onAnalyzeFullEmail')
+            )
+        )
+    );
+  }
+
+  riskSection.addWidget(CardService.newDivider());
 
   // ── Threat Indicators ─────────────────────────────────────────────────────
   // Collapsible so the card stays compact; first 3 indicators always visible.
@@ -148,7 +162,7 @@ function buildResultCard(result) {
     .setHeader(
       CardService.newCardHeader()
         .setTitle('Forensic Email')
-        .setSubtitle('Analysis complete')
+        .setSubtitle(result.wasTruncated ? 'Analysis of first ' + CONFIG.BODY_MAX_LENGTH + ' characters' : 'Analysis complete')
         .setImageUrl(FORENSIC_EMAIL_ICON_URL)
         .setImageStyle(CardService.ImageStyle.SQUARE)
         .setImageAltText('Forensic Email')

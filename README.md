@@ -10,6 +10,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
 - **Module toggles** — enable or disable individual checks via ⚙ Settings
+- **Full email analysis** — long emails are initially analyzed up to 8,000 characters; click "Analyze full email" to scan the complete body
 - **No API key required** — all analysis runs locally inside Apps Script; no email content leaves Google's infrastructure
 
 ---
@@ -255,5 +256,6 @@ tests/               Jest test runner and supporting libraries
 - **Header availability** — Gmail does not expose all raw SMTP headers via the Apps Script API. The `Authentication-Results` header is typically available on Gmail-received messages but may be absent on some messages.
 - **Regex-based content analysis** — the urgency, credential harvesting, and HTML manipulation modules use pattern matching that can produce false positives on legitimate emails. Adjust sensitivity by disabling specific modules via ⚙ Settings.
 - **HTML-embedded text images** — text rendered as an image (e.g. a screenshot of a phishing form) cannot be read by the HTML manipulation or content modules.
+- **Body truncation** — the plain-text body is truncated to 8,000 characters for the initial analysis. When an email exceeds this limit, the card subtitle indicates partial analysis and an "Analyze full email" button appears to re-run analysis on the complete body.
 - **Apps Script execution limit** — 6 minutes per call; local analysis of a typical email completes in well under one second.
 

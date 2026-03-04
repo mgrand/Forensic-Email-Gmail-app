@@ -30,15 +30,18 @@ function onGmailMessage(e) {
   GmailApp.setCurrentMessageAccessToken(accessToken);
   var msg = GmailApp.getMessageById(messageId);
 
-  var htmlBody = msg.getBody();
+  var htmlBody  = msg.getBody();
+  var fullBody  = msg.getPlainBody();
+  var wasTruncated = fullBody.length > CONFIG.BODY_MAX_LENGTH;
 
   var emailData = {
-    subject:  msg.getSubject(),
-    from:     msg.getFrom(),
-    date:     msg.getDate().toDateString(),
-    body:     msg.getPlainBody().substring(0, CONFIG.BODY_MAX_LENGTH),
-    htmlBody: htmlBody,
-    links:    _extractLinks(htmlBody),
+    subject:      msg.getSubject(),
+    from:         msg.getFrom(),
+    date:         msg.getDate().toDateString(),
+    body:         fullBody.substring(0, CONFIG.BODY_MAX_LENGTH),
+    htmlBody:     htmlBody,
+    links:        _extractLinks(htmlBody),
+    wasTruncated: wasTruncated,
     headers: {
       authResults:    msg.getHeader('Authentication-Results') || '',
       arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
@@ -74,6 +77,49 @@ function onSettings(e) {
   return CardService.newActionResponseBuilder()
     .setNavigation(
       CardService.newNavigation().pushCard(buildSettingsCard().build())
+    )
+    .build();
+}
+
+/**
+ * Gmail action callback — re-analyzes the current email with the full
+ * untruncated plain-text body.  Called when the user clicks the
+ * "Analyze full email" button on a truncated-analysis card.
+ *
+ * @param {Object} e - Add-on event object; e.gmail.messageId and
+ *                     e.gmail.accessToken are required.
+ * @returns {ActionResponse} Updates the current card with the full result.
+ */
+function onAnalyzeFullEmail(e) {
+  var messageId   = e.gmail.messageId;
+  var accessToken = e.gmail.accessToken;
+
+  GmailApp.setCurrentMessageAccessToken(accessToken);
+  var msg = GmailApp.getMessageById(messageId);
+
+  var htmlBody = msg.getBody();
+
+  var emailData = {
+    subject:      msg.getSubject(),
+    from:         msg.getFrom(),
+    date:         msg.getDate().toDateString(),
+    body:         msg.getPlainBody(),
+    htmlBody:     htmlBody,
+    links:        _extractLinks(htmlBody),
+    wasTruncated: false,
+    headers: {
+      authResults:    msg.getHeader('Authentication-Results') || '',
+      arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
+      replyTo:        msg.getHeader('Reply-To') || ''
+    }
+  };
+
+  var mods   = getModuleSettings();
+  var result = analyzeEmailLocally(emailData, msg, mods);
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
     )
     .build();
 }
