@@ -1,0 +1,2446 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp3253668qtb;
+        Wed, 4 Mar 2026 09:11:33 -0800 (PST)
+X-Received: by 2002:a05:6820:228e:b0:663:364:674f with SMTP id 006d021491bc7-67b176e9755mr1517978eaf.1.1772644293597;
+        Wed, 04 Mar 2026 09:11:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772644293; cv=none;
+        d=google.com; s=arc-20240605;
+        b=i0RDaZc6dAkKQpk5cetgByKWwUrZULXzHI72nZXmJbbue7Z5vVJOi7IZgC8U+PSobi
+         uP78o9HMReE8mQiNh7usZe9nH26fRETQvCFgIMzw62hjMAHgHEyt9fPpTFtcjD2lfkvR
+         1z2ZynKxKsflIL0HVRS2R4SU/WGmqOAVs9YB/3kUnY+3kEkhPWKQ+v4WDOg7tc7OeyBW
+         qvDF4jDoNSAj98gPsCpwPAjUeXhBmIWgZqmFxrFTN+QVCB3dHxWXIohsJ5DZY3Okxa4D
+         x+zf8EnncSikICh8zKpb1Te86r0Nx81TfajFPzsmA53LAolRa20bdZVnkw6xCtE/qHPP
+         2ujQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:reply-to:mime-version:list-unsubscribe-post
+         :list-unsubscribe:date:subject:to:from:dkim-signature:dkim-signature;
+        bh=1MjEVVnjO+l++86ph3OOIFpzeCIV7zM0THd4rf7++Fw=;
+        fh=r+lJM8eaBT+vUVb1ldT0HpGA4RBOVOXYNF4zSqH7cJQ=;
+        b=JKOcrWymxxZrGEQfmwZhD+KEdayHgo2586BKKTbYYHx3tElviG9Rr6mpRjyCZ604s/
+         xT403lWJjEpaMDiDS2kYADhizoAc6gJZOaUwsB/VP9Go3dvVLf3ta3er1m2hsvnHuStH
+         /Cs5cDDW+TR2B0zywO9FTFfwtbYE14uQIH5ObK1+MzXx9XTgJq/nXV/6QE4INnjk8xNj
+         iZe7EgXfzk1U0wO9FkQKAoruvZvaxruxmg3NrvyULmqt+vLXCnhc9Vciz6xvDTSt+pMi
+         piXcPHL2CiTuF/lHM+r/mG9XN7eGt4gK/IZLhzN6eTXw6KY9lHcGg2Q+nCYsiw1GdrQ+
+         e8Zg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@o.delta.com header.s=200608 header.b="WbZJwHL/";
+       dkim=pass header.i=@s1.y.mc.salesforce.com header.s=fbldkim1 header.b=f6e9hUlG;
+       spf=pass (google.com: domain of bounce-rdmr4vyces7epmjyen3ggnppx4.10196@bounce.o.delta.com designates 136.147.181.247 as permitted sender) smtp.mailfrom=bounce-RDMR4VYCES7EPMJYEN3GGNPPX4.10196@bounce.o.delta.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=o.delta.com
+Return-Path: <bounce-RDMR4VYCES7EPMJYEN3GGNPPX4.10196@bounce.o.delta.com>
+Received: from mta2.o.delta.com (mta2.o.delta.com. [136.147.181.247])
+        by mx.google.com with ESMTPS id 586e51a60fabf-4160cf382bbsi14716056fac.53.2026.03.04.09.11.33
+        for <MGRAND@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 04 Mar 2026 09:11:33 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounce-rdmr4vyces7epmjyen3ggnppx4.10196@bounce.o.delta.com designates 136.147.181.247 as permitted sender) client-ip=136.147.181.247;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@o.delta.com header.s=200608 header.b="WbZJwHL/";
+       dkim=pass header.i=@s1.y.mc.salesforce.com header.s=fbldkim1 header.b=f6e9hUlG;
+       spf=pass (google.com: domain of bounce-rdmr4vyces7epmjyen3ggnppx4.10196@bounce.o.delta.com designates 136.147.181.247 as permitted sender) smtp.mailfrom=bounce-RDMR4VYCES7EPMJYEN3GGNPPX4.10196@bounce.o.delta.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=o.delta.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=o.delta.com;
+ h=From:To:Subject:Date:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:
+ Reply-To:Message-ID:Content-Type; i=DeltaAirLines@o.delta.com;
+ bh=1MjEVVnjO+l++86ph3OOIFpzeCIV7zM0THd4rf7++Fw=;
+ b=WbZJwHL/PFcsb1Jfrrhx6x+PteLk1EQVhENHO/6GUOG9C/4k36iSdHSnVpmtvZ0iJF2/oyZBS5o5
+   8RDtLugUzAZhhanLjfGtGVpQf+eS/Adcih1vFGN5e2mq+bAdZLLzTXe3xgQ47C4Kz1xRNpxWLd5O
+   zmL3aRdt7/sHHEVVK88=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim1; d=s1.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Unsubscribe:MIME-Version:Reply-To:Message-ID:
+ Content-Type;
+ bh=1MjEVVnjO+l++86ph3OOIFpzeCIV7zM0THd4rf7++Fw=;
+ b=f6e9hUlGcb4nGB+vXB42C211UBGUF7xhfTp+PbRMzS8R9wG2SdTUGL+r3Zvo+XwwjMqH3Kv0UDmR
+   dK3OWgRoYjBCQIuqB3+qA3j/n05YVV66Vxdo70r5QUisHrUa9Vf2GlvqzF48VjDC22rsLvvwI+XN
+   uzU+5+HrNEKT8iEIYLVeSs8jwHvMZ6fCxOx7yl+43yuLFl1/RCO3l8OdvU8ZCFOtc7+0ridd4Pjr
+   9+KeuYqQZWnv0YNBgiiRQ1m3ANSny3B753Q8gYXWmT58PBvF39bEjJzOes/2SPClNO0eh1pXXbdi
+   nkbu1KNKOdzsjwBm//2ZH6b/kDX886rgu6a59A==
+Received: by mta2.o.delta.com id hl1jsa2fmd4i for <MGRAND@MARKGRAND.COM>; Wed, 4 Mar 2026 17:11:33 +0000 (envelope-from <bounce-RDMR4VYCES7EPMJYEN3GGNPPX4.10196@bounce.o.delta.com>)
+From: "Delta Air Lines" <DeltaAirLines@o.delta.com>
+To: <MGRAND@MARKGRAND.COM>
+Subject: Limited-Time: Deals To Complete Your Euro Summer
+Date: Wed, 04 Mar 2026 11:11:31 -0600
+List-Unsubscribe: <https://click.o.delta.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MjQwMDMyNTMiLCJzIjoiMTAyNjA5OSIsImxpZCI6IjE0IiwiaiI6IjY1MDk0MiIsImpiIjoiMTIwMTIiLCJkIjoiMTAxOTYifQ.0Kn2Rlsi96NhBK0ivMRefpdn6ZF51DsVTllQe4PJoEc>, <mailto:leave-Q5RQCJEQXMZEFIXVQNR4OSMP7Y.10196@leave.o.delta.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+Reply-To: "Marketing Email Reply Inbox" <reply-BAWEGSFXIV6ELCS6FVEJY64VTE.10196@o.delta.com>
+X-SFMC-Stack: 1
+x-job: 524003253_650942
+Message-ID: <7bafc2fe-e9d3-48a6-b75b-7133a72d7530@ind1s01mta1191.xt.local>
+Content-Type: multipart/alternative;
+	boundary="R0pj71SJV5jP=_?:"
+
+This is a multi-part message in MIME format.
+
+--R0pj71SJV5jP=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+
+
+
+
+
+
+ 
+
+ 
+ 
+ 
+ 
+
+ 
+ Delta Air Lines
+ 
+ 
+ 
+ 
+
+
+ 
+ 
+ 
+ 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjkxMjdhZWQyLWQ1YWEtNDc3Zi1iMTFhLTgwM2Q0OGZkM2RkMyIsImRla1ZlcnNpb24iOjEsIml2IjoiMUtNT2pQQXlCK2RKV3hSNU1xUkJiQT09IiwiY2lwaGVyVGV4dCI6IkhCYUhhNXZkcWx4L3Bnb2F4aHNKOVhSSG1oRDcxOEsrZEFjR3kwNDZKZ0RNUzVaTUUxdlJ1b3RSWG9EdE0wbzZQZVE1bllJclJzYWRoV2oveW1iQXBFR200ZG4wU09yVW93Nk04RElINTBsYkZIa3lwRUZzIiwiYXV0aFRhZyI6InhwMkZhUC9LWnNDa1FhYmgyZlJJNmc9PSJ9 
+View as a web page 
+ 
+ 
+
+ 
+ 
+
+ 
+
+ 
+
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjU2NTVlYTcyLTJiZTgtNGRkMC05ZGRmLTk2OTAyNDRlY2VkZCIsImRla1ZlcnNpb24iOjEsIml2IjoiYzdZSVRQRGlhcEtjVnIzR1l5U3MyUT09IiwiY2lwaGVyVGV4dCI6ImJ3UUJhT2x4cWJqRUtnOThvT1ZqeDVwendEaXJIc2w1ODQ4eTN5RU5GNURqemQ4c1BWSnVIMUsvc0EvbWJ2ME9qdFBKOSszQzlaL2lNTnIwL0x3VnVNZEZ6VTZKRWkwZHhXeS9jN1lJVFBEaWFwS2NWcjNHWXlTczJRPT0iLCJhdXRoVGFnIjoiOVB5OEZiakhSYzFPaVJJdEhjVnN2dz09In0%3D 
+
+
+
+ 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImM0MTMyMDFhLWYyOTUtNDU3MC1iMGM4LTA1YTc1OTE0MmI1MSIsImRla1ZlcnNpb24iOjEsIml2IjoiMEFoU2dWK205SnFZdW1CajRoYng4dz09IiwiY2lwaGVyVGV4dCI6ImZmb296VFFUUHhnV0VOcWd5bnZlWllJVUxuaEpXbVNZU1hDZDc5YVN0aFZ4bHlhTkdoWC8xeEplR21KckVnNDlCNWR5TXYwTWlMV1ZVU2tTMDVkMXQvQ1VaUU9XOERUWisrZ1owQWhTZ1YrbTlKcVl1bUJqNGhieDh3PT0iLCJhdXRoVGFnIjoiRXRPWGRiZndsR1VEbHZBMDJmdm9HUT09In0%3D 
+
+ #2203621590
+
+
+ 
+ 
+| 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImNlMzcxOWRkLTIzMzktNDRkYi05NDI3LThjMTY2Mjc3MGU4YyIsImRla1ZlcnNpb24iOjEsIml2IjoiSVZRWDdVK2d1Y2RiaDN3MmdYRHRjZz09IiwiY2lwaGVyVGV4dCI6IlllNjlhdmtHdEh3RnEzMWdNaHVnMFNYUlhsMWJCdVFRMDZzZmVvS0VVYmVhYnVEdXpObjErMU5VQm00SzJwcFZtWjhtTEZyQjJ4RVNxMUloYWx5SXZ2TEVnTnVjN3VtSVVwRmtJVlFYN1UrZ3VjZGJoM3cyZ1hEdGNnPT0iLCJhdXRoVGFnIjoiSVdwY2lMN3l4SURibk83cGlGS1JaQT09In0%3D 
+
+ SkyMiles<sup>(R)</sup> Member
+
+ 
+ 
+
+ 
+ 
+| 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjYzMWYzYTAxLWE2ZWItNDUyNC1hY2I1LTUxYTAxZTIxOGQ3NCIsImRla1ZlcnNpb24iOjEsIml2IjoiSmcvcDRHWmU3WkdDeGN5MkRHdU5adz09IiwiY2lwaGVyVGV4dCI6IloxUVk3R1UxOVVsbEFnKzlidVYrUGtha2piRVl6dG4vWE53V29xWWgrVVFLa2RjcTYrV0wwQVN4K3I0dWVRSW55eXN3Y2pYQ3o0YzltWHRuWCtnelYzSTFqUHNVeEZvUG1laEtKZy9wNEdaZTdaR0N4Y3kyREd1Tlp3PT0iLCJhdXRoVGFnIjoiWjEvb00xZHlOWXo3Rk1SYUQ1bm9TZz09In0%3D 
+
+ 26,378 Miles
+
+ 
+ 
+
+
+ 
+ 
+
+ 
+ 
+ 
+ As a SkyMiles(R) Member, you deserve award-winning care and the best deals. That&rsquo;s why when you fly to Europe, you can unlock 20% off your European hotel or vacation rental booked through Delta Stays and earn double miles.
+
+
+Explore even more exclusive offers below to make the most of your summer trip.
+
+ 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNmY2E3MDI3LWU1MzItNDE2Ni04ZDQ0LTc3MjE5ODc0MjRkYiIsImRla1ZlcnNpb24iOjEsIml2IjoiV0FKNm92eStYU3Vta0daWWM1NGRwZz09IiwiY2lwaGVyVGV4dCI6Ik90UjJXcGRiWll5YkhEaktMVHBnNWJrUFFiOGl6M09COU1ob1ZCdk1hTERZNmZBVVNIQkNFdmQ1L3VQNzk1eU50YmdQczg0WVJ0NW0vQmc1WjF0TTdlbjRrbFNNbFVGWUFucWkvTDVkSzZhUVpsaHpuaDJtIiwiYXV0aFRhZyI6IjNtYjhHRGxuVzB6dDZmaVNWSXlWUVE9PSJ9 
+
+
+ 
+ 
+ 
+ 
+ 
+Cruise Into Adventure
+
+Earn bonus miles on select European Cruises.
+
+  
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjdhOGQwNzU2LTdjYjMtNGEzMi1iOWNiLTI5OGQ3MGIxNzk1NiIsImRla1ZlcnNpb24iOjEsIml2IjoiR0lyVkhvaFJmRW9RYmdjUlZQV2dKQT09IiwiY2lwaGVyVGV4dCI6InB1TUlXc255c2FzUElyaGFwQjQwcjRRUFBjZTZQeC95cWZOM3ZOa3d0T1VqRDI4ZVhCMXlwYVNEU2hTWFJtVWVBdEduTlN2Ui9NYm9SRzJSSGVsdXFzQXBEeDcweGlvWWl0VWVpRkY4U2hCdUJ4RlU5YUFrIiwiYXV0aFRhZyI6Inh1aEViWkVkNlc2cXdDa1BIdlRHS2c9PSJ9 
+Book Cruises &rsaquo;
+Terms apply.
+
+
+
+
+Ride in Style
+
+Enjoy up to 15% off car rentals plus extra miles with Hertz through Delta Cars after you book your European travel.
+
+  
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImI3MjA2NjAwLTZiOWUtNDYwMi1iOGQ5LWNmMDZlYjYxNzE0NSIsImRla1ZlcnNpb24iOjEsIml2IjoicmFjcFdoWVA4YzJWU3RXRU1UanAvUT09IiwiY2lwaGVyVGV4dCI6IkFJWmZTNmlSdmRTV1pwMU9BZ3lFK04xbjhZYyt1Y052ZjdpV2Q2dEJYUWpzNVlVaWpOZWRiRThLaEdVYnRkc043M2QxdE9UTnBJR2gxS2srbzlTbW05L1hHSjVIQUNtdHB5bGFGZy94elpWSzFZUXhPT245IiwiYXV0aFRhZyI6ImdhSFVxVDZqMUthYjM5Y1lua2NBS1E9PSJ9 
+Book Cars &rsaquo;
+Terms apply.
+
+
+
+
+ 
+ 
+VACATION AND SAVE
+
+Easily book your flight and hotel package to Europe in one spot with Delta Vacations(R) and save up to $250.
+
+ 
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImRkMmJkNmJiLTRlYzYtNGNmZi04ZjI2LTI1Yjg5YTc5ZjRiMiIsImRla1ZlcnNpb24iOjEsIml2IjoiRjI3eW9qLzJGQXFEQzluM09LN3RRdz09IiwiY2lwaGVyVGV4dCI6IkJhSWcxZUlWVFNmbk1xMHZEWHpZbTlscWtjblp5ci9jcTh5c2xvUEdMNndBOVI3M2gzNVE4MXFzNTdiYjlYcDNrR0ZKcWNGMmE5OXZpeFRVMEZMZGdZRHg1eFNKSTVJWGJ2S2lQL1lVQ29NTDJmYzRydTFEIiwiYXV0aFRhZyI6IjMyK0xGTlRRVXQyQmdQSG5GSWtqa2c9PSJ9 
+Book A Package &rsaquo;
+Terms apply.
+
+
+
+
+ 
+ 
+
+ 
+ 
+Let Us Know
+
+We love hearing from you.<br />How helpful was this message?
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImQzZjlhNTQxLTA4MjMtNGNkNi04YzJiLWRkZWEyODM2MzFjZiIsImRla1ZlcnNpb24iOjEsIml2IjoiVFlkUHJBc2lkaTZWd1VVU1hXRlJZQT09IiwiY2lwaGVyVGV4dCI6Ii9XMlVtVlI4REs3MXlxTXNCZnlWRUpOc2wyRDRPTXdRc3ZQMERmOVRkeGIyRG9yKzFXWDY0b1JnOWJrT1RVVXYvSnpvUzFqeC9FaDRmOEx5dWdpYjY0R2JSdjcremJzSDRLakRUWWRQckFzaWRpNlZ3VVVTWFdGUllBPT0iLCJhdXRoVGFnIjoiOHJvSW0rdUJtMGIrL3MyN0IrQ293dz09In0%3D 
+
+
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjlmYWQ1YTE0LTBlZmMtNGNkNy1iZTZhLWY3YTZkOTUxNWQ3YiIsImRla1ZlcnNpb24iOjEsIml2IjoiRVZMZUJ5MmQ2bGtWeHh5b1FDZVRRZz09IiwiY2lwaGVyVGV4dCI6IlpNbHFQYVJWYTlheWdPZnpTd1dTaUZLdlJoN3pCaUt6M2gzWjgwNW1NL29OMHRQZW41WUlpaXlVTFU1VUdETnN2bjdSY1hkYjJodFZiaEhtTVFkMFNSKzRBU3I5R0VSaWJTYTNFVkxlQnkyZDZsa1Z4eHlvUUNlVFFnPT0iLCJhdXRoVGFnIjoiNWpFSGRFa2Z1QUVxL1JoRVltMG10dz09In0%3D 
+
+
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhmNmFhNDFjLTY1Y2UtNGUxNC1hNTk4LWFiZWU0ZWEzYmRmNSIsImRla1ZlcnNpb24iOjEsIml2IjoiZllzZHowOWw1dlNxRE9OT2Jsek9Odz09IiwiY2lwaGVyVGV4dCI6ImUwb0FiaVJqQytQSWRnM1lCQzF0czdsTHQ0M0ZnbXNPaDRzZGRwcnp2U1NVREpsc1ZSUHVoZjU3S2JvbHpCMWFPRXBmTmRaeUVlNkxydXNmRU8vcDRjdEdvMlFlbG1xVXFWQ1BmWXNkejA5bDV2U3FET05PYmx6T053PT0iLCJhdXRoVGFnIjoiSHhEdjZlSExScU5rSHBacWxLbFFqdz09In0%3D 
+
+
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImM0NTUxM2RlLTBhZDctNDg3MC1iOGVlLTU1OGZmZWYwODdkZiIsImRla1ZlcnNpb24iOjEsIml2IjoieWowZmxoVWNLdCtjTFhDUmpGVWFPZz09IiwiY2lwaGVyVGV4dCI6IkVicjVZb0l5ZGd6dUdHcGY2SllHK2ZTM0Z2VlVqbmhVQW9DZ29wSmQ4MmJBUi80M1VLSk5KVGlLbHNXM1diS1NTeHJtVXB0QlFDU2xuck82YW1nYXZONFhVeVZ1ZklYU29qY2J5ajBmbGhVY0t0K2NMWENSakZVYU9nPT0iLCJhdXRoVGFnIjoidW1wb0dyemVGMU1sYm55RjBxSTNHdz09In0%3D 
+
+
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhkYTE3OWRhLWM1OGUtNDcxMi1hNjAxLWM1MzAzNGYwMjUzNyIsImRla1ZlcnNpb24iOjEsIml2IjoiUC9xSEZCMUZCL2M3K3h6aVpxVEVmdz09IiwiY2lwaGVyVGV4dCI6IjlBQ25CajMvY010NlJlRmpTMHBoaFZZU2JNU0RKZ08vbUk1ZkQ4VDZSeTZtQjNHZTFVTEsxTjh4bi94bFFzSkVkRDZiaGJBRHdDdDZnTk1pamFBS2h2UldQc2lSY1RXZWNNMmJQL3FIRkIxRkIvYzcreHppWnFURWZ3PT0iLCJhdXRoVGFnIjoiSW8yZ0NvYjBWajdJa1hFMW5uRE5tdz09In0%3D 
+
+
+ 1
+ 
+ 2
+ 
+ 3
+ 
+ 4
+ 
+ 5
+ 
+
+
+ 
+ 
+
+
+ 
+
+
+
+
+ 
+ 
+
+
+ 
+
+
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhlOWQ0MzgxLTk1ZWUtNDgyOS1hYjllLTU0M2I1MDJiZmQ4YiIsImRla1ZlcnNpb24iOjEsIml2IjoiVXh2czltK2JmMW9md00wL04wWXppZz09IiwiY2lwaGVyVGV4dCI6IlA2eTQ2eTMvclFraFFPbys2dHM4SWJ2RWRXbmlpckwwZnhtQ2RzZERsVTRzSTR6L0tjNStrYzZFbHJVWVNDV3BQTlpmSnNnMk54VVpvNm9nZGQwdWNxc3dNQTIwYVJYZ1daL0JVeHZzOW0rYmYxb2Z3TTAvTjBZemlnPT0iLCJhdXRoVGFnIjoiSUhYZExuS3JNREFOdEdrVjRGbWZ3UT09In0%3D 
+
+
+
+ 
+
+ 
+ 
+
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImRhYTcxYzQwLWFkNjAtNDk1Ni1hNGE0LWIyMWFlNGFlYjQ1OCIsImRla1ZlcnNpb24iOjEsIml2IjoiWEw4dEtiWkxZYzN4YzJzM1NZUUZ1QT09IiwiY2lwaGVyVGV4dCI6Ik5HU3piNEE2K093eFZSZzJxQ0crbWl2OUVSNHhUajFJQVNsZHRlV1JwbzhZckhDckhiSEpLcnM0a2V5YkFxS2JqeURFT0lDZE5hTlduSk5vOWZ0N2VvaUNqYkxZSTU3R05aQitYTDh0S2JaTFljM3hjMnMzU1lRRnVBPT0iLCJhdXRoVGFnIjoiYVBYN2UzcUlnbzJ5MkNPZXhqV1FmZz09In0%3D 
+Help Center 
+ -
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjQ4M2RkM2QwLWQ5MTgtNGM1OC05YjM3LWRhNDgyN2EyNGU5MiIsImRla1ZlcnNpb24iOjEsIml2IjoieWJkTHBjdm1sdWd3NzM2NktxTlpqZz09IiwiY2lwaGVyVGV4dCI6IitHWUtBRnpNTFlKLzNyMm5HUmMxeFFiSnVBQ212cEdMN1ZxbFBVeTEzWi9JUm53REo4TWhCT0tMM212eTBZNjhPNXd3dmV6MnFXcDZZdkJIdkdoUm5YQTVvS2svby9hdVJEZTZ5YmRMcGN2bWx1Z3c3MzY2S3FOWmpnPT0iLCJhdXRoVGFnIjoiUjd4b1VaMXdPYUNwUDZQMnJrUTN1Zz09In0%3D 
+Flight Deals 
+ -
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjZhM2E0MDRjLTMzY2MtNGNmNi05NGVhLTBlNjBiZDIxZThjZSIsImRla1ZlcnNpb24iOjEsIml2IjoiU0Z0bTdFRDBlckxQdTdpYWx4Y2pGdz09IiwiY2lwaGVyVGV4dCI6ImM1MjFCcUpDdm1aeG5VeDlrQzZOVVVlSVNmeHd4ZjJSbG4zRGlNMk43cTNGYWVKZlFFenJva2RqV0dKZzZuUlhZY1F1cmNNYnpDRGQ5ZUJUQ1JiRlBZZXdEdDlveEh6UUZuRHpTRnRtN0VEMGVyTFB1N2lhbHhjakZ3PT0iLCJhdXRoVGFnIjoiVXdrV3hUMkhzQTdmYU1SODBCWnc4dz09In0%3D 
+Earn Miles 
+ -
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNlYTY3YjdjLTNiZTgtNDFiYS05ZTEyLWNhMDFkMTMwYTllMCIsImRla1ZlcnNpb24iOjEsIml2IjoiYURGOFdKenNBTHZNcVNXWlVXUVRpUT09IiwiY2lwaGVyVGV4dCI6IlNEMmN6QmNqMXBuMThYakZvUllHMmdqQmJja2QvWlVQYTUraU4rRStZSFdHeUtBMGpUcnBjYnRxL0NyV09TT0R4TlJ1QlFmSVVIZEtrSCtSeEpCUzBrK1AxNUhZclF3djVuUS9hREY4V0p6c0FMdk1xU1daVVdRVGlRPT0iLCJhdXRoVGFnIjoia2NTUVV0SlBqOWVSMkswTUwrWjBQdz09In0%3D 
+Stays &amp; Cars 
+
+
+ 
+
+ 
+
+ 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijg4Y2Q2Mzg2LWY4ZmMtNGY2Mi1hYjA0LTc5YTA4MTRjOTZhNSIsImRla1ZlcnNpb24iOjEsIml2IjoiUXVqdnBocGsrT090SWJEbTF5ZGR4Zz09IiwiY2lwaGVyVGV4dCI6IkdSdE5YWXZqMVQ1enlnOVBUNWpEelFnaEFaUGFJMjFGMHBqdys5bVpnVytRZW9pbDZuZEwrN2ZaR1o1T1RlQ3RLekRHZ1JDQTB0M3UySnk0RlM5SlozSEVaSDhLSkR2OUdSRjNRdWp2cGhwaytPT3RJYkRtMXlkZHhnPT0iLCJhdXRoVGFnIjoidUJVdlNXZHh4R1IvQ2lRNy9Sa1Jkdz09In0%3D 
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjU0NzgzZWNhLTQ4NDMtNGRjYy1iOGM4LTk4ZjYwYjE1YzM4MSIsImRla1ZlcnNpb24iOjEsIml2IjoiNkpDWUNWbzNiU045YzlYSk91T2IvUT09IiwiY2lwaGVyVGV4dCI6ImhNRllyZmFVcWFwSkNrZHlMVzM1N29qK2dTVnF5UWZTNnRRcndOS1RSdm1GK3U5aTZEZDk2U2FpSHlBMEVKRzNnWWtzd3k3YUlHZHlUNHUyUW1EZi9IMXkyakw2eitSa3R5czY2SkNZQ1ZvM2JTTjljOVhKT3VPYi9RPT0iLCJhdXRoVGFnIjoidGtKZzMveDljdG95K3Mva1pMY3JPZz09In0%3D 
+
+ 
+ 
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjEzZWU3YzRlLWE0NWUtNDNlOS05MWYxLTY5NjMyMmVjZjBkYyIsImRla1ZlcnNpb24iOjEsIml2IjoiWk1GdnUrNDFOVE80NnZucXorQ05Fdz09IiwiY2lwaGVyVGV4dCI6IlZlRHJZVm9UaExUbmlNWFE5SGhCTmN6T1BCbW8zbGVrckRTMHZvVUhocU5aeU8vd203Mi85M2Znc255S3l6U0w1RVpqUFI0YzFQWUhpZXJ2WFhXUlJUUFN1bkJwM0UvaGJyTG9aTUZ2dSs0MU5UTzQ2dm5xeitDTkV3PT0iLCJhdXRoVGFnIjoiNzExMWtVVXowcnB3YWR4UDRXNnk2QT09In0%3D 
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjE2NTRkM2JjLWI5ZDYtNDY0Yi1iYmRmLWE3MmI4NWIyZjIxZCIsImRla1ZlcnNpb24iOjEsIml2IjoiWHBjUU41YnBnTVVFV2lnS0w5NzJOZz09IiwiY2lwaGVyVGV4dCI6Ik5leTRjVGdkQnVXb3RRNzJnbHBUN1Vsc3pyRHN4SlpZbXk2aW1Rd2JBSkVCeGF1ZGRoRHMxUjlZczFPU3o0ZUsyaWQ1VkpDck1KYU9icHR1SUV0UEtQNWpMQXlFYUxWTXVvdkhYcGNRTjVicGdNVUVXaWdLTDk3Mk5nPT0iLCJhdXRoVGFnIjoiYmlCTFR5aitZeXdNaEdpMVRMcUx4dz09In0%3D 
+
+ 
+ 
+ 
+
+ 
+
+  
+ 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImQzZmUzNDFmLTc4YTctNDM5Ni1hYTMxLWY4ODUwYTQwZjBmYyIsImRla1ZlcnNpb24iOjEsIml2Ijoib0ZYUTNpSVVlV25RTWd6SzRGTVkwQT09IiwiY2lwaGVyVGV4dCI6Im1MY2htZkNNTzNjazM0enhUSlpod2Y2UkRISTg5RXBSMHBMNThpZnBoU2dVMFp1VE5vaDJwdFhIMlVPeVhDQ2hTRkJiT0RRdlVVVlBHMTJjNURUSjJ4TUVwTmt0eW9kem44THlvRlhRM2lJVWVXblFNZ3pLNEZNWTBBPT0iLCJhdXRoVGFnIjoibk9RMHlkc1RCS1RaTGNxSGM1L0M4Zz09In0%3D 
+Email Preferences   |  
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjFhZWU0ODJhLWI3OTYtNDYzNC04MjZhLWFhMmE2NjBiZDE2YSIsImRla1ZlcnNpb24iOjEsIml2Ijoic0NDWGJUWTk3R1IvNjVZZEN3aWNodz09IiwiY2lwaGVyVGV4dCI6IlhHY21COThBTmJFcmxtY0F0TGJFc25GRDFybnYyR2doWG1vV3FNUTAvbTI0SCtXWkpYUW1VUXdsZy9melovL0RRMHFoeFFJbjJ3bk1FbkhlNytVUzVxSWtMSmtKYjcwWjZFdDBzQ0NYYlRZOTdHUi82NVlkQ3dpY2h3PT0iLCJhdXRoVGFnIjoiM3UvbEV1YWlKQ3laQ1crOUdlaExkQT09In0%3D 
+Privacy Policy 
+
+
+ 
+
+ 
+  
+ 
+ 
+Delta Stays Terms and Conditions for Limited Time Offer of 4 Miles Per Dollar Offer at Select European Destinations
+
+Additional Mileage Offer: Hotel and Vacation Rental bookings made on carsandstays.delta.com from March 2, 2026 through March 31, 2026 (for travel dates from March 2, 2026 through September 30, 2026) can earn 2 additional miles per eligible $1 spent upon the completion of a qualifying hotel or vacation rental booking for stays in Netherlands, Italy, France, United Kingdom, Spain, Portugal, Greece, Ireland, Germany and Switzerland, in addition to the standard 2 miles per eligible $1 offer for SkyMiles Members, for a total of 4 miles per eligible $1. For clarity, this offer is not applicable to bookings made through Delta Vacations.
+
+ Eligible dollars include, with respect to completed hotel bookings, the base hotel rate the cost of the hotel room charged at the time of booking or upon checkout), but excludes taxes and fees, gratuities, room service and other incidental charges. Any booking which is paid for or reduced by redeeming miles is not eligible to earn any miles, despite the amount paid for with money.
+
+20% Off Select Stays Offer: Please click through to individual deals on 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjYyNjZmYjc2LTlkMGItNGJiMS1hYjg5LTI4NDllZDc0YmQ3MCIsImRla1ZlcnNpb24iOjEsIml2IjoiUEZ2SVlNU1p2VmZjN3lRS3hDWFVqZz09IiwiY2lwaGVyVGV4dCI6IjNoMnRqV0tYU29ueXR6UGZvL0hhWk5heE9PaVFDaTc2SlNTSnFUa3ZnNjNqQXc1TkRuc3lWTU5rY2RiR3JOcTFkYktwWG5wOVdxMllSOUZtaWZPaW5ITVZ0ZVkyZGxzOFc4aGd4Sm05Vjl6dkpBckVKZFNPIiwiYXV0aFRhZyI6InJaaEgwV2FKODZLY2N4VzE1aloyV3c9PSJ9 
+carsandstays.delta.com/lp/b/european-getaways  to confirm prices, availability and applicable terms and conditions for these deals. Search with your preferred dates for travel to see any discounted rates for your stay. The discounted price will be reflected in the search results page, and no separate discount will be provided or applied. Blackout periods may apply and a minimum hotel stay may be required. The discounted rates can also be accessed via searching on the homepage. Prices are per double room including taxes and fees. Offers are subject to limited availability and may be discontinued without notice. Usual booking terms and conditions apply.
+
+General: Miles can only be credited to the SkyMiles Member if the name on the booking matches the name of the SkyMiles account provided. Miles will not be awarded for cancelled, no-show, or unpaid reservations. SkyMiles number must be provided at the time of booking. Only one SkyMiles number can be provided per booking. Please allow up to 8 weeks after completion of an eligible stay for Miles to be deposited in the SkyMiles account provided. If mileage credit has not been recorded on your SkyMiles account 8 weeks after qualifying activity occurs, please 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImY2ZmM1OWNmLWFmOWUtNDhlYS04MjhhLWVhNDk5YzU3ZDU1NiIsImRla1ZlcnNpb24iOjEsIml2IjoiN0FDWEExOHVBNWZGRVgramdheWNZdz09IiwiY2lwaGVyVGV4dCI6IjhTMDJzMTRHbVlnZnJmWVd1WlkyNDFvTmpabVIwWDA0akhDK01aVVBWYWlWM1hrSk84UGJNZlB3cEx1cHA0OHlkRWJ6QUcydk02VHU2T1NlbXVHMWwralN5TmRTd1ZJUGZ1VUQ3QUNYQTE4dUE1ZkZFWCtqZ2F5Y1l3PT0iLCJhdXRoVGFnIjoibnByaHRaZm8wc2pYVXNGU0QzN2xBdz09In0%3D 
+contact us  and select: Request Mileage Credit > All Other Miles Requests > Other SkyMiles Partners. Requests for mileage credit will be accepted up to 9 months from the checkout date of a stay. Bookings completed prior to enrollment into SkyMiles will not be eligible for mileage credit. Hotel currency or status are subject to each respective Hotel guest program and may not be applicable for bookings made on 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjcxY2M3ZmU1LTM4ODMtNGZmNC05YmQ4LWJkYTY1YjUxYTNmZiIsImRla1ZlcnNpb24iOjEsIml2Ijoic1B5cTMwOFFWVTdaNDRiY3BGa1pqUT09IiwiY2lwaGVyVGV4dCI6IjlRNXo0ZUtPUGJReUM5Tndpa0taR29pTFp4Q25YVU90eGUwYXRwejJUU1FXVHh0djVSS1NFSnYwVC9ld0wzQ2lKZVRVYTJnT0lJMnBtU3hpV0ZLYzZodzlaeTdqTEppdy9LcmZUeEJWVHRuamh0eWtXUm1OIiwiYXV0aFRhZyI6ImphbVpMR0pZVXB6cUhEMW5MdU1zbUE9PSJ9 
+carsandstays.delta.com . 
+
+
+ Miles earned on hotels and vacation rentals are not counted for the purpose of earning Million Miler Status or Medallion Status. To review the terms and conditions for stays booked through Delta, please visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhkMDhlNjhkLTQ4NmItNDVjMC1hN2E0LTcxYWIxZTQwNGJlNyIsImRla1ZlcnNpb24iOjEsIml2IjoiQjdNYUd3OW9PRmNuZG8xL1VBYzRzQT09IiwiY2lwaGVyVGV4dCI6IjBoN0UvNUF6RWx4ZUdid25QcUt3cHhxRlQ2SktWZVluM21jRjkxR2xnU051WWFFWmRGQWFwaCt5OXhEcWRYejgzZE9LVkg3RjEwcXd3ZlpsSERYbURUZDhOd0hSc2RBeXlya2NCN01hR3c5b09GY25kbzEvVUFjNHNBPT0iLCJhdXRoVGFnIjoiWlJ3MTVnMDNmRGNCMGJIUU1zcTVIQT09In0%3D 
+SkyMiles Partners & Offers | Delta Air Lines . 
+
+SkyMiles: All SkyMiles Program rules apply to SkyMiles Program Membership, miles, offers, mile accrual, mile redemption, and travel benefits. To review the rules, please visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjcwM2RiNDZjLTAyOTMtNGI0Zi1hOGVlLWQwZjY5YzVkODdjNSIsImRla1ZlcnNpb24iOjEsIml2IjoidDA2WlE0bWt2MkVodnFQdGpDa2FmQT09IiwiY2lwaGVyVGV4dCI6ImZES0l5NUJsamRjMzZoRm9lc2tBVmlQVVJuU3FvZEI4WHJJQVhnSHJFS3Iyak5kNHNIeW5mUTVkZ3I3VDZ1anJaNkRCMkdVS1NmZ0dUZjg5R0RLbmtEcis4S0hPR3lsZlNpenl0MDZaUTRta3YyRWh2cVB0akNrYWZBPT0iLCJhdXRoVGFnIjoiUFJneXA1QTYvdkNoemhzcFgwb3M4Zz09In0%3D 
+delta.com/memberguide .
+
+ Offer void where prohibited by law. Offer subject to change without notice.
+
+Promotional Reference Code: To enquire about this offer, please refer to code 267002 when contacting any Delta customer service representative.
+
+Special Offer: Save Up to 15% on Hertz Cars Booked with Delta
+
+
+ Excludes taxes, fees and miles redeemed. Bookings where miles are redeemed do not qualify for this offer. Please allow up to 8 weeks after completion of your travel to receive any applicable miles in the SkyMiles account provided.
+
+Terms and Conditions for Cars Booked at delta.com:
+
+	- 
+ Delta&rsquo;s online car rental booking engine is powered by Expedia and is accessible via delta.com, delta.com/cars or directly at carsandstays.delta.com.
+	- 
+ Standard Mileage Offer: Except with respect to the Hertz Mileage offer (listed below), SkyMiles Members will earn two (2) miles per eligible US$1 or equivalent foreign currency spent at delta.com/cars on the base car rental rate for a completed car qualifying rental booking (&ldquo;Qualifying Dollars&rdquo;). A qualifying rental booking includes rentals at a participating location for one or more days at rates other than travel industry rates or discounts, wholesale of tour package rates or discounts, wholesale tour package rates, insurance/dealer replacement rates, corporate and government rates, group travel discounts, or rentals in conjunction with a frequent flyer car award, or other
+ corporate agreements applicable to the respective car company. Calculation of the applicable standard mileage offer is listed below by car rental company.
+	- 
+ Qualifying Dollars include the base car rental rate, before taxes and fees, charged at the time of booking. Taxes, fees, other incidental charges, or other booking charges or any element of the booking which is paid or reduced by redemption vouchers or discount codes are excluded from mileage credit and are not included in the Qualifying Dollars.
+	- 
+ Mileage can only be credited to the SkyMiles Member whose name appears on the credit card used for the reservation. First and last name on credit card must match with name on SkyMiles account provided. Miles will not be awarded for cancelled, no-show, or unpaid reservations.
+	- 
+ SkyMiles number must be provided at the time of booking.
+	- 
+ Only one SkyMiles number can be provided per booking.
+	- 
+ Please allow up to 8 weeks after completion of eligible rental for miles to be deposited in SkyMiles account.
+	- 
+ If mileage credit has not been recorded on your SkyMiles account within 8 weeks after qualifying activity occurs, please 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImU4NDQyM2I4LTZjZDgtNGRlYy1iMTg3LTFhYWRiYjY2OTFiOCIsImRla1ZlcnNpb24iOjEsIml2IjoiMVhZQ3RKTzdvWXFzZDRRQi9QSzJ0Zz09IiwiY2lwaGVyVGV4dCI6IlpFbnE2Y3h2b0lNNEZ4Q3UvcWFKK1lsTVZuLzNvVnlIWTgzc2gxZkFmSGhVTk93cjBvZGxRaG9jWHFlU210akJpTHJka3FNc0NEa1psYy84aVdzWkRRbURQbTYvVXpXVVlLTmsxWFlDdEpPN29ZcXNkNFFCL1BLMnRnPT0iLCJhdXRoVGFnIjoiL0lsckdRMEpnejV1djFNMWxHQ2paQT09In0%3D 
+contact us  and select: Request Refund or Miles > Mileage Credit > Partners.
+	- 
+ Requests for mileage credit will be accepted up to 9 months from the last day of the rental reservation.
+	- 
+ Car rental bookings completed prior to enrollment into SkyMiles will not be eligible for mileage credit.
+	- 
+ Miles awarded are bonus miles and do not count toward Million Miler Status.
+	- 
+ Unless otherwise expressly specified as part of a limited time offer (which is subject to the terms and conditions of such offer), spend on completed car rentals does not count toward Medallion Qualification Dollars.
+Calculation of Mileage Credit for Car Rentals
+
+
+ The standard mileage offer earned for car rentals booked at delta.com or carsandstays.delta.com will be calculated as follows:
+
+
+ Hertz Reservations:
+
+	- 
+ General SkyMiles Members earn 4 miles per Qualifying Dollar
+	- 
+ Silver Medallions earn 5 miles per Qualifying Dollar
+	- 
+ Gold Medallions earn 6 miles per Qualifying Dollar
+	- 
+ Platinum Medallions earn 7 miles per Qualifying Dollar
+	- 
+ Diamond Medallions earn 8 miles per Qualifying Dollar
+
+
+ Dollar and Thrifty Reservations:
+
+	- 
+ All SkyMiles Members earn 4 miles per Qualifying Dollar
+
+ Alamo, Enterprise, National, Avis, Budget, Payless and SIXT Reservations:
+
+	- 
+ All SkyMiles Members earn 2 miles per Qualifying Dollar 
+Redeeming Miles for Car Rentals:
+
+	- 
+ For certain pay now car rentals, SkyMiles Members have the option to pay for all or a portion of their booking using miles earned through the SkyMiles Program.
+	- 
+ There is no minimum number of miles needed to redeem for a car rental, but if you would like to book your car rental using only miles, your mileage balance must equal or exceed the total of your booking.
+	- 
+ If you do not have enough miles to pay for your entire car rental booking, you can split your transaction using both miles and a credit/debit card for payment. When prompted, enter how many miles you would like to use for that booking; the remaining value (after subtracting the miles used) will be reflected as USD and must be paid using a credit or debit card. 
+	- 
+ You must be logged-in to your SkyMiles account to complete a purchase when using miles.
+	- 
+ You may not combine miles from two or more accounts on a single transaction. Miles used may only come from one SkyMiles account.
+	- 
+ Miles will be deducted at the time of purchase from the SkyMiles account provided and will appear as &ldquo;Delta Cars&rdquo;.
+	- 
+ Car rental bookings must be cancelled at least 24 hours prior to car pick-up date and time to be eligible for a refund. Bookings cancelled less than 24 hours prior to car pick up date and time will not be eligible for any refunds, and such cancellation will forfeit the booking. Any applicable refunds will be made to the original form of payment less any fees and charges. If your booking was made using both miles and a credit/debit card, then the portion of the booking made with miles will be refunded as miles to the SkyMiles account provided at the time of booking and the credit/debit portion will be refunded to the original card used in the booking.
+	- 
+ If you change or alter your booking resulting in additional costs and charges, any charges must be paid using a credit card or debit card. Changes or alterations of your car rental booking using miles may not be permitted. Please contact the car rental company directly to inquire. To the extent those changes result in additional costs and charges, any charges will be paid directly using a credit card or debit card.
+	- 
+ Miles will not be awarded on any car rental booking in which miles are used, regardless of any amount of the reservation paid for using a debit/credit card.
+	- 
+ Any additional or third-party fees or charges, including those incurred while traveling and any ancillary products or add-ones made during pick-up, are in addition to the fees and charges of your original reservation and are not eligible to be paid for with miles.
+	- 
+ Delta reserves the right to cancel any stays bookings due to insufficient miles in your account, suspicion of fraud, violation(s) of the SkyMiles Program Rules, or termination of your SkyMiles account.
+	- 
+ Delta may change, suspend, or terminate the redemption program (including but not limited to any benefits and conditions of participation), in whole or in part, at any time with or without notice.
+Limited-Time Offers for both Stays and Car Rentals Booked at delta.com:
+
+ Elevated offers may be applicable from time to time based on booking date and these supersede the standard offer during the promotional period. Offers may or may not be combined with other offers. Offers are subject to the terms and conditions of each individual offer. Offer void where prohibited by law. Offer subject to change without notice. Other restrictions may apply.
+
+Other: Delta may change the SkyMiles program rules, change or terminate program partners, regulations, benefits, conditions of participation or mileage levels, in whole or in part, at any time with or without notice, even though changes may affect the value of mileage already accumulated. This program may be terminated by Delta at any time, with or without notice.
+
+
+ Delta is not responsible for goods or services offered by companies participating in miles promotions.
+
+Terms and Conditions - Europe Cruises Promotion
+
+
+ Bonus Miles Offer: Offer valid on qualifying new bookings made between March 2, 2026 and March 31, 2026 for select sailings departing between March 3, 2026 and October 31, 2026.
+
+
+ Celebrity
+
+ Offer valid on bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/31/2026. Select Celebrity sailings will receive up to 25,000 bonus miles. Offer is valid on balcony staterooms and suites only. Amount is based on room category booked: 10,000 bonus miles for balcony staterooms and 25,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions apply; ask your agent for details.
+
+
+ Princess
+
+ Offer valid on qualifying bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/31/2026. Select Princess Cruises sailings will receive up to 20,000 bonus miles. Offer is valid on interior stateroom through suite categories. Amount is based on length of cruise and room category booked. Sailings 11 nights or less receive 3,333 bonus miles for interior and oceanview staterooms, and 5,000 bonus miles for balcony staterooms & suites. Sailings 12-19 nights receive 6,667 bonus miles for interior and oceanview staterooms, and 10,000 bonus miles for balcony staterooms and suites. Sailings 20 nights or longer receive 13,333 bonus miles for interior and oceanview
+ staterooms, and 20,000 bonus miles for balcony staterooms and suites.
+
+
+ New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.
+
+
+ Royal Caribbean
+
+ Offer valid on new bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/26/2026. Select Royal Caribbean sailings will receive up to 10,000 bonus miles. Offer is valid on balcony stateroom and suite only. Amount is based on room category booked: 5,000 bonus miles for balcony staterooms and 10,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.
+
+ Norwegian Cruise Line
+
+
+ Offer valid on new bookings made 3/2/2026 &ndash; 3/31/26 for select sailings departing 3/3/2026 &ndash; 12/31/2026. Select Norwegian Cruise Line sailings will receive up to 10,000 bonus miles. Offer is valid on balcony stateroom and suite only. Amount is based on room category booked: 5,000 bonus miles for balcony staterooms and 10,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.
+
+Mileage Offer: SkyMiles Members will earn two (2) miles per US$1 or equivalent foreign currency spent at cruises.delta.com on the base cruise rate for a completed cruise. Base cruise rate is the cost of the cruise booking before port charges, port expenses, travel protection, taxes and fees charged at the time of booking or upon checkout. Taxes and fees, gratuities, room service, other booking charges, or any bookings which are paid or reduced by miles, redemption vouchers or discount codes are excluded from mileage credit. 
+
+  
+General: Miles and MQDs can only be credited to the SkyMiles Member if the name on the booking matches the name of the SkyMiles account provided. Miles and MQDs will not be awarded for cancelled, no-show, or unpaid reservations. SkyMiles number must be provided at the time of booking. Only one SkyMiles number can be provided per booking. 
+
+
+ Please allow up to 8 weeks after completion of eligible cruise for Miles and MQDs to be deposited in SkyMiles account. If Miles or MQD credit has not been recorded on your SkyMiles account 8 weeks after qualifying activity occurs, please 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjQ2NWZhYzgzLWJlZDQtNDhlMy1hZTY0LWU1ZDU2ZGRmYjVlMyIsImRla1ZlcnNpb24iOjEsIml2IjoidFdxNGs3ZHYyOURVYzU1RGV4SFluUT09IiwiY2lwaGVyVGV4dCI6IlV6TmVTbmJlSm1ZZDhNUy9ITFdVeGxNb1ptckRSc0dhNm9QWmZVRzlGWUZndDRMakdVd2tFNlluQWRwT0wwT2NtK1ZTck9paXRSRStZSythUklQV21GZ0hLM004eDMydkpGMEx0V3E0azdkdjI5RFVjNTVEZXhIWW5RPT0iLCJhdXRoVGFnIjoibWtTRDFwaFlCeXR6UE1kOXJ5UmRDdz09In0%3D 
+contact us  and select: Request Mileage Credit > All Other Miles Requests > Other SkyMiles Partners. Requests for Miles or MQD credit will be accepted up to 9 months from cruise completion. Bookings completed prior to enrollment into SkyMiles will not be eligible for Miles or MQD credit.
+
+
+ Miles offered under this Limited time Offer are bonus miles and do not count towards Million Miler Status.
+
+
+ To review the terms and conditions for Cruises booked through Delta, please visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImEzOGFkOTFhLWQ5YmMtNGRjNi1iYzlkLTY3Y2U3YjIxZjVhNiIsImRla1ZlcnNpb24iOjEsIml2IjoiaGZhQWlFMDVyNlFxekxMcTBpV3U1dz09IiwiY2lwaGVyVGV4dCI6IkVqKzc2b0xLdWlOSW9FcUt6NkYrT2QzR1RrdUowczFjVmlqVFpJSnlBdGg1OTdnVU1Od0J4MDVBSU9zZWNmK0puSTZxZ0FCY2JIWkZFcXhHaTFOWU1uT3FMTzdLdmZTRjlvQ0lUVG12cENyTXN1clNKYTduIiwiYXV0aFRhZyI6ImRrVVNyRWFMVTFneWM2b3M3c3E5OUE9PSJ9 
+Cruise Terms & Conditions - Delta Cruises  
+
+
+ Delta Air Lines, Inc. (&ldquo;Delta&rdquo;), has engaged World Travel Holdings, a third party provider, to host, manage, and operate this website.  Fulfillment of all such products will be handled by World Travel Holdings. You acknowledge any bookings, purchases and services may be subject to additional terms and conditions imposed by Delta.
+
+SkyMiles: All SkyMiles Program rules apply to SkyMiles Program Membership, miles, offers, mile accrual, mile redemption, and travel benefits. To review the rules, please visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImNjNzM5MWExLTVhNjUtNGRlZS1hYjVjLTQwNmQ0MzU2YTE0MiIsImRla1ZlcnNpb24iOjEsIml2IjoieXhzR011Z251bERhQ21CYi9BWkxUZz09IiwiY2lwaGVyVGV4dCI6ImtJS3FkZCswa3c3V1NTSEQzTlJEbEdKTWhnc2x4MW1qd0NMRXg0dE9FK1lLaTVGMlo5RVZ5MExXTDBodUVrUGdxUEtpUWtOUENtb3NjVDFzS3BYamZtVld0RWlkQVRxWWRmU1F5eHNHTXVnbnVsRGFDbUJiL0FaTFRnPT0iLCJhdXRoVGFnIjoiYkNxVjQzNWxWclJJblFFNm1IWDBrQT09In0%3D 
+delta.com/memberguide . 
+
+ Offer void where prohibited by law. Offer subject to change without notice.
+
+Promotional Reference Code: To enquire about this offer, please refer to code 266301 for cruises when contacting any Delta customer service representative.
+
+Delta Vacation Offer Terms and Conditions
+
+	- 
+ Purchase any Delta Vacations package that includes a flight and hotel, from any Delta Vacations origin in the U.S or Canada to any Delta Vacations destination between December 17, 2025 -March 31, 2026, for travel January 1-August 31, 2026
+	- 
+ At time of reservation, you must refer to promotional code SMOFFER250
+	- 
+ Minimum 3-night hotel stay required.
+	- 
+ Offer is per eligible flight, car, transfer, and/or hotel component (where applicable), on Delta Vacations bookings from any Delta Vacations origin to any Delta Vacations destination.
+	- 
+ For flight-inclusive packages, offer is valid on reservations that include a minimum of one flight on Delta Air Lines(R). Service may be operated by Delta Air Lines(R); the Delta Connection(R) carriers: Endeavor Air, Inc., Republic Airways, and SkyWest Airlines; Delta Shuttle(R) carrier: Republic Airways; SkyTeam partners: Aeromexico, Air Europa, Air France, China Airlines, China Eastern, ITA Airways, Kenya Airways, KLM Royal Dutch Airlines, Korean Airlines, Saudi Arabian Airlines, Scandinavian Airlines System (SAS), Shanghai Airlines, Virgin Atlantic International, and Vietnam Airlines; or Delta codeshare partners: Aeromexico Connect, Air Baltic, China Southern, El Al Israel Airlines,
+ Hawaiian Airlines, Air France Hop, KLM Cityhopper, LATAM Airlines, Transavia Airlines, and WestJet. Learn more about our 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijk1YjNkMjk2LTFiMjItNGY2Ny04YzZhLWUyOThkY2Y0ZjNlNiIsImRla1ZlcnNpb24iOjEsIml2IjoieHVJTW5Fc3FQejk2eVV6SnYvS2cyZz09IiwiY2lwaGVyVGV4dCI6IkRzVHJVOHA1bkhKWE5kQ00xN21ucDF2T0d0bnE1OXJuZ1pOTWkwcjVGL2pqTFFJclkzQmNPckdlRVVRdVhTUVcrSmNaS01YMDJ3VXVvdDJmM2hhcTM0cEtseFZocnpyWWYxaml4dUlNbkVzcVB6OTZ5VXpKdi9LZzJnPT0iLCJhdXRoVGFnIjoibjk0V3F0K0tTcGNWWWE4NjJIOVk0Zz09In0%3D 
+Flight Partners .
+	- 
+ Reservations that include only flights on other airlines to not qualify.
+	
+ No minimum purchase price required. Package must include flight and hotel, plus any optional car rentals, transfers, excursions and/or activities.
+	
+ Discount is $50 off bookings of up to $1,499; $100 off bookings of $1,500 &ndash; $3,999; $150 off bookings of $4,000 &ndash; $6,999 and $250 off bookings of $7,000 or more.
+	
+ Maximum discount is $250 per booking; discount is a percentage of each eligible land component.
+	
+ Additional baggage charges for checked luggage may apply, as well as any applicable hotel/resort fees or departure taxes collected by hotel/resort/airport at destination.
+	
+ Offer is not applicable to airfare for groups of 10 or more people; and is not retroactive.
+	
+ Must be purchased through Delta Vacations.
+	
+ Discount applies to qualified passengers only. Children staying free in room do not qualify for discount.
+	
+ Discount will recalculate if modifications are made to the booking.
+	
+ No refunds will be issued toward offer. Offer has no cash value. Offer void if qualifying booking is canceled.
+	
+ Programs and availability may vary. Delta Vacations flight reservations may be made up to 331 days in advance of flight departure.
+	
+ Delta Vacations must issue all airline tickets.
+	
+ Standard Terms and Conditions apply and are outlined during the booking process; other restrictions may apply.
+	
+ Delta Vacations is the final authority on the interpretation of these rules and reserves the right to change these Terms and Conditions without prior notice.
+	
+ All SkyMiles Program rules apply. To review the rules, please visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNhOThiYTc0LTRhZDYtNGJhZS1hODNlLWJiMWRjYmFiNTM2YyIsImRla1ZlcnNpb24iOjEsIml2IjoibWZ0Tmg2Zmt2STZFVzdlYStTYnVlQT09IiwiY2lwaGVyVGV4dCI6IlBQeUduS1pPRnlwNFo5MXpqUEgxUWFxTnZvUTRqaTc3dFNncGhhVVErWEVUdy80MGtwa0dRNWowUjNXYWtNaUpETEVkSmoranF0TDFwY29zNWNocENlRkpna0VnZk5xci9PakltZnROaDZma3ZJNkVXN2VhK1NidWVBPT0iLCJhdXRoVGFnIjoiTE9YSWFRbmhTWUpCSUh6YXEvem95QT09In0%3D 
+delta.com/memberguide . Delta Vacations packages will earn Medallion Qualification Dollars (MQDs) based on the eligible value of package, as apportioned between all travelers in the booking. To learn about earning toward Medallion Status, visit 
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImM1NWQ0MDVhLTNkZWQtNDZiNC05NGZlLTQzOGQyZDc0ZTI2YSIsImRla1ZlcnNpb24iOjEsIml2IjoiajUyTXM2cm56Si9TTU5lOS9zMG9hZz09IiwiY2lwaGVyVGV4dCI6IlppdVRkUE9BUnUxZXlSOUZjNGVHbVhXZ3B5K1hJTzcvOEsrWEZQVDd1SEtDOWlYVHdIUUZ5bUJ6cnc5R0xncGtQb1RmUTJJK3Yxa0lXR0IreUlqS0F2WXlGTldpaHp5UmYwc2lqNTJNczZybnpKL1NNTmU5L3Mwb2FnPT0iLCJhdXRoVGFnIjoiZnNpSXlnTDJNaFRWb29jOGtYOUxJZz09In0%3D 
+delta.com/us/en/delta-vacations/skymiles-member-experience/earn-miles . Bonus miles do not count toward Medallion Status or Million Miler&trade; status. Please allow 8 weeks after qualification for miles to be posted to your account. Offers void where prohibited by law. Offers subject to change without notice. Other restrictions may apply.
+
+Redemption Instructions
+
+
+ Promotional code will always be validated and appropriate discount will be deducted if terms and conditions are met.
+
+	- 
+ Via the Internet:
+	- 
+ Enter promotional code SMOFFER250 in the Promo Code/eCertificate box on the Booking page.
+	
+ Via Customer Engagement Center or Travel Advisor:
+	- 
+ At time of reservation, you must refer to promotional code  SMOFFER250.
+
+ 
+ 
+
+ 
+  
+ 
+ 
+
+https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjljYTJmMjllLWIxNzAtNDZmNS04OTEzLTUyYTMxYzllYjU5ZSIsImRla1ZlcnNpb24iOjEsIml2IjoiMURmOGZJbXFHM3BkSEdaWkVjRmdSQT09IiwiY2lwaGVyVGV4dCI6ImU2WW5BQzYySjRVU3pQQUhCaUQzOGUxamxjbTRvMHhWaFd3amdBU0E4YWw0ckpSRFMraXpkUWhGTklhSEw2aU44dSs0b3dHNENlTTJyelFBQzdOV1Y0djR2SnluaXh5V3ZGNHkxRGY4ZkltcUczcGRIR1paRWNGZ1JBPT0iLCJhdXRoVGFnIjoiQUF1elZsZUwrTHljcDRzY2xyeGVNZz09In0%3D 
+Unsubscribe
+ 
+ 
+
+
+ 
+ This email was sent to: 
+ 
+mailto:MGRAND@MARKGRAND.COM 
+MGRAND@MARKGRAND.COM 
+ 
+ 
+
+
+ 
+ (c) 2026 Delta Air Lines, Inc. All rights reserved.
+
+ Delta Blvd. P.O. Box 20706 &bull; Atlanta, GA 30320-6001
+
+
+ 
+ AA9021860227260658A01DSPOPAA902186A01D
+ 
+
+
+
+--R0pj71SJV5jP=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!--===== Delta Air Lines Global Template ====-->
+<!--===== Version 04.12.2024 ====-->
+<!--- 03/21/2024: Added additional Body Content Blocks for transferring TRAN email content. Updated logo header and VAP links to fix rendering issues on mobile. --->
+<!--- 04/12/2024: Updated logo header and VAP sections to fix rendering issues on Outlook, Android iOS, and iPhone. --->
+<!--- 06/02/2025: Accessibility enhancements: Added aria tags and code to disable Outlook’s Advanced Typography. --->
+
+
+<!-- DRAG IN "78329_TMPL_CSS_Custom_Fonts_shared" TO ADD WHITNEY & LATO FONTS -->
+
+<!-- ADD EMAIL-SPECIFIC SCRIPTS / CODE HERE -->
+
+<!-- SET LOOKUP SCRIPTS -->
+<div style="font-size:0px; line-height:1px;">
+  <!-- SET VARIABLES & CONTENT BLOCKS SCRIPT -->
+  
+
+  <!-- DATE AUTOMATION SCRIPT -->
+  
+  <!-- OMNITURE TAGGING -->
+  
+</div>
+<!-- END LOOKUP SCRIPTS -->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="en" dir="ltr">
+  <html>
+    <!-- Delta Air Lines Email Global Master Template -->
+    <!-- Version 02.21.24 -->
+    <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+      <meta name="viewport" content="width=device-width; initial-scale=1.0; user-scalable=yes">
+      <meta name="format-detection" content="telephone=no, date=no, address=no, email=no, url=no">
+      <meta name="x-apple-disable-message-reformatting">
+      <meta http-equiv="X-UA-Compatible" content="IE=9; IE=8; IE=7; IE=EDGE" />
+      
+      <title>Delta Air Lines</title>
+      <!--[if mso]>         <noscript>         <xml>         <o:OfficeDocumentSettings>         <o:PixelsPerInch>96</o:PixelsPerInch>         </o:OfficeDocumentSettings>         </xml>         </noscript>       <![endif]-->
+
+      <!--[if mso]>         <xml>         <w:WordDocument>         <w:DontUseAdvancedTypographyReadingMail/>         </w:WordDocument>         </xml>       <![endif]-->
+      <!-- BEGIN CSS BLOCK -->
+      <div style="font-size:0px; line-height:1px;">
+        <style type="text/css">
+
+:root {
+ color-scheme: light;
+ supported-color-schemes: light;
+}
+
+</style>
+<style type="text/css">
+            ReadMsgBody {
+            width: 100%;
+            }
+            .ExternalClass {
+            width: 100%;
+            }
+            .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {
+            line-height: 100%;
+            }
+            #outlook a {
+            padding: 0;
+            }
+            body {
+            -webkit-text-size-adjust:100%; 
+            -ms-text-size-adjust:100%; 
+            margin:0 !important; 
+            padding: 0 !important;
+            line-height:normal;
+            }
+            h1 {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 26px !important; 
+            line-height: 1.1 !important;
+            color:#003366 !important; 
+            margin: 0px !important;
+            font-weight: normal !important;
+            }
+            h2 {
+            font-family: Arial, Helvetica, sans-serif; 
+            font-size: 18px !important; 
+            line-height: normal !important; 
+            color:#003366 !important; 
+            margin: 0px !important;
+            font-weight: bold !important;
+            }
+            h3 {
+            font-family: Arial, Helvetica, sans-serif; 
+            font-size: 16px !important; 
+            line-height: normal !important; 
+            color:#003366 !important; 
+            margin: 0px !important;
+            font-weight: normal !important;
+            }
+            p {
+            margin: 1em 0;
+            font-size: 16px; 
+            line-height: 1.3;
+            -moz-hyphens: none;
+            -ms-hyphens: none;
+            -webkit-hyphens: none;
+            hyphens: none;
+            }
+            table td {
+            border-collapse: collapse;
+            }
+            img {
+            outline:0; 
+            display: block;
+            border: 0;
+            text-decoration: none;
+            }
+            a {
+            font-size: 16px;
+            font-weight: bold;
+            color: #4470C3;
+            text-decoration: none;
+            }
+            #Greeting a {
+            font-size: 14px;
+            font-weight: normal;
+            color: #003366;
+            }
+            #Terms a {
+            font-size: 12px;
+            font-weight: normal !important;
+            color: #4470C3;
+            text-decoration: underline;
+            }
+            a:hover {
+            color: #A7A8AA !important;
+            }
+            .bluehover:hover {
+            color: #003366 !important;
+            font-weight: bold !important;
+            }
+            #Greeting a:hover, #Terms a:hover, .banner-txt a:hover {
+            color: #A7A8AA !important;
+            }
+            .navigation_divider a:hover {
+            color: #4470c3 !important;
+            }
+            a img {
+            border:none;
+            }
+            a img:hover, .buttonblock:hover, .buttonstyles:hover, .buttonstyles a:hover {
+            -khtml-opacity: 0.90;
+            -moz-opacity: 0.90;
+            -ms-filter: progid: DXImageTransform.Microsoft.Alpha(opacity=90);
+            filter: alpha(opacity=90);
+            opacity: 0.90;
+            zoom: 1
+            }
+            .buttonstyles:hover, .buttonstyles a:hover, a.buttonstyles a:hover {
+            color: #A7A8AA !important;
+            }
+            .phone, a[href^="tel"] {
+            color: inherit !important; 
+            text-decoration: underline; 
+            }
+            sup, sub {
+            font-size: 0.6em !important;
+            line-height: 100% !important;
+            }
+            sup {
+            vertical-align: text-top !important;
+            line-height: 1; 
+            mso-text-raise: 4px;
+            }
+            .supSmall {
+            font-size: 0.5em !important; 
+            line-height: 200% !important;
+            vertical-align: text-top; 
+            mso-text-raise: 6px;
+            }
+            sub { 
+            vertical-align: text-bottom !important; 
+            }
+            ul li {
+            text-align:-webkit-match-parent;
+            display:list-item;
+            list-style: disc !important;
+            }
+            ol li {
+            text-align:-webkit-match-parent;
+            display:list-item;
+            }
+            ul li ul, ol li ul {
+            list-style: circle !important;
+            }
+            .nowrap {
+            white-space: nowrap; 
+            hyphens: none;
+            }
+            .transparent:hover {
+            -khtml-opacity: 0.90;
+            -moz-opacity: 0.90;
+            -ms-filter: progid: DXImageTransform.Microsoft.Alpha(opacity=90);
+            filter: alpha(opacity=90);
+            opacity: 0.90;
+            zoom: 1
+            }
+            .desktop-hidden {
+            display: none !important; 
+            }
+            .dark-img {  
+            display:none !important; 
+            }
+         </style>
+
+         <!--[if (mso 12) | (mso 14) | (mso 15) | (mso 16)]>
+         <style type="text/css">
+            sup, sub {
+            font-size: 100% !important;
+            }
+            .keep-dark, span.keep-dark {
+            color: #dddddd !important;
+            }
+         </style>
+         <![endif]-->
+
+         <!-- Break styles into groups to prevent Gmail ignore -->
+         <style type="text/css">
+            /* Browser-specific workarounds */
+            @-ms-viewport {
+            width: device-width;
+            }
+            /* Stops email clients resizing small text. */
+            *{
+            -ms-text-size-adjust: 100%; 
+            -webkit-text-size-adjust: 100%;
+            } 
+            /* Centers email on Android 4.4 */
+            div[style*="margin: 16px 0"] {
+            margin:0 !important;
+            }
+            /* Prevents Email Clients & Outlook from adding extra spacing to tables. */
+            table,td {
+            border-spacing: 0 !important; 
+            border-collapse: collapse !important; 
+            mso-table-lspace: 0pt !important; 
+            mso-table-rspace: 0pt !important;
+            }
+            /* Uses a better rendering method when resizing images in IE. */
+            img {
+            -ms-interpolation-mode:bicubic;
+            }
+            /* A work-around for iOS meddling in triggered links. */
+            *[x-apple-data-detectors] {
+            color: inherit !important; 
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+            }
+            /* A work-around for Gmail meddling in triggered links. */
+            .x-gmail-data-detectors, .x-gmail-data-detectors *, .aBn {
+            border-bottom: 0 !important; 
+            cursor: default !important;
+            }
+            /* A work-around for Samsung Mail meddling in triggered links. */
+            #MessageViewBody a {
+            color: inherit; 
+            text-decoration: none; 
+            font-size: inherit; 
+            font-family: inherit; 
+            font-weight: inherit; 
+            line-height: inherit;
+            }
+            /* Hotmail symbol fix for mobile devices */
+            .ExternalClass img[class^=Emoji] {
+            width: 10px !important;
+            height: 10px !important;
+            display: inline !important;
+            }
+            /* Prevents Gmail from displaying an download button on large, non-linked images. */
+            .a6S {
+            display: none !important; 
+            opacity: 0.01 !important;
+            }
+            /* Prevents Gmail from displaying large, open spaces when images are not loaded. */
+            td[class=em_hide], table[class=em_hide], span[class=em_hide], br[class=em_hide] {
+            display:none !important;
+            }
+            /* Prevents underlining the button text in Windows 10 */
+            .button-link {
+             text-decoration: none !important;
+            }
+            a {
+             /* color: inherit; */
+             color: #4470C3;
+             mso-color-alt: windowtext;
+             text-decoration: none;
+            }
+            span.MsoHyperlink {
+             color: inherit !important;
+             mso-style-priority: 99 !important;
+            }
+            span.MsoHyperlinkFollowed {
+             color: inherit !important;
+             mso-style-priority: 99 !important;
+            }
+            /* End Browser-specific workarounds */
+         </style>
+
+         <style type="text/css">
+            @media only screen and (max-width: 600px) {
+            .container {
+            width: 100% !important;
+            }
+            .mobile-hidden { 
+            display:none !important; 
+            }
+            .desktop-hidden { 
+            display:inline !important;
+            }
+            .responsive-td {
+            width:100% !important; 
+            display:block !important; 
+            padding:0 !important; 
+            }
+            body {
+            padding: 0px !important; 
+            font-size: 16px !important;
+            }
+            h1 { 
+            font-size: 30px !important;
+            font-weight: normal !important;
+            }
+            h2 {
+            font-size: 18px !important;
+            font-weight: bold !important;
+            }
+            h3 {
+            font-size: 16px !important;
+            font-weight: normal !important;
+            }
+            .buttonstyles {
+            font-size:16px !important;
+            line-height:16px !important;
+            padding-left:20px !important;
+            padding-right:20px !important;
+            }
+            .copy {
+            font-size:16px !important;
+            line-height: normal !important;
+            padding:0 !important;
+            -moz-hyphens: none;
+            -ms-hyphens: none;
+            -webkit-hyphens: none;
+            hyphens: none;
+            }
+            .banner-txt{
+            font-size:14px !important;
+            line-height: normal !important;
+            }
+            .module-mobile-spacer {
+            height:30px !important;
+            }
+            .mobile-spacer10 {
+            height:10px !important;
+            }
+            .mobile-spacer15 {
+            height:15px !important;
+            }
+            .mobile-spacer20 {
+            height:20px !important;
+            }
+            .mobile-spacer25 {
+            height:25px !important;
+            }
+            /* .header_logo {
+            height:24px !important; 
+            width: 140px !important;
+            margin-top:0px !important;
+            } */
+            .header_logo {
+            
+               width: 200px !important;
+             
+            height:auto !important;
+            margin-top:0px !important;
+            }   
+            .header_jvlogo {
+            height:21px !important;
+            width: auto !important;
+            margin-top:0px !important;
+            }
+            #Greeting a {
+            font-size: 12px !important;
+            font-weight: normal !important;
+            }
+            .SMInfo {
+            font-size: 12px !important; 
+            line-height: normal !important;
+            padding-top: 15px !important;
+            text-align:center !important;
+            }
+            .footer_logo {
+            padding-bottom:10px !important;
+            }
+            .navigation_stack {
+            width:100% !important; 
+            display:block !important; 
+            padding:0.5em 0 1em 0 !important;
+            }
+            .navigation_stack a {
+            font-size: 18px !important;
+            }
+            .navigation_divider {
+            width:100% !important;
+            border-style:none !important; 
+            border-width:0 !important; 
+            padding-bottom:0px !important;
+            }
+            td[class=social_icons] {
+            padding-top:15px !important; 
+            padding-bottom:20px !important;
+            }
+            .devicewidth {
+            width:100% !important; 
+            }
+            .halfwidth {
+            width: 280px !important; 
+            margin-right: auto !important;
+            margin-left: auto !important;
+            }
+            .mobilewidth {
+            width: 385px !important; 
+            margin-right: auto !important;
+            margin-left: auto !important;
+            }  
+            .font45 {
+              font-size: 45px !important;
+              line-height: 48px !important;
+             }
+             .font40 {
+              font-size: 40px !important;
+              line-height: 43px !important;
+             }
+             .font35 {
+              font-size: 35px !important;
+              line-height: 38px !important;
+             }
+             .font32 {
+              font-size: 32px !important;
+              line-height: 36px !important;
+             }
+             .font30 {
+              font-size: 30px !important;
+              line-height: 34px !important;
+             }
+             .font28 {
+              font-size: 28px !important;
+              line-height: 32px !important;
+             }
+             .font26 {
+              font-size: 26px !important;
+              line-height: 30px !important;
+             }
+             .font25 {
+              font-size: 25px !important;
+              line-height: 29px !important;
+             }
+             .font24 {
+              font-size: 24px !important;
+              line-height: 28px !important;
+             }
+             .font23 {
+              font-size: 23px !important;
+              line-height: 27px !important;
+             }
+             .font22 {
+              font-size: 22px !important;
+              line-height: 26px !important;
+             }
+             .font21 {
+              font-size: 21px !important;
+              line-height: 25px !important;
+             }
+             .font20 {
+              font-size: 20px !important;
+              line-height: 24px !important;
+             }
+             .font19 {
+              font-size: 19px !important;
+              line-height: 23px !important;
+             }
+             .font18 {
+              font-size: 18px !important;
+              line-height: 22px !important;
+             }
+             .font17 {
+              font-size: 17px !important;
+              line-height: 21px !important;
+             }
+             .font16 {
+              font-size: 16px !important;
+              line-height: 20px !important;
+             }
+             .font15 {
+              font-size: 15px !important;
+              line-height: 19px !important;
+             }
+             .font14 {
+              font-size: 14px !important;
+              line-height: 18px !important;
+             }
+             .font13 {
+              font-size: 13px !important;
+              line-height: 16px !important;
+             }
+             .font12 {
+              font-size: 12px !important;
+              line-height: 15px !important;
+             }
+             .font11 {
+              font-size: 11px !important;
+              line-height: 14px !important;
+             }
+             .font10 {
+              font-size: 10px !important;
+              line-height: 13px !important;
+             }
+             .mLeft {
+              text-align: left !important;
+             }
+             .mRight {
+              text-align: right !important;
+             }
+             .mCenter {
+              text-align: center !important;
+             }
+             .mMarginR0 {
+              margin-right: 0px !important;
+             }
+             .mMarginR5 {
+              margin-right: 5px !important;
+             }
+             .mMarginR10 {
+              margin-right: 10px !important;
+             }
+             .mMarginR15 {
+              margin-right: 15px !important;
+             }
+             .mMarginR20 {
+              margin-right: 20px !important;
+             }
+             .mMarginR30 {
+              margin-right: 30px !important;
+             }
+             .mMarginR40 {
+              margin-right: 40px !important;
+             }
+             .mMarginR50 {
+              margin-right: 50px !important;
+             }
+             .mMarginR55 {
+              margin-right: 55px !important;
+             }
+             .mMarginR60 {
+              margin-right: 60px !important;
+             }
+             .mMarginR65 {
+              margin-right: 65px !important;
+             }
+             .mMarginR70 {
+              margin-right: 70px !important;
+             }
+             .mMarginR75 {
+              margin-right: 75px !important;
+             }
+             .mMarginR80 {
+              margin-right: 80px !important;
+             }
+             .mMarginL0 {
+              margin-left: 0px !important;
+             }
+             .mMarginL5 {
+              margin-left: 5px !important;
+             }
+             .mMarginL10 {
+              margin-left: 10px !important;
+             }
+             .mMarginL15 {
+              margin-left: 15px !important;
+             }
+             .mMarginL20 {
+              margin-left: 20px !important;
+             }
+             .mMarginL30 {
+              margin-left: 30px !important;
+             }
+             .mMarginL40 {
+              margin-left: 40px !important;
+             }
+             .mMarginL50 {
+              margin-left: 50px !important;
+             }
+             .mMarginL55 {
+              margin-left: 55px !important;
+             }
+             .mMarginL60 {
+              margin-left: 60px !important;
+             }
+             .mMarginL65 {
+              margin-left: 65px !important;
+             }
+             .mMarginL70 {
+              margin-left: 70px !important;
+             }
+             .mMarginL75 {
+              margin-left: 75px !important;
+             }
+             .mMarginL80 {
+              margin-left: 80px !important;
+             }
+             .mMarginLR0 {
+              margin-right: 0px !important;
+              margin-left: 0px !important;
+             }
+             .mMarginLRauto {
+              margin-right: auto !important;
+              margin-left: auto !important;
+             }
+             .mPad0 {
+              padding: 0px !important;
+             }
+             .mPad10 {
+              padding: 10px !important;
+             }
+             .mPad15 {
+              padding: 15px !important;
+             }
+             .mPad20 {
+              padding: 20px !important;
+              }
+             .mPad25 {
+              padding: 25px !important;
+              }
+              .mPad30 {
+              padding: 30px !important;
+              }
+             .mPadR0 {
+              padding-right: 0px !important;
+             }
+             .mPadR5 {
+              padding-right: 5px !important;
+             }
+             .mPadR10 {
+              padding-right: 10px !important;
+             }
+             .mPadR15 {
+              padding-right: 15px !important;
+             }
+             .mPadR20 {
+              padding-right: 20px !important;
+             }
+             .mPadR25 {
+              padding-right: 25px !important;
+             }
+             .mPadR30 {
+              padding-right: 30px !important;
+             }
+             .mPadR40 {
+              padding-right: 40px !important;
+             }
+             .mPadR50 {
+              padding-right: 50px !important;
+             }
+             .mPadL0 {
+              padding-left: 0px !important;
+             }
+             .mPadL5 {
+              padding-left: 5px !important;
+             }
+             .mPadL10 {
+              padding-left: 10px !important;
+             }
+             .mPadL15 {
+              padding-left: 15px !important;
+             }
+             .mPadL20 {
+              padding-left: 20px !important;
+             }
+             .mPadL25 {
+              padding-left: 25px !important;
+             }
+             .mPadL30 {
+              padding-left: 30px !important;
+             }
+             .mPadL50 {
+              padding-left: 50px !important;
+             }
+             .mPadL80 {
+              padding-left: 80px !important;
+             }
+             .mPadL100 {
+              padding-left: 100px !important;
+             }
+             .mPadLR5 {
+              padding-right: 5px !important;
+              padding-left: 5px !important;
+             }
+             .mPadLR10 {
+              padding-right: 10px !important;
+              padding-left: 10px !important;
+             }
+             .mPadLR15 {
+              padding-right: 15px !important;
+              padding-left: 15px !important;
+             }
+             .mPadLR20 {
+              padding-right: 20px !important;
+              padding-left: 20px !important;
+             }
+             .mPadLR25 {
+              padding-right: 25px !important;
+              padding-left: 25px !important;
+             }
+             .mPadLR30 {
+              padding-right: 30px !important;
+              padding-left: 30px !important;
+             }
+             .mPadLR35 {
+              padding-right: 35px !important;
+              padding-left: 35px !important;
+             }
+             .mPadLR40 {
+              padding-right: 40px !important;
+              padding-left: 40px !important;
+             }
+             .mPadLR45 {
+              padding-right: 45px !important;
+              padding-left: 45px !important;
+             }
+             .mPadLR50 {
+              padding-right: 50px !important;
+              padding-left: 50px !important;
+             }
+             .mPadLR60 {
+              padding-right: 60px !important;
+              padding-left: 60px !important;
+             }
+              .mPadLR70 {
+              padding-right: 70px !important;
+              padding-left: 70px !important;
+             }
+              .mPadLR80 {
+              padding-right: 80px !important;
+              padding-left: 80px !important;
+             }
+              .mPadLR90 {
+              padding-right: 90px !important;
+              padding-left: 90px !important;
+             }
+              .mPadLR100 {
+              padding-right: 100px !important;
+              padding-left: 100px !important;
+             }
+             .mPadT5 {
+              padding-top: 5px !important;
+             }
+             .mPadT10 {
+              padding-top: 10px !important;
+             }
+             .mPadT15 {
+              padding-top: 15px !important;
+             }
+             .mPadT20 {
+              padding-top: 20px !important;
+             }
+             .mPadT21 {
+              padding-top: 21px !important;
+             }
+             .mPadT25 {
+              padding-top: 25px !important;
+             }
+             .mPadT30 {
+              padding-top: 30px !important;
+             }
+             .mPadT35 {
+              padding-top: 35px !important;
+             }
+             .mPadB5 {
+              padding-bottom: 5px !important;
+             }
+             .mPadB10 {
+              padding-bottom: 10px !important;
+             }
+             .mPadB15 {
+              padding-bottom: 15px !important;
+             }
+             .mPadB20 {
+              padding-bottom: 20px !important;
+             }
+             .mPadB25 {
+              padding-bottom: 25px !important;
+             }
+             .mPadB30 {
+              padding-bottom: 30px !important;
+             }
+             .mPadB35 {
+              padding-bottom: 35px !important;
+             }
+             .mHeight0 {
+              height: 0px !important;
+             }
+             .mHeight5 {
+              height: 5px !important;
+              line-height: 5px !important;
+             }
+             .mHeight10 {
+              height: 10px !important;
+              line-height: 10px !important;
+             }
+             .mHeight20 {
+              height: 20px !important;
+              line-height: 20px !important;
+             }
+             .mHeight30 {
+              height: 30px !important;
+              line-height: 30px !important;
+             }
+             .mHeight40 {
+              height: 40px !important;
+              line-height: 40px !important;
+             }
+             .mHeight50 {
+              height: 50px !important;
+              line-height: 50px !important;
+             }
+             .mHeight60 {
+              height: 60px !important;
+              line-height: 60px !important;
+             }
+             .mHeight70 {
+              height: 70px !important;
+              line-height: 70px !important;
+             }
+             .mHeight80 {
+              height: 80px !important;
+              line-height: 80px !important;
+             }
+             .mHeight90 {
+              height: 90px !important;
+              line-height: 90px !important;
+             }
+             .mHeight100 {
+              height: 100px !important;
+              line-height: 100px !important;
+             }
+             .mHeight120 {
+              height: 120px !important;
+              line-height: 120px !important;
+             }
+             .mHeight150 {
+              height: 150px !important;
+              line-height: 150px !important;
+             }
+             .mHeightAuto {
+              height: auto !important;
+             }
+             .mWidth0 {
+              width: 0px !important;
+             }
+             .mWidth5 {
+              width: 5px !important;
+             }
+             .mWidth10 {
+              width: 10px !important;
+             }
+             .mWidth12 {
+              width: 12px !important;
+             }
+             .mWidth13 {
+              width: 13px !important;
+             }
+             .mWidth15 {
+              width: 15px !important;
+             }
+             .mWidth20 {
+              width: 20px !important;
+             }
+             .mWidth25 {
+              width: 25px !important;
+             }
+             .mWidth30 {
+              width: 30px !important;
+             }
+             .mWidth35 {
+              width: 35px !important;
+             }
+             .mWidth40 {
+              width: 40px !important;
+             }
+             .mWidth45 {
+              width: 45px !important;
+             }
+             .mWidth50 {
+              width: 50px !important;
+             }
+             .mWidth250 {
+              width: 250px !important;
+             }
+             .mWidth280 {
+              width: 280px !important;
+             }
+             .mWidth25p {
+              width: 25% !important;
+             }
+             .mWidth30p {
+              width: 30% !important;
+             }
+             .mWidth35p {
+              width: 35% !important;
+             }
+             .mWidth40p {
+              width: 40% !important;
+             }
+             .mWidth45p {
+              width: 45% !important;
+             }
+             .mWidth50p {
+              width: 50% !important;
+             }
+             .mWidth55p {
+              width: 55% !important;
+             }
+             .mWidth60p {
+              width: 60% !important;
+             }
+             .mWidth65p {
+              width: 65% !important;
+             }
+             .mWidth70p {
+              width: 70% !important;
+             }
+             .mWidth75p {
+              width: 75% !important;
+             }
+             .mWidth80p {
+              width: 80% !important;
+             }
+             .mWidth85p {
+              width: 85% !important;
+             }
+             .mWidth90p {
+              width: 90% !important;
+             }
+             .mWidth95p {
+              width: 95% !important;
+             }
+             .mWidth100p {
+              width: 100% !important;
+             }
+             .mWidth110p {
+              width: 110% !important;
+             }
+             .mWidth120p {
+              width: 120% !important;
+             }
+             .mWidth125p {
+              width: 125% !important;
+             }
+             .mWidth150p {
+              width: 150% !important;
+             }
+             .mWidth175p {
+              width: 175% !important;
+             }
+             .mWidth200p {
+              width: 200% !important;
+             }
+             .mBtn230 {
+              width: 230px !important;
+              height: auto !important;
+             }
+            .mBtn250 {
+              width: 250px !important;
+              height: 30px !important;
+              font-size: 20px !important;
+              line-height: 30px !important;
+             }
+             .mBtn280 {
+              width: 280px !important;
+              height: auto !important;
+             }
+            td[class=poll_option] {
+            line-height: normal !important;
+            padding: 10px 20px 10px 0;
+            width: 20% !imporatant;
+            }
+            img[class=social_icons] {
+            height:30px !important; 
+            width: 30px !important;
+            }
+            .multi_purpose_txt_width {
+            /* line-height: normal !important; */
+            /* margin: auto !important; */
+            margin-right: auto !important;
+            margin-left: auto !important;
+            width: 256px !important;
+            /* text-align: left !important; */
+            }
+            .multi_purpose_alt_title {
+            font-weight:normal !important;
+            font-size:14px !important;
+            }
+            .multi_purpose_alt_price {
+            font-size:18px !important;
+            font-weight:bold !important;
+            line-height: normal !important;
+            }
+            .multi_purpose_cta_width {
+            /* font-size:14px !important; */
+            /* line-height: normal !important; */
+            /* margin: auto !important; */
+            margin-right: auto !important;
+            margin-left: auto !important;
+            width: 256px !important;
+            /* text-align: left !important; */
+            }
+            .icon_list_sxs_txt_width {
+            font-size:14px !important;
+            line-height: normal !important;
+            width: auto !important;
+            text-align: left !important;
+            }
+            .icon_list_sxs_txt {
+            font-size:14px !important;
+            line-height: normal !important;
+            }
+            .icon_list_txt_width {
+            font-size:14px !important;
+            line-height: normal !important;
+            margin: auto !important;
+            width: 175px !important;
+            text-align: center !important;
+            }
+            .itinerary {
+            line-height: normal !important; 
+            text-align: center !important;
+            font-size:18px !important;
+            width: auto !important;
+            }
+            .flight_info {
+            line-height: normal !important; 
+            text-align: center !important;
+            font-size:10px !important;
+            width: auto !important;
+            }
+            /* Prevents Gmail App from increasing the font sizes on some mobile devices */   
+            *[class="gmail-fix"] {
+            width: 100% !important;
+            min-width: 320px !important;
+            height: 1px !important;
+            }
+            .gmail-fix {
+            width: 100% !important;
+            min-width: 320px !important;
+            height: 1px !important;
+            }
+         }
+         </style>
+         <!-- END MOBILE GLOBAL STYLES -->
+
+         <!--[if mso]>
+         <style type="text/css">
+            /* Begin Outlook Font Fix */
+            body, div, table, td {
+            font-family: Arial, Helvetica, sans-serif ;
+            font-size:12px;
+            color:#7C828A;
+            line-height:14px;
+            }
+            /* End Outlook Font Fix */
+         </style>
+         <![endif]-->
+
+         <!--[if gte mso 9]>
+         <style>
+            li {text-align:-webkit-match-parent; display:list-item;text-indent: -1em;}
+         </style>
+         <![endif]-->
+
+         <!-- DARK MODE CSS -->
+         
+         <!-- END DARK MODE CSS -->
+
+        <!-- CONDITIONAL TEXT COLOR CODE FOR OUTLOOK -->
+        <!--[if gte mso 16]> 
+           <style> 
+            .keep-white, .keep-light { 
+             mso-style-textfill-type:gradient; 
+             mso-style-textfill-fill-gradientfill-stoplist:"0 \#FFFFFF 0 100000\,100000 \#FFFFFF 0 100000"; 
+             color:#000000 !important; 
+             } 
+             .keep-black, .keep-dark {
+              mso-style-textfill-type:gradient;
+              mso-style-textfill-fill-gradientfill-stoplist:"0 \#000000 1 100000\,99000 \#000000 1 100000";
+              color: #ffffff !important;
+              }
+           </style> 
+        <![endif]-->
+        <!-- END CONDITIONAL CODE FOR OUTLOOK -->
+
+<!--Dark Mode hack to keep white text white in Gmail. Uses color blends ala Remi Parmentier: https://www.hteumeuleu.com/2021/fixing-gmail-dark-mode-css-blend-modes/-->
+<style>
+u + #body .gmail-screen { background:#000; mix-blend-mode:screen; }
+u + #body .gmail-difference { background:#000; mix-blend-mode:difference; }
+  
+/* Keep dark text dark */
+u + #body .gmail-multiply { background:#000; mix-blend-mode:multiply; }
+u + #body .gmail-darken { background:#000; mix-blend-mode:darken; }
+</style>
+
+      </div>
+      <!-- END CSS CONTENT BLOCK -->
+    </head>
+    <body id="body" class="body darkmode" xml:lang="en" bgcolor="#fffffe" text="#003366" style="background-color: #fffffe; color: #003366; padding: 0px; -webkit-text-size-adjust:none; font-size: 16px; font-family: Arial,Helvetica,sans-serif;"><style type="text/css">
+div.preheader 
+{ display: none !important; } 
+</style>
+<div class="preheader" style="font-size: 1px; display: none !important;">Plus, earn double miles and more</div>
+      <!-- Outlook iOS app-specific width fix -->
+      <style type="text/css">
+        @media only screen and (max-width: 600px) {
+          [class~="x_hideoutlookweb"] {
+            display:none !important;
+          }
+        }
+        @media screen and (max-width:480px) {
+          table.oa\0 {
+            width: 300px !important;
+          }
+        }
+        @media (display-mode: standalone) {
+          [class~=""x_oa""]{
+            display: block !important;
+            max-width: 300px !important;
+            min-width: 300px !important;
+            width: 300px !important;
+          }
+          [class~=""x_hideoutlookweb""] {
+            display:none !important;
+          }
+        }
+        .oa\0 {
+          display: block !important;
+          max-width: 300px !important;
+          min-width: 300px !important;
+          width: 300px !important;
+        }
+        .outlookhide\0 {
+          display:none !important;
+        }
+        @supports (-webkit-overflow-scrolling:touch) and (color:#ffff) {
+          .oa {
+          display: block !important;
+          max-width: 300px !important;
+          min-width: 300px !important;
+          width: 300px !important;
+          }
+        }
+        [class^="apple-mail"] .oa {
+          display: block !important;
+          max-width: 300px !important;
+          min-width: 300px !important;
+          width: 300px !important;
+        }
+        @supports (-webkit-overflow-scrolling:touch) and (aspect-ratio: 1 / 1) {
+          .oa {
+           display: block !important;
+          max-width: 300px !important;
+          min-width: 300px !important;
+          width: 300px !important;
+          }
+        }
+      </style>
+      <!-- END Outlook iOS app-specific width fix -->
+      <div style="font-size:0px; line-height:1px;">
+        <img src="https://click.o.delta.com/open.aspx?QUNKS3LIZ3CUFCHECFYRFCYLNM.10196&d=10196&bmt=0" width="1" height="1" alt="">
+        
+      </div>
+      <div role="article" aria-roledescription="email" aria-label="Delta Air Lines email" lang="en" dir="ltr" style="font-size:medium; font-size:max(16px, 1rem)">
+        <!-- BEGIN OUTER TABLE WITH 100% WIDTH -->
+        <table class="darkmode" width="100%" border="0" cellpadding="0" cellspacing="0" align="center" role="presentation">
+          <tr>
+            <td class="darkmode" width="100%" align="center" style="background-color:#fffffe;" bgcolor="#fffffe">
+              <!-- BEGIN CONTAINER TABLE FOR EMAIL BODY -->
+              <table width="600" class="container darkmode" align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; padding: 0;" role="presentation">
+                <!-- BEGIN FIX TO PREVENT GMAIL APP FROM INCREASING THE FONT SIZES ON SOME MOBILE DEVICES -->  
+                <tr>
+                  <td>
+                    <table class="gmail-fix" cellpadding="0" cellspacing="0" border="0" align="center" width="600" role="presentation">
+                      <tr>
+                        <td class="gmail-fix" style="line-height: 1px; mso-line-height-rule: exactly; min-width: 600px;">
+                          <img alt=" " aria-hidden="true" class="gmail-fix" src="http://image.o.delta.com/lib/fe5815707c6201787313/m/10/3f473969-95d8-43bc-8d81-7bdb8c2d4dd8.png" width="600" height="1" style="display: block; max-height: 1px; min-height: 1px; width: 600px;"/>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+                <!-- END FIX TO PREVENT GMAIL APP FROM INCREASING THE FONT SIZES ON SOME MOBILE DEVICES -->
+                <tr>
+                  <td align="center" valign="top">
+                    <!-- BEGIN EMAIL BODY TABLE -->
+                    <table class="darkmode" cellspacing="0" cellpadding="0" style="width:100%" role="presentation">
+                      <tbody>
+                        <!--====== BEGIN HEADER REGION ======-->
+                        <tr>
+                          <td align="center" valign="middle" style="padding-top: 10px;">
+                            <!-- BEGIN ECREDIT & VAP -->
+                            <table class="darkmode page-hidden" role="presentation" width="100%" cellspacing="0" cellpadding="0" style="min-width: 100%;">
+  <tr>
+    <td style="padding: 15px 20px 20px; font-size:12px;">
+      
+      <table align="center" width="100%" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td class="mCenter" style="text-align:right; font-size:12px;" valign="top">
+            
+            <a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjFhZmY2YzQ3LWM0NzAtNDhkNy1iYzQ0LWE3NjcwMDU3YTRmMiIsImRla1ZlcnNpb24iOjEsIml2Ijoic0dhdUkvSFhiblU3ejNwaFlMdmk3dz09IiwiY2lwaGVyVGV4dCI6IitNa3RZdlR2ZXBaVmE5WGlyTS80bHROZ2Y3Y0pENExheEZYdzM0YWN2Yzh6bVpwWXJlQWZCS3BHM1ZuaEdjT3E0TkFpWTlTdjBYTjNpUlJmaVRXbWV6MkFlb01Ub2l5d1pxNGo4ZGR1ZFR2UGVtRmd1K0x2IiwiYXV0aFRhZyI6ImMzZUpGRitKTmFaN1BZQjZneE9pTEE9PSJ9"  target="_blank" style="font-family: Arial,Helvetica,sans-serif; font-size:12px; font-weight:normal; text-decoration:underline; color:#666666;">View as a web page</a>
+            
+          </td>
+        </tr>
+      </table>
+      
+    </td>
+  </tr>
+</table>
+                            <!-- END ECREDIT & VAP -->
+                          </td>
+                        </tr>
+                        <!-- BEGIN LOGO & CUSTOMER INFO -->
+                        <tr>
+                          <td id="Header" class="darkmode" width="100%" align="center" valign="middle" style="background-color: #F5F7FA; padding: 0px;">
+                            
+
+<table class="darkmode" style="background-color:#F5F7FA;" role="presentation" width="100%" cellspacing="0" cellpadding="0" bgcolor="#F5F7FA">
+  <tr>
+    <td class="darkmode" style="padding: 20px;">
+      <table width="100%" cellspacing="0" cellpadding="0" role="presentation" class="darkmode">
+        <tr>
+          <th class="responsive-td mCenter" style="width: 43%; padding-right: 3px; text-align: left;" valign="middle">
+            <a target="_blank" style="text-decoration:none;" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijc4ZmE1OThlLTkxOGEtNDRjMy1hYjlkLWU3MzhjNmI5OTVmOCIsImRla1ZlcnNpb24iOjEsIml2IjoiQlhPNktWSXhtRktSU0F6NXVvZUR3QT09IiwiY2lwaGVyVGV4dCI6IlpnTnZpU3grb2hqWjVMSFNkTXlQZXRSaThsVDhHZlpRUk1ETm9OV0hHam1vTkw4OW5DM2EzVHZVdlRuMVJhYmtwa3J5MzVsbWszZVp2UG1WaWQ3UWVoemIvVUIxeXlZeE5lZGJCWE82S1ZJeG1GS1JTQXo1dW9lRHdBPT0iLCJhdXRoVGFnIjoibFluZTBIb2MyLzFBZGNzbU1UWG5Xdz09In0%3D" title="DELTA AIR LINES"   data-linkto="https://"><img data-assetid="83136" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/logo_default_Delta_dm.png" alt="Delta Air Lines" style="display: block; height: 38px; width: 225px; margin: 12px auto 0px auto; padding: 0px; border: 0px;" class="header_logo" width="225" height="38"></a>
+          </th>
+          <th class="responsive-td" style="width: 57%; padding-left: 3px; font-family: Arial,Helvetica,sans-serif; text-align:right; color: #0B1F66; font-size:14px; font-weight:normal;" valign="middle"><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!---- 91557_TMPL_SRX_Customer_Info_shared ----> 
+
+
+<table class="darkmode" id="Greeting" width="100%" cellspacing="0" cellpadding="0" border="0" align="center" role="presentation">
+    
+  <tr>
+    <td class="SMInfo" style="font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:1.35em; color:#003366; text-align:right;">
+      <a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjI5NzQ0YjQ5LWQ1OTgtNDljNS1hNjcyLTIxNTk4YjQzMTk4NiIsImRla1ZlcnNpb24iOjEsIml2IjoicTBUK0xHSHlrbEF5Y1Q3Nmw4OWhlZz09IiwiY2lwaGVyVGV4dCI6IkFBalYwU041Q3hyaTdUdTZESmVlV1gwTjR1VTRyNURML2JwNThRVjcrcE45ZWxOMmlTeFhXeFEzbys4RkZmYml1a056YWNDUk10N0htaVNYM0RjcXY0MmRCVFdFNEpaWjRyZ2dxMFQrTEdIeWtsQXljVDc2bDg5aGVnPT0iLCJhdXRoVGFnIjoibDl3M0tyK05uUVUxaE9DV1dlSzRJQT09In0%3D"  target="_blank" style="font-weight:normal; color:#003366; text-decoration:underline;">
+        #2203621590
+      </a>
+      <span class="mobile-hidden">
+        <br>
+      </span>
+      
+      <span class="desktop-hidden" style="display:none;">
+        &nbsp;|&nbsp;
+      </span>
+      <a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNhZTY3MTNlLWVkMDgtNDNjNS04ZGMwLTA3OGNmYjQ2NDBiNiIsImRla1ZlcnNpb24iOjEsIml2IjoiUzlwbWNsemtqSVhXNE1jeWRBOS9IUT09IiwiY2lwaGVyVGV4dCI6IjlPRVJSaytmQlBHTlJSbWRMS1cvcGI1d0dBZS9zbmMwSG1iMWNBek5OT3BJTjVqZ25adXpjV25Ccms5SGJPNFI2UURyNjk0Y0VFay9pTFB0NjFZZXJBemdXa2phakhXRDZvclFTOXBtY2x6a2pJWFc0TWN5ZEE5L0hRPT0iLCJhdXRoVGFnIjoiN2V0V0hxd000RnBJMm94MWcrcUswQT09In0%3D"  target="_blank" style="font-weight:normal; text-decoration:none; color:#003366; ">
+        SkyMiles<sup>&reg;</sup> Member
+      </a>
+      
+      <span class="mobile-hidden">
+        <br>
+      </span>
+      
+      <span class="desktop-hidden" style="display:none;">
+        &nbsp;|&nbsp;
+      </span>
+      <a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImYzODUzMDNhLTQ0YTYtNDNjNS04NzY0LTAyNDJjZGVhZGU2MSIsImRla1ZlcnNpb24iOjEsIml2IjoiRko3dXlaU2MvRkorQmVWRGZJaUcwdz09IiwiY2lwaGVyVGV4dCI6IjgrbHpzKzZwZ1BmMWdvWHhORk5WWjVVbG8wZEMxUS94bElsemM4aVZ5QmFESVlTQmRONUhOb2l1QkRHZEtWVjc1MmxCT1BWQnlXVFhSaHptZ0VuTloyNE5rT3hhVnFKODAvUjZGSjd1eVpTYy9GSitCZVZEZklpRzB3PT0iLCJhdXRoVGFnIjoiNW9CSnpXZHVEWkRzV2xhaWZOUDBlZz09In0%3D"  target="_blank" style="text-decoration:none; font-weight:normal; color:#003366;">
+        26,378 Miles
+      </a>
+      
+    </td>
+  </tr>
+
+</table></td></tr></table>
+          </th>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+                            
+                          </td>
+                        </tr>
+                        <!--====== END HEADER REGION ======-->
+                        <!--====== BEGIN MAIN BODY REGION ======-->
+                        <tr>
+                          <td id="Body" width="100%" valign="top">
+                            <!-- DO NOT REMOVE OR CHANGE DATA-KEY! -->
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><img data-assetid="139961" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Hero.png" alt="People riding bikes in Europe enjoying extra miles for summer travel. " width="600" style="display: block; padding: 0px; text-align: center; height: auto; width: 100%; border: 0px;"></td></tr></table></td></tr></table>
+                            
+                            <!-- END DO NOT REMOVE OR CHANGE DATA-KEY -->
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 30px 0px 0px; " class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><img data-assetid="139957" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_HeaderEurope.png" alt="Your Greatest Journey To Europe Starts Here" height="48" width="373" style="display: block; padding: 0px; text-align: center; height: 48px; width: 373px;"></td></tr></table></td></tr>
+</table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 30px 40px; " class="stylingblock-content-wrapper camarker-inner"><div style="text-align: center; color:#003366; font-size:16px; line-height: 120%; font-family:arial,helvetica,sans-serif;">
+	<span style="color:#000000;">As a SkyMiles<sup>&reg;</sup> Member, you deserve award-winning care and the best deals. That&rsquo;s why when you fly to Europe, you can <b>unlock&nbsp;20%</b> off your European hotel or vacation rental booked through Delta Stays and earn double&nbsp;miles.<br>
+	<br>
+	Explore even more exclusive offers below to make the most of your summer&nbsp;trip.</span></div></td></tr></table>
+                            
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImZmMDQxZDhiLTg0ZWMtNDkxZC1iYjY1LWJjMTQxNzgzY2QxNiIsImRla1ZlcnNpb24iOjEsIml2IjoiYWNrWGVlT1JPcUJQd0hINC9mZ0N2QT09IiwiY2lwaGVyVGV4dCI6IjEycDI2OCtHTlNuUldrZmxSWVpxMm8reWtPRm1sNnYyMXI5Y1Fpd1FDMGxvdlIvS1dPcE1rWm9BTkRYdTlJQ2dGOHNKWjIrNmZ6QldtMFVVcUJ5dEZQT29kcnRUZ2I5cHlSZDU0NUU2b0UvQWNmajkrQUs4IiwiYXV0aFRhZyI6Ik1GYWJSUlNvSEswVTg2aDJ1MU9Cdnc9PSJ9" title="BOOK_A_STAY_CTA"   data-linkto="https://">
+<img data-assetid="139958" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Red_CTA.png" alt="Book A Stay CTA Button" height="50" width="172" style="display: block; padding: 0px; text-align: center; height: 50px; width: 172px;"></a></td></tr></table></td></tr>
+</table>
+                            
+                            <!-- DO NOT REMOVE OR CHANGE DATA-KEYS! -->
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center"><img data-assetid="139960" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Header2_Image.jpg" alt="Deals For Every Journey" height="117" width="600" style="display: block; padding: 0px; text-align: center; height: 117px; width: 600px;"></td></tr></table></td></tr></table>
+                            
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: #F5F5F5; min-width: 100%; border-top: 0px; border-right: 30px solid transparent; border-bottom: 0px; border-left: 30px solid transparent; " class="stylingblock-content-wrapper"><tr><td style="padding: 35px 30px 10px; " class="stylingblock-content-wrapper camarker-inner"><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td valign="top" class="responsive-td" style="width: 100%;"><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; border: 4px solid transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px 0px 15px; " class="stylingblock-content-wrapper camarker-inner">
+<table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center">
+<img data-assetid="139956" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Cruises_Icon.png" alt="Delta Cruises Icon" height="39" width="58" style="display: block; text-align: center; padding: 0px; height: 39px; width: 58px;" tyle="display: block; padding: 0px; text-align: center; height: 212px; width: 528px; font-size: 20px; color: #FFFFFE; border: 0px;"></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px; " class="stylingblock-content-wrapper camarker-inner"><div class="copy">
+ <p class="mWidthLR20" style="margin: 0px; padding: 10px 10px 10px 10px; color: rgb(255, 255, 254); font-size: 24px; line-height: 10%; text-align: center; text-transform: uppercase;">
+  <span style="color:#000000;"><span style="font-family: 'Arial Black', Gadget, 'Arial Bold', sans-serif;"><b>Cruise Into Adventure</b></span></span></p></div><div class="copy">
+ <p class="mPadLR0" style="margin: 0px; padding: 10px 25px 0px 25px; color: rgb(255, 255, 254); font-size: 15px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+  <span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Earn bonus miles on select European Cruises.</span></span><br>
+  &nbsp;</p><div class="copy">
+  <p class="mWidthLR20" style="margin: 0px; padding: 0px 25px 25px 25px; color: rgb(255, 255, 254); font-size: 18px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+   <b><span style="font-family: 'Lato', 'Trebuchet MS', 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Tahoma, sans-serif;"><a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijc4ZThlMmM4LTE4OWEtNGVmMS1iZDM2LWNiMDI2MzQyZjA2MCIsImRla1ZlcnNpb24iOjEsIml2IjoiZ0w0SzEveDMrMmZvS0hJaGowUUYxdz09IiwiY2lwaGVyVGV4dCI6InBCRkVaWUJ3eWZwaldYMUljMk1LR3c5VVZqMWdEUWgwZUNoaTlFU3Q5S2h0NURkU2JSOUpxZnF4N1cvY01oUzlPQmtzOUp5MkZUMFlTRC9aYStwcUpWdnRzMFVSdDR5QXZnclgvSGY3Witnb2NpR1BSQVhYIiwiYXV0aFRhZyI6IlBSaElQOWxyNm1vbFcrMnpSUkczakE9PSJ9" style="text-decoration:none;" title=""><span style="color:#c01933;">Book Cruises&nbsp;&rsaquo;</span></a></span></b><br>
+   <i><span style="font-size:13px;"><span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Terms apply.</span></span></span></i></p></div></div></td></tr></table></td></tr></table></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; border-top: 0px; border-right: 30px solid transparent; border-bottom: 0px; border-left: 30px solid transparent; " class="stylingblock-content-wrapper"><tr><td style="padding: 35px 30px 10px; " class="stylingblock-content-wrapper camarker-inner"><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td valign="top" class="responsive-td" style="width: 100%;">
+<table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; border: 4px solid transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px 0px 15px; " class="stylingblock-content-wrapper camarker-inner"><table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center">
+<img data-assetid="139955" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Cars_Icon.png" alt="Delta Cars Icon, Car" height="45" width="58" style="display: block; text-align: center; padding: 0px; height: 45px; width: 58px;" tyle="display: block; padding: 0px; text-align: center; height: 212px; width: 528px; font-size: 20px; color: #FFFFFE; border: 0px;"></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px; " class="stylingblock-content-wrapper camarker-inner"><div class="copy">
+ <p class="mWidthLR20" style="margin: 0px; padding: 10px 10px 10px 10px; color: rgb(255, 255, 254); font-size: 24px; line-height: 10%; text-align: center; text-transform: uppercase;">
+  <span style="color:#000000;"><span style="font-family: 'Arial Black', Gadget, 'Arial Bold', sans-serif;"><b>Ride in Style</b></span></span></p></div><div class="copy">
+ <p class="mPadLR0" style="margin: 0px; padding: 10px 25px 0px 25px; color: rgb(255, 255, 254); font-size: 15px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+  <span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Enjoy up to 15% off car rentals plus extra miles with Hertz through Delta Cars after you book your European travel.</span></span><br>
+  &nbsp;</p><div class="copy">
+  <p class="mWidthLR20" style="margin: 0px; padding: 0px 25px 25px 25px; color: rgb(255, 255, 254); font-size: 18px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+   <b><span style="font-family: 'Lato', 'Trebuchet MS', 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Tahoma, sans-serif;"><a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImJmZGQxODE2LWNkMTgtNDIzZi1hZGYyLTA0YjdlZTcyMmE4NyIsImRla1ZlcnNpb24iOjEsIml2IjoiNk9UOFBabG1hbW5ETGtCdVBFbDZkQT09IiwiY2lwaGVyVGV4dCI6IlVrT0RwbHpRWUZmVFdzM0dXbTBsWFRoQTNzS2xBazdtdWVqWXlLSExCc09XSmUrV25uVEhyV0h3Z0RTdDRobzF5N3ExZkNyNVAvQm0xdzNRWHlWVzE4T2wvZVQwd2YzbzVQdzltV1pxYWNNdVFHNDhTWHAwIiwiYXV0aFRhZyI6IjhHYlhEZEJmSlZiWHc2WDk1UFRCL1E9PSJ9" style="text-decoration:none;" title=""><span style="color:#c01933;">Book Cars&nbsp;&rsaquo;</span></a></span></b><br>
+   <i><span style="font-size:13px;"><span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Terms apply.</span></span></span></i></p></div></div></td></tr></table></td></tr></table></td></tr></table></td></tr></table>
+                            
+                            <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: #F5F5F5; min-width: 100%; border-top: 0px; border-right: 30px solid transparent; border-bottom: 0px; border-left: 30px solid transparent; " class="stylingblock-content-wrapper"><tr><td style="padding: 35px 30px 20px; " class="stylingblock-content-wrapper camarker-inner"><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td><table cellspacing="0" cellpadding="0" role="presentation" style="width: 100%;"><tr><td valign="top" class="responsive-td" style="width: 100%;"><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; border: 4px solid transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px 0px 15px; " class="stylingblock-content-wrapper camarker-inner">
+<table width="100%" cellspacing="0" cellpadding="0" role="presentation"><tr><td align="center">
+<img data-assetid="139959" src="https://image.o.delta.com/lib/fe3711727164047e771173/m/1/AA902186_Vacations_icon.png" alt="Delta Vacations Icon Two Palm Trees" height="61" width="58" style="display: block; text-align: center; padding: 0px; height: 61px; width: 58px;" tyle="display: block; padding: 0px; text-align: center; height: 212px; width: 528px; font-size: 20px; color: #FFFFFE; border: 0px;"></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: transparent; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px; " class="stylingblock-content-wrapper camarker-inner"><div class="copy">
+	<p class="mWidthLR20" style="margin: 0px; padding: 10px 10px 10px 10px; color: rgb(255, 255, 254); font-size: 24px; line-height: 10%; text-align: center; text-transform: uppercase;">
+		<span style="color:#000000;"><span style="font-family: 'Arial Black', Gadget, 'Arial Bold', sans-serif;"><b>VACATION AND SAVE</b></span></span></p></div><div class="copy">
+	<p class="mPadLR0" style="margin: 0px; padding: 10px 25px 0px 25px; color: rgb(255, 255, 254); font-size: 15px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+		<span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Easily book your flight and hotel package to Europe in one spot with Delta Vacations<sup>&reg;</sup> and save up to $250.</span></span><br>
+		&nbsp;</p><div class="copy">
+		<p class="mWidthLR20" style="margin: 0px; padding: 0px 25px 25px 25px; color: rgb(255, 255, 254); font-size: 18px; line-height: 130%; font-family: Arial, Helvetica, sans-serif; text-align: center;">
+			<b><span style="font-family: 'Lato', 'Trebuchet MS', 'Lucida Grande', 'Lucida Sans Unicode', 'Lucida Sans', Tahoma, sans-serif;"><a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjU0MjY5YWVjLTRmOTQtNGRlMC1hNzFmLWIzZjgyNGM1NDVhZiIsImRla1ZlcnNpb24iOjEsIml2IjoiZ3JaUkIwN2xXaUkyUTUvWUIrWXZvZz09IiwiY2lwaGVyVGV4dCI6IjhJem5mWmI3RW1kNGg4ZDVMWkRZbyt4WU1hZjMrRW1ha3ZkaFVyYkJwV2dBY2ZEOEJ1WXdqbGtIVzF6OXd6TzVjVEJhUVdDNUNCbU1mWVBZTXVpc2FBVW8ybDJvZFFPQ3RsRUhUdVZhSWpaRG45Z0g1aStpIiwiYXV0aFRhZyI6IkdZeDlnOWd5Nkt4b0JTamFYYWgxQXc9PSJ9" style="text-decoration:none;" title=""><span style="color:#c01933;">Book A Package&nbsp;&rsaquo;</span></a></span></b><br>
+			<i><span style="font-size:13px;"><span style="color:#000000;"><span style="font-family: Arial, Helvetica, sans-serif;">Terms apply.</span></span></span></i></p></div></div></td></tr></table></td></tr></table></td></tr></table></td></tr></table>
+                            
+                            <!-- END DO NOT REMOVE OR CHANGE DATA-KEYS -->
+                          
+                        </td ></tr>
+                        <!---- BEGIN SURVEY REGION ---->
+                        <tr>
+                          <td align="center" valign="top">
+                            
+  
+<table align="center" class="darkmode" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%; background-color: #F5F7FA">
+  <tr>
+    <td class="darkmode" style="padding: 25px 30px 20px 30px;">
+      <table align="center" border="0" cellpadding="0" cellspacing="0" class="devicewidth darkmode" role="presentation" style="margin-left: auto !important; margin-right: auto !important;" width="100%">
+        <tr>
+          <td align="center" class="devicewidth" style="padding: 10px 0 20px;" valign="middle">
+            <h1 style="text-align: center; font-weight:normal; margin-bottom: 5px; mso-line-height-rule: exactly; line-height:40px !important; color:#003366; font-size: 30px; font-family: Arial, Helevetica, sans-serif;">
+              <span style="font-size:30px;">Let Us Know</span>
+            </h1>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" style="font-size: 4px; line-height: 4px;" valign="middle">
+            <img alt="" data-assetid="15660" height="4" src="http://image.o.delta.com/lib/fe5815707c6201787313/m/9/5c194397-2d5c-4b1c-8911-b3ad7dbe0298.png" style="display: block; padding: 0px; text-align: center; height: 4px; width: 99px; border: 0px none transparent;" width="99">
+          </td>
+        </tr>
+        <tr>
+          <td align="center" class="devicewidth" style="padding: 30px 0 10px 0;" valign="middle">
+            <h3 style="font-family: Arial, Helvetica, sans-serif; font-size: 18px; color: #666666; mso-line-height-rule: exactly; line-height:26px !important; padding: 0px; margin: 0px; font-weight: normal;">
+              <span style="display: inline-block; color: #666666; font-size: 18px; mso-line-height-rule: exactly; line-height:26px;">We love hearing from you.<br />How helpful was this message?</span>
+            </h3>
+          </td>
+        </tr>
+        <tr>
+          <td align="center" valign="top">
+            <table align="center" border="0" cellpadding="0" cellspacing="0" class="devicewidth darkmode" role="presentation" style="max-width: 190px !important; margin-left: auto; margin-right: auto;" width="190">
+              <tr>
+                <td align="center" style="padding:5px 0;" width="30">
+                  <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjU5M2E0ODM5LTRhZWEtNDkwZS05ZTI5LTJiNWY5MzQ3OWNkYSIsImRla1ZlcnNpb24iOjEsIml2IjoiNm52REU4d3lEbi9iZm9NZkNjcG5odz09IiwiY2lwaGVyVGV4dCI6IlJGeS9kVFkvRm0zOFJLdmxOeGo5RitKb2JSZjVKbVZZZm9CKy9LR0FDazV4N1M5SkRKcDYzcFl1WERVR0VvbVkvSWRsQnlZVlBkaEJ1TnlaTDVvcFF3c29OTHU2akhOM1I0VlU2bnZERTh3eURuL2Jmb01mQ2Nwbmh3PT0iLCJhdXRoVGFnIjoibVMrYUtVTUxLRFM3dW94emQwZUZWQT09In0%3D"  target="_blank" title=""><img alt="star icon" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/14/9d04b54d-6db4-4476-8dec-e2d7a132810d.png" style="display: block; width: 30px; height: 30px; max-width: 30px;"></a>
+                </td>
+                <td style="10px;" width="10">
+                  &nbsp;
+                </td>
+                <td align="center" style="padding:5px 0;" width="30">
+                  <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImJhNzJiMzM4LTRiOTItNDBhNS05YjY3LTEwZDI2NTFmMDA3ZCIsImRla1ZlcnNpb24iOjEsIml2IjoiNUFZMWZ4MWY3L2JscU80NDVDd21CUT09IiwiY2lwaGVyVGV4dCI6IndnQS8xTG12SU5ReFMzN0JIblhMUXJ5cGxrSk9KM0pUbTFmT2xTOWV1Q1Q1Z3RRU3g4Y0hMNHhxdFpZeVlRL3luUjk2L3dPUSswOU5ad3dENUJWWGNYRUVjdUVIZ2FvbzdlVm01QVkxZngxZjcvYmxxTzQ0NUN3bUJRPT0iLCJhdXRoVGFnIjoiQStRVlYzRnhCSExoQjRHcUtPM2xaZz09In0%3D"  target="_blank" title=""><img alt="star icon" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/14/9d04b54d-6db4-4476-8dec-e2d7a132810d.png" style="display: block; width: 30px; height: 30px; max-width: 30px;"></a>
+                </td>
+                <td style="10px;" width="10">
+                  &nbsp;
+                </td>
+                <td align="center" style="padding:5px 0;" width="30">
+                  <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhhMTUzNzFkLWFhMTktNDJhMS04N2Q5LTlkNmQ4YTcwNjQ4ZiIsImRla1ZlcnNpb24iOjEsIml2IjoiSnJGRXJNZzl0Y3pueFFzaTAxN1Bidz09IiwiY2lwaGVyVGV4dCI6IjgrQXFudlNoNThobVVxM3dacmtyd1lsaGJaakZRYkJwT3NaZTR1aHB0cS8rQTRVOG1CckV6bmZGcjBQcXc1a1BYMkE2cnd6SEc3cTR6ZjM2cVJwNERJaExPL3cwK1NuRWtld3JKckZFck1nOXRjem54UXNpMDE3UGJ3PT0iLCJhdXRoVGFnIjoiK3FrYWVBeUlTenY4TlBrcHhKSHNLdz09In0%3D" target="_blank" title=""><img alt="star icon" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/14/9d04b54d-6db4-4476-8dec-e2d7a132810d.png" style="display: block; width: 30px; height: 30px; max-width: 30px;"></a>
+                </td>
+                <td style="10px;" width="10">
+                  &nbsp;
+                </td>
+                <td align="center" style="padding:5px 0;" width="30">
+                  <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImUyYWJhZmE0LTgyZjMtNDM0OS1iY2NjLTc1YmViOTJmYjFmYSIsImRla1ZlcnNpb24iOjEsIml2IjoiMFBVTEhDSmYraDM3ekRIUXVVNHlMdz09IiwiY2lwaGVyVGV4dCI6InNUUk9EVVZveTN3MFk4bC95SEZZWEJ0cUVMUWRjdks4a1ZmcFlzTWZucUlYUWxjazFlVENvR28wTEtyaDFmTDZGc09LWk12SC9zY05lVnJaUTJDTWlUUXlweWRlUjZIa0FZR3cwUFVMSENKZitoMzd6REhRdVU0eUx3PT0iLCJhdXRoVGFnIjoiMlVOZ2pJazBNcWNuWGtlaDVBR0JzQT09In0%3D" target="_blank" title=""><img alt="star icon" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/14/9d04b54d-6db4-4476-8dec-e2d7a132810d.png" style="display: block; width: 30px; height: 30px; max-width: 30px;"></a>
+                </td>
+                <td style="10px;" width="10">
+                  &nbsp;
+                </td>
+                <td align="center" style="padding:5px 0;" width="30">
+                  <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImRiNjZkNjRiLThmNDItNGZiZS05NGI0LWM5OTY3YjM3MGM4MiIsImRla1ZlcnNpb24iOjEsIml2IjoicVZGejQ0eUdrZHFVK1FHNUYweno3Zz09IiwiY2lwaGVyVGV4dCI6Ii9wdlNLVW4zTVdNYWVnV0tzcjZRd3ZJZVcwZW00ZTlqSjgzV05RckFHbS9OTGRFUm52U01SbThtbjZ5dytkck9EcDl0QTlHMGVkMWxUZVZRUzh4VHA4OWZoVGVoQjBtdkt3SmNxVkZ6NDR5R2tkcVUrUUc1RjB6ejdnPT0iLCJhdXRoVGFnIjoiVUV2TVU2ZlBYNFUzb1FkSnJ5c0NYQT09In0%3D" target="_blank" title=""><img alt="star icon" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/14/9d04b54d-6db4-4476-8dec-e2d7a132810d.png" style="display: block; width: 30px; height: 30px; max-width: 30px;"></a>
+                </td>
+              </tr>
+              <tr>
+                <td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; mso-line-height-rule: exactly; line-height:22px; padding:0; color: #4470c3; font-weight: bold; padding-bottom: 20px;" valign="top">
+                  1
+                </td>
+                <td>
+                </td>
+                 <td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; mso-line-height-rule: exactly; line-height:22px; padding:0; color: #4470c3; font-weight: bold; padding-bottom: 20px;" valign="top">
+                  2
+                </td>
+                <td>
+                </td>
+                 <td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; mso-line-height-rule: exactly; line-height:22px; padding:0; color: #4470c3; font-weight: bold; padding-bottom: 20px;" valign="top">
+                  3
+                </td>
+                <td>
+                </td>
+               <td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; mso-line-height-rule: exactly; line-height:22px; padding:0; color: #4470c3; font-weight: bold; padding-bottom: 20px;" valign="top">
+                  4
+                </td>
+                <td>
+                </td>
+                 <td align="center" style="font-family: Arial, Helvetica, sans-serif; font-size: 16px; mso-line-height-rule: exactly; line-height:22px; padding:0; color: #4470c3; font-weight: bold; padding-bottom: 20px;" valign="top">
+                  5
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  
+  <tr>
+    <td>
+      <table align="center" cellpadding="0" cellspacing="0" class="darkmode" role="presentation" style="border-bottom: 1px solid #d8d8d8; max-width: 540px; padding-bottom: 5px; margin-right: auto;  margin-left: auto;" width="540">
+        <tr>
+          <td align="center" class="navigation_divider" style="padding-bottom: 5px;">
+          </td>
+        </tr>
+      </table> 
+    </td>
+  </tr>
+  
+</table>
+
+
+
+                            
+                          </td>
+                        </tr>
+                        <!---- END SURVEY REGION ---->
+                        <!--====== END MAIN BODY REGION ======-->
+                      </tbody>
+                    </table>
+                    <!-- END EMAIL BODY TABLE -->
+                  </td>
+                </tr>
+              </table>
+              <!-- END CONTAINER TABLE FOR EMAIL BODY -->
+            </td>
+          </tr>
+          <tr>
+            <td width="100%" align="center">
+              <!-- BEGIN CONTAINER TABLE FOR FOOTER -->
+              <table width="600" class="container darkmode" align="center" border="0" cellpadding="0" cellspacing="0" style="margin: 0 auto; padding: 0; background-color:#F5F7FA;" bgcolor="#F5F7FA" role="presentation">
+                <tr>
+                  <td align="center" valign="top">
+                    <!--====== BEGIN FOOTER BODY TABLE ======-->
+                    <table class="darkmode" cellspacing="0" cellpadding="0" style="width:100%" role="presentation">
+                      <tbody>
+                        <tr>
+                          <td width="100%" valign="top">
+                            <table class="darkmode" id="Navigation" border="0" cellpadding="0" cellspacing="0" width="100%">
+                              <tr>
+                                <td align="center">
+                                  <!-- BEGIN FOOTER LOGO REGION -->
+                                  
+
+
+<table border="0" cellpadding="0" cellspacing="0" class="darkmode" id="Footer_Logos" width="100%" role="presentation">
+   <tr>
+      <td align="center" class="footer_logo" style="padding-top:30px; padding-bottom:30px;">
+         <a   data-linkto="other" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijg0MDg5NTQxLTQxOGMtNGIwZS04MDgyLTYzNmZlMjVkNWRiYiIsImRla1ZlcnNpb24iOjEsIml2IjoiSWl6aW55dnNydGZ1N2xJQmQ3QzNsUT09IiwiY2lwaGVyVGV4dCI6Inl0UFltZFNtV2JNUDExcG5RbVAyN3pKd3JOTHhZbEtvc0xmV3pITjNjVEl3U25PUVNnVHBpTEJJeFp2T0p5QWlBUjhWRUZlWVVyUm5kNGwzM3VYSEFFVGFTaXY1TmdkWDdQSkRJaXppbnl2c3J0ZnU3bElCZDdDM2xRPT0iLCJhdXRoVGFnIjoiZDk3bHh3QkUya29yK1RZSFYrenlRdz09In0%3D" style="text-decoration:none;" target="_blank" title="DELTA AIR LINES"><img alt="Delta Air Lines" data-assetid="83136" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/logo_default_Delta_dm.png" style="color:#003366; font-size:1.25em; font-weight: bold; letter-spacing: 0.2em; display:block;" width="135" height="23"></a>
+      </td>
+   </tr>
+</table>
+
+                                </td>
+                              </tr>
+                              <!-- END FOOTER LOGO REGION -->
+                              <!-- BEGIN FOOTER BANNER -->  
+                              <tr>
+                                <td align="center" class="footer_logo darkmode" valign="top" style="padding-top: 0px; padding-right:30px; padding-bottom:10px; padding-left:30px;">
+                                  
+                                </td>
+                              </tr>
+                              <!-- END FOOTER BANNER -->     
+                              <!-- BEGIN NAVIGATION REGION -->
+                              <tr>
+                                <td align="center">
+                                  <table class="darkmode" border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+  <tr>
+    <td align="center">
+      <table align="center" cellpadding="0" border="0" cellspacing="0" class="navigation_divider darkmode" role="presentation" style="border-bottom: 1px solid #d8d8d8; max-width: 540px; padding-bottom: 30px; margin: 0 auto; text-align: center; background-color: #F5F7FA;" width="540" bgcolor="#F5F7FA;">
+        <tr>
+          <td align="center" class="navigation_divider darkmode mPadT15" style="padding-bottom:30px; text-align: center;">
+            <table align="center" border="0" cellpadding="0" cellspacing="0" class="darkmode" role="navigation" width="100%" style="margin: 0 auto;">
+              <tr>
+                <th class="navigation_stack" style="font-family:arial,helvetica,sans-serif; font-size:14px; color:#4A4A4A; text-align: center; min-width: 120px; width: 120px;" valign="middle">
+                  <a  href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImQ0MTdmNTc5LWM3YmEtNDczNS05YjM2LTliZmJkMGVjN2E2NCIsImRla1ZlcnNpb24iOjEsIml2IjoiYlMxR2xJYk5kZzliOVdWNlpRWVB5QT09IiwiY2lwaGVyVGV4dCI6IlhiOXIrbVFZRDgveTE0REZ3cUoram1FU0IxTlJGZktGR3QxS2wzN3N3b1ZqY09pNm9ycVlTaEY2TDZaQVZQYzVMNGh2NkpMTGdlNW41N0VCRWo0dDJpdDE1dncrelU5TEhWRlJiUzFHbEliTmRnOWI5V1Y2WlFZUHlBPT0iLCJhdXRoVGFnIjoiQVJJK0xkb3JkZWI4UHMxUFN4MVJVUT09In0%3D" style="text-decoration: none; color:#4A4A4A;font-weight:normal; font-size:14px;" target="_blank" title="">Help Center</a>
+                </th>
+                <th class="mobile-hidden" style="font-family:arial,helvetica,sans-serif; font-size:30px; color:#d8d8d8; line-height:18px; vertical-align:middle;text-align: center;" valign="middle" width="20">
+                  &bull;
+                </th>
+                <th class="navigation_stack" style="font-family:arial,helvetica,sans-serif; font-size:14px; color:#4A4A4A; text-align: center; min-width: 120px; width: 120px;" valign="middle">
+                  <a  href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjM3ZWYxNGJiLTkxZjAtNGUxMi1hOTNmLWU4ZGVjODZmZGZiNSIsImRla1ZlcnNpb24iOjEsIml2IjoiSmR5NWhHMWx2elJCWlBWYklNdWhBQT09IiwiY2lwaGVyVGV4dCI6IndkdlByMURUc3lqNEhXL2FEUlBEK3UzQmd5ZnBqVDdsSEhyUXFJRGg0N2llam96WS9BS2hwNG1ncDdqcUpHcys1Q0szOWRGcWI1dTQ2eXUxOVArNmhGMWc3STRING1Ec0ZzY0lKZHk1aEcxbHZ6UkJaUFZiSU11aEFBPT0iLCJhdXRoVGFnIjoidGZUL3VvUmRZT3lPQitKZzdCYkhDQT09In0%3D" style="text-decoration: none; color:#4A4A4A;font-weight:normal; font-size:14px;" target="_blank" title="">Flight Deals</a>
+                </th>
+                <th class="mobile-hidden" style="font-family:arial,helvetica,sans-serif; font-size:30px; color:#d8d8d8; line-height:18px; text-align: center;" valign="middle" width="20">
+                  &bull;
+                </th>
+                <th class="navigation_stack" style="font-family:arial,helvetica,sans-serif; font-size:14px; color:#4A4A4A; text-align: center; min-width: 120px; width: 120px;" valign="middle">
+                  <a  href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjQ4YWFjNDIxLTgzYzMtNDJjMy1iZTU2LTkxNzAyNWI3MDZlMCIsImRla1ZlcnNpb24iOjEsIml2IjoiLzBiWTV4djdUQTF3KzBIOG5meTJFdz09IiwiY2lwaGVyVGV4dCI6IjNQVUlPcm9DZTdESlF2TEZvUnFYQ05XTDNHdWMzTVR6OVpnRTZMTmlSODY1aWlnWVRJWjBnMG5iczVQZXJ5K2pUaHU5Y2EwSVdaMzIrNTVJNFU1T1ppMC9XSjJvS3l1ZHNXQ0MvMGJZNXh2N1RBMXcrMEg4bmZ5MkV3PT0iLCJhdXRoVGFnIjoiU09GT1RtWXRQMWlkcUNzcm5iRmdnZz09In0%3D" style="text-decoration: none; color:#4A4A4A;font-weight:normal;text-align: center; font-size:14px;" target="_blank" title="">Earn Miles</a>
+                </th>
+                <th class="mobile-hidden" style="font-family:arial,helvetica,sans-serif; font-size:30px; color:#d8d8d8; line-height:18px; text-align: center;" valign="middle" width="20">
+                  &bull;
+                </th>
+                <th class="navigation_stack" style="font-family:arial,helvetica,sans-serif; font-size:14px; color:#4A4A4A; text-align: center; min-width: 120px; width: 120px;" valign="middle">
+                  <a  href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjZkOWNlOTZlLWQxNmEtNGE1ZS1hN2Y1LTE5YWRmODM2NjgyYyIsImRla1ZlcnNpb24iOjEsIml2IjoiUVJ5UzluT1MwYk1WWCtHL1BZV0tnQT09IiwiY2lwaGVyVGV4dCI6InBCNUJMWEVEZXIzd0lUaEVqbWMzMHowazh1S0FNUHZCa1pWTC80Nlh5WlZLQmJLUW5oaE1Jei9IRWoxd2FUdXpUVUgxcU1YOWNnMjdhSG90WXM0UVdtOVRUVWRDUHZYbDR6cUpRUnlTOW5PUzBiTVZYK0cvUFlXS2dBPT0iLCJhdXRoVGFnIjoiTFdMT0VGcHZVMDFIUWo3MTVlTTZpUT09In0%3D" style="text-decoration: none; color:#4A4A4A; font-weight:normal; font-size:14px;" target="_blank" title="">Stays &amp; Cars</a>
+                </th>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+                                </td>
+                              </tr>
+                              <!-- END NAVIGATION REGION -->
+                            </table>
+                            <!-- BEGIN SOCIAL REGION -->
+                            <tr>
+                              <td align="center">
+                                
+<table align="center" border="0" cellpadding="10" cellspacing="0" class="darkmode" id="Social" role="presentation" style="max-width: 260px; margin: 0 auto !important;" width="260px">
+   <tr>
+      
+      <td valign="top" class="social_icons"  style="padding-top:30px; padding-bottom:30px;">
+         <a   href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImIzNjJjNTBiLWJmMmQtNGNjNS1hOTBjLWRiMzk5YjM5MTA1YyIsImRla1ZlcnNpb24iOjEsIml2IjoicnFuZjVHQ3d5R0FPZVB0TURsSmtjZz09IiwiY2lwaGVyVGV4dCI6ImFodm5GblhwaUZmN3ByY0YxSllLT2J2eUFEMHpGekVTME5tSFFSaHB4RDdnYWhnMTNTTVRNMk9wRXNaa0lHSG9xazVGbVo3T1JURTg0RjQwelU5MFh5c0JHL1FqeitzZjBvQytycW5mNUdDd3lHQU9lUHRNRGxKa2NnPT0iLCJhdXRoVGFnIjoiTk0xUGRGOHJBUnYwSTgvckg5S0F2Zz09In0%3D" style="text-decoration:none;" target="_blank" title="TikTok"><img alt="TikTok" data-assetid="78078" height="44" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/icon_logo_tiktok_ltblue.png" style="display: block; height: 44px; width: 44px; padding: 0px; text-align: center; border: none;" width="44"></a>
+      </td>
+      <td valign="top" class="social_icons" style="padding-top:30px; padding-bottom:30px;">
+         <a   href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijc4ZmI5MGJlLTQwYTYtNDkxOS1hNzkxLTJmMmE2NWE4ZGUxMyIsImRla1ZlcnNpb24iOjEsIml2IjoibVFOWGh2ekJHMGpmckllN0RTZXR5UT09IiwiY2lwaGVyVGV4dCI6InlsaG5DcWF0dEUxakJ0eSsySjNLM0pRMldvaS9kNkJGNWZjcEt3blE1ZWR3UHFOOXI0eHJXRjZZRE1Tc2ZlQWpNREc4N2UvcHIwdnh5aGFJQS9BOWkwcDl5emVmTjBlNWpDUzFtUU5YaHZ6QkcwamZySWU3RFNldHlRPT0iLCJhdXRoVGFnIjoiaUFQd1BZdEtmY3MzbnpkSHVZd2t0UT09In0%3D" style="text-decoration:none;" target="_blank" title="X"><img alt="X" data-assetid="78077" height="43" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/icon_logo_x_ltblue.png" style="display: block; height: 44px; width: 44px; padding: 0px; text-align: center; border: none;" width="43"></a>
+      </td>
+      
+      
+      <td valign="top" class="social_icons" style="padding-top:30px; padding-bottom:30px;">
+         <a   href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjA4NDAxZmFjLWRhODctNDJlNC1hNDY3LTBjOTBmZWZjZDRhNiIsImRla1ZlcnNpb24iOjEsIml2IjoiUW9BRVRGNk1TQ0lOUTMvQVdpVDRvZz09IiwiY2lwaGVyVGV4dCI6IjJJUDhXWXE5ZG56eXVNWEplVWNYRE95Y3U1ZzJ4cktPWnhFblJCOHUvSi9NVGdFRHhvZkcyYmpMeEM2VUhqSVhycjh3d3pGN2xJR1d5WEprZTVrS2lxSFZNSitIdGMwT1hFQ05Rb0FFVEY2TVNDSU5RMy9BV2lUNG9nPT0iLCJhdXRoVGFnIjoiWkh1WkNvcWgxVENmaDdYTkRseEFqUT09In0%3D" style="text-decoration:none;" target="_blank" title="Instagram"><img alt="Instagram" data-assetid="78076" height="47" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/icon_logo_instagram_ltblue.png" alt="Instagram" style="display: block; height: 47px; width: 47px; padding: 0px; text-align: center; border: none;" width="47"></a>
+      </td>
+           <td valign="top" class="social_icons" style="padding-top:30px; padding-bottom:30px;">
+         <a   href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjI4YWFmNjUzLThiNjUtNDY3MS1iOTcwLTI3OGQ3NzgyNDExMSIsImRla1ZlcnNpb24iOjEsIml2IjoiZ1N0Q3IzaXB3MW9OR3hhdk15STJSUT09IiwiY2lwaGVyVGV4dCI6ImJSb1NYbmNHWW12YkFVMVpOemgzZE1UVVFOZFkzN0EzV0w5R3YvSFFzdXJQS0E3N2VSei84TjlIZTY0aGVkRFRUYW8rWDh6ZXhMWVZIdlBvYW53ZTR0RGVGNnRUN3IrYmh1VFlnU3RDcjNpcHcxb05HeGF2TXlJMlJRPT0iLCJhdXRoVGFnIjoiNkdwOEh1TFEzaGVyVSs2L200YmsyQT09In0%3D" style="text-decoration:none;" target="_blank" title="Facebook"><img alt="Facebook" data-assetid="79271" height="45" src="https://image.o.delta.com/lib/fe5815707c6201787313/m/1/icon_logo_fb_ltblue.png" style="display: block; height: 45px; width: 45px; padding: 0px; text-align: center; border: none;" width="45"></a>
+      </td>
+      
+      
+   </tr>
+</table>
+                              </td>
+                            </tr>
+                            <!-- END SOCIAL REGION -->
+                            <!-- BEGIN EMAIL PREFERENCES, UNSUBSCRIBE, AND PRIVACY POLICY REGION -->
+                            <table class="darkmode" border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                              <tr>
+                                <td align="center">
+                                  <table border="0" cellpadding="0" cellspacing="0" class="darkmode" role="presentation" width="100%" style="background-color: #F5F7FA;">
+   <tr>
+      <td align="center">
+         <table align="center" cellpadding="0" cellspacing="0" class="navigation_divider darkmode" role="presentation" style="border-bottom: 1px solid #d8d8d8; padding-bottom: 30px; max-width: 540px;" width="540">
+            <tr>
+               <td class="navigation_divider"  style="font-family:arial,helvetica,sans-serif; text-align: center; color:#7C828A; line-height: 1.5em; padding-bottom: 30px;"> 
+                 <a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNkYjBhMmQzLTRjNWUtNDE2Yy05NjJmLWZhNWZkYTNmZWM3OSIsImRla1ZlcnNpb24iOjEsIml2IjoiNEpXWEJ5SXhvN2pSaENPcXJxdElVZz09IiwiY2lwaGVyVGV4dCI6Im04MjhQTHlVL3poejFnMzZFV1UraXJld2xpenNpbTdBUUJOT0RvU29PVkNkcm8yVTFqVTlHNVQraHdNRTNmUHp4akxBenRJcEEzdEdLNTJQdEJCODE2WU5Sb3pTQW5lMXdYYWo0SldYQnlJeG83alJoQ09xcnF0SVVnPT0iLCJhdXRoVGFnIjoiajdRUWZOZW1EVWFNMGdKM3RjRjJvdz09In0%3D"  title="" target="_blank" style="font-size: 14px; font-weight: normal; text-decoration: none; color:#7C828A;">Email Preferences</a><span aria-hidden="true">&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+<a href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjhhYWY4MmRhLThhNmMtNGViNS1iMDEzLTg3NTQzNDcwYjBjNiIsImRla1ZlcnNpb24iOjEsIml2IjoiSkpMbWdQYzY1TDFOenJXL0RJSFIvdz09IiwiY2lwaGVyVGV4dCI6Imw2UDRwcjh0UFdmdnJOcEZnZ0RScS8xZFdseVJ6N0dWRS9vS0JDZ0RIVm5RelRsVUVXZmpGL1dCaHlFQVBsR3AxUytUVWF1K2ttV0cySU9mTzZSbi93UEN5Nldnbzl1aDgyWVFKSkxtZ1BjNjVMMU56clcvRElIUi93PT0iLCJhdXRoVGFnIjoibnp1a1ovOER3c3Vsb0tQYm9mTm1FQT09In0%3D"  title="" target="_blank" style="font-size: 14px; font-weight: normal; text-decoration: none; color:#7C828A;">Privacy Policy</a></td>
+            </tr>
+         </table>
+      </td>
+   </tr>
+</table>
+                                </td>
+                              </tr>
+                              <!-- END EMAIL PREFERENCES, UNSUBSCRIBE, AND PRIVACY POLICY REGION -->
+                              <!-- BEGIN TERMS REGION -->
+                              <tr>
+                                <td id="Terms" class="darkmode" width="100%" valign="top" style="font-family:Arial, Helvetica, sans-serif;  font-size:12px; color:#7C828A; line-height:14px; padding: 0 30px;">
+                                  <div class="mPadB10" style="height:30px !important; width:100%; font-size:30px !important; line-height:30px !important;">
+ &nbsp;</div>
+                                  
+                                  <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="background-color: #F5F7FA; min-width: 100%; " class="stylingblock-content-wrapper"><tr><td style="padding: 0px; " class="stylingblock-content-wrapper camarker-inner"><div style="text-align:left;">
+ <p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <b>Delta Stays Terms and Conditions for Limited Time Offer of 4 Miles Per Dollar Offer at Select European Destinations</b><br>
+  <br>
+  <b>Additional Mileage Offer:</b> Hotel and Vacation Rental bookings made on carsandstays.delta.com from March 2, 2026 through March 31, 2026 (for travel dates from March 2, 2026 through September 30, 2026) can earn 2 additional miles per eligible $1 spent upon the completion of a qualifying hotel or vacation rental booking for stays in Netherlands, Italy, France, United Kingdom, Spain, Portugal, Greece, Ireland, Germany and Switzerland, in addition to the standard 2 miles per eligible $1 offer for SkyMiles Members, for a total of 4 miles per eligible $1. For clarity, this offer is not applicable to bookings made through Delta Vacations.<br>
+  Eligible dollars include, with respect to completed hotel bookings, the base hotel rate the cost of the hotel room charged at the time of booking or upon checkout), but excludes taxes and fees, gratuities, room service and other incidental charges. Any booking which is paid for or reduced by redeeming miles is not eligible to earn any miles, despite the amount paid for with money.<br>
+  <br>
+  <b>20% Off Select Stays Offer:</b> Please click through to individual deals on <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImU4YjYyMTc4LWRmOGEtNDBjYi1hMWFkLWQ3ZTYyNGM3NDI0OSIsImRla1ZlcnNpb24iOjEsIml2IjoieE01b1hhY1FqalNXT1FFS0ZqOStBUT09IiwiY2lwaGVyVGV4dCI6InRyeUFZM1NrMDdlcHBQRTNxVndyNW5xT1FEZ1dIY2ZYYXJKY3R4azdHMC9jR2tPcGNsbFMzVXJ4UkFzOWNLaFhMMnBxak1DcUM0cWN1RVZXSG1QaVVyL3g0SVB5enNIRXptaGRweENPTkpZNUFRb1dQMzRCIiwiYXV0aFRhZyI6ImlweTRSVlllWStKU3YvSGdnL0xPd1E9PSJ9" style="text-decoration:underline;" title="carsandstays.delta.com/lp/b/european-getaways">carsandstays.delta.com/lp/b/european-getaways
+</a> to confirm prices, availability and applicable terms and conditions for these deals. Search with your preferred dates for travel to see any discounted rates for your stay. The discounted price will be reflected in the search results page, and no separate discount will be provided or applied. Blackout periods may apply and a minimum hotel stay may be required. The discounted rates can also be accessed via searching on the homepage. Prices are per double room including taxes and fees. Offers are subject to limited availability and may be discontinued without notice. Usual booking terms and conditions apply.<br>
+  <br>
+  <b>General:</b> Miles can only be credited to the SkyMiles Member if the name on the booking matches the name of the SkyMiles account provided. Miles will not be awarded for cancelled, no-show, or unpaid reservations. SkyMiles number must be provided at the time of booking. Only one SkyMiles number can be provided per booking. Please allow up to 8 weeks after completion of an eligible stay for Miles to be deposited in the SkyMiles account provided. If mileage credit has not been recorded on your SkyMiles account 8 weeks after qualifying activity occurs, please 
+<a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjdmYjVmOWQ0LTRmZTgtNGZhMy04ZDQzLTExN2E3OWYyZWE5ZCIsImRla1ZlcnNpb24iOjEsIml2IjoiZVFId2JOQVZzNHR5dmNKSWRRMXVFdz09IiwiY2lwaGVyVGV4dCI6IlZ0S2Rhak5OdjhOOUsvTUNwSEJLRFU5QjhTcGdLVzNTTWJ2cStGV2daNTUyMjF5MFhkdkU0c0hndHkvdHJSOGtQZjhQWkRIelhTN3dJL0l3a1U0WVg1L1FNMWFIZ3NYYkk1S0NlUUh3Yk5BVnM0dHl2Y0pJZFExdUV3PT0iLCJhdXRoVGFnIjoiTUpGT0dGK2YwRE5XaDRMRjJ5T1NnZz09In0%3D" style="text-decoration:underline;" title="contact us">contact us</a> and select: Request Mileage Credit &gt; All Other Miles Requests &gt; Other SkyMiles Partners. Requests for mileage credit will be accepted up to 9 months from the checkout date of a stay. Bookings completed prior to enrollment into SkyMiles will not be eligible for mileage credit. Hotel currency or status are subject to each respective Hotel guest program and may not be applicable for bookings made on 
+<a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImIwMTJiZDU3LTZkYmMtNDc0Yi05MjNiLTdhZWZlNzg2ZWYwYiIsImRla1ZlcnNpb24iOjEsIml2IjoiOTYyZy9CSHp1clRWWm8vZnJaek9rQT09IiwiY2lwaGVyVGV4dCI6IkZFV1JReWNCY2tIMmtSMWNibzg2M3lIV1FzYWF0c0FZeG5BL2xTbXZpeHNCSVJra0xxOXFjVTMwOFI2eXR2K1ZZRkNUWTN1QlBORE5tZ0dHQ0JlcmRvMjdCa2tsZllqM3JhRDhFZk82dE5WbWo5K3RuTTZRIiwiYXV0aFRhZyI6IjBNMmFBWVlJRjZ0Mmpic0dTU1Y5aUE9PSJ9" style="text-decoration:underline;" title="carsandstays.delta.com">carsandstays.delta.com</a>.&nbsp;<br>
+  <br>
+  Miles earned on hotels and vacation rentals are not counted for the purpose of earning Million Miler Status or Medallion Status. To review the terms and conditions for stays booked through Delta, please visit <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6Ijg5MTAxYWM2LWM1OWQtNGUyNS04Y2I4LTg0N2Q3YzA1ZWQyYSIsImRla1ZlcnNpb24iOjEsIml2IjoiN3dOM2RQQXdIdExPQTBqZjFUMmgxdz09IiwiY2lwaGVyVGV4dCI6IlhrNzdpcUpvNXd3bFZVY0tpZGJNenE1d3J4N2N3anBIM2UzUStYUWhGaFo1OHd0cWk1ZDBJREYwdEtiSnRqUHlhak1jT2h3TzZhQmN2aVFhU0JNOFdsSFFJMld0UU0zVnVEMnc3d04zZFBBd0h0TE9BMGpmMVQyaDF3PT0iLCJhdXRoVGFnIjoiR2tnVFBGcFIwQ05sclVETjFiZzlzQT09In0%3D" style="text-decoration:underline;" title="SkyMiles Partners &amp; Offers | Delta Air Lines">SkyMiles Partners &amp; Offers | Delta Air Lines</a>.&nbsp;<br>
+  <br>
+  <b>SkyMiles:</b> All SkyMiles Program rules apply to SkyMiles Program Membership, miles, offers, mile accrual, mile redemption, and travel benefits. To review the rules, please visit <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjA1ZmJkZTE1LTE5ZDMtNGZhMC1hMzgwLWRlYzk0NGNhNTgzMSIsImRla1ZlcnNpb24iOjEsIml2IjoiRERiQldaTC9tcHdYUkFpRzN5SU9mZz09IiwiY2lwaGVyVGV4dCI6ImZpeFR6MTdWUWp6R1o1SU8remFwWmI5Nmd4Y3ZueXVxUFVlcGZTRGQwZXZYY1crZlp2TjdxSlp3NjdGYnM0Z0cxUGF1TzZqS0pNMnp2YkZGSHJPWTZsZlcwUkdFdG9kVU9NODFERGJCV1pML21wd1hSQWlHM3lJT2ZnPT0iLCJhdXRoVGFnIjoiUlI2em1PcFgxdEVSaExhSFZEalBOUT09In0%3D" style="text-decoration:underline;" title="delta.com/memberguide Terms">delta.com/memberguide</a>.<br>
+  Offer void where prohibited by law. Offer subject to change without notice.<br>
+  <br>
+  <b>Promotional Reference Code:</b> To enquire about this offer, please refer to code 267002 when contacting any Delta customer service representative.<br>
+  <br>
+  <b>Special Offer: Save Up to 15% on Hertz Cars Booked with Delta</b><br>
+  <br>
+  Excludes taxes, fees and miles redeemed. Bookings where miles are redeemed do not qualify for this offer. Please allow up to 8 weeks after completion of your travel to receive any applicable miles in the SkyMiles account provided.<br>
+  <br>
+  <b>Terms and Conditions for Cars Booked at delta.com:</b></p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Delta&rsquo;s online car rental booking engine is powered by Expedia and is accessible via delta.com, delta.com/cars or directly at carsandstays.delta.com.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Standard Mileage Offer: Except with respect to the Hertz Mileage offer (listed below), SkyMiles Members will earn two (2) miles per eligible US$1 or equivalent foreign currency spent at delta.com/cars on the base car rental rate for a completed car qualifying rental booking (&ldquo;Qualifying Dollars&rdquo;). A qualifying rental booking includes rentals at a participating location for one or more days at rates other than travel industry rates or discounts, wholesale of tour package rates or discounts, wholesale tour package rates, insurance/dealer replacement rates, corporate and government rates, group travel discounts, or rentals in conjunction with a frequent flyer car award, or other
+ corporate agreements applicable to the respective car company. Calculation of the applicable standard mileage offer is listed below by car rental company.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Qualifying Dollars include the base car rental rate, before taxes and fees, charged at the time of booking. Taxes, fees, other incidental charges, or other booking charges or any element of the booking which is paid or reduced by redemption vouchers or discount codes are excluded from mileage credit and are not included in the Qualifying Dollars.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Mileage can only be credited to the SkyMiles Member whose name appears on the credit card used for the reservation. First and last name on credit card must match with name on SkyMiles account provided. Miles will not be awarded for cancelled, no-show, or unpaid reservations.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   SkyMiles number must be provided at the time of booking.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Only one SkyMiles number can be provided per booking.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Please allow up to 8 weeks after completion of eligible rental for miles to be deposited in SkyMiles account.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   If mileage credit has not been recorded on your SkyMiles account within 8 weeks after qualifying activity occurs, please <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNlY2IyNzQyLTBlZTEtNDM3My1hMmYyLWY4MGZmNzg5Y2EyNCIsImRla1ZlcnNpb24iOjEsIml2IjoiS3ZpdWZzdVZYMEQwY2U4bGZUQTB0dz09IiwiY2lwaGVyVGV4dCI6Ik5nN3pjTm9PbHJHTCtiVFlXTUxMRGtVQVBKd0VtUG1NWlYwNXhpUHE0VExaUWkxREJzNlhLOEprMlVoTXQ2a1dpalpjaGFzb29UTks3VGVlQVc5QitiSW4vQ1pLZmlSNThra2VLdml1ZnN1VlgwRDBjZThsZlRBMHR3PT0iLCJhdXRoVGFnIjoibmdGdlFmbXlKL3dtU240a2VmSkpIZz09In0%3D" style="text-decoration:underline;" title="contact us">contact us</a> and select: Request Refund or Miles &gt; Mileage Credit &gt; Partners.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Requests for mileage credit will be accepted up to 9 months from the last day of the rental reservation.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Car rental bookings completed prior to enrollment into SkyMiles will not be eligible for mileage credit.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Miles awarded are bonus miles and do not count toward Million Miler Status.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Unless otherwise expressly specified as part of a limited time offer (which is subject to the terms and conditions of such offer), spend on completed car rentals does not count toward Medallion Qualification Dollars.</li></ul><p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <b>Calculation of Mileage Credit for Car Rentals</b><br>
+  <br>
+  The standard mileage offer earned for car rentals booked at delta.com or carsandstays.delta.com will be calculated as follows:<br>
+  <br>
+  Hertz Reservations:</p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   General SkyMiles Members earn 4 miles per Qualifying Dollar</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Silver Medallions earn 5 miles per Qualifying Dollar</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Gold Medallions earn 6 miles per Qualifying Dollar</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Platinum Medallions earn 7 miles per Qualifying Dollar</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Diamond Medallions earn 8 miles per Qualifying Dollar</li></ul><p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <br>
+  Dollar and Thrifty Reservations:</p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   All SkyMiles Members earn 4 miles per Qualifying Dollar</li></ul><p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  Alamo, Enterprise, National, Avis, Budget, Payless and SIXT Reservations:</p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   All SkyMiles Members earn 2 miles per Qualifying Dollar&nbsp;</li></ul><p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <b>Redeeming Miles for Car Rentals:</b></p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   For certain pay now car rentals, SkyMiles Members have the option to pay for all or a portion of their booking using miles earned through the SkyMiles Program.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   There is no minimum number of miles needed to redeem for a car rental, but if you would like to book your car rental using only miles, your mileage balance must equal or exceed the total of your booking.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   If you do not have enough miles to pay for your entire car rental booking, you can split your transaction using both miles and a credit/debit card for payment. When prompted, enter how many miles you would like to use for that booking; the remaining value (after subtracting the miles used) will be reflected as USD and must be paid using a credit or debit card.&nbsp;</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   You must be logged-in to your SkyMiles account to complete a purchase when using miles.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   You may not combine miles from two or more accounts on a single transaction. Miles used may only come from one SkyMiles account.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Miles will be deducted at the time of purchase from the SkyMiles account provided and will appear as &ldquo;Delta Cars&rdquo;.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Car rental bookings must be cancelled at least 24 hours prior to car pick-up date and time to be eligible for a refund. Bookings cancelled less than 24 hours prior to car pick up date and time will not be eligible for any refunds, and such cancellation will forfeit the booking. Any applicable refunds will be made to the original form of payment less any fees and charges. If your booking was made using both miles and a credit/debit card, then the portion of the booking made with miles will be refunded as miles to the SkyMiles account provided at the time of booking and the credit/debit portion will be refunded to the original card used in the booking.</li>
+<li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   If you change or alter your booking resulting in additional costs and charges, any charges must be paid using a credit card or debit card. Changes or alterations of your car rental booking using miles may not be permitted. Please contact the car rental company directly to inquire. To the extent those changes result in additional costs and charges, any charges will be paid directly using a credit card or debit card.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Miles will not be awarded on any car rental booking in which miles are used, regardless of any amount of the reservation paid for using a debit/credit card.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Any additional or third-party fees or charges, including those incurred while traveling and any ancillary products or add-ones made during pick-up, are in addition to the fees and charges of your original reservation and are not eligible to be paid for with miles.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Delta reserves the right to cancel any stays bookings due to insufficient miles in your account, suspicion of fraud, violation(s) of the SkyMiles Program Rules, or termination of your SkyMiles account.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Delta may change, suspend, or terminate the redemption program (including but not limited to any benefits and conditions of participation), in whole or in part, at any time with or without notice.</li></ul><p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <b>Limited-Time Offers for both Stays and Car Rentals Booked at delta.com:</b><br>
+  Elevated offers may be applicable from time to time based on booking date and these supersede the standard offer during the promotional period. Offers may or may not be combined with other offers. Offers are subject to the terms and conditions of each individual offer. Offer void where prohibited by law. Offer subject to change without notice. Other restrictions may apply.<br>
+  <br>
+  <b>Other: </b>Delta may change the SkyMiles program rules, change or terminate program partners, regulations, benefits, conditions of participation or mileage levels, in whole or in part, at any time with or without notice, even though changes may affect the value of mileage already accumulated. This program may be terminated by Delta at any time, with or without notice.<br>
+  <br>
+  Delta is not responsible for goods or services offered by companies participating in miles promotions.<br>
+  <br>
+  <br>
+  <b>Terms and Conditions - Europe Cruises Promotion<br>
+  <br>
+  Bonus Miles Offer:</b> Offer valid on qualifying new bookings made between March 2, 2026 and March 31, 2026 for select sailings departing between March 3, 2026 and October 31, 2026.<br>
+  <br>
+  Celebrity<br>
+  Offer valid on bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/31/2026. Select Celebrity sailings will receive up to 25,000 bonus miles. Offer is valid on balcony staterooms and suites only. Amount is based on room category booked: 10,000 bonus miles for balcony staterooms and 25,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions apply; ask your agent for details.<br>
+  <br>
+  Princess<br>
+  Offer valid on qualifying bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/31/2026. Select Princess Cruises sailings will receive up to 20,000 bonus miles. Offer is valid on interior stateroom through suite categories. Amount is based on length of cruise and room category booked. Sailings 11 nights or less receive 3,333 bonus miles for interior and oceanview staterooms, and 5,000 bonus miles for balcony staterooms &amp; suites. Sailings 12-19 nights receive 6,667 bonus miles for interior and oceanview staterooms, and 10,000 bonus miles for balcony staterooms and suites. Sailings 20 nights or longer receive 13,333 bonus miles for interior and
+ oceanview staterooms, and 20,000 bonus miles for balcony staterooms and suites.<br>
+  <br>
+  New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.<br>
+  <br>
+  Royal Caribbean<br>
+  Offer valid on new bookings made 3/2/2026 &ndash; 3/31/2026 for select sailings departing 3/3/2026 &ndash; 10/26/2026. Select Royal Caribbean sailings will receive up to 10,000 bonus miles. Offer is valid on balcony stateroom and suite only. Amount is based on room category booked: 5,000 bonus miles for balcony staterooms and 10,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.<br>
+  Norwegian Cruise Line<br>
+  <br>
+  Offer valid on new bookings made 3/2/2026 &ndash; 3/31/26 for select sailings departing 3/3/2026 &ndash; 12/31/2026. Select Norwegian Cruise Line sailings will receive up to 10,000 bonus miles. Offer is valid on balcony stateroom and suite only. Amount is based on room category booked: 5,000 bonus miles for balcony staterooms and 10,000 bonus miles for suites. New bookings only. Bonus miles are per stateroom and to only one passenger per cruise booking. Miles are posted to account 6-8 weeks after cruise has been completed. Cruises must be paid in U.S. currency. Additional restrictions may apply; ask your agent for details.<br>
+  <br>
+  <b>Mileage Offer:</b> SkyMiles Members will earn two (2) miles per US$1 or equivalent foreign currency spent at cruises.delta.com on the base cruise rate for a completed cruise. Base cruise rate is the cost of the cruise booking before port charges, port expenses, travel protection, taxes and fees charged at the time of booking or upon checkout. Taxes and fees, gratuities, room service, other booking charges, or any bookings which are paid or reduced by miles, redemption vouchers or discount codes are excluded from mileage credit.&nbsp;<br>
+  &nbsp;<br>
+  <b>General:</b> Miles and MQDs can only be credited to the SkyMiles Member if the name on the booking matches the name of the SkyMiles account provided. Miles and MQDs will not be awarded for cancelled, no-show, or unpaid reservations. SkyMiles number must be provided at the time of booking. Only one SkyMiles number can be provided per booking.&nbsp;<br>
+  <br>
+  Please allow up to 8 weeks after completion of eligible cruise for Miles and MQDs to be deposited in SkyMiles account. If Miles or MQD credit has not been recorded on your SkyMiles account 8 weeks after qualifying activity occurs, please <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImEyODAyOGY4LTk1MWEtNDkwOS05N2NiLTg1NTMwOTdiMWY0NyIsImRla1ZlcnNpb24iOjEsIml2IjoiNFZlOEpwbUVWMVZBMEU5Yys2U3hJUT09IiwiY2lwaGVyVGV4dCI6IldUaGFpc3FuRCtXeUxEaVA2QkFBRDN2TWg1cFJ2WDVFTEg5algxcGk4ckl1d2hDeG82Z3ZnKzFTYVNNaXlkRThnYUFkTnhqUmZaR2lNOHY2RzI4R3pHclcvMXNVQ2dCSnlYd3c0VmU4SnBtRVYxVkEwRTljKzZTeElRPT0iLCJhdXRoVGFnIjoiK2h0dkJzeHExdjliRkFvQVNjbDhNQT09In0%3D" style="text-decoration:underline;" title="contact us">contact us
+</a> and select: Request Mileage Credit &gt; All Other Miles Requests &gt; Other SkyMiles Partners. Requests for Miles or MQD credit will be accepted up to 9 months from cruise completion. Bookings completed prior to enrollment into SkyMiles will not be eligible for Miles or MQD credit.<br>
+  <br>
+  Miles offered under this Limited time Offer are bonus miles and do not count towards Million Miler Status.<br>
+  <br>
+  To review the terms and conditions for Cruises booked through Delta, please visit <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImQxNjkwY2YzLWY5OWEtNDc5ZC1iNjgxLWViYTE2Y2UwMTEzMiIsImRla1ZlcnNpb24iOjEsIml2IjoiZTcwREhxdHV3cGVXL1plaUs0MGJnUT09IiwiY2lwaGVyVGV4dCI6Imh2dHkwVHBDMnFONlZOY1RhTE05Nzl0MDlaMFUvUjV3TGJ1alZRWkE5V29qNzhvUG13UFRQNDVtN1VEcnV3UzRVK3RkUU5aOUN6RjdQNTBPcXlkWGx3UFZNMVlOM2dGN3ZRTWVxMjdDbDViOWw2SXJqUnVCIiwiYXV0aFRhZyI6Ik1Ycy9uUTZySjFlWEE5VXpWZzNlQVE9PSJ9" style="text-decoration:underline;" title="Cruise Terms &amp; Conditions - Delta Cruises">Cruise Terms &amp; Conditions - Delta Cruises</a>&nbsp;<br>
+  <br>
+  Delta Air Lines, Inc. (&ldquo;Delta&rdquo;), has engaged World Travel Holdings, a third party provider, to host, manage, and operate this website. &nbsp;Fulfillment of all such products will be handled by World Travel Holdings. You acknowledge any bookings, purchases and services may be subject to additional terms and conditions imposed by Delta.<br>
+  <br>
+  <b>SkyMiles:</b> All SkyMiles Program rules apply to SkyMiles Program Membership, miles, offers, mile accrual, mile redemption, and travel benefits. To review the rules, please visit <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6IjNjZjIzYWQ0LWVmMDQtNDY1MS1hZmQ3LTc1NGQ2YjMzNzNlOSIsImRla1ZlcnNpb24iOjEsIml2IjoiZW9Td3lVdHozQjNIUlhhZHFUQm8wQT09IiwiY2lwaGVyVGV4dCI6Ik5PSFpOMEZwdmRqWUxIZ2U2QTBGME5uZEpVREIyS2ptWWpSamNaQTVUclJtYk1zclNyWmcrS0NXaDRWZy93emxvalp6aFdrbzNaSHlyQnd6MVRGYXJjQXBOMnVKdGhyeDBhZWllb1N3eVV0ejNCM0hSWGFkcVRCbzBBPT0iLCJhdXRoVGFnIjoiTTlVeFdxM0FLVGRyaWJZYThkR25vZz09In0%3D" style="text-decoration:underline;" title="delta.com/memberguide Terms">delta.com/memberguide</a>.&nbsp;<br>
+  Offer void where prohibited by law. Offer subject to change without notice.<br>
+  <br>
+  <b>Promotional Reference Code:</b> To enquire about this offer, please refer to <b>code 266301 for cruises</b> when contacting any Delta customer service representative.<br>
+  <br>
+  <br>
+  <b>Delta Vacation Offer Terms and Conditions</b></p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Purchase any Delta Vacations package that includes a flight and hotel, from any Delta Vacations origin in the U.S or Canada to any Delta Vacations destination between December 17, 2025 -March 31, 2026, for travel January 1-August 31, 2026</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   At time of reservation, you must refer to promotional code SMOFFER250</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Minimum 3-night hotel stay required.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Offer is per eligible flight, car, transfer, and/or hotel component (where applicable), on Delta Vacations bookings from any Delta Vacations origin to any Delta Vacations destination.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   For flight-inclusive packages, offer is valid on reservations that include a minimum of one flight on Delta Air Lines<sup>&reg;</sup>. Service may be operated by Delta Air Lines<sup>&reg;</sup>; the Delta Connection<sup>&reg;</sup> carriers: Endeavor Air, Inc., Republic Airways, and SkyWest Airlines; Delta Shuttle<sup>&reg;
+</sup> carrier: Republic Airways; SkyTeam partners: Aeromexico, Air Europa, Air France, China Airlines, China Eastern, ITA Airways, Kenya Airways, KLM Royal Dutch Airlines, Korean Airlines, Saudi Arabian Airlines, Scandinavian Airlines System (SAS), Shanghai Airlines, Virgin Atlantic International, and Vietnam Airlines; or Delta codeshare partners: Aeromexico Connect, Air Baltic, China Southern, El Al Israel Airlines, Hawaiian Airlines, Air France Hop, KLM Cityhopper, LATAM Airlines, Transavia Airlines, and WestJet. Learn more about our 
+<a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImFkM2ZkYzdlLTE2ZDYtNDA1OC1hZWM0LTljZDY4OWZjNGVlMiIsImRla1ZlcnNpb24iOjEsIml2IjoiVlozSlFJNlhIamZ2d3Vuamo1Q3hlZz09IiwiY2lwaGVyVGV4dCI6Impib0U5cUhtejNEbHlObEh5QUJGWHN3Ky8rV29NQUxEaUNZa2ZoaFVUN1dMcWpHc09yRVdKeDZDRjhnaW11T3VHc0gzQXV2VjhEQUp6WGxSUHUvUVJ3NW1oanQrY2ozU2Jic1lWWjNKUUk2WEhqZnZ3dW5qajVDeGVnPT0iLCJhdXRoVGFnIjoiVVQ3djBFY09ab1k3Zm5JOTBtMjdHQT09In0%3D" style="text-decoration:underline;" title="Flight Partners">Flight Partners</a>.<ul>
+    <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+     Reservations that include only flights on other airlines to not qualify.</li></ul></li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   No minimum purchase price required. Package must include flight and hotel, plus any optional car rentals, transfers, excursions and/or activities.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Discount is $50 off bookings of up to $1,499; $100 off bookings of $1,500 &ndash; $3,999; $150 off bookings of $4,000 &ndash; $6,999 and $250 off bookings of $7,000 or more.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Maximum discount is $250 per booking; discount is a percentage of each eligible land component.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Additional baggage charges for checked luggage may apply, as well as any applicable hotel/resort fees or departure taxes collected by hotel/resort/airport at destination.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Offer is not applicable to airfare for groups of 10 or more people; and is not retroactive.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Must be purchased through Delta Vacations.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Discount applies to qualified passengers only. Children staying free in room do not qualify for discount.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Discount will recalculate if modifications are made to the booking.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   No refunds will be issued toward offer. Offer has no cash value. Offer void if qualifying booking is canceled.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Programs and availability may vary. Delta Vacations flight reservations may be made up to 331 days in advance of flight departure.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Delta Vacations must issue all airline tickets.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Standard Terms and Conditions apply and are outlined during the booking process; other restrictions may apply.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Delta Vacations is the final authority on the interpretation of these rules and reserves the right to change these Terms and Conditions without prior notice.</li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   All SkyMiles Program rules apply. To review the rules, please visit <a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImUwNjAxODExLWZiODktNGQ0Mi1iYzA3LTg1ZmE4ODk1ZmI0OCIsImRla1ZlcnNpb24iOjEsIml2IjoiMnZjYzRUUGQ0NGdGQ1NHRW9pM1pZUT09IiwiY2lwaGVyVGV4dCI6IjNoRG9oRndVS1FqL3lTRzJwOGVKNzQ0eUVWMG9udG1Ub293czJPYXV2Z05FSmgwVVZFTTNXYlNCRXM5TElqQWNRaWEyZnBzZ3d1NmEycjZiRnBvd1FMdnRBTEthejFkbXdEcmkydmNjNFRQZDQ0Z0ZDU0dFb2kzWllRPT0iLCJhdXRoVGFnIjoibXhhYU1FQzc3UUN5bXM5WFpzQTY0Zz09In0%3D" style="text-decoration:underline;" title="delta.com/memberguide Terms">delta.com/memberguide</a>. Delta Vacations packages will earn Medallion Qualification Dollars (MQDs) based on the eligible value of package, as apportioned between all travelers in the booking. To learn about earning toward Medallion Status, visit 
+<a   data-linkto="https://" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImViM2E4YTViLWZiZmUtNDUzNi05NjRlLTZmYzNjNzM3MWUxOSIsImRla1ZlcnNpb24iOjEsIml2IjoiRVJZbUlJNXJ3UC9GdGJjLzNmL2pUdz09IiwiY2lwaGVyVGV4dCI6IlZkb2ZtTFRGZ2hhb3ZjZmsyS24xZ3dVeXV3UjRXUmd1enNmd0JGTHorWFBYZ2Z5N0JqejRYcEVzNVY2R3JnRHRmM3k4SnIyMGxFNEN0c2o1a2xLSlFBbjRmamwxVExCTlJsNGVFUlltSUk1cndQL0Z0YmMvM2YvalR3PT0iLCJhdXRoVGFnIjoiK1pKU2lVQUorSDQ1ZFV5d1RVWmVIZz09In0%3D" style="text-decoration:underline;" title="Delta Vacations Terms 2">delta.com/us/en/delta-vacations/skymiles-member-experience/earn-miles</a>. Bonus miles do not count toward Medallion Status or Million Miler&trade; status. Please allow 8 weeks after qualification for miles to be posted to your account. Offers void where prohibited by law. Offers subject to change without notice. Other restrictions may apply.</li></ul>
+<p style="margin: 0; padding: 0;color:#7C828A; font-size:12px; mso-line-height-rule: exactly; line-height:120%; font-family:arial,helvetica,sans-serif;">
+  <br>
+  <b>Redemption Instructions</b><br>
+  <br>
+  Promotional code will always be validated and appropriate discount will be deducted if terms and conditions are met.</p><ul>
+  <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Via the Internet:<ul>
+    <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+     Enter promotional code SMOFFER250 in the Promo Code/eCertificate box on the Booking page.</li></ul></li><li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+   Via Customer Engagement Center or Travel Advisor:<ul>
+    <li style="margin: 0px; padding: 0px; color: rgb(124, 130, 138); font-size: 12px; line-height: 120%; font-family: arial, helvetica, sans-serif;">
+     At time of reservation, you must refer to promotional code &nbsp;SMOFFER250.</li></ul></li></ul></div></td></tr></table>
+                                  
+                                </td>
+                              </tr>
+                              <!-- END TERMS REGION -->
+                              <!-- BEGIN FOOTER REGION -->
+                              <tr>
+                                <td align="center" valign="top">
+                                  <!-- BEGIN FOOTER INFO -->
+<table border="0" cellpadding="0" cellspacing="0" class="darkmode" role="presentation" width="100%">
+  <tr>
+    <td class="darkmode" id="Footer" style="font-family:arial,helvetica,sans-serif; padding:0 30px 20px 30px; font-size:12px; color:#7C828A; line-height:14px;" valign="top" width="100%">
+      
+       
+      
+      <br>
+      <br>
+      <a  title="Unsubscribe"  data-linkto="cloudpageslandingpage" href="https://click.o.delta.com/u/?qs=eyJkZWtJZCI6ImJmMmE1OWY0LTdkMDctNGRmYi1iZGVlLTIwYTBhZjk5OWRhMSIsImRla1ZlcnNpb24iOjEsIml2IjoicElwUk5LMHV5MVkxMWZlWUo3M3JkUT09IiwiY2lwaGVyVGV4dCI6IjV5NHM4TjlaUXVlQnVPRjRGY0YxT1E0a09zOGhxMU54NGFuSkxHaktYSXJiNEZxZUdaVjh5ZWNVT2Q0aTlubHpMS1l5L3hmTUdnRjE3UWFla0s2bWdiWWNTbWdhbktmejBXRjVwSXBSTkswdXkxWTExZmVZSjczcmRRPT0iLCJhdXRoVGFnIjoibnBDdXBvRzJIRXBvR3B5bjg5RmhlUT09In0%3D" target="_blank" style="font-size:12px; font-weight:normal; text-decoration: underline; color:#4470C3;">Unsubscribe</a>      
+      
+      <br>
+      <br>
+      
+      This email was sent to: 
+      <a alias="emailsentto" conversion="false" data-linkto="other" href="mailto:MGRAND@MARKGRAND.COM" style="font-size:12px; font-weight:normal; text-decoration: underline; color:#4470C3;">MGRAND@MARKGRAND.COM</a>
+      
+      <br>
+      <br>
+      
+      &copy; 2026 Delta Air Lines, Inc. All rights reserved.<br>
+      Delta Blvd. P.O. Box 20706 &bull; Atlanta, GA 30320-6001<br>
+      <br>
+      
+      <div style="text-align: right;" aria-hidden="true">
+        <span style="color:#efefef; font-size:10px;" aria-hidden="true"><!--[if !mso]><!-- --><span class="gmail-darken"><span class="keep-dark"><!--<![endif]-->AA9021860227260658A01DSPOPAA902186A01D<!--[if !mso]><!-- --></span></span><!--<![endif]--></span>
+      </div>
+    </td>
+  </tr> 
+</table>
+<!-- END FOOTER INFO -->
+                                </td>
+                              </tr>
+                              <!-- END FOOTER REGION -->
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                    <!--====== END FOOTER BODY TABLE ======-->
+                  </td>
+                </tr>
+              </table>
+              <!-- END CONTAINER TABLE FOR FOOTER -->
+            </td>
+          </tr>
+        </table>
+        <!-- END OUTER TABLE WITH 100% WIDTH -->
+      </div>
+    </body>
+  </html>
+
+--R0pj71SJV5jP=_?:--
+

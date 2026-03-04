@@ -1,0 +1,11 @@
+{
+  "email": "legitimate/Delta Deals.eml",
+  "_description": "Delta Air Lines marketing email — CSS-wrapper div (font-size:0 with <style> blocks) and class='preheader' div should not trigger hidden text",
+  "modules": {
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}

@@ -35,6 +35,11 @@ function checkHtmlManipulation(htmlBody) {
   // No spam injection needs this specific combination of properties.
   var PREHEADER_RE = /(?:max-height\s*:\s*0(?:px)?|overflow\s*:\s*hidden|mso-hide\s*:\s*all)/i;
 
+  // Class name that explicitly identifies a preheader element.  Many email
+  // builders use <div class="preheader" style="display:none"> without the
+  // max-height / overflow / mso-hide combo that PREHEADER_RE expects.
+  var PREHEADER_CLASS_RE = /\bpreheader\b/i;
+
   // HTML void elements — they can never contain text, so skip them even if
   // they carry a hidden style (e.g. <br style="display:none">).
   var VOID_ELEMENTS = {
@@ -112,6 +117,11 @@ function checkHtmlManipulation(htmlBody) {
                    /visibility\s*:\s*hidden/i.test(styleVal);
     if (isHiding && PREHEADER_RE.test(styleVal)) continue;
 
+    // Class-based preheader: <div class="preheader" style="display:none">
+    // without the overflow/max-height combo.  The class name is an explicit
+    // declaration of intent by the email builder.
+    if (isHiding && PREHEADER_CLASS_RE.test(attrs['class'] || '')) continue;
+
     // ── [B] Styled button or themed element with a coloured background ───────
     // White text colour is only invisible against a white/transparent
     // background.  Three signals indicate the background is non-white and
@@ -157,10 +167,12 @@ function checkHtmlManipulation(htmlBody) {
       ? _innerHtmlExcludingOverrides(htmlBody, tokens, ti, closePos, styleVal)
       : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
 
-    // [B] Strip tags then decode HTML entities before word-splitting so that
+    // [B] Strip <style> blocks (CSS rules are not visible text), then strip
+    // remaining tags and decode HTML entities before word-splitting so that
     // elements containing only &nbsp; / &#8203; / &zwnj; etc. yield 0 words
     // and are correctly skipped rather than flagged as hidden content.
     var innerText = innerHtml
+      .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ')
       .replace(/<[^>]+>/g, ' ')
       .replace(ENTITY_RE, ' ')
       .trim();
