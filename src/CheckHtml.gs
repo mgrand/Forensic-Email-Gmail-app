@@ -1,0 +1,525 @@
+// CheckHtml.gs — Module 8: HTML Manipulation
+
+function checkHtmlManipulation(htmlBody) {
+  var indicators = [];
+  if (!htmlBody) return indicators;
+
+  // 1. Hidden text — accessibility-aware detection
+  //
+  // Three signals separate malicious hidden text from legitimate screen-reader
+  // accessibility patterns:
+  //
+  //  Signal 1 (skip — accessibility): style contains the sr-only combination:
+  //    position:absolute  +  (clip:rect | clip-path:inset | width:1px)
+  //    No phishing email needs this specific combination.
+  //
+  //  Signal 2 (skip — accessibility): element has a well-known a11y class name
+  //    (.sr-only, .visually-hidden, .screen-reader-text, etc.) AND does NOT
+  //    carry aria-hidden="true" (which would hide it from screen readers too,
+  //    making it accessibility-defeating rather than accessibility-providing).
+  //
+  //  Signal 3 (severity): word count of the element's text content.
+  //    aria-hidden="true" on a visually-hidden element → MEDIUM (hidden from all)
+  //    word count > CONFIG.HIDDEN_TEXT_WORD_THRESHOLD → MEDIUM (too long to be a button label or skip link)
+  //    word count 1–CONFIG.HIDDEN_TEXT_WORD_THRESHOLD, no a11y class → LOW  (short, ambiguous; note but don't alarm)
+  //    word count 0 (empty / nested-only) → skip (nothing to inject)
+
+  var HIDDEN_STYLE_RE  = /(?:(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white|rgba?\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
+  var SR_ONLY_STYLE_RE = /position\s*:\s*absolute/i;
+  var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
+  var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
+
+  // [A] Preheader pattern: display:none combined with max-height:0 or overflow:hidden
+  // is the canonical way email senders inject inbox-preview text that is not shown
+  // in the rendered body. Every commercial and transactional email uses this.
+  // No spam injection needs this specific combination of properties.
+  var PREHEADER_RE = /(?:max-height\s*:\s*0(?:px)?|overflow\s*:\s*hidden|mso-hide\s*:\s*all)/i;
+
+  // HTML void elements — they can never contain text, so skip them even if
+  // they carry a hidden style (e.g. <br style="display:none">).
+  var VOID_ELEMENTS = {
+    area:1, base:1, br:1, col:1, embed:1, hr:1, img:1, input:1,
+    link:1, meta:1, param:1, source:1, track:1, wbr:1
+  };
+
+  // [B] Entity-stripping pattern applied before word-splitting.
+  // Without this, &nbsp; (6 chars), &#8203; (zero-width space), &zwnj; and
+  // similar entities are counted as words, causing false positives on
+  // layout-spacer elements that contain nothing but whitespace entities.
+  var ENTITY_RE = /&(?:[a-zA-Z]{1,10}|#x?[\da-fA-F]{1,6});/g;
+
+  var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
+  var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
+  var hiddenSnippets   = [];  // collected for the "View Elements" detail card
+
+  // Tokenize the HTML once. _tokenizeHtml() scans character-by-character so
+  // that '>' inside quoted attribute values (e.g. data-x="a>b") is never
+  // mistaken for a tag-end marker. _findMatchingCloseIdx() then uses nesting
+  // depth counting so the correct outer </tag> is found even when same-name
+  // elements are nested inside the flagged element.
+  var tokens = _tokenizeHtml(htmlBody);
+
+  // [C] consumedUntil holds the endIndex of the last matched closing tag.
+  // Any token whose opening '<' falls at or before this position is nested
+  // inside an already-flagged element and must not be counted again.
+  // This prevents a hidden outer <div> and the hidden <span> it wraps from
+  // each producing a separate indicator for the same injected content.
+  // Note: consumedUntil is only advanced when an element is actually flagged,
+  // not when it is skipped (preheader / a11y), so inner suspicious elements
+  // inside a legitimately-hidden wrapper are still examined.
+  var consumedUntil = -1;
+
+  // [D] darkBgEndIdx tracks the endIndex of the outermost ancestor element
+  // that has a non-white background (bgcolor attribute or background-color
+  // style).  White text inside such an ancestor is visible, not hidden.
+  var darkBgEndIdx = -1;
+
+  for (var ti = 0; ti < tokens.length; ti++) {
+    var tok = tokens[ti];
+
+    // [C] Skip tokens nested inside an already-flagged hidden element
+    if (tok.index <= consumedUntil) continue;
+
+    if (tok.type !== 'open') continue;        // skip close / selfclose tokens
+    if (VOID_ELEMENTS[tok.name]) continue;    // void elements contain no text
+
+    // Only examine tags that carry a hidden-text style
+    var attrs    = _parseTagAttrs(tok.attrsStr);
+    var styleVal = attrs['style'] || '';
+
+    // [D] Track ancestors with non-white backgrounds so that descendant
+    // white-text elements are recognised as visible themed content.
+    var bgcAttr = attrs['bgcolor'] || '';
+    var hasAncestorBg =
+      (bgcAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcAttr)) ||
+      /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(styleVal);
+    if (hasAncestorBg) {
+      var bgClose = _findMatchingCloseIdx(tokens, ti);
+      if (bgClose !== -1) {
+        var bgEnd = tokens[bgClose].endIndex;
+        if (bgEnd > darkBgEndIdx) darkBgEndIdx = bgEnd;
+      }
+    }
+    if (!HIDDEN_STYLE_RE.test(styleVal)) continue;
+
+    // ── [A] Preheader skip ────────────────────────────────────────────────────
+    // display:none or visibility:hidden combined with overflow:hidden /
+    // max-height:0 / mso-hide:all is the standard email preheader pattern —
+    // a collapsed invisible container used only for inbox-preview text.
+    // Some senders (e.g. LinkedIn) use visibility:hidden instead of
+    // display:none; both forms are equally safe to skip.
+    var isHiding = /display\s*:\s*none/i.test(styleVal) ||
+                   /visibility\s*:\s*hidden/i.test(styleVal);
+    if (isHiding && PREHEADER_RE.test(styleVal)) continue;
+
+    // ── [B] Styled button or themed element with a coloured background ───────
+    // White text colour is only invisible against a white/transparent
+    // background.  Three signals indicate the background is non-white and
+    // the element is a visible styled component, not a hidden-text injection:
+    //   • cursor:pointer in the style — marks a clickable element
+    //   • bgcolor="<non-white-hex>" HTML attribute — legacy table cell colouring
+    //   • background(-color):<non-white-hex> in the style — CSS background
+    // A non-white hex is identified by containing at least one digit 0–9 (all
+    // white/near-white hex values consist entirely of the letters a–f).
+    // consumedUntil is advanced to suppress nested label spans (e.g.
+    // <span style="color:#fff">) that would otherwise be examined separately.
+    if (/(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white\b)/i.test(styleVal)) {
+      var bgcolorAttr = attrs['bgcolor'] || '';
+      var hasNonWhiteBackground =
+        /cursor\s*:\s*pointer/i.test(styleVal) ||
+        (bgcolorAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcolorAttr)) ||
+        /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(styleVal);
+      if (hasNonWhiteBackground || tokens[ti].index < darkBgEndIdx) {
+        var btnClose = _findMatchingCloseIdx(tokens, ti);
+        if (btnClose !== -1) consumedUntil = tokens[btnClose].endIndex;
+        continue;
+      }
+    }
+
+    // ── Signal 1: sr-only CSS combination → accessibility, skip ──────────────
+    if (SR_ONLY_STYLE_RE.test(styleVal) && SR_ONLY_CLIP_RE.test(styleVal)) continue;
+
+    // ── Signal 2: a11y class name (not aria-hidden="true") → accessibility ───
+    var classVal   = attrs['class'] || '';
+    var ariaHidden = (attrs['aria-hidden'] || '').toLowerCase() === 'true';
+
+    if (A11Y_CLASS_RE.test(classVal) && !ariaHidden) continue;
+
+    // ── Signal 3 / Signal 4: classify by aria-hidden and word count ──────────
+    // _findMatchingCloseIdx() counts nesting depth so that a hidden <div> that
+    // contains inner <div> elements still has its content extracted correctly.
+    // _innerHtmlExcludingOverrides() then removes child subtrees that carry an
+    // explicit display or visibility override — those children are rendered by
+    // the browser and their text is not actually hidden, so including them in
+    // the word count would produce false positives.
+    var closePos  = _findMatchingCloseIdx(tokens, ti);
+    var innerHtml = closePos !== -1
+      ? _innerHtmlExcludingOverrides(htmlBody, tokens, ti, closePos, styleVal)
+      : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
+
+    // [B] Strip tags then decode HTML entities before word-splitting so that
+    // elements containing only &nbsp; / &#8203; / &zwnj; etc. yield 0 words
+    // and are correctly skipped rather than flagged as hidden content.
+    var innerText = innerHtml
+      .replace(/<[^>]+>/g, ' ')
+      .replace(ENTITY_RE, ' ')
+      .trim();
+    var words = innerText.split(/\s+/).filter(function(w) { return w.length > 1; });
+
+    if (ariaHidden || words.length > CONFIG.HIDDEN_TEXT_WORD_THRESHOLD) {
+      // Definitely suspicious: hidden from everyone, or too long to be an a11y label
+      suspiciousHidden++;
+      hiddenSnippets.push({
+        tag:   tok.name,
+        style: styleVal.substring(0, CONFIG.SNIPPET_STYLE_MAX),
+        cls:   classVal ? classVal.substring(0, CONFIG.SNIPPET_CLASS_MAX) : '',
+        aria:  ariaHidden,
+        text:  innerText.substring(0, CONFIG.SNIPPET_TEXT_MAX),
+        type:  'suspicious'
+      });
+      // [C] Consume this element's byte range to suppress its nested children
+      if (closePos !== -1) consumedUntil = tokens[closePos].endIndex;
+    } else if (words.length > 0) {
+      // Short hidden text with no a11y class — could be either; flag at LOW
+      ambiguousHidden++;
+      hiddenSnippets.push({
+        tag:   tok.name,
+        style: styleVal.substring(0, CONFIG.SNIPPET_STYLE_MAX),
+        cls:   classVal ? classVal.substring(0, CONFIG.SNIPPET_CLASS_MAX) : '',
+        aria:  ariaHidden,
+        text:  innerText.substring(0, CONFIG.SNIPPET_TEXT_MAX),
+        type:  'ambiguous'
+      });
+      // [C] Consume this element's byte range to suppress its nested children
+      if (closePos !== -1) consumedUntil = tokens[closePos].endIndex;
+    }
+    // words.length === 0 → empty element or purely nested markup; skip
+  }
+
+  // Persist snippets so the "View Elements" button can display them later.
+  // Stored in two separate keys so each button only shows its own elements.
+  // Overwritten on every analysis.
+  try {
+    var props = PropertiesService.getUserProperties();
+    props.setProperty('fe_hidden_snippets_suspicious',
+      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; })));
+    props.setProperty('fe_hidden_snippets_ambiguous',
+      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; })));
+  } catch (err) {
+    // Non-fatal — the detail card will show a "no data" message if read fails
+  }
+
+  if (suspiciousHidden > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'medium',
+      category: 'Hidden Text',
+      description: suspiciousHidden + ' hidden element(s) found whose style and content are inconsistent with ' +
+                   'standard accessibility patterns (sr-only). This technique is typically used to inject ' +
+                   'invisible content to manipulate spam filters.'
+    });
+  }
+  if (ambiguousHidden > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'low',
+      category: 'Possible Hidden Text',
+      description: ambiguousHidden + ' short hidden element(s) found that may be accessibility labels ' +
+                   '(e.g. screen-reader button descriptions) or minor invisible content. ' +
+                   'No recognised accessibility class was present.'
+    });
+  }
+
+  // 2 & 3. Tracking pixels [F] and image-heavy check [D] — single pass over
+  // the already-computed token list.
+  //
+  // [F] Pixel detection uses the tokenizer rather than the old /<img[^>]*>/
+  // regex so that '>' inside quoted attribute values cannot corrupt the match.
+  //
+  // [D] Alt-text words are extracted from each <img> token and added to the
+  // visible word count. Alt text represents real content (screen readers read
+  // it; it often describes the image) and should count against the
+  // "image-only" heuristic to avoid false positives on emails that have good
+  // image descriptions but little body text.
+  var pixelCount = 0;
+  var imgCount   = 0;
+  var altWords   = 0;
+
+  tokens.forEach(function(tok) {
+    if (tok.name !== 'img') return;
+    imgCount++;
+    var imgAttrs = _parseTagAttrs(tok.attrsStr);
+
+    // [F] Tracking pixel: both width and height HTML attributes equal 1
+    var w = (imgAttrs['width']  || '').trim();
+    var h = (imgAttrs['height'] || '').trim();
+    if (/^0*1$/.test(w) && /^0*1$/.test(h)) pixelCount++;
+
+    // [D] Decode alt-text entities, then count words with length > 2
+    var alt = (imgAttrs['alt'] || '').replace(ENTITY_RE, ' ').trim();
+    if (alt) {
+      altWords += alt.split(/\s+/).filter(function(w) { return w.length > 2; }).length;
+    }
+  });
+
+  if (pixelCount > 0) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'low',
+      category: 'Tracking Pixels',
+      description: pixelCount + ' 1\u00D71 pixel image(s) found. These are used to silently notify the sender when you open the email, confirming your address is active.'
+    });
+  }
+
+  // [D] Visible word count: strip tags, decode entities, then add alt-text
+  // words so that emails with meaningful image descriptions are not penalised.
+  var stripped  = htmlBody
+    .replace(/<[^>]+>/g, ' ')
+    .replace(ENTITY_RE, ' ')
+    .replace(/\s+/g, ' ').trim();
+  var wordCount = stripped.split(' ').filter(function(w) { return w.length > 2; }).length
+                + altWords;
+
+  if (imgCount >= CONFIG.IMAGE_ONLY_MIN_IMAGES && wordCount < CONFIG.IMAGE_ONLY_MAX_WORDS) {
+    indicators.push({
+      module: 'HTML Manipulation', severity: 'medium',
+      category: 'Image-Heavy Email',
+      description: 'This email contains ' + imgCount + ' images and only ~' + wordCount +
+                   ' readable words (including image alt text). Phishing emails often embed ' +
+                   'text in images to bypass text-based content filters.'
+    });
+  }
+
+  return indicators;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HTML tokenizer helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Tokenizes an HTML string into an array of tag tokens.
+ *
+ * Unlike a simple /<tag ...>/ regex, this function scans the source
+ * character-by-character so that a '>' appearing inside a quoted attribute
+ * value — e.g. data-value="a>b" — is never mistaken for the tag-end marker.
+ *
+ * Each token in the returned array has the shape:
+ *   { type: 'open'|'close'|'selfclose',
+ *     name: string,       // lower-cased tag name
+ *     attrsStr: string,   // raw text after the tag name (for _parseTagAttrs)
+ *     raw: string,        // the full tag text including < and >
+ *     index: number,      // byte offset of '<' in the source
+ *     endIndex: number }  // byte offset of '>' in the source
+ *
+ * Text nodes, HTML comments (<!-- -->), DOCTYPE declarations, and processing
+ * instructions are silently skipped — only element tags are returned.
+ */
+function _tokenizeHtml(html) {
+  var tokens = [];
+  var i      = 0;
+  var len    = html.length;
+
+  while (i < len) {
+    // Advance to the next '<'
+    var lt = html.indexOf('<', i);
+    if (lt === -1) break;
+
+    // ── Skip HTML comments: <!-- ... --> ──────────────────────────────────────
+    if (html.substr(lt, 4) === '<!--') {
+      var ce = html.indexOf('-->', lt + 4);
+      i = (ce !== -1) ? ce + 3 : len;
+      continue;
+    }
+
+    // ── Skip DOCTYPE / processing instructions / CDATA ────────────────────────
+    var ch1 = html.charAt(lt + 1);
+    if (ch1 === '!' || ch1 === '?') {
+      var ge = html.indexOf('>', lt + 1);
+      i = (ge !== -1) ? ge + 1 : len;
+      continue;
+    }
+
+    // ── Scan to the real tag-end '>', honouring quoted attribute values ────────
+    var j      = lt + 1;
+    var inQ    = '';   // current quote character, or '' when not inside a quote
+    var tagEnd = -1;
+
+    while (j < len) {
+      var ch = html.charAt(j);
+      if (inQ) {
+        if (ch === inQ) inQ = '';          // closing quote — leave quoted section
+      } else {
+        if      (ch === '"' || ch === "'") inQ = ch;   // enter quoted section
+        else if (ch === '>')               { tagEnd = j; break; }
+      }
+      j++;
+    }
+
+    if (tagEnd === -1) break;  // unclosed tag — malformed HTML, stop scanning
+
+    var raw     = html.substring(lt, tagEnd + 1);  // includes < and >
+    var content = raw.slice(1, -1);                 // strips < and >
+
+    var type, name, attrsStr;
+
+    if (content.charAt(0) === '/') {
+      // ── Closing tag: </tagname> ───────────────────────────────────────────
+      type     = 'close';
+      name     = ((content.slice(1).match(/^\s*(\w+)/) || [])[1] || '').toLowerCase();
+      attrsStr = '';
+    } else {
+      // ── Opening or self-closing tag ───────────────────────────────────────
+      // A trailing '/' before '>' marks an XHTML self-closing tag (<br/>).
+      var selfClose = content.charAt(content.length - 1) === '/';
+      var body      = selfClose ? content.slice(0, -1) : content;
+      var nmMatch   = body.match(/^\s*(\w+)/);
+      if (!nmMatch) { i = tagEnd + 1; continue; }  // not a real element (e.g. <![CDATA[)
+      name     = nmMatch[1].toLowerCase();
+      attrsStr = body.slice(nmMatch[0].length);     // everything after the tag name
+      type     = selfClose ? 'selfclose' : 'open';
+    }
+
+    if (name) {
+      tokens.push({ type: type, name: name, attrsStr: attrsStr,
+                    raw: raw, index: lt, endIndex: tagEnd });
+    }
+    i = tagEnd + 1;
+  }
+
+  return tokens;
+}
+
+/**
+ * Parses a tag's attribute string (the text that follows the tag name, before
+ * the closing '>' or '/>') into a lower-cased key → value plain object.
+ *
+ * Handles double-quoted, single-quoted, and unquoted attribute values.
+ * Attribute names containing hyphens (e.g. aria-hidden, data-value) are
+ * preserved in full and lower-cased.
+ *
+ * Example:
+ *   _parseTagAttrs(' class="foo" aria-hidden="true" style=\'display:none\'')
+ *   → { class: 'foo', 'aria-hidden': 'true', style: 'display:none' }
+ */
+function _parseTagAttrs(attrsStr) {
+  var attrs = {};
+  // Matches: optional-whitespace  attr-name  optional(= value)
+  // Value can be "double-quoted", 'single-quoted', or an unquoted token.
+  var re = /\s*([\w:.-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]*)))?/g;
+  var m;
+  while ((m = re.exec(attrsStr)) !== null) {
+    if (!m[1]) continue;
+    attrs[m[1].toLowerCase()] =
+      m[2] !== undefined ? m[2] :
+      m[3] !== undefined ? m[3] :
+      m[4] !== undefined ? m[4] : '';
+  }
+  return attrs;
+}
+
+/**
+ * Returns the index within `tokens` of the closing tag that correctly matches
+ * the opening tag at `tokens[openPos]`.
+ *
+ * Depth counting ensures correctness for nested same-name elements:
+ *
+ *   <div style="display:none">          ← openPos (depth starts at 1)
+ *     <div class="inner">text</div>     ← depth goes to 2 then back to 1
+ *   </div>                              ← depth reaches 0 → this index returned
+ *
+ * Returns -1 if no matching closing tag is found (e.g. malformed HTML).
+ */
+function _findMatchingCloseIdx(tokens, openPos) {
+  var name  = tokens[openPos].name;
+  var depth = 1;
+  for (var k = openPos + 1; k < tokens.length; k++) {
+    if (tokens[k].name !== name) continue;
+    if      (tokens[k].type === 'open')  { depth++; }
+    else if (tokens[k].type === 'close') { if (--depth === 0) return k; }
+  }
+  return -1;
+}
+
+/**
+ * Returns the inner HTML of a hidden element with the byte ranges of any
+ * child elements that explicitly override the parent's hiding style removed.
+ *
+ * Only display:none → display:<non-none> and visibility:hidden →
+ * visibility:visible overrides are detected.  These are the CSS properties
+ * where a single child attribute reliably overrules the ancestor's value and
+ * makes the child's content visible to the user.  color and font-size
+ * overrides are not detected — without a full CSS cascade they cannot be
+ * determined reliably, and they are far less commonly legitimately overridden.
+ *
+ * @param {string} html          Full HTML source string.
+ * @param {Array}  tokens        Token array produced by _tokenizeHtml().
+ * @param {number} openPos       Index in tokens[] of the outer open tag.
+ * @param {number} closePos      Index in tokens[] of the matching close tag.
+ * @param {string} hidingStyleVal style attribute value of the outer element.
+ * @returns {string} Inner HTML with overriding child subtrees excised.
+ */
+function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingStyleVal) {
+  var isDisplayNone      = /display\s*:\s*none/i.test(hidingStyleVal);
+  var isVisibilityHidden = /visibility\s*:\s*hidden/i.test(hidingStyleVal);
+  // font-size:0 is used as a whitespace-collapse layout trick in email HTML
+  // (prevents gaps between display:inline-block children).  Any child that
+  // declares its own non-zero font-size is fully visible, so its subtree must
+  // be stripped before the word count is taken to avoid false positives.
+  var isFontSizeZero     = /font-size\s*:\s*0\s*(?:px|pt|em|rem)?(?!\d)/i.test(hidingStyleVal);
+
+  // Fast path: none of the properties we can track are hiding this element.
+  if (!isDisplayNone && !isVisibilityHidden && !isFontSizeZero) {
+    return html.substring(tokens[openPos].endIndex + 1, tokens[closePos].index);
+  }
+
+  // A child overrides display:none if it sets display to any value other than
+  // none/inherit/initial/unset (all of which continue to hide the element).
+  // A child overrides visibility:hidden only if it explicitly sets
+  // visibility:visible (visibility:inherit would continue to hide it).
+  // A child overrides font-size:0 if it sets any non-zero font-size.
+  var OVERRIDE_DISPLAY_RE =
+    /display\s*:\s*(?!none\b|inherit\b|initial\b|unset\b)[\w-]+/i;
+  var OVERRIDE_VIS_RE  = /visibility\s*:\s*visible/i;
+  var OVERRIDE_FONT_RE = /font-size\s*:\s*(?!0\b)\d/i;
+
+  // Walk child tokens and collect byte ranges that belong to overriding subtrees.
+  var skipRanges = [];
+  var skipUntil  = -1;
+
+  for (var i = openPos + 1; i < closePos; i++) {
+    var tok = tokens[i];
+    if (tok.index <= skipUntil) continue;  // already inside a skipped subtree
+    if (tok.type !== 'open') continue;
+
+    var childStyle = (_parseTagAttrs(tok.attrsStr)['style'] || '');
+    var overrides  =
+      (isDisplayNone      && OVERRIDE_DISPLAY_RE.test(childStyle)) ||
+      (isVisibilityHidden && OVERRIDE_VIS_RE.test(childStyle))     ||
+      (isFontSizeZero     && OVERRIDE_FONT_RE.test(childStyle));
+
+    if (overrides) {
+      var childClose = _findMatchingCloseIdx(tokens, i);
+      var rangeEnd   = childClose !== -1 ? tokens[childClose].endIndex : tok.endIndex;
+      skipRanges.push([tok.index, rangeEnd]);
+      skipUntil = rangeEnd;
+    }
+  }
+
+  var startOffset = tokens[openPos].endIndex + 1;
+  var endOffset   = tokens[closePos].index;
+
+  if (skipRanges.length === 0) {
+    return html.substring(startOffset, endOffset);
+  }
+
+  // Stitch together the inner HTML with the overriding child ranges excised.
+  var parts = [];
+  var pos   = startOffset;
+  for (var j = 0; j < skipRanges.length; j++) {
+    var skipStart = skipRanges[j][0];
+    var skipEnd   = skipRanges[j][1] + 1;  // +1: exclusive upper bound
+    if (skipStart > pos) parts.push(html.substring(pos, skipStart));
+    pos = skipEnd;
+  }
+  if (pos < endOffset) parts.push(html.substring(pos, endOffset));
+
+  return parts.join('');
+}

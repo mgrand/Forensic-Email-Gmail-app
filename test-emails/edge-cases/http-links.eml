@@ -1,0 +1,10 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: HTTP link test
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Visit our page:</p>
+<a href="http://www.example.com/page">Click here</a>
+</body></html>

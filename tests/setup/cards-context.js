@@ -6,6 +6,10 @@ const path = require('path');
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
+// Cards.gs depends on Settings.gs for getModuleSettings() (called by
+// buildSettingsCard).  Load order matters: Settings first, then Cards.
+var CARDS_FILES = ['Settings.gs', 'Cards.gs'];
+
 /**
  * Builds a fresh Node.js vm context that contains Google API mocks and has
  * Cards.gs executed inside it, making all card-building functions available
@@ -35,8 +39,10 @@ function createCardsContext(overrides) {
 
   vm.createContext(context);
 
-  var cardsSrc = fs.readFileSync(path.join(SRC_DIR, 'Cards.gs'), 'utf8');
-  vm.runInContext(cardsSrc, context);
+  CARDS_FILES.forEach(function(file) {
+    var src = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
+    vm.runInContext(src, context);
+  });
 
   return context;
 }

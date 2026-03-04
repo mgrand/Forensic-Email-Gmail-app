@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/double-extension-attachment.eml",
+  "_description": "Attachment named invoice.pdf.exe should trigger double extension trick",
+  "modules": {
+    "attachments": {
+      "indicators": [
+        { "severity": "high", "category": "Double Extension Trick", "description": "invoice.pdf.exe" }
+      ]
+    }
+  }
+}

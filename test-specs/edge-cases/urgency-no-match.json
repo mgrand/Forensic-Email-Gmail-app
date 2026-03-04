@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/urgency-no-match.eml",
+  "_description": "Informational email mentioning urgency in a non-threatening way — should produce no urgency indicators",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

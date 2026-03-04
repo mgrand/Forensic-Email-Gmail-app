@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/http-links.eml",
+  "_description": "Email with an HTTP (not HTTPS) link should flag unencrypted link",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Unencrypted HTTP Links", "description": "plain HTTP" }
+      ]
+    }
+  }
+}

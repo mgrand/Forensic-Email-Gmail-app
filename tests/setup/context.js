@@ -6,14 +6,29 @@ const path = require('path');
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
+// Source files loaded in dependency order: Config first (constants), then
+// Analyzer (shared helpers), then all Check* modules.
+var ANALYZER_FILES = [
+  'Config.gs',
+  'Analyzer.gs',
+  'CheckAuth.gs',
+  'CheckSpoofing.gs',
+  'CheckTyposquatting.gs',
+  'CheckLinks.gs',
+  'CheckUrgency.gs',
+  'CheckCredentials.gs',
+  'CheckAttachments.gs',
+  'CheckHtml.gs'
+];
+
 /**
  * Builds a fresh Node.js vm context that contains Google API mocks and has
- * Analyzer.gs executed inside it, making all check*() functions available
- * as properties of the returned context object.
+ * all analyzer source files executed inside it, making all check*() functions
+ * available as properties of the returned context object.
  *
- * A new context is created for every call so that module-level state inside
- * Analyzer.gs (e.g. constants defined with `var`) and the PropertiesService
- * in-memory store are fully isolated between module runs.
+ * A new context is created for every call so that module-level state
+ * (e.g. constants defined with `var`) and the PropertiesService in-memory
+ * store are fully isolated between module runs.
  *
  * @param {Object} [overrides] Optional additional globals to inject into the
  *   context, e.g. a custom PropertiesService with pre-populated properties.
@@ -27,7 +42,7 @@ function createAnalyzerContext(overrides) {
 
   var context = Object.assign(
     {
-      // Google API stubs visible to Analyzer.gs at load time and call time.
+      // Google API stubs visible to source files at load time and call time.
       GmailApp:          gmailMock.create(),
       PropertiesService: propsMock.create(),
       Logger:            loggerMock.create(),
@@ -40,8 +55,10 @@ function createAnalyzerContext(overrides) {
 
   vm.createContext(context);
 
-  var analyzerSrc = fs.readFileSync(path.join(SRC_DIR, 'Analyzer.gs'), 'utf8');
-  vm.runInContext(analyzerSrc, context);
+  ANALYZER_FILES.forEach(function(file) {
+    var src = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
+    vm.runInContext(src, context);
+  });
 
   return context;
 }

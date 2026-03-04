@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/legitimate-multi-subdomain.eml",
+  "_description": "4-level subdomain URL (app.us-east-1.service.example.com) — should flag excessive subdomains at threshold 4",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Excessive Subdomains" }
+      ]
+    }
+  }
+}

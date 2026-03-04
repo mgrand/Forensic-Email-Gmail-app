@@ -36,7 +36,7 @@ function onGmailMessage(e) {
     subject:  msg.getSubject(),
     from:     msg.getFrom(),
     date:     msg.getDate().toDateString(),
-    body:     msg.getPlainBody().substring(0, 8000),
+    body:     msg.getPlainBody().substring(0, CONFIG.BODY_MAX_LENGTH),
     htmlBody: htmlBody,
     links:    _extractLinks(htmlBody),
     headers: {
@@ -81,7 +81,7 @@ function onSettings(e) {
 /**
  * Extracts href + anchor text from an HTML email body.
  * Skips mailto:, javascript:, and anchor-only (#) links.
- * Capped at 30 links to keep processing manageable.
+ * Capped at CONFIG.MAX_LINKS links to keep processing manageable.
  *
  * @param {string} html
  * @returns {{ href: string, text: string }[]}
@@ -90,10 +90,10 @@ function _extractLinks(html) {
   var links = [];
   var re = /<a[^>]+href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
   var m;
-  while ((m = re.exec(html)) !== null && links.length < 30) {
+  while ((m = re.exec(html)) !== null && links.length < CONFIG.MAX_LINKS) {
     var href = m[1];
     if (href.indexOf('mailto:') === 0 || href.indexOf('javascript:') === 0) continue;
-    var text = m[2].replace(/<[^>]+>/g, '').trim().substring(0, 100);
+    var text = m[2].replace(/<[^>]+>/g, '').trim().substring(0, CONFIG.ANCHOR_TEXT_MAX_LENGTH);
     links.push({ href: href, text: text });
   }
   return links;

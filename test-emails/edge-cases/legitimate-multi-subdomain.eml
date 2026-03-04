@@ -1,0 +1,10 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Multi-subdomain link
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Check status at:</p>
+<a href="https://app.us-east-1.service.example.com/status">View status</a>
+</body></html>

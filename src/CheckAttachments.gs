@@ -1,0 +1,70 @@
+// CheckAttachments.gs — Module 7: Dangerous Attachments
+
+function checkAttachments(message) {
+  var indicators = [];
+  var attachments;
+
+  try {
+    attachments = message.getAttachments();
+  } catch (e) {
+    return indicators;
+  }
+  if (!attachments || attachments.length === 0) return indicators;
+
+  var highRisk  = [];
+  var macros    = [];
+  var archives  = [];
+  var doubleExt = [];
+
+  attachments.forEach(function(att) {
+    var name    = att.getName() || '';
+    var nameLow = name.toLowerCase();
+
+    // Double extension trick  (e.g. invoice.pdf.exe)
+    if (/\.\w{2,4}\.(exe|bat|cmd|vbs|ps1|scr|hta|jar|msi|pif)$/i.test(nameLow)) {
+      doubleExt.push(name);
+      return; // already flagged at highest severity
+    }
+
+    var ext = nameLow.lastIndexOf('.') !== -1 ? nameLow.substring(nameLow.lastIndexOf('.')) : '';
+
+    if (HIGH_RISK_EXTENSIONS.indexOf(ext) !== -1) {
+      highRisk.push(name);
+    } else if (MACRO_EXTENSIONS.indexOf(ext) !== -1) {
+      macros.push(name);
+    } else if (ARCHIVE_EXTENSIONS.indexOf(ext) !== -1) {
+      archives.push(name);
+    }
+  });
+
+  if (doubleExt.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'high',
+      category: 'Double Extension Trick',
+      description: 'Attachment(s) use a double extension to disguise an executable file: ' + doubleExt.join(', ')
+    });
+  }
+  if (highRisk.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'high',
+      category: 'High-Risk File Type',
+      description: 'Attachment(s) with dangerous executable extensions: ' + highRisk.join(', ')
+    });
+  }
+  if (macros.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'medium',
+      category: 'Macro-Enabled Document',
+      description: 'Attachment(s) are macro-enabled Office files that can execute arbitrary code when opened: ' + macros.join(', ')
+    });
+  }
+  if (archives.length > 0) {
+    indicators.push({
+      module: 'Attachments', severity: 'low',
+      category: 'Archive File',
+      description: 'Attachment(s) are compressed archives whose contents cannot be inspected here: ' + archives.join(', ')
+    });
+  }
+
+  return indicators;
+}
