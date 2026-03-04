@@ -121,10 +121,12 @@ After `clasp push`, refresh Gmail to pick up changes (no re-deployment needed fo
 
 ## Testing
 
-The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are two categories of tests:
+The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are four categories of tests:
 
-- **Spec-driven module tests** run the detection modules in `Analyzer.gs` against real `.eml` files. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
-- **Card-building tests** run `Cards.gs` with a recording `CardService` mock to verify the card structure (e.g. that the disclaimer section is present and shows the correct text variant based on whether threat indicators were found).
+- **Spec-driven module tests** (`all-specs.test.js`) run the detection modules against real `.eml` files. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
+- **Card-building tests** (`cards.test.js`) verify `buildResultCard`, `buildHomepageCard`, and `buildSettingsCard` render the correct widget structure, including indicator widgets, "View Elements"/"View Links" buttons, toggle switches, and status messages.
+- **Disclaimer tests** (`disclaimer.test.js`) verify the disclaimer section shows the correct text variant based on whether threat indicators were found.
+- **Main trigger tests** (`main.test.js`) verify `onGmailMessage`, `onHomepage`, `onSettings`, and `_extractLinks` — covering trigger wiring, link extraction, mailto/javascript skip rules, and the link cap.
 
 ### Setup
 
@@ -220,8 +222,17 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 appsscript.json      Apps Script manifest — scopes, triggers, add-on config
 .clasp.json          CLASP config — scriptId and rootDir
 src/
+  Config.gs          Shared constants, domain lists, pattern groups, and CONFIG thresholds
   Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
-  Analyzer.gs        Local rule-based analysis engine — all 8 detection modules
+  Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
+  CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+  CheckSpoofing.gs   Module 2 — Sender Spoofing
+  CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
+  CheckLinks.gs      Module 4 — Suspicious Links
+  CheckUrgency.gs    Module 5 — Urgency & Threat Language
+  CheckCredentials.gs  Module 6 — Credential Harvesting
+  CheckAttachments.gs  Module 7 — Dangerous Attachments
+  CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
   Cards.gs           All CardService card/widget builders
   Settings.gs        Module toggle storage via PropertiesService.getUserProperties()
 icons/               Add-on icons (16×16, 48×48, 128×128)
@@ -231,9 +242,9 @@ test-emails/         .eml fixture files used by the test suite (not pushed to Ap
   edge-cases/        Edge-case and boundary condition samples
 test-specs/          JSON spec files — one per test scenario (auto-discovered by Jest)
 tests/               Jest test runner and supporting libraries
-  specs/             all-specs.test.js (module specs), disclaimer.test.js (card-building)
+  specs/             all-specs.test.js, cards.test.js, main.test.js, disclaimer.test.js
   lib/               email-loader.js, spec-loader.js, matcher.js
-  setup/             context.js (Analyzer.gs sandbox), cards-context.js (Cards.gs sandbox)
+  setup/             context.js, cards-context.js, main-context.js
   mocks/             card-service.js, gmail-app.js, properties-service.js, logger.js
 ```
 
@@ -246,8 +257,3 @@ tests/               Jest test runner and supporting libraries
 - **HTML-embedded text images** — text rendered as an image (e.g. a screenshot of a phishing form) cannot be read by the HTML manipulation or content modules.
 - **Apps Script execution limit** — 6 minutes per call; local analysis of a typical email completes in well under one second.
 
----
-
-## License
-
-MIT

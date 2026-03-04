@@ -38,8 +38,17 @@ Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. T
 appsscript.json      Manifest — OAuth scopes, contextual trigger, universal action, homepage trigger
 .clasp.json          CLASP config — scriptId placeholder + rootDir → ./src
 src/
+  Config.gs          Shared constants, domain/pattern lists, and CONFIG thresholds object
   Main.gs            Trigger entry points (see below)
-  Analyzer.gs        Local rule-based engine — all 8 check*() modules + aggregateRisk()
+  Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
+  CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+  CheckSpoofing.gs   Module 2 — Sender Spoofing
+  CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
+  CheckLinks.gs      Module 4 — Suspicious Links
+  CheckUrgency.gs    Module 5 — Urgency & Threat Language
+  CheckCredentials.gs  Module 6 — Credential Harvesting
+  CheckAttachments.gs  Module 7 — Dangerous Attachments
+  CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
   Cards.gs           All CardService card/widget builders
   Settings.gs        getModuleSettings() / saveModuleSettings() via PropertiesService
 icons/               128×128 icon referenced in appsscript.json logoUrl
@@ -47,6 +56,8 @@ test-emails/         .eml fixture files (excluded from clasp push by .claspignor
 test-specs/          JSON spec files — one per test scenario, auto-discovered by Jest
 tests/               Jest test runner and supporting libraries
 ```
+
+Apps Script loads all `.gs` files in `src/` into a single global namespace — no import/export needed. The split is purely for navigability; load order does not matter at runtime. For tests, `context.js` loads files in dependency order: `Config.gs` → `Analyzer.gs` → `Check*.gs`.
 
 ### Trigger functions (Main.gs)
 
@@ -109,6 +120,23 @@ Risk roll-up logic in `aggregateRisk()`:
 
 `PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_spoofing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
 
+### CONFIG thresholds (Config.gs)
+
+All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`. Each constant has a full-sentence comment explaining its purpose. Key values:
+
+| Constant | Value | Used by |
+|---|---|---|
+| `BODY_MAX_LENGTH` | 8000 | Main.gs — plain-text body truncation |
+| `MAX_LINKS` | 30 | Main.gs — link extraction cap |
+| `ANCHOR_TEXT_MAX_LENGTH` | 100 | Main.gs — anchor text truncation |
+| `NEGATION_WINDOW` | 80 | CheckCredentials.gs — lookback chars for negation guard |
+| `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.gs — min domain base length for Levenshtein |
+| `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.gs — max edit distance |
+| `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.gs — prefix labels count to flag |
+| `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count for MEDIUM severity |
+| `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.gs — image-only heuristic |
+| `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.gs — snippet truncation |
+
 ### Key implementation notes
 
 - `GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)` must be called before any `GmailApp.getMessageById()` call — the token is message-scoped.
@@ -121,7 +149,7 @@ Risk roll-up logic in `aggregateRisk()`:
 Two defences prevent protective or informational text from triggering credential indicators:
 
 1. **Verb-anchored patterns** — most `CREDENTIAL_CHECKS` patterns require an explicit request verb (`enter`, `provide`, `send`, `share`, `submit`, `confirm`, `verify`, `input`, `give`, `supply`, `update`, `type`) in the same clause as the credential term. Bare noun mentions ("your SSN is protected") do not match.
-2. **Negation guard** — after every pattern match, `_isNegatedInContext(body, matchIndex, 80)` checks the 80 characters immediately before the match for a negation signal (`_NEGATION_RE`: `never`, `not`, `don't`, `won't`, etc.). A match preceded by negation is treated as a warning phrase ("We will never ask for your SSN") and suppressed.
+2. **Negation guard** — after every pattern match, `_isNegatedInContext(body, matchIndex, CONFIG.NEGATION_WINDOW)` checks the characters immediately before the match for a negation signal (`_NEGATION_RE`: `never`, `not`, `don't`, `won't`, etc.). A match preceded by negation is treated as a warning phrase ("We will never ask for your SSN") and suppressed.
 
 `checkCredentialHarvesting()` uses `pattern.exec(body)` (not `body.match()`) to obtain `m.index` for the negation window.
 
@@ -136,11 +164,15 @@ Several techniques prevent legitimate HTML conventions from triggering hidden-te
 
 ## Testing
 
-The test suite uses Jest to run source files (`Analyzer.gs`, `Cards.gs`) inside a Node.js `vm` sandbox with mocked Google APIs.
+The test suite uses Jest to run source files inside a Node.js `vm` sandbox with mocked Google APIs.
 
-**Spec-driven module tests** (`all-specs.test.js`) run `Analyzer.gs` detection modules against real `.eml` files. Each JSON spec file declares which email to load and what each module is expected to produce. The Jest entry point auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
+**Spec-driven module tests** (`all-specs.test.js`) run detection modules against real `.eml` files. Each JSON spec file declares which email to load and what each module is expected to produce. The Jest entry point auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
 
-**Card-building tests** (`disclaimer.test.js`) run `Cards.gs` inside a vm sandbox with a recording `CardService` mock. The mock captures every fluent builder call (`setHeader`, `addWidget`, `setText`, etc.) into inspectable underscore-prefixed properties (`_header`, `_widgets`, `_text`, etc.) so tests can assert on the resulting card structure.
+**Card-building tests** (`cards.test.js`) verify `buildResultCard`, `buildHomepageCard`, and `buildSettingsCard` render the correct widget structure, including indicator widgets, "View Elements"/"View Links" buttons, toggle switches, and status messages.
+
+**Disclaimer tests** (`disclaimer.test.js`) run `Cards.gs` inside a vm sandbox with a recording `CardService` mock. The mock captures every fluent builder call (`setHeader`, `addWidget`, `setText`, etc.) into inspectable underscore-prefixed properties (`_header`, `_widgets`, `_text`, etc.) so tests can assert on the resulting card structure.
+
+**Main trigger tests** (`main.test.js`) verify `onGmailMessage`, `onHomepage`, `onSettings`, and `_extractLinks` end-to-end, using `main-context.js` which loads all source files into a single vm context with full mocks.
 
 ### Directory layout
 
@@ -153,14 +185,17 @@ test-specs/          JSON spec files — one per test scenario
 tests/
   specs/
     all-specs.test.js    Single Jest entry point — auto-discovers all test-specs/**/*.json
+    cards.test.js        Tests for buildResultCard, buildHomepageCard, buildSettingsCard
+    main.test.js         Tests for onGmailMessage, onHomepage, onSettings, _extractLinks
     disclaimer.test.js   Verifies disclaimer section presence and correct text variant
   lib/
     email-loader.js      Parses .eml via mailparser; builds emailData + msgMock
     spec-loader.js       Recursively finds all .json files under test-specs/
     matcher.js           matchIndicators() — compares expected vs actual with regex support
   setup/
-    context.js           createAnalyzerContext() — loads Analyzer.gs into a vm sandbox
-    cards-context.js     createCardsContext() — loads Cards.gs into a vm sandbox
+    context.js           createAnalyzerContext() — loads Config.gs + Analyzer.gs + Check*.gs
+    cards-context.js     createCardsContext() — loads Settings.gs + Cards.gs
+    main-context.js      createMainContext() — loads all src/*.gs for end-to-end trigger tests
   mocks/
     card-service.js      Recording CardService mock — fluent builders store data for inspection
     gmail-app.js         GmailApp stub
