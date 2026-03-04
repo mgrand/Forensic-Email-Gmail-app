@@ -64,6 +64,10 @@ function buildResultCard(result) {
     .setNumUncollapsibleWidgets(3);
 
   var indicators = result.indicators || [];
+  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+  indicators.sort(function(a, b) {
+    return (_severityOrder[a.severity] || 3) - (_severityOrder[b.severity] || 3);
+  });
   if (indicators.length === 0) {
     indicatorsSection.addWidget(
       CardService.newTextParagraph()
