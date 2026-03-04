@@ -115,10 +115,17 @@ function checkLinks(links) {
     });
   }
   if (anchorMismatchLinks.length > 0) {
+    var pairs = anchorMismatchLinks.slice(0, 3).map(function(l) {
+      return l.textDomain + ' \u2192 ' + l.urlDomain;
+    });
+    var pairSuffix = ' (' + pairs.join('; ')
+      + (anchorMismatchLinks.length > 3 ? '; \u2026' : '') + ')';
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Anchor Text Mismatch',
-      description: anchorMismatchLinks.length + ' link(s) display a domain name that differs from where the link actually goes. This is a classic phishing technique.'
+      description: anchorMismatchLinks.length
+        + ' link(s) display a domain name that differs from where the link actually goes.'
+        + pairSuffix
     });
   }
   if (embeddedSuffixLinks.length > 0) {
