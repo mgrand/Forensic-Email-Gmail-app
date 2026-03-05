@@ -115,15 +115,24 @@ function checkLinks(links) {
     });
   }
   if (anchorMismatchLinks.length > 0) {
-    var pairs = anchorMismatchLinks.slice(0, 3).map(function(l) {
-      return l.textDomain + ' \u2192 ' + l.urlDomain;
+    var seen = {};
+    var uniquePairs = [];
+    for (var i = 0; i < anchorMismatchLinks.length; i++) {
+      var key = anchorMismatchLinks[i].textDomain + '\t' + anchorMismatchLinks[i].urlDomain;
+      if (!seen[key]) {
+        seen[key] = true;
+        uniquePairs.push(anchorMismatchLinks[i]);
+      }
+    }
+    var displayPairs = uniquePairs.slice(0, 3).map(function(l) {
+      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
     });
-    var pairSuffix = ' (' + pairs.join('; ')
-      + (anchorMismatchLinks.length > 3 ? '; \u2026' : '') + ')';
+    var pairSuffix = displayPairs.join('')
+      + (uniquePairs.length > 3 ? '\n\u2022 \u2026' : '');
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Anchor Text Mismatch',
-      description: anchorMismatchLinks.length
+      description: uniquePairs.length
         + ' link(s) display a domain name that differs from where the link actually goes.'
         + pairSuffix
     });
