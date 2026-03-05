@@ -24,7 +24,7 @@ function checkHtmlManipulation(htmlBody) {
   //    word count 1–CONFIG.HIDDEN_TEXT_WORD_THRESHOLD, no a11y class → LOW  (short, ambiguous; note but don't alarm)
   //    word count 0 (empty / nested-only) → skip (nothing to inject)
 
-  var HIDDEN_STYLE_RE  = /(?:(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white|rgba?\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
+  var HIDDEN_STYLE_RE  = /(?:(?<!-)color\s*:\s*(?:#fff(?:fff)?(?![0-9a-fA-F])|white|rgba\s*\([^)]*,\s*0\s*\))|font-size\s*:\s*0\s*(?:px|pt|em|rem)?|display\s*:\s*none|visibility\s*:\s*hidden)/i;
   var SR_ONLY_STYLE_RE = /position\s*:\s*absolute/i;
   var SR_ONLY_CLIP_RE  = /(?:clip\s*:|clip-path\s*:\s*inset|width\s*:\s*0*1px)/i;
   var A11Y_CLASS_RE    = /\b(?:sr-?only|visually-?hidden|screen-?reader(?:-only|-text)?|a11y-?hidden|offscreen|skip-?link|clipp?ed?)\b/i;
@@ -38,7 +38,9 @@ function checkHtmlManipulation(htmlBody) {
   // Class name that explicitly identifies a preheader element.  Many email
   // builders use <div class="preheader" style="display:none"> without the
   // max-height / overflow / mso-hide combo that PREHEADER_RE expects.
-  var PREHEADER_CLASS_RE = /\bpreheader\b/i;
+  // The trailing \b is omitted so that compound names like "preheaderHidden"
+  // are also matched.
+  var PREHEADER_CLASS_RE = /\bpreheader/i;
 
   // HTML void elements — they can never contain text, so skip them even if
   // they carry a hidden style (e.g. <br style="display:none">).

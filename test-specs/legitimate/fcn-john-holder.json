@@ -1,0 +1,11 @@
+{
+  "email": "legitimate/FCN John Holder.eml",
+  "_description": "Forsyth County News article — rgb(0,0,0) black text and preheaderHidden class must not trigger hidden text",
+  "modules": {
+    "html": {
+      "indicators": [
+        { "severity": "low", "description": "pixel image" }
+      ]
+    }
+  }
+}
