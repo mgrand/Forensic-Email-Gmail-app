@@ -129,7 +129,7 @@ Compares the sender's domain against ~25 commonly impersonated targets (PayPal, 
 | High | Lookalike Domain |
 
 ### Suspicious Links
-Analyzes every link extracted from the email HTML for six issue types: (1) links that go directly to an IP address rather than a domain name; (2) links using known URL shortening services that hide the real destination; (3) internationalized domain names using punycode (`xn--` prefix) that can visually impersonate legitimate sites using look-alike Unicode characters; (4) links using plain HTTP instead of HTTPS; (5) anchor text that displays one domain while the actual link goes to a different domain; and (6) links with an unusually deep subdomain chain (4+ levels) used to bury the real domain.
+Analyzes every link extracted from the email HTML for seven issue types: (1) links that go directly to an IP address rather than a domain name; (2) links using known URL shortening services that hide the real destination; (3) internationalized domain names using punycode (`xn--` prefix) that can visually impersonate legitimate sites using look-alike Unicode characters; (4) links using plain HTTP instead of HTTPS; (5) anchor text that displays one domain while the actual link goes to a different domain; (6) links with an unusually deep subdomain chain (4+ levels) used to bury the real domain; and (7) redirect tracking URLs where the link routes through an intermediate tracking service before redirecting to the final destination, obscuring the true URL (social sharing intents are excluded).
 
 | Severity | Threat Indicator |
 |---|---|
@@ -139,6 +139,7 @@ Analyzes every link extracted from the email HTML for six issue types: (1) links
 | High | Embedded Public Suffix |
 | Medium | URL Shorteners |
 | Low | Excessive Subdomains |
+| Low | Redirect Tracking URLs |
 | Low | Unencrypted HTTP Links |
 
 ### Urgency Language

@@ -11,6 +11,7 @@ function checkLinks(links) {
   var anchorMismatchLinks  = [];
   var embeddedSuffixLinks    = [];
   var excessiveSubdomainLinks = [];
+  var redirectTrackingLinks   = [];
 
   links.forEach(function(link) {
     var url  = (link.href || '').trim();
@@ -74,6 +75,19 @@ function checkLinks(links) {
     if (prefixLabels.length >= CONFIG.EXCESSIVE_SUBDOMAIN_THRESHOLD) {
       excessiveSubdomainLinks.push({ url: url, text: text });
     }
+
+    // 7. Redirect tracking URL — the path or query contains an embedded HTTP(S) URL,
+    //    indicating an intermediate tracking service that redirects to the final destination.
+    //    Skip links already flagged as URL shorteners (separate, higher-severity check).
+    //    Skip social sharing intents (e.g. twitter.com/intent, facebook.com/sharer).
+    if (!isShortener && !_isSocialShareIntent(linkDomain, urlLower)) {
+      var afterHost = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
+      // Match embedded URLs with any mix of literal and percent-encoded colon/slashes:
+      //   https://...  https%3A%2F%2F...  https:%2F%2F...  https%3A//...
+      if (/https?(?::|%3a)(?:\/\/|%2f%2f)/i.test(afterHost)) {
+        redirectTrackingLinks.push({ url: url, text: text });
+      }
+    }
   });
 
   // Persist all flagged link arrays so the "View Links" button can display them.
@@ -87,6 +101,7 @@ function checkLinks(links) {
     if (anchorMismatchLinks.length > 0) linkData['Anchor Text Mismatch']         = anchorMismatchLinks;
     if (embeddedSuffixLinks.length > 0)     linkData['Embedded Public Suffix'] = embeddedSuffixLinks;
     if (excessiveSubdomainLinks.length > 0) linkData['Excessive Subdomains']   = excessiveSubdomainLinks;
+    if (redirectTrackingLinks.length > 0) linkData['Redirect Tracking URLs']       = redirectTrackingLinks;
     if (httpLinks.length > 0)           linkData['Unencrypted HTTP Links']        = httpLinks;
     PropertiesService.getUserProperties()
       .setProperty('fe_link_indicators', JSON.stringify(linkData));
@@ -155,6 +170,14 @@ function checkLinks(links) {
                    'registered domain at the end of a long hostname.'
     });
   }
+  if (redirectTrackingLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'low',
+      category: 'Redirect Tracking URLs',
+      description: redirectTrackingLinks.length + ' link(s) route through an intermediate tracking service ' +
+                   'that redirects to the final destination, obscuring the true URL.'
+    });
+  }
   if (httpLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
@@ -164,4 +187,28 @@ function checkLinks(links) {
   }
 
   return indicators;
+}
+
+// Social sharing intent domains and path prefixes. Links matching these are
+// intentional share actions, not tracking redirects, even though they embed a URL.
+var _SOCIAL_SHARE_PATTERNS = [
+  { domain: 'twitter.com',  path: '/intent/' },
+  { domain: 'x.com',        path: '/intent/' },
+  { domain: 'facebook.com', path: '/sharer' },
+  { domain: 'facebook.com', path: '/share.php' },
+  { domain: 'facebook.com', path: '/dialog/share' },
+  { domain: 'linkedin.com', path: '/shareArticle' },
+  { domain: 'pinterest.com', path: '/pin/create' },
+  { domain: 'reddit.com',   path: '/submit' }
+];
+
+function _isSocialShareIntent(domain, urlLower) {
+  for (var i = 0; i < _SOCIAL_SHARE_PATTERNS.length; i++) {
+    var p = _SOCIAL_SHARE_PATTERNS[i];
+    if ((domain === p.domain || domain.endsWith('.' + p.domain)) &&
+        urlLower.indexOf(p.path) !== -1) {
+      return true;
+    }
+  }
+  return false;
 }

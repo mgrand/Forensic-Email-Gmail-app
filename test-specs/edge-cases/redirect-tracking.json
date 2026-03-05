@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/redirect-tracking.eml",
+  "_description": "Links with embedded URLs flagged as redirect tracking; social share intents excluded",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "3 link(s)" }
+      ]
+    }
+  }
+}
