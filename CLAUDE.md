@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Style
+
+Always use American English (USA) spelling in all code, comments, documentation, and user-facing text (e.g. "color" not "colour", "analyze" not "analyse").
+
 ## Project Overview
 
 **Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely inside Apps Script — no external API calls, no API key required. It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
@@ -150,7 +154,7 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 
 #### `checkCredentialHarvesting()` — false-positive reduction
 
-Two defences prevent protective or informational text from triggering credential indicators:
+Two defenses prevent protective or informational text from triggering credential indicators:
 
 1. **Verb-anchored patterns** — most `CREDENTIAL_CHECKS` patterns require an explicit request verb (`enter`, `provide`, `send`, `share`, `submit`, `confirm`, `verify`, `input`, `give`, `supply`, `update`, `type`) in the same clause as the credential term. Bare noun mentions ("your SSN is protected") do not match.
 2. **Negation guard** — after every pattern match, `_isNegatedInContext(body, matchIndex, CONFIG.NEGATION_WINDOW)` checks the characters immediately before the match for a negation signal (`_NEGATION_RE`: `never`, `not`, `don't`, `won't`, etc.). A match preceded by negation is treated as a warning phrase ("We will never ask for your SSN") and suppressed.
@@ -161,10 +165,11 @@ Two defences prevent protective or informational text from triggering credential
 
 Several techniques prevent legitimate HTML conventions from triggering hidden-text indicators:
 
-- **`(?<!-)` lookbehind in `HIDDEN_STYLE_RE`** — the pattern for white/transparent colour (`color\s*:\s*#fff…`) is prefixed with `(?<!-)` so that `background-color: #fff` does not match (the substring `color: #fff` appears inside `background-color`).
+- **`(?<!-)` lookbehind in `HIDDEN_STYLE_RE`** — the pattern for white/transparent color (`color\s*:\s*#fff…`) is prefixed with `(?<!-)` so that `background-color: #fff` does not match (the substring `color: #fff` appears inside `background-color`).
 - **`visibility:hidden` preheader** — the preheader guard accepts either `display:none` or `visibility:hidden` as the hiding mechanism, covering LinkedIn-style preheader spans that use `visibility` rather than `display`.
 - **`font-size:0` layout cells** — `_innerHtmlExcludingOverrides` tracks a third hiding path (`isFontSizeZero`) alongside `isDisplayNone` and `isVisibilityHidden`. When a parent element has `font-size:0`, only child subtrees that explicitly declare a non-zero `font-size` (`OVERRIDE_FONT_RE`) are considered visible; the rest are stripped, preventing whitespace-collapse layout cells from flagging their visible children.
-- **Styled-button skip** — when an element has white text (`color:#fff` or `color:white`) the analyser checks three signals before flagging it: (1) `cursor:pointer` in the element's style, (2) a non-white `bgcolor` HTML attribute (hex containing at least one digit 0–9), or (3) a non-white `background` or `background-color` CSS value. Any one signal identifies the element as a visible coloured button. `consumedUntil` is advanced to the element's closing tag so that nested label spans are also suppressed.
+- **Styled-button skip** — when an element has white text (`color:#fff` or `color:white`) the analyzer checks three signals before flagging it: (1) `cursor:pointer` in the element's style, (2) a non-white `bgcolor` HTML attribute (hex containing at least one digit 0–9), or (3) a non-white `background` or `background-color` CSS value. Any one signal identifies the element as a visible colored button. `consumedUntil` is advanced to the element's closing tag so that nested label spans are also suppressed.
+- **Descendant background check** — if a white-text element has no background on itself or its ancestors, `_hasDescendantBackground()` scans child tokens for a non-white `background-color` or `bgcolor`. This catches the common email pattern where `<a style="color:#fff">` wraps a `<span style="background-color:#3AAEE0">` button — the white text is visible against the child's colored background, not hidden.
 
 ## Testing
 

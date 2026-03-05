@@ -95,7 +95,7 @@ function checkHtmlManipulation(htmlBody) {
     var styleVal = attrs['style'] || '';
 
     // [D] Track ancestors with non-white backgrounds so that descendant
-    // white-text elements are recognised as visible themed content.
+    // white-text elements are recognized as visible themed content.
     var bgcAttr = attrs['bgcolor'] || '';
     var hasAncestorBg =
       (bgcAttr && /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i.test(bgcAttr)) ||
@@ -124,12 +124,12 @@ function checkHtmlManipulation(htmlBody) {
     // declaration of intent by the email builder.
     if (isHiding && PREHEADER_CLASS_RE.test(attrs['class'] || '')) continue;
 
-    // ── [B] Styled button or themed element with a coloured background ───────
-    // White text colour is only invisible against a white/transparent
+    // ── [B] Styled button or themed element with a colored background ───────
+    // White text color is only invisible against a white/transparent
     // background.  Three signals indicate the background is non-white and
     // the element is a visible styled component, not a hidden-text injection:
     //   • cursor:pointer in the style — marks a clickable element
-    //   • bgcolor="<non-white-hex>" HTML attribute — legacy table cell colouring
+    //   • bgcolor="<non-white-hex>" HTML attribute — legacy table cell coloring
     //   • background(-color):<non-white-hex> in the style — CSS background
     // A non-white hex is identified by containing at least one digit 0–9 (all
     // white/near-white hex values consist entirely of the letters a–f).
@@ -144,6 +144,15 @@ function checkHtmlManipulation(htmlBody) {
       if (hasNonWhiteBackground || tokens[ti].index < darkBgEndIdx) {
         var btnClose = _findMatchingCloseIdx(tokens, ti);
         if (btnClose !== -1) consumedUntil = tokens[btnClose].endIndex;
+        continue;
+      }
+      // Descendant background check: a common email pattern wraps a colored
+      // button <span> inside an <a style="color:#fff">.  The background lives
+      // on the child, not the anchor itself.  Scan direct descendants for a
+      // non-white background before concluding the text is hidden.
+      var whiteClose = _findMatchingCloseIdx(tokens, ti);
+      if (whiteClose !== -1 && _hasDescendantBackground(tokens, ti, whiteClose)) {
+        consumedUntil = tokens[whiteClose].endIndex;
         continue;
       }
     }
@@ -238,7 +247,7 @@ function checkHtmlManipulation(htmlBody) {
       category: 'Possible Hidden Text',
       description: ambiguousHidden + ' short hidden element(s) found that may be accessibility labels ' +
                    '(e.g. screen-reader button descriptions) or minor invisible content. ' +
-                   'No recognised accessibility class was present.'
+                   'No recognized accessibility class was present.'
     });
   }
 
@@ -536,4 +545,27 @@ function _innerHtmlExcludingOverrides(html, tokens, openPos, closePos, hidingSty
   if (pos < endOffset) parts.push(html.substring(pos, endOffset));
 
   return parts.join('');
+}
+
+/**
+ * Returns true if any descendant token between openPos and closePos has a
+ * non-white background color (via CSS background-color or bgcolor attribute).
+ *
+ * This catches the common email pattern where an <a style="color:#fff">
+ * wraps a <span style="background-color:#3AAEE0"> button — the white text
+ * is visible against the child's colored background, not hidden.
+ */
+function _hasDescendantBackground(tokens, openPos, closePos) {
+  var BG_CSS_RE = /background(?:-color)?\s*:\s*#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i;
+  var BG_HEX_RE = /#[0-9a-fA-F]*[0-9][0-9a-fA-F]*/i;
+  for (var i = openPos + 1; i < closePos; i++) {
+    if (tokens[i].type !== 'open') continue;
+    var childAttrs = _parseTagAttrs(tokens[i].attrsStr);
+    var childStyle = childAttrs['style'] || '';
+    var childBg    = childAttrs['bgcolor'] || '';
+    if (BG_CSS_RE.test(childStyle) || (childBg && BG_HEX_RE.test(childBg))) {
+      return true;
+    }
+  }
+  return false;
 }

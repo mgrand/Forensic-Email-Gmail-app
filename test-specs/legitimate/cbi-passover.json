@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/CBI Passover.eml",
+  "_description": "Community newsletter with colored button links — white text on <a> wrapping child <span> with background-color should not trigger hidden text",
+  "modules": {
+    "html": { "noIndicators": true }
+  }
+}
