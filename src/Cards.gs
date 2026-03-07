@@ -64,7 +64,7 @@ function buildResultCard(result) {
     .setNumUncollapsibleWidgets(3);
 
   var indicators = result.indicators || [];
-  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, allowlisted: 4 };
   indicators.sort(function(a, b) {
     var aOrder = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
       var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
@@ -578,10 +578,14 @@ function _formatRiskRating(rating) {
  */
 function _formatSeverityBadge(severity) {
   switch ((severity || '').toLowerCase()) {
-    case 'low':      return '<font color="#B8860B">[LOW]</font>';
-    case 'medium':   return '<font color="#CC6600"><b>[\u26A0\uFE0F MEDIUM]</b></font>';
-    case 'high':     return '<font color="#CC0000"><b>[\u26A0\uFE0F HIGH \u26A0\uFE0F]</b></font>';
-    case 'critical': return '<font color="#8B0000"><b>[\uD83D\uDEA8 CRITICAL \uD83D\uDEA8]</b></font>';
-    default:         return '[' + (severity || '?').toUpperCase() + ']';
+    case 'low':         return '<font color="#B8860B">[LOW]</font>';
+    case 'medium':      return '<font color="#CC6600"><b>[\u26A0\uFE0F MEDIUM]</b></font>';
+    case 'high':        return '<font color="#CC0000"><b>[\u26A0\uFE0F HIGH \u26A0\uFE0F]</b></font>';
+    case 'critical':    return '<font color="#8B0000"><b>[\uD83D\uDEA8 CRITICAL \uD83D\uDEA8]</b></font>';
+    // Allowlisted indicators have been reviewed by the user and confirmed as
+    // not a threat. Displayed in green with a checkmark to distinguish them
+    // from active risk indicators without hiding them from the indicator list.
+    case 'allowlisted': return '<font color="#2E7D32">[\u2713 ALLOWLISTED]</font>';
+    default:            return '[' + (severity || '?').toUpperCase() + ']';
   }
 }

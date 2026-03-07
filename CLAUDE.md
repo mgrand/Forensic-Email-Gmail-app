@@ -110,7 +110,7 @@ User clicks ⚙ Settings → onSettings(e)
   "indicators": [
     {
       "module":      "Authentication",
-      "severity":    "low | medium | high | critical",
+      "severity":    "allowlisted | low | medium | high | critical",
       "category":    "Human-readable label",
       "description": "Specific finding details"
     }
@@ -123,6 +123,7 @@ Risk roll-up logic in `aggregateRisk()`:
 - Any `high`, or 3+ `medium` → HIGH
 - Any `medium`, or 3+ `low` → MEDIUM
 - Otherwise → LOW
+- `allowlisted` indicators are excluded from risk roll-up entirely — the user has reviewed a specific detail (e.g. a domain name) and decided that, for that particular value, the indicated risk is not actually a problem
 
 ### Module toggle system
 

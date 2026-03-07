@@ -23,7 +23,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 ## Features
 
 - **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
-- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL
+- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail — such as a domain name — and decided that, for that particular value, the indicated risk is not actually a problem
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
 - **Module toggles** — enable or disable individual checks via ⚙ Settings
 - **Full email analysis** — long emails are initially analyzed up to 8,000 characters; click "Analyze full email" to scan the complete body
@@ -280,6 +280,7 @@ User opens an email
       → checkAttachments()          — dangerous file types
       → checkHtmlManipulation()     — hidden text and tracking pixels
   → aggregateRisk() → riskRating (LOW / MEDIUM / HIGH / CRITICAL)
+                      (ALLOWLISTED indicators are excluded from risk roll-up)
   → buildResultCard() → Gmail sidebar updated
 ```
 

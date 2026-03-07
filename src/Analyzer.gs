@@ -41,7 +41,10 @@ function analyzeEmailLocally(emailData, message, mods) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function _aggregateRisk(indicators) {
-  var counts = { critical: 0, high: 0, medium: 0, low: 0 };
+  // 'allowlisted' is tracked for completeness but intentionally excluded from
+  // the roll-up logic — an allowlisted indicator has been reviewed by the user
+  // and confirmed as not a threat, so it must not raise the overall risk rating.
+  var counts = { critical: 0, high: 0, medium: 0, low: 0, allowlisted: 0 };
   indicators.forEach(function(ind) {
     var s = (ind.severity || 'low').toLowerCase();
     if (counts.hasOwnProperty(s)) counts[s]++;
@@ -68,7 +71,18 @@ function _buildSummary(riskRating, indicators, mods) {
            activeModules.join(', ') + '.';
   }
 
-  var highCount = indicators.filter(function(i) {
+  // Indicators the user has explicitly reviewed and cleared do not contribute
+  // to the risk summary lead — they are shown in the indicator list for
+  // transparency but should not imply an unresolved threat.
+  var contributing = indicators.filter(function(i) {
+    return (i.severity || 'low').toLowerCase() !== 'allowlisted';
+  });
+
+  if (contributing.length === 0) {
+    return 'All detected indicators are allowlisted. None are considered a risk by the user.';
+  }
+
+  var highCount = contributing.filter(function(i) {
     return i.severity === 'high' || i.severity === 'critical';
   }).length;
 
