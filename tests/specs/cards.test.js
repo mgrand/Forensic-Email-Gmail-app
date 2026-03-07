@@ -179,12 +179,88 @@ describe('buildHomepageCard()', function () {
     expect(card._header._subtitle).toBe('Rule-based email security');
 
     expect(card._sections).toBeDefined();
-    expect(card._sections.length).toBe(1);
+    expect(card._sections.length).toBe(2);
 
     var texts = widgetsOfType(card._sections[0], 'TextParagraph');
     expect(texts.length).toBe(2);
     expect(texts[0]._text).toContain('Open an email');
     expect(texts[1]._text).toContain('Settings');
+  });
+
+  test('Statistics section shows "No emails scanned yet" when no data exists', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    expect(statsSection).toBeDefined();
+
+    var texts = widgetsOfType(statsSection, 'TextParagraph');
+    expect(texts[0]._text).toContain('No emails scanned yet');
+  });
+
+  test('Statistics section shows total scan count', function () {
+    var ctx = createCardsContext();
+    ctx.PropertiesService.getUserProperties().setProperty('statistics', JSON.stringify({
+      lastScanTime:   '2025-06-01T10:00:00-05:00',
+      todayScanCount: 3,
+      totalScanCount: 42
+    }));
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    var decorated    = widgetsOfType(statsSection, 'DecoratedText');
+    var totalWidget  = decorated.find(function (w) { return w._topLabel === 'Total emails scanned'; });
+
+    expect(totalWidget).toBeDefined();
+    expect(totalWidget._text).toBe('42');
+  });
+
+  test('Statistics section shows today\'s count when the last scan was today', function () {
+    // Override Utilities so formatDate returns '2026-03-07' for yyyy-MM-dd,
+    // and lastScanTime also starts with '2026-03-07'.
+    var ctx = createCardsContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          return pattern === 'yyyy-MM-dd' ? '2026-03-07' : '2026-03-07T14:00:00-0500';
+        }
+      }
+    });
+    ctx.PropertiesService.getUserProperties().setProperty('statistics', JSON.stringify({
+      lastScanTime:   '2026-03-07T09:00:00-05:00',
+      todayScanCount: 5,
+      totalScanCount: 20
+    }));
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    var decorated    = widgetsOfType(statsSection, 'DecoratedText');
+    var todayWidget  = decorated.find(function (w) { return w._topLabel === 'Scanned today'; });
+
+    expect(todayWidget).toBeDefined();
+    expect(todayWidget._text).toBe('5');
+  });
+
+  test('Statistics section omits today\'s count when the last scan was on a prior day', function () {
+    // Utilities returns today as '2026-03-07'; lastScanTime is from yesterday.
+    var ctx = createCardsContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          return pattern === 'yyyy-MM-dd' ? '2026-03-07' : '2026-03-07T14:00:00-0500';
+        }
+      }
+    });
+    ctx.PropertiesService.getUserProperties().setProperty('statistics', JSON.stringify({
+      lastScanTime:   '2026-03-06T22:00:00-05:00',
+      todayScanCount: 3,
+      totalScanCount: 15
+    }));
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    var decorated    = widgetsOfType(statsSection, 'DecoratedText');
+    var todayWidget  = decorated.find(function (w) { return w._topLabel === 'Scanned today'; });
+
+    expect(todayWidget).toBeUndefined();
   });
 });
 

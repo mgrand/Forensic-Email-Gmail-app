@@ -52,6 +52,8 @@ function onGmailMessage(e) {
   var mods   = getModuleSettings();
   var result = analyzeEmailLocally(emailData, msg, mods);
 
+  recordScanStatistics();
+
   return buildResultCard(result).build();
 }
 
@@ -122,6 +124,57 @@ function onAnalyzeFullEmail(e) {
       CardService.newNavigation().updateCard(buildResultCard(result).build())
     )
     .build();
+}
+
+/**
+ * Formats a Date as an ISO 8601 timestamp with timezone offset.
+ * Example: "2026-03-07T14:23:45-05:00"
+ *
+ * @param {Date}   date
+ * @param {string} tz - IANA timezone name (e.g. "America/New_York")
+ * @returns {string}
+ */
+function _formatIso8601(date, tz) {
+  // Utilities.formatDate with the "Z" pattern produces an offset like "-0500".
+  // Insert a colon to conform to ISO 8601: "-05:00".
+  var raw = Utilities.formatDate(date, tz, "yyyy-MM-dd'T'HH:mm:ssZ");
+  return raw.slice(0, -2) + ':' + raw.slice(-2);
+}
+
+/**
+ * Increments scan statistics stored in UserProperties under the key
+ * "statistics".  The value is a JSON object with three fields:
+ *   - lastScanTime   {string}  ISO 8601 timestamp of the most recent scan
+ *   - todayScanCount {number}  scans performed today (resets at local midnight)
+ *   - totalScanCount {number}  all-time scan count for this user
+ *
+ * "Today" is determined by the user's local timezone obtained from their
+ * default Google Calendar, so the daily counter resets at their local midnight.
+ *
+ * @returns {{ lastScanTime: string, todayScanCount: number, totalScanCount: number }}
+ */
+function recordScanStatistics() {
+  var tz  = CalendarApp.getDefaultCalendar().getTimeZone();
+  var now = new Date();
+  var todayStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+
+  var props = PropertiesService.getUserProperties();
+  var raw   = props.getProperty(PROP_STATISTICS);
+  var stats = raw
+    ? JSON.parse(raw)
+    : { lastScanTime: null, todayScanCount: 0, totalScanCount: 0 };
+
+  // lastScanTime is stored in the user's timezone, so the first 10 characters
+  // are the scan date in that timezone — compare directly to todayStr.
+  var lastScanDate = stats.lastScanTime ? stats.lastScanTime.slice(0, 10) : null;
+  var isToday      = lastScanDate === todayStr;
+
+  stats.todayScanCount = isToday ? stats.todayScanCount + 1 : 1;
+  stats.totalScanCount = stats.totalScanCount + 1;
+  stats.lastScanTime   = _formatIso8601(now, tz);
+
+  props.setProperty(PROP_STATISTICS, JSON.stringify(stats));
+  return stats;
 }
 
 /**

@@ -8,7 +8,7 @@ var CONFIG = {
   // Maximum number of characters to read from the email plain-text body.
   // Longer bodies are truncated to keep analysis fast and within Apps Script
   // execution limits.
-  BODY_MAX_LENGTH: 8000,
+  BODY_MAX_LENGTH: 10000,
 
   // Maximum number of hyperlinks to extract from the HTML body for link
   // analysis. Emails with more links than this are capped to prevent
@@ -69,6 +69,14 @@ var CONFIG = {
   SNIPPET_CLASS_MAX: 100,
   SNIPPET_TEXT_MAX:  250
 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// UserProperties keys
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Key used to store per-user scan statistics (lastScanTime, todayScanCount,
+// totalScanCount) as a JSON string in UserProperties.
+var PROP_STATISTICS = 'statistics';
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Domain and brand lists

@@ -6,9 +6,10 @@ const path = require('path');
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
-// Cards.gs depends on Settings.gs for getModuleSettings() (called by
-// buildSettingsCard).  Load order matters: Settings first, then Cards.
-var CARDS_FILES = ['Settings.gs', 'Cards.gs'];
+// Cards.gs depends on Config.gs (for PROP_STATISTICS and CONFIG constants) and
+// Settings.gs (for getModuleSettings()).  Load order matters: Config first,
+// then Settings, then Cards.
+var CARDS_FILES = ['Config.gs', 'Settings.gs', 'Cards.gs'];
 
 /**
  * Builds a fresh Node.js vm context that contains Google API mocks and has
@@ -33,6 +34,16 @@ function createCardsContext(overrides) {
       PropertiesService: propsMock.create(),
       Logger:            loggerMock.create(),
       console:           console,
+      CalendarApp: {
+        getDefaultCalendar: function () {
+          return { getTimeZone: function () { return 'America/New_York'; } };
+        }
+      },
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          return pattern === 'yyyy-MM-dd' ? '2026-01-01' : '2026-01-01T00:00:00-0500';
+        }
+      },
     },
     overrides || {}
   );

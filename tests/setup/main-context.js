@@ -44,6 +44,19 @@ function createMainContext(overrides) {
       PropertiesService: propsMock.create(),
       Logger:            loggerMock.create(),
       console:           console,
+      CalendarApp: {
+        getDefaultCalendar: function () {
+          return { getTimeZone: function () { return 'America/New_York'; } };
+        }
+      },
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          // Return a fixed date/timestamp for tests that don't override Utilities.
+          return pattern === 'yyyy-MM-dd'
+            ? '2026-01-01'
+            : '2026-01-01T00:00:00-0500';
+        }
+      },
     },
     overrides || {}
   );

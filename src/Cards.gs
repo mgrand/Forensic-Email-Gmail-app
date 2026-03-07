@@ -212,7 +212,7 @@ function buildHomepageCard() {
     )
     .addWidget(
       CardService.newTextParagraph()
-        .setText('Use <b>\u2699 Settings</b> to enable or disable individual detection modules.')
+        .setText('Use <b>\u22EE</b> Settings to enable or disable individual detection modules.')
     );
 
   return CardService.newCardBuilder()
@@ -224,7 +224,56 @@ function buildHomepageCard() {
         .setImageStyle(CardService.ImageStyle.SQUARE)
         .setImageAltText('Forensic Email')
     )
-    .addSection(section);
+    .addSection(section)
+    .addSection(_buildStatisticsSection());
+}
+
+/**
+ * Builds the Statistics card section shown on the homepage.
+ * Always shows the all-time total scan count.  When the most recent scan
+ * occurred today (in the user's local timezone) it also shows the number
+ * of emails scanned today.
+ *
+ * @returns {CardService.CardSection}
+ */
+function _buildStatisticsSection() {
+  var section = CardService.newCardSection().setHeader('Statistics');
+
+  var raw = PropertiesService.getUserProperties().getProperty(PROP_STATISTICS);
+  if (!raw) {
+    section.addWidget(
+      CardService.newTextParagraph().setText('No emails scanned yet.')
+    );
+    return section;
+  }
+
+  var stats = JSON.parse(raw);
+  var total = stats.totalScanCount || 0;
+
+  section.addWidget(
+    CardService.newDecoratedText()
+      .setTopLabel('Total emails scanned')
+      .setText(String(total))
+  );
+
+  // Show today's count only when the last scan occurred on today's date in
+  // the user's local timezone.  lastScanTime starts with "yyyy-MM-dd" in that
+  // timezone, so slicing the first 10 characters gives the scan date directly.
+  if (stats.lastScanTime) {
+    var tz      = CalendarApp.getDefaultCalendar().getTimeZone();
+    var today   = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+    var scanDay = stats.lastScanTime.slice(0, 10);
+
+    if (scanDay === today) {
+      section.addWidget(
+        CardService.newDecoratedText()
+          .setTopLabel('Scanned today')
+          .setText(String(stats.todayScanCount || 0))
+      );
+    }
+  }
+
+  return section;
 }
 
 // ---------------------------------------------------------------------------

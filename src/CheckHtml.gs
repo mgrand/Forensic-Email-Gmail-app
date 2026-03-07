@@ -237,7 +237,7 @@ function checkHtmlManipulation(htmlBody) {
       module: 'HTML Manipulation', severity: 'medium',
       category: 'Hidden Text',
       description: suspiciousHidden + ' hidden element(s) found whose style and content are inconsistent with ' +
-                   'standard accessibility patterns (sr-only). This technique is typically used to inject ' +
+                   'standard accessibility patterns (sr-only). This technique is often used to inject ' +
                    'invisible content to manipulate spam filters.'
     });
   }

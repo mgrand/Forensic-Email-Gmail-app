@@ -9,6 +9,33 @@
 const { createMainContext } = require('../setup/main-context');
 
 // ---------------------------------------------------------------------------
+// Helpers shared by recordScanStatistics tests
+// ---------------------------------------------------------------------------
+
+function makeCalendarApp(tz) {
+  return {
+    getDefaultCalendar: function () {
+      return { getTimeZone: function () { return tz; } };
+    }
+  };
+}
+
+/**
+ * Returns a Utilities mock whose formatDate always returns the same fixed
+ * strings for the two patterns used by recordScanStatistics.
+ *
+ * @param {string} dateStr  - yyyy-MM-dd value, e.g. "2026-03-07"
+ * @param {string} isoRaw   - raw offset string (no colon), e.g. "2026-03-07T14:23:45-0500"
+ */
+function makeUtilities(dateStr, isoRaw) {
+  return {
+    formatDate: function (date, tz, pattern) {
+      return pattern === 'yyyy-MM-dd' ? dateStr : isoRaw;
+    }
+  };
+}
+
+// ---------------------------------------------------------------------------
 // _extractLinks
 // ---------------------------------------------------------------------------
 
@@ -143,5 +170,109 @@ describe('onSettings()', function () {
     expect(response._navigation).toBeDefined();
     expect(response._navigation._card).toBeDefined();
     expect(response._navigation._card._header._title).toBe('Settings');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// recordScanStatistics
+// ---------------------------------------------------------------------------
+
+describe('recordScanStatistics()', function () {
+  test('creates statistics with count 1 on the first scan', function () {
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities:   makeUtilities('2026-03-07', '2026-03-07T14:23:45-0500')
+    });
+
+    var stats = ctx.recordScanStatistics();
+
+    expect(stats.todayScanCount).toBe(1);
+    expect(stats.totalScanCount).toBe(1);
+    expect(stats.lastScanTime).toBe('2026-03-07T14:23:45-05:00');
+  });
+
+  test('increments both counts on a second scan on the same day', function () {
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities:   makeUtilities('2026-03-07', '2026-03-07T14:23:45-0500')
+    });
+
+    ctx.recordScanStatistics();
+    var stats = ctx.recordScanStatistics();
+
+    expect(stats.todayScanCount).toBe(2);
+    expect(stats.totalScanCount).toBe(2);
+  });
+
+  test('resets todayScanCount to 1 when the date has changed', function () {
+    // Simulate two scans on different days by returning different date strings
+    // on each formatDate call for the yyyy-MM-dd pattern.
+    var dateQueue = ['2026-03-06', '2026-03-07'];
+    var isoQueue  = ['2026-03-06T22:00:00-0500', '2026-03-07T09:00:00-0500'];
+    var dateIdx = 0;
+    var isoIdx  = 0;
+
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          return pattern === 'yyyy-MM-dd' ? dateQueue[dateIdx++] : isoQueue[isoIdx++];
+        }
+      }
+    });
+
+    ctx.recordScanStatistics(); // day 1
+    var stats = ctx.recordScanStatistics(); // day 2
+
+    expect(stats.todayScanCount).toBe(1);
+    expect(stats.totalScanCount).toBe(2);
+  });
+
+  test('persists statistics to UserProperties under the key "statistics"', function () {
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities:   makeUtilities('2026-03-07', '2026-03-07T14:23:45-0500')
+    });
+
+    ctx.recordScanStatistics();
+
+    var raw    = ctx.PropertiesService.getUserProperties().getProperty('statistics');
+    var stored = JSON.parse(raw);
+
+    expect(stored.todayScanCount).toBe(1);
+    expect(stored.totalScanCount).toBe(1);
+    expect(stored.lastScanTime).toBe('2026-03-07T14:23:45-05:00');
+  });
+
+  test('lastScanTime is an ISO 8601 string with a colon in the timezone offset', function () {
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities:   makeUtilities('2026-03-07', '2026-03-07T14:23:45-0500')
+    });
+
+    var stats = ctx.recordScanStatistics();
+
+    expect(stats.lastScanTime).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2}$/);
+  });
+
+  test('reads existing statistics from UserProperties before updating', function () {
+    var ctx = createMainContext({
+      CalendarApp: makeCalendarApp('America/New_York'),
+      Utilities:   makeUtilities('2026-03-07', '2026-03-07T14:23:45-0500')
+    });
+
+    // Pre-seed UserProperties with 5 prior total scans and 3 today.
+    var existing = {
+      lastScanTime:   '2026-03-07T10:00:00-05:00',
+      todayScanCount: 3,
+      totalScanCount: 5
+    };
+    ctx.PropertiesService.getUserProperties()
+      .setProperty('statistics', JSON.stringify(existing));
+
+    var stats = ctx.recordScanStatistics();
+
+    expect(stats.todayScanCount).toBe(4);
+    expect(stats.totalScanCount).toBe(6);
   });
 });
