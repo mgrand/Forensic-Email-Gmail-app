@@ -82,6 +82,7 @@ function create() {
     // ActionResponseBuilder / Navigation
     obj.setNavigation = setter('_navigation');
     obj.pushCard      = setter('_card');
+    obj.updateCard    = setter('_card');
 
     return obj;
   }

@@ -232,48 +232,85 @@ function buildHomepageCard() {
  * Builds the Statistics card section shown on the homepage.
  * Always shows the all-time total scan count.  When the most recent scan
  * occurred today (in the user's local timezone) it also shows the number
- * of emails scanned today.
+ * of emails scanned today.  The section header includes the time of the
+ * last scan so the user knows how current the data is.  A "Refresh
+ * Statistics" button at the bottom forces a fresh rebuild via
+ * refreshHomepage(), bypassing Gmail's homepage card cache.
  *
  * @returns {CardService.CardSection}
  */
 function _buildStatisticsSection() {
-  var section = CardService.newCardSection().setHeader('Statistics');
+  var section       = CardService.newCardSection();
+  var refreshButton = CardService.newButtonSet().addButton(
+    CardService.newTextButton()
+      .setText('Refresh Statistics')
+      .setOnClickAction(
+        CardService.newAction().setFunctionName('refreshHomepage')
+      )
+  );
 
   var raw = PropertiesService.getUserProperties().getProperty(PROP_STATISTICS);
   if (!raw) {
+    section.setHeader('Statistics');
     section.addWidget(
       CardService.newTextParagraph().setText('No emails scanned yet.')
     );
+    section.addWidget(refreshButton);
     return section;
   }
 
-  var stats = JSON.parse(raw);
-  var total = stats.totalScanCount || 0;
+  var stats   = JSON.parse(raw);
+  var tz      = CalendarApp.getDefaultCalendar().getTimeZone();
+  var today   = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+  var scanDay = stats.lastScanTime ? stats.lastScanTime.slice(0, 10) : null;
+  var isToday = scanDay === today;
+
+  // Section header: "Statistics as of 3:45 PM" (today) or
+  // "Statistics as of Mar 7, 3:45 PM" (earlier date).
+  var header = 'Statistics';
+  if (stats.lastScanTime) {
+    var scanDate = new Date(stats.lastScanTime);
+    var timeStr  = isToday
+      ? Utilities.formatDate(scanDate, tz, 'h:mm a')
+      : Utilities.formatDate(scanDate, tz, 'MMM d, h:mm a');
+    header = 'Statistics as of ' + timeStr;
+  }
+  section.setHeader(header);
 
   section.addWidget(
     CardService.newDecoratedText()
       .setTopLabel('Total emails scanned')
-      .setText(String(total))
+      .setText(String(stats.totalScanCount || 0))
   );
 
-  // Show today's count only when the last scan occurred on today's date in
-  // the user's local timezone.  lastScanTime starts with "yyyy-MM-dd" in that
-  // timezone, so slicing the first 10 characters gives the scan date directly.
-  if (stats.lastScanTime) {
-    var tz      = CalendarApp.getDefaultCalendar().getTimeZone();
-    var today   = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
-    var scanDay = stats.lastScanTime.slice(0, 10);
-
-    if (scanDay === today) {
-      section.addWidget(
-        CardService.newDecoratedText()
-          .setTopLabel('Scanned today')
-          .setText(String(stats.todayScanCount || 0))
-      );
-    }
+  // Show today's count only when the last scan occurred today.
+  if (isToday) {
+    section.addWidget(
+      CardService.newDecoratedText()
+        .setTopLabel('Scanned today')
+        .setText(String(stats.todayScanCount || 0))
+    );
   }
 
+  section.addWidget(refreshButton);
   return section;
+}
+
+/**
+ * Button action callback — rebuilds the homepage card with fresh data and
+ * replaces the current card in the navigation stack.  Called by the
+ * "Refresh Statistics" button; action callbacks bypass Gmail's homepage
+ * card cache, so this always returns up-to-date statistics.
+ *
+ * @param {Object} e
+ * @returns {ActionResponse}
+ */
+function refreshHomepage(e) {
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildHomepageCard().build())
+    )
+    .build();
 }
 
 // ---------------------------------------------------------------------------

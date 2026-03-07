@@ -15,7 +15,11 @@ const { createCardsContext } = require('../setup/cards-context');
 
 function findSection(card, headerText) {
   return (card._sections || []).find(function (s) {
-    return s._header === headerText;
+    // Exact match first; also accept headers that start with the given text
+    // so that dynamic headers like "Statistics as of 3:45 PM" are found by
+    // searching for "Statistics".
+    return s._header === headerText ||
+      (s._header && s._header.indexOf(headerText) === 0);
   });
 }
 
@@ -261,6 +265,58 @@ describe('buildHomepageCard()', function () {
     var todayWidget  = decorated.find(function (w) { return w._topLabel === 'Scanned today'; });
 
     expect(todayWidget).toBeUndefined();
+  });
+
+  test('Statistics section header includes the formatted time of the last scan', function () {
+    var ctx = createCardsContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (pattern === 'yyyy-MM-dd') return '2026-03-07';
+          if (pattern === 'h:mm a')     return '2:23 PM';
+          if (pattern === 'MMM d, h:mm a') return 'Mar 7, 2:23 PM';
+          return '2026-03-07T14:23:45-0500';
+        }
+      }
+    });
+    ctx.PropertiesService.getUserProperties().setProperty('statistics', JSON.stringify({
+      lastScanTime:   '2026-03-07T14:23:45-05:00',
+      todayScanCount: 1,
+      totalScanCount: 10
+    }));
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    expect(statsSection._header).toBe('Statistics as of 2:23 PM');
+  });
+
+  test('Statistics section always has a Refresh Statistics button', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    var buttonSets   = widgetsOfType(statsSection, 'ButtonSet');
+    expect(buttonSets.length).toBeGreaterThanOrEqual(1);
+
+    var button = buttonSets[0]._buttons[0];
+    expect(button._text).toBe('Refresh Statistics');
+    expect(button._onClickAction._functionName).toBe('refreshHomepage');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// refreshHomepage
+// ---------------------------------------------------------------------------
+
+describe('refreshHomepage()', function () {
+  test('returns an action response that replaces the current card with a fresh homepage', function () {
+    var ctx      = createCardsContext();
+    var response = ctx.refreshHomepage({});
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation).toBeDefined();
+    // updateCard stores its argument under _card (same setter as pushCard)
+    expect(response._navigation._card).toBeDefined();
+    expect(response._navigation._card._header._title).toBe('Forensic Email');
   });
 });
 

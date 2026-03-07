@@ -41,7 +41,10 @@ function createCardsContext(overrides) {
       },
       Utilities: {
         formatDate: function (date, tz, pattern) {
-          return pattern === 'yyyy-MM-dd' ? '2026-01-01' : '2026-01-01T00:00:00-0500';
+          if (pattern === 'yyyy-MM-dd') return '2026-01-01';
+          if (pattern === 'h:mm a')     return '12:00 AM';
+          if (pattern === 'MMM d, h:mm a') return 'Jan 1, 12:00 AM';
+          return '2026-01-01T00:00:00-0500';
         }
       },
     },
