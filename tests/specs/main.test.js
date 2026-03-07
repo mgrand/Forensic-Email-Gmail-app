@@ -136,10 +136,20 @@ describe('onGmailMessage()', function () {
 
     expect(tokenUsed).toBe('token-abc');
     expect(messageIdUsed).toBe('msg-123');
-    // result should be a built card (mock object with _type)
-    expect(result._type).toBe('CardBuilder');
-    // Should have sections (Risk Assessment, Threat Indicators, Disclaimer)
-    expect(result._sections.length).toBe(3);
+
+    // Returns [homepageCard, resultCard] so pressing back shows fresh statistics.
+    expect(Array.isArray(result)).toBe(true);
+    expect(result).toHaveLength(2);
+
+    var homepageCard = result[0];
+    var resultCard   = result[1];
+
+    expect(homepageCard._type).toBe('CardBuilder');
+    expect(homepageCard._header._title).toBe('Forensic Email');
+
+    expect(resultCard._type).toBe('CardBuilder');
+    // Result card has Risk Assessment, Threat Indicators, and Legal Notice sections.
+    expect(resultCard._sections.length).toBe(3);
   });
 });
 
