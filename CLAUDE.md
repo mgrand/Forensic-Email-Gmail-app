@@ -75,7 +75,7 @@ Apps Script loads all `.gs` files in `src/` into a single global namespace — n
 | `onHomepage(e)` | Gmail homepage trigger | Fires when the add-on panel is opened outside an email context |
 | `onSettings(e)` | Universal action | Always accessible from ⋮ menu; pushes the settings card |
 
-`homepageTrigger` is registered under `addOns.common` (not `addOns.gmail`) so that Gmail uses a **single** navigation stack for both the homepage card and the contextual result card. Using `addOns.gmail` causes Gmail to manage the two card types as independent stacks and injects system Cancel/View stack-switching buttons on the homepage card that cannot be removed or styled through the Card API.
+`homepageTrigger` is registered under `addOns.gmail` (inside the `gmail` block). This gives the homepage and contextual result card independent navigation stacks, so Gmail re-invokes `onHomepage` each time the user returns to the no-email-selected state — ensuring the Statistics section always reflects the latest scan data. The trade-off is that Gmail injects Cancel/View stack-switching buttons on the homepage card that cannot be removed or styled through the Card API.
 
 ### Data flow
 
