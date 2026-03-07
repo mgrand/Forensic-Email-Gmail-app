@@ -182,7 +182,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Unencrypted HTTP Links',
-      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted.'
+      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted. Your connection may not be secure.'
     });
   }
 
