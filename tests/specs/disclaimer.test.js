@@ -15,12 +15,12 @@ const { createCardsContext } = require('../setup/cards-context');
 // ---------------------------------------------------------------------------
 
 /**
- * Finds the Disclaimer section mock inside a card builder mock.
+ * Finds the Legal Notice section mock inside a card builder mock.
  * Returns the section object or undefined if not found.
  */
 function findDisclaimerSection(card) {
   return (card._sections || []).find(function (s) {
-    return s._header === 'Disclaimer';
+    return s._header === 'Legal Notice';
   });
 }
 
@@ -39,8 +39,8 @@ function getTextParagraph(section) {
 // Tests
 // ---------------------------------------------------------------------------
 
-describe('Disclaimer section in buildResultCard()', function () {
-  test('shows base disclaimer when no threat indicators are present', function () {
+describe('Legal Notice section in buildResultCard()', function () {
+  test('shows base legal notice when no threat indicators are present', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildResultCard({
       riskRating: 'LOW',
@@ -54,10 +54,19 @@ describe('Disclaimer section in buildResultCard()', function () {
     var text = getTextParagraph(section);
     expect(text).toBeDefined();
 
+    // Must contain section titles
+    expect(text).toContain('LEGAL NOTICE');
+    expect(text).toContain('No Professional Advice');
+    expect(text).toContain('No Guarantee of Accuracy');
+    expect(text).toContain('Data Privacy');
+    expect(text).toContain('Limitation of Liability');
+
     // Must contain core legal language
     expect(text).toContain('informational purposes only');
     expect(text).toContain('does not guarantee');
     expect(text).toContain('sole responsibility');
+    expect(text).toContain('"as is" without warranty');
+    expect(text).toContain('locally within your Google Workspace environment');
 
     // Must NOT contain false-positive language
     expect(text).not.toContain('false positive');
@@ -85,10 +94,19 @@ describe('Disclaimer section in buildResultCard()', function () {
     var text = getTextParagraph(section);
     expect(text).toBeDefined();
 
+    // Must contain section titles
+    expect(text).toContain('LEGAL NOTICE');
+    expect(text).toContain('No Professional Advice');
+    expect(text).toContain('No Guarantee of Accuracy');
+    expect(text).toContain('Data Privacy');
+    expect(text).toContain('Limitation of Liability');
+
     // Must contain core legal language
     expect(text).toContain('informational purposes only');
     expect(text).toContain('does not guarantee');
     expect(text).toContain('sole responsibility');
+    expect(text).toContain('"as is" without warranty');
+    expect(text).toContain('locally within your Google Workspace environment');
 
     // Must contain false-positive language
     expect(text).toContain('false positive');
