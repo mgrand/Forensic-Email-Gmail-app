@@ -54,10 +54,7 @@ function onGmailMessage(e) {
 
   recordScanStatistics();
 
-  // Return both a freshly-built homepage card and the result card so that
-  // pressing back in the add-on sidebar reveals the homepage with up-to-date
-  // scan statistics rather than a cached version built before this scan.
-  return [buildHomepageCard().build(), buildResultCard(result).build()];
+  return buildResultCard(result).build();
 }
 
 /**
