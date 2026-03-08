@@ -280,7 +280,7 @@ function _buildStatisticsSection() {
   section.addWidget(
     CardService.newDecoratedText()
       .setTopLabel('Total emails scanned')
-      .setText(String(stats.totalScanCount || 0))
+      .setText((stats.totalScanCount || 0).toLocaleString())
   );
 
   // Show today's count only when the last scan occurred today.
@@ -288,7 +288,7 @@ function _buildStatisticsSection() {
     section.addWidget(
       CardService.newDecoratedText()
         .setTopLabel('Scanned today')
-        .setText(String(stats.todayScanCount || 0))
+        .setText((stats.todayScanCount || 0).toLocaleString())
     );
   }
 
