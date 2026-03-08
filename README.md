@@ -294,6 +294,7 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 |---|---|
 | `gmail.addons.execute` | Required to run as a Gmail Add-on |
 | `gmail.readonly` | Read email subject, sender, body, headers, and attachments for analysis |
+| `calendar.readonly` | Required by the Google Workspace Add-ons platform |
 
 ---
 
