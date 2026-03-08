@@ -142,7 +142,7 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 | `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.gs — min domain base length for Levenshtein |
 | `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.gs — max edit distance |
 | `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.gs — prefix labels count to flag |
-| `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count for MEDIUM severity |
+| `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count threshold separating Hidden Text (LOW) from Possible Hidden Text (LOW) |
 | `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.gs — image-only heuristic |
 | `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.gs — snippet truncation |
 

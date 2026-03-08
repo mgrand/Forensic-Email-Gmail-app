@@ -179,8 +179,8 @@ Examines the raw HTML source of the email for three structural deception techniq
 
 | Severity | Threat Indicator |
 |---|---|
-| Medium | Hidden Text |
 | Medium | Image-Heavy Email |
+| Low | Hidden Text |
 | Low | Possible Hidden Text |
 | Low | Tracking Pixels |
 

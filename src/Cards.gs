@@ -396,7 +396,7 @@ function buildSettingsCard(statusMessage) {
  */
 function showHiddenElements(e) {
   // Determine which bucket to display based on the button's 'type' parameter.
-  // 'suspicious' → Hidden Text (MEDIUM); 'ambiguous' → Possible Hidden Text (LOW).
+  // 'suspicious' → Hidden Text (LOW); 'ambiguous' → Possible Hidden Text (LOW).
   var snippetType = ((e.commonEventObject || {}).parameters || {}).type || 'suspicious';
   var propKey = snippetType === 'ambiguous'
     ? 'fe_hidden_snippets_ambiguous'

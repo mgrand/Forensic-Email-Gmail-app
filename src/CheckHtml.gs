@@ -19,8 +19,8 @@ function checkHtmlManipulation(htmlBody) {
   //    making it accessibility-defeating rather than accessibility-providing).
   //
   //  Signal 3 (severity): word count of the element's text content.
-  //    aria-hidden="true" on a visually-hidden element → MEDIUM (hidden from all)
-  //    word count > CONFIG.HIDDEN_TEXT_WORD_THRESHOLD → MEDIUM (too long to be a button label or skip link)
+  //    aria-hidden="true" on a visually-hidden element → LOW (hidden from all)
+  //    word count > CONFIG.HIDDEN_TEXT_WORD_THRESHOLD → LOW (too long to be a button label or skip link)
   //    word count 1–CONFIG.HIDDEN_TEXT_WORD_THRESHOLD, no a11y class → LOW  (short, ambiguous; note but don't alarm)
   //    word count 0 (empty / nested-only) → skip (nothing to inject)
 
@@ -55,7 +55,7 @@ function checkHtmlManipulation(htmlBody) {
   // layout-spacer elements that contain nothing but whitespace entities.
   var ENTITY_RE = /&(?:[a-zA-Z]{1,10}|#x?[\da-fA-F]{1,6});/g;
 
-  var suspiciousHidden = 0;  // MEDIUM — likely malicious injection
+  var suspiciousHidden = 0;  // LOW — likely malicious injection
   var ambiguousHidden  = 0;  // LOW    — short, no a11y class, could go either way
   var hiddenSnippets   = [];  // collected for the "View Elements" detail card
 
@@ -234,7 +234,7 @@ function checkHtmlManipulation(htmlBody) {
 
   if (suspiciousHidden > 0) {
     indicators.push({
-      module: 'HTML Manipulation', severity: 'medium',
+      module: 'HTML Manipulation', severity: 'low',
       category: 'Hidden Text',
       description: suspiciousHidden + ' hidden element(s) found whose style and content are inconsistent with ' +
                    'standard accessibility patterns (sr-only). This technique is often used to inject ' +
