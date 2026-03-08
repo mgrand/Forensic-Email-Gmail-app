@@ -20,7 +20,7 @@ const { createCardsContext } = require('../setup/cards-context');
  */
 function findDisclaimerSection(card) {
   return (card._sections || []).find(function (s) {
-    return s._header === 'Legal Notice';
+    return s._header === 'LEGAL NOTICE';
   });
 }
 
@@ -55,7 +55,6 @@ describe('Legal Notice section in buildResultCard()', function () {
     expect(text).toBeDefined();
 
     // Must contain section titles
-    expect(text).toContain('LEGAL NOTICE');
     expect(text).toContain('No Professional Advice');
     expect(text).toContain('No Guarantee of Accuracy');
     expect(text).toContain('Data Privacy');
@@ -95,7 +94,6 @@ describe('Legal Notice section in buildResultCard()', function () {
     expect(text).toBeDefined();
 
     // Must contain section titles
-    expect(text).toContain('LEGAL NOTICE');
     expect(text).toContain('No Professional Advice');
     expect(text).toContain('No Guarantee of Accuracy');
     expect(text).toContain('Data Privacy');

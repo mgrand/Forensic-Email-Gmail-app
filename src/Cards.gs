@@ -143,8 +143,7 @@ function buildResultCard(result) {
   // indicators are present the accuracy paragraph additionally notes that
   // any or all of them may be false positives.
   var disclaimerText = indicators.length > 0
-    ? '<b>LEGAL NOTICE</b>\n\n' +
-      '<b>1. No Professional Advice.</b>\n' +
+    ? '<b>1. No Professional Advice.</b>\n' +
       'This application is provided for informational purposes only and does not constitute ' +
       'a comprehensive security assessment or professional cybersecurity advice. It is not a ' +
       'substitute for enterprise email security solutions.\n\n' +
@@ -163,8 +162,7 @@ function buildResultCard(result) {
       'In no event shall the developer(s) be held liable for any damages arising from the use ' +
       'of this application. The user assumes sole responsibility for evaluating the safety of ' +
       'any email and for any actions taken in reliance upon the information provided herein.'
-    : '<b>LEGAL NOTICE</b>\n\n' +
-      '<b>1. No Professional Advice.</b>\n' +
+    : '<b>1. No Professional Advice.</b>\n' +
       'This application is provided for informational purposes only and does not constitute ' +
       'a comprehensive security assessment or professional cybersecurity advice. It is not a ' +
       'substitute for enterprise email security solutions.\n\n' +
@@ -182,7 +180,7 @@ function buildResultCard(result) {
       'any email and for any actions taken in reliance upon the information provided herein.';
 
   var disclaimerSection = CardService.newCardSection()
-    .setHeader('Legal Notice')
+    .setHeader('LEGAL NOTICE')
     .addWidget(
       CardService.newTextParagraph().setText(disclaimerText)
     );
