@@ -152,6 +152,7 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 - `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for per-account module preferences.
 - CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator lists manageable.
 - Apps Script execution limit is 6 minutes; local analysis of a typical email completes in well under one second.
+- **Returning to the result card after a confirmation flow:** when a handler pops a pushed card (e.g. a trust-confirmation card) and the result card beneath it must reflect updated data, chain `.popCard().updateCard(buildResultCard(result).build())` in a single `newNavigation()`. A bare `.popCard()` reveals the old card unchanged; `.updateCard()` alone replaces the current card without popping first. The chain is required to both dismiss the top card and refresh the one below it.
 
 #### `checkCredentialHarvesting()` — false-positive reduction
 
