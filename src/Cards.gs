@@ -641,23 +641,81 @@ function dismissTrustCard(e) {
 
 /**
  * Button action handler for "Yes. Trust this" on the trust confirmation card.
- * Stores a 'trustedMismatch.<domain>' property with the current UTC timestamp
- * and pops the confirmation card.  The result card will reflect ALLOWLISTED
- * severity for this domain the next time the email is opened.
+ * Stores a 'trustedMismatch.<domain>' property with the current UTC timestamp,
+ * pops the confirmation card, and updates the result card beneath it to reflect
+ * the new ALLOWLISTED severity immediately.
  */
 function confirmTrustDomain(e) {
   var params = (e.commonEventObject || {}).parameters || {};
   var domain = params.domain || '';
 
+  var props = PropertiesService.getUserProperties();
+
   if (domain) {
     var now       = new Date();
     var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-    PropertiesService.getUserProperties()
-      .setProperty('trustedMismatch.' + domain, timestamp);
+    props.setProperty('trustedMismatch.' + domain, timestamp);
   }
 
+  // Rebuild the result card from the stored last result so the display
+  // reflects the newly-trusted domain without requiring a re-open.
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(CardService.newNavigation().popCard())
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  // Extract allAnchorMismatches from whichever mismatch indicator has it.
+  var allPairs = null;
+  result.indicators.forEach(function(ind) {
+    if ((ind.category === 'Anchor Text Mismatch' ||
+         ind.category === 'Anchor Text Mismatch (trusted)') &&
+        ind.allAnchorMismatches) {
+      allPairs = ind.allAnchorMismatches;
+    }
+  });
+
+  // Remove all existing Anchor Text Mismatch indicators.
+  result.indicators = result.indicators.filter(function(ind) {
+    return ind.category !== 'Anchor Text Mismatch' &&
+           ind.category !== 'Anchor Text Mismatch (trusted)';
+  });
+
+  // Re-build both indicators based on current trust state.
+  if (allPairs) {
+    var currentProps = props.getProperties();
+    var rebuilt = _buildAnchorMismatchIndicators(allPairs, currentProps);
+    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
+
+    // Update the stored link data so "View Links" reflects the new split.
+    try {
+      var rawLinks = props.getProperty('fe_link_indicators');
+      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
+      delete linkData['Anchor Text Mismatch'];
+      delete linkData['Anchor Text Mismatch (trusted)'];
+      if (rebuilt.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = rebuilt.untrustedLinks;
+      if (rebuilt.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = rebuilt.trustedLinks;
+      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
+    } catch (err) { /* non-fatal */ }
+  }
+
+  // Recalculate risk rating and summary.
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  // Persist updated result.
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
   return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().popCard())
+    .setNavigation(
+      CardService.newNavigation().popCard().updateCard(buildResultCard(result).build())
+    )
     .build();
 }
 
