@@ -638,13 +638,13 @@ describe('buildSettingsCard()', function () {
     expect(switches.length).toBe(8);
 
     var labels = switches.map(function (s) { return s._text; });
-    expect(labels).toContain('Email Authentication');
+    expect(labels).toContain('Authentication');
     expect(labels).toContain('Sender Spoofing');
     expect(labels).toContain('Typosquatting');
-    expect(labels).toContain('Suspicious Links');
+    expect(labels).toContain('Link Analysis');
     expect(labels).toContain('Urgency Language');
     expect(labels).toContain('Credential Harvesting');
-    expect(labels).toContain('Dangerous Attachments');
+    expect(labels).toContain('Attachments');
     expect(labels).toContain('HTML Manipulation');
 
     // Each should have a switch control

@@ -3,13 +3,13 @@
 // Module configuration used by the settings card.
 // Kept here so both Cards.gs (display) and Settings.gs (save) reference the same shape.
 var MODULE_CONFIG = [
-  { key: 'mod_auth',          modKey: 'auth',          label: 'Email Authentication',  hint: 'SPF, DKIM, and DMARC header checks' },
+  { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks' },
   { key: 'mod_spoofing',      modKey: 'spoofing',      label: 'Sender Spoofing',       hint: 'Display name vs. domain, Reply-To mismatch' },
   { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks' },
-  { key: 'mod_links',         modKey: 'links',         label: 'Suspicious Links',      hint: 'IP links, URL shorteners, anchor text mismatch' },
+  { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch' },
   { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams' },
   { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers' },
-  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Dangerous Attachments', hint: 'High-risk file types and double-extension tricks' },
+  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks' },
   { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails' }
 ];
 
