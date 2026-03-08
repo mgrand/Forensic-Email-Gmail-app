@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/urgency-fear-security.eml",
+  "_description": "Email with two Fear/Security Alert phrases — tests plural form and correct context phrase",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Fear / Security Alert",
+          "description": "phrases used to create fear of a security failure"
+        }
+      ]
+    }
+  }
+}

@@ -175,6 +175,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Urgency Tactics',
     severity: 'medium',
+    context: 'intended to rush you',
     patterns: [
       /act\s+now\b/i, /immediate\s+action\s+required/i, /within\s+24\s+hours?/i,
       /account\s+(has\s+been\s+)?suspended/i, /verify\s+immediately/i,
@@ -186,6 +187,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Threats & Intimidation',
     severity: 'high',
+    context: 'intended to frighten you into compliance',
     patterns: [
       /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
       /permanently\s+deleted/i, /account\s+terminated/i, /will\s+be\s+prosecuted/i,
@@ -196,6 +198,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Prize / Lottery Scam',
     severity: 'medium',
+    context: 'typical of prize or lottery scams',
     patterns: [
       /you\s+have\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
       /lottery\s+winner/i, /congratulations.{0,40}prize/i,
@@ -206,6 +209,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Fear / Security Alert',
     severity: 'medium',
+    context: 'used to create fear of a security failure',
     patterns: [
       /unauthorized\s+access\s+detected/i, /suspicious\s+activity\s+detected/i,
       /account.{0,25}compromised/i, /security\s+alert\b/i,

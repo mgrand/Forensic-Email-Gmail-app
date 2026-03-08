@@ -16,7 +16,7 @@ function checkUrgencyLanguage(body) {
       indicators.push({
         module: 'Urgency Language', severity: check.severity,
         category: check.label,
-        description: 'Found ' + matched.length + ' phrase(s): "' + matched.slice(0, 3).join('", "') + '"'
+        description: 'Found ' + matched.length + (matched.length === 1 ? ' phrase ' : ' phrases ') + check.context + ': "' + matched.slice(0, 3).join('", "') + '"'
       });
     }
   });

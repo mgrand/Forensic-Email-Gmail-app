@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/urgency-singular.eml",
+  "_description": "Email with exactly one urgency phrase — description should use singular 'phrase' not 'phrases'",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam",
+          "description": "Found 1 phrase typical of prize or lottery scams"
+        }
+      ]
+    }
+  }
+}

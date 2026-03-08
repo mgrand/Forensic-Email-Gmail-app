@@ -1,0 +1,12 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Special offer
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear recipient,
+
+Please claim your prize by contacting us at the address below.
+
+Best regards,
+Sender
