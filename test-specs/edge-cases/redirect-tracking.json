@@ -1,10 +1,14 @@
 {
   "email": "edge-cases/redirect-tracking.eml",
-  "_description": "Links with embedded URLs flagged as redirect tracking; social share intents excluded",
+  "_description": "Links with embedded URLs flagged as redirect tracking; social share intents and same-domain trackers excluded",
   "modules": {
     "links": {
       "indicators": [
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "3 link(s)" }
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "5 link(s)" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-one\\.com routed thru click\\.tracker\\.example\\.com/" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-two\\.com routed thru email\\.analytics\\.example\\.com/" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-three\\.com routed thru track\\.mailservice\\.example\\.com/" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "\u2022 \u2026" }
       ]
     }
   }

@@ -26,5 +26,17 @@ Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
 <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.example.com%2Farticle">Tweet This</a>
 <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.example.com%2Farticle">Share on Facebook</a>
 
+<!-- Same registered domain (amazon.com = amazon.com) — should NOT be flagged -->
+<a href="https://tracker.amazon.com/redirect?url=https://service.amazon.com/page">Amazon same-domain tracker</a>
+
+<!-- Same registered domain with two-part TLD (ibm.co.uk = ibm.co.uk) — should NOT be flagged -->
+<a href="https://tracker.ibm.co.uk/redirect?url=https://idea.ibm.co.uk/page">IBM co.uk same-domain tracker</a>
+
+<!-- Different registered domains: yoyodyne.com ≠ yoyodyne.org — SHOULD be flagged -->
+<a href="https://example.yoyodyne.com/redirect?url=https://example.yoyodyne.org/page">Yoyodyne .com to .org</a>
+
+<!-- Different registered domains with two-part TLD: yoyodyne.co.uk ≠ exon.co.uk — SHOULD be flagged -->
+<a href="https://example.yoyodyne.co.uk/redirect?url=https://tracker.exon.co.uk/page">Yoyodyne to Exon co.uk</a>
+
 </body>
 </html>

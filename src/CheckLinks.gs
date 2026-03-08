@@ -92,8 +92,15 @@ function checkLinks(links) {
       var afterHost = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
       // Match embedded URLs with any mix of literal and percent-encoded colon/slashes:
       //   https://...  https%3A%2F%2F...  https:%2F%2F...  https%3A//...
-      if (/https?(?::|%3a)(?:\/\/|%2f%2f)/i.test(afterHost)) {
-        redirectTrackingLinks.push({ url: url, text: text });
+      // Capture the target host so registered domains can be compared.
+      var embeddedMatch = afterHost.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
+      if (embeddedMatch) {
+        var targetHost = embeddedMatch[1];
+        // Suppress when tracker and target share the same registered domain (eTLD+1)
+        // — e.g. click.amazon.com → www.amazon.com is first-party, not a threat.
+        if (_registeredDomain(linkDomain) !== _registeredDomain(targetHost)) {
+          redirectTrackingLinks.push({ url: url, text: text, tracker: linkDomain, target: targetHost });
+        }
       }
     }
   });
@@ -172,11 +179,26 @@ function checkLinks(links) {
     });
   }
   if (redirectTrackingLinks.length > 0) {
+    // Deduplicate pairs by (tracker, target) key, then show up to three.
+    var rtSeen  = {};
+    var rtPairs = [];
+    redirectTrackingLinks.forEach(function(rl) {
+      var pkey = rl.tracker + '\t' + rl.target;
+      if (!rtSeen[pkey]) {
+        rtSeen[pkey] = true;
+        rtPairs.push(rl);
+      }
+    });
+    var rtLines = rtPairs.slice(0, 3).map(function(rl) {
+      return '\n\u2022 ' + rl.target + ' routed thru ' + rl.tracker;
+    });
+    if (rtPairs.length > 3) rtLines.push('\n\u2022 \u2026');
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
       description: redirectTrackingLinks.length + ' link(s) route through an intermediate tracking service ' +
-                   'that redirects to the final destination, obscuring the true URL.'
+                   'that redirects to the final destination, obscuring the true URL.' +
+                   rtLines.join('')
     });
   }
   if (httpLinks.length > 0) {
