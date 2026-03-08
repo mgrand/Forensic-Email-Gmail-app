@@ -78,6 +78,11 @@ var CONFIG = {
 // totalScanCount) as a JSON string in UserProperties.
 var PROP_STATISTICS = 'statistics';
 
+// Key used to store the full result of the most recent email analysis as a
+// JSON string.  Read by trust/untrust card actions to rebuild the result card
+// without re-running the analysis.
+var PROP_LAST_RESULT = 'fe_last_result';
+
 // ─────────────────────────────────────────────────────────────────────────────
 // Domain and brand lists
 // ─────────────────────────────────────────────────────────────────────────────

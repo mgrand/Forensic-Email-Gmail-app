@@ -83,6 +83,8 @@ function create() {
     obj.setNavigation = setter('_navigation');
     obj.pushCard      = setter('_card');
     obj.updateCard    = setter('_card');
+    // popCard takes no argument; record that it was called so tests can assert on it.
+    obj.popCard       = function () { obj._popCard = true; return obj; };
 
     return obj;
   }

@@ -116,20 +116,46 @@ function buildResultCard(result) {
 
       // Link Analysis indicators get a "View Links" button that pushes a card
       // listing every flagged URL for this category, separated by dividers.
-      // The category parameter is the lookup key in the stored fe_link_indicators object.
+      // Anchor Text Mismatch indicators additionally show a trust management button:
+      //   HIGH severity        → "I trust this"       (opens a confirmation card)
+      //   ALLOWLISTED severity → "I don't trust this" (removes trust and rebuilds card)
       if (ind.module === 'Link Analysis') {
-        indicatorsSection.addWidget(
-          CardService.newButtonSet()
-            .addButton(
-              CardService.newTextButton()
-                .setText('View Links')
-                .setOnClickAction(
-                  CardService.newAction()
-                    .setFunctionName('showFlaggedLinks')
-                    .setParameters({ category: ind.category })
-                )
-            )
-        );
+        var linkButtonSet = CardService.newButtonSet()
+          .addButton(
+            CardService.newTextButton()
+              .setText('View Links')
+              .setOnClickAction(
+                CardService.newAction()
+                  .setFunctionName('showFlaggedLinks')
+                  .setParameters({ category: ind.category })
+              )
+          );
+
+        if (ind.category === 'Anchor Text Mismatch' && ind.trustDomain) {
+          linkButtonSet.addButton(
+            CardService.newTextButton()
+              .setText('I trust this')
+              .setOnClickAction(
+                CardService.newAction()
+                  .setFunctionName('showTrustConfirmation')
+                  .setParameters({ domain: ind.trustDomain })
+              )
+              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+          );
+        } else if (ind.category === 'Anchor Text Mismatch (trusted)' && ind.trustDomain) {
+          linkButtonSet.addButton(
+            CardService.newTextButton()
+              .setText('I don\u2019t trust this')
+              .setOnClickAction(
+                CardService.newAction()
+                  .setFunctionName('revokeTrustDomain')
+                  .setParameters({ domain: ind.trustDomain })
+              )
+              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+          );
+        }
+
+        indicatorsSection.addWidget(linkButtonSet);
       }
     });
   }
@@ -544,6 +570,170 @@ function showFlaggedLinks(e) {
   return CardService.newActionResponseBuilder()
     .setNavigation(
       CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Anchor Text Mismatch trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Button action handler called when "I trust this" is clicked on an Anchor
+ * Text Mismatch HIGH-severity indicator.  Pushes a confirmation card that
+ * asks the user to confirm they trust links to the given actual destination
+ * domain, even when those links display a different domain as anchor text.
+ */
+function showTrustConfirmation(e) {
+  var params = (e.commonEventObject || {}).parameters || {};
+  var domain = params.domain || '';
+
+  var section = CardService.newCardSection()
+    .addWidget(
+      CardService.newTextParagraph()
+        .setText('Do you trust all links to ' + domain +
+                 ' even if it looks like the link goes somewhere else?')
+    )
+    .addWidget(
+      CardService.newButtonSet()
+        .addButton(
+          CardService.newTextButton()
+            .setText('No. Don\u2019t trust this')
+            .setOnClickAction(
+              CardService.newAction().setFunctionName('dismissTrustCard')
+            )
+        )
+        .addButton(
+          CardService.newTextButton()
+            .setText('Yes. Trust this')
+            .setOnClickAction(
+              CardService.newAction()
+                .setFunctionName('confirmTrustDomain')
+                .setParameters({ domain: domain })
+            )
+            .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+        )
+    );
+
+  var card = CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle('Trust this domain?')
+        .setSubtitle('Anchor Text Mismatch')
+    )
+    .addSection(section)
+    .build();
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().pushCard(card))
+    .build();
+}
+
+/**
+ * Button action handler for "No. Don't trust this" on the trust confirmation
+ * card.  Pops the confirmation card without any side effects.
+ */
+function dismissTrustCard(e) {
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().popCard())
+    .build();
+}
+
+/**
+ * Button action handler for "Yes. Trust this" on the trust confirmation card.
+ * Stores a 'trustedMismatch.<domain>' property with the current UTC timestamp
+ * and pops the confirmation card.  The result card will reflect ALLOWLISTED
+ * severity for this domain the next time the email is opened.
+ */
+function confirmTrustDomain(e) {
+  var params = (e.commonEventObject || {}).parameters || {};
+  var domain = params.domain || '';
+
+  if (domain) {
+    var now       = new Date();
+    var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+    PropertiesService.getUserProperties()
+      .setProperty('trustedMismatch.' + domain, timestamp);
+  }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(CardService.newNavigation().popCard())
+    .build();
+}
+
+/**
+ * Button action handler for "I don't trust this" on an ALLOWLISTED Anchor
+ * Text Mismatch indicator.  Removes the trust property for the given domain,
+ * rebuilds the Anchor Text Mismatch indicators from the stored last-result,
+ * recalculates risk rating and summary, and replaces the current card.
+ */
+function revokeTrustDomain(e) {
+  var params = (e.commonEventObject || {}).parameters || {};
+  var domain = params.domain || '';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (domain) {
+    props.deleteProperty('trustedMismatch.' + domain);
+  }
+
+  // Rebuild the result card from the stored last result.
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(CardService.newNavigation().popCard())
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  // Extract allAnchorMismatches from whichever mismatch indicator has it.
+  var allPairs = null;
+  result.indicators.forEach(function(ind) {
+    if ((ind.category === 'Anchor Text Mismatch' ||
+         ind.category === 'Anchor Text Mismatch (trusted)') &&
+        ind.allAnchorMismatches) {
+      allPairs = ind.allAnchorMismatches;
+    }
+  });
+
+  // Remove all existing Anchor Text Mismatch indicators.
+  result.indicators = result.indicators.filter(function(ind) {
+    return ind.category !== 'Anchor Text Mismatch' &&
+           ind.category !== 'Anchor Text Mismatch (trusted)';
+  });
+
+  // Re-build both indicators based on current trust state.
+  if (allPairs) {
+    var currentProps = props.getProperties();
+    var rebuilt = _buildAnchorMismatchIndicators(allPairs, currentProps);
+    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
+
+    // Update the stored link data so "View Links" reflects the new split.
+    try {
+      var rawLinks = props.getProperty('fe_link_indicators');
+      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
+      delete linkData['Anchor Text Mismatch'];
+      delete linkData['Anchor Text Mismatch (trusted)'];
+      if (rebuilt.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = rebuilt.untrustedLinks;
+      if (rebuilt.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = rebuilt.trustedLinks;
+      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
+    } catch (err) { /* non-fatal */ }
+  }
+
+  // Recalculate risk rating and summary.
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  // Persist updated result.
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
     )
     .build();
 }

@@ -4,6 +4,14 @@ function checkLinks(links) {
   var indicators = [];
   if (!links || links.length === 0) return indicators;
 
+  // Read all user properties once for trust-status lookups below.
+  var userProps;
+  try {
+    userProps = PropertiesService.getUserProperties().getProperties();
+  } catch (err) {
+    userProps = {};
+  }
+
   var ipLinks              = [];
   var shortenerLinks       = [];
   var punycodeLinks        = [];
@@ -90,6 +98,20 @@ function checkLinks(links) {
     }
   });
 
+  // Pre-compute deduplicated anchor mismatch groups for storage and indicator
+  // building below.  Trust status is checked once here using the properties
+  // read at function entry so the split is consistent throughout.
+  var anchorAllUnique = [];
+  var anchorSeenKeys  = {};
+  anchorMismatchLinks.forEach(function(ml) {
+    var mkey = ml.textDomain + '\t' + ml.urlDomain;
+    if (!anchorSeenKeys[mkey]) {
+      anchorSeenKeys[mkey] = true;
+      anchorAllUnique.push(ml);
+    }
+  });
+  var anchorMismatchResult = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
+
   // Persist all flagged link arrays so the "View Links" button can display them.
   // Stored as a single JSON object keyed by category name. Overwritten on every
   // analysis; non-fatal if storage fails.
@@ -98,7 +120,8 @@ function checkLinks(links) {
     if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
     if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
     if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
-    if (anchorMismatchLinks.length > 0) linkData['Anchor Text Mismatch']         = anchorMismatchLinks;
+    if (anchorMismatchResult.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = anchorMismatchResult.untrustedLinks;
+    if (anchorMismatchResult.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = anchorMismatchResult.trustedLinks;
     if (embeddedSuffixLinks.length > 0)     linkData['Embedded Public Suffix'] = embeddedSuffixLinks;
     if (excessiveSubdomainLinks.length > 0) linkData['Excessive Subdomains']   = excessiveSubdomainLinks;
     if (redirectTrackingLinks.length > 0) linkData['Redirect Tracking URLs']       = redirectTrackingLinks;
@@ -129,29 +152,7 @@ function checkLinks(links) {
       description: punycodeLinks.length + ' link(s) use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites.'
     });
   }
-  if (anchorMismatchLinks.length > 0) {
-    var seen = {};
-    var uniquePairs = [];
-    for (var i = 0; i < anchorMismatchLinks.length; i++) {
-      var key = anchorMismatchLinks[i].textDomain + '\t' + anchorMismatchLinks[i].urlDomain;
-      if (!seen[key]) {
-        seen[key] = true;
-        uniquePairs.push(anchorMismatchLinks[i]);
-      }
-    }
-    var displayPairs = uniquePairs.slice(0, 3).map(function(l) {
-      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
-    });
-    var pairSuffix = displayPairs.join('')
-      + (uniquePairs.length > 3 ? '\n\u2022 \u2026' : '');
-    indicators.push({
-      module: 'Link Analysis', severity: 'high',
-      category: 'Anchor Text Mismatch',
-      description: uniquePairs.length
-        + ' link(s) display a domain name that differs from where the link actually goes.'
-        + pairSuffix
-    });
-  }
+  anchorMismatchResult.indicators.forEach(function(ind) { indicators.push(ind); });
   if (embeddedSuffixLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
@@ -187,6 +188,68 @@ function checkLinks(links) {
   }
 
   return indicators;
+}
+
+/**
+ * Builds Anchor Text Mismatch indicator objects from a deduplicated list of
+ * mismatch pairs, splitting them into untrusted (HIGH) and trusted (ALLOWLISTED)
+ * groups based on the 'trustedMismatch.<domain>' keys in userProps.
+ *
+ * Returns up to two indicators — one per group — and the two link arrays for
+ * storing in fe_link_indicators.  Called by both checkLinks() and
+ * revokeTrustDomain() so that the indicator descriptions are always consistent.
+ *
+ * @param {{textDomain: string, urlDomain: string}[]} allPairs - deduplicated pairs
+ * @param {Object} userProps - flat properties object from getProperties()
+ * @returns {{ indicators: Object[], untrustedLinks: Object[], trustedLinks: Object[] }}
+ */
+function _buildAnchorMismatchIndicators(allPairs, userProps) {
+  var untrusted = [];
+  var trusted   = [];
+  allPairs.forEach(function(pair) {
+    if (userProps['trustedMismatch.' + pair.urlDomain]) {
+      trusted.push(pair);
+    } else {
+      untrusted.push(pair);
+    }
+  });
+
+  var newIndicators = [];
+
+  if (untrusted.length > 0) {
+    var uPairs  = untrusted.slice(0, 3).map(function(l) {
+      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
+    });
+    var uSuffix = uPairs.join('') + (untrusted.length > 3 ? '\n\u2022 \u2026' : '');
+    newIndicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Anchor Text Mismatch',
+      description: untrusted.length
+        + ' link(s) display a domain name that differs from where the link actually goes.'
+        + uSuffix,
+      trustDomain:         untrusted[0].urlDomain,
+      allAnchorMismatches: allPairs
+    });
+  }
+
+  if (trusted.length > 0) {
+    var tPairs  = trusted.slice(0, 3).map(function(l) {
+      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
+    });
+    var tSuffix = tPairs.join('') + (trusted.length > 3 ? '\n\u2022 \u2026' : '');
+    newIndicators.push({
+      module: 'Link Analysis', severity: 'allowlisted',
+      category: 'Anchor Text Mismatch (trusted)',
+      description: trusted.length
+        + ' link(s) display a domain name that differs from where the link actually goes.'
+        + ' These mismatches have been marked as trusted by you.'
+        + tSuffix,
+      trustDomain:         trusted[0].urlDomain,
+      allAnchorMismatches: allPairs
+    });
+  }
+
+  return { indicators: newIndicators, untrustedLinks: untrusted, trustedLinks: trusted };
 }
 
 // Social sharing intent domains and path prefixes. Links matching these are

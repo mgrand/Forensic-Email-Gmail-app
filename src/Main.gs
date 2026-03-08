@@ -54,6 +54,11 @@ function onGmailMessage(e) {
 
   recordScanStatistics();
 
+  try {
+    PropertiesService.getUserProperties()
+      .setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
   return buildResultCard(result).build();
 }
 
@@ -118,6 +123,11 @@ function onAnalyzeFullEmail(e) {
 
   var mods   = getModuleSettings();
   var result = analyzeEmailLocally(emailData, msg, mods);
+
+  try {
+    PropertiesService.getUserProperties()
+      .setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
 
   return CardService.newActionResponseBuilder()
     .setNavigation(

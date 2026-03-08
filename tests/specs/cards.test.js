@@ -5,9 +5,15 @@
  *
  * Tests for Cards.gs card builders: buildResultCard, buildHomepageCard,
  * buildSettingsCard, and their widget structure.
+ *
+ * Also covers the Anchor Text Mismatch trust management action handlers:
+ * showTrustConfirmation, dismissTrustCard, confirmTrustDomain, and
+ * revokeTrustDomain.  revokeTrustDomain depends on Analyzer.gs helpers
+ * (_aggregateRisk, _buildSummary), so those tests use createMainContext.
  */
 
 const { createCardsContext } = require('../setup/cards-context');
+const { createMainContext }  = require('../setup/main-context');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -317,6 +323,299 @@ describe('refreshHomepage()', function () {
     // updateCard stores its argument under _card (same setter as pushCard)
     expect(response._navigation._card).toBeDefined();
     expect(response._navigation._card._header._title).toBe('Forensic Email');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// buildResultCard — Anchor Text Mismatch trust buttons
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — Anchor Text Mismatch trust buttons', function () {
+  var MISMATCH_IND = {
+    module:              'Link Analysis',
+    severity:            'high',
+    category:            'Anchor Text Mismatch',
+    description:         '1 link(s) display a domain name that differs from where the link actually goes.\n\u2022 google.com \u2192 evil.com',
+    trustDomain:         'evil.com',
+    allAnchorMismatches: [{ textDomain: 'google.com', urlDomain: 'evil.com' }]
+  };
+  var TRUSTED_IND = {
+    module:              'Link Analysis',
+    severity:            'allowlisted',
+    category:            'Anchor Text Mismatch (trusted)',
+    description:         '1 link(s) display a domain name that differs from where the link actually goes. These mismatches have been marked as trusted by you.\n\u2022 google.com \u2192 evil.com',
+    trustDomain:         'evil.com',
+    allAnchorMismatches: [{ textDomain: 'google.com', urlDomain: 'evil.com' }]
+  };
+
+  test('HIGH Anchor Text Mismatch indicator has "View Links" and "I trust this" buttons', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'HIGH', summary: '1 issue.', indicators: [MISMATCH_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets).toHaveLength(1);
+
+    var buttons = buttonSets[0]._buttons;
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]._text).toBe('View Links');
+    expect(buttons[1]._text).toBe('I trust this');
+    expect(buttons[1]._onClickAction._functionName).toBe('showTrustConfirmation');
+    expect(buttons[1]._onClickAction._parameters.domain).toBe('evil.com');
+  });
+
+  test('ALLOWLISTED Anchor Text Mismatch (trusted) indicator has "View Links" and "I don\'t trust this" buttons', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: 'All allowlisted.', indicators: [TRUSTED_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets).toHaveLength(1);
+
+    var buttons = buttonSets[0]._buttons;
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]._text).toBe('View Links');
+    expect(buttons[1]._text).toBe('I don\u2019t trust this');
+    expect(buttons[1]._onClickAction._functionName).toBe('revokeTrustDomain');
+    expect(buttons[1]._onClickAction._parameters.domain).toBe('evil.com');
+  });
+
+  test('other Link Analysis indicators show only "View Links" with no trust button', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'HIGH', summary: '1 issue.',
+      indicators: [{
+        module: 'Link Analysis', severity: 'high',
+        category: 'IP Address Links',
+        description: '1 link(s) point directly to an IP address rather than a domain.'
+      }]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets[0]._buttons).toHaveLength(1);
+    expect(buttonSets[0]._buttons[0]._text).toBe('View Links');
+  });
+
+  test('Anchor Text Mismatch HIGH indicator without trustDomain shows only "View Links"', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'HIGH', summary: '1 issue.',
+      indicators: [{
+        module: 'Link Analysis', severity: 'high',
+        category: 'Anchor Text Mismatch',
+        description: '1 link(s) display a domain name that differs.'
+        // trustDomain intentionally omitted
+      }]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets[0]._buttons).toHaveLength(1);
+    expect(buttonSets[0]._buttons[0]._text).toBe('View Links');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// showTrustConfirmation
+// ---------------------------------------------------------------------------
+
+describe('showTrustConfirmation()', function () {
+  function callWithDomain(ctx, domain) {
+    return ctx.showTrustConfirmation({ commonEventObject: { parameters: { domain: domain } } });
+  }
+
+  test('pushes a card whose text contains the domain name', function () {
+    var ctx      = createCardsContext();
+    var response = callWithDomain(ctx, 'evil.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    var card = response._navigation._card;
+    expect(card).toBeDefined();
+
+    var texts = (card._sections[0]._widgets || []).filter(function (w) { return w._type === 'TextParagraph'; });
+    expect(texts[0]._text).toContain('evil.com');
+  });
+
+  test('"No. Don\'t trust this" button calls dismissTrustCard', function () {
+    var ctx      = createCardsContext();
+    var response = callWithDomain(ctx, 'evil.com');
+    var card     = response._navigation._card;
+
+    var buttonSet = (card._sections[0]._widgets || []).find(function (w) { return w._type === 'ButtonSet'; });
+    var noBtn = buttonSet._buttons[0];
+    expect(noBtn._text).toContain('Don');
+    expect(noBtn._onClickAction._functionName).toBe('dismissTrustCard');
+  });
+
+  test('"Yes. Trust this" button calls confirmTrustDomain with the domain parameter', function () {
+    var ctx      = createCardsContext();
+    var response = callWithDomain(ctx, 'evil.com');
+    var card     = response._navigation._card;
+
+    var buttonSet = (card._sections[0]._widgets || []).find(function (w) { return w._type === 'ButtonSet'; });
+    var yesBtn = buttonSet._buttons[1];
+    expect(yesBtn._text).toBe('Yes. Trust this');
+    expect(yesBtn._onClickAction._functionName).toBe('confirmTrustDomain');
+    expect(yesBtn._onClickAction._parameters.domain).toBe('evil.com');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// dismissTrustCard
+// ---------------------------------------------------------------------------
+
+describe('dismissTrustCard()', function () {
+  test('returns an ActionResponse that pops the card with no side effects', function () {
+    var ctx      = createCardsContext();
+    var response = ctx.dismissTrustCard({});
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._popCard).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// confirmTrustDomain
+// ---------------------------------------------------------------------------
+
+describe('confirmTrustDomain()', function () {
+  // Override Utilities so the UTC timestamp returns a predictable value.
+  function makeCtx() {
+    return createCardsContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (tz === 'UTC' && pattern === "yyyy-MM-dd'T'HH:mm:ss") return '2026-03-08T12:00:00';
+          if (pattern === 'yyyy-MM-dd')        return '2026-03-08';
+          if (pattern === 'h:mm a')            return '12:00 PM';
+          if (pattern === 'MMM d, h:mm a')     return 'Mar 8, 12:00 PM';
+          return '2026-03-08T12:00:00-0000';
+        }
+      }
+    });
+  }
+
+  test('stores trustedMismatch.<domain> with a UTC timestamp ending in Z', function () {
+    var ctx = makeCtx();
+    ctx.confirmTrustDomain({ commonEventObject: { parameters: { domain: 'evil.com' } } });
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedMismatch.evil.com');
+    expect(stored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('stored timestamp format is YYYY-MM-DDTHH:mm:ssZ', function () {
+    var ctx = makeCtx();
+    ctx.confirmTrustDomain({ commonEventObject: { parameters: { domain: 'evil.com' } } });
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedMismatch.evil.com');
+    expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  });
+
+  test('returns an ActionResponse that pops the card', function () {
+    var ctx      = makeCtx();
+    var response = ctx.confirmTrustDomain({ commonEventObject: { parameters: { domain: 'evil.com' } } });
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._popCard).toBe(true);
+  });
+
+  test('does not store any property when domain is empty', function () {
+    var ctx = makeCtx();
+    ctx.confirmTrustDomain({ commonEventObject: { parameters: { domain: '' } } });
+
+    var props     = ctx.PropertiesService.getUserProperties().getProperties();
+    var trustKeys = Object.keys(props).filter(function (k) { return k.indexOf('trustedMismatch.') === 0; });
+    expect(trustKeys).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// revokeTrustDomain
+// ---------------------------------------------------------------------------
+
+describe('revokeTrustDomain()', function () {
+  var ALL_PAIRS = [
+    { textDomain: 'google.com', urlDomain: 'evil.com', display: 'google.com', actual: 'https://evil.com/page' }
+  ];
+
+  /** Builds a stored result as it would appear after the user trusted evil.com. */
+  function makeTrustedResult() {
+    return {
+      riskRating:   'LOW',
+      summary:      'All detected indicators are allowlisted. None are considered a risk by the user.',
+      wasTruncated: false,
+      indicators: [{
+        module:              'Link Analysis',
+        severity:            'allowlisted',
+        category:            'Anchor Text Mismatch (trusted)',
+        description:         '1 link(s) display a domain name that differs from where the link actually goes. These mismatches have been marked as trusted by you.\n\u2022 google.com \u2192 evil.com',
+        trustDomain:         'evil.com',
+        allAnchorMismatches: ALL_PAIRS
+      }]
+    };
+  }
+
+  function callRevoke(ctx, domain) {
+    return ctx.revokeTrustDomain({ commonEventObject: { parameters: { domain: domain } } });
+  }
+
+  function setupCtx() {
+    var ctx = createMainContext();
+    ctx.PropertiesService.getUserProperties()
+      .setProperty('trustedMismatch.evil.com', '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties()
+      .setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    return ctx;
+  }
+
+  test('removes the trustedMismatch property for the domain', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.com');
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedMismatch.evil.com');
+    expect(stored).toBeNull();
+  });
+
+  test('rebuilds stored result with a HIGH Anchor Text Mismatch indicator', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.com');
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    var highInds  = updated.indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var allowInds = updated.indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
+
+    expect(highInds).toHaveLength(1);
+    expect(highInds[0].severity).toBe('high');
+    expect(allowInds).toHaveLength(0);
+  });
+
+  test('recalculated riskRating reflects the restored HIGH indicator', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.com');
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    expect(updated.riskRating).toBe('HIGH');
+  });
+
+  test('returns an ActionResponse with updateCard navigation containing the rebuilt card', function () {
+    var ctx      = setupCtx();
+    var response = callRevoke(ctx, 'evil.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+    expect(response._navigation._card._header._title).toBe('Forensic Email');
+  });
+
+  test('returns an ActionResponse that pops the card when no stored result exists', function () {
+    var ctx      = createMainContext();  // no PROP_LAST_RESULT stored
+    var response = callRevoke(ctx, 'evil.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._popCard).toBe(true);
   });
 });
 
