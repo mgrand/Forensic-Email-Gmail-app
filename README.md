@@ -284,6 +284,19 @@ User opens an email
   → buildResultCard() → Gmail sidebar updated
 ```
 
+### Risk roll-up
+
+After all enabled modules run, `aggregateRisk()` counts indicators by severity and applies these rules in order (first match wins):
+
+| Result | Condition |
+|---|---|
+| **CRITICAL** | ≥1 `critical` indicator |
+| **HIGH** | ≥1 `high` indicator, OR ≥3 `medium` indicators |
+| **MEDIUM** | ≥1 `medium` indicator, OR ≥3 `low` indicators |
+| **LOW** | everything else |
+
+`allowlisted` indicators are excluded entirely from the count. An allowlisted indicator means the user reviewed that specific finding and decided it is not a real threat for this email, so it does not influence the rating.
+
 Module settings (on/off toggles) are stored with `PropertiesService.getUserProperties()` — scoped to your Google account and persisted across sessions.
 
 ---
