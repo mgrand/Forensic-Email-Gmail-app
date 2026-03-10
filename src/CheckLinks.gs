@@ -78,7 +78,7 @@ function checkLinks(links) {
     var prefixLabels = domainLabels.slice(0, domainLabels.length - suffixLabels.length);
 
     if (_hasEmbeddedPublicSuffix(prefixLabels)) {
-      embeddedSuffixLinks.push({ url: url, text: text });
+      embeddedSuffixLinks.push({ url: url, text: text, embeddedDomain: _registeredDomain(linkDomain) });
     }
     if (prefixLabels.length >= CONFIG.EXCESSIVE_SUBDOMAIN_THRESHOLD) {
       excessiveSubdomainLinks.push({ url: url, text: text });
@@ -117,7 +117,8 @@ function checkLinks(links) {
       anchorAllUnique.push(ml);
     }
   });
-  var anchorMismatchResult = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
+  var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
+  var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedSuffixLinks, userProps);
 
   // Persist all flagged link arrays so the "View Links" button can display them.
   // Stored as a single JSON object keyed by category name. Overwritten on every
@@ -129,7 +130,8 @@ function checkLinks(links) {
     if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
     if (anchorMismatchResult.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = anchorMismatchResult.untrustedLinks;
     if (anchorMismatchResult.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = anchorMismatchResult.trustedLinks;
-    if (embeddedSuffixLinks.length > 0)     linkData['Embedded Public Suffix'] = embeddedSuffixLinks;
+    if (embeddedSuffixResult.untrustedLinks.length > 0) linkData['Embedded Public Suffix']           = embeddedSuffixResult.untrustedLinks;
+    if (embeddedSuffixResult.trustedLinks.length > 0)   linkData['Embedded Public Suffix (trusted)'] = embeddedSuffixResult.trustedLinks;
     if (excessiveSubdomainLinks.length > 0) linkData['Excessive Subdomains']   = excessiveSubdomainLinks;
     if (redirectTrackingLinks.length > 0) linkData['Redirect Tracking URLs']       = redirectTrackingLinks;
     if (httpLinks.length > 0)           linkData['Unencrypted HTTP Links']        = httpLinks;
@@ -160,15 +162,7 @@ function checkLinks(links) {
     });
   }
   anchorMismatchResult.indicators.forEach(function(ind) { indicators.push(ind); });
-  if (embeddedSuffixLinks.length > 0) {
-    indicators.push({
-      module: 'Link Analysis', severity: 'high',
-      category: 'Embedded Public Suffix',
-      description: embeddedSuffixLinks.length + ' link(s) embed a public suffix (such as .com, ' +
-                   '.edu, or .co.uk) at a non-terminal position in the domain name \u2014 a technique ' +
-                   'used to make a malicious domain appear to belong to a trusted namespace.'
-    });
-  }
+  embeddedSuffixResult.indicators.forEach(function(ind) { indicators.push(ind); });
   if (excessiveSubdomainLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
@@ -268,6 +262,81 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
         + tSuffix,
       trustDomain:         trusted[0].urlDomain,
       allAnchorMismatches: allPairs
+    });
+  }
+
+  return { indicators: newIndicators, untrustedLinks: untrusted, trustedLinks: trusted };
+}
+
+/**
+ * Builds Embedded Public Suffix indicator objects from a list of flagged links,
+ * splitting them into untrusted (HIGH) and trusted (ALLOWLISTED) groups based on
+ * the 'trustedEmbeddedSuffix.<domain>' keys in userProps.
+ *
+ * Returns up to two indicators — one per group — and the two link arrays for
+ * storing in fe_link_indicators.  Called by both checkLinks() and
+ * revokeEmbeddedSuffixTrust() so that the indicator descriptions are always consistent.
+ *
+ * @param {{url: string, text: string, embeddedDomain: string}[]} allLinks - all flagged links
+ * @param {Object} userProps - flat properties object from getProperties()
+ * @returns {{ indicators: Object[], untrustedLinks: Object[], trustedLinks: Object[] }}
+ */
+function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
+  var untrusted = [];
+  var trusted   = [];
+  allLinks.forEach(function(link) {
+    if (userProps['trustedEmbeddedSuffix.' + link.embeddedDomain]) {
+      trusted.push(link);
+    } else {
+      untrusted.push(link);
+    }
+  });
+
+  var newIndicators = [];
+
+  if (untrusted.length > 0) {
+    // Collect unique domains for the description bullet list.
+    var uDomainsSeen = {};
+    var uUniqueDomains = [];
+    untrusted.forEach(function(l) {
+      if (!uDomainsSeen[l.embeddedDomain]) {
+        uDomainsSeen[l.embeddedDomain] = true;
+        uUniqueDomains.push(l.embeddedDomain);
+      }
+    });
+    var uBullets = uUniqueDomains.slice(0, 3).map(function(d) { return '\n\u2022 ' + d; });
+    var uSuffix  = uBullets.join('') + (uUniqueDomains.length > 3 ? '\n\u2022 \u2026' : '');
+    newIndicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Embedded Public Suffix',
+      description: untrusted.length + ' link(s) embed a public suffix (such as .com, ' +
+                   '.edu, or .co.uk) at a non-terminal position in the domain name \u2014 a technique ' +
+                   'used to make a malicious domain appear to belong to a trusted namespace.' +
+                   uSuffix,
+      trustDomain:            untrusted[0].embeddedDomain,
+      allEmbeddedSuffixLinks: allLinks
+    });
+  }
+
+  if (trusted.length > 0) {
+    var tDomainsSeen = {};
+    var tUniqueDomains = [];
+    trusted.forEach(function(l) {
+      if (!tDomainsSeen[l.embeddedDomain]) {
+        tDomainsSeen[l.embeddedDomain] = true;
+        tUniqueDomains.push(l.embeddedDomain);
+      }
+    });
+    var tBullets = tUniqueDomains.slice(0, 3).map(function(d) { return '\n\u2022 ' + d; });
+    var tSuffix  = tBullets.join('') + (tUniqueDomains.length > 3 ? '\n\u2022 \u2026' : '');
+    newIndicators.push({
+      module: 'Link Analysis', severity: 'allowlisted',
+      category: 'Embedded Public Suffix (trusted)',
+      description: trusted.length + ' link(s) embed a public suffix at a non-terminal position ' +
+                   'in the domain name. These domains have been marked as trusted by you.' +
+                   tSuffix,
+      trustDomain:            trusted[0].embeddedDomain,
+      allEmbeddedSuffixLinks: allLinks
     });
   }
 

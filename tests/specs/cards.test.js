@@ -620,6 +620,322 @@ describe('revokeTrustDomain()', function () {
 });
 
 // ---------------------------------------------------------------------------
+// buildResultCard — Embedded Public Suffix trust buttons
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — Embedded Public Suffix trust buttons', function () {
+  var ALL_SUFFIX_LINKS = [{ url: 'https://amazon.com.evil.net/page', text: '', embeddedDomain: 'evil.net' }];
+
+  var SUFFIX_IND = {
+    module:                 'Link Analysis',
+    severity:               'high',
+    category:               'Embedded Public Suffix',
+    description:            '1 link(s) embed a public suffix.',
+    trustDomain:            'evil.net',
+    allEmbeddedSuffixLinks: ALL_SUFFIX_LINKS
+  };
+  var TRUSTED_SUFFIX_IND = {
+    module:                 'Link Analysis',
+    severity:               'allowlisted',
+    category:               'Embedded Public Suffix (trusted)',
+    description:            '1 link(s) embed a public suffix. These domains have been marked as trusted by you.',
+    trustDomain:            'evil.net',
+    allEmbeddedSuffixLinks: ALL_SUFFIX_LINKS
+  };
+
+  test('HIGH Embedded Public Suffix indicator has "View Links" and "I trust this" buttons', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'HIGH', summary: '1 issue.', indicators: [SUFFIX_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets).toHaveLength(1);
+
+    var buttons = buttonSets[0]._buttons;
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]._text).toBe('View Links');
+    expect(buttons[1]._text).toBe('I trust this');
+    expect(buttons[1]._onClickAction._functionName).toBe('showEmbeddedSuffixTrustConfirmation');
+    expect(buttons[1]._onClickAction._parameters.domain).toBe('evil.net');
+  });
+
+  test('ALLOWLISTED Embedded Public Suffix (trusted) indicator has "View Links" and "I don\'t trust this" buttons', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: 'All allowlisted.', indicators: [TRUSTED_SUFFIX_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets).toHaveLength(1);
+
+    var buttons = buttonSets[0]._buttons;
+    expect(buttons).toHaveLength(2);
+    expect(buttons[0]._text).toBe('View Links');
+    expect(buttons[1]._text).toBe('I don\u2019t trust this');
+    expect(buttons[1]._onClickAction._functionName).toBe('revokeEmbeddedSuffixTrust');
+    expect(buttons[1]._onClickAction._parameters.domain).toBe('evil.net');
+  });
+
+  test('Embedded Public Suffix HIGH indicator without trustDomain shows only "View Links"', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'HIGH', summary: '1 issue.',
+      indicators: [{
+        module: 'Link Analysis', severity: 'high',
+        category: 'Embedded Public Suffix',
+        description: '1 link(s) embed a public suffix.'
+        // trustDomain intentionally omitted
+      }]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets[0]._buttons).toHaveLength(1);
+    expect(buttonSets[0]._buttons[0]._text).toBe('View Links');
+  });
+
+  test('"I trust this" button is FILLED style', function () {
+    var ctx     = createCardsContext();
+    var card    = ctx.buildResultCard({ riskRating: 'HIGH', summary: '1 issue.', indicators: [SUFFIX_IND] });
+    var section = findSection(card, 'Threat Indicators');
+    var buttons = widgetsOfType(section, 'ButtonSet')[0]._buttons;
+
+    expect(buttons[1]._textButtonStyle).toBe('FILLED');
+  });
+
+  test('"I don\'t trust this" button is FILLED style', function () {
+    var ctx     = createCardsContext();
+    var card    = ctx.buildResultCard({ riskRating: 'LOW', summary: 'All allowlisted.', indicators: [TRUSTED_SUFFIX_IND] });
+    var section = findSection(card, 'Threat Indicators');
+    var buttons = widgetsOfType(section, 'ButtonSet')[0]._buttons;
+
+    expect(buttons[1]._textButtonStyle).toBe('FILLED');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// showEmbeddedSuffixTrustConfirmation
+// ---------------------------------------------------------------------------
+
+describe('showEmbeddedSuffixTrustConfirmation()', function () {
+  function callWithDomain(ctx, domain) {
+    return ctx.showEmbeddedSuffixTrustConfirmation({ commonEventObject: { parameters: { domain: domain } } });
+  }
+
+  test('pushes a card whose text contains the domain name', function () {
+    var ctx      = createCardsContext();
+    var response = callWithDomain(ctx, 'evil.net');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    var card = response._navigation._card;
+    expect(card).toBeDefined();
+
+    var texts = (card._sections[0]._widgets || []).filter(function (w) { return w._type === 'TextParagraph'; });
+    expect(texts[0]._text).toContain('evil.net');
+  });
+
+  test('card subtitle identifies the feature as "Embedded Public Suffix"', function () {
+    var ctx  = createCardsContext();
+    var card = callWithDomain(ctx, 'evil.net')._navigation._card;
+
+    expect(card._header._subtitle).toBe('Embedded Public Suffix');
+  });
+
+  test('"No. Don\'t trust this" button calls dismissTrustCard', function () {
+    var ctx       = createCardsContext();
+    var card      = callWithDomain(ctx, 'evil.net')._navigation._card;
+    var buttonSet = (card._sections[0]._widgets || []).find(function (w) { return w._type === 'ButtonSet'; });
+
+    var noBtn = buttonSet._buttons[0];
+    expect(noBtn._text).toContain('Don');
+    expect(noBtn._onClickAction._functionName).toBe('dismissTrustCard');
+  });
+
+  test('"Yes. Trust this" button calls confirmEmbeddedSuffixTrust with the domain parameter', function () {
+    var ctx       = createCardsContext();
+    var card      = callWithDomain(ctx, 'evil.net')._navigation._card;
+    var buttonSet = (card._sections[0]._widgets || []).find(function (w) { return w._type === 'ButtonSet'; });
+
+    var yesBtn = buttonSet._buttons[1];
+    expect(yesBtn._text).toBe('Yes. Trust this');
+    expect(yesBtn._onClickAction._functionName).toBe('confirmEmbeddedSuffixTrust');
+    expect(yesBtn._onClickAction._parameters.domain).toBe('evil.net');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// confirmEmbeddedSuffixTrust
+// ---------------------------------------------------------------------------
+
+describe('confirmEmbeddedSuffixTrust()', function () {
+  var ALL_SUFFIX_LINKS = [{ url: 'https://amazon.com.evil.net/page', text: '', embeddedDomain: 'evil.net' }];
+
+  function makeCtx() {
+    return createMainContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (tz === 'UTC' && pattern === "yyyy-MM-dd'T'HH:mm:ss") return '2026-03-08T12:00:00';
+          if (pattern === 'yyyy-MM-dd')    return '2026-03-08';
+          if (pattern === 'h:mm a')        return '12:00 PM';
+          if (pattern === 'MMM d, h:mm a') return 'Mar 8, 12:00 PM';
+          return '2026-03-08T12:00:00-0000';
+        }
+      }
+    });
+  }
+
+  function makeHighResult() {
+    return {
+      riskRating: 'HIGH', summary: '1 threat found.', wasTruncated: false,
+      indicators: [{
+        module: 'Link Analysis', severity: 'high',
+        category: 'Embedded Public Suffix',
+        description: '1 link(s) embed a public suffix.',
+        trustDomain: 'evil.net',
+        allEmbeddedSuffixLinks: ALL_SUFFIX_LINKS
+      }]
+    };
+  }
+
+  test('stores trustedEmbeddedSuffix.<domain> with a UTC timestamp ending in Z', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    ctx.confirmEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: 'evil.net' } } });
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedEmbeddedSuffix.evil.net');
+    expect(stored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('stored timestamp format is YYYY-MM-DDTHH:mm:ssZ', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    ctx.confirmEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: 'evil.net' } } });
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedEmbeddedSuffix.evil.net');
+    expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  });
+
+  test('rebuilds stored result with an ALLOWLISTED indicator', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    ctx.confirmEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: 'evil.net' } } });
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    var highInds  = updated.indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
+    var allowInds = updated.indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
+
+    expect(highInds).toHaveLength(0);
+    expect(allowInds).toHaveLength(1);
+    expect(allowInds[0].severity).toBe('allowlisted');
+  });
+
+  test('returns an ActionResponse that pops the card', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    var response = ctx.confirmEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: 'evil.net' } } });
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._popCard).toBe(true);
+  });
+
+  test('does not store any property when domain is empty', function () {
+    var ctx = makeCtx();
+    ctx.confirmEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: '' } } });
+
+    var props     = ctx.PropertiesService.getUserProperties().getProperties();
+    var trustKeys = Object.keys(props).filter(function (k) { return k.indexOf('trustedEmbeddedSuffix.') === 0; });
+    expect(trustKeys).toHaveLength(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// revokeEmbeddedSuffixTrust
+// ---------------------------------------------------------------------------
+
+describe('revokeEmbeddedSuffixTrust()', function () {
+  var ALL_SUFFIX_LINKS = [{ url: 'https://amazon.com.evil.net/page', text: '', embeddedDomain: 'evil.net' }];
+
+  function makeTrustedResult() {
+    return {
+      riskRating: 'LOW',
+      summary:    'All detected indicators are allowlisted. None are considered a risk by the user.',
+      wasTruncated: false,
+      indicators: [{
+        module: 'Link Analysis', severity: 'allowlisted',
+        category: 'Embedded Public Suffix (trusted)',
+        description: '1 link(s) embed a public suffix. These domains have been marked as trusted by you.',
+        trustDomain: 'evil.net',
+        allEmbeddedSuffixLinks: ALL_SUFFIX_LINKS
+      }]
+    };
+  }
+
+  function callRevoke(ctx, domain) {
+    return ctx.revokeEmbeddedSuffixTrust({ commonEventObject: { parameters: { domain: domain } } });
+  }
+
+  function setupCtx() {
+    var ctx = createMainContext();
+    ctx.PropertiesService.getUserProperties()
+      .setProperty('trustedEmbeddedSuffix.evil.net', '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties()
+      .setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    return ctx;
+  }
+
+  test('removes the trustedEmbeddedSuffix property for the domain', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.net');
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedEmbeddedSuffix.evil.net');
+    expect(stored).toBeNull();
+  });
+
+  test('rebuilds stored result with a HIGH Embedded Public Suffix indicator', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.net');
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    var highInds  = updated.indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
+    var allowInds = updated.indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
+
+    expect(highInds).toHaveLength(1);
+    expect(highInds[0].severity).toBe('high');
+    expect(allowInds).toHaveLength(0);
+  });
+
+  test('recalculated riskRating reflects the restored HIGH indicator', function () {
+    var ctx = setupCtx();
+    callRevoke(ctx, 'evil.net');
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    expect(updated.riskRating).toBe('HIGH');
+  });
+
+  test('returns an ActionResponse with updateCard navigation containing the rebuilt card', function () {
+    var ctx      = setupCtx();
+    var response = callRevoke(ctx, 'evil.net');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+    expect(response._navigation._card._header._title).toBe('Forensic Email');
+  });
+
+  test('returns an ActionResponse that pops the card when no stored result exists', function () {
+    var ctx      = createMainContext();  // no PROP_LAST_RESULT stored
+    var response = callRevoke(ctx, 'evil.net');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._popCard).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // buildSettingsCard
 // ---------------------------------------------------------------------------
 
