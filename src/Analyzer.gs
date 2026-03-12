@@ -49,8 +49,8 @@ function _aggregateRisk(indicators) {
     var s = (ind.severity || 'low').toLowerCase();
     if (counts.hasOwnProperty(s)) counts[s]++;
   });
-  if (counts.critical > 0)               return 'CRITICAL';
-  if (counts.high > 0 || counts.medium >= 3) return 'HIGH';
+  if (counts.critical > 0 || counts.high >= 3) return 'CRITICAL';
+  if (counts.high > 0 || counts.medium >= 3)   return 'HIGH';
   if (counts.medium > 0 || counts.low >= 3)  return 'MEDIUM';
   return 'LOW';
 }

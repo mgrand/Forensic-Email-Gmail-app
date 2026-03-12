@@ -119,7 +119,7 @@ User clicks ⚙ Settings → onSettings(e)
 ```
 
 Risk roll-up logic in `aggregateRisk()`:
-- Any `critical` → CRITICAL
+- Any `critical`, or 3+ `high` → CRITICAL
 - Any `high`, or 3+ `medium` → HIGH
 - Any `medium`, or 3+ `low` → MEDIUM
 - Otherwise → LOW

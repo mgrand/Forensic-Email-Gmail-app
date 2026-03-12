@@ -290,7 +290,7 @@ After all enabled modules run, `aggregateRisk()` counts indicators by severity a
 
 | Result | Condition |
 |---|---|
-| **CRITICAL** | ≥1 `critical` indicator |
+| **CRITICAL** | ≥1 `critical` indicator, OR ≥3 `high` indicators |
 | **HIGH** | ≥1 `high` indicator, OR ≥3 `medium` indicators |
 | **MEDIUM** | ≥1 `medium` indicator, OR ≥3 `low` indicators |
 | **LOW** | everything else |
