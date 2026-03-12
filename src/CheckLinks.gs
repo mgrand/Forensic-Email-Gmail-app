@@ -232,61 +232,39 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
 
   var newIndicators = [];
 
-  // Group untrusted pairs by destination domain so each distinct destination
-  // is reported as a separate threat indicator.
-  var untrustedGroups = {};
-  var untrustedGroupOrder = [];
-  untrusted.forEach(function(pair) {
-    if (!untrustedGroups[pair.urlDomain]) {
-      untrustedGroups[pair.urlDomain] = [];
-      untrustedGroupOrder.push(pair.urlDomain);
-    }
-    untrustedGroups[pair.urlDomain].push(pair);
-  });
-  untrustedGroupOrder.forEach(function(urlDomain) {
-    var group   = untrustedGroups[urlDomain];
-    var uPairs  = group.slice(0, 3).map(function(l) {
-      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
+  // Group pairs by destination domain and emit one indicator per group.
+  // severity, category, and an optional extra sentence vary between the
+  // untrusted (HIGH) and trusted (allowlisted) cases; everything else is shared.
+  function _emitGrouped(pairs, severity, category, extraSentence) {
+    var groups = {};
+    var groupOrder = [];
+    pairs.forEach(function(pair) {
+      if (!groups[pair.urlDomain]) {
+        groups[pair.urlDomain] = [];
+        groupOrder.push(pair.urlDomain);
+      }
+      groups[pair.urlDomain].push(pair);
     });
-    var uSuffix = uPairs.join('') + (group.length > 3 ? '\n\u2022 \u2026' : '');
-    newIndicators.push({
-      module: 'Link Analysis', severity: 'high',
-      category: 'Anchor Text Mismatch',
-      description: group.length
-        + ' link(s) display a domain name that differs from where the link actually goes.'
-        + uSuffix,
-      trustDomain:         urlDomain,
-      allAnchorMismatches: allPairs
+    groupOrder.forEach(function(urlDomain) {
+      var group  = groups[urlDomain];
+      var bullets = group.slice(0, 3).map(function(l) {
+        return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
+      });
+      var suffix = bullets.join('') + (group.length > 3 ? '\n\u2022 \u2026' : '');
+      newIndicators.push({
+        module: 'Link Analysis', severity: severity,
+        category: category,
+        description: group.length
+          + ' link(s) display a domain name that differs from where the link actually goes.'
+          + extraSentence + suffix,
+        trustDomain:         urlDomain,
+        allAnchorMismatches: allPairs
+      });
     });
-  });
+  }
 
-  // Group trusted pairs by destination domain for the same reason.
-  var trustedGroups = {};
-  var trustedGroupOrder = [];
-  trusted.forEach(function(pair) {
-    if (!trustedGroups[pair.urlDomain]) {
-      trustedGroups[pair.urlDomain] = [];
-      trustedGroupOrder.push(pair.urlDomain);
-    }
-    trustedGroups[pair.urlDomain].push(pair);
-  });
-  trustedGroupOrder.forEach(function(urlDomain) {
-    var group   = trustedGroups[urlDomain];
-    var tPairs  = group.slice(0, 3).map(function(l) {
-      return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
-    });
-    var tSuffix = tPairs.join('') + (group.length > 3 ? '\n\u2022 \u2026' : '');
-    newIndicators.push({
-      module: 'Link Analysis', severity: 'allowlisted',
-      category: 'Anchor Text Mismatch (trusted)',
-      description: group.length
-        + ' link(s) display a domain name that differs from where the link actually goes.'
-        + ' These mismatches have been marked as trusted by you.'
-        + tSuffix,
-      trustDomain:         urlDomain,
-      allAnchorMismatches: allPairs
-    });
-  });
+  _emitGrouped(untrusted, 'high',        'Anchor Text Mismatch',          '');
+  _emitGrouped(trusted,   'allowlisted', 'Anchor Text Mismatch (trusted)', ' These mismatches have been marked as trusted by you.');
 
   return { indicators: newIndicators, untrustedLinks: untrusted, trustedLinks: trusted };
 }
