@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/anchor-mismatch-no-false-positive.eml",
+  "_description": "Anchor text domain matches the href destination in every link — no Anchor Text Mismatch indicator should fire for ccTLD and gTLD domains",
+  "modules": {
+    "links": {
+      "noIndicators": true
+    }
+  }
+}

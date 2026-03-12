@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/anchor-mismatch-new-gtlds.eml",
+  "_description": "Anchor text containing new gTLD domains (.app .ai .store .dev .online .xyz .tv .me .tech .info) mismatches the href destination — all 10 flagged as HIGH",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "10 link(s)" }
+      ]
+    }
+  }
+}

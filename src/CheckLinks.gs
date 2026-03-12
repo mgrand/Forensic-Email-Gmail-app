@@ -57,7 +57,7 @@ function checkLinks(links) {
 
     // 5. Anchor text domain mismatch
     // If the visible text looks like a domain, verify it matches the actual destination
-    var textDomainMatch = text.match(/\b([\w-]+\.(?:com|org|net|gov|edu|io|co|uk|au|de|fr))\b/i);
+    var textDomainMatch = text.match(/\b([\w-]+\.(?:com|org|net|gov|edu|io|co|uk|au|de|fr|ru|cn|nl|br|it|es|ca|jp|in|us|ch|se|no|mx|be|at|dk|fi|nz|sg|za|kr|tw|hk|id|th|my|ph|vn|ie|il|ae|sa|tr|ar|cl|ng|pl|cz|hu|ro|gr|pt|ua|info|biz|app|dev|ai|tv|me|eu|xyz|online|store|tech|site|club|pro|mobi|int|name|live|news|shop|cloud|email|jobs|by))\b/i);
     if (textDomainMatch) {
       var textDomain = textDomainMatch[1].toLowerCase();
       var linkRoot   = linkDomain.split('.').slice(-2).join('.');

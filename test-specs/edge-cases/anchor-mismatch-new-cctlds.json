@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/anchor-mismatch-new-cctlds.eml",
+  "_description": "Anchor text containing new ccTLD domains (.ru .cn .nl .br .it .es .ca .jp .in .ch .se .no .mx .sg .za) mismatches the href destination — all 15 flagged as HIGH",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "15 link(s)" }
+      ]
+    }
+  }
+}

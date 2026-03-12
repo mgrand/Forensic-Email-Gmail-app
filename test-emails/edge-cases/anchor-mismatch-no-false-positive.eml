@@ -1,0 +1,37 @@
+From: newsletter@example.de
+To: user@example.com
+Subject: Weekly links roundup
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+
+<html>
+<body>
+<p>This week's links — anchor text domain matches the actual destination in every case:</p>
+
+<!-- amazon.de → www.amazon.de — same registered domain, no mismatch -->
+<a href="https://www.amazon.de/gp/cart">Shop at amazon.de</a>
+
+<!-- paypal.ru → www.paypal.ru — same registered domain, no mismatch -->
+<a href="https://www.paypal.ru/signin">Sign in to paypal.ru</a>
+
+<!-- github.dev → github.dev — same registered domain, no mismatch -->
+<a href="https://github.dev/editor">Open github.dev workspace</a>
+
+<!-- startup.ai → app.startup.ai — subdomain, same registered domain, no mismatch -->
+<a href="https://app.startup.ai/dashboard">Try startup.ai</a>
+
+<!-- myshop.store → checkout.myshop.store — subdomain, same registered domain, no mismatch -->
+<a href="https://checkout.myshop.store/bag">Buy at myshop.store</a>
+
+<!-- project.xyz → www.project.xyz — same registered domain, no mismatch -->
+<a href="https://www.project.xyz/about">About project.xyz</a>
+
+<!-- ebay.nl → www.ebay.nl — same registered domain, no mismatch -->
+<a href="https://www.ebay.nl/cart">Your ebay.nl cart</a>
+
+<!-- rakuten.jp → www.rakuten.jp — same registered domain, no mismatch -->
+<a href="https://www.rakuten.jp/product">Browse rakuten.jp</a>
+
+</body>
+</html>
