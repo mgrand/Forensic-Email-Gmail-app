@@ -1,0 +1,12 @@
+{
+  "email": "edge-cases/anchor-mismatch-multi-destination.eml",
+  "_description": "Links with two distinct destination domains produce two separate HIGH indicators — sdi.edu+wer.org→dest-one.com and mit.edu+yankee.com→dest-two.com",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "sdi.edu" },
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "mit.edu" }
+      ]
+    }
+  }
+}

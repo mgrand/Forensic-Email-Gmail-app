@@ -9,35 +9,17 @@ Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
 <body>
 <p>Please review the following notifications:</p>
 
-<!-- example.app in text → evil.com in href -->
-<a href="https://evil.com/steal">Download from example.app</a>
-
-<!-- startup.ai in text → phish.net in href -->
-<a href="https://phish.net/form">Try the tools at startup.ai</a>
-
-<!-- myshop.store in text → steal.org in href -->
-<a href="https://steal.org/harvest">Complete your order at myshop.store</a>
-
-<!-- techblog.dev in text → malware.com in href -->
-<a href="https://malware.com/trap">Read the latest post on techblog.dev</a>
-
-<!-- brand.online in text → fake.io in href -->
-<a href="https://fake.io/phish">Visit brand.online for details</a>
-
-<!-- project.xyz in text → scam.net in href -->
-<a href="https://scam.net/steal">Learn more at project.xyz</a>
-
-<!-- streaming.tv in text → evil.com in href -->
-<a href="https://evil.com/watch">Watch now on streaming.tv</a>
-
-<!-- portfolio.me in text → phish.org in href -->
-<a href="https://phish.org/form">View the work at portfolio.me</a>
-
-<!-- techinfo.tech in text → steal.net in href -->
-<a href="https://steal.net/info">Read the guide at techinfo.tech</a>
-
-<!-- company.info in text → malware.org in href -->
-<a href="https://malware.org/steal">See company.info for details</a>
+<!-- All links go to evil.com so the 10 mismatches produce one grouped indicator -->
+<a href="https://evil.com/app">Download from example.app</a>
+<a href="https://evil.com/ai">Try the tools at startup.ai</a>
+<a href="https://evil.com/store">Complete your order at myshop.store</a>
+<a href="https://evil.com/dev">Read the latest post on techblog.dev</a>
+<a href="https://evil.com/online">Visit brand.online for details</a>
+<a href="https://evil.com/xyz">Learn more at project.xyz</a>
+<a href="https://evil.com/tv">Watch now on streaming.tv</a>
+<a href="https://evil.com/me">View the work at portfolio.me</a>
+<a href="https://evil.com/tech">Read the guide at techinfo.tech</a>
+<a href="https://evil.com/info">See company.info for details</a>
 
 </body>
 </html>

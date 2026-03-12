@@ -1,0 +1,21 @@
+From: alerts@scam.com
+To: victim@example.com
+Subject: Account security notices
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+
+<html>
+<body>
+<p>Please review the following account notices:</p>
+
+<!-- Two links go to dest-one.com — different display domains, same destination -->
+<a href="https://dest-one.com/steal">Visit sdi.edu to manage your account</a>
+<a href="https://dest-one.com/harvest">Sign in at wer.org</a>
+
+<!-- Two links go to dest-two.com — different display domains, same destination -->
+<a href="https://dest-two.com/phish">Access mit.edu resources</a>
+<a href="https://dest-two.com/trap">Log in to yankee.com</a>
+
+</body>
+</html>

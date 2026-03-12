@@ -9,50 +9,22 @@ Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
 <body>
 <p>Please review the following account notices:</p>
 
-<!-- paypal.ru in text → evil.com in href -->
-<a href="https://evil.com/steal">Update your paypal.ru account now</a>
-
-<!-- amazon.cn in text → phish.net in href -->
-<a href="https://phish.net/form">Sign in to amazon.cn</a>
-
-<!-- bol.nl in text → steal.org in href -->
-<a href="https://steal.org/harvest">Shop securely at bol.nl</a>
-
-<!-- mercadopago.br in text → fake.io in href -->
-<a href="https://fake.io/trap">Verify your mercadopago.br account</a>
-
-<!-- poste.it in text → scam.net in href -->
-<a href="https://scam.net/phish">Track your poste.it delivery</a>
-
-<!-- correos.es in text → malware.com in href -->
-<a href="https://malware.com/steal">Confirm delivery at correos.es</a>
-
-<!-- scotiabank.ca in text → steal.net in href -->
-<a href="https://steal.net/form">Log in to scotiabank.ca</a>
-
-<!-- rakuten.jp in text → phish.net in href -->
-<a href="https://phish.net/jp">Access rakuten.jp points</a>
-
-<!-- paytm.in in text → evil.com in href -->
+<!-- All links go to evil.com so the 15 mismatches produce one grouped indicator -->
+<a href="https://evil.com/ru">Update your paypal.ru account now</a>
+<a href="https://evil.com/cn">Sign in to amazon.cn</a>
+<a href="https://evil.com/nl">Shop securely at bol.nl</a>
+<a href="https://evil.com/br">Verify your mercadopago.br account</a>
+<a href="https://evil.com/it">Track your poste.it delivery</a>
+<a href="https://evil.com/es">Confirm delivery at correos.es</a>
+<a href="https://evil.com/ca">Log in to scotiabank.ca</a>
+<a href="https://evil.com/jp">Access rakuten.jp points</a>
 <a href="https://evil.com/in">Recharge via paytm.in</a>
-
-<!-- migros.ch in text → scam.org in href -->
-<a href="https://scam.org/ch">View migros.ch offers</a>
-
-<!-- klarna.se in text → fake.net in href -->
-<a href="https://fake.net/se">Pay with klarna.se</a>
-
-<!-- vipps.no in text → evil.net in href -->
-<a href="https://evil.net/no">Send money via vipps.no</a>
-
-<!-- telmex.mx in text → phish.com in href -->
-<a href="https://phish.com/mx">Manage telmex.mx services</a>
-
-<!-- dbs.sg in text → steal.net in href -->
-<a href="https://steal.net/sg">Access dbs.sg online banking</a>
-
-<!-- takealot.za in text → evil.org in href -->
-<a href="https://evil.org/za">Track your takealot.za order</a>
+<a href="https://evil.com/ch">View migros.ch offers</a>
+<a href="https://evil.com/se">Pay with klarna.se</a>
+<a href="https://evil.com/no">Send money via vipps.no</a>
+<a href="https://evil.com/mx">Manage telmex.mx services</a>
+<a href="https://evil.com/sg">Access dbs.sg online banking</a>
+<a href="https://evil.com/za">Track your takealot.za order</a>
 
 </body>
 </html>
