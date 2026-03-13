@@ -124,7 +124,7 @@ function buildResultCard(result) {
       //   HIGH severity        → "I trust this"       (opens a confirmation card)
       //   ALLOWLISTED severity → "I don't trust this" (removes trust and rebuilds card)
       if (ind.module === 'Link Analysis') {
-        var linkButtonSet = CardService.newButtonSet()
+        var viewLinksButtonSet = CardService.newButtonSet()
           .addButton(
             CardService.newTextButton()
               .setText('View Links')
@@ -135,30 +135,37 @@ function buildResultCard(result) {
               )
           );
 
+        // Anchor Text Mismatch: trust button on its own row, View Links below it.
         if (ind.category === 'Anchor Text Mismatch' && ind.trustDomain) {
-          linkButtonSet.addButton(
-            CardService.newTextButton()
-              .setText('I trust this')
-              .setOnClickAction(
-                CardService.newAction()
-                  .setFunctionName('showTrustConfirmation')
-                  .setParameters({ domain: ind.trustDomain })
-              )
-              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+          indicatorsSection.addWidget(
+            CardService.newButtonSet().addButton(
+              CardService.newTextButton()
+                .setText('I trust this')
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('showTrustConfirmation')
+                    .setParameters({ domain: ind.trustDomain })
+                )
+                .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+            )
           );
+          indicatorsSection.addWidget(viewLinksButtonSet);
         } else if (ind.category === 'Anchor Text Mismatch (trusted)' && ind.trustDomain) {
-          linkButtonSet.addButton(
-            CardService.newTextButton()
-              .setText('I don\u2019t trust this')
-              .setOnClickAction(
-                CardService.newAction()
-                  .setFunctionName('revokeTrustDomain')
-                  .setParameters({ domain: ind.trustDomain })
-              )
-              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+          indicatorsSection.addWidget(
+            CardService.newButtonSet().addButton(
+              CardService.newTextButton()
+                .setText('I don\u2019t trust this')
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('revokeTrustDomain')
+                    .setParameters({ domain: ind.trustDomain })
+                )
+                .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+            )
           );
+          indicatorsSection.addWidget(viewLinksButtonSet);
         } else if (ind.category === 'Embedded Public Suffix' && ind.trustDomain) {
-          linkButtonSet.addButton(
+          viewLinksButtonSet.addButton(
             CardService.newTextButton()
               .setText('I trust this')
               .setOnClickAction(
@@ -168,8 +175,9 @@ function buildResultCard(result) {
               )
               .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
           );
+          indicatorsSection.addWidget(viewLinksButtonSet);
         } else if (ind.category === 'Embedded Public Suffix (trusted)' && ind.trustDomain) {
-          linkButtonSet.addButton(
+          viewLinksButtonSet.addButton(
             CardService.newTextButton()
               .setText('I don\u2019t trust this')
               .setOnClickAction(
@@ -179,9 +187,10 @@ function buildResultCard(result) {
               )
               .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
           );
+          indicatorsSection.addWidget(viewLinksButtonSet);
+        } else {
+          indicatorsSection.addWidget(viewLinksButtonSet);
         }
-
-        indicatorsSection.addWidget(linkButtonSet);
       }
     });
   }
