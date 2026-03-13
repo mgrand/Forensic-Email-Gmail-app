@@ -248,7 +248,7 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
     groupOrder.forEach(function(urlDomain) {
       var group  = groups[urlDomain];
       var bullets = group.slice(0, 3).map(function(l) {
-        return '\n\u2022 ' + l.textDomain + ' \u2192 ' + l.urlDomain;
+        return '\n\u2022 ' + l.textDomain + ' <b>\u2192</b> ' + l.urlDomain;
       });
       var suffix = bullets.join('') + (group.length > 3 ? '\n\u2022 \u2026' : '');
       newIndicators.push({
