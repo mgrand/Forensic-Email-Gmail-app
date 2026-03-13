@@ -101,8 +101,8 @@ function _buildSummary(riskRating, indicators, mods) {
     lead = 'This email presents minor concerns.';
   }
 
-  return lead + ' Found ' + indicators.length + ' indicator(s): ' +
-         unique.slice(0, 4).join(', ') + (unique.length > 4 ? ', and more' : '') + '.';
+  var bullets = unique.map(function(c) { return '\u2022 ' + c; });
+  return lead + '\n' + bullets.join('\n');
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
