@@ -135,33 +135,23 @@ function buildResultCard(result) {
               )
           );
 
-        // Anchor Text Mismatch: trust button on its own row, View Links below it.
-        if (ind.category === 'Anchor Text Mismatch' && ind.trustDomain) {
+        if ((ind.category === 'Anchor Text Mismatch' ||
+             ind.category === 'Anchor Text Mismatch (trusted)') && ind.trustDomain) {
+          var isTrusted = ind.category === 'Anchor Text Mismatch (trusted)';
+          var trustSwitch = CardService.newSwitch()
+            .setFieldName('trust_' + ind.trustDomain)
+            .setValue('true')
+            .setSelected(isTrusted)
+            .setOnChangeAction(
+              CardService.newAction()
+                .setFunctionName('onTrustSwitchChanged')
+                .setParameters({ domain: ind.trustDomain })
+            );
           indicatorsSection.addWidget(
-            CardService.newButtonSet().addButton(
-              CardService.newTextButton()
-                .setText('I trust this')
-                .setOnClickAction(
-                  CardService.newAction()
-                    .setFunctionName('showTrustConfirmation')
-                    .setParameters({ domain: ind.trustDomain })
-                )
-                .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-            )
-          );
-          indicatorsSection.addWidget(viewLinksButtonSet);
-        } else if (ind.category === 'Anchor Text Mismatch (trusted)' && ind.trustDomain) {
-          indicatorsSection.addWidget(
-            CardService.newButtonSet().addButton(
-              CardService.newTextButton()
-                .setText('I don\u2019t trust this')
-                .setOnClickAction(
-                  CardService.newAction()
-                    .setFunctionName('revokeTrustDomain')
-                    .setParameters({ domain: ind.trustDomain })
-                )
-                .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-            )
+            CardService.newDecoratedText()
+              .setText('I trust links to ' + ind.trustDomain)
+              .setSwitchControl(trustSwitch)
+              .setWrapText(true)
           );
           indicatorsSection.addWidget(viewLinksButtonSet);
         } else if (ind.category === 'Embedded Public Suffix' && ind.trustDomain) {
@@ -619,167 +609,35 @@ function showFlaggedLinks(e) {
 // ---------------------------------------------------------------------------
 
 /**
- * Button action handler called when "I trust this" is clicked on an Anchor
- * Text Mismatch HIGH-severity indicator.  Pushes a confirmation card that
- * asks the user to confirm they trust links to the given actual destination
- * domain, even when those links display a different domain as anchor text.
+ * Switch onChange handler for the "I trust links to <domain>" toggle on
+ * Anchor Text Mismatch indicators.  Toggling ON stores a trustedMismatch
+ * property; toggling OFF deletes it.  Either way the result card is rebuilt
+ * immediately so severity and risk rating update without a page re-open.
  */
-function showTrustConfirmation(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
-
-  var section = CardService.newCardSection()
-    .addWidget(
-      CardService.newTextParagraph()
-        .setText('Do you trust all links to ' + domain +
-                 ' even if it looks like the link goes somewhere else?')
-    )
-    .addWidget(
-      CardService.newButtonSet()
-        .addButton(
-          CardService.newTextButton()
-            .setText('No. Don\u2019t trust this')
-            .setOnClickAction(
-              CardService.newAction().setFunctionName('dismissTrustCard')
-            )
-        )
-        .addButton(
-          CardService.newTextButton()
-            .setText('Yes. Trust this')
-            .setOnClickAction(
-              CardService.newAction()
-                .setFunctionName('confirmTrustDomain')
-                .setParameters({ domain: domain })
-            )
-            .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-        )
-    );
-
-  var card = CardService.newCardBuilder()
-    .setHeader(
-      CardService.newCardHeader()
-        .setTitle('Trust this domain?')
-        .setSubtitle('Anchor Text Mismatch')
-    )
-    .addSection(section)
-    .build();
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().pushCard(card))
-    .build();
-}
-
-/**
- * Button action handler for "No. Don't trust this" on the trust confirmation
- * card.  Pops the confirmation card without any side effects.
- */
-function dismissTrustCard(e) {
-  return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().popCard())
-    .build();
-}
-
-/**
- * Button action handler for "Yes. Trust this" on the trust confirmation card.
- * Stores a 'trustedMismatch.<domain>' property with the current UTC timestamp,
- * pops the confirmation card, and updates the result card beneath it to reflect
- * the new ALLOWLISTED severity immediately.
- */
-function confirmTrustDomain(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
+function onTrustSwitchChanged(e) {
+  var params    = (e.commonEventObject || {}).parameters || {};
+  var domain    = params.domain || '';
+  var isTrusted = ((e.formInput || {})['trust_' + domain]) === 'true';
 
   var props = PropertiesService.getUserProperties();
 
   if (domain) {
-    var now       = new Date();
-    var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-    props.setProperty('trustedMismatch.' + domain, timestamp);
-  }
-
-  // Rebuild the result card from the stored last result so the display
-  // reflects the newly-trusted domain without requiring a re-open.
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(CardService.newNavigation().popCard())
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  // Extract allAnchorMismatches from whichever mismatch indicator has it.
-  var allPairs = null;
-  result.indicators.forEach(function(ind) {
-    if ((ind.category === 'Anchor Text Mismatch' ||
-         ind.category === 'Anchor Text Mismatch (trusted)') &&
-        ind.allAnchorMismatches) {
-      allPairs = ind.allAnchorMismatches;
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedMismatch.' + domain, timestamp);
+    } else {
+      props.deleteProperty('trustedMismatch.' + domain);
     }
-  });
-
-  // Remove all existing Anchor Text Mismatch indicators.
-  result.indicators = result.indicators.filter(function(ind) {
-    return ind.category !== 'Anchor Text Mismatch' &&
-           ind.category !== 'Anchor Text Mismatch (trusted)';
-  });
-
-  // Re-build both indicators based on current trust state.
-  if (allPairs) {
-    var currentProps = props.getProperties();
-    var rebuilt = _buildAnchorMismatchIndicators(allPairs, currentProps);
-    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
-
-    // Update the stored link data so "View Links" reflects the new split.
-    try {
-      var rawLinks = props.getProperty('fe_link_indicators');
-      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
-      delete linkData['Anchor Text Mismatch'];
-      delete linkData['Anchor Text Mismatch (trusted)'];
-      if (rebuilt.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = rebuilt.untrustedLinks;
-      if (rebuilt.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = rebuilt.trustedLinks;
-      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
-    } catch (err) { /* non-fatal */ }
   }
 
-  // Recalculate risk rating and summary.
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  // Persist updated result.
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().popCard().updateCard(buildResultCard(result).build())
-    )
-    .build();
-}
-
-/**
- * Button action handler for "I don't trust this" on an ALLOWLISTED Anchor
- * Text Mismatch indicator.  Removes the trust property for the given domain,
- * rebuilds the Anchor Text Mismatch indicators from the stored last-result,
- * recalculates risk rating and summary, and replaces the current card.
- */
-function revokeTrustDomain(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domain) {
-    props.deleteProperty('trustedMismatch.' + domain);
-  }
-
-  // Rebuild the result card from the stored last result.
   var raw = props.getProperty(PROP_LAST_RESULT);
   if (!raw) {
     return CardService.newActionResponseBuilder()
-      .setNavigation(CardService.newNavigation().popCard())
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
       .build();
   }
 

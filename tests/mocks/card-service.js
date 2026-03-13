@@ -75,9 +75,10 @@ function create() {
     obj.setParameters   = setter('_parameters');
 
     // Switch
-    obj.setFieldName = setter('_fieldName');
-    obj.setValue      = setter('_value');
-    obj.setSelected   = setter('_selected');
+    obj.setFieldName    = setter('_fieldName');
+    obj.setValue        = setter('_value');
+    obj.setSelected     = setter('_selected');
+    obj.setOnChangeAction = setter('_onChangeAction');
 
     // ActionResponseBuilder / Navigation
     obj.setNavigation = setter('_navigation');

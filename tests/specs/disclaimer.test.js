@@ -20,17 +20,27 @@ const { createCardsContext } = require('../setup/cards-context');
  */
 function findDisclaimerSection(card) {
   return (card._sections || []).find(function (s) {
-    return s._header === 'LEGAL NOTICE';
+    // Legacy: native section header
+    if (s._header === 'LEGAL NOTICE') return true;
+    // Current: title is a bold TextParagraph prepended as the first widget
+    var firstWidget = (s._widgets || [])[0];
+    return firstWidget &&
+           firstWidget._type === 'TextParagraph' &&
+           firstWidget._text &&
+           firstWidget._text.indexOf('LEGAL NOTICE') !== -1;
   });
 }
 
 /**
- * Returns the _text value of the first TextParagraph widget in a section,
- * or undefined if none exists.
+ * Returns the _text value of the first non-title TextParagraph widget in a
+ * section, or undefined if none exists.  Skips the section-title paragraph
+ * (which is wrapped in <b>...</b> and contains no legal content).
  */
 function getTextParagraph(section) {
   var widget = (section._widgets || []).find(function (w) {
-    return w._type === 'TextParagraph';
+    if (w._type !== 'TextParagraph') return false;
+    // Skip widgets that are purely a bold section title (<b>TITLE</b> with no other content).
+    return !/^<b>[^<]*<\/b>$/.test(w._text || '');
   });
   return widget ? widget._text : undefined;
 }
