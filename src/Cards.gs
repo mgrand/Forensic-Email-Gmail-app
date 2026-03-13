@@ -32,7 +32,9 @@ function buildResultCard(result) {
   // The Divider widget at the end combines with the framework's section
   // separator above Threat Indicators to produce a double line at the bottom.
   var riskSection = CardService.newCardSection()
-    .setHeader('Risk Assessment')
+    .addWidget(
+      CardService.newTextParagraph().setText('<b>Risk Assessment</b>')
+    )
     .addWidget(
       CardService.newTextParagraph()
         .setText('Risk Rating:  ' + _formatRiskRating(riskRating))
@@ -59,9 +61,11 @@ function buildResultCard(result) {
   // ── Threat Indicators ─────────────────────────────────────────────────────
   // Collapsible so the card stays compact; first 3 indicators always visible.
   var indicatorsSection = CardService.newCardSection()
-    .setHeader('Threat Indicators')
     .setCollapsible(true)
-    .setNumUncollapsibleWidgets(3);
+    .setNumUncollapsibleWidgets(4);
+  indicatorsSection.addWidget(
+    CardService.newTextParagraph().setText('<b>Threat Indicators</b>')
+  );
 
   var indicators = result.indicators || [];
   var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, allowlisted: 4 };
@@ -228,7 +232,9 @@ function buildResultCard(result) {
       'any email and for any actions taken in reliance upon the information provided herein.';
 
   var disclaimerSection = CardService.newCardSection()
-    .setHeader('LEGAL NOTICE')
+    .addWidget(
+      CardService.newTextParagraph().setText('<b>LEGAL NOTICE</b>')
+    )
     .addWidget(
       CardService.newTextParagraph().setText(disclaimerText)
     );
@@ -297,7 +303,7 @@ function _buildStatisticsSection() {
 
   var raw = PropertiesService.getUserProperties().getProperty(PROP_STATISTICS);
   if (!raw) {
-    section.setHeader('Statistics');
+    section.addWidget(CardService.newTextParagraph().setText('<b>Statistics</b>'));
     section.addWidget(
       CardService.newTextParagraph().setText('No emails scanned yet.')
     );
@@ -321,7 +327,7 @@ function _buildStatisticsSection() {
       : Utilities.formatDate(scanDate, tz, 'MMM d, h:mm a');
     header = 'Statistics as of ' + timeStr;
   }
-  section.setHeader(header);
+  section.addWidget(CardService.newTextParagraph().setText('<b>' + header + '</b>'));
 
   section.addWidget(
     CardService.newDecoratedText()
@@ -367,7 +373,7 @@ function buildSettingsCard(statusMessage) {
   var saveAction = CardService.newAction().setFunctionName('saveModuleSettings');
 
   var section = CardService.newCardSection()
-    .setHeader('Detection Modules');
+    .addWidget(CardService.newTextParagraph().setText('<b>Detection Modules</b>'));
 
   if (statusMessage) {
     section.addWidget(
@@ -456,9 +462,12 @@ function showHiddenElements(e) {
         : _formatSeverityBadge('low');
 
       var section = CardService.newCardSection()
-        .setHeader('Element ' + (idx + 1) + ' \u00B7 <' + s.tag + '>  ' + severityLabel)
         .setCollapsible(idx > 0)   // first element open, rest collapsed
         .setNumUncollapsibleWidgets(0);
+      section.addWidget(
+        CardService.newTextParagraph()
+          .setText('<b>Element ' + (idx + 1) + ' \u00B7 &lt;' + s.tag + '&gt;  ' + severityLabel + '</b>')
+      );
 
       section.addWidget(
         CardService.newDecoratedText()
