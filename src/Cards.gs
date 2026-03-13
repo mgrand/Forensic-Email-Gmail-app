@@ -149,7 +149,7 @@ function buildResultCard(result) {
             );
           indicatorsSection.addWidget(
             CardService.newDecoratedText()
-              .setText('I trust links to ' + ind.trustDomain)
+              .setText('Trust links actually going to ' + ind.trustDomain)
               .setSwitchControl(trustSwitch)
               .setWrapText(true)
           );

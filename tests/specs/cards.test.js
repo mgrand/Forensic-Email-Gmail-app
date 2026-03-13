@@ -362,7 +362,7 @@ describe('buildResultCard() — Anchor Text Mismatch trust buttons', function ()
 
     // Should have a DecoratedText with a switch control
     var decorated = widgetsOfType(indSection, 'DecoratedText');
-    var trustWidget = decorated.find(function (w) { return w._text && w._text.indexOf('I trust links to') !== -1; });
+    var trustWidget = decorated.find(function (w) { return w._text && w._text.indexOf('Trust links actually going to') !== -1; });
     expect(trustWidget).toBeDefined();
     expect(trustWidget._text).toContain('evil.com');
     expect(trustWidget._switchControl).toBeDefined();
@@ -386,7 +386,7 @@ describe('buildResultCard() — Anchor Text Mismatch trust buttons', function ()
 
     // Switch should be selected (trusted)
     var decorated = widgetsOfType(indSection, 'DecoratedText');
-    var trustWidget = decorated.find(function (w) { return w._text && w._text.indexOf('I trust links to') !== -1; });
+    var trustWidget = decorated.find(function (w) { return w._text && w._text.indexOf('Trust links actually going to') !== -1; });
     expect(trustWidget).toBeDefined();
     expect(trustWidget._switchControl._selected).toBe(true);
     expect(trustWidget._switchControl._onChangeAction._parameters.domain).toBe('evil.com');
