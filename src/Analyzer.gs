@@ -91,14 +91,14 @@ function _buildSummary(riskRating, indicators, mods) {
   var unique = categories.filter(function(c, idx) { return categories.indexOf(c) === idx; });
 
   var lead;
-  if (riskRating === 'CRITICAL' || riskRating === 'HIGH') {
-    lead = highCount > 1
-      ? 'This email shows multiple strong signs of being malicious.'
-      : 'This email shows strong signs of being malicious.';
+  if (riskRating === 'CRITICAL') {
+    lead = 'This email has very strong signs of being malicious.';
+  } else if (riskRating === 'HIGH') {
+    lead = 'This email has strong signs of being malicious.';
   } else if (riskRating === 'MEDIUM') {
-    lead = 'This email has suspicious characteristics that warrant caution.';
+    lead = 'This email has suspicious characteristics.';
   } else {
-    lead = 'This email has minor concerns but appears relatively low risk.';
+    lead = 'This email presents minor concerns.';
   }
 
   return lead + ' Found ' + indicators.length + ' indicator(s): ' +

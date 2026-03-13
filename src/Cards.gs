@@ -37,7 +37,7 @@ function buildResultCard(result) {
     )
     .addWidget(
       CardService.newTextParagraph()
-        .setText('Risk Rating:  ' + _formatRiskRating(riskRating))
+        .setText(_formatRiskRating(riskRating) + ' risk')
     )
     .addWidget(
       CardService.newTextParagraph().setText(summary)
