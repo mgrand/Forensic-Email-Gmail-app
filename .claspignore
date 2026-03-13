@@ -1,6 +1,8 @@
 # Files and directories that clasp should never push to Apps Script.
 # Syntax is the same as .gitignore.
 
+*.md
+
 # Local test infrastructure — not part of the add-on
 tests/**
 test-emails/**
