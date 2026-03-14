@@ -159,28 +159,24 @@ function buildResultCard(result) {
               .setWrapText(true)
           );
           indicatorsSection.addWidget(viewLinksButtonSet);
-        } else if (ind.category === 'Embedded Public Suffix' && ind.trustDomain) {
-          viewLinksButtonSet.addButton(
-            CardService.newTextButton()
-              .setText('I trust this')
-              .setOnClickAction(
-                CardService.newAction()
-                  .setFunctionName('showEmbeddedSuffixTrustConfirmation')
-                  .setParameters({ domain: ind.trustDomain })
-              )
-              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-          );
-          indicatorsSection.addWidget(viewLinksButtonSet);
-        } else if (ind.category === 'Embedded Public Suffix (trusted)' && ind.trustDomain) {
-          viewLinksButtonSet.addButton(
-            CardService.newTextButton()
-              .setText('I don\u2019t trust this')
-              .setOnClickAction(
-                CardService.newAction()
-                  .setFunctionName('revokeEmbeddedSuffixTrust')
-                  .setParameters({ domain: ind.trustDomain })
-              )
-              .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
+        } else if ((ind.category === 'Embedded Public Suffix' ||
+                    ind.category === 'Embedded Public Suffix (trusted)') && ind.trustDomain) {
+          var embIsTrusted = ind.category === 'Embedded Public Suffix (trusted)';
+          var embTrustSwitch = CardService.newSwitch()
+            .setFieldName('trust_embedded_' + ind.trustDomain)
+            .setValue('true')
+            .setSelected(embIsTrusted)
+            .setOnChangeAction(
+              CardService.newAction()
+                .setFunctionName('onEmbeddedSuffixTrustSwitchChanged')
+                .setParameters({ domain: ind.trustDomain })
+            );
+          indicatorsSection.addWidget(
+            CardService.newDecoratedText()
+              .setText('Trust links to ' + ind.trustDomain)
+              .setSwitchControl(embTrustSwitch)
+              .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
+              .setWrapText(true)
           );
           indicatorsSection.addWidget(viewLinksButtonSet);
         } else {
@@ -704,84 +700,42 @@ function onTrustSwitchChanged(e) {
 // ---------------------------------------------------------------------------
 
 /**
- * Button action handler called when "I trust this" is clicked on an Embedded
- * Public Suffix HIGH-severity indicator.  Pushes a confirmation card that
- * asks the user to confirm they trust links to the given registered domain,
- * even though its domain name embeds a public suffix at a non-terminal position.
+ * Switch onChange handler for the "Trust links to <domain>" toggle on
+ * Embedded Public Suffix indicators.  Toggling ON stores a
+ * trustedEmbeddedSuffix property; toggling OFF deletes it.  Either way the
+ * result card is rebuilt immediately so severity and risk rating update
+ * without a page re-open.  Mirrors onTrustSwitchChanged.
  */
-function showEmbeddedSuffixTrustConfirmation(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
-
-  var section = CardService.newCardSection()
-    .addWidget(
-      CardService.newTextParagraph()
-        .setText('Do you trust all links to ' + domain +
-                 ' even though its domain name embeds a public suffix?')
-    )
-    .addWidget(
-      CardService.newButtonSet()
-        .addButton(
-          CardService.newTextButton()
-            .setText('No. Don\u2019t trust this')
-            .setOnClickAction(
-              CardService.newAction().setFunctionName('dismissTrustCard')
-            )
-        )
-        .addButton(
-          CardService.newTextButton()
-            .setText('Yes. Trust this')
-            .setOnClickAction(
-              CardService.newAction()
-                .setFunctionName('confirmEmbeddedSuffixTrust')
-                .setParameters({ domain: domain })
-            )
-            .setTextButtonStyle(CardService.TextButtonStyle.FILLED)
-        )
-    );
-
-  var card = CardService.newCardBuilder()
-    .setHeader(
-      CardService.newCardHeader()
-        .setTitle('Trust this domain?')
-        .setSubtitle('Embedded Public Suffix')
-    )
-    .addSection(section)
-    .build();
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(CardService.newNavigation().pushCard(card))
-    .build();
-}
-
-/**
- * Button action handler for "Yes. Trust this" on the Embedded Public Suffix
- * trust confirmation card.  Stores a 'trustedEmbeddedSuffix.<domain>' property
- * with the current UTC timestamp, pops the confirmation card, and updates the
- * result card beneath it to reflect the new ALLOWLISTED severity immediately.
- */
-function confirmEmbeddedSuffixTrust(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
+function onEmbeddedSuffixTrustSwitchChanged(e) {
+  var params    = (e.commonEventObject || {}).parameters || {};
+  var domain    = params.domain || '';
+  var isTrusted = ((e.formInput || {})['trust_embedded_' + domain]) === 'true';
 
   var props = PropertiesService.getUserProperties();
 
   if (domain) {
-    var now       = new Date();
-    var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-    props.setProperty('trustedEmbeddedSuffix.' + domain, timestamp);
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedEmbeddedSuffix.' + domain, timestamp);
+    } else {
+      props.deleteProperty('trustedEmbeddedSuffix.' + domain);
+    }
   }
 
   var raw = props.getProperty(PROP_LAST_RESULT);
   if (!raw) {
     return CardService.newActionResponseBuilder()
-      .setNavigation(CardService.newNavigation().popCard())
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
       .build();
   }
 
   var result = JSON.parse(raw);
 
-  // Extract allEmbeddedSuffixLinks from whichever indicator has it.
+  // Extract allEmbeddedSuffixLinks from whichever embedded suffix indicator has it.
   var allLinks = null;
   result.indicators.forEach(function(ind) {
     if ((ind.category === 'Embedded Public Suffix' ||
@@ -797,83 +751,7 @@ function confirmEmbeddedSuffixTrust(e) {
            ind.category !== 'Embedded Public Suffix (trusted)';
   });
 
-  // Re-build both indicators based on current trust state.
-  if (allLinks) {
-    var currentProps = props.getProperties();
-    var rebuilt = _buildEmbeddedSuffixIndicators(allLinks, currentProps);
-    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
-
-    // Update the stored link data so "View Links" reflects the new split.
-    try {
-      var rawLinks = props.getProperty('fe_link_indicators');
-      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
-      delete linkData['Embedded Public Suffix'];
-      delete linkData['Embedded Public Suffix (trusted)'];
-      if (rebuilt.untrustedLinks.length > 0) linkData['Embedded Public Suffix']           = rebuilt.untrustedLinks;
-      if (rebuilt.trustedLinks.length > 0)   linkData['Embedded Public Suffix (trusted)'] = rebuilt.trustedLinks;
-      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
-    } catch (err) { /* non-fatal */ }
-  }
-
-  // Recalculate risk rating and summary.
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  // Persist updated result.
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().popCard().updateCard(buildResultCard(result).build())
-    )
-    .build();
-}
-
-/**
- * Button action handler for "I don't trust this" on an ALLOWLISTED Embedded
- * Public Suffix indicator.  Removes the trust property for the given domain,
- * rebuilds the Embedded Public Suffix indicators from the stored last-result,
- * recalculates risk rating and summary, and replaces the current card.
- */
-function revokeEmbeddedSuffixTrust(e) {
-  var params = (e.commonEventObject || {}).parameters || {};
-  var domain = params.domain || '';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domain) {
-    props.deleteProperty('trustedEmbeddedSuffix.' + domain);
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(CardService.newNavigation().popCard())
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  // Extract allEmbeddedSuffixLinks from whichever indicator has it.
-  var allLinks = null;
-  result.indicators.forEach(function(ind) {
-    if ((ind.category === 'Embedded Public Suffix' ||
-         ind.category === 'Embedded Public Suffix (trusted)') &&
-        ind.allEmbeddedSuffixLinks) {
-      allLinks = ind.allEmbeddedSuffixLinks;
-    }
-  });
-
-  // Remove all existing Embedded Public Suffix indicators.
-  result.indicators = result.indicators.filter(function(ind) {
-    return ind.category !== 'Embedded Public Suffix' &&
-           ind.category !== 'Embedded Public Suffix (trusted)';
-  });
-
-  // Re-build both indicators based on current trust state.
+  // Re-build all indicators based on current trust state.
   if (allLinks) {
     var currentProps = props.getProperties();
     var rebuilt = _buildEmbeddedSuffixIndicators(allLinks, currentProps);

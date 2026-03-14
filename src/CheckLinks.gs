@@ -78,7 +78,7 @@ function checkLinks(links) {
     var prefixLabels = domainLabels.slice(0, domainLabels.length - suffixLabels.length);
 
     if (_hasEmbeddedPublicSuffix(prefixLabels)) {
-      embeddedSuffixLinks.push({ url: url, text: text, embeddedDomain: _registeredDomain(linkDomain) });
+      embeddedSuffixLinks.push({ url: url, text: text, embeddedDomain: linkDomain });
     }
     if (prefixLabels.length >= CONFIG.EXCESSIVE_SUBDOMAIN_THRESHOLD) {
       excessiveSubdomainLinks.push({ url: url, text: text });
@@ -117,8 +117,19 @@ function checkLinks(links) {
       anchorAllUnique.push(ml);
     }
   });
+  // Pre-compute deduplicated embedded suffix links by full hostname so each
+  // unique trust unit produces a separate indicator.
+  var embeddedAllUnique = [];
+  var embeddedSeenKeys  = {};
+  embeddedSuffixLinks.forEach(function(l) {
+    if (!embeddedSeenKeys[l.embeddedDomain]) {
+      embeddedSeenKeys[l.embeddedDomain] = true;
+      embeddedAllUnique.push(l);
+    }
+  });
+
   var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
-  var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedSuffixLinks, userProps);
+  var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedAllUnique, userProps);
 
   // Persist all flagged link arrays so the "View Links" button can display them.
   // Stored as a single JSON object keyed by category name. Overwritten on every
@@ -292,50 +303,25 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
 
   var newIndicators = [];
 
-  if (untrusted.length > 0) {
-    // Collect unique domains for the description bullet list.
-    var uDomainsSeen = {};
-    var uUniqueDomains = [];
-    untrusted.forEach(function(l) {
-      if (!uDomainsSeen[l.embeddedDomain]) {
-        uDomainsSeen[l.embeddedDomain] = true;
-        uUniqueDomains.push(l.embeddedDomain);
-      }
-    });
-    var uBullets = uUniqueDomains.slice(0, 3).map(function(d) { return '\n\u2022 ' + d; });
-    var uSuffix  = uBullets.join('') + (uUniqueDomains.length > 3 ? '\n\u2022 \u2026' : '');
-    newIndicators.push({
-      module: 'Link Analysis', severity: 'high',
-      category: 'Embedded Public Suffix',
-      description: untrusted.length + ' ' + _plural(untrusted.length, 'link') + ' ' + _agree(untrusted.length, 'contains', 'contain') + ' a deceptive domain built by inserting a trusted extension' +
-                   ' (like .com, .edu, or .gov) in the middle \u2014 for example, "paypal.com.attacker.net" looks like it belongs to paypal.com but doesn\'t.' +
-                   uSuffix,
-      trustDomain:            untrusted[0].embeddedDomain,
-      allEmbeddedSuffixLinks: allLinks
+  // Emit one indicator per link (each link is a unique registered domain after
+  // deduplication in checkLinks).  Mirrors _buildAnchorMismatchIndicators.
+  function _emitGrouped(links, severity, category, extraSentence) {
+    links.forEach(function(link) {
+      newIndicators.push({
+        module: 'Link Analysis', severity: severity,
+        category: category,
+        description: '1 link contains a deceptive domain built by inserting a trusted extension' +
+                     ' (like .com, .edu, or .gov) in the middle \u2014 for example, "paypal.com.attacker.net"' +
+                     ' looks like it belongs to paypal.com but doesn\'t.' +
+                     extraSentence,
+        trustDomain:            link.embeddedDomain,
+        allEmbeddedSuffixLinks: allLinks
+      });
     });
   }
 
-  if (trusted.length > 0) {
-    var tDomainsSeen = {};
-    var tUniqueDomains = [];
-    trusted.forEach(function(l) {
-      if (!tDomainsSeen[l.embeddedDomain]) {
-        tDomainsSeen[l.embeddedDomain] = true;
-        tUniqueDomains.push(l.embeddedDomain);
-      }
-    });
-    var tBullets = tUniqueDomains.slice(0, 3).map(function(d) { return '\n\u2022 ' + d; });
-    var tSuffix  = tBullets.join('') + (tUniqueDomains.length > 3 ? '\n\u2022 \u2026' : '');
-    newIndicators.push({
-      module: 'Link Analysis', severity: 'allowlisted',
-      category: 'Embedded Public Suffix (trusted)',
-      description: trusted.length + ' ' + _plural(trusted.length, 'link') + ' ' + _agree(trusted.length, 'contains', 'contain') + ' a deceptive domain structure. ' +
-                   _agree(trusted.length, 'This domain has', 'These domains have') + ' been marked as trusted by you.' +
-                   tSuffix,
-      trustDomain:            trusted[0].embeddedDomain,
-      allEmbeddedSuffixLinks: allLinks
-    });
-  }
+  _emitGrouped(untrusted, 'high',        'Embedded Public Suffix',          '');
+  _emitGrouped(trusted,   'allowlisted', 'Embedded Public Suffix (trusted)', ' This domain has been marked as trusted by you.');
 
   return { indicators: newIndicators, untrustedLinks: untrusted, trustedLinks: trusted };
 }

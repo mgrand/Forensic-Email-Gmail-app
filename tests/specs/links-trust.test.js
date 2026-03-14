@@ -272,12 +272,13 @@ function embeddedSuffixLink(registeredDomain) {
 }
 
 /**
- * Returns a PropertiesService mock with the given domain pre-trusted for
- * Embedded Public Suffix.
+ * Returns a PropertiesService mock with the full hostname produced by
+ * embeddedSuffixLink(registeredDomain) pre-trusted for Embedded Public Suffix.
+ * e.g. propsWithEmbeddedSuffixTrust('evil.net') trusts 'amazon.com.evil.net'.
  */
-function propsWithEmbeddedSuffixTrust(domain) {
+function propsWithEmbeddedSuffixTrust(registeredDomain) {
   var props = propsMock.create();
-  props.getUserProperties().setProperty('trustedEmbeddedSuffix.' + domain, '2026-03-08T12:00:00Z');
+  props.getUserProperties().setProperty('trustedEmbeddedSuffix.amazon.com.' + registeredDomain, '2026-03-08T12:00:00Z');
   return props;
 }
 
@@ -324,22 +325,22 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
     expect(allowlist[0].severity).toBe('allowlisted');
   });
 
-  test('HIGH indicator carries trustDomain equal to the untrusted registered domain', function () {
+  test('HIGH indicator carries trustDomain equal to the full untrusted hostname', function () {
     var ctx        = createAnalyzerContext();
     var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
 
     var high = indicators.find(function (i) { return i.category === 'Embedded Public Suffix'; });
     expect(high).toBeDefined();
-    expect(high.trustDomain).toBe('evil.net');
+    expect(high.trustDomain).toBe('amazon.com.evil.net');
   });
 
-  test('ALLOWLISTED indicator carries trustDomain equal to the trusted registered domain', function () {
+  test('ALLOWLISTED indicator carries trustDomain equal to the full trusted hostname', function () {
     var ctx        = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('evil.net') });
     var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
 
     var allowlist = indicators.find(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
     expect(allowlist).toBeDefined();
-    expect(allowlist.trustDomain).toBe('evil.net');
+    expect(allowlist.trustDomain).toBe('amazon.com.evil.net');
   });
 
   test('both indicator types carry allEmbeddedSuffixLinks listing all flagged links', function () {
@@ -370,7 +371,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
     expect(linkData['Embedded Public Suffix']).toBeDefined();
     expect(linkData['Embedded Public Suffix']).toHaveLength(1);
-    expect(linkData['Embedded Public Suffix'][0].embeddedDomain).toBe('evil.net');
+    expect(linkData['Embedded Public Suffix'][0].embeddedDomain).toBe('amazon.com.evil.net');
   });
 
   test('fe_link_indicators stores trusted links under "Embedded Public Suffix (trusted)"', function () {
@@ -386,7 +387,36 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
     expect(linkData['Embedded Public Suffix (trusted)']).toBeDefined();
     expect(linkData['Embedded Public Suffix (trusted)']).toHaveLength(1);
-    expect(linkData['Embedded Public Suffix (trusted)'][0].embeddedDomain).toBe('trusted.net');
+    expect(linkData['Embedded Public Suffix (trusted)'][0].embeddedDomain).toBe('amazon.com.trusted.net');
+  });
+
+  test('two links with the same full hostname → one indicator', function () {
+    var ctx   = createAnalyzerContext();
+    // Duplicate links to the same full hostname collapse to one indicator.
+    var links = [
+      { href: 'https://amazon.com.evil.net/page',  text: 'Link A' },
+      { href: 'https://amazon.com.evil.net/other', text: 'Link B' }
+    ];
+    var indicators = ctx.checkLinks(links);
+
+    var high = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
+    expect(high).toHaveLength(1);
+    expect(high[0].trustDomain).toBe('amazon.com.evil.net');
+  });
+
+  test('two links with different registered domains → two HIGH indicators', function () {
+    var ctx   = createAnalyzerContext();
+    var links = [
+      embeddedSuffixLink('evil.net'),
+      embeddedSuffixLink('attacker.org')
+    ];
+    var indicators = ctx.checkLinks(links);
+
+    var high = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
+    expect(high).toHaveLength(2);
+
+    var domains = high.map(function (i) { return i.trustDomain; }).sort();
+    expect(domains).toEqual(['amazon.com.attacker.org', 'amazon.com.evil.net']);
   });
 });
 
