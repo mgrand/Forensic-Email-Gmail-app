@@ -165,11 +165,11 @@ Identifies language in the email body that requests sensitive personal or financ
 | Medium | PIN Request |
 
 ### Dangerous Attachments
-Inspects every attachment's file name and extension. High-risk executable types (`.exe`, `.bat`, `.cmd`, `.vbs`, `.ps1`, `.jar`, `.msi`, `.scr`, and others) are flagged at high severity. Macro-enabled Office documents (`.xlsm`, `.docm`, `.pptm`) are flagged at medium severity. Double-extension tricks — where a file is named something like `invoice.pdf.exe` to disguise its true type — are flagged at high severity. Password-protected archives (`.zip`, `.rar`, `.7z`) are flagged at low severity because their contents cannot be inspected.
+Inspects every attachment's file name and extension. Double-extension tricks — where a file is named something like `invoice.pdf.exe` to disguise an executable as a document — are flagged at critical severity, as this pattern has no legitimate use and conclusively indicates an attempt to deliver malware. High-risk executable types (`.exe`, `.bat`, `.cmd`, `.vbs`, `.ps1`, `.jar`, `.msi`, `.scr`, and others) are flagged at high severity. Macro-enabled Office documents (`.xlsm`, `.docm`, `.pptm`) are flagged at medium severity. Password-protected archives (`.zip`, `.rar`, `.7z`) are flagged at low severity because their contents cannot be inspected.
 
 | Severity | Threat Indicator |
 |---|---|
-| High | Double Extension Trick |
+| Critical | Double Extension Trick |
 | High | High-Risk File Type |
 | Medium | Macro-Enabled Document |
 | Low | Archive File |

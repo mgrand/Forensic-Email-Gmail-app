@@ -39,7 +39,7 @@ function checkAttachments(message) {
 
   if (doubleExt.length > 0) {
     indicators.push({
-      module: 'Attachments', severity: 'high',
+      module: 'Attachments', severity: 'critical',
       category: 'Double Extension Trick',
       description: doubleExt.length + ' ' + _plural(doubleExt.length, 'attachment') + ' ' + _agree(doubleExt.length, 'uses', 'use') + ' a double extension to disguise an executable file: ' + doubleExt.join(', ')
     });

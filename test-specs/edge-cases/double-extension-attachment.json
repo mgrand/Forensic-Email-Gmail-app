@@ -4,7 +4,7 @@
   "modules": {
     "attachments": {
       "indicators": [
-        { "severity": "high", "category": "Double Extension Trick", "description": "invoice.pdf.exe" }
+        { "severity": "critical", "category": "Double Extension Trick", "description": "invoice.pdf.exe" }
       ]
     }
   }
