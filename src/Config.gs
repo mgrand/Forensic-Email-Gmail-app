@@ -192,7 +192,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Threats & Intimidation',
     severity: 'high',
-    context: 'intended to frighten you into compliance',
+    context: 'meant to frighten you into acting quickly',
     patterns: [
       /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
       /permanently\s+deleted/i, /account\s+terminated/i, /will\s+be\s+prosecuted/i,
@@ -245,7 +245,7 @@ var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|
 //      catching protective phrasing such as "We will never ask for your SSN or ATM PIN".
 var CREDENTIAL_CHECKS = [
   {
-    category: 'Password Request',
+    category: 'Password',
     severity: 'high',
     patterns: [
       /enter\s+your\s+password/i, /provide\s+your\s+password/i,
@@ -254,7 +254,7 @@ var CREDENTIAL_CHECKS = [
     ]
   },
   {
-    category: 'SSN Request',
+    category: 'SSN',
     severity: 'high',
     patterns: [
       /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?(?:ssn|social\s+security\s+number)/i,
@@ -262,7 +262,7 @@ var CREDENTIAL_CHECKS = [
     ]
   },
   {
-    category: 'Credit / Debit Card Request',
+    category: 'Credit / Debit Card',
     severity: 'high',
     patterns: [
       /credit\s+card\s+number/i,
@@ -274,7 +274,7 @@ var CREDENTIAL_CHECKS = [
     ]
   },
   {
-    category: 'OTP / Verification Code Request',
+    category: 'OTP / Verification Code',
     severity: 'medium',
     patterns: [
       /(?:enter|provide|share|send|submit)\s+(?:your\s+)?(?:otp|one.time\s+(?:code|password)|verification\s+code)/i,
@@ -282,7 +282,7 @@ var CREDENTIAL_CHECKS = [
     ]
   },
   {
-    category: 'PIN Request',
+    category: 'PIN',
     severity: 'medium',
     patterns: [
       /(?:enter|provide|type)\s+your\s+pin\b/i,
@@ -291,7 +291,7 @@ var CREDENTIAL_CHECKS = [
     ]
   },
   {
-    category: 'Bank Account Request',
+    category: 'Bank Account',
     severity: 'high',
     patterns: [
       /(?:enter|provide|send|share|submit|confirm|verify|input|give|supply|update|type)\s+(?:your\s+)?bank\s+account(?:\s+number)?/i,

@@ -36,7 +36,7 @@ function checkCredentialHarvesting(body) {
       indicators.push({
         module: 'Credential Harvesting', severity: check.severity,
         category: check.category,
-        description: 'The email appears to request ' + check.category.toLowerCase() +
+        description: 'This email asks for your ' + check.category.toLowerCase() +
                      '. Matched: "' + example + '"'
       });
     }

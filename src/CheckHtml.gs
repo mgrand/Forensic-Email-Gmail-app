@@ -236,19 +236,16 @@ function checkHtmlManipulation(htmlBody) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Hidden Text',
-      description: suspiciousHidden + ' hidden ' + _plural(suspiciousHidden, 'element') + ' found whose style and content are inconsistent with ' +
-                   'standard accessibility patterns (sr-only). This technique is often used to inject ' +
-                   'invisible content to manipulate spam filters.'
+      description: suspiciousHidden + ' ' + _plural(suspiciousHidden, 'element') + ' ' + _agree(suspiciousHidden, 'is', 'are') + ' deliberately hidden from view in this email\'s HTML. ' +
+                   'Invisible text is a technique used to manipulate spam filters with content you are not meant to see.'
     });
   }
   if (ambiguousHidden > 0) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Possible Hidden Text',
-      description: ambiguousHidden + ' short hidden ' + _plural(ambiguousHidden, 'element') + ' found that ' +
-                   _agree(ambiguousHidden, 'may be an accessibility label', 'may be accessibility labels') +
-                   ' (e.g. screen-reader button descriptions) or minor invisible content. ' +
-                   'No recognized accessibility class was present.'
+      description: ambiguousHidden + ' short hidden ' + _plural(ambiguousHidden, 'element') + ' found in this email\'s HTML. ' +
+                   _agree(ambiguousHidden, 'It', 'They') + ' may be invisible content used to evade filters, or short button labels hidden for screen readers.'
     });
   }
 

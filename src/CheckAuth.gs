@@ -8,7 +8,7 @@ function checkAuthentication(headers) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'No Authentication Headers',
-      description: 'No Authentication-Results header was found. The email may have bypassed standard SPF/DKIM/DMARC checks.'
+      description: 'No email authentication results were found. The standard checks that verify a sender\'s identity (SPF, DKIM, and DMARC) may have been bypassed.'
     });
     return indicators;
   }
@@ -18,14 +18,14 @@ function checkAuthentication(headers) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'SPF Failure',
-      description: 'SPF check failed — the sending server is not authorized to send mail for this domain, which is a strong indicator of spoofing.'
+      description: 'SPF check failed — the server that sent this email is not permitted to send on behalf of this domain. This strongly suggests the sender address is forged.'
     });
   } else if (/spf=(softfail|neutral|none)/.test(authStr)) {
     var spfResult = (authStr.match(/spf=(softfail|neutral|none)/) || [])[1] || '';
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'SPF Warning',
-      description: 'SPF check returned "' + spfResult + '" — the domain does not strictly restrict which servers may send on its behalf.'
+      description: 'SPF check returned "' + spfResult + '" — this domain has not fully defined which servers are allowed to send on its behalf, leaving room for spoofed emails to pass.'
     });
   }
 
@@ -34,13 +34,13 @@ function checkAuthentication(headers) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'DKIM Failure',
-      description: 'DKIM signature failed — the email content may have been tampered with in transit, or it was not sent by the claimed domain.'
+      description: 'DKIM signature check failed — the digital signature that proves this email came from the claimed domain is invalid. The email may have been altered or sent by an impostor.'
     });
   } else if (/dkim=none/.test(authStr)) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DKIM Missing',
-      description: 'No DKIM signature was found. The sender\'s domain does not cryptographically sign outgoing mail.'
+      description: 'No DKIM signature was found. The sender\'s domain does not digitally sign its outgoing mail, so there is no way to verify this email came from them and wasn\'t altered.'
     });
   }
 
@@ -49,13 +49,13 @@ function checkAuthentication(headers) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'DMARC Failure',
-      description: 'DMARC policy check failed — the email violates the sender domain\'s published authentication policy.'
+      description: 'DMARC check failed — this email violates the sender domain\'s own rules about which emails should be trusted. The domain owner has indicated this type of email should be rejected.'
     });
   } else if (/dmarc=none/.test(authStr)) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DMARC Not Configured',
-      description: 'No DMARC policy was found for the sender domain. Without DMARC, spoofed emails from this domain are harder to detect.'
+      description: 'No DMARC policy was found for the sender domain. Without this protection, it is harder to detect emails that falsely claim to come from this address.'
     });
   }
 
@@ -69,9 +69,8 @@ function checkAuthentication(headers) {
     indicators.push({
       module: 'Authentication', severity: 'critical',
       category: 'Complete Authentication Failure',
-      description: 'You should assume that this email is not who it appears to be from and that its contents are not authentic. '
-        + 'SPF, DKIM, and DMARC all failed, and the sender domain\'s DMARC policy is p=reject. '
-        + 'The domain owner has explicitly declared that this email should be rejected.'
+      description: 'You should assume this email is not who it appears to be from, and that its contents may not be authentic. '
+        + 'SPF, DKIM, and DMARC all failed, and the sender domain\'s own policy explicitly declares that emails like this one should be rejected.'
     });
   }
 

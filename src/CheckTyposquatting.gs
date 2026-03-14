@@ -18,7 +18,7 @@ function checkTyposquatting(from, fromDomain) {
       indicators.push({
         module: 'Typosquatting', severity: 'high',
         category: 'Domain Embedding Trick',
-        description: '"' + fromDomain + '" embeds "' + target + '" in the domain path — a common trick to appear legitimate while actually pointing to a different domain.'
+        description: '"' + fromDomain + '" hides "' + target + '" inside its address — a trick where a fake domain is built to look like it belongs to a well-known site.'
       });
       return indicators;
     }
@@ -49,7 +49,7 @@ function checkTyposquatting(from, fromDomain) {
         module: 'Typosquatting', severity: 'high',
         category: 'Lookalike Domain',
         description: '"' + fromDomain + '" closely resembles "' + target +
-                     '" and may be impersonating it using character substitution or minor misspelling.'
+                     '" and may be impersonating it through a slight misspelling or character swap.'
       });
       return indicators;
     }

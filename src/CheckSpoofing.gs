@@ -16,7 +16,7 @@ function checkSenderSpoofing(headers, from) {
       indicators.push({
         module: 'Sender Spoofing', severity: 'high',
         category: 'Display Name Spoofing',
-        description: 'Display name "' + displayNameMatch[1].trim() + '" suggests ' + brandInName +
+        description: 'The sender name "' + displayNameMatch[1].trim() + '" suggests ' + brandInName +
                      ' but the email was sent from ' + fromDomain + ', a free email provider.'
       });
     }
@@ -31,8 +31,8 @@ function checkSenderSpoofing(headers, from) {
       indicators.push({
         module: 'Sender Spoofing', severity: 'high',
         category: 'Address Local-Part Spoofing',
-        description: 'The email address local-part suggests ' + brandInLocal +
-                     ' (e.g. "' + emailAddress + '") but is sent from ' + fromDomain + ', a free email provider.'
+        description: 'The email address "' + emailAddress + '" contains the name of ' + brandInLocal +
+                     ' but was sent from ' + fromDomain + ', a free email provider — not from ' + brandInLocal + ' itself.'
       });
     }
   }
@@ -49,8 +49,8 @@ function checkSenderSpoofing(headers, from) {
       indicators.push({
         module: 'Sender Spoofing', severity: 'medium',
         category: 'Reply-To Mismatch',
-        description: 'Email is from ' + fromDomain + ' but replies will be sent to ' +
-                     replyToDomain + '. This redirects your reply to a different party.'
+        description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
+                     replyToDomain + ' instead — a different organization.'
       });
     }
   }

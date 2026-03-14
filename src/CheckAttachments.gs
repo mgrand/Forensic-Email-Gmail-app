@@ -48,14 +48,14 @@ function checkAttachments(message) {
     indicators.push({
       module: 'Attachments', severity: 'high',
       category: 'High-Risk File Type',
-      description: highRisk.length + ' ' + _plural(highRisk.length, 'attachment') + ' with dangerous executable extensions: ' + highRisk.join(', ')
+      description: highRisk.length + ' ' + _plural(highRisk.length, 'attachment') + ' with a dangerous executable file extension: ' + highRisk.join(', ')
     });
   }
   if (macros.length > 0) {
     indicators.push({
       module: 'Attachments', severity: 'medium',
       category: 'Macro-Enabled Document',
-      description: macros.length + ' ' + _plural(macros.length, 'attachment') + ' ' + _agree(macros.length, 'is a macro-enabled Office file', 'are macro-enabled Office files') + ' that can execute arbitrary code when opened: ' + macros.join(', ')
+      description: macros.length + ' ' + _plural(macros.length, 'attachment') + ' ' + _agree(macros.length, 'is a macro-enabled Office file', 'are macro-enabled Office files') + ' that can run hidden programs on your computer when opened: ' + macros.join(', ')
     });
   }
   if (archives.length > 0) {

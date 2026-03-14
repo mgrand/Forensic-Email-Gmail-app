@@ -144,21 +144,21 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'IP Address Links',
-      description: ipLinks.length + ' ' + _plural(ipLinks.length, 'link') + ' ' + _agree(ipLinks.length, 'points', 'point') + ' directly to an IP address rather than a domain.'
+      description: ipLinks.length + ' ' + _plural(ipLinks.length, 'link') + ' ' + _agree(ipLinks.length, 'points', 'point') + ' directly to a raw IP address instead of a named domain. Legitimate services rarely do this.'
     });
   }
   if (shortenerLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'URL Shorteners',
-      description: shortenerLinks.length + ' ' + _plural(shortenerLinks.length, 'link') + ' ' + _agree(shortenerLinks.length, 'uses', 'use') + ' URL shortening services that hide the real destination.'
+      description: shortenerLinks.length + ' ' + _plural(shortenerLinks.length, 'link') + ' ' + _agree(shortenerLinks.length, 'uses', 'use') + ' URL shortening services that hide the real destination — you cannot tell where the link leads before clicking.'
     });
   }
   if (punycodeLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Homograph / Punycode Domains',
-      description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' ' + _agree(punycodeLinks.length, 'uses', 'use') + ' internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites.'
+      description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' ' + _agree(punycodeLinks.length, 'uses', 'use') + ' domain names with special international characters — a technique that can make a fake site look identical to a real one in your browser\'s address bar.'
     });
   }
   anchorMismatchResult.indicators.forEach(function(ind) { indicators.push(ind); });
@@ -167,9 +167,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Excessive Subdomains',
-      description: excessiveSubdomainLinks.length + ' ' + _plural(excessiveSubdomainLinks.length, 'link') + ' ' + _agree(excessiveSubdomainLinks.length, 'has', 'have') + ' more than two subdomain ' +
-                   'segments before the public suffix, a technique used to bury the real ' +
-                   'registered domain at the end of a long hostname.'
+      description: excessiveSubdomainLinks.length + ' ' + _plural(excessiveSubdomainLinks.length, 'link') + ' ' + _agree(excessiveSubdomainLinks.length, 'has', 'have') + ' an unusually long chain of subdomains — a technique used to hide the actual destination domain at the end of a confusingly long address.'
     });
   }
   if (redirectTrackingLinks.length > 0) {
@@ -190,8 +188,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
-      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'routes', 'route') + ' through an intermediate tracking service ' +
-                   'that redirects to the final destination, obscuring the true URL.' +
+      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination — the true address is hidden until you click.' +
                    rtLines.join('')
     });
   }
@@ -199,7 +196,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Unencrypted HTTP Links',
-      description: httpLinks.length + ' ' + _plural(httpLinks.length, 'link') + ' ' + _agree(httpLinks.length, 'uses', 'use') + ' plain HTTP instead of HTTPS. Data sent to ' + _agree(httpLinks.length, 'this address', 'these addresses') + ' is not encrypted. Your connection may not be secure.'
+      description: httpLinks.length + ' ' + _plural(httpLinks.length, 'link') + ' ' + _agree(httpLinks.length, 'uses', 'use') + ' plain HTTP instead of HTTPS — an unencrypted connection. Any data you enter on ' + _agree(httpLinks.length, 'this site', 'these sites') + ' could be intercepted.'
     });
   }
 
@@ -310,9 +307,8 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
     newIndicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Embedded Public Suffix',
-      description: untrusted.length + ' ' + _plural(untrusted.length, 'link') + ' ' + _agree(untrusted.length, 'embeds', 'embed') + ' a public suffix (such as .com, ' +
-                   '.edu, or .co.uk) at a non-terminal position in the domain name \u2014 a technique ' +
-                   'used to make a malicious domain appear to belong to a trusted namespace.' +
+      description: untrusted.length + ' ' + _plural(untrusted.length, 'link') + ' ' + _agree(untrusted.length, 'contains', 'contain') + ' a deceptive domain built by inserting a trusted extension' +
+                   ' (like .com, .edu, or .gov) in the middle \u2014 for example, "paypal.com.attacker.net" looks like it belongs to paypal.com but doesn\'t.' +
                    uSuffix,
       trustDomain:            untrusted[0].embeddedDomain,
       allEmbeddedSuffixLinks: allLinks
@@ -333,8 +329,8 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
     newIndicators.push({
       module: 'Link Analysis', severity: 'allowlisted',
       category: 'Embedded Public Suffix (trusted)',
-      description: trusted.length + ' ' + _plural(trusted.length, 'link') + ' ' + _agree(trusted.length, 'embeds', 'embed') + ' a public suffix at a non-terminal position ' +
-                   'in the domain name. ' + _agree(trusted.length, 'This domain has', 'These domains have') + ' been marked as trusted by you.' +
+      description: trusted.length + ' ' + _plural(trusted.length, 'link') + ' ' + _agree(trusted.length, 'contains', 'contain') + ' a deceptive domain structure. ' +
+                   _agree(trusted.length, 'This domain has', 'These domains have') + ' been marked as trusted by you.' +
                    tSuffix,
       trustDomain:            trusted[0].embeddedDomain,
       allEmbeddedSuffixLinks: allLinks
