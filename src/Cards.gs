@@ -17,9 +17,13 @@ var MODULE_CONFIG = [
 // buildResultCard — the main analysis output
 // ---------------------------------------------------------------------------
 
-// Icon served from Google Drive; matches the logoUrl in appsscript.json.
+// Icon served from the public artifacts GitHub repo.
 var FORENSIC_EMAIL_ICON_URL =
-  'https://drive.google.com/uc?export=view&id=1dd9l8CZUZfGswYvRIZJvDQpRHelenHJS';
+  'https://raw.githubusercontent.com/mgrand/forensic-email-public-artifacts/master/icons/icon128.png';
+
+// Icon for Anchor Text Mismatch indicators; served from the public artifacts GitHub repo.
+var ANCHOR_MISMATCH_ICON_URL =
+  'https://raw.githubusercontent.com/mgrand/forensic-email-public-artifacts/master/icons/icon48.png';
 
 /**
  * Builds the analysis result card.
@@ -151,6 +155,7 @@ function buildResultCard(result) {
             CardService.newDecoratedText()
               .setText('Trust links actually going to ' + ind.trustDomain)
               .setSwitchControl(trustSwitch)
+              .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
               .setWrapText(true)
           );
           indicatorsSection.addWidget(viewLinksButtonSet);
