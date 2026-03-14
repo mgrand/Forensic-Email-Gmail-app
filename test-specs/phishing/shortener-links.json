@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "URL Shorteners",
-          "description": "/^(?!.*Example:).*link\\(s\\) use URL shortening/"
+          "description": "/^(?!.*Example:).*links? use URL shortening/"
         }
       ]
     }

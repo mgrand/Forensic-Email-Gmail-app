@@ -144,21 +144,21 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'IP Address Links',
-      description: ipLinks.length + ' link(s) point directly to an IP address rather than a domain.'
+      description: ipLinks.length + ' ' + _plural(ipLinks.length, 'link') + ' point directly to an IP address rather than a domain.'
     });
   }
   if (shortenerLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'URL Shorteners',
-      description: shortenerLinks.length + ' link(s) use URL shortening services that hide the real destination.'
+      description: shortenerLinks.length + ' ' + _plural(shortenerLinks.length, 'link') + ' use URL shortening services that hide the real destination.'
     });
   }
   if (punycodeLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Homograph / Punycode Domains',
-      description: punycodeLinks.length + ' link(s) use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites.'
+      description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' use internationalized domain names (xn-- punycode) that can visually impersonate legitimate sites.'
     });
   }
   anchorMismatchResult.indicators.forEach(function(ind) { indicators.push(ind); });
@@ -167,7 +167,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Excessive Subdomains',
-      description: excessiveSubdomainLinks.length + ' link(s) have more than two subdomain ' +
+      description: excessiveSubdomainLinks.length + ' ' + _plural(excessiveSubdomainLinks.length, 'link') + ' have more than two subdomain ' +
                    'segments before the public suffix, a technique used to bury the real ' +
                    'registered domain at the end of a long hostname.'
     });
@@ -190,7 +190,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
-      description: redirectTrackingLinks.length + ' link(s) route through an intermediate tracking service ' +
+      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' route through an intermediate tracking service ' +
                    'that redirects to the final destination, obscuring the true URL.' +
                    rtLines.join('')
     });
@@ -199,7 +199,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Unencrypted HTTP Links',
-      description: httpLinks.length + ' link(s) use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted. Your connection may not be secure.'
+      description: httpLinks.length + ' ' + _plural(httpLinks.length, 'link') + ' use plain HTTP instead of HTTPS. Data sent to these addresses is not encrypted. Your connection may not be secure.'
     });
   }
 
@@ -255,7 +255,7 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
         module: 'Link Analysis', severity: severity,
         category: category,
         description: group.length
-          + ' link(s) display a domain name that differs from where the link actually goes.'
+          + ' ' + _plural(group.length, 'link') + ' display a domain name that differs from where the link actually goes.'
           + extraSentence + suffix,
         trustDomain:         urlDomain,
         allAnchorMismatches: allPairs
@@ -310,7 +310,7 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
     newIndicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'Embedded Public Suffix',
-      description: untrusted.length + ' link(s) embed a public suffix (such as .com, ' +
+      description: untrusted.length + ' ' + _plural(untrusted.length, 'link') + ' embed a public suffix (such as .com, ' +
                    '.edu, or .co.uk) at a non-terminal position in the domain name \u2014 a technique ' +
                    'used to make a malicious domain appear to belong to a trusted namespace.' +
                    uSuffix,
@@ -333,7 +333,7 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
     newIndicators.push({
       module: 'Link Analysis', severity: 'allowlisted',
       category: 'Embedded Public Suffix (trusted)',
-      description: trusted.length + ' link(s) embed a public suffix at a non-terminal position ' +
+      description: trusted.length + ' ' + _plural(trusted.length, 'link') + ' embed a public suffix at a non-terminal position ' +
                    'in the domain name. These domains have been marked as trusted by you.' +
                    tSuffix,
       trustDomain:            trusted[0].embeddedDomain,

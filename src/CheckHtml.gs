@@ -236,7 +236,7 @@ function checkHtmlManipulation(htmlBody) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Hidden Text',
-      description: suspiciousHidden + ' hidden element(s) found whose style and content are inconsistent with ' +
+      description: suspiciousHidden + ' hidden ' + _plural(suspiciousHidden, 'element') + ' found whose style and content are inconsistent with ' +
                    'standard accessibility patterns (sr-only). This technique is often used to inject ' +
                    'invisible content to manipulate spam filters.'
     });
@@ -245,7 +245,7 @@ function checkHtmlManipulation(htmlBody) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Possible Hidden Text',
-      description: ambiguousHidden + ' short hidden element(s) found that may be accessibility labels ' +
+      description: ambiguousHidden + ' short hidden ' + _plural(ambiguousHidden, 'element') + ' found that may be accessibility labels ' +
                    '(e.g. screen-reader button descriptions) or minor invisible content. ' +
                    'No recognized accessibility class was present.'
     });
@@ -287,7 +287,7 @@ function checkHtmlManipulation(htmlBody) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Tracking Pixels',
-      description: pixelCount + ' 1\u00D71 pixel image(s) found. These are used to silently notify the sender when you open the email, confirming your address is active.'
+      description: pixelCount + ' 1\u00D71 pixel ' + _plural(pixelCount, 'image') + ' found. These are used to silently notify the sender when you open the email, confirming your address is active.'
     });
   }
 

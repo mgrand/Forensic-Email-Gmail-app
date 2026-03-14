@@ -4,7 +4,7 @@
   "modules": {
     "links": {
       "indicators": [
-        { "severity": "high", "category": "Anchor Text Mismatch", "description": "15 link(s)" }
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "15 links" }
       ]
     }
   }

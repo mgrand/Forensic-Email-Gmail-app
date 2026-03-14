@@ -67,7 +67,7 @@ function _buildSummary(riskRating, indicators, mods) {
   });
 
   if (indicators.length === 0) {
-    return 'No security issues detected across ' + activeModules.length + ' active check(s): ' +
+    return 'No security issues detected across ' + activeModules.length + ' active ' + _plural(activeModules.length, 'check') + ': ' +
            activeModules.join(', ') + '.';
   }
 
@@ -134,6 +134,14 @@ function _normalizeForTypo(s) {
     .replace(/rn/g, 'm')
     .replace(/cl/g, 'd')
     .replace(/\|/g, 'l');
+}
+
+/**
+ * Returns `word` unchanged when n === 1, or `word + 's'` otherwise.
+ * Used to produce grammatically correct count phrases in indicator descriptions.
+ */
+function _plural(n, word) {
+  return n === 1 ? word : word + 's';
 }
 
 /**

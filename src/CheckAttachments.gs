@@ -41,28 +41,28 @@ function checkAttachments(message) {
     indicators.push({
       module: 'Attachments', severity: 'high',
       category: 'Double Extension Trick',
-      description: 'Attachment(s) use a double extension to disguise an executable file: ' + doubleExt.join(', ')
+      description: doubleExt.length + ' ' + _plural(doubleExt.length, 'attachment') + ' use a double extension to disguise an executable file: ' + doubleExt.join(', ')
     });
   }
   if (highRisk.length > 0) {
     indicators.push({
       module: 'Attachments', severity: 'high',
       category: 'High-Risk File Type',
-      description: 'Attachment(s) with dangerous executable extensions: ' + highRisk.join(', ')
+      description: highRisk.length + ' ' + _plural(highRisk.length, 'attachment') + ' with dangerous executable extensions: ' + highRisk.join(', ')
     });
   }
   if (macros.length > 0) {
     indicators.push({
       module: 'Attachments', severity: 'medium',
       category: 'Macro-Enabled Document',
-      description: 'Attachment(s) are macro-enabled Office files that can execute arbitrary code when opened: ' + macros.join(', ')
+      description: macros.length + ' ' + _plural(macros.length, 'attachment') + ' are macro-enabled Office files that can execute arbitrary code when opened: ' + macros.join(', ')
     });
   }
   if (archives.length > 0) {
     indicators.push({
       module: 'Attachments', severity: 'low',
       category: 'Archive File',
-      description: 'Attachment(s) are compressed archives whose contents cannot be inspected here: ' + archives.join(', ')
+      description: archives.length + ' ' + _plural(archives.length, 'attachment') + ' are compressed archives whose contents cannot be inspected here: ' + archives.join(', ')
     });
   }
 

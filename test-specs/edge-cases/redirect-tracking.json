@@ -4,7 +4,7 @@
   "modules": {
     "links": {
       "indicators": [
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "5 link(s)" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "5 links" },
         { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-one\\.com routed thru click\\.tracker\\.example\\.com/" },
         { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-two\\.com routed thru email\\.analytics\\.example\\.com/" },
         { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-three\\.com routed thru track\\.mailservice\\.example\\.com/" },
