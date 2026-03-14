@@ -145,6 +145,15 @@ function _plural(n, word) {
 }
 
 /**
+ * Returns `sg` when n === 1, `pl` otherwise.
+ * Used for verb agreement and irregular forms that _plural() cannot handle
+ * (e.g. "use"/"uses", "have"/"has", "are"/"is a", pronoun/article changes).
+ */
+function _agree(n, sg, pl) {
+  return n === 1 ? sg : pl;
+}
+
+/**
  * Iterative Levenshtein distance.
  */
 function _levenshtein(a, b) {

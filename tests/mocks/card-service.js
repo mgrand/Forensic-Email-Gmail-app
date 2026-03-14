@@ -62,6 +62,10 @@ function create() {
     obj.setBottomLabel = setter('_bottomLabel');
     obj.setWrapText   = setter('_wrapText');
     obj.setSwitchControl = setter('_switchControl');
+    obj.setStartIcon  = setter('_startIcon');
+
+    // IconImage
+    obj.setIconUrl    = setter('_iconUrl');
 
     // ButtonSet
     obj.addButton = adder('_buttons');
@@ -103,6 +107,7 @@ function create() {
     newSwitch:                function () { return makeMock('Switch'); },
     newActionResponseBuilder: function () { return makeMock('ActionResponseBuilder'); },
     newNavigation:            function () { return makeMock('Navigation'); },
+    newIconImage:             function () { return makeMock('IconImage'); },
     ImageStyle:      { SQUARE: 'SQUARE', CIRCLE: 'CIRCLE' },
     TextButtonStyle: { FILLED: 'FILLED', TEXT: 'TEXT' },
   };

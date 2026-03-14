@@ -41,7 +41,7 @@ function checkAttachments(message) {
     indicators.push({
       module: 'Attachments', severity: 'high',
       category: 'Double Extension Trick',
-      description: doubleExt.length + ' ' + _plural(doubleExt.length, 'attachment') + ' use a double extension to disguise an executable file: ' + doubleExt.join(', ')
+      description: doubleExt.length + ' ' + _plural(doubleExt.length, 'attachment') + ' ' + _agree(doubleExt.length, 'uses', 'use') + ' a double extension to disguise an executable file: ' + doubleExt.join(', ')
     });
   }
   if (highRisk.length > 0) {
@@ -55,14 +55,14 @@ function checkAttachments(message) {
     indicators.push({
       module: 'Attachments', severity: 'medium',
       category: 'Macro-Enabled Document',
-      description: macros.length + ' ' + _plural(macros.length, 'attachment') + ' are macro-enabled Office files that can execute arbitrary code when opened: ' + macros.join(', ')
+      description: macros.length + ' ' + _plural(macros.length, 'attachment') + ' ' + _agree(macros.length, 'is a macro-enabled Office file', 'are macro-enabled Office files') + ' that can execute arbitrary code when opened: ' + macros.join(', ')
     });
   }
   if (archives.length > 0) {
     indicators.push({
       module: 'Attachments', severity: 'low',
       category: 'Archive File',
-      description: archives.length + ' ' + _plural(archives.length, 'attachment') + ' are compressed archives whose contents cannot be inspected here: ' + archives.join(', ')
+      description: archives.length + ' ' + _plural(archives.length, 'attachment') + ' ' + _agree(archives.length, 'is a compressed archive', 'are compressed archives') + ' whose contents cannot be inspected here: ' + archives.join(', ')
     });
   }
 
