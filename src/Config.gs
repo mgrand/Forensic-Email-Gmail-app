@@ -85,7 +85,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 378;
+var BUILD_NUMBER = 379;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -145,7 +145,7 @@ var PUBLIC_SUFFIXES_SET = (function () {
   var s = [
     // ── 1. Generic TLDs ───────────────────────────────────────────────────────
     'com', 'org', 'net', 'edu', 'gov', 'mil', 'int',
-    'io',  'ai',  'app', 'dev', 'co',  'info','biz',
+    'io',  'ai',  'app', 'dev', 'co',  'biz',
 
     // ── 2. Common ccTLDs ──────────────────────────────────────────────────────
     'us', 'uk', 'ca', 'au', 'de', 'fr', 'it', 'es', 'nl',
