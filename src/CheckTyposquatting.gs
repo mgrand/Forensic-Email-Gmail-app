@@ -4,6 +4,9 @@ function checkTyposquatting(from, fromDomain) {
   var indicators = [];
   if (!fromDomain) return indicators;
 
+  // If the sender is one of the known legitimate targets, nothing to flag.
+  if (PHISHING_TARGET_DOMAINS.indexOf(fromDomain) !== -1) return indicators;
+
   for (var i = 0; i < PHISHING_TARGET_DOMAINS.length; i++) {
     var target     = PHISHING_TARGET_DOMAINS[i];
     var targetBase = target.replace(/\.[^.]+$/, ''); // strip TLD (e.g. 'paypal')
