@@ -250,13 +250,7 @@ function buildResultCard(result) {
     )
     .addSection(riskSection)
     .addSection(indicatorsSection)
-    .addSection(disclaimerSection)
-    .addSection(
-      CardService.newCardSection()
-        .addWidget(
-          CardService.newTextParagraph().setText('Build ' + BUILD_NUMBER)
-        )
-    );
+    .addSection(disclaimerSection);
 }
 
 // ---------------------------------------------------------------------------
@@ -283,7 +277,13 @@ function buildHomepageCard() {
         .setImageAltText('Forensic Email')
     )
     .addSection(section)
-    .addSection(_buildStatisticsSection());
+    .addSection(_buildStatisticsSection())
+    .addSection(
+      CardService.newCardSection()
+        .addWidget(
+          CardService.newTextParagraph().setText('Build ' + BUILD_NUMBER)
+        )
+    );
 }
 
 /**

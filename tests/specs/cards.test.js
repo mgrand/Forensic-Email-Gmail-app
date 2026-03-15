@@ -195,7 +195,7 @@ describe('buildHomepageCard()', function () {
     expect(card._header._subtitle).toBe('Rule-based email security');
 
     expect(card._sections).toBeDefined();
-    expect(card._sections.length).toBe(2);
+    expect(card._sections.length).toBe(3);
 
     var texts = widgetsOfType(card._sections[0], 'TextParagraph');
     expect(texts.length).toBe(2);
