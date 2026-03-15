@@ -250,7 +250,13 @@ function buildResultCard(result) {
     )
     .addSection(riskSection)
     .addSection(indicatorsSection)
-    .addSection(disclaimerSection);
+    .addSection(disclaimerSection)
+    .addSection(
+      CardService.newCardSection()
+        .addWidget(
+          CardService.newTextParagraph().setText('Build ' + BUILD_NUMBER)
+        )
+    );
 }
 
 // ---------------------------------------------------------------------------
