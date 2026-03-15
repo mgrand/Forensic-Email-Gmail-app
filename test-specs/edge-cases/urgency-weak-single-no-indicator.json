@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/urgency-weak-single-no-indicator.eml",
+  "_description": "Single weak urgency phrase ('action required') — co-occurrence threshold not met, no indicator raised",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

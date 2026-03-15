@@ -25,6 +25,15 @@ var CONFIG = {
   // accidentally suppress legitimate matches.
   NEGATION_WINDOW: 80,
 
+  // Minimum number of unsuppressed weak urgency pattern matches (summed across
+  // all weak-strength check groups in a single email) required before any
+  // weak-group indicator is raised.  A single weak phrase like "action required"
+  // or "limited time offer" is too common in legitimate transactional and
+  // marketing email to flag alone; requiring at least two signals prevents
+  // false positives while still catching emails that stack multiple soft-pressure
+  // phrases.
+  URGENCY_WEAK_COOCCURRENCE_THRESHOLD: 2,
+
   // Minimum length of the sender's domain base name (e.g. "paypal" = 6)
   // before typosquatting Levenshtein comparison runs. Very short names
   // produce too many false positives because a 1–2 edit distance covers
@@ -184,22 +193,43 @@ var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
 // Urgency and credential pattern groups
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Each entry carries a strength field:
+//   'strong' — fires on a single match; patterns unambiguously indicate
+//              coercive intent even in isolation.
+//   'weak'   — fires only when the total count of unsuppressed weak matches
+//              across all weak groups in the email reaches
+//              CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD.  Patterns in weak
+//              groups are too common in legitimate transactional or marketing
+//              email to flag on a single occurrence.
 var URGENCY_CHECKS = [
   {
     label: 'Urgency Tactics',
     severity: 'medium',
+    strength: 'strong',
     context: 'intended to rush you',
     patterns: [
-      /act\s+now\b/i, /immediate\s+action\s+required/i, /within\s+24\s+hours?/i,
+      /immediate\s+action\s+required/i, /within\s+24\s+hours?/i,
       /account\s+(has\s+been\s+)?suspended/i, /verify\s+immediately/i,
-      /expires?\s+today/i, /respond\s+immediately/i, /\baction\s+required\b/i,
-      /urgent\s+notice/i, /\blast\s+chance\b/i, /limited\s+time\s+offer/i,
-      /act\s+fast/i, /don'?t\s+delay/i
+      /respond\s+immediately/i, /urgent\s+notice/i
+    ]
+  },
+  {
+    // Broad phrases too common in legitimate email to flag alone; require
+    // co-occurrence with another weak signal before raising an indicator.
+    label: 'Weak Urgency Signals',
+    severity: 'low',
+    strength: 'weak',
+    context: 'associated with high-pressure sales or social engineering',
+    patterns: [
+      /act\s+now\b/i, /expires?\s+today/i, /\baction\s+required\b/i,
+      /limited\s+time\s+offer/i, /act\s+fast/i, /don'?t\s+delay/i,
+      /\blast\s+chance\b/i
     ]
   },
   {
     label: 'Threats & Intimidation',
     severity: 'high',
+    strength: 'strong',
     context: 'meant to frighten you into acting quickly',
     patterns: [
       /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
@@ -211,6 +241,7 @@ var URGENCY_CHECKS = [
   {
     label: 'Prize / Lottery Scam',
     severity: 'medium',
+    strength: 'strong',
     context: 'typical of prize or lottery scams',
     patterns: [
       /you\s+have\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
@@ -220,8 +251,11 @@ var URGENCY_CHECKS = [
     ]
   },
   {
+    // Legitimate security-notification services commonly use these phrases;
+    // require co-occurrence and apply informational-context suppression.
     label: 'Fear / Security Alert',
     severity: 'medium',
+    strength: 'weak',
     context: 'used to create fear of a security failure',
     patterns: [
       /unauthorized\s+access\s+detected/i, /suspicious\s+activity\s+detected/i,
@@ -236,6 +270,13 @@ var URGENCY_CHECKS = [
 // request, indicating the surrounding text is a warning rather than a solicitation.
 // Used by _isNegatedInContext() as a second line of defence after pattern matching.
 var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|shouldn't|should\s+not)\b/i;
+
+// URGENCY_INFORMATIONAL_RE — matches passive or notification framing indicating
+// that the surrounding urgency phrase describes an event being reported to the
+// user, rather than coercing them to act.  Used by _isInformationalContext() to
+// suppress false positives in legitimate security-notification emails
+// (e.g. "We have detected suspicious activity" from a bank).
+var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy))\b/i;
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //

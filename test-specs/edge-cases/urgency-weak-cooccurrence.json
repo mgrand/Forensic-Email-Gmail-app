@@ -1,0 +1,12 @@
+{
+  "email": "edge-cases/urgency-weak-cooccurrence.eml",
+  "_description": "Weak signals from two different groups ('expires today'+'don't delay' and 'security alert') — co-occurrence threshold met, both groups raise indicators",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        { "severity": "low",    "category": "Weak Urgency Signals" },
+        { "severity": "medium", "category": "Fear / Security Alert" }
+      ]
+    }
+  }
+}

@@ -189,6 +189,21 @@ function _isNegatedInContext(body, matchIndex, windowSize) {
   return _NEGATION_RE.test(window);
 }
 
+// Returns true if an informational or passive-notification framing phrase
+// (URGENCY_INFORMATIONAL_RE) appears within windowSize characters on either
+// side of the match at [matchIndex, matchIndex + matchLength) in body.  Such
+// framing indicates the sender is reporting an event to the user rather than
+// coercing them, so the surrounding urgency signal should be suppressed
+// (e.g. "We have detected suspicious activity" is a notification, not a threat).
+// The window is checked both before and after the match because informational
+// framing can appear on either side of the trigger phrase.
+function _isInformationalContext(body, matchIndex, matchLength, windowSize) {
+  var before = body.substring(Math.max(0, matchIndex - windowSize), matchIndex);
+  var after  = body.substring(matchIndex + matchLength,
+                              Math.min(body.length, matchIndex + matchLength + windowSize));
+  return URGENCY_INFORMATIONAL_RE.test(before) || URGENCY_INFORMATIONAL_RE.test(after);
+}
+
 // Returns the true public suffix string for the given hostname labels array,
 // preferring the longest match in PUBLIC_SUFFIXES_SET.  Falls back to the
 // last label when the TLD is not in the known-suffix list.

@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/urgency-informational-suppressed.eml",
+  "_description": "Security alert phrase preceded by informational framing ('This is a routine') — match suppressed by _isInformationalContext, no indicator raised",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

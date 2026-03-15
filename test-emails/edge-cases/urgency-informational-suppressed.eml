@@ -1,0 +1,20 @@
+From: Security Team <security@mybank.com>
+To: customer@example.com
+Subject: Account notification
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear Customer,
+
+We have detected suspicious activity on your account and want to make
+sure you are aware. We are notifying you so that you can review your
+recent sign-in history at your convenience.
+
+This is a routine security alert sent to all customers when our systems
+identify activity outside the normal pattern. No action is required on
+your part unless you do not recognize the activity described above.
+
+If you have any questions, please contact our support team.
+
+Regards,
+Security Team
