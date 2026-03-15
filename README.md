@@ -12,6 +12,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - [Usage](#usage)
 - [Detection Modules](#detection-modules)
 - [Development workflow](#development-workflow)
+- [Release process](#release-process)
 - [Testing](#testing)
 - [How it works](#how-it-works)
 - [Permissions](#permissions)
@@ -196,6 +197,24 @@ clasp open          # open the Apps Script editor in your browser
 ```
 
 After `clasp push`, refresh Gmail to pick up changes (no re-deployment needed for test deployments).
+
+---
+
+## Release process
+
+Each commit automatically increments the `BUILD_NUMBER` constant in `src/Config.gs` via a pre-commit git hook. The hook must be installed once per clone:
+
+```bash
+bash install-hooks.sh
+```
+
+To release:
+
+1. Commit any pending changes — `BUILD_NUMBER` is incremented automatically.
+2. Run `clasp push` to upload the updated source to Apps Script (use `/clasp-push` in Claude Code to handle authentication failures automatically).
+3. Refresh Gmail; the new build is live immediately (no redeployment needed for test deployments).
+
+Use `/release` in Claude Code to be guided through steps 1–3 interactively.
 
 ---
 

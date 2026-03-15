@@ -30,6 +30,8 @@ clasp create --type addon --title "Forensic Email"
 # paste the printed scriptId into .clasp.json
 clasp push
 # In script.google.com: Deploy → Test deployments → install in Gmail
+# Install the pre-commit hook (increments BUILD_NUMBER on every commit)
+bash install-hooks.sh
 ```
 
 ## README table of contents

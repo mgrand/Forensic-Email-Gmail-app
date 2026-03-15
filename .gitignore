@@ -1,5 +1,5 @@
-# Claude Code local settings
-.claude/
+# Claude Code local settings (commands/ is tracked — only exclude local overrides)
+.claude/settings.local.json
 
 # CLASP OAuth credentials (created by clasp login)
 .clasprc.json
