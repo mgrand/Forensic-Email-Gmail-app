@@ -7,6 +7,13 @@
 # Node / CLASP dependencies
 node_modules/
 
+# Terraform — local state and variable files with sensitive values
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/terraform.tfstate
+terraform/terraform.tfstate.backup
+terraform/terraform.tfvars
+
 # Editor backup files
 *~
 *.orig

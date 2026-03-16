@@ -169,7 +169,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'URL Shorteners',
-      description: shortenerLinks.length + ' ' + _plural(shortenerLinks.length, 'link') + ' ' + _agree(shortenerLinks.length, 'uses', 'use') + ' URL shortening services that hide the real destination — you cannot tell where the link leads before clicking.'
+      description: shortenerLinks.length + ' ' + _plural(shortenerLinks.length, 'link') + ' ' + _agree(shortenerLinks.length, 'uses', 'use') + ' ' + _agree(shortenerLinks.length, 'a URL shortening service', 'URL shortening services') + ' that hide' + _agree(shortenerLinks.length, 's', '') + ' the real destination — you cannot tell where the ' + _plural(shortenerLinks.length, 'link') + ' ' + _agree(shortenerLinks.length, 'leads', 'lead') + ' before clicking.'
     });
   }
   if (punycodeLinks.length > 0) {
