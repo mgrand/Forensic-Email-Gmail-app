@@ -132,6 +132,8 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](emailData.links);
                 break;
               case 'urgency':
+                result = ctx[fnName](emailData.bodyForUrgency || emailData.body);
+                break;
               case 'credentials':
                 result = ctx[fnName](emailData.body);
                 break;

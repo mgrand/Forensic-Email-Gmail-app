@@ -1,0 +1,22 @@
+From: sender@example.com
+To: recipient@example.com
+Subject: Account Notice
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="----=_Part_001"
+
+------=_Part_001
+Content-Type: text/plain; charset=UTF-8
+
+Hello, here is your account update.
+[Banner: Immediate action required!]
+Everything looks good with your account.
+
+------=_Part_001
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Hello, here is your account update.</p>
+<img src="https://example.com/banner.png" alt="Immediate action required!">
+<p>Everything looks good with your account.</p>
+</body></html>
+------=_Part_001--

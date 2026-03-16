@@ -31,15 +31,17 @@ async function loadEmail(relativePath) {
   var raw    = fs.readFileSync(fullPath);
   var parsed = await simpleParser(raw);
 
-  var htmlBody = parsed.html || parsed.textAsHtml || '';
-  var body     = (parsed.text || '').substring(0, 8000);
+  var htmlBody       = parsed.html || parsed.textAsHtml || '';
+  var body           = (parsed.text || '').substring(0, 8000);
+  var bodyForUrgency = _plainBodyWithoutAltText(htmlBody).substring(0, 8000) || body;
 
   var emailData = {
-    subject:  parsed.subject  || '',
-    from:     parsed.from     ? parsed.from.text : '',
-    date:     parsed.date     ? parsed.date.toDateString() : '',
-    body:     body,
-    htmlBody: htmlBody,
+    subject:        parsed.subject  || '',
+    from:           parsed.from     ? parsed.from.text : '',
+    date:           parsed.date     ? parsed.date.toDateString() : '',
+    body:           body,
+    bodyForUrgency: bodyForUrgency,
+    htmlBody:       htmlBody,
     links:    _extractLinks(htmlBody),
     headers: {
       // Use headers.get() for raw string values — these headers are not
@@ -105,6 +107,20 @@ function _buildMsgMock(parsed, emailData, body, htmlBody) {
       });
     },
   };
+}
+
+/**
+ * Mirrors _plainBodyWithoutAltText() from Main.gs: strips <img> tags (and
+ * therefore their alt attributes) before extracting plain text from HTML.
+ * Used to populate emailData.bodyForUrgency consistently with production.
+ */
+function _plainBodyWithoutAltText(html) {
+  if (!html) return '';
+  return html
+    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**

@@ -35,13 +35,14 @@ function onGmailMessage(e) {
   var wasTruncated = fullBody.length > CONFIG.BODY_MAX_LENGTH;
 
   var emailData = {
-    subject:      msg.getSubject(),
-    from:         msg.getFrom(),
-    date:         msg.getDate().toDateString(),
-    body:         fullBody.substring(0, CONFIG.BODY_MAX_LENGTH),
-    htmlBody:     htmlBody,
-    links:        _extractLinks(htmlBody),
-    wasTruncated: wasTruncated,
+    subject:         msg.getSubject(),
+    from:            msg.getFrom(),
+    date:            msg.getDate().toDateString(),
+    body:            fullBody.substring(0, CONFIG.BODY_MAX_LENGTH),
+    bodyForUrgency:  _plainBodyWithoutAltText(htmlBody).substring(0, CONFIG.BODY_MAX_LENGTH),
+    htmlBody:        htmlBody,
+    links:           _extractLinks(htmlBody),
+    wasTruncated:    wasTruncated,
     headers: {
       authResults:    msg.getHeader('Authentication-Results') || '',
       arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
@@ -106,14 +107,16 @@ function onAnalyzeFullEmail(e) {
 
   var htmlBody = msg.getBody();
 
+  var fullBodyFull = msg.getPlainBody();
   var emailData = {
-    subject:      msg.getSubject(),
-    from:         msg.getFrom(),
-    date:         msg.getDate().toDateString(),
-    body:         msg.getPlainBody(),
-    htmlBody:     htmlBody,
-    links:        _extractLinks(htmlBody),
-    wasTruncated: false,
+    subject:         msg.getSubject(),
+    from:            msg.getFrom(),
+    date:            msg.getDate().toDateString(),
+    body:            fullBodyFull,
+    bodyForUrgency:  _plainBodyWithoutAltText(htmlBody),
+    htmlBody:        htmlBody,
+    links:           _extractLinks(htmlBody),
+    wasTruncated:    false,
     headers: {
       authResults:    msg.getHeader('Authentication-Results') || '',
       arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
@@ -185,6 +188,24 @@ function recordScanStatistics() {
 
   props.setProperty(PROP_STATISTICS, JSON.stringify(stats));
   return stats;
+}
+
+/**
+ * Extracts plain text from an HTML body with all <img> tags removed.
+ * Alt attribute values on images are therefore excluded from the result,
+ * preventing image alt text from triggering urgency-language indicators.
+ * All other HTML tags are stripped and whitespace is collapsed.
+ *
+ * @param {string} html
+ * @returns {string}
+ */
+function _plainBodyWithoutAltText(html) {
+  if (!html) return '';
+  return html
+    .replace(/<img\b[^>]*>/gi, '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**

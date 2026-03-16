@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/urgency-img-alt-text.eml",
+  "_description": "Urgency language appearing only in <img> alt text must not raise an indicator",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}
