@@ -22,7 +22,10 @@ function checkLinks(links) {
   var redirectTrackingLinks   = [];
 
   links.forEach(function(link) {
-    var url  = (link.href || '').trim();
+    // Strip trailing punctuation that can be inadvertently included in href
+    // values (e.g. "http://example.com,") — such characters are not valid
+    // URL endings and would otherwise corrupt domain extraction.
+    var url  = (link.href || '').trim().replace(/[,;.]+$/, '');
     var text = (link.text || '').trim();
     if (!url) return;
 
@@ -62,7 +65,11 @@ function checkLinks(links) {
       var textDomain = textDomainMatch[1].toLowerCase();
       var linkRoot   = linkDomain.split('.').slice(-2).join('.');
       var textRoot   = textDomain.split('.').slice(-2).join('.');
-      if (linkRoot !== textRoot) {
+      // Treat "www.example.com" and "example.com" as the same — a link whose
+      // visible text omits (or includes) the www prefix is not a mismatch.
+      var normLinkRoot = linkRoot.replace(/^www\./, '');
+      var normTextRoot = textRoot.replace(/^www\./, '');
+      if (normLinkRoot !== normTextRoot) {
         anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
       }
     }
