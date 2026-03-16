@@ -183,6 +183,31 @@ function buildResultCard(result) {
           indicatorsSection.addWidget(viewLinksButtonSet);
         }
       }
+
+      if (ind.module === 'Sender Spoofing' &&
+          (ind.category === 'Reply-To Mismatch' ||
+           ind.category === 'Reply-To Mismatch (trusted)') &&
+          ind.domainPair) {
+        var rtIsTrusted  = ind.category === 'Reply-To Mismatch (trusted)';
+        // domainPair is "fromDomain replyToDomain", e.g. "a.com b.com"
+        var domainParts  = ind.domainPair.split(' ');
+        var rtSwitch = CardService.newSwitch()
+          .setFieldName('trust_reply_to_' + ind.domainPair)
+          .setValue('true')
+          .setSelected(rtIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onReplyToTrustSwitchChanged')
+              .setParameters({ domainPair: ind.domainPair })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust email from ' + domainParts[0] +
+                     ' with a reply-to of ' + domainParts[1] + '.')
+            .setSwitchControl(rtSwitch)
+            .setWrapText(true)
+        );
+      }
     });
   }
 
@@ -781,6 +806,71 @@ function onEmbeddedSuffixTrustSwitchChanged(e) {
   result.summary = _buildSummary(result.riskRating, result.indicators, mods);
 
   // Persist updated result.
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Reply-To Mismatch trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Switch onChange handler for the "Trust email from <from> with a reply-to
+ * of <replyTo>" toggle on Reply-To Mismatch indicators.  Toggling ON stores
+ * a trustedReplyTo property keyed on the sender/reply-to domain pair (e.g.
+ * "trustedReplyTo.a.com b.com"); toggling OFF deletes it.  The result card
+ * is rebuilt immediately so severity and risk rating update without a page
+ * re-open.  Mirrors onTrustSwitchChanged and onEmbeddedSuffixTrustSwitchChanged.
+ */
+function onReplyToTrustSwitchChanged(e) {
+  var params     = (e.commonEventObject || {}).parameters || {};
+  var domainPair = params.domainPair || '';
+  var isTrusted  = ((e.formInput || {})['trust_reply_to_' + domainPair]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (domainPair) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedReplyTo.' + domainPair, timestamp);
+    } else {
+      props.deleteProperty('trustedReplyTo.' + domainPair);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  // Flip the severity and category of the single Reply-To Mismatch indicator.
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Reply-To Mismatch' ||
+        ind.category === 'Reply-To Mismatch (trusted)') {
+      ind.severity = isTrusted ? 'allowlisted' : 'medium';
+      ind.category = isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
   try {
     props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
   } catch (err) { /* non-fatal */ }

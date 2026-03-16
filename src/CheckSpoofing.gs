@@ -46,11 +46,19 @@ function checkSenderSpoofing(headers, from) {
     var replyToDomain = _extractDomain(replyToEmail);
     if (replyToDomain && fromDomain &&
         _registeredDomain(replyToDomain) !== _registeredDomain(fromDomain)) {
+      // Trust is keyed on the sender/reply-to domain pair so that the user can
+      // approve a specific routing relationship (e.g. "a.com → b.com") without
+      // silently trusting all future Reply-To mismatches from either domain.
+      var domainPair = fromDomain + ' ' + replyToDomain;
+      var isTrusted  = !!PropertiesService.getUserProperties()
+                          .getProperty('trustedReplyTo.' + domainPair);
       indicators.push({
-        module: 'Sender Spoofing', severity: 'medium',
-        category: 'Reply-To Mismatch',
+        module: 'Sender Spoofing',
+        severity:    isTrusted ? 'allowlisted' : 'medium',
+        category:    isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch',
         description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
-                     replyToDomain + ' instead — a different organization.'
+                     replyToDomain + ' instead — a different organization.',
+        domainPair: domainPair
       });
     }
   }
