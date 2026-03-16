@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/eBay User Information Request.eml",
+  "_description": "eBay user info request — 'law enforcement' in advisory context must not trigger Threats & Intimidation",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

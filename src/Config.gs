@@ -85,7 +85,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 379;
+var BUILD_NUMBER = 380;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -276,7 +276,13 @@ var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|
 // user, rather than coercing them to act.  Used by _isInformationalContext() to
 // suppress false positives in legitimate security-notification emails
 // (e.g. "We have detected suspicious activity" from a bank).
-var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy))\b/i;
+//
+// Also matches advisory framing where the recipient is empowered to report or
+// contact authorities — distinguishing "you may report the incident to your
+// local law enforcement" (legitimate guidance) from "we will report you to law
+// enforcement" (a threat).  The key signal is the second-person subject ("you")
+// paired with a permissive or advisory modal ("may", "can", "should", "could").
+var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify))\b/i;
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //
