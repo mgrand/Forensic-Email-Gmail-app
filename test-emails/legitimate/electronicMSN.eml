@@ -1,0 +1,567 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5786:b0:506:1e46:88e2 with SMTP id eh6csp1979221qtb;
+        Mon, 2 Mar 2026 11:36:40 -0800 (PST)
+X-Received: by 2002:a17:90b:2e90:b0:359:87ff:f34f with SMTP id 98e67ed59e1d1-35987fff424mr5565091a91.3.1772480200015;
+        Mon, 02 Mar 2026 11:36:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1772480200; cv=none;
+        d=google.com; s=arc-20240605;
+        b=ckVR+t/lg6CVO7mH8ERnQk+09Z5nDbPTxbGaJ4r/icTfEJUsmYW8RQRHtq8PFlRWuR
+         vHey6Trwrxd0pq7JDOIzOfQMlGydpC2H3AWh+kLJaB9ZX9t13k0TRnbQXpfsXKyVOOFJ
+         2JUQtTVc0b9/z0vWNB9sT1eNWtG5U+8aIEPGOqBKvmjdZHXUKgJvRUUuUhd1w+poc25J
+         bGpcxlJGcdKoEQye6x4IAPgg8HouQaxB44A4Kh63oXpLeYE/VL7tyh1QrPOdBgFQrrY6
+         q26zk+AnliC0tyf7Tv05IFdGqHNskH8msyDc9gTG+vqD7cRIhmobP3Crb0k7elRWs8Bi
+         g5oA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:user_id:emailmessageid:open_flag:mime-version:errors-to
+         :subject:message-id:to:reply-to:from:date:dkim-signature
+         :dkim-signature;
+        bh=i50UIb1Q6wwG4FIjOIpU/J48P3qbBpsVi/pgB0KL52M=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=fondPZZqxDch3hAM5KQxe9vv3cmsVQr+8oNLO98PqNgO1DDFn1a0wt3z9ez2cWKu8Y
+         moKS/k2+E+LStsmPR6FGRf+aPNj2MLGrQc7/WYzfYgpvNONIwc7Fr0WYu8gDoEMDJSc+
+         5XN++fYuwbUJkgSPS+humQMijc6YfV025T7wzCyYqXlZcOrIlTbsFrz6+BIClrS4ItuX
+         CXsNg1nnBs9FMKnZ3E8Bb1/8Lap4poVhP6o1F0vDi2C3OZqE+GEqnl6LEe62XTfuo+vS
+         T/xniVAWbWI2vlGjFmUCYY1dqVgRdup914A2NXr3hsEoR4U6LVcITRNUK4q23N3KOlw6
+         Wg8Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@subscriptions.medicare.gov header.s=3uns3fuqidtteyaw5mzamwxantw22wq2 header.b=ibIRBB9q;
+       dkim=pass header.i=@messagingfabric.com header.s=sdwquzu2a4io5lomurvncbcrpryr42dn header.b=HkmzIrjH;
+       spf=pass (google.com: domain of 0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov designates 66.179.16.12 as permitted sender) smtp.mailfrom=0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov;
+       dmarc=pass (p=REJECT sp=NONE dis=NONE) header.from=medicare.gov
+Return-Path: <0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov>
+Received: from mailer016012.govd1.service.govdelivery.com (mailer016012.govd1.service.govdelivery.com. [66.179.16.12])
+        by mx.google.com with ESMTPS id 98e67ed59e1d1-3597cb0276bsi14030437a91.11.2026.03.02.11.36.39
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 02 Mar 2026 11:36:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of 0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov designates 66.179.16.12 as permitted sender) client-ip=66.179.16.12;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@subscriptions.medicare.gov header.s=3uns3fuqidtteyaw5mzamwxantw22wq2 header.b=ibIRBB9q;
+       dkim=pass header.i=@messagingfabric.com header.s=sdwquzu2a4io5lomurvncbcrpryr42dn header.b=HkmzIrjH;
+       spf=pass (google.com: domain of 0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov designates 66.179.16.12 as permitted sender) smtp.mailfrom=0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.subscriptions.medicare.gov;
+       dmarc=pass (p=REJECT sp=NONE dis=NONE) header.from=medicare.gov
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=3uns3fuqidtteyaw5mzamwxantw22wq2; d=subscriptions.medicare.gov;
+	t=1772480199;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=qjM8brDz1KhGKYGSQ0yp5+8rHr4btdueetUj9+QfSJ4=;
+	b=ibIRBB9q+Yw9mcN9+aSOD92WYESn0qkLNuciIlyW9OZUt5OZPmuwdORapYonaxq7
+	9EvrmEv41vJaNPY3gDZb0mep721Soww2ntDX4KAA3IqKD/0KDRcozNcbQxijZZB/IYE
+	Ex8cXZqME2zYxR4WXADrSRuP0No0JQjRcvsnX5O2zS9O4leMYAcXjlVsXEue7DiAIJH
+	22ie8pVf3gdBL+uYfl99zAf1J9hJG920CDMAVRr21M7hAJwHG68XZedBlvKefVFH8Uc
+	TUKRRHK8+2Le7tcuqGgOkuYZ9a1JAcpvGWByQyNefdw+lCZuRy+GDvF6kfQa8RUuUdX
+	JQ4OqmqN3Q==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=sdwquzu2a4io5lomurvncbcrpryr42dn; d=messagingfabric.com;
+	t=1772480199;
+	h=Date:From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=qjM8brDz1KhGKYGSQ0yp5+8rHr4btdueetUj9+QfSJ4=;
+	b=HkmzIrjHwJt0luHcSsJ9bj8aScia8f84zhlYMk8qVkq4fo3VMgbkGOfNeeW/MgoZ
+	KHRhSsXNf00Q/J/K5abKq0zlXenmudrOKqIhkG+YtUQFGG1D2plwXf0m5c3c68+Ca+O
+	cFk6WpMguO4J2fqHmjzYGyA98Bp8PZSld2TEz9D0=
+Date: Mon, 2 Mar 2026 19:36:39 +0000
+From: Medicare <MedicareAccount@subscriptions.medicare.gov>
+Reply-To: MedicareAccount@subscriptions.medicare.gov
+To: mgrand@markgrand.com
+Message-ID: <0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000@us-west-2.messagingfabric.com>
+Subject: You have a new electronic MSN in your account
+Errors-To: MedicareAccount@subscriptions.medicare.gov
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_1265086_1477518565.1772480197031"
+X-SMHeaderMap: mid="X-MailingID"
+X-MailingID: 1::1783520414::1001::PRD-ODM-1783520414::2034849524::4
+X-Destination-ID: mgrand@markgrand.com
+X-SMFBL: bWdyYW5kQG1hcmtncmFuZC5jb20=
+X-TMS-Recipient: 1.xlBgn0zQPEynMiSh/hp/rQcT0PnvIz7Ej9TGsg9GaLtd+iJ8Pgb6qnRmyxL+os5x
+X-TMS-Receiver: TMSExt
+X-TMS-Sender: TMSSmtpSender0.0.1-SNAPSHOT
+X-Mailer: GovDelivery TMS
+open_flag: true
+emailMessageID: 1783520414::2034849524::ODM
+user_id: 27
+Feedback-ID: ::1.us-west-2.p6s0dOSD/Bh2d1AskdlzeN80W4aso1ZElT3TVYD5Rrc=:AmazonSES
+X-SES-Outgoing: 2026.03.02-66.179.16.12
+
+------=_Part_1265086_1477518565.1772480197031
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+You have a new electronic Medicare Summary Notice (electronic MSN) in your =
+Medicare account.=20
+
+Medicare dot gov [ https://www.medicare.gov/account/login?client_id=3Dmax&r=
+edirect_uri=3Dhttps%3A%2F%2Fwww.medicare.gov%2Fmy&relay=3D%2FeMSN&lang=3Den=
+-us&utm_campaign=3Dtrns_emsn_mmd&utm_content=3Denglish&utm_medium=3Demail&u=
+tm_source=3Dgovdelivery ] =20
+=20
+=20
+
+The Medicare Summary Notice (MSN) is the official summary of your Medicare =
+claims. A new electronic Medicare Summary Notice (electronic MSN) is now av=
+ailable in your Medicare account.
+
+Use your electronic MSN to:
+
+
+  * Track your claims and costs=20
+  * Check your remaining deductible amount=20
+  * Look for any errors in billing and services=20
+  * Fight fraud by making sure you're billed only for the items and service=
+s you've gotten=20
+
+Login to your *Medicare.gov* [ https://www.medicare.gov/account/login?clien=
+t_id=3Dmax&redirect_uri=3Dhttps%3A%2F%2Fwww.medicare.gov%2Fmy&relay=3D%2FeM=
+SN&lang=3Den-us&utm_campaign=3Dtrns_emsn_mmd&utm_content=3Denglish&utm_medi=
+um=3Demail&utm_source=3Dgovdelivery ] account to check your electronic MSN.
+
+*Check My Electronic MSN* [ https://www.medicare.gov/account/login?client_i=
+d=3Dmax&redirect_uri=3Dhttps%3A%2F%2Fwww.medicare.gov%2Fmy&relay=3D%2FeMSN&=
+lang=3Den-us&utm_campaign=3Dtrns_emsn_mmd&utm_content=3Denglish&utm_medium=
+=3Demail&utm_source=3Dgovdelivery ]
+
+Sincerely,
+
+"The Medicare Team"
+
+*Note:* If you received this email in error, please call *1-800-MEDICARE.*
+
+________________________________________________________________________
+
+=20
+
+El Resumen de Medicare (MSN) es el resumen oficial de sus reclamos de Medic=
+are. Un nuevo Resumen electr=C3=B3nico de Medicare (MSN electr=C3=B3nico) e=
+st=C3=A1 disponible ahora en su cuenta de Medicare.
+
+Revise su MSN electr=C3=B3nico para:
+
+
+  * Hacer un seguimiento de sus reclamos y costos=20
+  * Verificar la cantidad restante de su deducible=20
+  * Buscar cualquier error en la facturaci=C3=B3n y los servicios=20
+  * Ayudar a prevenir el fraude asegur=C3=A1ndose de que solo le facturen p=
+or los servicios que recibi=C3=B3=20
+
+Inicie sesi=C3=B3n en su cuenta de *es.Medicare.gov* [ https://www.medicare=
+.gov/account/login?client_id=3Dmax&redirect_uri=3Dhttps%3A%2F%2Fes.medicare=
+.gov%2Fmy&relay=3D%2FeMSN%3Futm_campaign%3Dtrns_emsn_mmd%26utm_content%3Dsp=
+anish%26utm_medium%3Demail%26utm_source%3Dgovdelivery&lang=3Des-mx ] para r=
+evisar su MSN electr=C3=B3nico.
+
+*Revisar Mi MSN Electr=C3=B3nico* [ https://www.medicare.gov/account/login?=
+client_id=3Dmax&redirect_uri=3Dhttps%3A%2F%2Fes.medicare.gov%2Fmy&relay=3D%=
+2FeMSN%3Futm_campaign%3Dtrns_emsn_mmd%26utm_content%3Dspanish%26utm_medium%=
+3Demail%26utm_source%3Dgovdelivery&lang=3Des-mx ]
+
+Atentamente,
+
+"El Equipo de Medicare"
+
+*Nota:*=E2=80=AFSi recibi=C3=B3 este correo electr=C3=B3nico por error, lla=
+me al=E2=80=AF*1-800-MEDICARE.*
+
+ =C2=A0=20
+u s department of health and human services=20
+
+"This message is paid for by the U.S. Department of Health and Human Servic=
+es. It was created and distributed by the Centers for Medicare & Medicaid S=
+ervices. You're receiving this message because you signed up for email upda=
+tes from the Medicare Team."
+
+=20
+=20
+
+This e-mail was sent by the Centers for Medicare & Medicaid Services (CMS).=
+ At any time, you can switch back and get quarterly paper Medicare Summary =
+Notices (MSNs) in the mail. To unsubscribe from electronic MSNs, update you=
+r preference by signing in to www.Medicare.gov [ https://www.medicare.gov/ =
+] and clicking on =E2=80=9CLogin/Create Account,=E2=80=9D or by calling 1-8=
+00-MEDICARE (1-800-633-4227).
+
+Este correo electr=C3=B3nico fue enviado por los Centros de Servicios de Me=
+dicare y Medicaid (CMS). En cualquier momento, puede cambiar y recibir los =
+Res=C3=BAmenes de Medicare (MSN) trimestrales impresos por correo. Para no =
+recibir m=C3=A1s los MSN electr=C3=B3nicos, actualice su preferencia visita=
+ndo www.es.Medicare.gov [ https://es.medicare.gov/ ] y haciendo clic en =E2=
+=80=9CIniciar sesi=C3=B3n/Crear cuenta=E2=80=9D o llamando al 1-800-MEDICAR=
+E (1-800-633-4227).
+------=_Part_1265086_1477518565.1772480197031
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Disposition: inline
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xml:lang=3D"en" lang=3D"en"><h=
+ead>
+<title>You have a new electronic MSN in your account</title>
+<meta content=3D"text/html; charset=3DUTF-8">
+<meta name=3D"viewport" content=3D"initial-scale=3D1.0">
+<meta name=3D"format-detection" content=3D"telephone=3Dno">
+<style type=3D"text/css">
+/*start reset css*/
+div { line-height: 1; }
+body, table, td, p, a, li, blockquote { -webkit-text-size-adjust: 100%; -ms=
+-text-size-adjust: 100%; }
+body { -webkit-text-size-adjust: none; -ms-text-size-adjust: none; }
+table { border-spacing: 0; }
+table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+img { -ms-interpolation-mode: bicubic; }
+body { margin: 0; padding: 0; }
+img { border: none !important; height: auto; line-height: 1; outline: none;=
+ text-decoration: none; }
+table td { border-collapse: collapse !important; }
+.preheader { display: none !important; visibility: hidden; opacity: 0; colo=
+r: transparent; height: 0; width: 0; }
+/*end reset css*/
+a[x-apple-data-detectors] {
+color: inherit !important;
+text-decoration: none !important;
+font-size: inherit !important;
+font-family: inherit !important;
+font-weight: inherit !important;
+line-height: inherit !important;
+}
+
+/* Sets the line height in everything but Outlook */
+table#yahoo body, table#yahoo p, table#yahoo .gd_p, table#yahoo p span, tab=
+le#yahoo li, table#yahoo li span { line-height: 1.4; }
+
+
+/* outlook.com line-height control */
+.ExternalClass p,=20
+.ExternalClass span,
+.ExternalClass font,
+.ExternalClass td
+{line-height: 100%}
+
+table#yahoo .govd_template_image { max-width: 100% !important; max-width:10=
+0%; }
+table#yahoo .govd_template_image, table#yahoo .govd_template_image img { he=
+ight:auto !important; height:auto; }
+
+/* Fixed Outlookdotcom and Outlook360 not supporting Hspace - HT 2-12-2020 =
+*/
+table#yahoo .gd_combo_table img {margin-left:7px; margin-right:7px;}
+table#yahoo .gd_combo_table td.gd_combo_image_cell img, table#yahoo .gd_com=
+bo_table div.govd_image_display img {margin-left:0px; margin-right:0px;}
+
+@media only screen and (max-device-width: 480px) {
+table#yahoo, table#yahoo table { position: relative; }
+table#yahoo .govd_header { max-width: 100% !important; }
+table#yahoo .govd_hr img, table#yahoo .govd_hr_inner img { display:none !im=
+portant; }
+table#yahoo img { max-width: 100% !important; }
+table#yahoo .govd_template_image { height: auto !important; max-width: 100%=
+ !important; margin:0 !important; }
+table#yahoo table.gd_combo_table .govd_template_image { margin:0 auto 10px =
+auto !important; display:block !important; float:none !important; text-alig=
+n:center; }
+table#yahoo table.gd_combo_table td.gd_combo_image_cell .govd_template_imag=
+e { margin:0 !important; text-align:left; }
+table#yahoo #main-header .govd_template_image { max-width: 100% !important;=
+ }
+table#yahoo .govd_content_container .govd_image_display { margin-left:0 !im=
+portant; }
+table#yahoo .container-fill, table.gd_tbl_wrap, table.gd_tbl_wrap table { m=
+ax-width: 480px !important; }
+.main-table, .mobile-footer, .mobile-tagline, table.gd_tbl_wrap, table.gd_t=
+bl_wrap table { width:100% !important; min-width:100% !important; max-width=
+:480px !important; }
+table#yahoo .tablecell, .tablecell { width:100% !important; display: block =
+!important; max-width:100% !important; min-width: 100% !important; }
+table#yahoo p, table#yahoo p span, table#yahoo .gd_p, table#yahoo li { font=
+-size:13pt !important; }
+table#yahoo #view-in-browser p, table#yahoo #view-in-browser p span, table#=
+yahoo #view-in-browser .gd_p, table#yahoo #view-in-browser li { font-size:8=
+pt !important; }
+table#yahoo h1 { font-size:18pt !important; }
+table#yahoo h2 { font-size:16pt !important; }
+table#yahoo h3 { font-size:14pt !important; }
+table#yahoo #main-body .govd_hr {background:transparent none !important;}
+.mobile-hide {display:none !important;}
+.mobile-padding {padding:0 !important;}
+.mobile-columns {padding:10px 20px !important;}
+}
+</style>
+</head>
+<body style=3D"line-height: 1.4;margin:0;padding:0;width: 100% !important;"=
+>
+<table bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"width: 100%;">
+<tbody>
+<tr bgcolor=3D"#ffffff">
+<td align=3D"center" style=3D"background-color: #ffffff; padding: 0px; font=
+-size:1px; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; colo=
+r:#ffffff" valign=3D"top">You have a new electronic Medicare Summary Notice=
+ (electronic MSN) in your Medicare account.</td>
+</tr>
+</tbody>
+</table>
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" class=3D"gd_tbl_wrap"><tbody><tr><td style=3D"background-color=
+: #F7F7F7; margin: 0; padding: 0; width: 100% !important" bgcolor=3D"#F7F7F=
+7"><table class=3D"main-table" width=3D"100%" align=3D"center" cellpadding=
+=3D"0" cellspacing=3D"0" id=3D"yahoo" style=3D"border-collapse: collapse;">
+<tbody><tr>
+<td width=3D"100%" style=3D"padding: 20px 0;" class=3D"mobile-padding">
+<!--[if mso]>
+<table class=3D"main-table" width=3D"600" align=3D"center" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"width:600px;">
+<tr>
+<td>
+<![endif]-->
+<div style=3D"max-width: 600px; width: 100%; margin: 0 auto;">
+<table width=3D"100%" align=3D"center" style=3D"border-collapse: collapse;"=
+ cellpadding=3D"0" cellspacing=3D"0">
+<tbody>
+<tr>
+<td width=3D"100%" align=3D"center" style=3D"background-color: #146A5D; pad=
+ding: 5px 0px 0px;" bgcolor=3D"#146A5D">
+<table width=3D"100%" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" =
+bgcolor=3D"#FFFFFF" style=3D"background-color: #FFFFFF; border-collapse: co=
+llapse;">
+<tbody>
+<tr>
+<td width=3D"100%" align=3D"center" style=3D"background-color: #1e3c70; pad=
+ding: 0 0 10px 0px;" bgcolor=3D"#1e3c70">
+<table width=3D"100%" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" =
+bgcolor=3D"#FFFFFF" style=3D"background-color: #FFFFFF; border-collapse: co=
+llapse;">
+<tbody>
+<tr>
+<td width=3D"100%" align=3D"center" style=3D"background-color: #FFFFFF; pad=
+ding: 20px 20px 15px;" bgcolor=3D"#FFFFFF">
+<a href=3D"https://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medicare.gov=
+%2Faccount%2Flogin%3Fclient_id=3Dmax%26redirect_uri=3Dhttps%253A%252F%252Fw=
+ww.medicare.gov%252Fmy%26relay=3D%252FeMSN%26lang=3Den-us%26utm_campaign=3D=
+trns_emsn_mmd%26utm_content=3Denglish%26utm_medium=3Demail%26utm_source=3Dg=
+ovdelivery/1/0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000/x=
+Wi_svF82jRxwpvQ_QsDtyxmfFBkwCvifDwbYSzRRI4=3D446"><img class=3D"govd_templa=
+te_image" src=3D"https://content.govdelivery.com/attachments/fancy_images/U=
+SCMSMYMEDICARE/2021/04/4343981/mgov-logo-png_original.png" style=3D"width: =
+250px; height: auto !important; max-height: auto !important; border: none;"=
+ alt=3D"Medicare dot gov" width=3D"250"></a>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"background-color: #FFFFFF; padding: 30px;" bgco=
+lor=3D"#FFFFFF">
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 15px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">The Medicare Summary Notice (M=
+SN) is the official summary of your Medicare claims. A new electronic Medic=
+are Summary Notice (electronic MSN) is now available in your Medicare accou=
+nt.</p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: #=
+4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-si=
+ze: 18px; text-align: left;" align=3D"left">Use your electronic MSN to:</p>
+<ul style=3D"margin-top:0; margin-bottom:0;">
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Track your claims and costs</l=
+i>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Check your remaining deductibl=
+e amount</li>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Look for any errors in billing=
+ and services</li>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Fight fraud by making sure you=
+'re billed only for the items and services you've gotten</li>
+</ul>
+<p style=3D"line-height: 1.4; margin-top: 20px; margin-bottom: 15px; color:=
+ #4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-=
+size: 18px; text-align: left;" align=3D"left">Login to your <a href=3D"http=
+s://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medicare.gov%2Faccount%2Flo=
+gin%3Fclient_id=3Dmax%26redirect_uri=3Dhttps%253A%252F%252Fwww.medicare.gov=
+%252Fmy%26relay=3D%252FeMSN%26lang=3Den-us%26utm_campaign=3Dtrns_emsn_mmd%2=
+6utm_content=3Denglish%26utm_medium=3Demail%26utm_source=3Dgovdelivery/2/01=
+01019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000/EvuiFUc7N7Thteij=
+w2LkR7K9gKxqRMDOopbaXB1g348=3D446" target=3D"_blank" rel=3D"noopener" style=
+=3D"color: #243c6c; text-decoration: underline;"><strong>Medicare.gov</stro=
+ng></a> account to check your electronic MSN.</p>
+<p style=3D"line-height: 1.1; font-weight: normal; margin-top: 35px; margin=
+-bottom: 35px; color: #000000; font-family:'Helvetica Neue', Helvetica, Ari=
+al, sans-serif; font-size: 17px; text-align: center;" align=3D"center"><a h=
+ref=3D"https://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medicare.gov%2Fa=
+ccount%2Flogin%3Fclient_id=3Dmax%26redirect_uri=3Dhttps%253A%252F%252Fwww.m=
+edicare.gov%252Fmy%26relay=3D%252FeMSN%26lang=3Den-us%26utm_campaign=3Dtrns=
+_emsn_mmd%26utm_content=3Denglish%26utm_medium=3Demail%26utm_source=3Dgovde=
+livery/3/0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000/LPiRy=
+asT9YfWZoDDVC8hoMz56FJhznVrbrM8iSqXpKM=3D446" target=3D"_blank" rel=3D"noop=
+ener" style=3D"color: #FFFFFF; text-decoration: none; -ms-word-break: break=
+-all; word-break: break-word; -webkit-hyphens: none; -moz-hyphens: none; hy=
+phens: none; background-color: #146A5D; border-radius: 4px; border-color: #=
+146a5d; border-style: solid; border-width: 10px 20px;"><strong>Check My Ele=
+ctronic MSN</strong></a></p>
+<p style=3D"line-height: 1.4; margin-top: 20px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Sincerely,</p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 15px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left"><em>The Medicare Team</em></p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: #=
+4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-si=
+ze: 18px; text-align: left;" align=3D"left"><strong>Note:</strong> If you r=
+eceived this email in error, please call <strong>1-800-MEDICARE.</strong></=
+p>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tr><td width=3D"=
+100%" style=3D"padding: 20px 0 25px 0;"><hr></td></tr></table>
+
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 15px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">El Resumen de Medicare (MSN) e=
+s el resumen oficial de sus reclamos de Medicare. Un nuevo Resumen electr&o=
+acute;nico de Medicare (MSN electr&oacute;nico) est&aacute; disponible ahor=
+a en su cuenta de Medicare.</p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: #=
+4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-si=
+ze: 18px; text-align: left;" align=3D"left">Revise su MSN electr&oacute;nic=
+o para:</p>
+<ul style=3D"margin-top:0; margin-bottom:0;">
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Hacer un seguimiento de sus re=
+clamos y costos</li>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Verificar la cantidad restante=
+ de su deducible</li>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Buscar cualquier error en la f=
+acturaci&oacute;n y los servicios</li>
+<li style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Ayudar a prevenir el fraude as=
+egur&aacute;ndose de que solo le facturen por los servicios que recibi&oacu=
+te;</li>
+</ul>
+<p style=3D"line-height: 1.4; margin-top: 20px; margin-bottom: 15px; color:=
+ #4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-=
+size: 18px; text-align: left;" align=3D"left">Inicie sesi&oacute;n en su cu=
+enta de <a href=3D"https://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medi=
+care.gov%2Faccount%2Flogin%3Fclient_id=3Dmax%26redirect_uri=3Dhttps%253A%25=
+2F%252Fes.medicare.gov%252Fmy%26relay=3D%252FeMSN%253Futm_campaign%253Dtrns=
+_emsn_mmd%2526utm_content%253Dspanish%2526utm_medium%253Demail%2526utm_sour=
+ce%253Dgovdelivery%26lang=3Des-mx/1/0101019cb00d7afa-cb41fa3f-5fb9-45df-b27=
+2-f10059a5aea7-000000/h24IWHtMVYt36NLHz6Um6txHk6llAJL5QlJZCIUWe7Q=3D446" ta=
+rget=3D"_blank" rel=3D"noopener" style=3D"color: #243c6c; text-decoration: =
+underline;"><strong>es.Medicare.gov</strong></a> para revisar su MSN electr=
+&oacute;nico.</p>
+<p style=3D"line-height: 1.1; font-weight: normal; margin-top: 35px; margin=
+-bottom: 35px; color: #000000; font-family:'Helvetica Neue', Helvetica, Ari=
+al, sans-serif; font-size: 17px; text-align: center;" align=3D"center"><a h=
+ref=3D"https://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medicare.gov%2Fa=
+ccount%2Flogin%3Fclient_id=3Dmax%26redirect_uri=3Dhttps%253A%252F%252Fes.me=
+dicare.gov%252Fmy%26relay=3D%252FeMSN%253Futm_campaign%253Dtrns_emsn_mmd%25=
+26utm_content%253Dspanish%2526utm_medium%253Demail%2526utm_source%253Dgovde=
+livery%26lang=3Des-mx/2/0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5ae=
+a7-000000/20r2p2DuhFudHX9vhX1tgmZec8_fXP1TXDIgt3oApFY=3D446" target=3D"_bla=
+nk" rel=3D"noopener" style=3D"color: #FFFFFF; text-decoration: none; -ms-wo=
+rd-break: break-all; word-break: break-word; -webkit-hyphens: none; -moz-hy=
+phens: none; hyphens: none; background-color: #146A5D; border-radius: 4px; =
+border-color: #146a5d; border-style: solid; border-width: 10px 20px;"><stro=
+ng>Revisar Mi MSN Electr&oacute;nico</strong></a></p>
+<p style=3D"line-height: 1.4; margin-top: 20px; margin-bottom: 8px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left">Atentamente,</p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 15px; color: =
+#4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-s=
+ize: 18px; text-align: left;" align=3D"left"><em>El Equipo de Medicare</em>=
+</p>
+<p style=3D"line-height: 1.4; margin-top: 0px; margin-bottom: 8px; color: #=
+4a4a4a; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; font-si=
+ze: 18px; text-align: left;" align=3D"left"><strong>Nota:</strong>=E2=80=AF=
+Si recibi&oacute; este correo electr&oacute;nico por error, llame al=E2=80=
+=AF<strong>1-800-MEDICARE.</strong></p>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"background-color: #1E3C70; padding: 5px 30px;" =
+bgcolor=3D"#1E3C70">&nbsp;</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"background-color: #12284D; padding: 20px 30px;"=
+ bgcolor=3D"#12284D">
+<table class=3D"gd_combo_table" width=3D"100%" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0" style=3D"border-collapse: collapse;">
+<tbody><tr>
+<td>
+<img class=3D"govd_template_image" src=3D"https://content.govdelivery.com/a=
+ttachments/fancy_images/USCMSMYMEDICARE/2017/09/1563022/footer-seal_origina=
+l.png" style=3D"width: 115px; height: auto !important; float: left; max-hei=
+ght: auto !important; margin-left: 10px; margin-right: 10px; border: none;"=
+ alt=3D"u s department of health and human services" width=3D"115" height=
+=3D"84" align=3D"left" hspace=3D"7">
+<p style=3D"text-align: left; line-height: 1.4; margin-top: 0; margin-botto=
+m: 0; color: #FFFFFF; font-family:'Helvetica Neue', Helvetica, Arial, sans-=
+serif; font-size: 12px;" align=3D"left"><em>This message is paid for by the=
+ U.S. Department of Health and Human Services. It was created and distribut=
+ed by the Centers for Medicare &amp; Medicaid Services. You're receiving th=
+is message because you signed up for email updates from the Medicare Team.<=
+/em></p>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td width=3D"100%" style=3D"padding: 20px 15px 30px 15px;">
+<p style=3D"text-align: left; line-height: 1.4; margin-top: 0; margin-botto=
+m: 10px; color: #333333; font-family:'Helvetica Neue', Helvetica, Arial, sa=
+ns-serif; font-size: 12px;" align=3D"left">This e-mail was sent by the Cent=
+ers for Medicare &amp; Medicaid Services (CMS). At any time, you can switch=
+ back and get quarterly paper Medicare Summary Notices (MSNs) in the mail. =
+To unsubscribe from electronic MSNs, update your preference by signing in t=
+o <a href=3D"https://links-2.govdelivery.com/CL0/https:%2F%2Fwww.medicare.g=
+ov%2F/1/0101019cb00d7afa-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000/f1lAfs=
+dfMMRSkLcOM71MkVzxKJ_xqGuMEWrAuej_55M=3D446" target=3D"_blank" rel=3D"noope=
+ner" style=3D"color: #243c6c; text-decoration: underline;">www.Medicare.gov=
+</a> and clicking on =E2=80=9CLogin/Create Account,=E2=80=9D or by calling =
+1-800-MEDICARE (1-800-633-4227).</p>
+<p style=3D"text-align: left; line-height: 1.4; margin-top: 0; margin-botto=
+m: 10px; color: #333333; font-family:'Helvetica Neue', Helvetica, Arial, sa=
+ns-serif; font-size: 12px;" align=3D"left">Este correo electr&oacute;nico f=
+ue enviado por los Centros de Servicios de Medicare y Medicaid (CMS). En cu=
+alquier momento, puede cambiar y recibir los Res&uacute;menes de Medicare (=
+MSN) trimestrales impresos por correo. Para no recibir m&aacute;s los MSN e=
+lectr&oacute;nicos, actualice su preferencia visitando <a href=3D"https://l=
+inks-2.govdelivery.com/CL0/https:%2F%2Fes.medicare.gov%2F/1/0101019cb00d7af=
+a-cb41fa3f-5fb9-45df-b272-f10059a5aea7-000000/PuyYZe7nKhngn3gYt5eNpdV9mGRlH=
+uQSuvUJLTxt0BI=3D446" target=3D"_blank" rel=3D"noopener" style=3D"color: #2=
+43c6c; text-decoration: underline;">www.es.Medicare.gov</a> y haciendo clic=
+ en =E2=80=9CIniciar sesi&oacute;n/Crear cuenta=E2=80=9D o llamando al 1-80=
+0-MEDICARE (1-800-633-4227).</p>
+</td>
+</tr>
+</tbody></table>
+</div>
+<!--[if mso]>
+</td>
+</tr>
+</table>
+<![endif]-->
+</td>
+</tr>
+</tbody></table></td></tr></tbody></table>
+<img alt=3D"" src=3D"https://links-2.govdelivery.com/CI0/0101019cb00d7afa-c=
+b41fa3f-5fb9-45df-b272-f10059a5aea7-000000/SWCGKxZcBuA2VmBuY-hDjr1svm6gAfsj=
+M3n_QKTfEFg=3D446" style=3D"display: none; width: 1px; height: 1px;">
+</body></html>
+------=_Part_1265086_1477518565.1772480197031--

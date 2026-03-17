@@ -1,0 +1,31 @@
+{
+  "email": "legitimate/electronicMSN.eml",
+  "_description": "Medicare eMSN notification routed through govdelivery.com — anchor text shows full subdomains (www.medicare.gov, www.es.medicare.gov) not truncated labels",
+  "modules": {
+    "auth": {},
+    "spoofing": { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Anchor Text Mismatch",
+          "description": "/^4 links display/"
+        },
+        {
+          "severity": "high",
+          "category": "Anchor Text Mismatch",
+          "description": "/www\\.medicare\\.gov <b>/i"
+        }
+      ]
+    },
+    "urgency": { "noIndicators": true },
+    "credentials": { "noIndicators": true },
+    "attachments": { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Hidden Text" }
+      ]
+    }
+  }
+}
