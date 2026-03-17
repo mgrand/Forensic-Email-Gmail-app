@@ -74,7 +74,20 @@ function checkLinks(links) {
       var normLinkRoot = linkRoot.replace(/^www\./, '');
       var normTextRoot = textRoot.replace(/^www\./, '');
       if (normLinkRoot !== normTextRoot) {
-        anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
+        // Suppress false positives from redirect tracking URLs where the anchor
+        // text names the final destination, not the tracker.  For example,
+        // google.com/url?q=https://pizzaathens.com displayed as "pizzaathens.com"
+        // is accurate — the mismatch is intentional and already flagged by step 7.
+        var afterHostForAnchor = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
+        var embeddedForAnchor  = afterHostForAnchor.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
+        var isRedirectToTextDomain = false;
+        if (embeddedForAnchor) {
+          var embeddedRoot = embeddedForAnchor[1].toLowerCase().split('.').slice(-2).join('.').replace(/^www\./, '');
+          isRedirectToTextDomain = (embeddedRoot === normTextRoot);
+        }
+        if (!isRedirectToTextDomain) {
+          anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
+        }
       }
     }
 

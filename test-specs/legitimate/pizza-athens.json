@@ -1,0 +1,11 @@
+{
+  "email": "legitimate/pizza-athens.eml",
+  "_description": "Mensa digest with Google redirect tracking URL — should not trigger Anchor Text Mismatch",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "category": "Redirect Tracking URLs" }
+      ]
+    }
+  }
+}

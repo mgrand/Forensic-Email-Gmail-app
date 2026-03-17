@@ -1,6 +1,6 @@
 {
   "email": "legitimate/electronicMSN.eml",
-  "_description": "Medicare eMSN notification routed through govdelivery.com — anchor text shows full subdomains (www.medicare.gov, www.es.medicare.gov) not truncated labels",
+  "_description": "Medicare eMSN notification routed through govdelivery.com — redirect tracking URLs flagged, no Anchor Text Mismatch (anchor text accurately names the redirect destination)",
   "modules": {
     "auth": {},
     "spoofing": { "noIndicators": true },
@@ -8,14 +8,9 @@
     "links": {
       "indicators": [
         {
-          "severity": "high",
-          "category": "Anchor Text Mismatch",
-          "description": "/^4 links display/"
-        },
-        {
-          "severity": "high",
-          "category": "Anchor Text Mismatch",
-          "description": "/www\\.medicare\\.gov <b>/i"
+          "severity": "low",
+          "category": "Redirect Tracking URLs",
+          "description": "/medicare\\.gov routed thru/"
         }
       ]
     },

@@ -1,0 +1,721 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5e0f:b0:506:1e46:88e2 with SMTP id eq15csp1040308qtb;
+        Sun, 8 Mar 2026 21:11:30 -0700 (PDT)
+X-Received: by 2002:ac8:5d48:0:b0:506:2041:13d6 with SMTP id d75a77b69052e-508f49345dcmr128090551cf.50.1773029490008;
+        Sun, 08 Mar 2026 21:11:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773029490; cv=none;
+        d=google.com; s=arc-20240605;
+        b=E7pLui9WGO6iLdxegRu9fSK8cx8B0fCrUQIL7Ptq2NQ99hEY0haZpxmdHqW+7kjWH9
+         9xkNht13n8i7aWVCUkpDOtqk9jY3xJYbNert+DdfPZZ5Nc/mucx/fMfRLjffnmOTEs79
+         Rfqp7A828X6azbrPRM7SXSXAAf5TMmq/fp1zHQGD2zqBXmjitMHE7sV6d4m77sI0D07Y
+         Bem+00ifE0eeEiNKTrzcm6oQfoWj1BtaQXxgRi12Bd+eXkHYrwi+9sygYrqy09wr0Wrg
+         oIno4BnYy3iId6UUSVK8jLFTVI+0LCZlic8slKLuGrZpZUNPIFP9kn88Ba+aTl0zi5eo
+         a6dQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:precedence:list-unsubscribe:list-post
+         :list-id:to:reply-to:message-id:subject:date:from:dkim-signature
+         :dkim-signature;
+        bh=Nix5THIOIwlgaXsYRHpgv2KNcl/jgyLcLuc+lBYUUZA=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=TuduxyrY25c2/F8n4aYHGtMI0g+mMbCXG498muFMQ9t5eWUGyy4JZlT9Mig0F0Pqf/
+         nEtamb+S+39H48YRzWlspGtElxDkJDbWTuIQ535aBQ57BAHFDyda/Z0/FSpl1q34OfLm
+         IQsAIlXjjV8PNiq/lM29tA6rlcVCw7gZEwmgWHO65sfEZV7sN8f3qMJEzO6bjG3ikbvz
+         MB6gIA83kRfmtLtITWQv57MhJ/E71IaU4CI1HxLC3ckkqcB1RrNJa0GxzOdKk3z47yY4
+         Jlcp92aIxZ66JPxeVTRV/9Gj1Ny7IEPY8qZjqSWYZaeLI8FjeVTvYoVMDvNDzlV4cQvl
+         Kydg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@ConnectedCommunity.org header.s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5 header.b=ePqd0PyU;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=UF37hXLt;
+       spf=pass (google.com: domain of 0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org designates 54.240.14.221 as permitted sender) smtp.mailfrom=0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=connectedcommunity.org
+Return-Path: <0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org>
+Received: from a14-221.smtp-out.amazonses.com (a14-221.smtp-out.amazonses.com. [54.240.14.221])
+        by mx.google.com with ESMTPS id d75a77b69052e-508f66b4632si105614181cf.219.2026.03.08.21.11.29
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 08 Mar 2026 21:11:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org designates 54.240.14.221 as permitted sender) client-ip=54.240.14.221;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@ConnectedCommunity.org header.s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5 header.b=ePqd0PyU;
+       dkim=pass header.i=@amazonses.com header.s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw header.b=UF37hXLt;
+       spf=pass (google.com: domain of 0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org designates 54.240.14.221 as permitted sender) smtp.mailfrom=0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@mail.connectedcommunity.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=connectedcommunity.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5; d=ConnectedCommunity.org;
+	t=1773029489;
+	h=From:Date:Subject:Message-Id:Reply-To:To:List-ID:List-Post:List-Unsubscribe:MIME-Version:Content-Type;
+	bh=W3OABuXHSCLyzlDmO6JYnRJnrlzWq8qFIx00ZxhtYIc=;
+	b=ePqd0PyU2K/48lHa8XhG0YP4jYowqJJB/TytfZFvSKIFXqymXicAKaS68+JoJtRi
+	6C9uLIQRm8Tj1oNlXLRFdDfclqTQsSv9mcqLtSKJeKY4QLbX7rqPT0W7a3WLjE9moh0
+	iofAakaQ+fETdIjBsAdBxBvCbMuRl+S/uIUDVIpM=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6gbrjpgwjskckoa6a5zn6fwqkn67xbtw; d=amazonses.com; t=1773029489;
+	h=From:Date:Subject:Message-Id:Reply-To:To:List-ID:List-Post:List-Unsubscribe:MIME-Version:Content-Type:Feedback-ID;
+	bh=W3OABuXHSCLyzlDmO6JYnRJnrlzWq8qFIx00ZxhtYIc=;
+	b=UF37hXLtuH8QAseJ7lFnSXWLooO+StV40zKhM+mkC1VZqkAa1zgfhJXuj2awlUlB
+	ipAKjlgKptHcRau6yWNmArtD/D2J1ZpkpUpH6iMwyYppHInHWvifVx1CvuhRsEctNxy
+	t19UaAaQSvpbsZtUCzaCketMlGXln1BXdhbXclPM=
+From: American Mensa <DoNotReply@ConnectedCommunity.org>
+Date: Mon, 9 Mar 2026 04:11:29 +0000
+Subject: Mensa In Georgia Digest for Sunday March 8, 2026
+Message-ID: <0100019cd0cafb2d-ff7a2585-0c17-4295-9078-09d3a0427125-000000@email.amazonses.com>
+Reply-To: DoNotReply@ConnectedCommunity.org
+To: mgrand@markgrand.com
+List-ID: AMERICANMENSA-mensaingeorgia@ConnectedCommunity.org
+List-Post: <mailto:AMERICANMENSA-mensaingeorgia@ConnectedCommunity.org>
+List-Unsubscribe: =?utf-8?q?=3Cmailto=3AAMERICANMENSA=5Fmensaingeorgia=5Funsub=5Fac6ae114-6cf2-4c42?=
+ =?utf-8?q?-b2fa-7af0e8f317e2=40ConnectedCommunity=2Eorg=3E?=
+Precedence: List
+X-Auto-Response-Suppress: DR, RN, NRN, OOF, AutoReply
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=-8t49h/caR659LG8qFLdp5A=="
+Feedback-ID: ::1.us-east-1.z75T2yZh3ifc8ZNLWkBZyPTlwaSJkUhlzy8i/XAYy2A=:AmazonSES
+X-SES-Outgoing: 2026.03.09-54.240.14.221
+
+--=-8t49h/caR659LG8qFLdp5A==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Email digest for the Mensa In Georgia egroup.
+----------------------------------------------------------------------=
+--------------------------------------
+
+ 1. Book SIG
+
+ 2. TTnT 03/10/26 Athens Pizza
+
+----------------------------------------------------------------------=
+--------------------------------------
+
+1.From: Jeannette Fredrickson
+ Posted: Sunday March 8, 2026  12:19 PM
+ Subject: Book SIG
+ Message: March 14 =E2=80=93 7:00 pm =E2=80=93 Joy Glucksman, 2976 Syl=
+van Ramble Rd., Atlanta, GA 30345. (Northlake area near the intersecti=
+on of Briarcliff Rd. and Cravey Dr.) 770-491-6325, joy@joycefglucksman=
+.com <joy@joycefglucksman.com>. No smoking. Cat in residence.
+
+
+------------------------------
+Jan Fredrickson
+Woodstock, GA
+------------------------------
+
+
+2.From: Linda Schreiber
+ Posted: Sunday March 8, 2026  6:57 PM
+ Subject: TTnT 03/10/26 Athens Pizza
+ Message:=20
+
+Tuesday Tasters 'n' Talkers
+Tuesday, March 10=C2=B712:00 =E2=80=93 2:00pm
+
+
+
+ <https://maps.google.com/maps?hl=3Den&q=3DAthens%20Pizza%20%201341%20=
+Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&source=3Dcalendar>
+
+
+ <https://maps.google.com/maps?hl=3Den&q=3DAthens%20Pizza%20%201341%20=
+Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&source=3Dcalendar>
+
+Athens Pizza <https://maps.google.com/maps?hl=3Den&q=3DAthens%20Pizza%=
+20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&source=3Dcalen=
+dar> 1341 Clairmont Rd, <https://maps.google.com/maps?hl=3Den&q=3DAthe=
+ns%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&sou=
+rce=3Dcalendar> Decatur, GA 30033 <https://maps.google.com/maps?hl=3De=
+n&q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2=
+030033&source=3Dcalendar>
+
+
+
+
+
+notes
+
+
+
+https://www.pizzaathens.com/ <https://www.google.com/url?q=3Dhttps%3A%=
+2F%2Fwww.pizzaathens.com%2F&sa=3DD&source=3Dcalendar&ust=3D17734425000=
+00000&usg=3DAOvVaw0Z9_V7TLCsSWkvSOoQVR-K>
+
+
+Longtime, ultra-casual spot serving thick-crust pizza & Greek specialt=
+ies such as gyros & baklava. Tuesday lunch special: Chicken Tetrazini
+
+Look for the Mensa sign on the table (yellow sign with black M).
+RSVP to Lmschreiber@mindspring.com <lmschreiber@mindspring.com> or tex=
+t/call (404) 229-4775.
+
+next week: Hawaiian
+
+
+
+------------------------------
+Linda Schreiber
+Stone Mountain, Ga.
+------------------------------
+
+
+
+
+You are subscribed to "Mensa In Georgia" as mgrand@markgrand.com. To c=
+hange your subscriptions, go to http://connect.us.mensa.org/preference=
+s?section=3DSubscriptions.  To unsubscribe from this community discuss=
+ion, go to https://connect.us.mensa.org/HigherLogic/eGroups/Unsubscrib=
+e.aspx?UserKey=3Dac6ae114-6cf2-4c42-b2fa-7af0e8f317e2&sKey=3Db4b810eb3=
+8da4da591c9&GroupKey=3D9d86c855-4ca1-45e0-90fe-6ff7a2b1c061.
+--=-8t49h/caR659LG8qFLdp5A==
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http:/=
+/www.w3.org/TR/html4/loose.dtd">
+<html lang=3D"en">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-=
+8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+<title></title>
+</head>
+<body style=3D"background-color:#FFFFFF;color: #333333;;font-family:Ar=
+ial,Helvetica,sans-serif;padding:0;margin:0;font-size:110%" text=3D"#3=
+33333">
+<div style=3D"display:none;font-size:1px;color:#333333;line-height:1px=
+;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">2 new thread=
+s from 2 authors in the "Mensa In Georgia" community ... TTnT 03/10/26=
+ Athens Pizza ... Book SIG ... </div>
+<style type=3D"text/css">
+a { color: #1460AA; }
+a:link { text-decoration:underline; }
+a:visited { text-decoration:underline;}
+a:hover { color: #1460AA; text-decoration:underline; }
+a:focus { text-decoration:underline; border: 1px solid; }
+a:active { text-decoration:none; }
+.buttons a:link { text-decoration:none; }
+.buttons a:visited { text-decoration:none; }
+.buttons a:hover { text-decoration:underline; }
+.buttons a:active { text-decoration:underline; }
+.msglink a { color: #FFFFFF; }
+.remove-embedded-content { mso-hide: all; max-height:0; font-size:0; }
+.uconBody a { color:blue; }
+.uconBody a:link { text-decoration:underline; }
+.uconBody a:visited { text-decoration:underline; }
+.bquote { background: #fafafa; border-left: 5px solid #ebebeb; margin:=
+ 1.5em 10px 1.5em 20px; padding: 0.5em 10px; quotes: "\201C""\201D""\2=
+018""\2019"; }
+.bquote:before { color: #ccc; content: open-quote; font-size: 4em; lin=
+e-height:0.1em; vertical-align: -0.4em; margin-right: 5px; }
+.bquote p { display: inline; font-weight: normal; font-size: 11.5px; f=
+ont-weight: 300; line-height:1.25; }
+.bqFooter { text-align:right; font-size: 80%; margin-top: 5px; }
+.bqFooter:after { color: #ccc; content: close-quote; font-size: 5em; l=
+ine-height:0; vertical-align: -0.4em; margin-left: 5px; }
+@media (max-width: 480px) {.img-responsive { display:block; max-width:=
+100%; width:100% !important; height:auto !important; }}
+</style>
+<!--[if mso]>
+<style> body,table tr,table td,a, span,table.MsoNormalTable { font-fam=
+ily:Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->
+
+<table id=3D"HLMsgOuter" name=3D"HLMsgOuter" width=3D"100%" cellpaddin=
+g=3D"0" cellspacing=3D"0" border=3D"0">
+<tr>
+<td align=3D"center" >
+<table bgcolor=3D"#ffffff" border=3D"0">
+<tr>
+<td>
+<table width=3D"100%" cellpadding=3D"5" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"">
+<td align=3D"center">=20
+<a href=3D"https://connect.us.mensa.org" target=3D"_blank">
+<img alt=3D"American Mensa" border=3D"0" src=3D"https://s3.amazonaws.c=
+om/higherlogicdownload/AMERICANMENSA/UploadedImages/Qdk824eJTZ6wIXGTjT=
+sD_HL_small.png" />
+</a>
+</td>
+</tr>
+<tr>
+<td align=3D"center">
+<h1 style=3D"color: #0C2846;margin-bottom:5px; margin-top:5px; font-si=
+ze:1.5em">
+<a href=3D"https://connect.us.mensa.org/communities/community-home/dig=
+estviewer?CommunityKey=3D80dd8eaa-fd16-4105-a18b-39af05f23be0" target=3D=
+"_blank">Mensa In Georgia</a>
+</h1>
+</td>
+</tr>
+<tr>
+<td align=3D"center">
+<a href=3D"mailto:AMERICANMENSA-mensaingeorgia@ConnectedCommunity.org"=
+ target=3D"_blank" style=3D"color: #1460AA;display:inline-block;paddin=
+g-bottom:10px;padding-left:5px;padding-right:5px">Post New Message</a>
+</td>
+</tr>
+</table>
+
+<a name=3D"toca" id=3D"toca">&nbsp;</a>
+<table width=3D"100%" cellpadding=3D"5" border=3D"0">
+<tr bgcolor=3D"#0C2846">
+<td align=3D"center" style=3D"color: #FFFFFF;">
+<strong>Mar 8, 2026</strong>
+</td>
+</tr>
+</table>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"2" border=3D"0"=
+>
+<tr>
+<td colspan=3D"2" align=3D"left">
+<table width=3D"100%" border=3D"0">
+<tbody>
+<tr>
+<td align=3D"left" >
+<h3 style=3D"margin-top: 10px;margin-bottom: 5px;">Discussions</h3>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+
+<tr>
+<td>
+<table width=3D"100%" border=3D"0">
+<tr >
+<td align=3D"left" colspan=3D"2">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"right" style=3D"font-size:0.7em;">started 5 hours ago, <a=
+ href=3D"https://connect.us.mensa.org/profile?UserKey=3Dfd0a2bec-a73a-=
+461f-b891-7c5d9ecca9dc">Linda Schreiber</a> (0 replies)</td></tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<font color=3D"#0C2846"><strong><a href=3D"https://connect.us.mensa.or=
+g/discussion/ttnt-031026-athens-pizza#bm132b80ac-5482-4194-9231-c6e2bd=
+dbf01e" target=3D"_blank" style=3D"color: #1460AA;padding-left:0px;pad=
+ding-right:3px">TTnT 03/10/26 Athens Pizza</a></strong></font>
+ &nbsp;=20
+<a href=3D"https://connect.us.mensa.org/discussion/ttnt-031026-athens-=
+pizza#bm132b80ac-5482-4194-9231-c6e2bddbf01e" target=3D"_blank" border=
+=3D"0"><img src=3D"https://d2x5ku95bkycr3.cloudfront.net/App_Themes/Co=
+mmon/images/eGroups/externalLinkIcon_15.png" border=3D"0" alt=3D"exter=
+nal link to thread view" title=3D"external link to thread view" /></a>
+</td>
+</tr>
+
+<tr>
+<td align=3D"right" valign=3D"top" width=3D"2%" style=3D"color: #0C284=
+6;">1.&nbsp;</td>
+<td align=3D"left" valign=3D"top" width=3D"98%">
+<a href=3D"#m0" style=3D"color: #1460AA;padding-left:0px;padding-right=
+:3px">Tuesday Tasters &#39;n&#39; Talkers
+Tuesday, March 10&#183;12...</a>
+Linda Schreiber
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+<tr>
+<td bgcolor=3D"#F7F7F7">
+<table width=3D"100%" border=3D"0">
+<tr >
+<td align=3D"left" colspan=3D"2">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"right" style=3D"font-size:0.7em;">started 11 hours ago, <=
+a href=3D"https://connect.us.mensa.org/profile?UserKey=3D54255202-d203=
+-4482-be1d-916b13c7dfa4">Jeannette Fredrickson</a> (0 replies)</td></t=
+r>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<font color=3D"#0C2846"><strong><a href=3D"https://connect.us.mensa.or=
+g/discussion/book-sig-18#bm58b91a97-bcf1-46cd-880b-547ba87d4763" targe=
+t=3D"_blank" style=3D"color: #1460AA;padding-left:0px;padding-right:3p=
+x">Book SIG</a></strong></font>
+ &nbsp;=20
+<a href=3D"https://connect.us.mensa.org/discussion/book-sig-18#bm58b91=
+a97-bcf1-46cd-880b-547ba87d4763" target=3D"_blank" border=3D"0"><img s=
+rc=3D"https://d2x5ku95bkycr3.cloudfront.net/App_Themes/Common/images/e=
+Groups/externalLinkIcon_15.png" border=3D"0" alt=3D"external link to t=
+hread view" title=3D"external link to thread view" /></a>
+</td>
+</tr>
+
+<tr>
+<td align=3D"right" valign=3D"top" width=3D"2%" style=3D"color: #0C284=
+6;">2.&nbsp;</td>
+<td align=3D"left" valign=3D"top" width=3D"98%">
+<a href=3D"#m1" style=3D"color: #1460AA;padding-left:0px;padding-right=
+:3px">March 14 =E2=80=93 7:00 pm =E2=80=93 Joy Glucksman, 2976 Sylvan.=
+..</a>
+Jeannette Fredrickson
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+
+<br><br>
+<a name=3D"m0" id=3D"m0">&nbsp;</a>
+<table width=3D"100%" cellpadding=3D"6" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"#F7F7F7">
+<td align=3D"left" width=3D"25%" style=3D"border-top:1px solid #ccc;">
+<a style=3D"color: #333333;" href=3D"#toca">top</a>
+</td>
+<td align=3D"right" style=3D"border-top:1px solid #ccc;">
+&nbsp;<a style=3D"color: #333333;" href=3D"#m1">next</a>
+</td>
+</tr>
+</table>
+
+<table width=3D"100%" cellpadding=3D"4" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"#0C2846">
+<td align=3D"center" valign=3D"top" width=3D"5%"><font color=3D"#FFFFF=
+F">1.</font></td>
+<td align=3D"left" style=3D"text-align:left">
+<a href=3D"https://connect.us.mensa.org/discussion/ttnt-031026-athens-=
+pizza#bm132b80ac-5482-4194-9231-c6e2bddbf01e" target=3D"_blank" style=3D=
+"color: #FFFFFF;">TTnT 03/10/26 Athens Pizza</a>
+</td>
+</tr>
+<tr>
+<td align=3D"right" colspan=3D"2">
+<table cellpadding=3D"5" cellspacing=3D"5" width=3D"300" border=3D"0">
+<tr>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"mailto:AMERICANMENSA_mensaingeorgia_132b80ac-5482-4194-9231=
+-c6e2bddbf01e@ConnectedCommunity.org?subject=3DRe: TTnT 03/10/26 Athen=
+s Pizza" style=3D"background-color: #428bca;color: #ffffff;">Reply to =
+Group</a>
+</td>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"https://connect.us.mensa.org/communities/all-discussions/po=
+streply?MessageKey=3D132b80ac-5482-4194-9231-c6e2bddbf01e&amp;ListKey=3D=
+9d86c855-4ca1-45e0-90fe-6ff7a2b1c061&amp;SenderKey=3Dfd0a2bec-a73a-461=
+f-b891-7c5d9ecca9dc" style=3D"background-color: #428bca;color: #ffffff=
+;">Reply to Sender</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2">
+<table cellpadding=3D"0" cellspacing=3D"5" width=3D"100%" border=3D"0"=
+>
+<tr>
+<td align=3D"center" width=3D"85">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3Dfd0a2bec-a73=
+a-461f-b891-7c5d9ecca9dc"><img alt=3D"Linda Schreiber" title=3D"Linda =
+Schreiber" src=3D"https://higherlogicdownload.s3.amazonaws.com/AMERICA=
+NMENSA/Images/ProfileImageDefault/uOXHK0rKRLm9r60eEPRQ_geek no face (1=
+)_50.jpg" border=3D"0" width=3D"75" /></a></td>
+<td align=3D"left" valign=3D"middle">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"left" valign=3D"top">
+Mar 8, 2026 5:57 PM
+</td></tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3Dfd0a2bec-a73=
+a-461f-b891-7c5d9ecca9dc">Linda Schreiber</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<table cellpadding=3D"5" width=3D"100%" border=3D"0">
+<tr>
+<td>
+<!-- BEGIN_MESSAGE_BODY -->
+<div class=3D"SYnMmf">
+<div>
+<h1 class=3D"MR4h6 DbQnIe" data-text=3D"Tuesday Tasters 'n' Talkers" d=
+ata-tooltip-position=3D"bottom" data-tooltip-vertical-offset=3D"0" dat=
+a-tooltip-horizontal-offset=3D"0" data-tooltip-only-if-necessary=3D"tr=
+ue">Tuesday Tasters 'n' Talkers</h1>
+<div class=3D"LTczme DbQnIe"><span>Tuesday, March 10</span><span class=
+=3D"yuNITc">=C2=B7</span><span>12:00 =E2=80=93 2:00pm</span></div>
+</div>
+</div>
+<p><a href=3D"https://maps.google.com/maps?hl=3Den&amp;q=3DAthens%20Pi=
+zza%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&amp;source=
+=3Dcalendar" title=3D"https://maps.google.com/maps?hl=3Den&amp;q=3DAth=
+ens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&am=
+p;source=3Dcalendar"></a></p>
+<div class=3D"UYDxCe"><a href=3D"https://maps.google.com/maps?hl=3Den&=
+amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA=
+%2030033&amp;source=3Dcalendar" title=3D"https://maps.google.com/maps?=
+hl=3Den&amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur=
+%2C%20GA%2030033&amp;source=3Dcalendar"><br></a></div>
+<div class=3D"ggPIBb ">
+<div class=3D"rmnyKb DbQnIe"><a href=3D"https://maps.google.com/maps?h=
+l=3Den&amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Decatur%=
+2C%20GA%2030033&amp;source=3Dcalendar" title=3D"https://maps.google.co=
+m/maps?hl=3Den&amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20=
+Decatur%2C%20GA%2030033&amp;source=3Dcalendar">Athens Pizza </a><a hre=
+f=3D"https://maps.google.com/maps?hl=3Den&amp;q=3DAthens%20Pizza%20%20=
+1341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&amp;source=3Dcalend=
+ar" title=3D"https://maps.google.com/maps?hl=3Den&amp;q=3DAthens%20Piz=
+za%20%201341%20Clairmont%20Rd%2C%20Decatur%2C%20GA%2030033&amp;source=3D=
+calendar">1341 Clairmont Rd, </a><a href=3D"https://maps.google.com/ma=
+ps?hl=3Den&amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2C%20Deca=
+tur%2C%20GA%2030033&amp;source=3Dcalendar" title=3D"https://maps.googl=
+e.com/maps?hl=3Den&amp;q=3DAthens%20Pizza%20%201341%20Clairmont%20Rd%2=
+C%20Decatur%2C%20GA%2030033&amp;source=3Dcalendar">Decatur, GA 30033</=
+a></div>
+</div>
+<p></p>
+<div class=3D"XH2PBe DbQnIe">
+<div class=3D"UYDxCe"><i class=3D"google-material-icons notranslate h7=
+kyqb" aria-hidden=3D"true">notes</i></div>
+<div class=3D"ggPIBb ">
+<div class=3D"MlTUt DbQnIe"><u></u>
+<p><a href=3D"https://www.google.com/url?q=3Dhttps%3A%2F%2Fwww.pizzaat=
+hens.com%2F&amp;sa=3DD&amp;source=3Dcalendar&amp;ust=3D177344250000000=
+0&amp;usg=3DAOvVaw0Z9_V7TLCsSWkvSOoQVR-K" title=3D"https://www.google.=
+com/url?q=3Dhttps%3A%2F%2Fwww.pizzaathens.com%2F&amp;sa=3DD&amp;source=
+=3Dcalendar&amp;ust=3D1773442500000000&amp;usg=3DAOvVaw0Z9_V7TLCsSWkvS=
+OoQVR-K">https://www.pizzaathens.com/</a></p>
+<p>Longtime, ultra-casual spot serving thick-crust pizza &amp; Greek s=
+pecialties such as gyros &amp; baklava. Tuesday lunch special: Chicken=
+ Tetrazini</p>
+<span>Look for the Mensa sign on the table (yellow sign with black M).=
+</span><br>RSVP to L<a href=3D"mailto:lmschreiber@mindspring.com" titl=
+e=3D"mailto:lmschreiber@mindspring.com">mschreiber@mindspring.com</a><=
+span> or text/call (404) 229-4775.</span></div>
+<div class=3D"MlTUt DbQnIe"></div>
+<div class=3D"MlTUt DbQnIe">next week: Hawaiian</div>
+</div>
+</div><br><br>------------------------------<br>Linda Schreiber<br>Sto=
+ne Mountain, Ga.<br>------------------------------<br>
+<!-- END_MESSAGE_BODY -->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2" align=3D"center">
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/communities/all-discus=
+sions/postreply?MessageKey=3D132b80ac-5482-4194-9231-c6e2bddbf01e&amp;=
+ListKey=3D9d86c855-4ca1-45e0-90fe-6ff7a2b1c061" style=3D"color: #1460A=
+A;display:inline-block;padding-bottom:10px;padding-left:5px;padding-ri=
+ght:5px">Reply to Group Online</a></strong>
+ &nbsp;=20
+<strong><a href=3D"mailto:AMERICANMENSA_mensaingeorgia_132b80ac-5482-4=
+194-9231-c6e2bddbf01e@ConnectedCommunity.org?subject=3DRe: TTnT 03/10/=
+26 Athens Pizza" style=3D"color: #1460AA;display:inline-block;padding-=
+bottom:10px;padding-left:5px;padding-right:5px">Reply to Group via Ema=
+il</a></strong>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/ttnt-031026=
+-athens-pizza#bm132b80ac-5482-4194-9231-c6e2bddbf01e" style=3D"color: =
+#1460AA;display:inline-block;padding-bottom:10px;padding-left:5px;padd=
+ing-right:5px">View Thread</a></strong>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/ttnt-031026=
+-athens-pizza?MarkAppropriate=3D132b80ac-5482-4194-9231-c6e2bddbf01e#b=
+m132b80ac-5482-4194-9231-c6e2bddbf01e" style=3D"color: #1460AA;display=
+:inline-block;padding-bottom:10px;padding-left:5px;padding-right:5px">=
+Flag as Inappropriate</a></strong>
+ &nbsp;=20
+</td>
+</tr>
+
+</table>
+<br/><br/><br/>
+
+<a name=3D"m1" id=3D"m1">&nbsp;</a>
+<table width=3D"100%" cellpadding=3D"6" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"#F7F7F7">
+<td align=3D"left" width=3D"25%" style=3D"border-top:1px solid #ccc;">
+<a style=3D"color: #333333;" href=3D"#toca">top</a>
+</td>
+<td align=3D"right" style=3D"border-top:1px solid #ccc;">
+<a style=3D"color: #333333;" href=3D"#m0">previous</a>
+</td>
+</tr>
+</table>
+
+<table width=3D"100%" cellpadding=3D"4" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"#0C2846">
+<td align=3D"center" valign=3D"top" width=3D"5%"><font color=3D"#FFFFF=
+F">2.</font></td>
+<td align=3D"left" style=3D"text-align:left">
+<a href=3D"https://connect.us.mensa.org/discussion/book-sig-18#bm58b91=
+a97-bcf1-46cd-880b-547ba87d4763" target=3D"_blank" style=3D"color: #FF=
+FFFF;">Book SIG</a>
+</td>
+</tr>
+<tr>
+<td align=3D"right" colspan=3D"2">
+<table cellpadding=3D"5" cellspacing=3D"5" width=3D"300" border=3D"0">
+<tr>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"mailto:AMERICANMENSA_mensaingeorgia_58b91a97-bcf1-46cd-880b=
+-547ba87d4763@ConnectedCommunity.org?subject=3DRe: Book SIG" style=3D"=
+background-color: #428bca;color: #ffffff;">Reply to Group</a>
+</td>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"https://connect.us.mensa.org/communities/all-discussions/po=
+streply?MessageKey=3D58b91a97-bcf1-46cd-880b-547ba87d4763&amp;ListKey=3D=
+9d86c855-4ca1-45e0-90fe-6ff7a2b1c061&amp;SenderKey=3D54255202-d203-448=
+2-be1d-916b13c7dfa4" style=3D"background-color: #428bca;color: #ffffff=
+;">Reply to Sender</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2">
+<table cellpadding=3D"0" cellspacing=3D"5" width=3D"100%" border=3D"0"=
+>
+<tr>
+<td align=3D"center" width=3D"85">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3D54255202-d20=
+3-4482-be1d-916b13c7dfa4"><img alt=3D"Jeannette Fredrickson" title=3D"=
+Jeannette Fredrickson" src=3D"https://higherlogicdownload.s3.amazonaws=
+.com/AMERICANMENSA/Images/ProfileImageDefault/uOXHK0rKRLm9r60eEPRQ_gee=
+k no face (1)_50.jpg" border=3D"0" width=3D"75" /></a></td>
+<td align=3D"left" valign=3D"middle">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"left" valign=3D"top">
+Mar 8, 2026 11:19 AM
+</td></tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3D54255202-d20=
+3-4482-be1d-916b13c7dfa4">Jeannette Fredrickson</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<table cellpadding=3D"5" width=3D"100%" border=3D"0">
+<tr>
+<td>
+<!-- BEGIN_MESSAGE_BODY -->
+<p class=3D"MsoPlainText" style=3D"margin-bottom: 10pt; line-height: 1=
+15%"><b><span style=3D"font-size: 12pt; line-height: 115%; font-family=
+: &quot;Arial&quot;, sans-serif">March 14 =E2=80=93 7:00 pm</span></b>=
+<span style=3D"font-size: 12pt; line-height: 115%; font-family: &quot;=
+Arial&quot;, sans-serif"> <b>=E2=80=93 </b>Joy Glucksman, 2976 Sylvan =
+Ramble Rd., Atlanta, GA 30345. (Northlake area near the intersection o=
+f Briarcliff Rd. and Cravey Dr.) 770-491-6325, </span><a href=3D"mailt=
+o:joy@joycefglucksman.com" title=3D"mailto:joy@joycefglucksman.com"><s=
+pan style=3D"font-size: 12pt; line-height: 115%; font-family: &quot;Ar=
+ial&quot;, sans-serif">joy@joycefglucksman.com</span></a>. <span style=
+=3D"font-size: 12pt; line-height: 115%; font-family: &quot;Arial&quot;=
+, sans-serif">No smoking. Cat in residence.</span></p><br><br>--------=
+----------------------<br>Jan Fredrickson<br>Woodstock, GA<br>--------=
+----------------------<br>
+<!-- END_MESSAGE_BODY -->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2" align=3D"center">
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/communities/all-discus=
+sions/postreply?MessageKey=3D58b91a97-bcf1-46cd-880b-547ba87d4763&amp;=
+ListKey=3D9d86c855-4ca1-45e0-90fe-6ff7a2b1c061" style=3D"color: #1460A=
+A;display:inline-block;padding-bottom:10px;padding-left:5px;padding-ri=
+ght:5px">Reply to Group Online</a></strong>
+ &nbsp;=20
+<strong><a href=3D"mailto:AMERICANMENSA_mensaingeorgia_58b91a97-bcf1-4=
+6cd-880b-547ba87d4763@ConnectedCommunity.org?subject=3DRe: Book SIG" s=
+tyle=3D"color: #1460AA;display:inline-block;padding-bottom:10px;paddin=
+g-left:5px;padding-right:5px">Reply to Group via Email</a></strong>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/book-sig-18=
+#bm58b91a97-bcf1-46cd-880b-547ba87d4763" style=3D"color: #1460AA;displ=
+ay:inline-block;padding-bottom:10px;padding-left:5px;padding-right:5px=
+">View Thread</a></strong>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/book-sig-18=
+?MarkAppropriate=3D58b91a97-bcf1-46cd-880b-547ba87d4763#bm58b91a97-bcf=
+1-46cd-880b-547ba87d4763" style=3D"color: #1460AA;display:inline-block=
+;padding-bottom:10px;padding-left:5px;padding-right:5px">Flag as Inapp=
+ropriate</a></strong>
+ &nbsp;=20
+</td>
+</tr>
+
+</table>
+<br/><br/><br/>
+
+
+<table width=3D"100%" style=3D"width:100%" border=3D"0">
+<tr bgcolor=3D"#0C2846">
+<td>&nbsp;</td>
+</tr>
+</table>
+<table width=3D"100%" style=3D"width:100%" border=3D"0">
+<tr>
+<td align=3D"left">
+<span>You are subscribed to "Mensa In Georgia" as mgrand@markgrand.com=
+. To change your subscriptions, go to <a href=3D"http://connect.us.men=
+sa.org/preferences?section=3DSubscriptions">My Subscriptions</a>. To u=
+nsubscribe from this community discussion, go to <a href=3D"https://co=
+nnect.us.mensa.org/HigherLogic/eGroups/Unsubscribe.aspx?UserKey=3Dac6a=
+e114-6cf2-4c42-b2fa-7af0e8f317e2&sKey=3Db4b810eb38da4da591c9&GroupKey=3D=
+9d86c855-4ca1-45e0-90fe-6ff7a2b1c061">Unsubscribe</a>.</span>
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<img alt=3D"" height=3D"1" width=3D"2" src=3D"https://oedginnrrl.execu=
+te-api.us-east-1.amazonaws.com/v1/readstatus?MailingID=3D626342701&Ema=
+il=3Dmgrand%40markgrand.com" /></body>
+</html>
+--=-8t49h/caR659LG8qFLdp5A==--
