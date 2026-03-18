@@ -1,14 +1,16 @@
 {
   "email": "edge-cases/redirect-tracking.eml",
-  "_description": "Links with embedded URLs flagged as redirect tracking; social share intents and same-domain trackers excluded",
+  "_description": "Links with embedded URLs flagged as redirect tracking; social share intents and same-domain trackers excluded; duplicate (tracker, target) pairs deduplicated to one bullet",
   "modules": {
     "links": {
       "indicators": [
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "5 links" },
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-one\\.com routed thru click\\.tracker\\.example\\.com/" },
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-two\\.com routed thru email\\.analytics\\.example\\.com/" },
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-three\\.com routed thru track\\.mailservice\\.example\\.com/" },
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "\u2022 \u2026" }
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "6 links" },
+        {
+          "severity": "low", "category": "Redirect Tracking URLs",
+          "description": "/Links to\\n• www\\.destination-one\\.com\\nare routed through click\\.tracker\\.example\\.com(?![\\s\\S]*• www\\.destination-one\\.com)/"
+        },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-two\\.com\\nare routed through email\\.analytics\\.example\\.com/" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.destination-three\\.com\\nare routed through track\\.mailservice\\.example\\.com/" }
       ]
     }
   }

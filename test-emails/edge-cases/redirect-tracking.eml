@@ -13,6 +13,9 @@ Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
 <!-- Redirect tracking with full URL in query param -->
 <a href="https://click.tracker.example.com/track?campaign=123&url=https://www.destination-one.com/article/1">Read Article 1</a>
 
+<!-- Duplicate of the first link (different campaign param, same tracker+target) — should NOT produce a second bullet -->
+<a href="https://click.tracker.example.com/track?campaign=456&url=https://www.destination-one.com/article/1">Read Article 1 Again</a>
+
 <!-- Redirect tracking with URL-encoded embedded URL -->
 <a href="https://email.analytics.example.com/redirect?id=abc&target=https%3A%2F%2Fwww.destination-two.com%2Fpage">Read Article 2</a>
 

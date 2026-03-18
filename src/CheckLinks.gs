@@ -206,25 +206,32 @@ function checkLinks(links) {
     });
   }
   if (redirectTrackingLinks.length > 0) {
-    // Deduplicate pairs by (tracker, target) key, then show up to three.
-    var rtSeen  = {};
-    var rtPairs = [];
+    // Deduplicate pairs by (tracker, target) key, then group by tracker.
+    var rtSeen    = {};
+    var rtOrder   = [];   // trackers in first-seen order
+    var rtGroups  = {};   // tracker → [target, ...]
     redirectTrackingLinks.forEach(function(rl) {
       var pkey = rl.tracker + '\t' + rl.target;
       if (!rtSeen[pkey]) {
         rtSeen[pkey] = true;
-        rtPairs.push(rl);
+        if (!rtGroups[rl.tracker]) {
+          rtGroups[rl.tracker] = [];
+          rtOrder.push(rl.tracker);
+        }
+        rtGroups[rl.tracker].push(rl.target);
       }
     });
-    var rtLines = rtPairs.slice(0, 3).map(function(rl) {
-      return '\n\u2022 ' + rl.target + ' routed thru ' + rl.tracker;
+    var rtBlocks = rtOrder.map(function(tracker) {
+      var targets = rtGroups[tracker];
+      return 'Links to\n' +
+             targets.map(function(t) { return '\u2022 ' + t; }).join('\n') +
+             '\nare routed through ' + tracker;
     });
-    if (rtPairs.length > 3) rtLines.push('\n\u2022 \u2026');
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
-      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination — the true address is hidden until you click.' +
-                   rtLines.join('')
+      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination — the true address is hidden until you click.\n' +
+                   rtBlocks.join('\n')
     });
   }
   if (httpLinks.length > 0) {

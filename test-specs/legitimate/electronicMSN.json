@@ -10,7 +10,7 @@
         {
           "severity": "low",
           "category": "Redirect Tracking URLs",
-          "description": "/medicare\\.gov routed thru/"
+          "description": "/medicare\\.gov/"
         }
       ]
     },

@@ -1,0 +1,19 @@
+{
+  "email": "edge-cases/redirect-tracking-multi-target.eml",
+  "_description": "Multiple targets routed through the same tracker are grouped under one 'Links to' block; a second tracker gets its own block",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "3 links" },
+        {
+          "severity": "low", "category": "Redirect Tracking URLs",
+          "description": "/Links to\\n• www\\.site-alpha\\.com\\n• www\\.site-beta\\.com\\nare routed through click\\.tracker\\.example\\.com/"
+        },
+        {
+          "severity": "low", "category": "Redirect Tracking URLs",
+          "description": "/Links to\\n• www\\.site-gamma\\.com\\nare routed through email\\.analytics\\.example\\.com/"
+        }
+      ]
+    }
+  }
+}

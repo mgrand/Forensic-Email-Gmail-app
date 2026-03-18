@@ -1,0 +1,21 @@
+From: newsletter@example.com
+To: user@example.com
+Subject: Multi-Target Redirect Tracking Test
+Date: Mon, 3 Mar 2026 10:00:00 -0500
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+
+<html>
+<body>
+
+<!-- Two different targets routed through the same tracker — should produce one
+     grouped block with two bullets under a single "Links to" heading -->
+<a href="https://click.tracker.example.com/track?url=https://www.site-alpha.com/page1">Visit Alpha</a>
+<a href="https://click.tracker.example.com/track?url=https://www.site-beta.com/page2">Visit Beta</a>
+
+<!-- A third target through a different tracker — separate "Links to" block -->
+<a href="https://email.analytics.example.com/redirect?target=https%3A%2F%2Fwww.site-gamma.com%2Fpage">Visit Gamma</a>
+
+</body>
+</html>
