@@ -341,7 +341,7 @@ describe('buildResultCard() — Anchor Text Mismatch trust buttons', function ()
     module:              'Link Analysis',
     severity:            'high',
     category:            'Anchor Text Mismatch',
-    description:         '1 link(s) display a domain name that differs from where the link actually goes.\n\u2022 google.com \u2192 evil.com',
+    description:         '1 link(s) display a domain name that differs from where the link actually goes.\n\u2022 google.com \u21D2 evil.com',
     trustDomain:         'evil.com',
     allAnchorMismatches: [{ textDomain: 'google.com', urlDomain: 'evil.com' }]
   };
@@ -349,7 +349,7 @@ describe('buildResultCard() — Anchor Text Mismatch trust buttons', function ()
     module:              'Link Analysis',
     severity:            'allowlisted',
     category:            'Anchor Text Mismatch (trusted)',
-    description:         '1 link(s) display a domain name that differs from where the link actually goes. These mismatches have been marked as trusted by you.\n\u2022 google.com \u2192 evil.com',
+    description:         '1 link(s) display a domain name that differs from where the link actually goes. These mismatches have been marked as trusted by you.\n\u2022 google.com \u21D2 evil.com',
     trustDomain:         'evil.com',
     allAnchorMismatches: [{ textDomain: 'google.com', urlDomain: 'evil.com' }]
   };
