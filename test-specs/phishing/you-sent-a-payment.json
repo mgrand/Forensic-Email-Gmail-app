@@ -1,0 +1,15 @@
+{
+  "email": "phishing/You sent a payment.eml",
+  "_description": "PayPal phishing — Delivered-To / To recipient address mismatch",
+  "modules": {
+    "spoofing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "/was addressed to davidvaluska91-bbinc@yahoo\\.com but was delivered to mgrand@markgrand\\.com/"
+        }
+      ]
+    }
+  }
+}

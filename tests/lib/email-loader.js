@@ -48,12 +48,16 @@ async function loadEmail(relativePath) {
       // structured by mailparser and are returned as plain strings.
       authResults:    _getHeader(parsed, 'authentication-results'),
       arcAuthResults: _getHeader(parsed, 'arc-authentication-results'),
-      // Reply-To is a structured address header in mailparser; use the
-      // pre-parsed .replyTo property when available, fall back to the raw
-      // header string if not.
+      // Reply-To and To are structured address headers in mailparser; use the
+      // pre-parsed properties when available, fall back to raw header strings.
       replyTo: parsed.replyTo
         ? parsed.replyTo.text
         : _getHeader(parsed, 'reply-to'),
+      to: parsed.to
+        ? parsed.to.text
+        : _getHeader(parsed, 'to'),
+      // Delivered-To is a routing header — not structured by mailparser.
+      deliveredTo: _getHeader(parsed, 'delivered-to'),
     },
   };
 

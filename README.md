@@ -113,13 +113,14 @@ Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to 
 | Medium | DMARC Not Configured |
 
 ### Sender Spoofing
-Examines the From header for three common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; and (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address.
+Examines the From header and recipient routing for four common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address; and (4) a mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list.
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Display Name Spoofing |
 | High | Address Local-Part Spoofing |
 | Medium | Reply-To Mismatch |
+| Medium | Recipient Address Mismatch |
 
 ### Typosquatting / Lookalike Domains
 Compares the sender's domain against ~25 commonly impersonated targets (PayPal, Microsoft, Google, Apple, Amazon, major banks, and others). Uses three techniques: detecting the legitimate domain embedded as a subdomain (e.g. `paypal.com.evil.com`), detecting the brand name used as a prefix or suffix with hyphens (e.g. `paypal-security.com`), and computing Levenshtein edit distance after normalizing common character substitutions (`0→o`, `1→l`, `rn→m`, `vv→w`, etc.) to catch variants like `paypa1.com` or `micosoft.com`.
@@ -291,7 +292,7 @@ User opens an email
   → GmailApp reads subject, from, body, HTML, headers, links, attachments
   → analyzeEmailLocally() runs all enabled detection modules
       → checkAuthentication()       — SPF / DKIM / DMARC headers
-      → checkSenderSpoofing()       — display name and Reply-To tricks
+      → checkSenderSpoofing()       — display name, Reply-To, and recipient mismatch tricks
       → checkTyposquatting()        — lookalike sender domain
       → checkLinks()                — IP links, shorteners, anchor mismatch
       → checkUrgencyLanguage()      — pressure tactics and threats

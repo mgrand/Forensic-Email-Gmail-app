@@ -46,7 +46,9 @@ function onGmailMessage(e) {
     headers: {
       authResults:    msg.getHeader('Authentication-Results') || '',
       arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:        msg.getHeader('Reply-To') || ''
+      replyTo:        msg.getHeader('Reply-To') || '',
+      deliveredTo:    msg.getHeader('Delivered-To') || '',
+      to:             msg.getHeader('To') || ''
     }
   };
 
@@ -120,7 +122,9 @@ function onAnalyzeFullEmail(e) {
     headers: {
       authResults:    msg.getHeader('Authentication-Results') || '',
       arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:        msg.getHeader('Reply-To') || ''
+      replyTo:        msg.getHeader('Reply-To') || '',
+      deliveredTo:    msg.getHeader('Delivered-To') || '',
+      to:             msg.getHeader('To') || ''
     }
   };
 

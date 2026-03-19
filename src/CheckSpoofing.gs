@@ -63,5 +63,26 @@ function checkSenderSpoofing(headers, from) {
     }
   }
 
+  // Check 4: Delivered-To address differs from the To address.
+  // Delivered-To is stamped by the receiving mail server and shows who the
+  // message was actually delivered to.  If it differs from the To header, the
+  // recipient was hidden — a technique used in mass phishing to send one
+  // identical message to thousands of targets while making each copy appear
+  // addressed to someone else.
+  var deliveredTo  = (headers.deliveredTo || '').trim().toLowerCase();
+  var toHeader     = (headers.to || '').trim().toLowerCase();
+  if (deliveredTo && toHeader) {
+    var toEmail = (toHeader.match(/<([^>]+)>/) || [null, toHeader])[1].trim();
+    if (toEmail && toEmail !== deliveredTo) {
+      indicators.push({
+        module: 'Sender Spoofing', severity: 'medium',
+        category: 'Recipient Address Mismatch',
+        description: 'This email was addressed to ' + toEmail + ' but was delivered to ' +
+                     deliveredTo + '. Phishing campaigns often hide the real recipient list ' +
+                     'by placing a decoy address in the "To" field.'
+      });
+    }
+  }
+
   return indicators;
 }
