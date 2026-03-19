@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Your project has been shut down.eml",
+  "_description": "GCP project-deletion warning — 'permanently deleted' describes a reversible system process with a recovery path, not a threat; must produce no urgency indicators",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

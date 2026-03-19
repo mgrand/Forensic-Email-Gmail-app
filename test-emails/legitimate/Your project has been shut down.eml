@@ -1,0 +1,190 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:6092:b0:47a:dd39:9a05 with SMTP id hf18csp912179qtb;
+        Fri, 2 May 2025 06:57:47 -0700 (PDT)
+X-Received: by 2002:a05:6602:7219:b0:864:4a1b:dfc5 with SMTP id ca18e2360f4ac-866b4250556mr453664139f.9.1746194267410;
+        Fri, 02 May 2025 06:57:47 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1746194267; cv=none;
+        d=google.com; s=arc-20240605;
+        b=i4wER7UsCGMmiDaeYlWvtf2Uvb6TCH0IUvb7IbUzd5AIF/1yLS9jiO8+cGQzMgRZfu
+         dNyP0CdoB8v08eTwXrZuKSnaBM0bd6VH0pHua2uBqpI2kHrsDkV02kJT3HmNSYYRfArm
+         Z17d6o4QGoJI6rDTJ3iXRZ5GSbsHH5BFyguRVE6m6n+Jwc7gDl0U/tVF/ZD1k0qtVRlz
+         lAli1cizGWQnSrkFbankp/Gs6KfiWQLDG700oJAgfl2o4LDajKXsPUzBOtp8pnGc+ng9
+         vcZKSq9GTx5ghHcQ63w7Xuu9D5VuOas/3wydb828UP4n4oJint9x5NNrUVXtXw2LKki1
+         ABgw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:from:subject:message-id:date:mime-version:dkim-signature;
+        bh=azaiQHMfhIS8RyqznVyt1lMq56x9P03G3A9U9aJ7ipM=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=ThxqHn/81Clg0EHVpjn6TuoZ3wv86S9uy/UpNJlnARRLv1kOsf9x1wPeTx7pgmiuQm
+         xRlz2yrgm8syAePUCmVbNwHksWVjGNP+GfWpad8QDsqabKryqJDb5VcY20c+ue6/PJnP
+         6TvJYEujGYizxGFZQQgTKBxncYfJAYBMnp3vnwtr4X3Xacuy/YY9tJkh5hotT5o0tuzu
+         q1DR8RdGqdJPIDxgS8ywWsTobju04F1P7rNmFq3/8RCymcsQ7DrTOXDQYb7SViVx8VdS
+         gNj8ric+j9k2Jkyp3foRvG6PnkDXb0+ImuBykoZD4W/81V6+S+KQvD/CVaA5So3utnNh
+         9JMg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20230601 header.b=Girg+Rix;
+       spf=pass (google.com: domain of 3w88uab0kajqn9yh3cfalch6360yh6cbg-bcf2d9m4cc492.0ca@chime-notifications.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3W88UaB0KAJQn9yH3CFAlCH6360yH6CBG-BCF2D9M4CC492.0CA@chime-notifications.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@markgrand.com
+Return-Path: <3W88UaB0KAJQn9yH3CFAlCH6360yH6CBG-BCF2D9M4CC492.0CA@chime-notifications.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id ca18e2360f4ac-864aa2c9f90sor205376739f.1.2025.05.02.06.57.47
+        for <mgrand@markgrand.com>
+        (Google Transport Security);
+        Fri, 02 May 2025 06:57:47 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3w88uab0kajqn9yh3cfalch6360yh6cbg-bcf2d9m4cc492.0ca@chime-notifications.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20230601 header.b=Girg+Rix;
+       spf=pass (google.com: domain of 3w88uab0kajqn9yh3cfalch6360yh6cbg-bcf2d9m4cc492.0ca@chime-notifications.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3W88UaB0KAJQn9yH3CFAlCH6360yH6CBG-BCF2D9M4CC492.0CA@chime-notifications.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@markgrand.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20230601; t=1746194267; x=1746799067; darn=markgrand.com;
+        h=to:from:subject:message-id:date:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=azaiQHMfhIS8RyqznVyt1lMq56x9P03G3A9U9aJ7ipM=;
+        b=Girg+RixqLQpDxYz3F6tNXmSyFjTkLve1eHqho7c9/UWEpo44KBTONF9EJnbRYifJN
+         hTA8WIYKlj9p3qje36qi0AqO1khcFDwJtffwfFKORYA2ibLYznwG+mCIKsZz0mL94ICl
+         LYvbtDB5Q9dE4FgGUelqPtZBGiWswwW/WfcFd2gWz+/vsvkimSRNxBTSNtFEa3efB9Ek
+         25CgEtjENS4oo9kKBxkFyfxyUZH8TXalsh5TlgrZx4IgsvBU3lfvPrJdhmGtbryDDDP/
+         3JSl4c7TRTW5HZ/dar43KBVoLrqwm2EADXxQhSKxbsXUm4TAIUfz2sjIBYoeuKjVqhnW
+         ud9g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1746194267; x=1746799067;
+        h=to:from:subject:message-id:date:mime-version:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=azaiQHMfhIS8RyqznVyt1lMq56x9P03G3A9U9aJ7ipM=;
+        b=jP2ud1MVAPA/EOX7juP5i8QkiwSh9o4NAemKDE3khbouXSyYWRF7zPkr5O2dzMtLN1
+         8WXZ1BGSsxhMd2pIbDmfZiCcGPfr8s6YpcRqTSNC2pHadQMB0+7hVeXbixFxGQyT0iGb
+         kLi3U4xxJXpeky49XFgrgJQoj0Uyt2+MtQrsefEV8cnqgCdCtHx6mAcaE2mXtJ0A6Mwa
+         GdkCWANfw5Gc1bDJ+sYT6bR87p6SlziDfQgppq1c1JyCdtH7gf8IDmLJrxwhT9W44K53
+         EU5K8GSEySuFRDcmnz4Xgys1sYkYgIn74zr2wL0KfbUCc2ff6gU5GAfgr29U2l1N5a3K
+         6S2A==
+X-Gm-Message-State: AOJu0YwhS9l2ILecVL5nntJLBlgIaQR2exPAm6C6sEw+OJM9Kw5S54JM
+	nYZXNkrS3zPzu4V2h2oxnGYmBz0ho0eOAAuQWa3SiRWTWGiEk5jL90zXzzTRkvmTAEacxaaBfhw
+	RokMSD2PAG7J76P+0tW1k
+X-Google-Smtp-Source: AGHT+IGnQVLi0zZ+zi7ym8aefRtfmrRXzLQm1Td1eepeWpUEXuXa5AT6sVESL+B/shv7lBDJtGdq7G2xlxbboQCOJw4x
+MIME-Version: 1.0
+X-Received: by 2002:a05:6602:7219:b0:864:4a1b:dfc5 with SMTP id
+ ca18e2360f4ac-866b4250556mr453660939f.9.1746194267101; Fri, 02 May 2025
+ 06:57:47 -0700 (PDT)
+Date: Fri, 02 May 2025 06:57:47 -0700
+X-Notifications: 34d1c32f7e4a0000
+X-Notifications-Bounce-Info: AXXYx-JopEqkwaMTKyws62PfusPDKr842DgN6b8ThMoCE0ZfUVk2qejnqYqpEw1thlFDSK-Y521AlL-r67Ybs4za5J6gWU-fBgJnieipaRrnMuzJ49lLWwyuIg7jYd2K5kHLOBx4HoO8Bb4SZESpL9uEyFivgUu6qJ6qJi6SUjXgybgWxQgR-1oQ-swlDMz7hHeW98QNjAwNjA0MDQxNTM1NTk2OTMzMg
+Message-ID: <XowgfxPl8EZjAvJcVQ6Dzg@notifications.google.com>
+Subject: Your project my-test-project-227819 has been shut down
+From: Platform Notifications <PlatformNotifications-noreply@google.com>
+To: mgrand@markgrand.com
+Content-Type: multipart/alternative; boundary="000000000000ffe36606342788eb"
+
+--000000000000ffe36606342788eb
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+UHJvamVjdCBQZXJtYW5lbnQgRGVsZXRpb24gV2FybmluZw0KDQoNCkRlYXIgRGV2ZWxvcGVyLA0K
+DQpZb3VyIEdvb2dsZSBDbG91ZCBwcm9qZWN0IG15LXRlc3QtcHJvamVjdC0yMjc4MTkgd2FzIHNo
+dXQgZG93biBvbiBNYXkgMDIsICANCjIwMjUgMTo1Nzo0NSBQTSBVVEMuDQoNClNodXQtZG93biBw
+cm9qZWN0cyBhbmQgdGhlIGRhdGEgc3RvcmVkIGluIHRoZW0gbWF5IGJlIHJlY292ZXJlZCBmb3Ig
+YSAgDQpsaW1pdGVkIHRpbWUgYmVmb3JlIHRoZSBwcm9qZWN0cyBhcmUgcGVybWFuZW50bHkgZGVs
+ZXRlZC4gSWYgeW91J2QgbGlrZSB0byAgDQpyZWNvdmVyIHlvdXIgcHJvamVjdCwgeW91IG11c3Qg
+Y2FuY2VsIHRoZSBwcm9qZWN0J3MgcGVybWFuZW50IGRlbGV0aW9uICANCmJlZm9yZSBKdW5lIDAx
+LCAyMDI1IDE6NTc6NDUgUE0gVVRDLg0KDQpUbyByZWNvdmVyIHlvdXIgc2h1dC1kb3duIHByb2pl
+Y3Q6DQoNClZpc2l0IHRoZSBSZXNvdXJjZXMgcGVuZGluZyBkZWxldGlvbiBwYWdlLg0KU2VsZWN0
+IHRoZSBwcm9qZWN0IHlvdSB3YW50IHRvIHJlY292ZXIsIGFuZCBjbGljayBSZXN0b3JlLg0KSW4g
+dGhlIGNvbmZpcm1hdGlvbiBkaWFsb2csIGNsaWNrIFJlc3RvcmUuDQoNCg0KSWYgeW91IGNhbm5v
+dCByZWNvdmVyIHlvdXIgcHJvamVjdCBieSBmb2xsb3dpbmcgdGhlIGluc3RydWN0aW9ucyBhYm92
+ZSwgeW91ICANCmNhbiB0cnkgcmVzdG9yaW5nIGl0IHVzaW5nIHRoZSBnY2xvdWQgdW5kZWxldGUg
+Y29tbWFuZC4NCg0KSWYgeW91IHRha2Ugbm8gYWN0aW9uIGJ5IEp1bmUgMDEsIDIwMjUgMTo1Nzo0
+NSBQTSBVVEMsIHlvdSB3aWxsIGJlIHVuYWJsZSAgDQp0byByZWNvdmVyIHlvdXIgcHJvamVjdC4N
+Cg0KSWYgeW91IGhhdmUgYW55IHF1ZXN0aW9ucywgcGxlYXNlIHZpc2l0IEdvb2dsZSBDbG91ZCBQ
+bGF0Zm9ybSBSZXNvdXJjZSAgDQpNYW5hZ2VyIERvY3VtZW50YXRpb24gb3IgY29udGFjdCBHb29n
+bGUgQ2xvdWQgUGxhdGZvcm0gU3VwcG9ydC4NCg0KQ29yZGlhbGx5LA0KVGhlIEdvb2dsZSBDbG91
+ZCBQbGF0Zm9ybSBUZWFtDQoNCg0KwqkgMjAyNSBHb29nbGUgTExDLiAxNjAwIEFtcGhpdGhlYXRy
+ZSBQYXJrd2F5LCBNb3VudGFpbiBWaWV3LCBDQSA5NDA0Mw0KDQpZb3UgaGF2ZSByZWNlaXZlZCB0
+aGlzIG1hbmRhdG9yeSBlbWFpbCBzZXJ2aWNlIGFubm91bmNlbWVudCB0byB1cGRhdGUgeW91ICAN
+CmFib3V0IGltcG9ydGFudCBjaGFuZ2VzIHRvIHlvdXIgR29vZ2xlIHByb2plY3QsIHByb2R1Y3Qg
+b3IgYWNjb3VudC4NCg0KDQo=
+--000000000000ffe36606342788eb
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<div style=3D"color:#333;margin:0;width:600px;height:720px;font-family:Aria=
+l,sans-serif;line-height:140%;padding:0 30px;max-width:600px;margin:auto;">
+  <p>
+    <img style=3D"padding:10px;height:54px;width:150px;"
+         src=3Dhttps://www.google.com/images/branding/googlelogo/2x/googlel=
+ogo_color_150x54dp.png
+         alt=3D"" />
+  </p>
+
+  <p style=3D"font-size:20px/24px;color:#dd4b39;padding:10px;padding-bottom=
+:0;">
+    <strong>Project Permanent Deletion Warning</strong>
+  </p>
+
+  <hr style=3D"width:600px;border:1px solid #ebebeb;"/>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">Dear Developer,=
+</p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    Your Google Cloud project my-test-project-227819 was shut down on May 0=
+2, 2025 1:57:45 PM UTC.
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    Shut-down projects and the data stored in them may be recovered for a l=
+imited time before the projects are permanently deleted.  If you=E2=80=99d =
+like to recover your project, you must cancel the project=E2=80=99s permane=
+nt deletion before June 01, 2025 1:57:45 PM UTC.
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    To recover your shut-down project:
+  <ol style=3D"font-size:13px;">
+    <li>Visit the <a href=3Dhttps://console.developers.google.com/cloud-res=
+ource-manager?pendingDeletion=3Dtrue&organizationId=3D855539602038>Resource=
+s pending deletion</a> page.</li>
+    <li>Select the project you want to recover, and click <strong>Restore</=
+strong>.</li>
+    <li>In the confirmation dialog, click <strong>Restore</strong>.</li>
+  </ol>
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    If you cannot recover your project by following the instructions above,=
+ you can try restoring it using the <a href=3Dhttp://cloud.google.com/sdk/g=
+cloud/reference/projects/undelete/>gcloud undelete command</a>.
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    If you take no action by <strong>June 01, 2025 1:57:45 PM UTC</strong>,=
+ you will be unable to recover your project.
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    If you have any questions, please visit <a href=3Dhttps://cloud.google.=
+com/resource-manager/>Google Cloud Platform Resource Manager Documentation<=
+/a> or contact <a href=3Dhttps://support.google.com/cloud/answer/6282346>Go=
+ogle Cloud Platform Support</a>.
+  </p>
+
+  <p style=3D"width:580px;font-size:13px;margin-left:10px;">
+    Cordially,<br/>      The Google Cloud Platform Team
+  </p>
+  <div style=3D"height:65px;background-color:#f5f5f5;padding:10px;color:#66=
+6;font-size:11px;line-height:120%;width:580px;">
+    <p>        &copy; 2025 Google LLC.  1600 Amphitheatre Parkway, Mountain=
+ View, CA 94043
+    </p>
+    <p>
+      You have received this mandatory email service announcement to update=
+ you about important changes to your Google project, product or account.
+    </p>
+  </div>
+</div>
+</html>
+
+--000000000000ffe36606342788eb--

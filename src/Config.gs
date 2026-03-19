@@ -85,7 +85,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 388;
+var BUILD_NUMBER = 389;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -233,7 +233,15 @@ var URGENCY_CHECKS = [
     context: 'meant to frighten you into acting quickly',
     patterns: [
       /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
-      /permanently\s+deleted/i, /account\s+terminated/i, /will\s+be\s+prosecuted/i,
+      // "will be permanently deleted" and "has/have been permanently deleted" are
+      // the threat forms used in phishing.  The generic "are permanently deleted"
+      // (describing a system process with a recovery path) is intentionally excluded
+      // so that legitimate service notifications (e.g. GCP project-deletion warnings)
+      // are not flagged.  Option B's recovery-framing suppression in
+      // URGENCY_INFORMATIONAL_RE provides a second layer of protection.
+      /will\s+be\s+permanently\s+deleted/i,
+      /(?:has|have)\s+been\s+permanently\s+deleted/i,
+      /account\s+terminated/i, /will\s+be\s+prosecuted/i,
       /criminal\s+charges/i, /your\s+account\s+will\s+be\s+closed/i,
       /face\s+penalties/i, /debt\s+collect/i, /report\s+you\s+to\b/i
     ]
@@ -282,7 +290,12 @@ var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|
 // local law enforcement" (legitimate guidance) from "we will report you to law
 // enforcement" (a threat).  The key signal is the second-person subject ("you")
 // paired with a permissive or advisory modal ("may", "can", "should", "could").
-var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify))\b/i;
+//
+// Also matches recovery-guidance framing — phrases like "recover your project"
+// or "cancel the deletion" indicate that the surrounding deletion/termination
+// phrase describes a reversible system process with a recovery path, not a
+// coercive threat (e.g. a GCP project-deletion warning email).
+var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify)|(?:recover|restore)\s+your|cancel\s+the\s+\w*\s*delet|to\s+recover\s+your)\b/i;
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //
