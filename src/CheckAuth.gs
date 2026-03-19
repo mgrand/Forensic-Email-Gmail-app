@@ -1,6 +1,10 @@
 // CheckAuth.gs — Module 1: Email Authentication (SPF / DKIM / DMARC)
 
-function checkAuthentication(headers) {
+/**
+ * @param {{ authResults, arcAuthResults }} headers
+ * @param {string} from - Raw From header value (e.g. "Name <addr@domain.com>")
+ */
+function checkAuthentication(headers, from) {
   var indicators = [];
   var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
 
@@ -42,6 +46,33 @@ function checkAuthentication(headers) {
       category: 'DKIM Missing',
       description: 'No DKIM signature was found. The sender\'s domain does not digitally sign its outgoing mail, so there is no way to verify this email came from them and wasn\'t altered.'
     });
+  } else if (/dkim=pass/.test(authStr) && !/dmarc=pass/.test(authStr)) {
+    // One or more DKIM signatures passed, but DMARC did not independently verify
+    // alignment.  Check whether any passing signature was issued by the same
+    // registered domain as the From address.  If every passing signature comes
+    // from an unrelated domain, the email was authenticated by a third-party
+    // mail relay — not by the sender's own infrastructure.
+    // Suppressed when dmarc=pass because DMARC verifies alignment independently,
+    // making the third-party signature benign.
+    var fromRegistered = _registeredDomain(_extractDomain(from || ''));
+    var dkimPassRe     = /dkim=pass[^;]*?header\.(?:i|d)=@?([\w.\-]+)/gi;
+    var dm;
+    var signingDomains = [];
+    while ((dm = dkimPassRe.exec(authStr)) !== null) {
+      var rd = _registeredDomain(dm[1]);
+      if (signingDomains.indexOf(rd) === -1) signingDomains.push(rd);
+    }
+    var aligned = !fromRegistered || signingDomains.some(function(d) { return d === fromRegistered; });
+    if (!aligned && signingDomains.length > 0) {
+      indicators.push({
+        module: 'Authentication', severity: 'medium',
+        category: 'DKIM Unaligned Signing Domain',
+        description: 'This email has a valid DKIM signature, but it was signed by ' +
+                     signingDomains[0] + ', which is unrelated to the claimed sender ' +
+                     (_extractDomain(from || '') || 'domain') + '. The email was ' +
+                     'authenticated by a third-party mail relay, not by the sender\'s own servers.'
+      });
+    }
   }
 
   // DMARC

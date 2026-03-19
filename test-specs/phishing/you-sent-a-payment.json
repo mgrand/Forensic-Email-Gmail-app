@@ -1,6 +1,6 @@
 {
   "email": "phishing/You sent a payment.eml",
-  "_description": "PayPal phishing — Delivered-To / To recipient address mismatch",
+  "_description": "PayPal phishing — recipient mismatch, relay through Yahoo, obfuscated phone number",
   "modules": {
     "spoofing": {
       "indicators": [
@@ -8,6 +8,19 @@
           "severity": "medium",
           "category": "Recipient Address Mismatch",
           "description": "/was addressed to davidvaluska91-bbinc@yahoo\\.com but was delivered to mgrand@markgrand\\.com/"
+        },
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/yahoo\\.com/"
+        }
+      ]
+    },
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Obfuscated Phone Number"
         }
       ]
     }

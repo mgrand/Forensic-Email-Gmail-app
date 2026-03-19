@@ -84,5 +84,42 @@ function checkSenderSpoofing(headers, from) {
     }
   }
 
+  // Check 5: Forwarding headers reveal the email passed through a free email
+  // provider before reaching the recipient.  X-Yahoo-Forwarded and
+  // X-Google-Original-From are proprietary headers stamped when a free-provider
+  // account auto-forwards a message.  Resent-From / Resent-Sender are the RFC
+  // 5321 equivalents used by standards-compliant forwarders.  When any of these
+  // headers contain a free-provider address, the email's true relay origin
+  // differs from its claimed sender — a pattern used in phishing campaigns that
+  // route messages through compromised or disposable free-provider accounts to
+  // obscure the actual source.
+  var forwardingHeaderValues = [
+    headers.xYahooForwarded     || '',
+    headers.xGoogleOriginalFrom || '',
+    headers.resentFrom          || '',
+    headers.resentSender        || ''
+  ];
+  for (var fi = 0; fi < forwardingHeaderValues.length; fi++) {
+    var fwdVal = forwardingHeaderValues[fi].trim();
+    if (!fwdVal) continue;
+    // Extract the relay address: try angle-bracket format first, then the first
+    // bare email address in the string.  X-Yahoo-Forwarded uses the format
+    // "From user@domain To user@domain" with no angle brackets.
+    var angleMatch = fwdVal.match(/<([^>]+)>/);
+    var bareMatch  = fwdVal.match(/[\w.+\-]+@[\w.\-]+/);
+    var fwdEmail   = (angleMatch ? angleMatch[1] : bareMatch ? bareMatch[0] : '').toLowerCase();
+    var fwdDomain  = _extractDomain(fwdEmail);
+    if (fwdDomain && FREE_EMAIL_PROVIDERS.indexOf(fwdDomain) !== -1) {
+      indicators.push({
+        module: 'Sender Spoofing', severity: 'low',
+        category: 'Forwarded via Free Email Provider',
+        description: 'This email was relayed through ' + fwdEmail + ' (a free email account) ' +
+                     'before being delivered to you. Phishing campaigns sometimes chain ' +
+                     'messages through free accounts to obscure the true origin.'
+      });
+      break; // one indicator is sufficient; avoid duplicates across headers
+    }
+  }
+
   return indicators;
 }

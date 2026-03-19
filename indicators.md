@@ -36,6 +36,7 @@ domain it claims to be from. Failures mean the email may have been forged or tam
 | SPF Warning | medium | SPF result was softfail, neutral, or none — the domain hasn't strictly restricted who can send mail for it. | A server/tower with a question mark. |
 | DKIM Failure | high | The email's cryptographic signature is invalid — the message content may have been altered in transit or the sender is not who they claim. | A broken wax seal or a key with a crack through it. |
 | DKIM Missing | medium | The domain doesn't digitally sign its outgoing mail, so there's no way to verify the content hasn't been modified. | A key outline with a gap / missing tooth. |
+| DKIM Unaligned Signing Domain | medium | The email has a valid DKIM signature, but it was issued by a domain unrelated to the claimed sender — meaning authentication succeeded for a third-party relay, not the actual sending domain. | A key with a valid check-mark, but the key belongs to a silhouette figure wearing a mask (unrelated third party). |
 | DMARC Failure | high | The email violates the sender domain's published DMARC policy — the domain says to reject or quarantine mail like this. | A shield with a diagonal strikethrough. |
 | DMARC Not Configured | medium | The domain has no DMARC policy, meaning there's no instruction on how to handle unauthenticated mail from it. | A shield outline, empty interior (no checkmark). |
 | Complete Authentication Failure | critical | SPF, DKIM, and DMARC all failed simultaneously — the strongest possible signal that this email is forged. | Three overlapping broken icons (key + server + shield), all cracked or Xed. |
@@ -45,7 +46,8 @@ domain it claims to be from. Failures mean the email may have been forged or tam
 ### 2. Sender Spoofing
 
 Spoofing tricks the recipient into thinking the email is from a trusted person or brand
-by manipulating the visible display name, the reply address, or the recipient fields.
+by manipulating the visible display name, the reply address, the recipient fields, or the
+relay path the message traveled through.
 
 | Name | Severity | What it means | Icon concept |
 |---|---|---|---|
@@ -53,6 +55,7 @@ by manipulating the visible display name, the reply address, or the recipient fi
 | Address Local-Part Spoofing | high | The email address itself contains a brand keyword (e.g. `paypal-support@gmail.com`) to look official, but it's sent from a free email service. | An envelope with a disguise / mask over the "from" label. |
 | Reply-To Mismatch | medium | The From address and Reply-To address belong to different organizations — replies would go somewhere different than where the email appears to be from. | Two arrows pointing in different directions, or a forked path. |
 | Recipient Address Mismatch | medium | The "To" header shows a different address than the one the email was actually delivered to. Mass phishing campaigns use this to send one message to thousands of targets while hiding the real recipient list. | An envelope addressed to one person being opened by another. |
+| Forwarded via Free Email Provider | low | Routing headers reveal the email passed through a free email account (Yahoo, Gmail, etc.) before reaching the recipient — a technique used to obscure a phishing campaign's true origin. | An envelope passing through a chain of generic mailboxes before landing, with one mailbox stamped with a free-provider logo. |
 
 ---
 
@@ -97,6 +100,7 @@ demanding immediate action or by threatening consequences.
 | Threats & Intimidation | high | The email threatens legal action, arrest, prosecution, or account termination to frighten the reader into compliance. | A gavel (judge's mallet) with a lightning bolt, or a stern official badge. |
 | Prize / Lottery Scam | medium | The email falsely claims the reader has won a prize, lottery, or been selected as a beneficiary — a classic advance-fee fraud setup. | A gift box with a hidden hook inside, or a star-burst "winner" ribbon with a question mark. |
 | Fear / Security Alert | medium | The email claims the reader's account has been hacked, breached, or compromised — to create panic and prompt hasty action. | A broken lock on a door, or a shield with a crack and an exclamation point. |
+| Obfuscated Phone Number | medium | A phone number in the email has digits replaced with visually similar letters (e.g. I for 1, O for 0) to evade automated detection — a technique used to embed fake support numbers that route victims to attacker-controlled call centers. | A phone handset with scrambled digit characters on its keypad. |
 
 ---
 

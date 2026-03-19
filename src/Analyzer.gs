@@ -12,7 +12,7 @@
 /**
  * Runs all enabled detection modules and returns a result object.
  *
- * @param {{ subject, from, date, body, htmlBody, links, headers }} emailData
+ * @param {{ subject, from, date, body, bodyForUrgency, htmlBody, links, headers }} emailData
  * @param {GmailMessage} message - Raw GmailMessage (needed for attachments)
  * @param {{ auth, spoofing, typosquatting, links, urgency, credentials, attachments, html }} mods
  * @returns {{ riskRating: string, summary: string, indicators: Array }}
@@ -21,7 +21,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   var indicators = [];
   var fromDomain = _extractDomain(emailData.from);
 
-  if (mods.auth)          _concat(indicators, checkAuthentication(emailData.headers));
+  if (mods.auth)          _concat(indicators, checkAuthentication(emailData.headers, emailData.from));
   if (mods.spoofing)      _concat(indicators, checkSenderSpoofing(emailData.headers, emailData.from));
   if (mods.typosquatting) _concat(indicators, checkTyposquatting(emailData.from, fromDomain));
   if (mods.links)         _concat(indicators, checkLinks(emailData.links));

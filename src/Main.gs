@@ -44,11 +44,18 @@ function onGmailMessage(e) {
     links:           _extractLinks(htmlBody),
     wasTruncated:    wasTruncated,
     headers: {
-      authResults:    msg.getHeader('Authentication-Results') || '',
-      arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:        msg.getHeader('Reply-To') || '',
-      deliveredTo:    msg.getHeader('Delivered-To') || '',
-      to:             msg.getHeader('To') || ''
+      authResults:         msg.getHeader('Authentication-Results') || '',
+      arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
+      replyTo:             msg.getHeader('Reply-To') || '',
+      deliveredTo:         msg.getHeader('Delivered-To') || '',
+      to:                  msg.getHeader('To') || '',
+      // Forwarding/relay headers — stamped when a message is auto-forwarded
+      // through a free email account or a standards-compliant relay.  Not
+      // always exposed by the Gmail API; values default to '' when absent.
+      xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
+      xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
+      resentFrom:          msg.getHeader('Resent-From') || '',
+      resentSender:        msg.getHeader('Resent-Sender') || ''
     }
   };
 
@@ -120,11 +127,15 @@ function onAnalyzeFullEmail(e) {
     links:           _extractLinks(htmlBody),
     wasTruncated:    false,
     headers: {
-      authResults:    msg.getHeader('Authentication-Results') || '',
-      arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:        msg.getHeader('Reply-To') || '',
-      deliveredTo:    msg.getHeader('Delivered-To') || '',
-      to:             msg.getHeader('To') || ''
+      authResults:         msg.getHeader('Authentication-Results') || '',
+      arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
+      replyTo:             msg.getHeader('Reply-To') || '',
+      deliveredTo:         msg.getHeader('Delivered-To') || '',
+      to:                  msg.getHeader('To') || '',
+      xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
+      xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
+      resentFrom:          msg.getHeader('Resent-From') || '',
+      resentSender:        msg.getHeader('Resent-Sender') || ''
     }
   };
 

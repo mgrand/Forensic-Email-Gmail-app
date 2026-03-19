@@ -56,8 +56,13 @@ async function loadEmail(relativePath) {
       to: parsed.to
         ? parsed.to.text
         : _getHeader(parsed, 'to'),
-      // Delivered-To is a routing header — not structured by mailparser.
-      deliveredTo: _getHeader(parsed, 'delivered-to'),
+      // Delivered-To and forwarding headers are routing headers — not
+      // structured by mailparser; read as raw strings.
+      deliveredTo:         _getHeader(parsed, 'delivered-to'),
+      xYahooForwarded:     _getHeader(parsed, 'x-yahoo-forwarded'),
+      xGoogleOriginalFrom: _getHeader(parsed, 'x-google-original-from'),
+      resentFrom:          _getHeader(parsed, 'resent-from'),
+      resentSender:        _getHeader(parsed, 'resent-sender'),
     },
   };
 

@@ -85,7 +85,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 390;
+var BUILD_NUMBER = 391;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -270,6 +270,24 @@ var URGENCY_CHECKS = [
       /account.{0,25}compromised/i, /security\s+alert\b/i,
       /unusual\s+(sign.?in|login|activity)/i, /your\s+account\s+has\s+been\s+hacked/i,
       /data\s+breach/i, /intrusion\s+detected/i
+    ]
+  },
+  {
+    // Detects phone numbers where digit positions have been replaced with
+    // visually similar letters (I/l → 1, O → 0) to evade automated phone-number
+    // detectors while remaining readable to humans.  This technique is used in
+    // payment-phishing and tech-support scams to embed fake support numbers that
+    // route victims to attacker-controlled call centres.
+    label: 'Obfuscated Phone Number',
+    severity: 'medium',
+    strength: 'strong',
+    context: 'where digits are replaced with visually similar letters — a technique used to include fake support numbers that bypass automated detection',
+    patterns: [
+      // Letter I or l in place of digit 1 at the start of a US phone number;
+      // O optionally used in place of 0 within the remaining digit groups.
+      /\b[Il][\s(.]?[\dOo]{3}[\s).\-]\s*[\dOo]{3}[\s.\-]\s*[\dOo]{4}\b/,
+      // O used in place of 0 in a toll-free 1-8OO number (e.g. 1-8OO-xxx-xxxx).
+      /\b1[\s\-.]?8[Oo]{2}[\s\-.][\dOo]{3}[\s\-.][\dOo]{4}\b/
     ]
   }
 ];
