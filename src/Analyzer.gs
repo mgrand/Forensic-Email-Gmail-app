@@ -82,10 +82,6 @@ function _buildSummary(riskRating, indicators, mods) {
     return 'All detected indicators are allowlisted. None are considered a risk by the user.';
   }
 
-  var highCount = contributing.filter(function(i) {
-    return i.severity === 'high' || i.severity === 'critical';
-  }).length;
-
   var categories = indicators.map(function(i) { return i.category; });
   // Deduplicate
   var unique = categories.filter(function(c, idx) { return categories.indexOf(c) === idx; });
