@@ -1,0 +1,15 @@
+{
+  "email": "legitimate/ADHD as a neurodiversity.eml",
+  "_description": "Mailing list email with two Delivered-To headers — verifies first-header-only parsing for To and Delivered-To",
+  "modules": {
+    "spoofing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "addressed to main@aspergers-mensa.groups.io but was delivered to mgrand@markgrand.com"
+        }
+      ]
+    }
+  }
+}

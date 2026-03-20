@@ -1,0 +1,183 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:450a:b0:506:1e46:88e2 with SMTP id lr10csp1296635qtb;
+        Thu, 19 Mar 2026 17:12:21 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AJvYcCWHs5Rea4Jhn+XD5mqdnk5iPcrPN3vWmQ5rFT1M3F+tcbss4JHq0zP29ZnsVhuZIB+BHrdURtQ=@markgrand.com
+X-Received: by 2002:a05:7022:ff46:b0:11b:9386:826c with SMTP id a92af1059eb24-12a726d4bd1mr522350c88.41.1773965540975;
+        Thu, 19 Mar 2026 17:12:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1773965540; cv=none;
+        d=google.com; s=arc-20240605;
+        b=SHGunLGm70+Xgw++XI4qUenqrDhJvuheSUwHmVAIwImEzJ4AG4zMUkTQ4uCa2QniIM
+         BMMxpboyD+x2K6KRIebxnZrKqArRGATNvgO+TOuLC6rkW1AarwWuECy2Evo59gWJR2JV
+         cNCmEzwtRopkuvbTeWNp8EsLMah0G8qp0jQAgfDFuo+GoDbl36KKfZvaEJTckOhVXqOA
+         m89SFLLl+1oqshDbTq61unNJ6n74K1lVr7nLU7DtzHMvLjwKqG3LmBFO27NICw6MSjgp
+         e/kzy3GtjsacrmpGksW9hw8jXGwNU3CLXZV7cwACccw/OGyxMWMiMd9+MHVxBm43q6XV
+         eMNA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-unsubscribe-post:reply-to:delivered-to
+         :mailing-list:list-id:sender:list-help:list-subscribe:precedence
+         :message-id:in-reply-to:references:date:mime-version:user-agent:from
+         :to:subject:dkim-signature;
+        bh=FlXfzQU3WKcfm/aO5hQ2WJF5hwvtC3hG2KskQP9oVAQ=;
+        fh=PxIpmviC8aGTIihPLuMEkFjhCLYXR25UOJhBloGBmC0=;
+        b=cey7IL3nJqTZtGUCravvHocl5j9kWPFAczDnxe9RuNOTIFksGCEItMyuKtbfw220Os
+         gUb8LGk9hk64TBpXDga0ZND9Fuihbq9TqftrdVg3Egp3RF2nz0hcn4hJzibF4eayFo+q
+         FEPYcssUGcSMgIKv8/k4StlKVqfs5XFjJ8moG2HTsuBbUOd2alls0V8lcDKbna3vNBAC
+         bx5D6lLZ+ElnqzeexaxH3Oxb4LORM+F6v/1lGq0wlESmMP1RAKhPIToaFrGSKYAFBSvP
+         2XaxrCb2+b8mAUxspDFYTo0EjvKwbEidNWCVjpXHccxTn3snsSjWS9Ims43P2BjV4L/2
+         tiVQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@groups.io header.s=groups1 header.b=a5cDFZLa;
+       spf=pass (google.com: domain of bounce+9281+32645+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) smtp.mailfrom=bounce+9281+32645+10101147+14634124@groups.io;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=groups.io
+Return-Path: <bounce+9281+32645+10101147+14634124@groups.io>
+Received: from mail07.groups.io (mail07.groups.io. [173.255.243.56])
+        by mx.google.com with ESMTPS id a92af1059eb24-12a736f8ac9si1496330c88.75.2026.03.19.17.12.20
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 19 Mar 2026 17:12:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+9281+32645+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) client-ip=173.255.243.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@groups.io header.s=groups1 header.b=a5cDFZLa;
+       spf=pass (google.com: domain of bounce+9281+32645+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) smtp.mailfrom=bounce+9281+32645+10101147+14634124@groups.io;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=groups.io
+DKIM-Signature: a=rsa-sha256; bh=FlXfzQU3WKcfm/aO5hQ2WJF5hwvtC3hG2KskQP9oVAQ=;
+ c=relaxed/relaxed; d=groups.io;
+ h=From:Subject:Date:Message-ID:To:Cc:In-Reply-To:References:Reply-To:Sender:List-Id:List-Post:List-Subscribe:List-Unsubscribe:List-Help:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=groups1; t=1773965540; v=1; x=1774224740;
+ b=a5cDFZLaGM0fL4qmHxX4iKV2lTwTELfUDNIfcW9YXw7Ox5aMShDLpvMyHJFZrzW0zHbGMRqj
+ hQd84X1PcsyQ+RvEhvdEIJPGvcIopJvMBq0Bk5rUs/XN2JLcdUE8MHsyjJ6mPDwrXWGV3PPdAUn
+ 7hJ81cqrFNEjDRLEjmVF/Xv8Vh4fa0PVA8/WWPjsN2/x2JKBbHDqiOIqBMhMxYRCOt6FG6CXidL
+ /37rSOZogQDp9/RIqPc+aUBfuh//3PBveXkqaz9dhbYUTSB36osun+mmyslC6kEUL9rOsd29o54
+ 5D2gaStecgxQ+3NJl4cFXGIGpLyjzzamCzaBFAbRzN8Jg==
+X-Received: by 127.0.0.2 with SMTP id r5ElYY10102482xVBzcLcjtsg; Thu, 19 Mar 2026 17:12:20 -0700
+Subject: Re: [Aspergers-Mensa] ADHD as a neurodiversity
+To: main@Aspergers-Mensa.groups.io
+From: "Dr M C Nelson via groups.io" <drmcnelson=gmail.com@groups.io>
+X-Originating-Location: Morristown, New Jersey, US (96.240.12.191)
+X-Originating-Platform: Linux Firefox 148
+User-Agent: GROUPS.IO Web Poster
+MIME-Version: 1.0
+Date: Thu, 19 Mar 2026 17:12:20 -0700
+References: <50F14471-5411-4842-87AF-20C1CC30DA52@gmail.com> <267641.1773938548896677609@groups.io> <489903.1773941977322594599@groups.io> <23CAD681-AA7B-431B-A975-2C53F6FE28ED@gmail.com> <267641.1773957032709020831@groups.io> <BB3C3ECA-3E50-4A7F-B5A0-60318C05D5DD@gmail.com> <CAJu6fEtFTkFk8Th55kO73Zy7paSJthR7HFcqDrCrAOZg9pc8bg@mail.gmail.com> <FA7B092D-F431-47CE-82F3-C5B8087BA512@gmail.com>
+In-Reply-To: <FA7B092D-F431-47CE-82F3-C5B8087BA512@gmail.com>
+Message-ID: <496528.1773965540307488076@groups.io>
+Precedence: Bulk
+List-Subscribe: <mailto:main+subscribe@Aspergers-Mensa.groups.io>
+List-Help: <mailto:main+help@Aspergers-Mensa.groups.io>
+Sender: main@Aspergers-Mensa.groups.io
+List-Id: <main.Aspergers-Mensa.groups.io>
+Mailing-List: list main@Aspergers-Mensa.groups.io; contact main+owner@Aspergers-Mensa.groups.io
+Delivered-To: mailing list main@Aspergers-Mensa.groups.io
+Reply-To: main@Aspergers-Mensa.groups.io
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://Aspergers-Mensa.groups.io/g/main/leave/14634124/10101147/821432284/plugh>
+X-Gm-Message-State: eEiH8nBLj4Dqp4Kag2d66COZx10101147AA=
+Content-Type: multipart/alternative; boundary="EAptVi2I2TVKYh1JpP2R"
+
+--EAptVi2I2TVKYh1JpP2R
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+It's about 1.05GeV (gamma ray) to create an electronic and positron as a pa=
+ir.=C2=A0 =C2=A0That is energy equivalent to the rest energy of the two par=
+ticles, about 0.5GeV each.=C2=A0 But to do this experimentally, we throw it=
+ at the electric field of "a" nucleus, metal foils for example.=C2=A0 =C2=
+=A0(That is, some poor nucleus got volunteered for this by a bunch of physi=
+cists).=C2=A0 =C2=A0 When the particle and its anti particle find each othe=
+r, they annihilate and we have the gamma ray back again.
+
+But there is quite a repertoire of processes with particle-antiparticle pai=
+rs appearing and disappearing - see self energy of the electron.
+
+And there is a set of interesting things that happen in the "vacuum" betwee=
+n two metal plates simply by imposing a boundary condition.=C2=A0 That's pr=
+etty amazing actually.
+
+
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+Groups.io Links: You receive all messages sent to this group.
+View/Reply Online (#32645): https://Aspergers-Mensa.groups.io/g/main/messag=
+e/32645
+Mute This Topic: https://groups.io/mt/118354357/10101147
+Group Owner: main+owner@Aspergers-Mensa.groups.io
+Unsubscribe: https://Aspergers-Mensa.groups.io/g/main/leave/14634124/101011=
+47/821432284/xyzzy [mgrand@markgrand.com]
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+
+
+
+--EAptVi2I2TVKYh1JpP2R
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div>It's about 1.05GeV (gamma ray) to create an electronic and positron as=
+ a pair.&nbsp; &nbsp;That is energy equivalent to the rest energy of the tw=
+o particles, about 0.5GeV each.&nbsp; But to do this experimentally, we thr=
+ow it at the electric field of "a" nucleus, metal foils for example.&nbsp; =
+&nbsp;(That is, some poor nucleus got volunteered for this by a bunch of ph=
+ysicists).&nbsp; &nbsp; When the particle and its anti particle find each o=
+ther, they annihilate and we have the gamma ray back again.&nbsp;</div>
+<div>&nbsp;</div>
+<div>But there is quite a repertoire of processes with particle-antiparticl=
+e pairs appearing and disappearing - see self energy of the electron.</div>
+<div>&nbsp;</div>
+<div>And there is a set of interesting things that happen in the "vacuum" b=
+etween two metal plates simply by imposing a boundary condition.&nbsp; That=
+'s pretty amazing actually.</div>
+
+
+<div width=3D"1" style=3D"color:white;clear:both">_._,_._,_</div>
+
+<hr>
+
+
+Groups.io Links:<p>
+
+
+ =20
+    You receive all messages sent to this group.
+ =20
+ =20
+
+
+<p>
+<a target=3D"_blank" href=3D"https://Aspergers-Mensa.groups.io/g/main/messa=
+ge/32645">View/Reply Online (#32645)</a> |
+
+
+  <a target=3D"_blank" href=3D"mailto:main@Aspergers-Mensa.groups.io?subjec=
+t=3DRe:%20Re%3A%20%5BAspergers-Mensa%5D%20ADHD%20as%20a%20neurodiversity">R=
+eply to Group</a>
+ =20
+    | <a target=3D"_blank" href=3D"mailto:drmcnelson@gmail.com?subject=3DPr=
+ivate:%20Re:%20Re%3A%20%5BAspergers-Mensa%5D%20ADHD%20as%20a%20neurodiversi=
+ty">Reply to Sender</a>
+ =20
+
+|
+
+  <a target=3D"_blank" href=3D"https://groups.io/mt/118354357/10101147">Mut=
+e This Topic</a>
+
+
+| <a href=3D"https://Aspergers-Mensa.groups.io/g/main/post">New Topic</a>
+
+<br>
+
+
+
+
+<a href=3D"https://Aspergers-Mensa.groups.io/g/main/editsub/10101147">Your =
+Subscription</a> |
+<a href=3D"mailto:main+owner@Aspergers-Mensa.groups.io">Contact Group Owner=
+</a> |
+
+<a href=3D"https://Aspergers-Mensa.groups.io/g/main/leave/14634124/10101147=
+/821432284/xyzzy">Unsubscribe</a>
+
+ [mgrand@markgrand.com]<br>
+<div width=3D"1" style=3D"color:white;clear:both">_._,_._,_</div>
+
+
+--EAptVi2I2TVKYh1JpP2R--

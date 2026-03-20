@@ -53,9 +53,7 @@ async function loadEmail(relativePath) {
       replyTo: parsed.replyTo
         ? parsed.replyTo.text
         : _getHeader(parsed, 'reply-to'),
-      to: parsed.to
-        ? parsed.to.text
-        : _getHeader(parsed, 'to'),
+      to: _getHeader(parsed, 'to'),
       // Delivered-To and forwarding headers are routing headers — not
       // structured by mailparser; read as raw strings.
       deliveredTo:         _getHeader(parsed, 'delivered-to'),
@@ -82,6 +80,7 @@ async function loadEmail(relativePath) {
 function _getHeader(parsed, name) {
   var val = parsed.headers.get(name.toLowerCase());
   if (val === undefined || val === null) return '';
+  if (Array.isArray(val)) val = val[0];
   if (typeof val === 'string') return val;
   // Fallback: coerce structured objects to string
   return val.text || val.value || String(val);

@@ -114,6 +114,7 @@ describe('onGmailMessage()', function () {
       getDate:      function () { return new Date('2024-01-15'); },
       getPlainBody: function () { return 'Hello, this is a test email body.'; },
       getBody:      function () { return '<html><body><p>Hello</p></body></html>'; },
+      getRawContent: function () { return ''; },
       getHeader:    function () { return ''; },
       getAttachments: function () { return []; }
     };

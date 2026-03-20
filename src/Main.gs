@@ -33,6 +33,7 @@ function onGmailMessage(e) {
   var htmlBody  = msg.getBody();
   var fullBody  = msg.getPlainBody();
   var wasTruncated = fullBody.length > CONFIG.BODY_MAX_LENGTH;
+  var rawContent = msg.getRawContent();
 
   var emailData = {
     subject:         msg.getSubject(),
@@ -47,8 +48,8 @@ function onGmailMessage(e) {
       authResults:         msg.getHeader('Authentication-Results') || '',
       arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
       replyTo:             msg.getHeader('Reply-To') || '',
-      deliveredTo:         msg.getHeader('Delivered-To') || '',
-      to:                  msg.getHeader('To') || '',
+      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
+      to:                  _getFirstHeader(rawContent, 'To'),
       // Forwarding/relay headers — stamped when a message is auto-forwarded
       // through a free email account or a standards-compliant relay.  Not
       // always exposed by the Gmail API; values default to '' when absent.
@@ -117,6 +118,7 @@ function onAnalyzeFullEmail(e) {
   var htmlBody = msg.getBody();
 
   var fullBodyFull = msg.getPlainBody();
+  var rawContent = msg.getRawContent();
   var emailData = {
     subject:         msg.getSubject(),
     from:            msg.getFrom(),
@@ -130,8 +132,8 @@ function onAnalyzeFullEmail(e) {
       authResults:         msg.getHeader('Authentication-Results') || '',
       arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
       replyTo:             msg.getHeader('Reply-To') || '',
-      deliveredTo:         msg.getHeader('Delivered-To') || '',
-      to:                  msg.getHeader('To') || '',
+      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
+      to:                  _getFirstHeader(rawContent, 'To'),
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
       xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
       resentFrom:          msg.getHeader('Resent-From') || '',
@@ -214,6 +216,24 @@ function recordScanStatistics() {
  * @param {string} html
  * @returns {string}
  */
+/**
+ * Returns the value of the first occurrence of a named header from the raw
+ * RFC 2822 message.  GmailMessage.getHeader() does not document which
+ * occurrence it returns when a header appears more than once (e.g.
+ * Delivered-To).  This helper is deterministic: it always returns the
+ * topmost (first) occurrence, with folded continuation lines joined.
+ *
+ * @param {string} rawContent  Full raw message from msg.getRawContent().
+ * @param {string} name        Header name (case-insensitive).
+ * @returns {string} Trimmed header value, or '' if not found.
+ */
+function _getFirstHeader(rawContent, name) {
+  var re = new RegExp('^' + name + ':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)', 'mi');
+  var m = re.exec(rawContent);
+  if (!m) return '';
+  return m[1].replace(/\r?\n[ \t]+/g, ' ').trim();
+}
+
 function _plainBodyWithoutAltText(html) {
   if (!html) return '';
   return html
