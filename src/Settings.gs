@@ -65,25 +65,8 @@ function saveModuleSettings(e) {
     var accessToken = e.gmail.accessToken;
 
     GmailApp.setCurrentMessageAccessToken(accessToken);
-    var msg      = GmailApp.getMessageById(messageId);
-    var htmlBody = msg.getBody();
-    var fullBody = msg.getPlainBody();
-    var wasTruncated = fullBody.length > CONFIG.BODY_MAX_LENGTH;
-
-    var emailData = {
-      subject:      msg.getSubject(),
-      from:         msg.getFrom(),
-      date:         msg.getDate().toDateString(),
-      body:         fullBody.substring(0, CONFIG.BODY_MAX_LENGTH),
-      htmlBody:     htmlBody,
-      links:        _extractLinks(htmlBody),
-      wasTruncated: wasTruncated,
-      headers: {
-        authResults:    msg.getHeader('Authentication-Results') || '',
-        arcAuthResults: msg.getHeader('ARC-Authentication-Results') || '',
-        replyTo:        msg.getHeader('Reply-To') || ''
-      }
-    };
+    var msg       = GmailApp.getMessageById(messageId);
+    var emailData = _buildEmailData(msg, true);
 
     var result = analyzeEmailLocally(emailData, msg, newMods);
     try {

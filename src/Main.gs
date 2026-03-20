@@ -30,35 +30,7 @@ function onGmailMessage(e) {
   GmailApp.setCurrentMessageAccessToken(accessToken);
   var msg = GmailApp.getMessageById(messageId);
 
-  var htmlBody  = msg.getBody();
-  var fullBody  = msg.getPlainBody();
-  var wasTruncated = fullBody.length > CONFIG.BODY_MAX_LENGTH;
-  var rawContent = msg.getRawContent();
-
-  var emailData = {
-    subject:         msg.getSubject(),
-    from:            msg.getFrom(),
-    date:            msg.getDate().toDateString(),
-    body:            fullBody.substring(0, CONFIG.BODY_MAX_LENGTH),
-    bodyForUrgency:  _plainBodyWithoutAltText(htmlBody).substring(0, CONFIG.BODY_MAX_LENGTH),
-    htmlBody:        htmlBody,
-    links:           _extractLinks(htmlBody),
-    wasTruncated:    wasTruncated,
-    headers: {
-      authResults:         msg.getHeader('Authentication-Results') || '',
-      arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:             msg.getHeader('Reply-To') || '',
-      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
-      to:                  _getFirstHeader(rawContent, 'To'),
-      // Forwarding/relay headers — stamped when a message is auto-forwarded
-      // through a free email account or a standards-compliant relay.  Not
-      // always exposed by the Gmail API; values default to '' when absent.
-      xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
-      xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
-      resentFrom:          msg.getHeader('Resent-From') || '',
-      resentSender:        msg.getHeader('Resent-Sender') || ''
-    }
-  };
+  var emailData = _buildEmailData(msg, true);
 
   var mods   = getModuleSettings();
   var result = analyzeEmailLocally(emailData, msg, mods);
@@ -115,31 +87,7 @@ function onAnalyzeFullEmail(e) {
   GmailApp.setCurrentMessageAccessToken(accessToken);
   var msg = GmailApp.getMessageById(messageId);
 
-  var htmlBody = msg.getBody();
-
-  var fullBodyFull = msg.getPlainBody();
-  var rawContent = msg.getRawContent();
-  var emailData = {
-    subject:         msg.getSubject(),
-    from:            msg.getFrom(),
-    date:            msg.getDate().toDateString(),
-    body:            fullBodyFull,
-    bodyForUrgency:  _plainBodyWithoutAltText(htmlBody),
-    htmlBody:        htmlBody,
-    links:           _extractLinks(htmlBody),
-    wasTruncated:    false,
-    headers: {
-      authResults:         msg.getHeader('Authentication-Results') || '',
-      arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
-      replyTo:             msg.getHeader('Reply-To') || '',
-      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
-      to:                  _getFirstHeader(rawContent, 'To'),
-      xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
-      xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
-      resentFrom:          msg.getHeader('Resent-From') || '',
-      resentSender:        msg.getHeader('Resent-Sender') || ''
-    }
-  };
+  var emailData = _buildEmailData(msg, false);
 
   var mods   = getModuleSettings();
   var result = analyzeEmailLocally(emailData, msg, mods);
@@ -232,6 +180,51 @@ function _getFirstHeader(rawContent, name) {
   var m = re.exec(rawContent);
   if (!m) return '';
   return m[1].replace(/\r?\n[ \t]+/g, ' ').trim();
+}
+
+/**
+ * Builds the complete emailData object from a GmailMessage for use by all
+ * analysis entry points.  Centralising construction here ensures that every
+ * caller provides the same set of fields, preventing partial re-scans.
+ *
+ * @param {GmailMessage} msg      - The message to read.  The caller must have
+ *   already called GmailApp.setCurrentMessageAccessToken() before invoking
+ *   this function.
+ * @param {boolean}      truncate - When true, body and bodyForUrgency are
+ *   capped at CONFIG.BODY_MAX_LENGTH characters (initial scan and settings-
+ *   change re-scan).  When false the full untruncated text is returned
+ *   (onAnalyzeFullEmail).
+ * @returns {Object} emailData ready to pass to analyzeEmailLocally().
+ */
+function _buildEmailData(msg, truncate) {
+  var htmlBody   = msg.getBody();
+  var fullBody   = msg.getPlainBody();
+  var rawContent = msg.getRawContent();
+  var wasTruncated = truncate && fullBody.length > CONFIG.BODY_MAX_LENGTH;
+
+  return {
+    subject:        msg.getSubject(),
+    from:           msg.getFrom(),
+    date:           msg.getDate().toDateString(),
+    body:           truncate ? fullBody.substring(0, CONFIG.BODY_MAX_LENGTH) : fullBody,
+    bodyForUrgency: truncate
+      ? _plainBodyWithoutAltText(htmlBody).substring(0, CONFIG.BODY_MAX_LENGTH)
+      : _plainBodyWithoutAltText(htmlBody),
+    htmlBody:       htmlBody,
+    links:          _extractLinks(htmlBody),
+    wasTruncated:   wasTruncated,
+    headers: {
+      authResults:         msg.getHeader('Authentication-Results') || '',
+      arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
+      replyTo:             msg.getHeader('Reply-To') || '',
+      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
+      to:                  _getFirstHeader(rawContent, 'To'),
+      xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
+      xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
+      resentFrom:          msg.getHeader('Resent-From') || '',
+      resentSender:        msg.getHeader('Resent-Sender') || ''
+    }
+  };
 }
 
 function _plainBodyWithoutAltText(html) {
