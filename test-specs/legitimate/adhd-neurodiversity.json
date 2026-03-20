@@ -5,7 +5,7 @@
     "spoofing": {
       "indicators": [
         {
-          "severity": "medium",
+          "severity": "low",
           "category": "Recipient Address Mismatch",
           "description": "addressed to main@aspergers-mensa.groups.io but was delivered to mgrand@markgrand.com"
         }

@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "Recipient Address Mismatch",
-          "description": "/was addressed to davidvaluska91-bbinc@yahoo\\.com but was delivered to mgrand@markgrand\\.com/"
+          "description": "/was addressed to davidvaluska91-bbinc@yahoo\\.com but was delivered to mgrand@markgrand\\.com.*Phishing campaigns often hide the real recipient list/"
         },
         {
           "severity": "low",

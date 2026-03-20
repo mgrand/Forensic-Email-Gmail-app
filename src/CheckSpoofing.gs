@@ -74,12 +74,18 @@ function checkSenderSpoofing(headers, from) {
   if (deliveredTo && toHeader) {
     var toEmail = (toHeader.match(/<([^>]+)>/) || [null, toHeader])[1].trim();
     if (toEmail && toEmail !== deliveredTo) {
+      var toDomain = toEmail.split('@')[1] || '';
+      var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
+      var recipientDesc = 'This email was addressed to ' + toEmail + ' but was delivered to ' +
+                          deliveredTo + '.';
+      if (recipientSeverity !== 'low') {
+        recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
+                         'by placing a decoy address in the "To" field.';
+      }
       indicators.push({
-        module: 'Sender Spoofing', severity: 'medium',
+        module: 'Sender Spoofing', severity: recipientSeverity,
         category: 'Recipient Address Mismatch',
-        description: 'This email was addressed to ' + toEmail + ' but was delivered to ' +
-                     deliveredTo + '. Phishing campaigns often hide the real recipient list ' +
-                     'by placing a decoy address in the "To" field.'
+        description: recipientDesc
       });
     }
   }
