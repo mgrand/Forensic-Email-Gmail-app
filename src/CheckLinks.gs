@@ -286,10 +286,16 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
     });
     groupOrder.forEach(function(urlDomain) {
       var group  = groups[urlDomain];
-      var bullets = group.slice(0, 3).map(function(l) {
-        return '\n\u2022 ' + l.textDomain + ' <b>\u21D2</b> ' + l.urlDomain;
+      var uniqueTextDomains = [];
+      var seenText = {};
+      group.forEach(function(l) {
+        if (!seenText[l.textDomain]) { seenText[l.textDomain] = true; uniqueTextDomains.push(l.textDomain); }
       });
-      var suffix = bullets.join('') + (group.length > 3 ? '\n\u2022 \u2026' : '');
+      var displayBullets = uniqueTextDomains.slice(0, 3).map(function(d) { return '\n\u2022 ' + d; });
+      var suffix = '\nLinks displayed as going to'
+        + displayBullets.join('')
+        + (uniqueTextDomains.length > 3 ? '\n\u2022 \u2026' : '')
+        + '\nactually go to ' + urlDomain;
       newIndicators.push({
         module: 'Link Analysis', severity: severity,
         category: category,
