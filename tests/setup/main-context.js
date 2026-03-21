@@ -13,7 +13,7 @@ var ALL_FILES = [
   'Settings.gs',
   'Analyzer.gs',
   'CheckAuth.gs',
-  'CheckSpoofing.gs',
+  'CheckRouting.gs',
   'CheckTyposquatting.gs',
   'CheckLinks.gs',
   'CheckUrgency.gs',

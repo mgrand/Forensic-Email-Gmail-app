@@ -5,7 +5,7 @@
 // Module keys stored in UserProperties. Default is enabled (true) when absent.
 var MODULE_KEYS = {
   auth:          'mod_auth',
-  spoofing:      'mod_spoofing',
+  routing:       'mod_routing',
   typosquatting: 'mod_typosquatting',
   links:         'mod_links',
   urgency:       'mod_urgency',
@@ -18,7 +18,7 @@ var MODULE_KEYS = {
  * Returns the current module enable/disable settings for the active user.
  * Modules default to enabled (true) when no setting has been stored yet.
  *
- * @returns {{ auth, spoofing, typosquatting, links, urgency, credentials, attachments, html }}
+ * @returns {{ auth, routing, typosquatting, links, urgency, credentials, attachments, html }}
  */
 function getModuleSettings() {
   var props = PropertiesService.getUserProperties();

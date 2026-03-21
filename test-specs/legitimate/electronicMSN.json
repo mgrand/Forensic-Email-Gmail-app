@@ -3,7 +3,7 @@
   "_description": "Medicare eMSN notification routed through govdelivery.com — redirect tracking URLs flagged, no Anchor Text Mismatch (anchor text accurately names the redirect destination)",
   "modules": {
     "auth": {},
-    "spoofing": { "noIndicators": true },
+    "routing": { "noIndicators": true },
     "typosquatting": { "noIndicators": true },
     "links": {
       "indicators": [

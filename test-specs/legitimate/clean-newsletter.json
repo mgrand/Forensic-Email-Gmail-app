@@ -3,7 +3,7 @@
   "_description": "Simple legitimate newsletter — expects zero indicators from all modules",
   "modules": {
     "auth":          { "noIndicators": true },
-    "spoofing":      { "noIndicators": true },
+    "routing":       { "noIndicators": true },
     "typosquatting": { "noIndicators": true },
     "links":         { "noIndicators": true },
     "urgency":       { "noIndicators": true },

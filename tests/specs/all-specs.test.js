@@ -36,7 +36,7 @@ const { matchIndicators }     = require('../lib/matcher');
 
 var MODULE_FUNCTION = {
   auth:          'checkAuthentication',
-  spoofing:      'checkSenderSpoofing',
+  routing:       'checkEmailRouting',
   typosquatting: 'checkTyposquatting',
   links:         'checkLinks',
   urgency:       'checkUrgencyLanguage',
@@ -122,7 +122,7 @@ if (allSpecs.length === 0) {
               case 'auth':
                 result = ctx[fnName](emailData.headers);
                 break;
-              case 'spoofing':
+              case 'routing':
                 result = ctx[fnName](emailData.headers, emailData.from);
                 break;
               case 'typosquatting':

@@ -902,7 +902,7 @@ describe('buildSettingsCard()', function () {
 
     var labels = switches.map(function (s) { return s._text; });
     expect(labels).toContain('Authentication');
-    expect(labels).toContain('Sender Spoofing');
+    expect(labels).toContain('Email Routing');
     expect(labels).toContain('Typosquatting');
     expect(labels).toContain('Link Analysis');
     expect(labels).toContain('Urgency Language');

@@ -42,7 +42,7 @@ needed when adding a new spec.
       ]
     },
 
-    "spoofing": {
+    "routing": {
       "noIndicators": false,
       "indicators": [
         {
@@ -76,7 +76,7 @@ needed when adding a new spec.
 | Key | Module tested |
 |---|---|
 | `"auth"` | Email Authentication (SPF, DKIM, DMARC) |
-| `"spoofing"` | Sender Spoofing |
+| `"routing"` | Email Routing |
 | `"typosquatting"` | Typosquatting |
 | `"links"` | Suspicious Links |
 | `"urgency"` | Urgency Language |

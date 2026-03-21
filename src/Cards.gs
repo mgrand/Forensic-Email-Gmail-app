@@ -4,7 +4,7 @@
 // Kept here so both Cards.gs (display) and Settings.gs (save) reference the same shape.
 var MODULE_CONFIG = [
   { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks' },
-  { key: 'mod_spoofing',      modKey: 'spoofing',      label: 'Sender Spoofing',       hint: 'Display name vs. domain, Reply-To mismatch' },
+  { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address' },
   { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks' },
   { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch' },
   { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams' },

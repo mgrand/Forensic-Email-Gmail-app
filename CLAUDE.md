@@ -52,7 +52,7 @@ src/
   Main.gs            Trigger entry points (see below)
   Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
   CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-  CheckSpoofing.gs   Module 2 — Sender Spoofing
+  CheckRouting.gs    Module 2 — Email Routing
   CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
   CheckLinks.gs      Module 4 — Suspicious Links
   CheckUrgency.gs    Module 5 — Urgency & Threat Language
@@ -89,7 +89,7 @@ User opens email → onGmailMessage(e)
   → getModuleSettings()      [reads mod_* keys from UserProperties]
   → analyzeEmailLocally(emailData, msg, mods)
       → checkAuthentication()       — SPF / DKIM / DMARC headers
-      → checkSenderSpoofing()       — display name and Reply-To tricks
+      → checkEmailRouting()         — display name, Reply-To, and recipient address checks
       → checkTyposquatting()        — lookalike sender domain
       → checkLinks()                — IP links, shorteners, anchor mismatch
       → checkUrgencyLanguage()      — pressure tactics and threats
@@ -129,7 +129,7 @@ Risk roll-up logic in `aggregateRisk()`:
 
 ### Module toggle system
 
-`PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_spoofing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
+`PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_routing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
 
 ### CONFIG thresholds (Config.gs)
 
@@ -250,13 +250,13 @@ This prevents the repo from reaching a state where a spec references an `.eml` f
         { "severity": "high", "description": "spf=fail" }
       ]
     },
-    "spoofing": { "noIndicators": true },
+    "routing": { "noIndicators": true },
     "links":    {}
   }
 }
 ```
 
-**Module keys:** `auth`, `spoofing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
+**Module keys:** `auth`, `routing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
 
 **Assertion options per module entry:**
 - `"noIndicators": true` — assert zero indicators returned

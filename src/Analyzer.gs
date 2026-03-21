@@ -14,7 +14,7 @@
  *
  * @param {{ subject, from, date, body, bodyForUrgency, htmlBody, links, headers }} emailData
  * @param {GmailMessage} message - Raw GmailMessage (needed for attachments)
- * @param {{ auth, spoofing, typosquatting, links, urgency, credentials, attachments, html }} mods
+ * @param {{ auth, routing, typosquatting, links, urgency, credentials, attachments, html }} mods
  * @returns {{ riskRating: string, summary: string, indicators: Array }}
  */
 function analyzeEmailLocally(emailData, message, mods) {
@@ -22,7 +22,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   var fromDomain = _extractDomain(emailData.from);
 
   if (mods.auth)          _concat(indicators, checkAuthentication(emailData.headers, emailData.from));
-  if (mods.spoofing)      _concat(indicators, checkSenderSpoofing(emailData.headers, emailData.from));
+  if (mods.routing)       _concat(indicators, checkEmailRouting(emailData.headers, emailData.from));
   if (mods.typosquatting) _concat(indicators, checkTyposquatting(emailData.from, fromDomain));
   if (mods.links)         _concat(indicators, checkLinks(emailData.links));
   if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body));
@@ -58,7 +58,7 @@ function _aggregateRisk(indicators) {
 function _buildSummary(riskRating, indicators, mods) {
   var activeModules = [];
   var modLabels = {
-    auth: 'authentication', spoofing: 'sender spoofing', typosquatting: 'typosquatting',
+    auth: 'authentication', routing: 'email routing', typosquatting: 'typosquatting',
     links: 'link analysis', urgency: 'urgency language', credentials: 'credential harvesting',
     attachments: 'attachments', html: 'HTML manipulation'
   };

@@ -2,7 +2,7 @@
   "email": "legitimate/ADHD as a neurodiversity.eml",
   "_description": "Mailing list email with two Delivered-To headers — verifies first-header-only parsing for To and Delivered-To",
   "modules": {
-    "spoofing": {
+    "routing": {
       "indicators": [
         {
           "severity": "low",

@@ -3,7 +3,7 @@
   "_description": "Legitimate email with www-prefixed href — anchor text mismatch must not be flagged",
   "modules": {
     "auth":          {},
-    "spoofing":      {},
+    "routing":       {},
     "typosquatting": {},
     "links":         { "indicators": [{ "severity": "low", "category": "Unencrypted HTTP Links", "description": "2 links use plain HTTP" }] },
     "urgency":       {},

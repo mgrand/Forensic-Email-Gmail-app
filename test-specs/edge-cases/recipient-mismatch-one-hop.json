@@ -2,7 +2,7 @@
   "email": "edge-cases/recipient-mismatch-one-hop.eml",
   "_description": "Two Delivered-To headers — one forwarding hop — should say 'forwarded through a third party'",
   "modules": {
-    "spoofing": {
+    "routing": {
       "indicators": [
         {
           "severity": "medium",

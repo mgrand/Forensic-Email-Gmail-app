@@ -3,7 +3,7 @@
   "_description": "Bank of America AutoPay notification — legitimate transactional email must produce no threat indicators",
   "modules": {
     "auth":          { "noIndicators": true },
-    "spoofing":      { "noIndicators": true },
+    "routing":       { "noIndicators": true },
     "typosquatting": { "noIndicators": true },
     "links":         { "noIndicators": true },
     "urgency":       { "noIndicators": true },

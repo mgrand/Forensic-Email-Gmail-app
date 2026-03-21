@@ -1,6 +1,6 @@
-// CheckSpoofing.gs — Module 2: Sender Spoofing
+// CheckRouting.gs — Module 2: Email Routing
 
-function checkSenderSpoofing(headers, from) {
+function checkEmailRouting(headers, from) {
   var indicators = [];
 
   // Parse "Display Name <email@domain.com>" or bare "email@domain.com"
@@ -14,7 +14,7 @@ function checkSenderSpoofing(headers, from) {
     var brandInName = _findBrand(displayName);
     if (brandInName && FREE_EMAIL_PROVIDERS.indexOf(fromDomain) !== -1) {
       indicators.push({
-        module: 'Sender Spoofing', severity: 'high',
+        module: 'Email Routing', severity: 'high',
         category: 'Display Name Spoofing',
         description: 'The sender name "' + displayNameMatch[1].trim() + '" suggests ' + brandInName +
                      ' but the email was sent from ' + fromDomain + ', a free email provider.'
@@ -29,7 +29,7 @@ function checkSenderSpoofing(headers, from) {
     var alreadyFlagged = indicators.some(function(i) { return i.category === 'Display Name Spoofing'; });
     if (!alreadyFlagged) {
       indicators.push({
-        module: 'Sender Spoofing', severity: 'high',
+        module: 'Email Routing', severity: 'high',
         category: 'Address Local-Part Spoofing',
         description: 'The email address "' + emailAddress + '" contains the name of ' + brandInLocal +
                      ' but was sent from ' + fromDomain + ', a free email provider — not from ' + brandInLocal + ' itself.'
@@ -53,7 +53,7 @@ function checkSenderSpoofing(headers, from) {
       var isTrusted  = !!PropertiesService.getUserProperties()
                           .getProperty('trustedReplyTo.' + domainPair);
       indicators.push({
-        module: 'Sender Spoofing',
+        module: 'Email Routing',
         severity:    isTrusted ? 'allowlisted' : 'medium',
         category:    isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch',
         description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
@@ -95,7 +95,7 @@ function checkSenderSpoofing(headers, from) {
                          'by placing a decoy address in the "To" field.';
       }
       indicators.push({
-        module: 'Sender Spoofing', severity: recipientSeverity,
+        module: 'Email Routing', severity: recipientSeverity,
         category: 'Recipient Address Mismatch',
         description: recipientDesc
       });
@@ -129,7 +129,7 @@ function checkSenderSpoofing(headers, from) {
     var fwdDomain  = _extractDomain(fwdEmail);
     if (fwdDomain && FREE_EMAIL_PROVIDERS.indexOf(fwdDomain) !== -1) {
       indicators.push({
-        module: 'Sender Spoofing', severity: 'low',
+        module: 'Email Routing', severity: 'low',
         category: 'Forwarded via Free Email Provider',
         description: 'This email was relayed through ' + fwdEmail + ' (a free email account) ' +
                      'before being delivered to you. Phishing campaigns sometimes chain ' +

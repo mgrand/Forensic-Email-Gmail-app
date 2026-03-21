@@ -2,7 +2,7 @@
   "email": "phishing/You sent a payment.eml",
   "_description": "PayPal phishing — recipient mismatch, relay through Yahoo, obfuscated phone number",
   "modules": {
-    "spoofing": {
+    "routing": {
       "indicators": [
         {
           "severity": "medium",

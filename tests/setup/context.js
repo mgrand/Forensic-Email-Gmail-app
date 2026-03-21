@@ -12,7 +12,7 @@ var ANALYZER_FILES = [
   'Config.gs',
   'Analyzer.gs',
   'CheckAuth.gs',
-  'CheckSpoofing.gs',
+  'CheckRouting.gs',
   'CheckTyposquatting.gs',
   'CheckLinks.gs',
   'CheckUrgency.gs',
