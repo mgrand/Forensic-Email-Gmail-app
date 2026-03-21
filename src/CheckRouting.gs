@@ -73,7 +73,15 @@ function checkEmailRouting(headers, from) {
   var toHeader     = (headers.to || '').trim().toLowerCase();
   if (deliveredTo && toHeader) {
     var toEmail = (toHeader.match(/<([^>]+)>/) || [null, toHeader])[1].trim();
-    if (toEmail && toEmail !== deliveredTo) {
+    // Extract all addresses from the Cc header so we don't flag a mismatch
+    // when the Delivered-To address is legitimately listed there.
+    var ccHeader = (headers.cc || '').toLowerCase();
+    var ccAddresses = [];
+    var ccRe = /<([^>]+)>/g, ccM;
+    while ((ccM = ccRe.exec(ccHeader)) !== null) ccAddresses.push(ccM[1].trim());
+    if (!ccAddresses.length && ccHeader) ccAddresses.push(ccHeader.trim());
+    var deliveredToInCc = ccAddresses.indexOf(deliveredTo) !== -1;
+    if (toEmail && toEmail !== deliveredTo && !deliveredToInCc) {
       var toDomain = toEmail.split('@')[1] || '';
       var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
       // deliveredToAll is ordered newest-first (topmost header = final delivery).

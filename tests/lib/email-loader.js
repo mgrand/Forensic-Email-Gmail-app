@@ -54,6 +54,7 @@ async function loadEmail(relativePath) {
         ? parsed.replyTo.text
         : _getHeader(parsed, 'reply-to'),
       to: _getHeader(parsed, 'to'),
+      cc: _getHeader(parsed, 'cc'),
       // Delivered-To and forwarding headers are routing headers — not
       // structured by mailparser; read as raw strings.
       deliveredTo:         _getHeader(parsed, 'delivered-to'),

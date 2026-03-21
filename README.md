@@ -113,16 +113,20 @@ Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to 
 | Medium | DKIM Unaligned Signing Domain |
 | Medium | DMARC Not Configured |
 
-### Sender Spoofing
-Examines the From header, reply routing, and relay headers for five common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address; (4) a mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list; and (5) forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin.
+### Email Routing
+Examines the From header, reply routing, relay headers, and recipient addressing for nine common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address; (4) a mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list; (5) forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin; (6) a display name formatted as an email address (e.g. `"user@example.com" <attacker@evil.com>`), a trick used to make the visible name look like a trusted address; (7) an undisclosed-recipients `To` header, which hides the real distribution list; (8) a `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author; and (9) a `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender.
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Display Name Spoofing |
 | High | Address Local-Part Spoofing |
+| High | Display Name Formatted as Email Address |
 | Medium | Reply-To Mismatch |
 | Medium | Recipient Address Mismatch |
+| Medium | Undisclosed Recipients |
 | Low | Forwarded via Free Email Provider |
+| Low | Sender Header Mismatch |
+| Low | Return-Path Mismatch |
 
 ### Typosquatting / Lookalike Domains
 Compares the sender's domain against ~25 commonly impersonated targets (PayPal, Microsoft, Google, Apple, Amazon, major banks, and others). Uses three techniques: detecting the legitimate domain embedded as a subdomain (e.g. `paypal.com.evil.com`), detecting the brand name used as a prefix or suffix with hyphens (e.g. `paypal-security.com`), and computing Levenshtein edit distance after normalizing common character substitutions (`0→o`, `1→l`, `rn→m`, `vv→w`, etc.) to catch variants like `paypa1.com` or `micosoft.com`.
@@ -265,13 +269,13 @@ npm test -- --watch        # re-run on file changes
         { "severity": "high", "description": "spf=fail" }
       ]
     },
-    "spoofing": { "noIndicators": true },
+    "routing": { "noIndicators": true },
     "links":    {}
   }
 }
 ```
 
-**Module keys:** `auth`, `spoofing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
+**Module keys:** `auth`, `routing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
 
 **Assertion options per module entry:**
 
@@ -295,7 +299,7 @@ User opens an email
   → GmailApp reads subject, from, body, HTML, headers, links, attachments
   → analyzeEmailLocally() runs all enabled detection modules
       → checkAuthentication()       — SPF / DKIM / DMARC headers
-      → checkSenderSpoofing()       — display name, Reply-To, recipient mismatch, and relay tricks
+      → checkEmailRouting()         — display name, Reply-To, recipient mismatch, and relay tricks
       → checkTyposquatting()        — lookalike sender domain
       → checkLinks()                — IP links, shorteners, anchor mismatch
       → checkUrgencyLanguage()      — pressure tactics and threats
@@ -344,7 +348,7 @@ src/
   Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
   Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
   CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-  CheckSpoofing.gs   Module 2 — Sender Spoofing
+  CheckRouting.gs    Module 2 — Email Routing
   CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
   CheckLinks.gs      Module 4 — Suspicious Links
   CheckUrgency.gs    Module 5 — Urgency & Threat Language

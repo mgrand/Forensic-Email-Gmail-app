@@ -1,0 +1,7 @@
+{
+  "_description": "Papa John's order confirmation — Delivered-To address is in Cc, not To; should not trigger Recipient Address Mismatch",
+  "email": "legitimate/Your Papa John's Online Order Confirmation.eml",
+  "modules": {
+    "routing": { "noIndicators": true }
+  }
+}
