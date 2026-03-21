@@ -76,8 +76,20 @@ function checkSenderSpoofing(headers, from) {
     if (toEmail && toEmail !== deliveredTo) {
       var toDomain = toEmail.split('@')[1] || '';
       var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
-      var recipientDesc = 'This email was addressed to ' + toEmail + ' but was delivered to ' +
-                          deliveredTo + '.';
+      var deliveredToCount = headers.deliveredToCount || 1;
+      var recipientDesc;
+      if (deliveredToCount >= 3) {
+        recipientDesc = 'This email was addressed to ' + toEmail +
+                        ', forwarded through multiple third parties and ultimately delivered to ' +
+                        deliveredTo + '.';
+      } else if (deliveredToCount === 2) {
+        recipientDesc = 'This email was addressed to ' + toEmail +
+                        ', forwarded through a third party and ultimately delivered to ' +
+                        deliveredTo + '.';
+      } else {
+        recipientDesc = 'This email was addressed to ' + toEmail +
+                        ' but was delivered to ' + deliveredTo + '.';
+      }
       if (recipientSeverity !== 'low') {
         recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
                          'by placing a decoy address in the "To" field.';

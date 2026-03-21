@@ -57,6 +57,7 @@ async function loadEmail(relativePath) {
       // Delivered-To and forwarding headers are routing headers — not
       // structured by mailparser; read as raw strings.
       deliveredTo:         _getHeader(parsed, 'delivered-to'),
+      deliveredToCount:    _countHeader(parsed, 'delivered-to'),
       xYahooForwarded:     _getHeader(parsed, 'x-yahoo-forwarded'),
       xGoogleOriginalFrom: _getHeader(parsed, 'x-google-original-from'),
       resentFrom:          _getHeader(parsed, 'resent-from'),
@@ -77,6 +78,12 @@ async function loadEmail(relativePath) {
  * Returns the raw string value of a header, or '' if absent.
  * mailparser stores headers in a Map; values are strings for most headers.
  */
+function _countHeader(parsed, name) {
+  var val = parsed.headers.get(name.toLowerCase());
+  if (val === undefined || val === null) return 0;
+  return Array.isArray(val) ? val.length : 1;
+}
+
 function _getHeader(parsed, name) {
   var val = parsed.headers.get(name.toLowerCase());
   if (val === undefined || val === null) return '';

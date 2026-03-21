@@ -1,0 +1,9 @@
+Delivered-To: final@markgrand.com
+Delivered-To: relay@forwarder.net
+From: Sender <sender@example.com>
+To: decoy@example.com
+Subject: One-hop forwarded email
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Test email body.

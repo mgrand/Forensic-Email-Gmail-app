@@ -7,7 +7,7 @@
         {
           "severity": "low",
           "category": "Recipient Address Mismatch",
-          "description": "addressed to main@aspergers-mensa.groups.io but was delivered to mgrand@markgrand.com"
+          "description": "addressed to main@aspergers-mensa.groups.io, forwarded through a third party and ultimately delivered to mgrand@markgrand.com"
         }
       ]
     }

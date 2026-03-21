@@ -1,0 +1,10 @@
+Delivered-To: final@markgrand.com
+Delivered-To: relay2@forwarder2.net
+Delivered-To: relay1@forwarder1.net
+From: Sender <sender@example.com>
+To: decoy@example.com
+Subject: Multi-hop forwarded email
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Test email body.

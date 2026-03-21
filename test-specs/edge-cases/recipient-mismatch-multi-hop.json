@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/recipient-mismatch-multi-hop.eml",
+  "_description": "Three Delivered-To headers — multiple forwarding hops — should say 'forwarded through multiple third parties'",
+  "modules": {
+    "spoofing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "/forwarded through multiple third parties and ultimately delivered to/"
+        }
+      ]
+    }
+  }
+}

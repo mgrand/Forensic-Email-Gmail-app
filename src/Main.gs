@@ -175,6 +175,11 @@ function recordScanStatistics() {
  * @param {string} name        Header name (case-insensitive).
  * @returns {string} Trimmed header value, or '' if not found.
  */
+function _countHeaders(rawContent, name) {
+  var re = new RegExp('^' + name + ':', 'gmi');
+  return (rawContent.match(re) || []).length;
+}
+
 function _getFirstHeader(rawContent, name) {
   var re = new RegExp('^' + name + ':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)', 'mi');
   var m = re.exec(rawContent);
@@ -218,6 +223,7 @@ function _buildEmailData(msg, truncate) {
       arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
       replyTo:             msg.getHeader('Reply-To') || '',
       deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
+      deliveredToCount:    _countHeaders(rawContent, 'Delivered-To'),
       to:                  _getFirstHeader(rawContent, 'To'),
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
       xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
