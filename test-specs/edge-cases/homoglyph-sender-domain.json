@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/homoglyph-sender-domain.eml",
+  "_description": "Sender domain uses Cyrillic homoglyphs (e.g. U+0430 а ≈ a) to spoof paypal.com",
+  "modules": {
+    "typosquatting": {
+      "indicators": [
+        { "severity": "high", "category": "Unicode Homoglyph Domain", "description": "homoglyph" }
+      ]
+    }
+  }
+}

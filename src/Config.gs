@@ -91,7 +91,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 401;
+var BUILD_NUMBER = 402;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -333,6 +333,98 @@ var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn'?t au
 // labels has likely been injected into a merchant or recipient name field by
 // an attacker abusing a legitimate payment platform.
 var TRANSACTION_FIELD_RE = /donation\s+to|payment\s+to|paid\s+to|transferred?\s+to|merchant/i;
+
+// UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
+// phishing attacks to their visually equivalent ASCII characters.  Used by
+// _normalizeForHomoglyph() in Analyzer.gs to detect spoofed sender domains.
+//
+// Characters are encoded as Unicode escapes (\uXXXX) so that the source file
+// remains unambiguously ASCII and any character whose glyph is identical to a
+// Latin letter is immediately identifiable by its code point.
+//
+// Blocks covered:
+//   Cyrillic (U+0430–U+0458)         — most common source of domain spoofing
+//   Greek (U+03B1–U+03C5)            — several letters indistinguishable from Latin
+//   IPA Extensions (U+0251–U+029F)   — small-capitals and script letters from phonetics
+//   Phonetic Extensions (U+1D00–U+1D22) — additional small-capital set
+//   Letterlike Symbols (U+2113–U+2134)  — script ℓ and ℴ
+//   Fullwidth Latin (U+FF41–U+FF5A)  — East-Asian width variants of a–z
+var UNICODE_CONFUSABLES = {
+  // ── Cyrillic ──────────────────────────────────────────────────────────────
+  '\u0430': 'a',  // а  CYRILLIC SMALL LETTER A
+  '\u0435': 'e',  // е  CYRILLIC SMALL LETTER IE
+  '\u043E': 'o',  // о  CYRILLIC SMALL LETTER O
+  '\u0440': 'r',  // р  CYRILLIC SMALL LETTER ER
+  '\u0441': 'c',  // с  CYRILLIC SMALL LETTER ES
+  '\u0445': 'x',  // х  CYRILLIC SMALL LETTER HA
+  '\u0443': 'y',  // у  CYRILLIC SMALL LETTER U
+  '\u0456': 'i',  // і  CYRILLIC SMALL LETTER BYELORUSSIAN-UKRAINIAN I
+  '\u0458': 'j',  // ј  CYRILLIC SMALL LETTER JE
+  '\u0455': 's',  // ѕ  CYRILLIC SMALL LETTER DZE
+  // ── Greek ─────────────────────────────────────────────────────────────────
+  '\u03B1': 'a',  // α  GREEK SMALL LETTER ALPHA
+  '\u03BD': 'n',  // ν  GREEK SMALL LETTER NU
+  '\u03BF': 'o',  // ο  GREEK SMALL LETTER OMICRON
+  '\u03C1': 'r',  // ρ  GREEK SMALL LETTER RHO
+  '\u03C5': 'u',  // υ  GREEK SMALL LETTER UPSILON
+  '\u03C7': 'x',  // χ  GREEK SMALL LETTER CHI
+  // ── IPA Extensions (U+0250–U+02AF) ────────────────────────────────────────
+  '\u0251': 'a',  // ɑ  LATIN SMALL LETTER ALPHA
+  '\u0261': 'g',  // ɡ  LATIN SMALL LETTER SCRIPT G
+  '\u026A': 'i',  // ɪ  LATIN LETTER SMALL CAPITAL I
+  '\u0274': 'n',  // ɴ  LATIN LETTER SMALL CAPITAL N
+  '\u0280': 'r',  // ʀ  LATIN LETTER SMALL CAPITAL R
+  '\u0299': 'b',  // ʙ  LATIN LETTER SMALL CAPITAL B
+  '\u029C': 'h',  // ʜ  LATIN LETTER SMALL CAPITAL H
+  '\u029F': 'l',  // ʟ  LATIN LETTER SMALL CAPITAL L
+  '\u028F': 'y',  // ʏ  LATIN LETTER SMALL CAPITAL Y
+  // ── Phonetic Extensions (U+1D00–U+1D7F) ───────────────────────────────────
+  '\u1D00': 'a',  // ᴀ  LATIN LETTER SMALL CAPITAL A
+  '\u1D04': 'c',  // ᴄ  LATIN LETTER SMALL CAPITAL C
+  '\u1D05': 'd',  // ᴅ  LATIN LETTER SMALL CAPITAL D
+  '\u1D07': 'e',  // ᴇ  LATIN LETTER SMALL CAPITAL E
+  '\u1D0A': 'j',  // ᴊ  LATIN LETTER SMALL CAPITAL J
+  '\u1D0B': 'k',  // ᴋ  LATIN LETTER SMALL CAPITAL K
+  '\u1D0D': 'm',  // ᴍ  LATIN LETTER SMALL CAPITAL M
+  '\u1D0F': 'o',  // ᴏ  LATIN LETTER SMALL CAPITAL O
+  '\u1D18': 'p',  // ᴘ  LATIN LETTER SMALL CAPITAL P
+  '\u1D1B': 't',  // ᴛ  LATIN LETTER SMALL CAPITAL T
+  '\u1D1C': 'u',  // ᴜ  LATIN LETTER SMALL CAPITAL U
+  '\u1D20': 'v',  // ᴠ  LATIN LETTER SMALL CAPITAL V
+  '\u1D21': 'w',  // ᴡ  LATIN LETTER SMALL CAPITAL W
+  '\u1D22': 'z',  // ᴢ  LATIN LETTER SMALL CAPITAL Z
+  // ── Letterlike Symbols (U+2100–U+214F) ────────────────────────────────────
+  '\u2113': 'l',  // ℓ  SCRIPT SMALL L
+  '\u2134': 'o',  // ℴ  SCRIPT SMALL O
+  // ── Fullwidth Latin (U+FF41–U+FF5A) ───────────────────────────────────────
+  // East-Asian width variants of a–z; visually identical to ASCII in most fonts.
+  '\uFF41': 'a',  // ａ  FULLWIDTH LATIN SMALL LETTER A
+  '\uFF42': 'b',  // ｂ  FULLWIDTH LATIN SMALL LETTER B
+  '\uFF43': 'c',  // ｃ  FULLWIDTH LATIN SMALL LETTER C
+  '\uFF44': 'd',  // ｄ  FULLWIDTH LATIN SMALL LETTER D
+  '\uFF45': 'e',  // ｅ  FULLWIDTH LATIN SMALL LETTER E
+  '\uFF46': 'f',  // ｆ  FULLWIDTH LATIN SMALL LETTER F
+  '\uFF47': 'g',  // ｇ  FULLWIDTH LATIN SMALL LETTER G
+  '\uFF48': 'h',  // ｈ  FULLWIDTH LATIN SMALL LETTER H
+  '\uFF49': 'i',  // ｉ  FULLWIDTH LATIN SMALL LETTER I
+  '\uFF4A': 'j',  // ｊ  FULLWIDTH LATIN SMALL LETTER J
+  '\uFF4B': 'k',  // ｋ  FULLWIDTH LATIN SMALL LETTER K
+  '\uFF4C': 'l',  // ｌ  FULLWIDTH LATIN SMALL LETTER L
+  '\uFF4D': 'm',  // ｍ  FULLWIDTH LATIN SMALL LETTER M
+  '\uFF4E': 'n',  // ｎ  FULLWIDTH LATIN SMALL LETTER N
+  '\uFF4F': 'o',  // ｏ  FULLWIDTH LATIN SMALL LETTER O
+  '\uFF50': 'p',  // ｐ  FULLWIDTH LATIN SMALL LETTER P
+  '\uFF51': 'q',  // ｑ  FULLWIDTH LATIN SMALL LETTER Q
+  '\uFF52': 'r',  // ｒ  FULLWIDTH LATIN SMALL LETTER R
+  '\uFF53': 's',  // ｓ  FULLWIDTH LATIN SMALL LETTER S
+  '\uFF54': 't',  // ｔ  FULLWIDTH LATIN SMALL LETTER T
+  '\uFF55': 'u',  // ｕ  FULLWIDTH LATIN SMALL LETTER U
+  '\uFF56': 'v',  // ｖ  FULLWIDTH LATIN SMALL LETTER V
+  '\uFF57': 'w',  // ｗ  FULLWIDTH LATIN SMALL LETTER W
+  '\uFF58': 'x',  // ｘ  FULLWIDTH LATIN SMALL LETTER X
+  '\uFF59': 'y',  // ｙ  FULLWIDTH LATIN SMALL LETTER Y
+  '\uFF5A': 'z'   // ｚ  FULLWIDTH LATIN SMALL LETTER Z
+};
 
 // _NEGATION_RE — matches words and phrases that negate an apparent credential
 // request, indicating the surrounding text is a warning rather than a solicitation.

@@ -162,7 +162,24 @@ function checkEmailRouting(headers, from) {
   // would present a misleading identity.
   // Both displayName and emailAddress are already lowercased above, so the
   // comparison is inherently case-insensitive.
-  if (displayName && displayName.indexOf('@') !== -1 && displayName !== emailAddress) {
+  // Exception: mailing-list "via" patterns such as
+  //   "'sender@x.com' via list@googlegroups.com" <list@googlegroups.com>
+  // where the display name ends with the actual address preceded by a separator
+  // character (standard whitespace — but NOT zero-width space U+200B, which an
+  // attacker could insert — or common punctuation). Requiring a separator
+  // prevents a display name like "evil@bad.comreal@domain.com" from bypassing
+  // the check.
+  // Whitespace characters included explicitly (U+200B zero-width space is
+  // intentionally omitted — an attacker could insert it to bypass the check):
+  // U+0009 tab, U+000A LF, U+000D CR, U+000C FF, U+000B VT, U+0020 space,
+  // U+00A0 NBSP, U+1680, U+2000–U+200A, U+2028 LS, U+2029 PS,
+  // U+202F narrow NBSP, U+205F medium math space, U+3000 ideographic space,
+  // U+FEFF BOM/ZWNBSP.
+  var _sepIdx = displayName.length - emailAddress.length - 1;
+  var _endsWithActualAddr = displayName.endsWith(emailAddress) &&
+      _sepIdx >= 0 && /[\t\n\r\f\v \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff<(\[|\/\\:;,'"!]/.test(displayName.charAt(_sepIdx));
+  if (displayName && displayName.indexOf('@') !== -1 && displayName !== emailAddress &&
+      !_endsWithActualAddr) {
     indicators.push({
       module: 'Email Routing', severity: 'high',
       category: 'Display Name Formatted as Email Address',

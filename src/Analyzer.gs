@@ -119,6 +119,15 @@ function _findBrand(text) {
   return null;
 }
 
+function _normalizeForHomoglyph(s) {
+  var result = '';
+  for (var i = 0; i < s.length; i++) {
+    var mapped = UNICODE_CONFUSABLES[s[i]];
+    result += mapped !== undefined ? mapped : s[i];
+  }
+  return result;
+}
+
 function _normalizeForTypo(s) {
   return s
     .replace(/0/g, 'o')

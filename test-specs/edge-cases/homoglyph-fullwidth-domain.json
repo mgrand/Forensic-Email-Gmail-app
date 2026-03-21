@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/homoglyph-fullwidth-domain.eml",
+  "_description": "Sender domain uses fullwidth Latin characters (U+FF41–U+FF50) to spoof paypal.com",
+  "modules": {
+    "typosquatting": {
+      "indicators": [
+        { "severity": "high", "category": "Unicode Homoglyph Domain", "description": "homoglyph" }
+      ]
+    }
+  }
+}

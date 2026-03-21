@@ -41,7 +41,30 @@ function checkTyposquatting(from, fromDomain) {
       return indicators;
     }
 
-    // Trick 3: character-substitution lookalike, caught by Levenshtein distance
+    // Trick 3: Unicode homoglyph — non-ASCII characters visually identical to
+    // their Latin equivalents used to spoof a known brand domain.  Checked
+    // before the Levenshtein pass so that homoglyph domains get the more
+    // specific category rather than the generic "Lookalike Domain" label.
+    var homoglyphNorm = _normalizeForHomoglyph(senderBase);
+    if (homoglyphNorm !== senderBase) {  // at least one confusable was substituted
+      var normHomoglyph = _normalizeForTypo(homoglyphNorm);
+      var normTgt       = _normalizeForTypo(targetBase);
+      if (normHomoglyph === normTgt ||
+          (normHomoglyph.length >= CONFIG.MIN_TYPO_BASE_LENGTH &&
+           Math.abs(normHomoglyph.length - normTgt.length) <= CONFIG.MAX_LEVENSHTEIN_LENGTH_DIFF &&
+           _levenshtein(normHomoglyph, normTgt) <= CONFIG.MAX_LEVENSHTEIN_DISTANCE)) {
+        indicators.push({
+          module: 'Typosquatting', severity: 'high',
+          category: 'Unicode Homoglyph Domain',
+          description: 'The sender domain "' + fromDomain + '" uses Unicode lookalike characters ' +
+                       '(homoglyphs) to impersonate "' + target + '". The domain appears identical ' +
+                       'to the real one in most fonts but is a different string.'
+        });
+        return indicators;
+      }
+    }
+
+    // Trick 4: character-substitution lookalike, caught by Levenshtein distance
     var normSender = _normalizeForTypo(senderBase);
     var normTarget = _normalizeForTypo(targetBase);
     if (normSender !== normTarget &&
