@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-pm-me.eml",
+  "_description": "Resent-From via pm.me — should trigger Forwarded via Free Email Provider",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/pm\\.me/"
+        }
+      ]
+    }
+  }
+}

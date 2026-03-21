@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-126-com.eml",
+  "_description": "Resent-From via 126.com — should trigger Forwarded via Free Email Provider",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/126\\.com/"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "email": "phishing/Receipt for your donation.eml",
+  "_description": "PayPal phishing relayed through myyahoo.com — forwarded via free provider, recipient mismatch",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "SPF Warning",
+          "description": "/softfail/"
+        }
+      ]
+    },
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "/was addressed to nancydesjardins@myyahoo\\.com but was delivered to mgrand@markgrand\\.com/"
+        },
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/myyahoo\\.com/"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-web-de.eml",
+  "_description": "Resent-From via web.de — should trigger Forwarded via Free Email Provider",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/web\\.de/"
+        }
+      ]
+    }
+  }
+}

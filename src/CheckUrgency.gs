@@ -19,9 +19,26 @@
 //      medium, so they only contribute to the risk rating when co-occurring
 //      with another signal.
 
-function checkUrgencyLanguage(body) {
+function checkUrgencyLanguage(body, subject) {
   var indicators = [];
   if (!body) return indicators;
+
+  // Check A: phone number embedded in the subject line. Legitimate transactional
+  // emails rarely put a support number in the subject; doing so is a vishing
+  // technique used to prompt victims into calling an attacker-controlled number.
+  if (subject) {
+    var subjectPhoneM = PHONE_RE.exec(subject);
+    if (subjectPhoneM) {
+      indicators.push({
+        module: 'Urgency Language', severity: 'high',
+        category: 'Phone Number in Subject Line',
+        description: 'The subject line contains a phone number (' + subjectPhoneM[0] + '). ' +
+                     'Legitimate transactional emails rarely embed support contact numbers ' +
+                     'in the subject line — this is a vishing technique used to prompt ' +
+                     'victims into calling an attacker-controlled number.'
+      });
+    }
+  }
 
   // Pass 1 — collect unsuppressed matches per check group and count total
   // weak matches across all weak groups.
@@ -58,6 +75,46 @@ function checkUrgencyLanguage(body) {
                    gr.check.context + ': "' + gr.matched.slice(0, 3).join('", "') + '"'
     });
   });
+
+  // Checks B and C: scan the body for a phone number and examine its context.
+  // Both checks share a single PHONE_RE pass; the surrounding text window is
+  // searched separately for fraud-language and transaction-field signals.
+  var bodyPhoneM = PHONE_RE.exec(body);
+  if (bodyPhoneM) {
+    var phoneNum    = bodyPhoneM[0];
+    var winStart    = Math.max(0, bodyPhoneM.index - CONFIG.PHONE_CONTEXT_WINDOW);
+    var winEnd      = Math.min(body.length, bodyPhoneM.index + phoneNum.length + CONFIG.PHONE_CONTEXT_WINDOW);
+    var phoneWindow = body.slice(winStart, winEnd);
+
+    // Check B: phone number alongside fraud/unauthorized-activity language —
+    // a pattern used to pressure victims into calling a fake support number.
+    var fraudM = VISHING_FRAUD_CONTEXT_RE.exec(phoneWindow);
+    if (fraudM) {
+      indicators.push({
+        module: 'Urgency Language', severity: 'high',
+        category: 'Vishing Phone Number',
+        description: 'Found a phone number (' + phoneNum + ') alongside fraud-related ' +
+                     'language ("' + fraudM[0] + '") — a technique used to pressure victims ' +
+                     'into calling an attacker-controlled call center.'
+      });
+    }
+
+    // Check C: phone number appearing near a transaction recipient or merchant
+    // field label — a sign that an attacker injected a fake support number into
+    // the payee name of a legitimate payment-platform receipt.
+    var txM = TRANSACTION_FIELD_RE.exec(phoneWindow);
+    if (txM) {
+      indicators.push({
+        module: 'Urgency Language', severity: 'high',
+        category: 'Phone Number in Transaction Details',
+        description: 'A phone number (' + phoneNum + ') appears alongside transaction ' +
+                     'field language ("' + txM[0] + '"). Attackers sometimes abuse ' +
+                     'legitimate payment services by injecting fake support numbers ' +
+                     'into merchant or recipient name fields to pressure victims into ' +
+                     'calling an attacker-controlled call center.'
+      });
+    }
+  }
 
   return indicators;
 }

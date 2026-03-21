@@ -76,7 +76,13 @@ var CONFIG = {
   // the "View Elements" detail card. Keeps UserProperties storage compact.
   SNIPPET_STYLE_MAX: 300,
   SNIPPET_CLASS_MAX: 100,
-  SNIPPET_TEXT_MAX:  250
+  SNIPPET_TEXT_MAX:  250,
+
+  // Number of characters to scan on each side of a phone number match when
+  // checking for fraud-related language (vishing check) or transaction field
+  // labels (transaction-injection check). Large enough to span a typical
+  // payment-receipt paragraph without reaching unrelated sections of the body.
+  PHONE_CONTEXT_WINDOW: 300
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -85,7 +91,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 399;
+var BUILD_NUMBER = 400;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -112,9 +118,26 @@ var KNOWN_BRANDS = [
 ];
 
 var FREE_EMAIL_PROVIDERS = [
-  'gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com',
-  'mail.com', 'protonmail.com', 'icloud.com', 'me.com', 'yandex.com',
-  'gmx.com', 'zoho.com', 'live.com', 'msn.com', 'ymail.com'
+  // Google
+  'gmail.com', 'googlemail.com',
+  // Yahoo
+  'yahoo.com', 'myyahoo.com', 'ymail.com', 'rocketmail.com',
+  // Microsoft — Hotmail regional variants + Outlook / Live / MSN
+  'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'hotmail.de',
+  'hotmail.it', 'hotmail.es', 'hotmail.com.br', 'hotmail.ca',
+  'outlook.com', 'live.com', 'msn.com',
+  // AOL / Mail.com
+  'aol.com', 'mail.com', 'inbox.com',
+  // ProtonMail
+  'protonmail.com', 'pm.me',
+  // Apple
+  'icloud.com', 'me.com', 'mac.com',
+  // Russian / Eastern European
+  'yandex.com', 'mail.ru',
+  // German
+  'gmx.com', 'gmx.net', 'gmx.de', 'web.de',
+  // Other / Asian
+  'zoho.com', 'rediffmail.com', 'qq.com', '163.com', '126.com'
 ];
 
 var PHISHING_TARGET_DOMAINS = [
@@ -291,6 +314,25 @@ var URGENCY_CHECKS = [
     ]
   }
 ];
+
+// PHONE_RE — matches standard North American phone numbers using real digits
+// only (complement to the obfuscated-phone patterns in URGENCY_CHECKS, which
+// catch letter-substituted numbers). Requires at least one visible separator
+// between digit groups so that bare numeric strings such as transaction IDs,
+// account numbers, and order numbers are not matched.
+var PHONE_RE = /(?:\+?1[\s\-.]?)?\(?\d{3}\)?[\s\-.](?:\d{3})[\s\-.](?:\d{4})/;
+
+// VISHING_FRAUD_CONTEXT_RE — keywords indicating a fraud or unauthorized-
+// activity claim near a phone number. A phone number found in this context
+// is almost certainly a fake support number placed to route victims to an
+// attacker-controlled call center.
+var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn'?t authorize|dispute|report\s+(?:a\s+)?fraud|not\s+(?:make|place|initiate)\s+this/i;
+
+// TRANSACTION_FIELD_RE — labels that introduce a payee or recipient field in
+// a payment or donation receipt email. A phone number found near one of these
+// labels has likely been injected into a merchant or recipient name field by
+// an attacker abusing a legitimate payment platform.
+var TRANSACTION_FIELD_RE = /donation\s+to|payment\s+to|paid\s+to|transferred?\s+to|merchant/i;
 
 // _NEGATION_RE — matches words and phrases that negate an apparent credential
 // request, indicating the surrounding text is a warning rather than a solicitation.

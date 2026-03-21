@@ -1,0 +1,891 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:579b:b0:476:73b8:1f17 with SMTP id eh27csp3114104qtb;
+        Tue, 25 Mar 2025 16:26:20 -0700 (PDT)
+X-Forwarded-Encrypted: i=5; AJvYcCWWM4XXphpDAeY8jvCD0AAgIW/av3HnrdNn9rAgb7Z1Q1EY2lGKPJXDzQzWscArMum7TfT14BU=@markgrand.com
+X-Google-Smtp-Source: AGHT+IH3qKjIRibrIYlIIRFkNq2e44nfzE9KaEOXgBuCzJt8hvkHpr7/mXgv7z/THoorBakm8DJE
+X-Received: by 2002:a05:690c:640e:b0:6ef:6f24:d093 with SMTP id 00721157ae682-700babf87b0mr253231347b3.6.1742945180294;
+        Tue, 25 Mar 2025 16:26:20 -0700 (PDT)
+ARC-Seal: i=4; a=rsa-sha256; t=1742945180; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=bFZly9pecO/e5dGeKrQ7qffSVYcYlmCPwq1+toXeio1UxdLBC3s1Y+7CbC/Or4FLiU
+         VqtxBL7NIwTW7aJAcGaSICRR01QCLHgepvKbTaVXfWCZbJHsbHdqtsGDVedp32BoQ7vw
+         stKBYdjtaY6vLBteHwntTQkplWqC3S3MYkOGxCbhgv7aRBdfWYHpGBzZEl/JXp5ztVNo
+         0RnQ6h+gKQyS9zY/Um50RIiPw3bURFD/6iiVPvaKfKoOgHnr9ef2Ax0EE4IKISKC+Aex
+         gQ7IjNsJI8dcqkUVve1jqCo8w84fBAIVadMRbSxrGsZJO778000G4+ATSuvC8xES3hwK
+         Pkrw==
+ARC-Message-Signature: i=4; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=amq-delivery-message-id:pp-correlation-id:subject:to:from
+         :mime-version:message-id:date:content-transfer-encoding
+         :dkim-signature:authentication-results-original
+         :authentication-results-original:dkim-signature:dkim-signature;
+        bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+        fh=TRNbzcgMavJe2fhr/foyM2UQHkxD1lmw6FiTmNEa2CE=;
+        b=XpypRuvPpVUkua/pimx383ieujUovgdNK8oGpVKvmdKY8Miwa8actB4eJDZXqG1E+E
+         MTbG3ON/IGoMJk74f3nRcJkca+j61iT5DSfy7KQKk59jF/nCd2zUyHViocP9tdQ8MYGh
+         zbEYCQ7PL0dyAQEGosjEaHGsvMQGrvZGjLpQ6kx74HNSDD6iPJfThAog3V4jaR8Xo897
+         SwA03k7T8Ixrh2mkqluHUqVCWEmuMZG/3L0UzOXNUYmOGA7PZP9sQ7cvzg95dkyNQqDQ
+         jc+5N4Lv4eF2mh8sttofvowXySp2CQbM0hmvGCmrbQYhIDm6z+7pTMB6MtgJucgnOBPY
+         JU3A==;
+        dara=google.com
+ARC-Authentication-Results: i=4; mx.google.com;
+       dkim=pass header.i=@bestechpteltd.onmicrosoft.com header.s=selector2-bestechpteltd-onmicrosoft-com header.b=lL6Am+gZ;
+       dkim=pass header.i=@zewailschools.onmicrosoft.com header.s=selector1-zewailschools-onmicrosoft-com header.b=aylDB48S;
+       dkim=pass header.i=@paypal.com header.s=pp-dkim1 header.b=nmjPn+K0;
+       arc=pass (i=3 dkim=pass dkdomain=zewailschools.onmicrosoft.com dkim=pass dkdomain=paypal.com dmarc=pass fromdomain=paypal.com);
+       spf=softfail (google.com: domain of transitioning service@paypal.com does not designate 2a01:111:f403:e40f::3 as permitted sender) smtp.mailfrom=service@paypal.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=paypal.com
+Return-Path: <service@paypal.com>
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazrln102230003.outbound.protection.outlook.com. [2a01:111:f403:e40f::3])
+        by mx.google.com with ESMTPS id 00721157ae682-700ba7f7cbfsi120871057b3.225.2025.03.25.16.26.19
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 25 Mar 2025 16:26:20 -0700 (PDT)
+Received-SPF: softfail (google.com: domain of transitioning service@paypal.com does not designate 2a01:111:f403:e40f::3 as permitted sender) client-ip=2a01:111:f403:e40f::3;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bestechpteltd.onmicrosoft.com header.s=selector2-bestechpteltd-onmicrosoft-com header.b=lL6Am+gZ;
+       dkim=pass header.i=@zewailschools.onmicrosoft.com header.s=selector1-zewailschools-onmicrosoft-com header.b=aylDB48S;
+       dkim=pass header.i=@paypal.com header.s=pp-dkim1 header.b=nmjPn+K0;
+       arc=pass (i=3 dkim=pass dkdomain=zewailschools.onmicrosoft.com dkim=pass dkdomain=paypal.com dmarc=pass fromdomain=paypal.com);
+       spf=softfail (google.com: domain of transitioning service@paypal.com does not designate 2a01:111:f403:e40f::3 as permitted sender) smtp.mailfrom=service@paypal.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=paypal.com
+Received: from SI2PR06MB5409.apcprd06.prod.outlook.com (2603:1096:4:1ec::6) by
+ SEYPR06MB5278.apcprd06.prod.outlook.com (2603:1096:101:83::6) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8534.42; Tue, 25 Mar 2025 23:26:17 +0000
+ARC-Seal: i=3; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=a32NcpNGZ0zMv1dt9O3uknbpYs+znCCo2ABszEM25vUhoLRkpwBT+IASbSk02R/42kI1CnGuR9rvfdk6Lm8HkTBoS+blx5hOiz1xtnAXqaIEg20G8p9UOdK+g6hipqYz1NMTG6O/SEtfrWLbcB95aodD4TVYaawGgyihStGnMGcRWUaBEkwLAgRHNl+cErug/V10dZxNWxcM8E17nN+oLo/+DZ2UdwmTwByjpCVFnM2X21+vW9gGd+aozlp9Vf3H+2P2flO3CxkBacdlz3euTRs9xM7jgljK4stGsey+0yDp2TKEXAPJBUZoPyQbtKsXS2JH9WQD/kdtgndDZJ/kkw==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+ b=GMTLkq/B9iKVFHzkLDNO7s0thvBji5+9WUffWoDND4I7Bg70rw0fhw+rinAxjSs9WUHagVAqKAUwGUKNq6xI+0KCYh2jdHgCdMSLFoZMAWi2Yl5YkVqkSTwthC78Pvapt2jvEKS9xZY0G8q4mFoc/jCgpJdVa2ZrgEhGhGlQNL9Mi2x/pvRj+3O06IA8l22xp2SlnmF6/dIKRLqrMboSwhcndL27NVfObyryQc5kNTRznx1fJPTNYTimPqYjKSUpsi+xcwCj8TnZwKPflU+Ko5RStptVN6o31w7DCeJhi+pZPipv8g0XKFNlbUsLwy33HA7H88F0JmKoWzbMU/LYAg==
+ARC-Authentication-Results: i=3; mx.microsoft.com 1; spf=softfail (sender ip
+ is 40.95.90.184) smtp.rcpttodomain=bestechpteltd.onmicrosoft.com
+ smtp.mailfrom=paypal.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=paypal.com; dkim=pass (signature was verified)
+ header.d=zewailschools.onmicrosoft.com; dkim=pass (signature was verified)
+ header.d=paypal.com; arc=pass (0 oda=1 ltdi=1 dkim=[1,1,header.d=paypal.com]
+ dmarc=[1,1,header.from=paypal.com])
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=bestechpteltd.onmicrosoft.com; s=selector2-bestechpteltd-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+ b=lL6Am+gZ7jJPTqGDLE/aVp2/mWzDwqBNPAQg5t0Sp+f4A6z2dMfbZdzeNF6Oo8uyZhRBFnpMrs0ccTZS8yrQI/kxgZPxZvtyAr3FIwgIdAAVn3C9rkgt6K0wIcTTf0v99+5uWlMOk5IrUtFSh2Fnz2KLtRNEm+CsqTyKnvsOzYo=
+Received: from SEZPR06MB6815.apcprd06.prod.outlook.com (2603:1096:101:19d::13)
+ by SI2PR06MB5409.apcprd06.prod.outlook.com (2603:1096:4:1ec::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8534.42; Tue, 25 Mar
+ 2025 13:38:37 +0000
+Received: from TYZPR06MB4549.apcprd06.prod.outlook.com (2603:1096:400:132::14)
+ by SEZPR06MB6815.apcprd06.prod.outlook.com (2603:1096:101:19d::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8534.42; Tue, 25 Mar
+ 2025 13:38:29 +0000
+Received: from TYZPR06MB4549.apcprd06.prod.outlook.com
+ ([fe80::8b95:52:a8af:97ae]) by TYZPR06MB4549.apcprd06.prod.outlook.com
+ ([fe80::8b95:52:a8af:97ae%4]) with mapi id 15.20.8534.040; Tue, 25 Mar 2025
+ 13:38:28 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=EEDOlNcbsazsiT2PyEv13TRdK86t6h4Vv0o+cAC6PnBw2LzpEjcK8bdZC/oAOECg8vBnwfQL7+ZDpfa6uov2MD1xo+SWDxA9uVfhLesdcr0B9hNgsd3pm3y+uvMrLmDRkWZ6Sksg6XD5wfZBZXzhAhG9LiBPJ3U8Q+FYbk9/11KGng9BI2cA6SgUlIWV4uzrqf/rgY/h5/ACW9AU778Jq+tDK9x+3CskRhmwtRf0EclX16/pChOtlaw5cI7nJCYTHRf8HK5BUdr34Vx18rEshkgH3MaPnhiErS5Gvkxkf9Lzh0w/txJIZ/wiZ6+jvGBTKxWDybljk5FKtWSLtIa/vQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+ b=IKg5VcKjWbnC3mJh/Z545mJwFcBDwWTqKz5V7V0ziOaG2cT0n27oRiiMS0ZR8raMqNEqsveaqZ4wzPlBGecfBuIIyTpD0KxakyR6jME8Dau+g8Qia5kTAGgPZBfp/F5RZHgKljgGjkup3eH6bYxWUwPesH7kiHmDE5VCLokTQKRx8NB2VDVGGV2rOULSiohGQRdn5IgzVTxfmHX0gzSRQVma9oi0dT5IQ609p5L8jLyrDlbNB7Vvs7BwV9L1Aof2qr9x6YW4T883onN0V5H7t7Sr+hME3PzulKX12ObVHkeSWeJOyVYDIyh0k+3ucpoVywFM/AoXssI6jtrtL2FfHA==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=softfail (sender ip
+ is 40.95.90.184) smtp.rcpttodomain=bestechpteltd.onmicrosoft.com
+ smtp.mailfrom=paypal.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=paypal.com; dkim=pass (signature was verified)
+ header.d=zewailschools.onmicrosoft.com; dkim=pass (signature was verified)
+ header.d=paypal.com; arc=pass (0 oda=1 ltdi=1 dkim=[1,1,header.d=paypal.com]
+ dmarc=[1,1,header.from=paypal.com])
+Received: from SG2PR03CA0126.apcprd03.prod.outlook.com (2603:1096:4:91::30) by
+ TYZPR06MB6076.apcprd06.prod.outlook.com (2603:1096:400:33b::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8534.42; Tue, 25 Mar
+ 2025 13:24:59 +0000
+Received: from SG1PEPF000082E4.apcprd02.prod.outlook.com
+ (2603:1096:4:91:cafe::96) by SG2PR03CA0126.outlook.office365.com
+ (2603:1096:4:91::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8534.42 via Frontend Transport; Tue,
+ 25 Mar 2025 13:24:59 +0000
+Authentication-Results: spf=softfail (sender IP is 40.95.90.184)
+ smtp.mailfrom=paypal.com; dkim=pass (signature was verified)
+ header.d=zewailschools.onmicrosoft.com;dkim=pass (signature was verified)
+ header.d=paypal.com;dmarc=pass action=none header.from=paypal.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ paypal.com discourages use of 40.95.90.184 as permitted sender)
+Received: from EUR05-AM6-obe.outbound.protection.outlook.com (40.95.90.184) by
+ SG1PEPF000082E4.mail.protection.outlook.com (10.167.240.7) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8534.20
+ via Frontend Transport; Tue, 25 Mar 2025 13:24:57 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lq4k/WKim5tQGvVOXj58zAgMCP+qfv/ZAQx+tw2SuWQBzktP6xnFnGp7NDP9i5lCPVV8C9tPnS+AWt4HWbd6nqMnjr563KmFlrIAWDhsNLoiQeiV60R1wx6K/aJ2swOJWWXjJzRMErhJEpojZvi9Ozq4B0sisQzELmRcjL/Eblb1chwmxXKpq6/D2aRRe5H0bGFs/5eG9h2KKHYCsjBWPy2WdDg7A5oJFU2ddp5Z1sPfEVjr4oIVw/JjQn0ryyiT/KCWkknIPNl5fqWAtVg5qOa6XUtRPqSxmvcMsIIALuLAw/enV0/VNswrXfjxSRN6ypJCKO4ltObWKldcyhBTiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+ b=tS+9ieo5HZ8USo5NwkHY22oaAbgspkgSGsFPrMkaV6Qs9Aq39A6zinoG4IWaVK0M3nku8jh70CtPALpA/5Pt0H0LBkpzgCS69EG1Z6iu2GgUy3DQejzNlEY15MtR4zs78Elus2WUm8uFjrO1SN5vtKn6yB6XodMFTHWJbMp0JV3ma0Q0XiLlqHUy0BtK/TCx0XNCaQEVvCgpnc6Q12bnMAaSw91lVaU3NkCaoPA4EAoPzEocgKA/vlFtT4yMEtyf1QgO7aTVnejzXcJPsOfF5/SUfcNJd6qoXZvVSXmHck5znse8TWnHYrbs6XiryA5Le0mOlCtK/CI40J4q16CKtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
+ is 66.163.189.33) smtp.rcpttodomain=zewailschools.onmicrosoft.com
+ smtp.mailfrom=paypal.com; dmarc=pass (p=reject sp=reject pct=100) action=none
+ header.from=paypal.com; dkim=pass (signature was verified)
+ header.d=paypal.com; arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=zewailschools.onmicrosoft.com; s=selector1-zewailschools-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+ b=aylDB48S+lbxxDYWhlYWza7tNfitsCJ6PgP5GohFIMIg0/warrPFijKoP22iRimKnqklHxLu2PRiwWuSM8YocAkGcmZPweOuJCWXfoQA/WkemRJ2JFEEFH3LzMRsPJZbdUPPi8a8opY4T5kVSlw8nF0A+a+NjIDoAQjxzKp6XfU=
+Received: from DB9P193MB1530.EURP193.PROD.OUTLOOK.COM (2603:10a6:10:2a4::9) by
+ PAXP193MB1216.EURP193.PROD.OUTLOOK.COM (2603:10a6:102:12d::17) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.20.8583.24; Tue, 25 Mar 2025 13:24:53 +0000
+Received: from DB9P193MB1530.EURP193.PROD.OUTLOOK.COM
+ ([fe80::3a7a:413e:451d:4440]) by DB9P193MB1530.EURP193.PROD.OUTLOOK.COM
+ ([fe80::3a7a:413e:451d:4440%7]) with mapi id 15.20.8583.023; Tue, 25 Mar 2025
+ 13:24:52 +0000
+Received: from AS4P189CA0007.EURP189.PROD.OUTLOOK.COM (2603:10a6:20b:5d7::18)
+ by GV1P193MB2326.EURP193.PROD.OUTLOOK.COM (2603:10a6:150:2d::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.8583.25; Tue, 25 Mar
+ 2025 13:24:04 +0000
+Received: from AM1PEPF000252DF.eurprd07.prod.outlook.com
+ (2603:10a6:20b:5d7:cafe::ad) by AS4P189CA0007.outlook.office365.com
+ (2603:10a6:20b:5d7::18) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.8534.42 via Frontend Transport; Tue,
+ 25 Mar 2025 13:24:04 +0000
+Authentication-Results-Original: spf=softfail (sender IP is 66.163.189.33)
+ smtp.mailfrom=paypal.com; dkim=pass (signature was verified)
+ header.d=paypal.com;dmarc=pass action=none header.from=paypal.com;
+Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
+ paypal.com discourages use of 66.163.189.33 as permitted sender)
+Received: from sonic322-10.consmr.mail.ne1.yahoo.com (66.163.189.33) by
+ AM1PEPF000252DF.mail.protection.outlook.com (10.167.16.57) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.8534.20
+ via Frontend Transport; Tue, 25 Mar 2025 13:24:02 +0000
+X-Sonic-MF: service@paypal.com
+X-Sonic-ID: 3bf9cc7d-62c8-4d5c-8cae-5bf771c7f30f
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic322.consmr.mail.ne1.yahoo.com with HTTP; Tue, 25 Mar 2025 13:24:01 +0000
+Received: from 127.0.0.1
+ by atlas-baseline-production.v2-mail-prod1-gq1.omega.yahoo.com pod-id atlas--baseline-production-gq1-857c5c446b-n8cdv.gq1.yahoo.com with HTTP; Tue, 25 Mar 2025 13:23:56 +0000
+Return-Path: service@paypal.com
+X-Originating-Ip: [173.0.84.5]
+Received-SPF: pass (domain of paypal.com designates 173.0.84.5 as permitted sender)
+Authentication-Results-Original: atlas-baseline-production.v2-mail-prod1-gq1.omega.yahoo.com; dkim=pass
+ header.i=@paypal.com header.s=pp-dkim1 arc_overridden_status=NOT_OVERRIDDEN;
+ spf=pass smtp.mailfrom=paypal.com arc_overridden_status=NOT_OVERRIDDEN;
+ dmarc=pass(p=REJECT) header.from=paypal.com
+ arc_overridden_status=NOT_OVERRIDDEN;
+X-Apparently-To: nancydesjardins@myyahoo.com; Tue, 25 Mar 2025 13:23:56 +0000
+X-YMailISG: XtSam8sWLDux85tLbBkFrmPU.sfiJJNOyllUvriJRtBvCkqT
+ raMrzh9_ODG0WdGwxt.uS.cycZzcdxxnh.YLYRoxwBZHoU2c0gSCvbu1nVbt
+ RdTEAR07w6dWtV274Q2kOIDR90Dcgq6BlkjWTRWYPUfIPnVE7hCNY.P_E1f9
+ U_8l9uCNS_k0kro.8TgSRklrMnI_90cZyYzMRiyzDOIhuV2lQs4FaYBMnCp2
+ .kM1NKXXMBCcui_UTgnXINWoQC0dJXM2k7668Jzi2GcQVSMfOl_hOS5umY7e
+ RUT_n_tNq2xeP3u0T0kvH6jrLDlC8KyOHIxg.MbmBYcuIFjBc5M14k4Zmlqe
+ BTffP59cqxpayUONSmZQhpeLKyHsHwiD95Vph3pEMt4gv7Gz6hM_D83.ofjR
+ vzq4vCIjhWlYz2gQghpRnVjTBMsDGKK6sZVhSQ.EU79__eyiZ4YUKzkElFCM
+ yqNcO8MBNY5ncugktqZw8U.IIdk5u8WWCjwu6MBWN8mWlt8NwOKyOKYCfagr
+ aEz.8N8KtkIKez313TDmCorxWQkHMn1IBubNrednpj9cIaij_SDMXJdQsU_q
+ zRUfFW.93rit5J4LeqYr5hCMxdaBoluGexYRsxQy9pw6rdL1Pr5Id54Jek_u
+ wTzBvj5XNwia.zj1v5qzBybIMQxGnvluZ7g1CECVcca5uQNtmMiux_j5nFOP
+ _OiflenGV5upMD5XKg8L.GgfGrAP_ZLTKzryVqfBT1sUeBm3SHmjziIAiIH0
+ qrAQolO8JrRforNnvuSo.TCRLVvcWIoQkB0HHKG8Eu6DlEkG1Q9a0IcaGktM
+ aaHBhIkX1pu70DDVWgdTgKou9o0gkkpZnNhzNnURGOJoobcOV8NKci8fUxYN
+ DSc1h7Qeoopn8K4oVvvBpHB8Xg4XhYnE2OgAKl8HyF2ypznmGCuwbgLpD8az
+ LUbEHecZ0RSejdyvBVYNlvCzkf4pzFpG2WP05cpy4ITgZt2fqsNF1B17m0kh
+ ODJNqqsb4nDOtqKsodnvMnFhpAp57E4c0LYnP4Pvre8ctIHo0dVHFy6v9GEm
+ elZ.th.Nwe0Qv79F1Z.fPPZNfLX8RsN_r25ElB3GWAi0zYFhHR3jXtjZIB7s
+ uq.iF6Jnav9t0UBEE18xATWRhTjOjt31b3T2i68Kxl25w5usT5arojE3OSJi
+ e6GiHmZYoVqCb92hCmcNB2a9KSg1gA--
+Received: from 173.0.84.5 (EHLO mx16.slc.paypal.com)
+ by 10.253.233.91 with SMTPs
+ (version=TLS1_2 cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256);
+ Tue, 25 Mar 2025 13:23:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=paypal.com; s=pp-dkim1; c=relaxed/relaxed;
+	q=dns/txt; i=@paypal.com; t=1742909036;
+	h=From:From:Subject:Date:To:MIME-Version:Content-Type;
+	bh=rrPUMMJ8OKi4ALDN5VLEns9mjuybHNQ7U34xZcgd9HI=;
+	b=nmjPn+K074GxB6iEJ90LMM7BX4pbaYm0o1WVUfuff9vwgGwsQLRfTgwdorh0y2Eh
+	+UhEL+Tp9O/8AyxAhMgBt9T87LsNbzKcFZuTfgBP1uEL0jgjY848ofMrIoKg+oWG
+	vnWvsLHo6BfoQxWpr8OxGKhSWAAJFoSmbnXfUPMnPcGTHLuoFsOVLg33eyXfbg0P
+	ncLR37Y5XmQvabVf9DbTYODwcu9swKTuF9A8bQlST3gFR5n6ef4hvqDmXlPIXz0B
+	3tlYG/8F1L12R6eh2+87434y/ntZnCNfZ5OI7+PmVAZ9wBMwWOprMc8ISUv23HQG
+	cso9CEMN1BHhemfd9TPCMA==;
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+Date: Tue, 25 Mar 2025 06:23:56 -0700
+Message-ID: <07.B0.21255.C6EA2E76@ccg14mail05>
+MIME-Version: 1.0
+From: "service@paypal.com" <service@paypal.com>
+To: Robert Clerihew <nancydesjardins@myyahoo.com>
+Subject: Receipt for your donation to Donate Life America:- If you think
+  your account has been hacked and you did not authorize this activity,
+  please contact PayPal at +1(888) 343-4998 to request a refund.
+X-MaxCode-Template: RT000445
+X-PP-Priority: 0-paypal-false
+PP-Correlation-Id: f19513781b9e0
+X-PP-Email-transmission-Id: 67361f1e-097c-11f0-9643-032c8fc52742
+X-PP-REQUESTED-TIME: 1742909031939
+X-Email-Type-Id: RT000445
+AMQ-Delivery-Message-Id: nullval
+X-XPT-XSL-Name: nullval
+X-Yahoo-Forwarded: From nancydesjardins@myyahoo.com To HanTus_batch1@zewailschools.onmicrosoft.com
+Content-Length: 40682
+X-EOPAttributedMessage: 1
+X-MS-TrafficTypeDiagnostic:
+	AM1PEPF000252DF:EE_|GV1P193MB2326:EE_|PAXP193MB1216:EE_|SG1PEPF000082E4:EE_|TYZPR06MB6076:EE_|SEZPR06MB6815:EE_|SI2PR06MB5409:EE_|SEYPR06MB5278:EE_
+X-MS-Office365-Filtering-Correlation-Id: 6eb6a019-9ec3-4ca8-a05f-08dd6ba0707b
+X-Moderation-Data: 3/25/2025 1:24:49 PM
+X-LD-Processed: ce00f5fe-edcd-432f-b12c-2df5e12ec413,ExtAddr
+X-MS-Exchange-SenderADCheck: 0
+X-MS-Exchange-AntiSpam-Relay: 1
+X-Microsoft-Antispam-Untrusted: BCL:0;ARA:13230040|41320700013|1032899013|69100299015|48200799018|376014|7416014|61400799027|13045299006;
+X-Microsoft-Antispam-Message-Info-Original: =?utf-8?B?VmxETDdKOW56UHdxOUhhc1pnOWVjU25sSmFZR25uV3ZXL1lFdllBNVFRME9m?=
+ =?utf-8?B?MkZxWG1Ncm9WTmZLVDhXOTVONjM1T29maVVxdHJHV2gwdG5Zb0cvVlY4b0pT?=
+ =?utf-8?B?S1dIcWJPMjdzUVorREpMcHZuVVp5VVNLVitGVFk4QU81bS9kK0VsU0FhandD?=
+ =?utf-8?B?WkR4UUhIYW1MMkpYNHp5VnR2VHJiOFUzSThoVXo4NzhBZmpmcjhncUlrejhZ?=
+ =?utf-8?B?SUFELzdpUWhtNlZtWXcrWEorSE50aEpaUGhZZ3l0anBZazJ5ZHRRS1RpM2VD?=
+ =?utf-8?B?S1J5K1dPZWZFVllnbSt0dHBKSzFLUGJJejFNVnBXQkJHMTNLTlV3V1R1SjJi?=
+ =?utf-8?B?N3F5ZUgvR0VRdmJCK242ZlhLeTFNK2J5S05ScnJHL05LUnZtalJyUS9CZjJv?=
+ =?utf-8?B?d0oyNTlqejllY3JNUGtiSVl2MWdIODlobGRUUDBVNGhHbkFham83RDc5cTNO?=
+ =?utf-8?B?YXFoSy94Wk9BTW1DTjVHTU44NEwxOGRUdzlpVG90VmRiUHdZbFF5SkVMVC8x?=
+ =?utf-8?B?aTFDRzlUK3FpaUttdXRGakwrSVJGVXNySlloaXJ5cE4vNDA0OXNLMkYyeElN?=
+ =?utf-8?B?ZmJ4enVWeWxsQmxneWs4OHQwRW4xb1RheGEzaU1SK3BHcWdhUmJKc3hUTDZB?=
+ =?utf-8?B?cnZrZkRyS3VGSkNTaTVaMkF3YkIzc2xncEN3ZGc0VEVxMGY2dUlWZ0t2Q1hZ?=
+ =?utf-8?B?a3Y3MlNGREhuckV5bUJMWG45Z1JPb1lkRXJ2TkgyRmwwc1MwNUc1QS9Ra0xE?=
+ =?utf-8?B?a242NDBMcVZ1ZHhieFRBVlBpZjA2bm1kdFY5RVZHeko3MStoeWQ1OTluRldD?=
+ =?utf-8?B?MVdYbWw0emRLYXNiaHl5VkVsUTMybzk3YXhjZXcyS1FQVzNCWWpBWnNyWGRP?=
+ =?utf-8?B?YlhrQ3JVMkxSZlhUZGlOQW0rZFlmRzJDa3BDUVI3MUxqYVpBYlFNaUk4aDlZ?=
+ =?utf-8?B?VXVqU3hmZjR5WDJKQVErSWtrNnM5VW15ajhVMjVwT0dvOTZzVUFna2tITkFD?=
+ =?utf-8?B?RVZmM3R1VTlHeFVYQXZHTm1nTzMwV1h1RGs5dUFmU0xDOGlUd0JqVlllRWN1?=
+ =?utf-8?B?RU1GeVhUTytQdkFkYnFsVmxzeVZmV3BFVi8xRzRBb0J3QzNNa3RkRVFQb21w?=
+ =?utf-8?B?UGw4QnpHbjBabkQ5ZWlSemVGc1NjY2cxcUp6WjhqNVNuR3drZ1JhbjlJc0tD?=
+ =?utf-8?B?Q0JLaXhGamxjeEdvRkE0UnltcVBSbythdmpvdDZBZnRLTEJZWUZnODI3OUNK?=
+ =?utf-8?B?Y1lNNzEwZ3UxSnRsR3gvdjRtT1daMWx2Z2xyTFl0ODdXWTZtNTFUU2wrMlB0?=
+ =?utf-8?B?K2REaDhpejV3TzJaYXFHRFRLQVQ0dmFBRS85clZSWW1yLysycWRqeGE4Vmpy?=
+ =?utf-8?B?SGZLQTZ3Y0dlTzJURklmZXFqaFJWeXkzaGd1RTVFVDlKQ1hKTlhwZVBJd2Vi?=
+ =?utf-8?B?cG9oSW5Hbjd4eHhlenAwbWhFZGlPTVU3RVF0SkZwOEFJWU1HUDFTb3VlMnVu?=
+ =?utf-8?B?K1BCby9Ib2tkTFpKb0NaVnROU2VOeFNlbGRrZjFydHRIWTBMWjlRR1RNZG0r?=
+ =?utf-8?B?TE9iQWo1MDlHaGNVMHJ0TGpNRW44SWo5WkZzUElOY2xLK1FXdjVmMC9zS0F0?=
+ =?utf-8?B?OWI1a2l3NUZsaU5PcC8yZmx1eHBQSkplRFQ3VGhRaGE1ODdhaTBHbGN6RGFy?=
+ =?utf-8?B?dUFqUEFYbnZrOUJJajFIUTBjamlBVEFrRDVJN0NRQUpIZDNBWFJxVHpnM3VL?=
+ =?utf-8?B?Ykw0SjZtZjlVaXpsUFJ2c2dyOXBSczFtb01Kdm5PRlA0endvR2tJOS9GZkl0?=
+ =?utf-8?B?T1NJK0NHYjZXTHNBNjE1dU5kdTRKZ2p2SktPbU5qZmhZTUkxN3M2SG45OG05?=
+ =?utf-8?B?UTFRb1BVeStHNXpnVW5GZVFqT1Q1K2RJVkdWL2pQbzNveTc0SzZmVit1Q0M4?=
+ =?utf-8?B?dXFhT0RuVWNGMmVyOEJhV1NtSlJyK0gxOUZUZDZTRjNDWDNFc1l2QmEwRzQx?=
+ =?utf-8?B?RU9QRmpySHdUZDU0Y1BSL1hGdzd1MzF1empHY1NkOGQ5VlZUMzNNZ0dwcXc1?=
+ =?utf-8?B?NE5KWXFBTXU5cEFPVHc1MDlxQXNkMXNEMkFxQkhnQTVENWE3R1FmTm9FOXNx?=
+ =?utf-8?B?Njdzd2NUN1BjK1o1R0RKTk1Ib3Z0WGJ6bHNJMGZGNVlnUlJkc0hUTFpMMVdl?=
+ =?utf-8?B?a1hYZ3E2QVdhSXRJekVtYlpGaXI3anlPMUc5aWhyeWRCcUVBamVqUTFrU0w2?=
+ =?utf-8?B?VnRmbWhGaTdWUHpjQ1pVbkNPMjNORXA3OWlTMG9EeGtTYi9nV3o0SzBOaTJs?=
+ =?utf-8?B?VnNmdW1VbnB5RzJzaDZPYmlCR28yOEFTMXB3SDExMUIwTysyOVREb3BSTVBQ?=
+ =?utf-8?B?T0pzTTd0RzUwVXN4YjdnRldoYUtFdk1jaWZlbEhrZlFBQTZFbnJyWVp3ZS9C?=
+ =?utf-8?B?RVVDWmRBdXgvRmkzMVl5RThDUVNsT01TK1dienRROWdJbkhHb1ArcHh2b2Ra?=
+ =?utf-8?B?bDNXKzEreEk5dERUcFNTdGtmT2cxOHpvdUMyZHZyZU1CRm1oaHl6N1RjendQ?=
+ =?utf-8?B?QjlQSVo2cytNY0VsVDZSRVNDMlA2ZHdXRUtXQmdxRHZHNDQrMkxJVFBHcjZ1?=
+ =?utf-8?Q?h1WkHKc+kdRN05situxqEq4iXCzc=3D?=
+X-Forefront-Antispam-Report-Untrusted: CIP:66.163.189.33;CTRY:US;LANG:en;SCL:5;SRV:;IPV:NLI;SFV:SPM;H:sonic322-10.consmr.mail.ne1.yahoo.com;PTR:sonic322-10.consmr.mail.ne1.yahoo.com;CAT:OSPM;SFS:(13230040)(41320700013)(1032899013)(69100299015)(48200799018)(376014)(7416014)(61400799027)(13045299006);DIR:OUT;SFP:1023;
+X-Auto-Response-Suppress: DR, OOF, AutoReply
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXP193MB1216
+X-EOPTenantAttributedMessage: 8dea8e23-4888-463a-a5c8-cf585c05d9d2:0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: SG1PEPF000082E4.apcprd02.prod.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersPromoted: SG1PEPF000082E4.apcprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+ bd8eb029-6179-4b6e-3032-08dd6ba04f7d
+X-Moderation-Data: 3/25/2025 1:38:27 PM
+X-LD-Processed: 8dea8e23-4888-463a-a5c8-cf585c05d9d2,ExtAddr
+X-Forefront-Antispam-Report:
+ CIP:40.95.90.184;CTRY:NL;LANG:en;SCL:5;SRV:;IPV:NLI;SFV:SPM;H:EUR05-AM6-obe.outbound.protection.outlook.com;PTR:mail-am6eur05rlhn2184.outbound.protection.outlook.com;CAT:OSPM;SFS:(13230040)(61400799027)(48200799018)(69100299015)(13045299006);DIR:OUT;SFP:1023;
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|61400799027|48200799018|69100299015|13045299006;
+X-Microsoft-Antispam-Message-Info:
+ =?utf-8?B?ZFZTbTg5cXIxWG1Rbnk4QUE3VEg4VGM3R3BEYmx4NTZFeFRLWWc2RHdPOTh0?=
+ =?utf-8?B?VGZ4OWk1bFBxWWRDVEhwUHFINWhaZTZHMGljcEFhaE1LTzhyd0xDWkFDREQw?=
+ =?utf-8?B?VUdjbmtCcjNJWUZ4aEJocVRKNjlKUUFZWW81cmJuV2FKRUVGeWIxdFpJTVlx?=
+ =?utf-8?B?cWEyeUFiWXFHbnBZSEtPb21mY2ZGdEN3UEEyVmRTeWJjUE9rMDlrNGR0MHBz?=
+ =?utf-8?B?S2tQRzJTWnNKUmpLZ3c2WjY3L0hLMGZoQUluTmJ2MTYxV0NNUzlVRXl1WnEx?=
+ =?utf-8?B?YTJGTDJtTzh5aE9FSGZNamtSNFhvR2FrbXJkTHUzNTg1QkU0TVMrTG01R1o2?=
+ =?utf-8?B?M1R6dEh4Q3JJSC9EQ20vM3N0eUh1ZjNsc05Ma2d3ZExtdElrZThnT3Fhalo1?=
+ =?utf-8?B?cFR3QTczdFFpejduc2xhTlY1V3FrRVk5RWJncmlLRkFtdExHeCtXeFB0MkUr?=
+ =?utf-8?B?N1pmZXNuREhhYXpBbWNnMGdUb04xRlBrdzc5ZTVSS3NFczBqWDN0TkdSZ1ZY?=
+ =?utf-8?B?cTlVOGp5TTlnUWpUaFJTMXBvaUk0Wk1hbFNiUjVtWXhqMzlvUk94M2JWRXpJ?=
+ =?utf-8?B?SkRoMi92emt1UGo0cFNoY3dHUnZBSlhtcTlxdjV3Z2theWo1NzludzN3UStn?=
+ =?utf-8?B?OW9qOEFIcFRZSGFPMVl6cUI4aXlDTG05UmkydGhuaWY0d1NVYXdTSFlHYjVZ?=
+ =?utf-8?B?VDRDc2Q5OVhrZkRsQVhlOVhsL2J3dG85NnlIOGtLSHhORFZ2M1JUSDh0dHZC?=
+ =?utf-8?B?ZUgyZElXbUJFVGtaTno2aEhBQzc5MWw3NWFsZmJ5WkNWRmF2WFoyOEQyZ3J6?=
+ =?utf-8?B?d0ZvZENQaFA0emk1bEFFa1doaXFzbjYrOUFJU25GMmVDaXhncGoveTRWVXJm?=
+ =?utf-8?B?NVF1NGNwQTVXSEhxMDhWanBEczUyYWZ2VisyRk9CWENkU1BEZ2ZubExUcjFR?=
+ =?utf-8?B?QTh1WENnOENWaHBLQ1RlbEJLZlBiYlJ2djlrMDBmeXdpVlpzUGJpbFJYSmgr?=
+ =?utf-8?B?M3o3b0F0OTJvb3lQaWl5eExVMmh2Q3pScVhGNVRzb2FZeG5aWVZRcHRTVnFp?=
+ =?utf-8?B?azY5dmRRNEFaWkpEa0gxV2xzYjNydVBTOU10REUvcUErc2poaUQ2cXhvWDlp?=
+ =?utf-8?B?SGdNbU9pQlRoMFErbE5rTW15NzRwaW44SDR4eUlCTm8zalJuMWRraVVBVjc2?=
+ =?utf-8?B?Nk02VTlVdE84bkd6VHU3QWFKSnRDNVhvTERtbHBGd3RMRGlzTFVPS2dqZ2p2?=
+ =?utf-8?B?S0dKWUtGT1Rkd3V6R1JMdlg5L1B5NjhsdEMzd1R0S1hCS1N4dUdEN3FtWE55?=
+ =?utf-8?B?TW9RWTJpYUFkOVJyQWhyVGZtM2dLTmJ2MjBxR285Sm52YWY3SUkzMWdpOUV0?=
+ =?utf-8?B?NDFOU21tbEZRODJYR1BuQ2QvNUJKbHNmLzZteHVoVTEybG1uays2NnJxTWsz?=
+ =?utf-8?B?LzQrb1VxbEcrSjU2VUczTTlJVE92UU1hVSs2d3J0VEhSdXM4d1Vld09sNE95?=
+ =?utf-8?B?VFp3UTM1RTB3MllHZGJacnlnZW1Td3YrQ2ZMTVhQQTl4cmdtQm1ZcDh6TTls?=
+ =?utf-8?B?TVZubkFRbGpTU3NweEhQNGZ5RUQzTGhobWlkOXQ2Sm4wc3NWRGhIWlQrMDA5?=
+ =?utf-8?B?ZTZveWFGdVpOb1F5L1JrT2JWTzdzcFk2R2luY01vOEtxR2o1UUdMSlNzM3Fx?=
+ =?utf-8?B?ZmtrOEI4QUVxci81Vkt0S0xNcE96ektCbnRKK2JKa0Fqb1J1L2NMZ1hQS2VN?=
+ =?utf-8?B?WUVhOFBZM2twaEdJSGc3UldhVVhXOGZpQlR1bE90dS9ET1drUFM2akZMNEFn?=
+ =?utf-8?B?TVFjWTdjQTJ5clQ1b2Y1K2JUclI3U1NwdjNFNjc3N2tnV0FkWWMyZEhIWmhN?=
+ =?utf-8?B?VnR2emRGLzEvcytUeURHYSt0T2ZIVHA1R2kzV2xlbE96dkcyT2lESC9yWUh1?=
+ =?utf-8?B?YStZS3FVc1hhWTZJYjl5c284cTcrdndwK3BEdmRDb0R6SHY5WW5oQnF6YmVR?=
+ =?utf-8?B?bERjZTh4aTNaRDl4OTR0UVY0UWlOdmhiRjJUNlhnR1VWQVlTZEcyWFl6WWtJ?=
+ =?utf-8?B?M3RMZFdEbkNZMUp0aDB1OTZTdXI4SkVZOVNhMVhsckFJYStVdFFWWmJKSmxq?=
+ =?utf-8?B?THZxVHlQcUljMzFNWjF1NnVseFVqVnB6cng5eGNJcTA3RWxrUzdEUUJxUmE3?=
+ =?utf-8?B?eDZ6WmhlZXlVUk9ZTFFYd3VBemZWdHlqQVNqQUZGNnd2VnJvSFRKL243MjdJ?=
+ =?utf-8?B?UnJmSjFKKzJvVWR2Y0hCUG1OV3JvazZqd2ZPUDdPK1h2RnpCdkNIcTZ0MVFh?=
+ =?utf-8?B?TTdxTGRpbURxZ0NrWEk0eGR4YzdMbXdyVzhqYXBvVGYvRm9weHpSUTVMcmFL?=
+ =?utf-8?B?alJWVTljZHRvVGtjdGFYc3B1UGpvd2RoQWdwTUthdC82UzRzMUwrc2hZQWRQ?=
+ =?utf-8?B?SEJHS25Rck5XUkc3UDJHNGVHbDY3WWo3anRNMG5lNXhZNXcyNE5IeFJ2ZVdJ?=
+ =?utf-8?B?V2hDQ0NsakFtd0FXS3Q4SUZCYkVodFVOUTdUa254Z1U0MWZtekU5RTVEZFkv?=
+ =?utf-8?B?blYyQ0xVTWxocmpuWEZ4QmVOT0VHSjVMS0FUMVNaL25OVW5rNFhiMEtzUEJp?=
+ =?utf-8?B?YWgrNTF2OFY1dFBCdUs2aHgvbTJyV1l4VENrQzVOYlBsWkg2Q2h0MzFnY0NT?=
+ =?utf-8?B?cENDY3BJYi9Ubk5mTzdwRmU4N1J4VVo1WU4wZGY1RkR0ellGT1FuTkhyTXow?=
+ =?utf-8?Q?XdINfv/06y0MwKdKBnzP7Rh?=
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6eb6a019-9ec3-4ca8-a05f-08dd6ba0707b
+X-MS-Exchange-CrossTenant-Id: 8dea8e23-4888-463a-a5c8-cf585c05d9d2
+X-MS-Exchange-CrossTenant-AuthSource: SG1PEPF000082E4.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Mar 2025 13:38:28.7652
+ (UTC)
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EJohCe/wPFLJDVasAaGZRtA0uLYmzL12gD+ihidCFA7g7/SF+p/tT4RdhFyyAuVwOSHsbuekWftM5hiq3f7T20zdzTiq4T3ueGSlqQ8gfWPwdhjwySw4A0Okb8pdyc68iUi2hviCz0vrkYbcgqbEILHaLz9emisJutMO0zgMy3owKDnfms0tOUE4wGeeYnvjk749ZwIEAquEWQHXkk0oDw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SI2PR06MB5409
+X-OriginatorOrg: bestechpteltd.onmicrosoft.com
+
+<html dir=3D"ltr" lang=3D"en">=0A=0A  <head>=0A    <meta http-equiv=3D"Cont=
+ent-Type" content=3D"text/html; charset=3Dutf-8" />=0A    <meta name=3D"vie=
+wport" content=3D"initial-scale=3D1.0,minimum-scale=3D1.0,maximum-scale=3D1=
+.0,width=3Ddevice-width,height=3Ddevice-height,target-densitydpi=3Ddevice-=
+dpi,user-scalable=3Dno" />=0A    <title>Receipt for your donation to Donate=
+ Life America:- If you think your account has been hacked and you did not a=
+uthorize this activity, please contact PayPal at +1(888) 343-4998 to reques=
+t a refund.</title>=0A    <style type=3D"text/css">=0A      /**=0A * Suprem=
+eLL Fonts=0A */=0A      /* Body text - font-weight:450 */=0A      @font-fac=
+e {=0A        font-family: SupremeLLTest;=0A        font-style: normal;=0A =
+       font-weight: 450;=0A        src: url('https://www.paypalobjects.com/=
+digitalassets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTe=
+stSubWeb-Book.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A=
+          url('https://www.paypalobjects.com/digitalassets/c/system-trigger=
+ed-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Book.woff') format('w=
+off');=0A        /* Modern Browsers */=0A        /* Fallback font for - MS =
+Outlook older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=
+=0A      }=0A=0A      /* Subheadline font-weight:500 */=0A      @font-face =
+{=0A        font-family: SupremeLLTest;=0A        font-style: normal;=0A   =
+     font-weight: 500;=0A        src: url('https://www.paypalobjects.com/di=
+gitalassets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTest=
+SubWeb-Medium.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A=
+          url('https://www.paypalobjects.com/digitalassets/c/system-trigger=
+ed-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Medium.woff') format(=
+'woff');=0A        /* Modern Browsers */=0A        /* Fallback font for - M=
+S Outlook older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=
+=0A      }=0A=0A      /* Button font-weight:700 */=0A      @font-face {=0A =
+       font-family: SupremeLLTest;=0A        font-style: normal;=0A        =
+font-weight: 700;=0A        src: url('https://www.paypalobjects.com/digital=
+assets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWe=
+b-Bold.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A       =
+   url('https://www.paypalobjects.com/digitalassets/c/system-triggered-emai=
+l/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Bold.woff') format('woff');=
+=0A        /* Modern Browsers */=0A        /* Fallback font for - MS Outloo=
+k older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=0A     =
+ }=0A=0A      /* Headline font-weight:900 */=0A      @font-face {=0A       =
+ font-family: SupremeLLTest;=0A        font-style: normal;=0A        font-w=
+eight: 900;=0A        src: url('https://www.paypalobjects.com/digitalassets=
+/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Blac=
+k.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A          ur=
+l('https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/l=
+ayout/fonts/SupremeLL/SupremeLLTestSubWeb-Black.woff') format('woff');=0A  =
+      /* Modern Browsers */=0A        /* Fallback font for - MS Outlook old=
+er versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=0A      }=0A=
+=0A      /* End - SupremeLL Fonts */=0A=0A      /**=0A   * Import only the =
+styles required for Email templates.=0A   */=0A      @charset "UTF-8";=0A=
+=0A      html {=0A        box-sizing: border-box;=0A        background: #F5=
+F7FA;=0A        color: #000000;=0A        font-size: 14px;=0A        line-h=
+eight: 1.4286;=0A        height: 100%;=0A      }=0A=0A      *,=0A      *:be=
+fore,=0A      *:after {=0A        box-sizing: inherit;=0A      }=0A=0A     =
+ body {=0A        font-size: 14px !important;=0A        font-weight: 450;=
+=0A        line-height: 1.4286;=0A        font-family: SupremeLLTest, 'Avan=
+t Garde', Helvetica, Arial;=0A        -webkit-font-smoothing: antialiased;=
+=0A        -moz-osx-font-smoothing: grayscale;=0A        font-smoothing: an=
+tialiased;=0A        background: #F5F7FA;=0A        color: #000000;=0A     =
+   height: 100%;=0A        margin: 0;=0A        padding: 0;=0A      }=0A=0A=
+      a,=0A      a:visited {=0A        color: #0074DE;=0A        text-decor=
+ation: none;=0A        font-weight: 700;=0A        font-family: SupremeLLTe=
+st, 'Avant Garde', Helvetica, Arial;=0A        ;=0A      }=0A=0A      a:act=
+ive,=0A      a:focus,=0A      a:hover {=0A        color: #003087;=0A       =
+ text-decoration: underline;=0A      }=0A=0A      p,=0A      li,=0A      dd=
+,=0A      dt,=0A      label,=0A      input,=0A      textarea,=0A      pre,=
+=0A      code,=0A      table {=0A        font-size: 14px;=0A        line-he=
+ight: 1.4286;=0A        font-weight: 450;=0A        text-transform: none;=
+=0A        font-family: SupremeLLTest, 'Avant Garde', Helvetica, Arial;=0A =
+       ;=0A        color: #000000;=0A      }=0A=0A      /* prevent iOS font=
+ upsizing */=0A      * {=0A        -webkit-text-size-adjust: none;=0A      =
+}=0A=0A      /* force Outlook.com to honor line-height */=0A      .External=
+Class * {=0A        line-height: 100%;=0A      }=0A=0A      td {=0A        =
+mso-line-height-rule: exactly;=0A      }=0A=0A      div[style*=3D"margin: 1=
+6px 0"] {=0A        margin: 0 !important;=0A      }=0A=0A      .ppsans {=0A=
+        font-family: SupremeLLTest, 'Avant Garde', Helvetica, Arial !import=
+ant;=0A      }=0A    </style>=0A  </head>=0A=0A  <body>=0A    <h4 id=3D"pre=
+Header" style=3D"display:none;color:#F5F7FA;font-size:0px;line-height:0px">=
+Robert Clerihew, see your donation details.</h4>=0A    <table cellPadding=
+=3D"0" cellSpacing=3D"0" border=3D"0" width=3D"100%" role=3D"presentation">=
+=0A      <tbody>=0A        <tr>=0A          <td bgcolor=3D"#F5F7FA" style=
+=3D"font-size:0px"></td>=0A          <td bgcolor=3D"#F5F7FA" width=3D"640" =
+align=3D"center" class=3D"mobContent">=0A            <table cellPadding=3D"=
+0" cellSpacing=3D"0" border=3D"0" width=3D"100%" dir=3D"ltr" role=3D"presen=
+tation">=0A              <tbody>=0A                <tr>=0A                 =
+ <td>=0A                    <table cellPadding=3D"0" cellSpacing=3D"0" bord=
+er=3D"0" width=3D"100%" role=3D"presentation">=0A                      <tbo=
+dy>=0A                        <tr>=0A                          <td>=0A     =
+                       <table width=3D"100%" cellPadding=3D"0" cellSpacing=
+=3D"0" border=3D"0" dir=3D"ltr" style=3D"background:#fff" role=3D"presentat=
+ion">=0A                              <tbody>=0A                           =
+     <tr>=0A                                  <td align=3D"center" style=3D=
+"color:#929496;font-weight:450;font-size:12px;line-height:9px;padding:10px =
+0px"><span>Hello, Robert Clerihew</span></td>=0A                           =
+     </tr>=0A                              </tbody>=0A                     =
+       </table>=0A                          </td>=0A                       =
+ </tr>=0A                        <tr>=0A                          <td>=0A  =
+                          <table width=3D"100%" cellPadding=3D"0" cellSpaci=
+ng=3D"0" border=3D"0" dir=3D"ltr" role=3D"presentation">=0A                =
+              <tbody>=0A                                <tr>=0A            =
+                      <td align=3D"center" style=3D"padding:24px 24px 40px =
+24px"><img src=3D"https://www.paypalobjects.com/digitalassets/c/system-trig=
+gered-email/n/layout/images/ppe/pp-logo_x2.png" style=3D"display:block" bor=
+der=3D"0" width=3D"51" height=3D"51" alt=3D"PayPal" title=3D"PayPal" /></td=
+>=0A                                </tr>=0A                              <=
+/tbody>=0A                            </table>=0A                          =
+</td>=0A                        </tr>=0A                      </tbody>=0A  =
+                  </table>=0A                  </td>=0A                </tr=
+>=0A              </tbody>=0A            </table>=0A            <table cell=
+Padding=3D"0" cellSpacing=3D"0" border=3D"0" width=3D"100%" class=3D"ppsans=
+" dir=3D"ltr" role=3D"presentation">=0A              <tbody>=0A            =
+    <tr>=0A                  <td width=3D"640" valign=3D"top">=0A          =
+          <table width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=
+=3D"0" role=3D"presentation">=0A                      <tbody>=0A           =
+             <tr>=0A                          <td align=3D"center" style=3D=
+"padding:0px 24px 40px 24px;word-break:break-word">=0A                     =
+       <p class=3D"ppsans" style=3D"font-size:42px;line-height:46px;font-we=
+ight:900;color:#000;margin:0"><span>You donated $479.00=C2=A0MXN to Donate =
+Life America:- If you think your account has been hacked and you did not au=
+thorize this activity, please contact PayPal at +1(888) 343-4998 to request=
+ a refund. </span></p>=0A                          </td>=0A                =
+        </tr>=0A                      </tbody>=0A                    </tabl=
+e>=0A                    <table width=3D"100%" cellSpacing=3D"0" cellPaddin=
+g=3D"0" border=3D"0" role=3D"presentation">=0A                      <tbody>=
+=0A                        <tr>=0A                          <td style=3D"pa=
+dding:0px 24px 24px 24px">=0A                            <table width=3D"10=
+0%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0">=0A                   =
+           <tbody>=0A                                <tr>=0A               =
+                   <td valign=3D"top">=0A                                  =
+  <p style=3D"font-size:20px;line-height:28px;color:#000000;margin:0" dir=
+=3D"ltr"><span>Thank you for using PayPal</span></p>=0A                    =
+              </td>=0A                                </tr>=0A             =
+                 </tbody>=0A                            </table>=0A        =
+                  </td>=0A                        </tr>=0A                 =
+     </tbody>=0A                    </table>=0A                    <table i=
+d=3D"transactionDetails" width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0"=
+ border=3D"0">=0A                      <tbody>=0A                        <t=
+r>=0A                          <td style=3D"padding:0px 24px 24px 24px">=0A=
+                            <table width=3D"100%" cellSpacing=3D"0" cellPad=
+ding=3D"0" border=3D"0" style=3D"background:#fff;border-radius:18px">=0A   =
+                           <tbody>=0A                                <tr>=
+=0A                                  <td align=3D"center" class=3D"ppsans" =
+style=3D"vertical-align:top;padding:20px 24px">=0A                         =
+           <table width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=
+=3D"0" role=3D"presentation">=0A                                      <tbod=
+y>=0A                                        <tr>=0A                       =
+                   <td style=3D"padding:0px">=0A                           =
+                 <table width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" =
+border=3D"0">=0A                                              <tbody>=0A   =
+                                             <tr>=0A                       =
+                           <td valign=3D"top">=0A                          =
+                          <p style=3D"font-weight:500;font-size:20px;line-h=
+eight:28px;color:#000000;margin:0" dir=3D"ltr"><span>Donation Details</span=
+></p>=0A                                                  </td>=0A         =
+                                       </tr>=0A                            =
+                  </tbody>=0A                                            </=
+table>=0A                                          </td>=0A                =
+                        </tr>=0A                                      </tbo=
+dy>=0A                                    </table>=0A                      =
+            </td>=0A                                </tr>=0A               =
+                 <tr>=0A                                  <td align=3D"cent=
+er" style=3D"padding:0px 24px 5px 24px">=0A                                =
+    <table width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" =
+dir=3D"ltr">=0A                                      <tbody>=0A            =
+                            <tr>=0A                                        =
+  <td align=3D"center" style=3D"padding:0px 0px 10px 0px">=0A              =
+                              <table id=3D"transactionRow" width=3D"100%" c=
+ellPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A            =
+                                  <tbody>=0A                               =
+                 <tr>=0A                                                  <=
+td valign=3D"top" style=3D"font-size:14px;line-height:20px;font-weight:700;=
+padding-bottom:2px"><span>Date</span></td>=0A                              =
+                  </tr>=0A                                                <=
+tr>=0A                                                  <td valign=3D"top" =
+style=3D"font-size:14px;line-height:20px"><span>March 25, 2025</span></td>=
+=0A                                                </tr>=0A                =
+                              </tbody>=0A                                  =
+          </table>=0A                                          </td>=0A    =
+                                    </tr>=0A                               =
+       </tbody>=0A                                    </table>=0A          =
+                          <table width=3D"100%" cellSpacing=3D"0" cellPaddi=
+ng=3D"0" border=3D"0" dir=3D"ltr">=0A                                      =
+<tbody>=0A                                        <tr>=0A                  =
+                        <td align=3D"center" style=3D"padding:0px 0px 10px =
+0px">=0A                                            <table id=3D"transactio=
+nRow" width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=
+=3D"ltr">=0A                                              <tbody>=0A       =
+                                         <tr>=0A                           =
+                       <td valign=3D"top" style=3D"font-size:14px;line-heig=
+ht:20px;font-weight:700;padding-bottom:2px"><span>Transaction ID</span></td=
+>=0A                                                </tr>=0A               =
+                                 <tr>=0A                                   =
+               <td valign=3D"top" style=3D"font-size:14px;line-height:20px"=
+><span>2VM46624T07596251</span></td>=0A                                    =
+            </tr>=0A                                              </tbody>=
+=0A                                            </table>=0A                 =
+                         </td>=0A                                        </=
+tr>=0A                                      </tbody>=0A                    =
+                </table>=0A                                    <table width=
+=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" dir=3D"ltr">=0A =
+                                     <tbody>=0A                            =
+            <tr>=0A                                          <td align=3D"c=
+enter" style=3D"padding:0px 0px 10px 0px">=0A                              =
+              <table id=3D"transactionRow" width=3D"100%" cellPadding=3D"0"=
+ cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A                            =
+                  <tbody>=0A                                               =
+ <tr>=0A                                                  <td valign=3D"top=
+" style=3D"font-size:14px;line-height:20px;font-weight:700;padding-bottom:2=
+px"><span>Purpose</span></td>=0A                                           =
+     </tr>=0A                                                <tr>=0A       =
+                                           <td valign=3D"top" style=3D"font=
+-size:14px;line-height:20px"></td>=0A                                      =
+          </tr>=0A                                              </tbody>=0A=
+                                            </table>=0A                    =
+                      </td>=0A                                        </tr>=
+=0A                                      </tbody>=0A                       =
+             </table>=0A                                    <table width=3D=
+"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" dir=3D"ltr">=0A    =
+                                  <tbody>=0A                               =
+         <tr>=0A                                          <td align=3D"cent=
+er" style=3D"padding:0px 0px 10px 0px">=0A                                 =
+           <table id=3D"transactionRow" width=3D"100%" cellPadding=3D"0" ce=
+llSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A                               =
+               <tbody>=0A                                                <t=
+r>=0A                                                  <td valign=3D"top" s=
+tyle=3D"font-size:14px;line-height:20px;font-weight:700;padding-bottom:2px"=
+><span>Donation to</span></td>=0A                                          =
+      </tr>=0A                                                <tr>=0A      =
+                                            <td valign=3D"top" style=3D"fon=
+t-size:14px;line-height:20px"><span>Donate Life America:- If you think your=
+ account has been hacked and you did not authorize this activity, please co=
+ntact PayPal at +1(888) 343-4998 to request a refund.</span></td>=0A       =
+                                         </tr>=0A                          =
+                    </tbody>=0A                                            =
+</table>=0A                                          </td>=0A              =
+                          </tr>=0A                                      </t=
+body>=0A                                    </table>=0A                    =
+                <table width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" b=
+order=3D"0" dir=3D"ltr">=0A                                      <tbody>=0A=
+                                        <tr>=0A                            =
+              <td align=3D"center" style=3D"padding:0px 0px 10px 0px">=0A  =
+                                          <table id=3D"transactionRow" widt=
+h=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A=
+                                              <tbody>=0A                   =
+                             <tr>=0A                                       =
+           <td valign=3D"top" style=3D"font-size:14px;line-height:20px;font=
+-weight:700;padding-bottom:2px"><span>Donation from</span></td>=0A         =
+                                       </tr>=0A                            =
+                    <tr>=0A                                                =
+  <td valign=3D"top" style=3D"font-size:14px;line-height:20px"><span>nancyd=
+esjardins@myyahoo.com</span></td>=0A                                       =
+         </tr>=0A                                              </tbody>=0A =
+                                           </table>=0A                     =
+                     </td>=0A                                        </tr>=
+=0A                                      </tbody>=0A                       =
+             </table>=0A                                    <table width=3D=
+"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" dir=3D"ltr">=0A    =
+                                  <tbody>=0A                               =
+         <tr>=0A                                          <td align=3D"cent=
+er" style=3D"padding:0px 0px 10px 0px">=0A                                 =
+           <table id=3D"transactionRow" width=3D"100%" cellPadding=3D"0" ce=
+llSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A                               =
+               <tbody>=0A                                                <t=
+r>=0A                                                  <td valign=3D"top" s=
+tyle=3D"font-size:14px;line-height:20px;font-weight:700;padding-bottom:2px"=
+><span>Donation amount</span></td>=0A                                      =
+          </tr>=0A                                                <tr>=0A  =
+                                                <td valign=3D"top" style=3D=
+"font-size:14px;line-height:20px"><span>$479.00=C2=A0MXN</span></td>=0A    =
+                                            </tr>=0A                       =
+                       </tbody>=0A                                         =
+   </table>=0A                                          </td>=0A           =
+                             </tr>=0A                                      =
+</tbody>=0A                                    </table>=0A                 =
+                 </td>=0A                                </tr>=0A          =
+                    </tbody>=0A                            </table>=0A     =
+                     </td>=0A                        </tr>=0A              =
+        </tbody>=0A                    </table>=0A                    <tabl=
+e width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A      =
+                <tbody>=0A                        <tr>=0A                  =
+        <td style=3D"padding:0px 20px 20px">=0A                            =
+<hr style=3D"border-top:1px solid #C6C6C6" />=0A                          <=
+/td>=0A                        </tr>=0A                      </tbody>=0A   =
+                 </table>=0A                    <table width=3D"100%" cellS=
+pacing=3D"0" cellPadding=3D"0" border=3D"0">=0A                      <tbody=
+>=0A                        <tr>=0A                          <td style=3D"p=
+adding:0px 14px 14px 14px">=0A                            <table id=3D"cart=
+Details" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" width=3D"100%" di=
+r=3D"ltr" style=3D"font-size:14px;background-color:#f5f5f5">=0A            =
+                  <tbody>=0A                                <tr>=0A        =
+                          <td style=3D"padding:10px 10px;text-align:left;bo=
+rder-top:0px"><b>Total amount of this transaction</b></td>=0A              =
+                    <td style=3D"padding:10px 10px;text-align:right;border-=
+top:0px"><b><span class=3D"" style=3D"font-size:14px;color:#000000"><span>$=
+479.00=C2=A0MXN</span></span><br /></b></td>=0A                            =
+    </tr>=0A                              </tbody>=0A                      =
+      </table>=0A                          </td>=0A                        =
+</tr>=0A                      </tbody>=0A                    </table>=0A   =
+                 <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" =
+border=3D"0">=0A                      <tbody>=0A                        <tr=
+>=0A                          <td class=3D"ppsans" style=3D"padding:0px 24p=
+x 24px 24px">=0A                            <p class=3D"ppsans" style=3D"fo=
+nt-size:14px;line-height:20px;color:#000000;margin:0;word-break:break-word"=
+ dir=3D"ltr"><span>Funding Sources Used (Total)</span></p>=0A              =
+            </td>=0A                        </tr>=0A                      <=
+/tbody>=0A                    </table>=0A                    <table width=
+=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0">=0A             =
+         <tbody>=0A                        <tr>=0A                         =
+ <td style=3D"padding:0px 14px 14px 14px">=0A                            <t=
+able id=3D"cartDetails" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" wi=
+dth=3D"100%" dir=3D"ltr" style=3D"font-size:14px">=0A                      =
+        <tbody>=0A                                <tr>=0A                  =
+                <td style=3D"padding:10px 10px;text-align:left;border-top:0=
+px"><span>VISA x- 4722</span></td>=0A                                  <td =
+style=3D"padding:10px 10px;text-align:right;border-top:0px"><span>$479.00=
+=C2=A0MXN</span></td>=0A                                </tr>=0A           =
+                   </tbody>=0A                            </table>=0A      =
+                    </td>=0A                        </tr>=0A               =
+       </tbody>=0A                    </table>=0A                    <table=
+ width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A       =
+               <tbody>=0A                        <tr>=0A                   =
+       <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A       =
+                     <p class=3D"ppsans" style=3D"font-size:14px;line-heigh=
+t:20px;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span>The =
+transaction will appear on your credit card statement as PAYPAL *DONATELIFE=
+A.</span></p>=0A                          </td>=0A                        <=
+/tr>=0A                      </tbody>=0A                    </table>=0A    =
+                <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" b=
+order=3D"0">=0A                      <tbody>=0A                        <tr>=
+=0A                          <td class=3D"ppsans" style=3D"padding:0px 24px=
+ 24px 24px">=0A                            <p class=3D"ppsans" style=3D"fon=
+t-size:14px;line-height:20px;color:#000000;margin:0;word-break:break-word" =
+dir=3D"ltr"><span>Please note it may take a little while for this donation =
+to appear in the Activity section of your account.</span></p>=0A           =
+               </td>=0A                        </tr>=0A                    =
+  </tbody>=0A                    </table>=0A                    <table widt=
+h=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A            =
+          <tbody>=0A                        <tr>=0A                        =
+  <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A            =
+                <p class=3D"ppsans" style=3D"font-size:14px;line-height:20p=
+x;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span>This is a=
+ record of your generosity, but it's not an official tax donation receipt.<=
+/span></p>=0A                          </td>=0A                        </tr=
+>=0A                      </tbody>=0A                    </table>=0A       =
+           </td>=0A                </tr>=0A                <tr>=0A         =
+         <td width=3D"640">=0A                    <table width=3D"100%" cel=
+lPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A              =
+        <tbody>=0A                        <tr>=0A                          =
+<td>=0A                            <table width=3D"100%" cellPadding=3D"0" =
+cellSpacing=3D"0" border=3D"0">=0A                              <tbody>=0A =
+                               <tr>=0A                                  <td=
+ align=3D"center" valign=3D"top" style=3D"padding:30px 24px 30px 24px"><img=
+ src=3D"https://www.paypalobjects.com/digitalassets/c/system-triggered-emai=
+l/n/layout/images/ppe/pp-logo_x2.png" width=3D"40" height=3D"40" style=3D"d=
+isplay:block" border=3D"0" alt=3D"PayPal" />=0A                            =
+        <hr class=3D"footerDivider" style=3D"border-top:1px solid #C6C6C6;m=
+argin:30px 0px 0px 0px" />=0A                                  </td>=0A    =
+                            </tr>=0A                              </tbody>=
+=0A                            </table>=0A                          </td>=
+=0A                        </tr>=0A                      </tbody>=0A       =
+             </table>=0A                    <table id=3D"body_footer_links"=
+ width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" style=3D"m=
+argin-bottom:0px" dir=3D"ltr">=0A                      <tbody>=0A          =
+              <tr>=0A                          <td align=3D"center" style=
+=3D"font-size:12px;line-height:16px;padding:10px 24px 23px 24px;color:#0014=
+35;font-weight:400" class=3D"ppsans"><a href=3D"https://www.paypal.com/us/s=
+marthelp/home=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT=
+000445&utm_unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&ppid=3DRT000445&cn=
+ac=3DUS&rsta=3Den_US%28en-US%29&cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c=
+-11f0-9643-032c8fc52742&calc=3Df19513781b9e0&unp_tpcid=3DWPSDonateMemberRec=
+eipt&page=3Dmain%3Aemail%3ART000445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=
+=3Dci&mail=3Dsys&appVersion=3D1.318.0&tenant_name=3DPAYPAL&xt=3D145585%2C15=
+0948%2C104038&link_ref=3Dsmarthelp_home" target=3D"_blank" class=3D"ppsans"=
+ style=3D"color:#0074DE;text-decoration:none" alt=3D"Help &amp; Contact">He=
+lp &amp; Contact</a><span style=3D"padding:0px 5px"> | </span><a href=3D"ht=
+tps://www.paypal.com/us/webapps/mpp/paypal-safety-and-security=3Fv=3D1&utm_=
+source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f=
+1e-097c-11f0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-=
+US%29&cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&ca=
+lc=3Df19513781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3=
+ART000445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=
+=3D1.318.0&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dmp=
+p_paypal-safety-and-security" target=3D"_blank" class=3D"ppsans" style=3D"c=
+olor:#0074DE;text-decoration:none" alt=3D"Security">Security</a><span style=
+=3D"padding:0px 5px"> | </span><a href=3D"https://www.paypal.com/us/webapps=
+/mpp/mobile-apps=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=
+=3DRT000445&utm_unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&ppid=3DRT0004=
+45&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DM7734KUT22KPS&unptid=3D67361f1e=
+-097c-11f0-9643-032c8fc52742&calc=3Df19513781b9e0&unp_tpcid=3DWPSDonateMemb=
+erReceipt&page=3Dmain%3Aemail%3ART000445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3D=
+em&s=3Dci&mail=3Dsys&appVersion=3D1.318.0&tenant_name=3DPAYPAL&xt=3D145585%=
+2C150948%2C104038&link_ref=3Dmpp_mobile-apps" target=3D"_blank" class=3D"pp=
+sans" style=3D"color:#0074DE;text-decoration:none" alt=3D"Apps">Apps</a></t=
+d>=0A                        </tr>=0A                        <tr>=0A       =
+                   <td align=3D"center" style=3D"padding-bottom:10px;paddin=
+g-top:0px;padding-left:11px;padding-right:20px">=0A                        =
+    <table cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A=
+                              <tbody>=0A                                <tr=
+>=0A                                  <td align=3D"center" valign=3D"middle=
+" width=3D"55"><a id=3D"twitter" href=3D"https://twitter.com/PayPal=3Fv=3D1=
+%2C0.1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000445&utm_unpt=
+id=3D67361f1e-097c-11f0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3D=
+en_US%28en-US%29&cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-9643-032c=
+8fc52742&calc=3Df19513781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=3Dmai=
+n%3Aemail%3ART000445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys=
+&appVersion=3D1.318.0&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104038&li=
+nk_ref=3Dtwitter.com_paypal" target=3D"_blank"><img border=3D"0" src=3D"htt=
+ps://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/=
+images/quantum_leap/footer-social-icons_x.png" width=3D"32" height=3D"32" s=
+tyle=3D"display:block" alt=3D"Twitter" /></a></td>=0A                      =
+            <td align=3D"center" valign=3D"middle" width=3D"55"><a id=3D"in=
+stagram" href=3D"https://www.instagram.com/paypal/=3Fv=3D1%2C0.1&utm_source=
+=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f1e-097=
+c-11f0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-US%29&=
+cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&calc=3Df=
+19513781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3ART000=
+445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.3=
+18.0&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dwww.inst=
+agram.com_paypal" target=3D"_blank"><img border=3D"0" src=3D"https://paypal=
+objects.com/digitalassets/c/system-triggered-email/n/layout/images/quantum_=
+leap/footer-social-icons_instagram.png" width=3D"32" height=3D"32" style=3D=
+"display:block" alt=3D"Instagram" /></a></td>=0A                           =
+       <td align=3D"center" valign=3D"middle" width=3D"55"><a id=3D"faceboo=
+k" href=3D"https://www.facebook.com/PayPalUSA=3Fv=3D1%2C0.1&utm_source=3Dun=
+p&utm_medium=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f1e-097c-11f=
+0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=
+=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&calc=3Df1951=
+3781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3ART000445&=
+pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.318.0=
+&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dwww.facebook=
+.com_paypalusa" target=3D"_blank"><img border=3D"0" src=3D"https://paypalo=
+bjects.com/digitalassets/c/system-triggered-email/n/layout/images/quantum_l=
+eap/footer-social-icons_facebook.png" width=3D"32" height=3D"32" style=3D"d=
+isplay:block" alt=3D"Facebook" /></a></td>=0A                              =
+    <td align=3D"center" valign=3D"middle" width=3D"55"><a id=3D"linkedin" =
+href=3D"http://www.linkedin.com/company/1482=3Ftrk=3Dtyah&v=3D1&utm_source=
+=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f1e-097=
+c-11f0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-US%29&=
+cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&calc=3Df=
+19513781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3ART000=
+445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.3=
+18.0&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dcompany_=
+1482" target=3D"_blank"><img border=3D"0" src=3D"https://paypalobjects.com/=
+digitalassets/c/system-triggered-email/n/layout/images/quantum_leap/footer-=
+social-icons_linkedin.png" width=3D"32" height=3D"32" style=3D"display:bloc=
+k" alt=3D"LinkedIn" /></a></td>=0A                                </tr>=0A =
+                             </tbody>=0A                            </table=
+>=0A                          </td>=0A                        </tr>=0A     =
+                 </tbody>=0A                    </table>=0A                =
+  </td>=0A                </tr>=0A              </tbody>=0A            </ta=
+ble>=0A            <table cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" =
+width=3D"100%" style=3D"padding:5px 24px 20px 24px">=0A              <tbody=
+>=0A                <tr>=0A                  <td class=3D"ppsans" width=3D"=
+600">=0A                    <table id=3D"hideForTextFooter" width=3D"100%" =
+cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A                      <=
+tbody>=0A                        <tr>=0A                          <td style=
+=3D"font-size:12px;line-height:16px;padding:6px 0px">=0A                   =
+         <p class=3D"ppsans" style=3D"font-size:12px;margin:0" dir=3D"ltr">=
+<span>PayPal is committed to preventing fraudulent emails. Emails from PayP=
+al will always contain your full name. <a href=3D"https://www.paypal.com/us=
+/webapps/mpp/security/suspicious-activity=3Fv=3D1&utm_source=3Dunp&utm_medi=
+um=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f1e-097c-11f0-9643-032=
+c8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DM7734KUT=
+22KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&calc=3Df19513781b9e0&un=
+p_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3ART000445&pgrp=3Dmain=
+%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.318.0&tenant_nam=
+e=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dsecurity_suspicious-act=
+ivity" target=3D"_blank" style=3D"text-decoration:none">Learn to identify p=
+hishing</a></span></p>=0A                          </td>=0A                =
+        </tr>=0A                      </tbody>=0A                    </tabl=
+e>=0A                    <table id=3D"hideForTextFooter" width=3D"100%" cel=
+lPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A                      <tbo=
+dy>=0A                        <tr>=0A                          <td style=3D=
+"font-size:12px;line-height:16px;padding:6px 0px">=0A                      =
+      <p class=3D"ppsans" style=3D"font-size:12px;margin:0" dir=3D"ltr"><sp=
+an>Please don't reply to this email. To get in touch with us, click <a href=
+=3D"https://www.paypal.com/selfhelp/home=3Fv=3D1&utm_source=3Dunp&utm_mediu=
+m=3Demail&utm_campaign=3DRT000445&utm_unptid=3D67361f1e-097c-11f0-9643-032c=
+8fc52742&ppid=3DRT000445&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DM7734KUT2=
+2KPS&unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&calc=3Df19513781b9e0&unp=
+_tpcid=3DWPSDonateMemberReceipt&page=3Dmain%3Aemail%3ART000445&pgrp=3Dmain%=
+3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.318.0&tenant_name=
+=3DPAYPAL&xt=3D145585%2C150948%2C104038&link_ref=3Dselfhelp_home" target=3D=
+"_blank" style=3D"text-decoration:none">Help &amp; Contact</a>.</span></p>=
+=0A                          </td>=0A                        </tr>=0A      =
+                </tbody>=0A                    </table>=0A                 =
+   <table id=3D"hideForTextFooter" width=3D"100%" cellPadding=3D"0" cellSpa=
+cing=3D"0" border=3D"0">=0A                      <tbody>=0A                =
+        <tr>=0A                          <td style=3D"font-size:12px;line-h=
+eight:16px;padding:6px 0px">=0A                            <p class=3D"ppsa=
+ns" style=3D"font-size:12px;margin:0" dir=3D"ltr"><span>PayPal, Inc. NMLS I=
+D #: 910457</span></p>=0A                          </td>=0A                =
+        </tr>=0A                      </tbody>=0A                    </tabl=
+e>=0A                    <table id=3D"" width=3D"100%" cellPadding=3D"0" ce=
+llSpacing=3D"0" border=3D"0">=0A                      <tbody>=0A           =
+             <tr>=0A                          <td style=3D"font-size:12px;l=
+ine-height:16px;padding:6px 0px">=0A                            <p class=3D=
+"ppsans" style=3D"font-size:12px;margin:0" dir=3D"ltr"><span>Not sure why y=
+ou received this email=3F <a href=3D"https://www.paypal.com/us/smarthelp/ar=
+ticle/why-am-i-receiving-emails-from-paypal-when-i-dont-have-an-account-faq=
+4172=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000445&ut=
+m_unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&ppid=3DRT000445&cnac=3DUS&r=
+sta=3Den_US%28en-US%29&cust=3DM7734KUT22KPS&unptid=3D67361f1e-097c-11f0-964=
+3-032c8fc52742&calc=3Df19513781b9e0&unp_tpcid=3DWPSDonateMemberReceipt&page=
+=3Dmain%3Aemail%3ART000445&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=
+=3Dsys&appVersion=3D1.318.0&tenant_name=3DPAYPAL&xt=3D145585%2C150948%2C104=
+038&link_ref=3Darticle_why-am-i-receiving-emails-from-paypal-when-i-dont-ha=
+ve-an-account-faq4172" target=3D"_blank" style=3D"text-decoration:none">Lea=
+rn more</a></span></p>=0A                          </td>=0A                =
+        </tr>=0A                      </tbody>=0A                    </tabl=
+e>=0A                    <table width=3D"100%" cellPadding=3D"0" cellSpacin=
+g=3D"0" border=3D"0">=0A                      <tbody>=0A                   =
+     <tr>=0A                          <td style=3D"font-size:12px;line-heig=
+ht:16px;padding:6px 0px">=0A                            <p class=3D"ppsans"=
+ style=3D"font-size:12px;margin:0" dir=3D"ltr">=0A                         =
+   <div style=3D"font-size:12px" dir=3D"ltr"><span>Copyright &copy; 1999-20=
+25 PayPal, Inc. All rights reserved. PayPal is located at 2211 N. First St.=
+, San Jose, CA 95131.</span></div>=0A                            <p style=
+=3D"font-size:12px" dir=3D"ltr">PayPal RT000445:en_US(en-US):1.3.0:f1951378=
+1b9e0</p><img alt=3D"" height=3D"1" width=3D"1" border=3D"0" src=3D"https:/=
+/t.paypal.com/ts=3Fv=3D1&amp;utm_source=3Dunp&amp;utm_medium=3Demail&amp;ut=
+m_campaign=3DRT000445&amp;utm_unptid=3D67361f1e-097c-11f0-9643-032c8fc52742=
+&amp;ppid=3DRT000445&amp;cnac=3DUS&amp;rsta=3Den_US%28en-US%29&amp;cust=3DM=
+7734KUT22KPS&amp;unptid=3D67361f1e-097c-11f0-9643-032c8fc52742&amp;calc=3Df=
+19513781b9e0&amp;unp_tpcid=3DWPSDonateMemberReceipt&amp;page=3Dmain%3Aemail=
+%3ART000445&amp;pgrp=3Dmain%3Aemail&amp;e=3Dop&amp;mchn=3Dem&amp;s=3Dci&amp=
+;mail=3Dsys&amp;appVersion=3D1.318.0&amp;tenant_name=3DPAYPAL&amp;xt=3D1455=
+85%2C150948%2C104038&amp;link_ref=3Dt.paypal.com_ts" /></p>=0A             =
+             </td>=0A                        </tr>=0A                      =
+</tbody>=0A                    </table>=0A                  </td>=0A       =
+         </tr>=0A              </tbody>=0A            </table>=0A          =
+</td>=0A          <td bgcolor=3D"#F5F7FA" style=3D"font-size:0px"></td>=0A =
+       </tr>=0A      </tbody>=0A    </table>=0A  </body>=0A=0A</html>
+

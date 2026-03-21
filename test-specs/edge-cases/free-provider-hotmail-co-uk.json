@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-hotmail-co-uk.eml",
+  "_description": "Resent-From via hotmail.co.uk — should trigger Forwarded via Free Email Provider (hotmail regional variant)",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/hotmail\\.co\\.uk/"
+        }
+      ]
+    }
+  }
+}

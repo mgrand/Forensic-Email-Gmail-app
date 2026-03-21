@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-mac-com.eml",
+  "_description": "Resent-From via mac.com — should trigger Forwarded via Free Email Provider",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/mac\\.com/"
+        }
+      ]
+    }
+  }
+}

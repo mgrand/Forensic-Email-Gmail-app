@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/free-provider-mail-ru.eml",
+  "_description": "Resent-From via mail.ru — should trigger Forwarded via Free Email Provider",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Forwarded via Free Email Provider",
+          "description": "/mail\\.ru/"
+        }
+      ]
+    }
+  }
+}

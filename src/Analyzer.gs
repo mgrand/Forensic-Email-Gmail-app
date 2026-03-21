@@ -25,7 +25,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   if (mods.routing)       _concat(indicators, checkEmailRouting(emailData.headers, emailData.from));
   if (mods.typosquatting) _concat(indicators, checkTyposquatting(emailData.from, fromDomain));
   if (mods.links)         _concat(indicators, checkLinks(emailData.links));
-  if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body));
+  if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject));
   if (mods.credentials)   _concat(indicators, checkCredentialHarvesting(emailData.body));
   if (mods.attachments)   _concat(indicators, checkAttachments(message));
   if (mods.html)          _concat(indicators, checkHtmlManipulation(emailData.htmlBody));
