@@ -1,0 +1,7 @@
+From: "user@example.com" <user@example.com>
+To: recipient@example.com
+Subject: Normal email
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hello.

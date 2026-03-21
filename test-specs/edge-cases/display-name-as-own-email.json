@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/display-name-as-own-email.eml",
+  "_description": "Display name matches the actual From address — must not trigger false positive",
+  "modules": {
+    "routing": { "noIndicators": true }
+  }
+}

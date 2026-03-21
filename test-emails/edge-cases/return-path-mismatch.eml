@@ -1,0 +1,8 @@
+From: Brand <newsletter@brand.com>
+Return-Path: <bounces+user=example.com@sendgrid.net>
+To: user@example.com
+Subject: Monthly Newsletter
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Your monthly update.

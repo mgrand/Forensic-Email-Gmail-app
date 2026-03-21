@@ -187,6 +187,16 @@ function _getFirstHeader(rawContent, name) {
   return m[1].replace(/\r?\n[ \t]+/g, ' ').trim();
 }
 
+function _getAllHeaders(rawContent, name) {
+  var re = new RegExp('^' + name + ':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)', 'gmi');
+  var results = [];
+  var m;
+  while ((m = re.exec(rawContent)) !== null) {
+    results.push(m[1].replace(/\r?\n[ \t]+/g, ' ').trim());
+  }
+  return results;
+}
+
 /**
  * Builds the complete emailData object from a GmailMessage for use by all
  * analysis entry points.  Centralising construction here ensures that every
@@ -224,7 +234,10 @@ function _buildEmailData(msg, truncate) {
       replyTo:             msg.getHeader('Reply-To') || '',
       deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
       deliveredToCount:    _countHeaders(rawContent, 'Delivered-To'),
+      deliveredToAll:      _getAllHeaders(rawContent, 'Delivered-To'),
       to:                  _getFirstHeader(rawContent, 'To'),
+      sender:              msg.getHeader('Sender') || '',
+      returnPath:          msg.getHeader('Return-Path') || '',
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
       xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
       resentFrom:          msg.getHeader('Resent-From') || '',

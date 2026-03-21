@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/return-path-null.eml",
+  "_description": "Return-Path: <> (null bounce path for auto-generated messages) — must not trigger false positive",
+  "modules": {
+    "routing": { "noIndicators": true }
+  }
+}

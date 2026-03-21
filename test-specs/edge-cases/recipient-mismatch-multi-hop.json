@@ -1,13 +1,13 @@
 {
   "email": "edge-cases/recipient-mismatch-multi-hop.eml",
-  "_description": "Three Delivered-To headers — multiple forwarding hops — should say 'forwarded through multiple third parties'",
+  "_description": "Three Delivered-To headers — multiple forwarding hops — should list third parties as bullet points",
   "modules": {
     "routing": {
       "indicators": [
         {
           "severity": "medium",
           "category": "Recipient Address Mismatch",
-          "description": "/forwarded through multiple third parties and ultimately delivered to/"
+          "description": "/forwarded through the following third parties[\\s\\S]*relay1@forwarder1\\.net[\\s\\S]*relay2@forwarder2\\.net[\\s\\S]*ultimately delivered to final@markgrand\\.com/"
         }
       ]
     }

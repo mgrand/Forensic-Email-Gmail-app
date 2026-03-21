@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/display-name-as-email.eml",
+  "_description": "Display name formatted as a different email address — should trigger Display Name Formatted as Email Address at high severity",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Display Name Formatted as Email Address",
+          "description": "/actual sending address is attacker@gmail\\.com/"
+        }
+      ]
+    }
+  }
+}

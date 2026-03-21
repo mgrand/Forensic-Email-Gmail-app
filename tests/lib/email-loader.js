@@ -58,6 +58,9 @@ async function loadEmail(relativePath) {
       // structured by mailparser; read as raw strings.
       deliveredTo:         _getHeader(parsed, 'delivered-to'),
       deliveredToCount:    _countHeader(parsed, 'delivered-to'),
+      deliveredToAll:      _getAllHeader(parsed, 'delivered-to'),
+      sender:              _getHeader(parsed, 'sender'),
+      returnPath:          _getHeader(parsed, 'return-path'),
       xYahooForwarded:     _getHeader(parsed, 'x-yahoo-forwarded'),
       xGoogleOriginalFrom: _getHeader(parsed, 'x-google-original-from'),
       resentFrom:          _getHeader(parsed, 'resent-from'),
@@ -89,8 +92,25 @@ function _getHeader(parsed, name) {
   if (val === undefined || val === null) return '';
   if (Array.isArray(val)) val = val[0];
   if (typeof val === 'string') return val;
-  // Fallback: coerce structured objects to string
-  return val.text || val.value || String(val);
+  // For structured address headers (e.g., Return-Path, Sender), prefer the
+  // pre-formatted text representation. Use a typeof check — not a truthiness
+  // check — so that empty addresses (Return-Path: <>) return '' rather than
+  // falling through to val.value, which may be a non-string array.
+  if (typeof val.text === 'string') return val.text;
+  var v = val.value;
+  if (Array.isArray(v)) v = v[0];
+  if (typeof v === 'string') return v;
+  return String(val);
+}
+
+function _getAllHeader(parsed, name) {
+  var val = parsed.headers.get(name.toLowerCase());
+  if (val === undefined || val === null) return [];
+  if (!Array.isArray(val)) val = [val];
+  return val.map(function (v) {
+    if (typeof v === 'string') return v;
+    return v.text || v.value || String(v);
+  });
 }
 
 /**

@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/undisclosed-recipients.eml",
+  "_description": "To: undisclosed-recipients:; — should trigger Undisclosed Recipients at medium severity",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Undisclosed Recipients",
+          "description": "/undisclosed recipient list/"
+        }
+      ]
+    }
+  }
+}

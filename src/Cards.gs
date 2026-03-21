@@ -184,7 +184,7 @@ function buildResultCard(result) {
         }
       }
 
-      if (ind.module === 'Sender Spoofing' &&
+      if (ind.module === 'Email Routing' &&
           (ind.category === 'Reply-To Mismatch' ||
            ind.category === 'Reply-To Mismatch (trusted)') &&
           ind.domainPair) {
@@ -205,6 +205,52 @@ function buildResultCard(result) {
             .setText('Trust email from ' + domainParts[0] +
                      ' with a reply-to of ' + domainParts[1] + '.')
             .setSwitchControl(rtSwitch)
+            .setWrapText(true)
+        );
+      }
+
+      if (ind.module === 'Email Routing' &&
+          (ind.category === 'Sender Header Mismatch' ||
+           ind.category === 'Sender Header Mismatch (trusted)') &&
+          ind.domainPair) {
+        var sIsTrusted = ind.category === 'Sender Header Mismatch (trusted)';
+        var sParts     = ind.domainPair.split(' ');
+        var sSwitch = CardService.newSwitch()
+          .setFieldName('trust_sender_' + ind.domainPair)
+          .setValue('true')
+          .setSelected(sIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onSenderTrustSwitchChanged')
+              .setParameters({ domainPair: ind.domainPair })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust email from ' + sParts[0] + ' submitted via ' + sParts[1] + '.')
+            .setSwitchControl(sSwitch)
+            .setWrapText(true)
+        );
+      }
+
+      if (ind.module === 'Email Routing' &&
+          (ind.category === 'Return-Path Mismatch' ||
+           ind.category === 'Return-Path Mismatch (trusted)') &&
+          ind.domainPair) {
+        var rpIsTrusted = ind.category === 'Return-Path Mismatch (trusted)';
+        var rpParts     = ind.domainPair.split(' ');
+        var rpSwitch = CardService.newSwitch()
+          .setFieldName('trust_return_path_' + ind.domainPair)
+          .setValue('true')
+          .setSelected(rpIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onReturnPathTrustSwitchChanged')
+              .setParameters({ domainPair: ind.domainPair })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust email from ' + rpParts[0] + ' with bounces going to ' + rpParts[1] + '.')
+            .setSwitchControl(rpSwitch)
             .setWrapText(true)
         );
       }
@@ -864,6 +910,128 @@ function onReplyToTrustSwitchChanged(e) {
         ind.category === 'Reply-To Mismatch (trusted)') {
       ind.severity = isTrusted ? 'allowlisted' : 'medium';
       ind.category = isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Sender Header Mismatch trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Switch onChange handler for the "Trust email from <from> submitted via
+ * <sender>" toggle on Sender Header Mismatch indicators.  Mirrors
+ * onReplyToTrustSwitchChanged.
+ */
+function onSenderTrustSwitchChanged(e) {
+  var params     = (e.commonEventObject || {}).parameters || {};
+  var domainPair = params.domainPair || '';
+  var isTrusted  = ((e.formInput || {})['trust_sender_' + domainPair]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (domainPair) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedSender.' + domainPair, timestamp);
+    } else {
+      props.deleteProperty('trustedSender.' + domainPair);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Sender Header Mismatch' ||
+        ind.category === 'Sender Header Mismatch (trusted)') {
+      ind.severity = isTrusted ? 'allowlisted' : 'low';
+      ind.category = isTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Return-Path Mismatch trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Switch onChange handler for the "Trust email from <from> with bounces going
+ * to <returnPath>" toggle on Return-Path Mismatch indicators.  Mirrors
+ * onReplyToTrustSwitchChanged.
+ */
+function onReturnPathTrustSwitchChanged(e) {
+  var params     = (e.commonEventObject || {}).parameters || {};
+  var domainPair = params.domainPair || '';
+  var isTrusted  = ((e.formInput || {})['trust_return_path_' + domainPair]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (domainPair) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedReturnPath.' + domainPair, timestamp);
+    } else {
+      props.deleteProperty('trustedReturnPath.' + domainPair);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Return-Path Mismatch' ||
+        ind.category === 'Return-Path Mismatch (trusted)') {
+      ind.severity = isTrusted ? 'allowlisted' : 'low';
+      ind.category = isTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch';
     }
   });
 

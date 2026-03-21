@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/return-path-mismatch.eml",
+  "_description": "Return-Path from sendgrid.net while From is brand.com — should trigger Return-Path Mismatch at low severity",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Return-Path Mismatch",
+          "description": "/sendgrid\\.net/"
+        }
+      ]
+    }
+  }
+}

@@ -1,13 +1,13 @@
 {
   "email": "edge-cases/recipient-mismatch-one-hop.eml",
-  "_description": "Two Delivered-To headers — one forwarding hop — should say 'forwarded through a third party'",
+  "_description": "Two Delivered-To headers — one forwarding hop — should include the intermediate address inline",
   "modules": {
     "routing": {
       "indicators": [
         {
           "severity": "medium",
           "category": "Recipient Address Mismatch",
-          "description": "/forwarded through a third party and ultimately delivered to/"
+          "description": "/forwarded through relay@forwarder\\.net and ultimately delivered to final@markgrand\\.com/"
         }
       ]
     }

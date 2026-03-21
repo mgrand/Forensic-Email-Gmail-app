@@ -76,16 +76,26 @@ function checkEmailRouting(headers, from) {
     if (toEmail && toEmail !== deliveredTo) {
       var toDomain = toEmail.split('@')[1] || '';
       var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
-      var deliveredToCount = headers.deliveredToCount || 1;
+      // deliveredToAll is ordered newest-first (topmost header = final delivery).
+      // Slice off the final recipient to get the intermediate forwarders, then
+      // reverse so they appear in chronological forwarding order.
+      var deliveredToAll = headers.deliveredToAll || [];
+      // Normalize each intermediate value to a plain email address, stripping
+      // any display-name prefix (e.g. '"mailing list" <addr>' → 'addr').
+      var intermediates  = deliveredToAll.slice(1).reverse().map(function (v) {
+        var m = v.match(/<([^>]+)>/);
+        return (m ? m[1] : v).trim().toLowerCase();
+      });
       var recipientDesc;
-      if (deliveredToCount >= 3) {
+      if (intermediates.length >= 2) {
         recipientDesc = 'This email was addressed to ' + toEmail +
-                        ', forwarded through multiple third parties and ultimately delivered to ' +
-                        deliveredTo + '.';
-      } else if (deliveredToCount === 2) {
+                        ', forwarded through the following third parties:\n\u2022 ' +
+                        intermediates.join('\n\u2022 ') +
+                        '\nand ultimately delivered to ' + deliveredTo + '.';
+      } else if (intermediates.length === 1) {
         recipientDesc = 'This email was addressed to ' + toEmail +
-                        ', forwarded through a third party and ultimately delivered to ' +
-                        deliveredTo + '.';
+                        ', forwarded through ' + intermediates[0] +
+                        ' and ultimately delivered to ' + deliveredTo + '.';
       } else {
         recipientDesc = 'This email was addressed to ' + toEmail +
                         ' but was delivered to ' + deliveredTo + '.';
@@ -136,6 +146,84 @@ function checkEmailRouting(headers, from) {
                      'messages through free accounts to obscure the true origin.'
       });
       break; // one indicator is sufficient; avoid duplicates across headers
+    }
+  }
+
+  // Check 6: display name is itself formatted as an email address but differs
+  // from the actual From address. Mail clients that show only the display name
+  // would present a misleading identity.
+  // Both displayName and emailAddress are already lowercased above, so the
+  // comparison is inherently case-insensitive.
+  if (displayName && displayName.indexOf('@') !== -1 && displayName !== emailAddress) {
+    indicators.push({
+      module: 'Email Routing', severity: 'high',
+      category: 'Display Name Formatted as Email Address',
+      description: 'The sender display name "' + displayNameMatch[1].trim() + '" is formatted as ' +
+                   'an email address, but the actual sending address is ' + emailAddress + '. ' +
+                   'Mail clients that show only the display name would present a misleading identity.'
+    });
+  }
+
+  // Check 7: To header is absent or contains the RFC group syntax for undisclosed
+  // recipients, meaning the sender hid the full recipient list — a hallmark of
+  // mass phishing campaigns.
+  var toHeaderRaw = (headers.to || '').trim();
+  if (!toHeaderRaw || /undisclosed/i.test(toHeaderRaw)) {
+    indicators.push({
+      module: 'Email Routing', severity: 'medium',
+      category: 'Undisclosed Recipients',
+      description: 'This email was sent to an undisclosed recipient list — your address does not ' +
+                   'appear in the "To" field. Phishing campaigns routinely hide their target lists this way.'
+    });
+  }
+
+  // Check 8: RFC 5322 Sender header identifies who actually submitted the message,
+  // distinct from the From author. When present and from a different registered
+  // domain, the submission agent is a third party — common with ESPs, but also
+  // a spoofing signal worth surfacing.
+  var senderHeader = (headers.sender || '').trim();
+  if (senderHeader) {
+    var senderEmail  = (senderHeader.match(/<([^>]+)>/) || [null, senderHeader])[1].trim().toLowerCase();
+    var senderDomain = _extractDomain(senderEmail);
+    if (senderDomain && fromDomain &&
+        _registeredDomain(senderDomain) !== _registeredDomain(fromDomain)) {
+      var senderPair    = fromDomain + ' ' + senderDomain;
+      var senderTrusted = !!PropertiesService.getUserProperties()
+                            .getProperty('trustedSender.' + senderPair);
+      indicators.push({
+        module: 'Email Routing',
+        severity:    senderTrusted ? 'allowlisted' : 'low',
+        category:    senderTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch',
+        description: 'The "From" address is ' + emailAddress + ', but the "Sender" header — which ' +
+                     'identifies who actually submitted the message — shows ' + senderEmail +
+                     ' (' + senderDomain + '), a different organization.',
+        domainPair: senderPair
+      });
+    }
+  }
+
+  // Check 9: Return-Path (the envelope bounce address) should generally match the
+  // From domain for a legitimate sender. A mismatch means delivery failures go to
+  // a different organization — common with bulk ESPs, but also a routing anomaly.
+  // Skip the null bounce path (<>) used by auto-generated messages.
+  var returnPathHeader = (headers.returnPath || '').trim();
+  if (returnPathHeader && returnPathHeader !== '<>') {
+    var rpEmail  = (returnPathHeader.match(/<([^>]+)>/) || [null, returnPathHeader])[1].trim().toLowerCase();
+    var rpDomain = _extractDomain(rpEmail);
+    if (rpDomain && fromDomain &&
+        _registeredDomain(rpDomain) !== _registeredDomain(fromDomain)) {
+      var rpPair    = fromDomain + ' ' + rpDomain;
+      var rpTrusted = !!PropertiesService.getUserProperties()
+                        .getProperty('trustedReturnPath.' + rpPair);
+      indicators.push({
+        module: 'Email Routing',
+        severity:    rpTrusted ? 'allowlisted' : 'low',
+        category:    rpTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch',
+        description: 'The "From" address is ' + emailAddress + ', but the bounce address ' +
+                     '("Return-Path") is ' + rpEmail + ' (' + rpDomain + '). ' +
+                     'Replies and delivery failures would go to a different organization.',
+        domainPair: rpPair
+      });
     }
   }
 

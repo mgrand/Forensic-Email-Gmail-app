@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/sender-header-same-domain.eml",
+  "_description": "Sender header from same registered domain as From — must not trigger false positive",
+  "modules": {
+    "routing": { "noIndicators": true }
+  }
+}
