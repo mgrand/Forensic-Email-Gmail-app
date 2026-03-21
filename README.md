@@ -151,11 +151,14 @@ Analyzes every link extracted from the email HTML for seven issue types: (1) lin
 | Low | Unencrypted HTTP Links |
 
 ### Urgency Language
-Scans the email plain-text body for five categories of manipulative language using regular-expression pattern matching: urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended"), threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated"), prize and lottery scam language (e.g. "you have won", "claim your prize"), fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised"), and phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) — a technique used in payment and tech-support phishing to embed fake support numbers that evade automated detection while remaining readable to humans.
+Scans the email subject line and plain-text body for eight categories of manipulative language and vishing techniques using regular-expression pattern matching: urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended"), threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated"), prize and lottery scam language (e.g. "you have won", "claim your prize"), fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised"), phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) to evade automated detection while remaining readable to humans, a real phone number in the email subject line (legitimate transactional services rarely embed support numbers in subjects — this is a vishing injection technique), a real phone number appearing alongside fraud-related language such as "hacked" or "unauthorized" in the body, and a real phone number found near payment recipient or merchant field labels — a sign that an attacker injected a fake support number into the payee field of a legitimate payment-platform receipt.
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Threats & Intimidation |
+| High | Phone Number in Subject Line |
+| High | Vishing Phone Number |
+| High | Phone Number in Transaction Details |
 | Medium | Urgency Tactics |
 | Medium | Prize / Lottery Scam |
 | Medium | Fear / Security Alert |
