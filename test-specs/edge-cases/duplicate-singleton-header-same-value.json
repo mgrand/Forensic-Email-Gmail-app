@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/duplicate-singleton-header-same-value.eml",
+  "_description": "From header appears twice with identical values — identical duplicates are benign and must not trigger Duplicate Singleton Headers",
+  "modules": {
+    "auth": {
+      "noIndicators": true
+    }
+  }
+}

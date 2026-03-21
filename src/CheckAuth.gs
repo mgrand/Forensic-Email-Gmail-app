@@ -1,11 +1,42 @@
 // CheckAuth.gs — Module 1: Email Authentication (SPF / DKIM / DMARC)
 
 /**
- * @param {{ authResults, arcAuthResults }} headers
+ * @param {{ authResults, arcAuthResults, fromValues, dateValues, messageIdValues, subjectValues }} headers
  * @param {string} from - Raw From header value (e.g. "Name <addr@domain.com>")
  */
 function checkAuthentication(headers, from) {
   var indicators = [];
+
+  // Duplicate singleton headers — From, Date, Message-ID, and Subject must each
+  // appear exactly once.  More than one copy is a sign of header injection.
+  // Identical duplicates (same value repeated) are ignored — they are a benign
+  // technical artifact and carry no injection signal.
+  var _SINGLETON_HEADERS = [
+    { name: 'From',       key: 'fromValues' },
+    { name: 'Date',       key: 'dateValues' },
+    { name: 'Message-ID', key: 'messageIdValues' },
+    { name: 'Subject',    key: 'subjectValues' }
+  ];
+  var dupes = _SINGLETON_HEADERS.filter(function(h) {
+    var vals = headers[h.key] || [];
+    return vals.length > 1 && !vals.every(function(v) { return v === vals[0]; });
+  });
+  if (dupes.length > 0) {
+    var description;
+    if (dupes.length === 1) {
+      var count = (headers[dupes[0].key] || []).length;
+      description = 'The "' + dupes[0].name + '" header appears ' + count + ' times in this email. Legitimate email systems always produce exactly one of these headers — duplicates are a sign of header injection, a technique used to forge the sender identity or manipulate how email clients display the message.';
+    } else {
+      var dupeList = dupes.map(function(d) { return '"' + d.name + '" (\xd7' + (headers[d.key] || []).length + ')'; }).join(', ');
+      description = 'The following headers appear more than once: ' + dupeList + '. Legitimate email systems always produce exactly one of each — duplicates are a sign of header injection, a technique used to forge the sender identity or manipulate routing.';
+    }
+    indicators.push({
+      module: 'Authentication', severity: 'high',
+      category: 'Duplicate Singleton Headers',
+      description: description
+    });
+  }
+
   var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
 
   if (!headers.authResults && !headers.arcAuthResults) {

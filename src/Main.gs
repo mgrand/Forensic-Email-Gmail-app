@@ -231,6 +231,10 @@ function _buildEmailData(msg, truncate) {
     headers: {
       authResults:         msg.getHeader('Authentication-Results') || '',
       arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
+      fromValues:          _getAllHeaders(rawContent, 'From'),
+      dateValues:          _getAllHeaders(rawContent, 'Date'),
+      messageIdValues:     _getAllHeaders(rawContent, 'Message-ID'),
+      subjectValues:       _getAllHeaders(rawContent, 'Subject'),
       replyTo:             msg.getHeader('Reply-To') || '',
       deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
       deliveredToCount:    _countHeaders(rawContent, 'Delivered-To'),

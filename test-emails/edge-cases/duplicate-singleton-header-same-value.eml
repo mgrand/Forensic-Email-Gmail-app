@@ -1,0 +1,14 @@
+From: Legitimate Sender <user@paypal.com>
+From: Legitimate Sender <user@paypal.com>
+To: recipient@example.com
+Subject: Your monthly newsletter
+Date: Sat, 21 Mar 2026 10:00:00 +0000
+Message-ID: <abc456@paypal.com>
+Authentication-Results: mx.example.com;
+       spf=pass smtp.mailfrom=paypal.com;
+       dkim=pass header.d=paypal.com;
+       dmarc=pass
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Your monthly newsletter content.

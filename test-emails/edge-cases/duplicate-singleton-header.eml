@@ -1,0 +1,10 @@
+From: Legitimate Sender <user@paypal.com>
+From: Attacker <attacker@evil.com>
+To: victim@example.com
+Subject: Your account requires attention
+Date: Sat, 21 Mar 2026 10:00:00 +0000
+Message-ID: <abc123@evil.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Please click the link below to verify your account.

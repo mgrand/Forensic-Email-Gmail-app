@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/duplicate-singleton-headers-multiple.eml",
+  "_description": "From and Subject headers each appear twice — single indicator listing both in description",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Duplicate Singleton Headers",
+          "description": "/\"From\".*\"Subject\"/"
+        }
+      ]
+    }
+  }
+}

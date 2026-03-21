@@ -99,11 +99,12 @@ All 8 detection modules are enabled by default. To adjust:
 ## Detection Modules
 
 ### Email Authentication
-Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to check the results of SPF, DKIM, and DMARC verification. SPF verifies that the sending server is authorized to send mail for the claimed domain. DKIM verifies that the message was not tampered with in transit. DMARC checks whether the email aligns with the domain owner's published policy. Failures or missing results are the strongest indicators that an email has been forged or spoofed. Additionally, when DKIM passes but every passing signing domain (`header.d=` / `header.i=`) is unrelated to the `From` address and DMARC has not independently verified alignment, the email was authenticated by a third-party relay rather than the claimed sender's own infrastructure.
+Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to check the results of SPF, DKIM, and DMARC verification. SPF verifies that the sending server is authorized to send mail for the claimed domain. DKIM verifies that the message was not tampered with in transit. DMARC checks whether the email aligns with the domain owner's published policy. Failures or missing results are the strongest indicators that an email has been forged or spoofed. Additionally, when DKIM passes but every passing signing domain (`header.d=` / `header.i=`) is unrelated to the `From` address and DMARC has not independently verified alignment, the email was authenticated by a third-party relay rather than the claimed sender's own infrastructure. The module also counts occurrences of the `From`, `Date`, `Message-ID`, and `Subject` headers — each must appear exactly once in a legitimate email, so any duplicate is a sign of header injection used to forge sender identity or manipulate routing.
 
 | Severity | Threat Indicator |
 |---|---|
 | Critical | Complete Authentication Failure |
+| High | Duplicate Singleton Headers |
 | High | SPF Failure |
 | High | DKIM Failure |
 | High | DMARC Failure |

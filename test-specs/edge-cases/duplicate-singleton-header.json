@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/duplicate-singleton-header.eml",
+  "_description": "From header appears twice — should trigger Duplicate Singleton Headers at high severity",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Duplicate Singleton Headers",
+          "description": "/\"From\" header appears 2 times/"
+        }
+      ]
+    }
+  }
+}

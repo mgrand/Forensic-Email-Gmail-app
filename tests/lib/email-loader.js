@@ -29,6 +29,7 @@ async function loadEmail(relativePath) {
   }
 
   var raw    = fs.readFileSync(fullPath);
+  var rawStr = raw.toString();
   var parsed = await simpleParser(raw);
 
   var htmlBody       = parsed.html || parsed.textAsHtml || '';
@@ -48,6 +49,11 @@ async function loadEmail(relativePath) {
       // structured by mailparser and are returned as plain strings.
       authResults:    _getHeader(parsed, 'authentication-results'),
       arcAuthResults: _getHeader(parsed, 'arc-authentication-results'),
+      // Singleton header values — used to detect duplicate-header injection.
+      fromValues:      _getAllHeaderRaw(rawStr, 'From'),
+      dateValues:      _getAllHeaderRaw(rawStr, 'Date'),
+      messageIdValues: _getAllHeaderRaw(rawStr, 'Message-ID'),
+      subjectValues:   _getAllHeaderRaw(rawStr, 'Subject'),
       // Reply-To and To are structured address headers in mailparser; use the
       // pre-parsed properties when available, fall back to raw header strings.
       replyTo: parsed.replyTo
@@ -77,6 +83,21 @@ async function loadEmail(relativePath) {
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+/**
+ * Returns all values of a named header from the raw .eml string as an array.
+ * Mirrors _getAllHeaders() in Main.gs — handles folded continuation lines and
+ * returns one trimmed string per occurrence.
+ */
+function _getAllHeaderRaw(rawStr, name) {
+  var re = new RegExp('^' + name + ':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)', 'gmi');
+  var results = [];
+  var m;
+  while ((m = re.exec(rawStr)) !== null) {
+    results.push(m[1].replace(/\r?\n[ \t]+/g, ' ').trim());
+  }
+  return results;
+}
 
 /**
  * Returns the raw string value of a header, or '' if absent.
