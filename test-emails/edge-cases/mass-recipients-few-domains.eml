@@ -1,0 +1,18 @@
+Delivered-To: alice@corp.com
+Received: by 2002:a05:0000:0000:b0:000:0000:0000 with SMTP id abc123;
+        Mon, 1 Jan 2025 10:00:00 -0800 (PST)
+Return-Path: <organizer@corp.com>
+Authentication-Results: mx.google.com;
+       spf=pass (google.com: domain of organizer@corp.com designates 1.2.3.4 as permitted sender) smtp.mailfrom=organizer@corp.com;
+       dkim=pass header.i=@corp.com header.s=20230601 header.b=abcdefgh;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=corp.com
+MIME-Version: 1.0
+From: Project Organizer <organizer@corp.com>
+Date: Mon, 1 Jan 2025 10:00:00 -0800
+Message-ID: <unique-message-id-12345@mail.corp.com>
+Subject: Team meeting notes
+To: alice@corp.com, bob@corp.com, carol@partner.org, dave@partner.org,
+	eve@vendor.net, frank@vendor.net, grace@client.io
+Content-Type: text/plain; charset="UTF-8"
+
+Please find the meeting notes from today's session attached.

@@ -262,5 +262,29 @@ function checkEmailRouting(headers, from) {
     }
   }
 
+  // Check 10: Mass multi-domain recipient list. When the To header contains
+  // recipients from more than CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD distinct
+  // registered domains, the email is almost certainly a bulk mailing — a
+  // hallmark of phishing campaigns that blast identical messages to harvested
+  // contact lists.
+  var toAddressesForDomainCheck = _extractAddresses((headers.to || '').toLowerCase());
+  var recipientDomains = [];
+  toAddressesForDomainCheck.forEach(function(addr) {
+    var rd = _registeredDomain(_extractDomain(addr));
+    if (rd && recipientDomains.indexOf(rd) === -1) recipientDomains.push(rd);
+  });
+  if (recipientDomains.length > CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD) {
+    indicators.push({
+      module: 'Email Routing', severity: 'medium',
+      category: 'Mass Multi-Domain Recipient List',
+      description: 'This email was sent to ' + toAddressesForDomainCheck.length +
+                   ' recipients across ' + recipientDomains.length +
+                   ' different organizations. Phishing campaigns frequently blast ' +
+                   'identical emails to harvested contact lists — the presence of many ' +
+                   'unrelated recipient domains in a single message is a strong indicator ' +
+                   'of a bulk mailing campaign.'
+    });
+  }
+
   return indicators;
 }

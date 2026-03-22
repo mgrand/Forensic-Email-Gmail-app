@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/mass-recipients-few-domains.eml",
+  "_description": "7 recipients across 4 domains — below the 6-domain threshold, no Mass Multi-Domain Recipient List indicator should fire",
+  "modules": {
+    "routing": {
+      "noIndicators": true
+    }
+  }
+}

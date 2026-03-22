@@ -114,6 +114,22 @@ function checkUrgencyLanguage(body, subject) {
                      'calling an attacker-controlled call center.'
       });
     }
+
+    // Check D: phone number labeled as a customer support hotline. Legitimate
+    // transactional emails rarely embed a named support line directly in the
+    // body — presenting a phone number this way is a vishing technique used
+    // to route victims to an attacker-controlled call center.
+    var hotlineM = SUPPORT_HOTLINE_RE.exec(phoneWindow);
+    if (hotlineM) {
+      indicators.push({
+        module: 'Urgency Language', severity: 'high',
+        category: 'Fake Customer Support Hotline',
+        description: 'A phone number (' + phoneNum + ') appears alongside a customer ' +
+                     'support label ("' + hotlineM[0] + '"). Fake support hotline numbers ' +
+                     'are a vishing technique — callers are routed to an attacker-controlled ' +
+                     'call center to extract personal information or payment.'
+      });
+    }
   }
 
   return indicators;

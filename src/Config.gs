@@ -82,7 +82,13 @@ var CONFIG = {
   // checking for fraud-related language (vishing check) or transaction field
   // labels (transaction-injection check). Large enough to span a typical
   // payment-receipt paragraph without reaching unrelated sections of the body.
-  PHONE_CONTEXT_WINDOW: 300
+  PHONE_CONTEXT_WINDOW: 300,
+
+  // Maximum number of distinct registered domains allowed in the To header
+  // before the email is flagged as a mass mailing. Emails with more unique
+  // recipient domains than this threshold are unlikely to be legitimate
+  // one-to-one or small-group messages.
+  MASS_RECIPIENT_DOMAIN_THRESHOLD: 6
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -91,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 404;
+var BUILD_NUMBER = 405;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -333,6 +339,12 @@ var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn'?t au
 // labels has likely been injected into a merchant or recipient name field by
 // an attacker abusing a legitimate payment platform.
 var TRANSACTION_FIELD_RE = /donation\s+to|payment\s+to|paid\s+to|transferred?\s+to|merchant/i;
+
+// SUPPORT_HOTLINE_RE — labels that present a phone number as a customer
+// support contact. Legitimate transactional emails rarely embed a named
+// support hotline directly in the body; doing so is a vishing technique
+// used to route victims to an attacker-controlled call center.
+var SUPPORT_HOTLINE_RE = /customer\s+(?:support|service|care)\s+(?:hotline|line|number|desk)|help\s*line|support\s+line|call\s+(?:us\s+)?(?:at|now\s+at)|toll[.\-\s]?free\s+(?:number|line|at)|helpdesk/i;
 
 // UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
 // phishing attacks to their visually equivalent ASCII characters.  Used by

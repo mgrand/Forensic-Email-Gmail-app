@@ -1,0 +1,21 @@
+{
+  "email": "phishing/Greetings_ Payment for Order received successfully.eml",
+  "_description": "Mass-mailed payment-lure with fake support hotline — should flag mass recipient list and vishing phone number",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "medium", "category": "SPF Warning" }
+      ]
+    },
+    "routing": {
+      "indicators": [
+        { "severity": "medium", "category": "Mass Multi-Domain Recipient List" }
+      ]
+    },
+    "urgency": {
+      "indicators": [
+        { "severity": "high", "category": "Fake Customer Support Hotline" }
+      ]
+    }
+  }
+}
