@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/percent-encoded-hostname-path-only.eml",
+  "_description": "Percent-encoding in the URL path and query string only (not the hostname) must not trigger Percent-Encoded Hostname — this is normal and expected in URLs",
+  "modules": {
+    "links": {
+      "noIndicators": true
+    }
+  }
+}

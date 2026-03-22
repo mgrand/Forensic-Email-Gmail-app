@@ -13,6 +13,7 @@ function checkLinks(links) {
   }
 
   var zeroWidthLinks          = [];
+  var percentEncodedLinks     = [];
   var ipLinks              = [];
   var shortenerLinks       = [];
   var punycodeLinks        = [];
@@ -43,12 +44,20 @@ function checkLinks(links) {
 
     var linkDomain = domainMatch[1];
 
-    // 1. IP-address link
+    // 1. Percent-encoded hostname — legitimate domain names are never percent-encoded;
+    //    a % character in the hostname is unambiguous deliberate obfuscation.
+    //    This check supersedes all subsequent per-link checks for this URL.
+    if (linkDomain.indexOf('%') !== -1) {
+      percentEncodedLinks.push({ url: url, text: text });
+      return;
+    }
+
+    // 2. IP-address link
     if (/^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(linkDomain)) {
       ipLinks.push({ url: url, text: text });
     }
 
-    // 2. URL shortener
+    // 3. URL shortener
     var isShortener = URL_SHORTENER_DOMAINS.some(function(s) {
       return linkDomain === s || linkDomain.endsWith('.' + s);
     });
@@ -56,17 +65,17 @@ function checkLinks(links) {
       shortenerLinks.push({ url: url, text: text });
     }
 
-    // 3. Punycode / IDN homograph
+    // 4. Punycode / IDN homograph
     if (linkDomain.indexOf('xn--') !== -1) {
       punycodeLinks.push({ url: url, text: text });
     }
 
-    // 4. Plain HTTP
+    // 5. Plain HTTP
     if (urlLower.indexOf('http://') === 0) {
       httpLinks.push({ url: url, text: text });
     }
 
-    // 5. Anchor text domain mismatch
+    // 6. Anchor text domain mismatch
     // If the visible text looks like a domain, verify it matches the actual destination
     // Use (?:[\w-]+\.)+ rather than [\w-]+\. so that multi-label hostnames such
     // as "www.es.Medicare.gov" are captured in full instead of stopping at the
@@ -99,10 +108,10 @@ function checkLinks(links) {
       }
     }
 
-    // 6a. Embedded public suffix — a known public suffix appears at a non-terminal
+    // 7a. Embedded public suffix — a known public suffix appears at a non-terminal
     //     position in the domain, used to impersonate a trusted namespace
     //     (e.g. registrar.mit.edu.evil.com embeds .edu before the true suffix .com).
-    // 6b. Excessive subdomain nesting — more labels precede the true public suffix
+    // 7b. Excessive subdomain nesting — more labels precede the true public suffix
     //     than CONFIG.EXCESSIVE_SUBDOMAIN_THRESHOLD allows.
     var domainLabels = linkDomain.split('.');
     var trueSuffix   = _getTrueSuffix(domainLabels);
@@ -116,7 +125,7 @@ function checkLinks(links) {
       excessiveSubdomainLinks.push({ url: url, text: text });
     }
 
-    // 7. Redirect tracking URL — the path or query contains an embedded HTTP(S) URL,
+    // 8. Redirect tracking URL — the path or query contains an embedded HTTP(S) URL,
     //    indicating an intermediate tracking service that redirects to the final destination.
     //    Skip links already flagged as URL shorteners (separate, higher-severity check).
     //    Skip social sharing intents (e.g. twitter.com/intent, facebook.com/sharer).
@@ -169,6 +178,7 @@ function checkLinks(links) {
   try {
     var linkData = {};
     if (zeroWidthLinks.length > 0)      linkData['Invisible Unicode in URL']     = zeroWidthLinks;
+    if (percentEncodedLinks.length > 0) linkData['Percent-Encoded Hostname']     = percentEncodedLinks;
     if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
     if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
     if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
@@ -193,6 +203,16 @@ function checkLinks(links) {
         ' invisible Unicode characters (zero-width spaces or soft hyphens) inside the URL' +
         ' \u2014 a technique that makes \u201cpay\u200bpal.com\u201d look identical to' +
         ' \u201cpaypal.com\u201d while pointing to a completely different address.'
+    });
+  }
+  if (percentEncodedLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Percent-Encoded Hostname',
+      description: percentEncodedLinks.length + ' ' + _plural(percentEncodedLinks.length, 'link') + ' ' +
+        _agree(percentEncodedLinks.length, 'contains', 'contain') +
+        ' a percent-encoded hostname. Legitimate domain names are rarely percent-encoded' +
+        ' \u2014 this is a deliberate obfuscation technique used to hide the true destination.'
     });
   }
   if (ipLinks.length > 0) {

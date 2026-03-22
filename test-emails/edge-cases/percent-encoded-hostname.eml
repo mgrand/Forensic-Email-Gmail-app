@@ -1,0 +1,10 @@
+From: Attacker <noreply@evil.com>
+To: victim@example.com
+Subject: Verify your PayPal account
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Click below to verify your account:</p>
+<a href="https://pay%70al.com/login">Verify your PayPal account</a>
+</body></html>

@@ -1,0 +1,10 @@
+From: Newsletter <noreply@example.com>
+To: user@example.com
+Subject: Search results
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>View your results:</p>
+<a href="https://example.com/search?q=hello%20world&category=news%2Fsports">See results</a>
+</body></html>

@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/percent-encoded-hostname.eml",
+  "_description": "Percent-encoded character in hostname (pay%70al.com) should flag Percent-Encoded Hostname at high severity and suppress all other per-link checks for that URL",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Percent-Encoded Hostname",
+          "description": "percent-encoded hostname"
+        }
+      ]
+    }
+  }
+}
