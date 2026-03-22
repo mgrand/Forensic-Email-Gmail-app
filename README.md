@@ -115,7 +115,17 @@ Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to 
 | Medium | DMARC Not Configured |
 
 ### Email Routing
-Examines the From header, reply routing, relay headers, and recipient addressing for nine common deception patterns: (1) a display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`); (2) a local part of the email address that impersonates a brand via the same free-provider trick; (3) a Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address; (4) a mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list; (5) forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin; (6) a display name formatted as an email address (e.g. `"user@example.com" <attacker@evil.com>`), a trick used to make the visible name look like a trusted address; (7) an undisclosed-recipients `To` header, which hides the real distribution list; (8) a `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author; and (9) a `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender.
+Examines the From header, reply routing, relay headers, and recipient addressing for nine common deception patterns:
+
+1. A display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`)
+2. A local part of the email address that impersonates a brand via the same free-provider trick
+3. A Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address
+4. A mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list
+5. Forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin
+6. A display name formatted as an email address (e.g. `"user@example.com" <attacker@evil.com>`), a trick used to make the visible name look like a trusted address
+7. An undisclosed-recipients `To` header, which hides the real distribution list
+8. A `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author
+9. A `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender
 
 | Severity | Threat Indicator |
 |---|---|
@@ -138,10 +148,20 @@ Compares the sender's domain against ~25 commonly impersonated targets (PayPal, 
 | High | Lookalike Domain |
 
 ### Suspicious Links
-Analyzes every link extracted from the email HTML for seven issue types: (1) links that go directly to an IP address rather than a domain name; (2) links using known URL shortening services that hide the real destination; (3) internationalized domain names using punycode (`xn--` prefix) that can visually impersonate legitimate sites using look-alike Unicode characters; (4) links using plain HTTP instead of HTTPS; (5) anchor text that displays one domain while the actual link goes to a different domain; (6) links with an unusually deep subdomain chain (4+ levels) used to bury the real domain; and (7) redirect tracking URLs where the link routes through an intermediate tracking service before redirecting to the final destination, obscuring the true URL (social sharing intents are excluded).
+Analyzes every link extracted from the email HTML for eight issue types:
+
+1. Links that go directly to an IP address rather than a domain name
+2. Links using known URL shortening services that hide the real destination
+3. Internationalized domain names using punycode (`xn--` prefix) that can visually impersonate legitimate sites using look-alike Unicode characters
+4. Links containing invisible Unicode characters (zero-width spaces or soft hyphens) in the URL — a technique that makes a domain appear identical to a legitimate one while actually navigating to a different address
+5. Links using plain HTTP instead of HTTPS
+6. Anchor text that displays one domain while the actual link goes to a different domain
+7. Links with an unusually deep subdomain chain (4+ levels) used to bury the real domain
+8. Redirect tracking URLs where the link routes through an intermediate tracking service before redirecting to the final destination, obscuring the true URL (social sharing intents are excluded)
 
 | Severity | Threat Indicator |
 |---|---|
+| High | Invisible Unicode in URL |
 | High | IP Address Links |
 | High | Homograph / Punycode Domains |
 | High | Anchor Text Mismatch |
@@ -152,7 +172,16 @@ Analyzes every link extracted from the email HTML for seven issue types: (1) lin
 | Low | Unencrypted HTTP Links |
 
 ### Urgency Language
-Scans the email subject line and plain-text body for eight categories of manipulative language and vishing techniques using regular-expression pattern matching: urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended"), threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated"), prize and lottery scam language (e.g. "you have won", "claim your prize"), fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised"), phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) to evade automated detection while remaining readable to humans, a real phone number in the email subject line (legitimate transactional services rarely embed support numbers in subjects — this is a vishing injection technique), a real phone number appearing alongside fraud-related language such as "hacked" or "unauthorized" in the body, and a real phone number found near payment recipient or merchant field labels — a sign that an attacker injected a fake support number into the payee field of a legitimate payment-platform receipt.
+Scans the email subject line and plain-text body for eight categories of manipulative language and vishing techniques using regular-expression pattern matching:
+
+1. Urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended")
+2. Threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated")
+3. Prize and lottery scam language (e.g. "you have won", "claim your prize")
+4. Fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised")
+5. Phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) to evade automated detection while remaining readable to humans
+6. A real phone number in the email subject line (legitimate transactional services rarely embed support numbers in subjects — this is a vishing injection technique)
+7. A real phone number appearing alongside fraud-related language such as "hacked" or "unauthorized" in the body
+8. A real phone number found near payment recipient or merchant field labels — a sign that an attacker injected a fake support number into the payee field of a legitimate payment-platform receipt
 
 | Severity | Threat Indicator |
 |---|---|

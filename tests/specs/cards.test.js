@@ -179,6 +179,29 @@ describe('buildResultCard()', function () {
     expect(button._onClickAction._functionName).toBe('showFlaggedLinks');
     expect(button._onClickAction._parameters.category).toBe('IP Address Links');
   });
+
+  test('"Invisible Unicode in URL" indicator shows "View Links" button with correct category', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'HIGH',
+      summary:    '1 issue found.',
+      indicators: [
+        {
+          module:      'Link Analysis',
+          severity:    'high',
+          category:    'Invisible Unicode in URL',
+          description: '1 link contains invisible Unicode characters'
+        }
+      ]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets).toHaveLength(1);
+    expect(buttonSets[0]._buttons[0]._text).toBe('View Links');
+    expect(buttonSets[0]._buttons[0]._onClickAction._functionName).toBe('showFlaggedLinks');
+    expect(buttonSets[0]._buttons[0]._onClickAction._parameters.category).toBe('Invisible Unicode in URL');
+  });
 });
 
 // ---------------------------------------------------------------------------

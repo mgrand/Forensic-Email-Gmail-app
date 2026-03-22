@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/zero-width-url.eml",
+  "_description": "Link containing a zero-width space (U+200B) in href should flag Invisible Unicode in URL",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Invisible Unicode in URL",
+          "description": "invisible Unicode characters"
+        }
+      ]
+    }
+  }
+}

@@ -12,6 +12,7 @@ function checkLinks(links) {
     userProps = {};
   }
 
+  var zeroWidthLinks          = [];
   var ipLinks              = [];
   var shortenerLinks       = [];
   var punycodeLinks        = [];
@@ -28,6 +29,13 @@ function checkLinks(links) {
     var url  = (link.href || '').trim().replace(/[,;.]+$/, '');
     var text = (link.text || '').trim();
     if (!url) return;
+
+    // 0. Zero-width / invisible Unicode in URL — test raw href before any
+    //    case-folding or domain extraction, which fail silently on these characters.
+    if (/[\u00AD\u034F\u200B-\u200D\u2060\u3164\uFEFF\uFFA0]/.test(url)) {
+      zeroWidthLinks.push({ url: url, text: text });
+      return; // domain extraction is unreliable on URLs containing these characters
+    }
 
     var urlLower    = url.toLowerCase();
     var domainMatch = urlLower.match(/^https?:\/\/([^/?#:]+)/);
@@ -160,6 +168,7 @@ function checkLinks(links) {
   // analysis; non-fatal if storage fails.
   try {
     var linkData = {};
+    if (zeroWidthLinks.length > 0)      linkData['Invisible Unicode in URL']     = zeroWidthLinks;
     if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
     if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
     if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
@@ -175,6 +184,17 @@ function checkLinks(links) {
   } catch (err) { /* non-fatal — detail card shows a "no data" message on read failure */ }
 
   // Build indicators — one per issue type.
+  if (zeroWidthLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Invisible Unicode in URL',
+      description: zeroWidthLinks.length + ' ' + _plural(zeroWidthLinks.length, 'link') + ' ' +
+        _agree(zeroWidthLinks.length, 'contains', 'contain') +
+        ' invisible Unicode characters (zero-width spaces or soft hyphens) inside the URL' +
+        ' \u2014 a technique that makes \u201cpay\u200bpal.com\u201d look identical to' +
+        ' \u201cpaypal.com\u201d while pointing to a completely different address.'
+    });
+  }
   if (ipLinks.length > 0) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
