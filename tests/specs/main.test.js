@@ -36,6 +36,46 @@ function makeUtilities(dateStr, isoRaw) {
 }
 
 // ---------------------------------------------------------------------------
+// _headerSection
+// ---------------------------------------------------------------------------
+
+describe('_headerSection()', function () {
+  test('returns only the header block when body is separated by \\n\\n', function () {
+    var ctx = createMainContext();
+    var raw = 'From: sender@example.com\nSubject: Hello\n\nFrom: body line\nSubject: also body';
+    expect(ctx._headerSection(raw)).toBe('From: sender@example.com\nSubject: Hello');
+  });
+
+  test('handles \\r\\n\\r\\n (CRLF) line endings', function () {
+    var ctx = createMainContext();
+    var raw = 'From: sender@example.com\r\nSubject: Hello\r\n\r\nBody text';
+    expect(ctx._headerSection(raw)).toBe('From: sender@example.com\r\nSubject: Hello');
+  });
+
+  test('returns full content when no blank line is present', function () {
+    var ctx = createMainContext();
+    var raw = 'From: sender@example.com\nSubject: Hello';
+    expect(ctx._headerSection(raw)).toBe(raw);
+  });
+
+  test('_getAllHeaders on header section does not match body-level From:/Subject: lines', function () {
+    var ctx = createMainContext();
+    // Simulate a digest: one real From header, then a body quoting another From/Subject.
+    var raw =
+      'From: real@example.com\n' +
+      'Subject: Real Subject\n' +
+      '\n' +
+      'Original Message:\n' +
+      'From: quoted@example.com\n' +
+      'Subject: Quoted Subject\n';
+
+    var headerSection = ctx._headerSection(raw);
+    expect(ctx._getAllHeaders(headerSection, 'From')).toEqual(['real@example.com']);
+    expect(ctx._getAllHeaders(headerSection, 'Subject')).toEqual(['Real Subject']);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // _extractLinks
 // ---------------------------------------------------------------------------
 

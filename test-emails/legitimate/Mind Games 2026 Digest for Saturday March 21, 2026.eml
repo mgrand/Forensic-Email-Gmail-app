@@ -1,0 +1,485 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5e84:b0:50b:438c:414c with SMTP id er4csp234394qtb;
+        Sat, 21 Mar 2026 21:35:47 -0700 (PDT)
+X-Received: by 2002:a05:620a:25cb:b0:8cf:b9f8:52de with SMTP id af79cd13be357-8cfc80c3fc8mr1234692985a.62.1774154146793;
+        Sat, 21 Mar 2026 21:35:46 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774154146; cv=none;
+        d=google.com; s=arc-20240605;
+        b=JqU5FVav/F6T5N04G0e4hqA1ez1hO0eSlKLKqm/R0T2ZUKRwFsl0Qu/Bg01cdWjvYp
+         f6xZREVeD5Pqau/+FmWlzdMjqIyqk1iiKJjvsB+d0gb6Kb9vtY1i6RnLdW6YRXkKAXyF
+         dtWEaolQIQHhK3HVXPQ6ETlVaZNyaGYbteG3eqdT/x5XxNjaUGBkH6JXNZVJ/sTzNVmC
+         v38wUbXtUlWrMqFyJ+5nFTHUxKsK9sL2htePAkXtxNdXINS2HYLAcAqylAcCJoDCaYPq
+         EWr8JM9kXloy2G4fVXIFKTHdMyFoUU0Fa3UfxK9eBKFHPndAj4HCCgD9Ig0kRwTIQvte
+         T2PA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:precedence:list-unsubscribe:list-post
+         :list-id:to:reply-to:message-id:subject:date:from:dkim-signature
+         :dkim-signature;
+        bh=wTrIa6tt3UZ+VUi29/U/K3pepXljQT93CFFKdGt6MtM=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=SpB4pyo1IH/fLquuX4yGftimcVHDNhbeL6aaBGeIh4RBI5MYO7xxzKZffveG7AZkFc
+         OyIqA3ApYYHQQ/t2BvIXDe9bQUyCLQB/f+ZrljHm75cmWEppnNP7z6Ft6us7yQLDnh8E
+         7FUUDTqFeGsWQoNf1BSYU77AHIM0IYi+AqN5hWx6aRsxQjzAB/akK/vLt6snAJ6Kev9G
+         zgsmC0U+vlFNBz62yOrppkJdEhVKiSQDgyUL/BqkjyF5kHt++xAP7UEMIGU/PFO+9hFV
+         rr84Tz6NTBEoUayndfk9JNq5BjPzxuKSNJ5GKyYYdA/pzhBNVjCO0nup+cYTkDb5uGPb
+         zJBQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@ConnectedCommunity.org header.s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5 header.b=rWiqEnTZ;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=XR06nTzp;
+       spf=pass (google.com: domain of 0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org designates 54.240.14.79 as permitted sender) smtp.mailfrom=0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=connectedcommunity.org
+Return-Path: <0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org>
+Received: from a14-79.smtp-out.amazonses.com (a14-79.smtp-out.amazonses.com. [54.240.14.79])
+        by mx.google.com with ESMTPS id af79cd13be357-8cfc90cb76fsi773306285a.253.2026.03.21.21.35.46
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 21 Mar 2026 21:35:46 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org designates 54.240.14.79 as permitted sender) client-ip=54.240.14.79;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@ConnectedCommunity.org header.s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5 header.b=rWiqEnTZ;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=XR06nTzp;
+       spf=pass (google.com: domain of 0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org designates 54.240.14.79 as permitted sender) smtp.mailfrom=0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@mail.connectedcommunity.org;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=connectedcommunity.org
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=4tmwwtwje5gxaur5ojzntxjkpem6bhz5; d=ConnectedCommunity.org;
+	t=1774154146;
+	h=From:Date:Subject:Message-Id:Reply-To:To:List-ID:List-Post:List-Unsubscribe:MIME-Version:Content-Type;
+	bh=Ze+/jqCe1ajPRI4O1fYjxBD0zHUD1j4HAI/x8kXczRo=;
+	b=rWiqEnTZhbBf9bMNAQEDAkatzcPvwj5/pOxys4lSYzWCa2Nrht7/jcOOp2Di0awj
+	0yHa/P45nYDQKxC1lqXSLaDQQop3E8udxeE6oPde2SA9z2GSS0u4lkkOeRTydtP4cz3
+	PeH5klhQJRS3p4mxmUROriXiN9ZGF3U800KxmMK0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1774154146;
+	h=From:Date:Subject:Message-Id:Reply-To:To:List-ID:List-Post:List-Unsubscribe:MIME-Version:Content-Type:Feedback-ID;
+	bh=Ze+/jqCe1ajPRI4O1fYjxBD0zHUD1j4HAI/x8kXczRo=;
+	b=XR06nTzpp+RyKXYra2fHBsJPgwzLfWhuhWzqVBSm71U2fEzXgEfmxnUifBA6VZ4F
+	TRpRSREZ6ovlwLiaGwbjutwu4XHeAKqjDTigj7t0bJlArp72/LlwajcrmbVyfG/tWmC
+	XxuTDPnhkdgn04aAdpd9qEBPa5CZECZpcYSxi6tM=
+From: American Mensa <DoNotReply@ConnectedCommunity.org>
+Date: Sun, 22 Mar 2026 04:35:46 +0000
+Subject: Mind Games 2026 Digest for Saturday March 21, 2026
+Message-ID: <0100019d13d3e288-e095cce8-9b99-4edb-89f1-99b697b36065-000000@email.amazonses.com>
+Reply-To: DoNotReply@ConnectedCommunity.org
+To: mgrand@markgrand.com
+List-ID: AMERICANMENSA-mindgames2026@ConnectedCommunity.org
+List-Post: <mailto:AMERICANMENSA-mindgames2026@ConnectedCommunity.org>
+List-Unsubscribe: =?utf-8?q?=3Cmailto=3AAMERICANMENSA=5Fmindgames2026=5Funsub=5Fac6ae114-6cf2-4c42-?=
+ =?utf-8?q?b2fa-7af0e8f317e2=40ConnectedCommunity=2Eorg=3E?=
+Precedence: List
+X-Auto-Response-Suppress: DR, RN, NRN, OOF, AutoReply
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=-fyP7TajHMngoS5q/jKzEkA=="
+Feedback-ID: ::1.us-east-1.z75T2yZh3ifc8ZNLWkBZyPTlwaSJkUhlzy8i/XAYy2A=:AmazonSES
+X-SES-Outgoing: 2026.03.22-54.240.14.79
+
+--=-fyP7TajHMngoS5q/jKzEkA==
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Email digest for the Mind Games 2026 egroup.
+----------------------------------------------------------------------=
+--------------------------------------
+
+ 1. RE: =F0=9F=8E=B2 First Time at Mind Games? Don't Roll the Dice on =
+the Details!
+
+----------------------------------------------------------------------=
+--------------------------------------
+
+1.From: Lana Lee
+ Posted: Saturday March 21, 2026  7:31 PM
+ Subject: RE: =F0=9F=8E=B2 First Time at Mind Games? Don't Roll the Di=
+ce on the Details!
+ Message:=20
+Hi @Tabby Vos <https://connect.us.mensa.org/profile?UserKey=3Db0a7a7c6=
+-1dca-4835-84cd-9ab0061d12d0>!=C2=A0
+
+
+QQ - I clicked on the link and it opens up in Zoom. Is it a WebEx or Z=
+oom meeting?
+
+
+Thanks!
+
+
+------------------------------
+Lana Lee=20
+lanalyzer314mensa@gmail.com
+
+SFRM: Webmaster, Member at Large, Coordinator for Gifted Youth, Young =
+Adult Mensans and GenX
+Region 8: Regional Gifted Youth Coordinator
+National Committees: Marketing, Gifted Youth
+Mensa Foundation Network Planning Committee Chair
+=3D=3D=3D
+National SIG Coordinator for
+=E2=80=A2 Online Boardgaming Ms: onlineboardgamingms.com
+=E2=80=A2 M-Musicians: bit.ly/SIG-Mmusicians
+=E2=80=A2 M-Harry Potter Common Room: bit.ly/SIG-HPotter
+------------------------------
+-------------------------------------------
+Original Message:
+Sent: 03-17-2026 18:35
+From: Tabby Vos
+Subject: =F0=9F=8E=B2 First Time at Mind Games? Don't Roll the Dice on=
+ the Details!
+
+
+Thirty games in three days? Yeah, we'd have questions too. Like: When =
+do we eat? When do we sleep? Can we bribe the Chief Judge to get a bet=
+ter position in the Games Giveaway? (Spoiler: the answer to at least o=
+ne of those is "no.")  =20
+
+Join us on March 24 at 7 p.m., Eastern time, for our Virtual First Tim=
+er Session to unlock the secrets of surviving - and thriving - at Mind=
+ Games. We'll share insider tips on navigating the schedule, finding p=
+eople to play with, mastering comment cards and ballots, and maybe eve=
+n sneaking in a snack or two.   Whether you're a planner, a partier, o=
+r just here for the prototypes, we've got you covered. Bring your ques=
+tions, curiosity, and sense of humor - no question is too silly, and n=
+o answer is off the table!
+
+Click me! Webex Meeting! <https://americanmensa.informz.net/z/cjUucD9t=
+aT00NjQxNjM2JnA9MSZ1PTM5NDE0MjQwNSZsaT01NTY0OTY4MA/index.html>
+
+
+
+
+------------------------------
+Tabby Vos
+First Vice Chair
+------------------------------
+
+
+
+
+You are subscribed to "Mind Games 2026" as mgrand@markgrand.com. To ch=
+ange your subscriptions, go to http://connect.us.mensa.org/preferences=
+?section=3DSubscriptions.  To unsubscribe from this community discussi=
+on, go to https://connect.us.mensa.org/HigherLogic/eGroups/Unsubscribe=
+.aspx?UserKey=3Dac6ae114-6cf2-4c42-b2fa-7af0e8f317e2&sKey=3Db4b810eb38=
+da4da591c9&GroupKey=3D5ad5451e-b59b-4792-97ea-01999c1e3d2a.
+--=-fyP7TajHMngoS5q/jKzEkA==
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http:/=
+/www.w3.org/TR/html4/loose.dtd">
+<html lang=3D"en">
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-=
+8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0">
+<title></title>
+</head>
+<body style=3D"background-color:#FFFFFF;color: #333333;;font-family:Ar=
+ial,Helvetica,sans-serif;padding:0;margin:0;font-size:110%" text=3D"#3=
+33333">
+<div style=3D"display:none;font-size:1px;color:#333333;line-height:1px=
+;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">1 reply from=
+ 1 author in the "Mind Games 2026" community ... =F0=9F=8E=B2 First Ti=
+me at Mind Games? Don't Roll the...</div>
+<style type=3D"text/css">
+a { color: #1460AA; }
+a:link { text-decoration:underline; }
+a:visited { text-decoration:underline;}
+a:hover { color: #1460AA; text-decoration:underline; }
+a:focus { text-decoration:underline; border: 1px solid; }
+a:active { text-decoration:none; }
+.buttons a:link { text-decoration:none; }
+.buttons a:visited { text-decoration:none; }
+.buttons a:hover { text-decoration:underline; }
+.buttons a:active { text-decoration:underline; }
+.msglink a { color: #FFFFFF; }
+.remove-embedded-content { mso-hide: all; max-height:0; font-size:0; }
+.uconBody a { color:blue; }
+.uconBody a:link { text-decoration:underline; }
+.uconBody a:visited { text-decoration:underline; }
+.bquote { background: #fafafa; border-left: 5px solid #ebebeb; margin:=
+ 1.5em 10px 1.5em 20px; padding: 0.5em 10px; quotes: "\201C""\201D""\2=
+018""\2019"; }
+.bquote:before { color: #ccc; content: open-quote; font-size: 4em; lin=
+e-height:0.1em; vertical-align: -0.4em; margin-right: 5px; }
+.bquote p { display: inline; font-weight: normal; font-size: 11.5px; f=
+ont-weight: 300; line-height:1.25; }
+.bqFooter { text-align:right; font-size: 80%; margin-top: 5px; }
+.bqFooter:after { color: #ccc; content: close-quote; font-size: 5em; l=
+ine-height:0; vertical-align: -0.4em; margin-left: 5px; }
+@media (max-width: 480px) {.img-responsive { display:block; max-width:=
+100%; width:100% !important; height:auto !important; }}
+</style>
+<!--[if mso]>
+<style> body,table tr,table td,a, span,table.MsoNormalTable { font-fam=
+ily:Arial, Helvetica, sans-serif !important; }</style>
+<![endif]-->
+
+<table id=3D"HLMsgOuter" name=3D"HLMsgOuter" width=3D"100%" cellpaddin=
+g=3D"0" cellspacing=3D"0" border=3D"0">
+<tr>
+<td align=3D"center" >
+<table bgcolor=3D"#ffffff" border=3D"0">
+<tr>
+<td>
+<table width=3D"100%" cellpadding=3D"5" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"">
+<td align=3D"center">=20
+<a href=3D"https://connect.us.mensa.org" target=3D"_blank">
+<img alt=3D"American Mensa" border=3D"0" src=3D"https://s3.amazonaws.c=
+om/higherlogicdownload/AMERICANMENSA/UploadedImages/Qdk824eJTZ6wIXGTjT=
+sD_HL_small.png" />
+</a>
+</td>
+</tr>
+<tr>
+<td align=3D"center">
+<h1 style=3D"color: #0C2846;margin-bottom:5px; margin-top:5px; font-si=
+ze:1.5em">
+<a href=3D"https://connect.us.mensa.org/communities/community-home/dig=
+estviewer?CommunityKey=3Df30b200c-4d6e-48a8-8aca-01999c1cdb90" target=3D=
+"_blank">Mind Games 2026</a>
+</h1>
+</td>
+</tr>
+<tr>
+<td align=3D"center">
+<a href=3D"mailto:AMERICANMENSA-mindgames2026@ConnectedCommunity.org" =
+target=3D"_blank" style=3D"color: #1460AA;display:inline-block;padding=
+-bottom:10px;padding-left:5px;padding-right:5px">Post New Message</a>
+</td>
+</tr>
+</table>
+
+<a name=3D"toca" id=3D"toca">&nbsp;</a>
+<table width=3D"100%" cellpadding=3D"5" border=3D"0">
+<tr bgcolor=3D"#0C2846">
+<td align=3D"center" style=3D"color: #FFFFFF;">
+<strong>Mar 21, 2026</strong>
+</td>
+</tr>
+</table>
+
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"2" border=3D"0"=
+>
+<tr>
+<td colspan=3D"2" align=3D"left">
+<table width=3D"100%" border=3D"0">
+<tbody>
+<tr>
+<td align=3D"left" >
+<h3 style=3D"margin-top: 10px;margin-bottom: 5px;">Discussions</h3>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+
+<tr>
+<td>
+<table width=3D"100%" border=3D"0">
+<tr >
+<td align=3D"left" colspan=3D"2">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"right" style=3D"font-size:0.7em;">started 4 days ago, <a =
+href=3D"https://connect.us.mensa.org/profile?UserKey=3Db0a7a7c6-1dca-4=
+835-84cd-9ab0061d12d0">Tabby Vos</a> (3 replies)</td></tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<font color=3D"#0C2846"><strong><a href=3D"https://connect.us.mensa.or=
+g/discussion/first-time-at-mind-games-dont-roll-the-dice-on-the-detail=
+s#bme8aaf8e0-37c9-408b-a9f2-019d12bcb92c" target=3D"_blank" style=3D"c=
+olor: #1460AA;padding-left:0px;padding-right:3px">&#127922; First Time=
+ at Mind Games? Don&#39;t Roll the Dice on the Details!</a></strong></=
+font>
+ &nbsp;=20
+<a href=3D"https://connect.us.mensa.org/discussion/first-time-at-mind-=
+games-dont-roll-the-dice-on-the-details#bme8aaf8e0-37c9-408b-a9f2-019d=
+12bcb92c" target=3D"_blank" border=3D"0"><img src=3D"https://d2x5ku95b=
+kycr3.cloudfront.net/App_Themes/Common/images/eGroups/externalLinkIcon=
+_15.png" border=3D"0" alt=3D"external link to thread view" title=3D"ex=
+ternal link to thread view" /></a>
+</td>
+</tr>
+
+<tr>
+<td align=3D"right" valign=3D"top" width=3D"2%" style=3D"color: #0C284=
+6;">1.&nbsp;</td>
+<td align=3D"left" valign=3D"top" width=3D"98%">
+<a href=3D"#m0" style=3D"color: #1460AA;padding-left:0px;padding-right=
+:3px">Hi @Tabby Vos &lt;</a>
+Lana Lee
+</td>
+</tr>
+
+</table>
+</td>
+</tr>
+</table>
+
+<br><br>
+
+<table width=3D"100%" cellpadding=3D"4" cellspacing=3D"0" border=3D"0"=
+>
+<tr bgcolor=3D"#0C2846">
+<td align=3D"center" valign=3D"top" width=3D"5%"><font color=3D"#FFFFF=
+F">1.</font></td>
+<td align=3D"left" style=3D"text-align:left">
+<a href=3D"https://connect.us.mensa.org/discussion/first-time-at-mind-=
+games-dont-roll-the-dice-on-the-details#bme8aaf8e0-37c9-408b-a9f2-019d=
+12bcb92c" target=3D"_blank" style=3D"color: #FFFFFF;">Re: &#127922; Fi=
+rst Time at Mind Games? Don&#39;t Roll the Dice on the Details!</a>
+</td>
+</tr>
+<tr>
+<td align=3D"right" colspan=3D"2">
+<table cellpadding=3D"5" cellspacing=3D"5" width=3D"300" border=3D"0">
+<tr>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"mailto:AMERICANMENSA_mindgames2026_e8aaf8e0-37c9-408b-a9f2-=
+019d12bcb92c@ConnectedCommunity.org?subject=3DRe: =F0=9F=8E=B2 First T=
+ime at Mind Games Don&#39;t Roll the Dice on the Details!" style=3D"ba=
+ckground-color: #428bca;color: #ffffff;">Reply to Group</a>
+</td>
+<td width=3D"140" align=3D"center" bgcolor=3D"#428bca">
+<a href=3D"https://connect.us.mensa.org/communities/all-discussions/po=
+streply?MessageKey=3De8aaf8e0-37c9-408b-a9f2-019d12bcb92c&amp;ListKey=3D=
+5ad5451e-b59b-4792-97ea-01999c1e3d2a&amp;SenderKey=3D48b312aa-287c-4c6=
+3-a1f1-0550c1a551ad" style=3D"background-color: #428bca;color: #ffffff=
+;">Reply to Sender</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2">
+<table cellpadding=3D"0" cellspacing=3D"5" width=3D"100%" border=3D"0"=
+>
+<tr>
+<td align=3D"center" width=3D"85">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3D48b312aa-287=
+c-4c63-a1f1-0550c1a551ad"><img alt=3D"Lana Lee" title=3D"Lana Lee" src=
+=3D"https://d132x6oi8ychic.cloudfront.net/higherlogic/directory/imaged=
+isplay/04d16dd0-b801-4c76-97af-3940cebcfa12/b214e542-dabc-49cc-bd63-87=
+8fb012312b/200/200/637597452509230000" border=3D"0" width=3D"75" /></a=
+></td>
+<td align=3D"left" valign=3D"middle">
+<table width=3D"100%" border=3D"0">
+<tr>
+<td align=3D"left" valign=3D"top">
+Mar 21, 2026 6:31 PM
+</td></tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<a href=3D"https://connect.us.mensa.org/profile?UserKey=3D48b312aa-287=
+c-4c63-a1f1-0550c1a551ad">Lana Lee</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td align=3D"left" colspan=3D"2">
+<table cellpadding=3D"5" width=3D"100%" border=3D"0">
+<tr>
+<td>
+<!-- BEGIN_MESSAGE_BODY -->
+<p>Hi <a href=3D"https://connect.us.mensa.org/profile?UserKey=3Db0a7a7=
+c6-1dca-4835-84cd-9ab0061d12d0" title=3D"https://connect.us.mensa.org/=
+profile?UserKey=3Db0a7a7c6-1dca-4835-84cd-9ab0061d12d0">@Tabby Vos</a>=
+!&nbsp;</p>
+<p>QQ - I clicked on the link and it opens up in Zoom. Is it a WebEx o=
+r Zoom meeting?</p>
+<p>Thanks!</p><br><br>------------------------------<br>Lana Lee <br>l=
+analyzer314mensa@gmail.com<br><br>SFRM: Webmaster, Member at Large, Co=
+ordinator for Gifted Youth, Young Adult Mensans and GenX<br>Region 8: =
+Regional Gifted Youth Coordinator<br>National Committees: Marketing, G=
+ifted Youth<br>Mensa Foundation Network Planning Committee Chair<br>=3D=
+=3D=3D<br>National SIG Coordinator for<br>=E2=80=A2 Online Boardgaming=
+ Ms: onlineboardgamingms.com<br>=E2=80=A2 M-Musicians: bit.ly/SIG-Mmus=
+icians<br>=E2=80=A2 M-Harry Potter Common Room: bit.ly/SIG-HPotter<br>=
+------------------------------<br>
+<!-- END_MESSAGE_BODY -->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+
+<tr>
+<td colspan=3D"2" align=3D"center">
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/communities/all-discus=
+sions/postreply?MessageKey=3De8aaf8e0-37c9-408b-a9f2-019d12bcb92c&amp;=
+ListKey=3D5ad5451e-b59b-4792-97ea-01999c1e3d2a" style=3D"color: #1460A=
+A;display:inline-block;padding-bottom:10px;padding-left:5px;padding-ri=
+ght:5px">Reply to Group Online</a></strong>
+ &nbsp;=20
+<strong><a href=3D"mailto:AMERICANMENSA_mindgames2026_e8aaf8e0-37c9-40=
+8b-a9f2-019d12bcb92c@ConnectedCommunity.org?subject=3DRe: =F0=9F=8E=B2=
+ First Time at Mind Games Don&#39;t Roll the Dice on the Details!" sty=
+le=3D"color: #1460AA;display:inline-block;padding-bottom:10px;padding-=
+left:5px;padding-right:5px">Reply to Group via Email</a></strong>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/first-time-=
+at-mind-games-dont-roll-the-dice-on-the-details#bme8aaf8e0-37c9-408b-a=
+9f2-019d12bcb92c" style=3D"color: #1460AA;display:inline-block;padding=
+-bottom:10px;padding-left:5px;padding-right:5px">View Thread</a></stro=
+ng>
+ &nbsp;=20
+<strong><a href=3D"https://connect.us.mensa.org/discussion/first-time-=
+at-mind-games-dont-roll-the-dice-on-the-details?MarkAppropriate=3De8aa=
+f8e0-37c9-408b-a9f2-019d12bcb92c#bme8aaf8e0-37c9-408b-a9f2-019d12bcb92=
+c" style=3D"color: #1460AA;display:inline-block;padding-bottom:10px;pa=
+dding-left:5px;padding-right:5px">Flag as Inappropriate</a></strong>
+ &nbsp;=20
+</td>
+</tr>
+
+</table>
+<br/><br/><br/>
+
+
+<table width=3D"100%" style=3D"width:100%" border=3D"0">
+<tr bgcolor=3D"#0C2846">
+<td>&nbsp;</td>
+</tr>
+</table>
+<table width=3D"100%" style=3D"width:100%" border=3D"0">
+<tr>
+<td align=3D"left">
+<span>You are subscribed to "Mind Games 2026" as mgrand@markgrand.com.=
+ To change your subscriptions, go to <a href=3D"http://connect.us.mens=
+a.org/preferences?section=3DSubscriptions">My Subscriptions</a>. To un=
+subscribe from this community discussion, go to <a href=3D"https://con=
+nect.us.mensa.org/HigherLogic/eGroups/Unsubscribe.aspx?UserKey=3Dac6ae=
+114-6cf2-4c42-b2fa-7af0e8f317e2&sKey=3Db4b810eb38da4da591c9&GroupKey=3D=
+5ad5451e-b59b-4792-97ea-01999c1e3d2a">Unsubscribe</a>.</span>
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<img alt=3D"" height=3D"1" width=3D"2" src=3D"https://oedginnrrl.execu=
+te-api.us-east-1.amazonaws.com/v1/readstatus?MailingID=3D630044178&Ema=
+il=3Dmgrand%40markgrand.com" /></body>
+</html>
+--=-fyP7TajHMngoS5q/jKzEkA==--

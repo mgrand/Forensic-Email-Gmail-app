@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Mind Games 2026 Digest for Saturday March 21, 2026.eml",
+  "_description": "Mensa email digest — body contains 'From:' and 'Subject:' attribution lines that must not trigger Duplicate Singleton Headers false positive",
+  "modules": {
+    "auth": {
+      "noIndicators": true
+    }
+  }
+}

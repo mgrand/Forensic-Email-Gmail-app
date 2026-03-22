@@ -198,6 +198,20 @@ function _getAllHeaders(rawContent, name) {
 }
 
 /**
+ * Returns the RFC 2822 header block of a raw message — everything before the
+ * first blank line that separates headers from body.  Scanning only this slice
+ * prevents body text that happens to start with "From:", "Subject:", etc. from
+ * being mistaken for real message headers.
+ *
+ * @param {string} rawContent  Full raw message from msg.getRawContent().
+ * @returns {string} The header-only portion of the message.
+ */
+function _headerSection(rawContent) {
+  var idx = rawContent.search(/\r?\n\r?\n/);
+  return idx === -1 ? rawContent : rawContent.substring(0, idx);
+}
+
+/**
  * Builds the complete emailData object from a GmailMessage for use by all
  * analysis entry points.  Centralising construction here ensures that every
  * caller provides the same set of fields, preventing partial re-scans.
@@ -212,10 +226,11 @@ function _getAllHeaders(rawContent, name) {
  * @returns {Object} emailData ready to pass to analyzeEmailLocally().
  */
 function _buildEmailData(msg, truncate) {
-  var htmlBody   = msg.getBody();
-  var fullBody   = msg.getPlainBody();
-  var rawContent = msg.getRawContent();
-  var wasTruncated = truncate && fullBody.length > CONFIG.BODY_MAX_LENGTH;
+  var htmlBody      = msg.getBody();
+  var fullBody      = msg.getPlainBody();
+  var rawContent    = msg.getRawContent();
+  var headerSection = _headerSection(rawContent);
+  var wasTruncated  = truncate && fullBody.length > CONFIG.BODY_MAX_LENGTH;
 
   return {
     subject:        msg.getSubject(),
@@ -231,16 +246,16 @@ function _buildEmailData(msg, truncate) {
     headers: {
       authResults:         msg.getHeader('Authentication-Results') || '',
       arcAuthResults:      msg.getHeader('ARC-Authentication-Results') || '',
-      fromValues:          _getAllHeaders(rawContent, 'From'),
-      dateValues:          _getAllHeaders(rawContent, 'Date'),
-      messageIdValues:     _getAllHeaders(rawContent, 'Message-ID'),
-      subjectValues:       _getAllHeaders(rawContent, 'Subject'),
+      fromValues:          _getAllHeaders(headerSection, 'From'),
+      dateValues:          _getAllHeaders(headerSection, 'Date'),
+      messageIdValues:     _getAllHeaders(headerSection, 'Message-ID'),
+      subjectValues:       _getAllHeaders(headerSection, 'Subject'),
       replyTo:             msg.getHeader('Reply-To') || '',
-      deliveredTo:         _getFirstHeader(rawContent, 'Delivered-To'),
-      deliveredToCount:    _countHeaders(rawContent, 'Delivered-To'),
-      deliveredToAll:      _getAllHeaders(rawContent, 'Delivered-To'),
-      to:                  _getFirstHeader(rawContent, 'To'),
-      cc:                  _getFirstHeader(rawContent, 'Cc'),
+      deliveredTo:         _getFirstHeader(headerSection, 'Delivered-To'),
+      deliveredToCount:    _countHeaders(headerSection, 'Delivered-To'),
+      deliveredToAll:      _getAllHeaders(headerSection, 'Delivered-To'),
+      to:                  _getFirstHeader(headerSection, 'To'),
+      cc:                  _getFirstHeader(headerSection, 'Cc'),
       sender:              msg.getHeader('Sender') || '',
       returnPath:          msg.getHeader('Return-Path') || '',
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',

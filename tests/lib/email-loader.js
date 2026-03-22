@@ -85,15 +85,27 @@ async function loadEmail(relativePath) {
 // ---------------------------------------------------------------------------
 
 /**
+ * Returns the RFC 2822 header block — everything before the first blank line.
+ * Mirrors _headerSection() in Main.gs.
+ */
+function _headerSection(rawStr) {
+  var idx = rawStr.search(/\r?\n\r?\n/);
+  return idx === -1 ? rawStr : rawStr.substring(0, idx);
+}
+
+/**
  * Returns all values of a named header from the raw .eml string as an array.
  * Mirrors _getAllHeaders() in Main.gs — handles folded continuation lines and
- * returns one trimmed string per occurrence.
+ * returns one trimmed string per occurrence.  Scans only the header block so
+ * that body text starting with "From:", "Subject:", etc. is not mistaken for
+ * a real header (e.g. digest emails that quote original messages).
  */
 function _getAllHeaderRaw(rawStr, name) {
+  var headerStr = _headerSection(rawStr);
   var re = new RegExp('^' + name + ':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)', 'gmi');
   var results = [];
   var m;
-  while ((m = re.exec(rawStr)) !== null) {
+  while ((m = re.exec(headerStr)) !== null) {
     results.push(m[1].replace(/\r?\n[ \t]+/g, ' ').trim());
   }
   return results;
