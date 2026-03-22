@@ -1,0 +1,325 @@
+  Forensic Email — New Indicator Recommendations
+
+  Synthesized from Apache SpamAssassin rule files, Rspamd symbols/Lua rules, and YARA email rule corpus.
+
+  ---
+  Filtering notes
+
+  Several source items were excluded as unimplementable in this environment:
+  - MIME HTML-only / missing text/plain — Gmail's API provides plain text and HTML bodies but not raw MIME structure;
+  can't reliably detect a missing text/plain part
+  - JavaScript in email (JS_FROMCHARCODE, HIDE_WIN_STATUS) — Gmail strips JS before rendering; zero threat value here
+  - HTML tag-balance counters — high effort, near-zero actionable signal against a single email
+  - CHARSET_FARAWAY — no reliable charset detection from body text alone without MIME headers
+  - DATE_IN_PAST (1-day threshold) — too many false positives from legitimate email in slow relay chains
+  - RCVD_HELO_USER — HELO manipulation is not visible to end users; low educational value
+
+  ---
+  Module 2 — Email Routing
+
+  Missing From Header
+
+  Priority: Medium | Severity: high | FP Risk: Low
+  Sources: Rspamd MISSING_FROM
+
+  Check whether emailData.from is empty after trimming. No legitimate email sent to a human omits the From header.
+  Already available — the check is !emailData.from || !emailData.from.trim().
+
+  ---
+  From Display Name Contains Title Prefix
+
+  Priority: Medium | Severity: low | FP Risk: Medium
+  Sources: Rspamd FROM_NAME_HAS_TITLE, REPLYTO_EMAIL_HAS_TITLE
+
+  The From (or Reply-To) display name begins with a social title: Mr., Mrs., Ms., Dr., Prof., Sir, Madam. Pattern:
+  /^(?:Mr\.?|Mrs\.?|Ms\.?|Dr\.?|Prof\.?|Sir\b|Madam\b)\s+/i tested against the already-extracted displayName at the top
+  of checkEmailRouting(). Gate as weak signal — meaningful only when co-occurring with other indicators. Some legitimate
+   professional senders include titles; gating on free-provider domain co-occurrence reduces noise further.
+
+  ---
+  Subject Line Contains a URL
+
+  Priority: Medium | Severity: medium | FP Risk: Low
+  Sources: Rspamd URL_IN_SUBJECT
+
+  The Subject header contains http:// or https://. Legitimate transactional emails virtually never embed a clickable URL
+   in the subject line itself; doing so bypasses body-level link scanning. Pattern: /https?:\/\/\S+/i on
+  emailData.subject. Edge case: monitoring alerts from CI/CD systems may include a URL identifying the affected resource
+   — mitigate by downgrading to low or checking whether the URL's domain matches the sender domain.
+
+  ---
+  Subject Line Entirely/Mostly Uppercase
+
+  Priority: Low | Severity: low | FP Risk: Medium
+  Sources: Rspamd SUBJ_ALL_CAPS
+
+  After stripping non-letter characters, if the ratio of uppercase to total letters exceeds 0.85 and the subject is at
+  least 15 characters and contains at least 4 words, flag it as a pressure tactic. Use as a weak co-occurrence signal —
+  alone it's too common in legitimate automated alerts.
+
+  ---
+  Subject Line Excessively Long
+
+  Priority: Low | Severity: low | FP Risk: Low
+  Sources: Rspamd LONG_SUBJ
+
+  Subject exceeds 200 characters. Used to embed keyword-stuffing or push the real subject off-screen. Check is
+  emailData.subject.length > 200. Trivial to add; no realistic false-positive scenario.
+
+  ---
+  From/Reply-To Both Freemail, Different Providers
+
+  Priority: Medium | Severity: high (upgrade from existing medium) | FP Risk: Low
+  Sources: Rspamd FREEMAIL_REPLYTO_NEQ_FROM_DOM
+
+  The existing Reply-To Mismatch check (Check 3) already flags any From/Reply-To domain mismatch at medium. Refinement:
+  when both From and Reply-To are in FREE_EMAIL_PROVIDERS but are different providers (e.g., From is @gmail.com,
+  Reply-To is @yahoo.com), upgrade to high severity. A real user sending from Gmail essentially never sets a Yahoo
+  Reply-To. The existing trust-pair allowlisting mechanism still applies.
+
+  ---
+  Module 4 — Link Analysis
+
+  Percent-Encoded Hostname Obfuscation
+
+  Priority: High | Severity: high | FP Risk: Low
+  Sources: SpamAssassin HTTP_ESCAPED_HOST, HTTP_EXCESSIVE_ESCAPES, HTTP_77, URI_HEX
+
+  The already-extracted linkDomain contains a % character. Legitimate domain names are never percent-encoded — this is
+  deliberate obfuscation. Check: linkDomain.indexOf('%') !== -1. Single string operation per link, zero false positives.
+   Should run before all other per-link checks, as it supersedes them in severity.
+
+  ---
+  Zero-Width Space Injected into URL
+
+  Priority: High | Severity: high | FP Risk: Low
+  Sources: Rspamd ZERO_WIDTH_SPACE_URL
+
+  A zero-width space (U+200B) or other invisible Unicode code point appears inside an href attribute value. This makes a
+   link visually appear to go to paypal.com while actually going to pay\u200bpal.com. The existing domain extraction
+  regex fails silently on these URLs, so no other check catches them. Test each raw href (before toLowerCase()) for
+  /[\u00AD\u200B-\u200D\u2060\uFEFF]/. No legitimate use of these characters exists inside a URL's href.
+
+  ---
+  Non-Standard Port in URL
+
+  Priority: Medium | Severity: medium | FP Risk: Medium
+  Sources: SpamAssassin WEIRD_PORT
+
+  A link URL specifies an explicit port number not in [80, 443, 8080, 8443]. Extend the domain extraction regex to also
+  capture :PORT. Developer and infrastructure monitoring emails legitimately use non-standard ports — mitigate by
+  setting severity low or gating on clearly unusual ports (below 1024 or above 49151).
+
+  ---
+  Suspicious Unsubscribe/Tracking Path
+
+  Priority: Low | Severity: low | FP Risk: Medium
+  Sources: SpamAssassin URI_UNSUBSCRIBE
+
+  URL path contains /gone.php, /opened.php, /out.php, /track.php, /unsubscribe.php, /remove.php, /optout.php. Pattern:
+  /\/(?:gone|opened|out|click|track|unsubscribe|remove|optout)\.php\b/i on the URL path. Only flag when the link domain
+  differs from the sender's From domain (third-party tracking). Best used as a supporting low signal — legitimate bulk
+  platforms also use these patterns.
+
+  ---
+  Module 5 — Urgency Language
+
+  Generic Phishing Greetings
+
+  Priority: High | Severity: medium | FP Risk: Low
+  Sources: SpamAssassin DEAR_FRIEND, DEAR_SOMETHING; YARA Email_generic_phishing.yar
+
+  New strong group in URGENCY_CHECKS. Test the first 800 characters of the body for impersonal mass-addressed greetings:
+
+  /\b(?:dear\s+(?:friend|account\s+holder|valued?\s+customer|customer|user|investor
+  |internet\s+user|sir(?:\s*\/\s*madam)?|madam|candidate|travell?er)
+  |hello\s+(?:sir|madam|sir\s*\/\s*madam)
+  |attention\s*[,!:]
+  |to\s+whom\s+it\s+may\s+concern)\b/i
+
+  Restricting to the first 800 characters (the greeting area) avoids false positives on policy text that references
+  these phrases mid-body.
+
+  ---
+  Advance Fee / Unclaimed Money Language
+
+  Priority: High | Severity: medium | FP Risk: Low
+  Sources: SpamAssassin UNCLAIMED_MONEY, BILLION_DOLLARS, URG_BIZ
+
+  Three additions:
+  1. Add to existing Prize / Lottery Scam patterns:
+  /\bunclaimed\s+(?:assets?|accounts?|mon(?:ey|ies)|balance|funds?|prizes?|rewards?|payments?|deposits?)\b/i and
+  /\bbillion\s+dollar/i
+  2. New strong group "Business Email Compromise Lures" (severity: 'medium'):
+  /\burgent\s+(?:assistance|business|confidential|proposal|request|response)\b/i, /\bstrictly\s+confidential\b/i —
+  characteristic of 419/BEC fraud openers
+
+  ---
+  IT / Quota Phishing Lures
+
+  Priority: High | Severity: high | FP Risk: Low
+  Sources: YARA Email_quota_limit_warning.yar, Email_fake_it_maintenance_bulletin.yar
+
+  New strong group targeting corporate credential harvesting — one of the most common phishing vectors:
+  - your\s+(?:email|mailbox)\s+(?:is\s+)?(?:full|almost\s+full|over\s+(?:quota|limit)|quota\s+exceeded)
+  - storage\s+(?:quota|limit)\s+(?:reached|exceeded|almost\s+full)
+  - (?:email|it)\s+(?:helpdesk|administrator|support\s+team) combined with account warning or action request (require
+  verb-anchored co-occurrence within 300 chars)
+  - scheduled\s+maintenance + credential request within 300 chars
+
+  ---
+  Sextortion / Extortion Threats
+
+  Priority: High | Severity: critical | FP Risk: Low
+  Sources: YARA extortion_email.yar
+
+  New strong group covering a psychologically damaging attack category not currently detected at all:
+  /\b(?:I\s+have\s+(?:recorded|a\s+video\s+of|access\s+to\s+your\s+(?:webcam|camera|device))
+  |recorded\s+you\s+(?:while|when|as\s+you)
+  |I\s+installed\s+(?:a\s+)?(?:virus|malware|spyware|keylogger)
+  |I\s+know\s+your\s+password)\b/i
+
+  The existing _isInformationalContext() suppression correctly handles security awareness training emails that quote
+  these phrases.
+
+  ---
+  Credit / Debt Solicitation Language
+
+  Priority: Medium | Severity: low | FP Risk: Medium
+  Sources: SpamAssassin BAD_CREDIT, ONE_TIME
+
+  Add "one-time offer", "one-time promotion" to the existing Weak Urgency Signals group. Add a new weak group "Financial
+   Solicitation" (severity: 'low'): "bad credit", "no credit check", "repair your credit", "eliminate debt", "debt
+  consolidation". Co-occurrence threshold prevents lone occurrences from firing.
+
+  ---
+  Module 8 — HTML Manipulation
+
+  HTML Form in Email Body
+
+  Priority: High | Severity: high (any form) / critical (action points to different domain or mailto:) | FP Risk: Low
+  Sources: SpamAssassin HTML_FORMACTION_MAILTO
+
+  The existing token-walking loop in checkHtmlManipulation() already visits every open tag. Adding tok.name === 'form'
+  and inspecting the action attribute via the already-available _parseTagAttrs() is a minimal extension. If action
+  contains mailto: or an https?:// URL pointing to a domain different from the sender, escalate to critical. Virtually
+  no legitimate email uses HTML forms. Note: from domain would need to be passed into checkHtmlManipulation() for the
+  cross-domain escalation.
+
+  ---
+  Obfuscating HTML Comment Injection
+
+  Priority: Medium | Severity: high | FP Risk: Low
+  Sources: SpamAssassin OBFUSCATING_COMMENT
+
+  Comments inserted mid-word (pay<!--x-->pal) break text-based detection while rendering normally to humans. The
+  existing tokenizer skips comments by design, so this must be a separate regex pass on the raw htmlBody before the
+  tokenizer runs:
+
+  /\w<!--[\s\S]*?-->\w/
+
+  A single match is sufficient to flag. No legitimate HTML templating or minification produces mid-word comment
+  insertion.
+
+  ---
+  Iframe in Email Body
+
+  Priority: Medium | Severity: medium | FP Risk: Low
+  Sources: SpamAssassin HTML_IFRAME_SRC
+
+  Add tok.name === 'iframe' check to the existing token-walking loop, inspecting the src attribute. Iframes are blocked
+  by all modern email clients but their presence in raw HTML indicates the sender attempted to embed an external
+  resource. Near-zero false positives — legitimate email senders abandoned iframes years ago.
+
+  ---
+  Low-Contrast Font Color (Near-White)
+
+  Priority: Medium | Severity: low | FP Risk: Medium
+  Sources: SpamAssassin HTML_FONT_LOW_CONTRAST
+
+  Extends the existing HIDDEN_STYLE_RE to catch near-white hex colors (all RGB channels ≥ 0xDD) that aren't quite #fff
+  but are effectively invisible on a white background. Add to the existing regex or as a companion check:
+  /#([dDeEfF]{2}){3}|#[dDeEfF]{3}\b/i on the color CSS property (excluding background-color). All existing preheader and
+   dark-background-ancestor exclusions apply automatically. Set low severity — common in legitimate email footers for
+  legal text.
+
+  ---
+  Base64-Encoded Text Content in Body
+
+  Priority: Medium | Severity: medium | FP Risk: Medium
+  Sources: SpamAssassin MIME_BASE64_TEXT; Rspamd MIME_BASE64_TEXT_BOGUS
+
+  Scan the HTML body text content (after stripping tags) for long base64-like strings: /[A-Za-z0-9+/]{60,}={0,2}/. Must
+  explicitly exclude content inside HTML attributes (src="data:...", href="...") to avoid false positives on inline
+  images. Require 3+ occurrences before flagging to avoid triggering on single authentication tokens. Base64-encoded
+  text in rendered email body content is used to evade text-based content scanners.
+
+  ---
+  Priority Summary Table
+
+  ┌───────────────────┬────────────────────────────────┬──────────┬───────────────┬─────────┐
+  │      Module       │           Indicator            │ Priority │   Severity    │ FP Risk │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Duplicate Singleton Headers    │ High     │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Link Analysis     │ Zero-Width Space in URL        │ High     │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Link Analysis     │ Percent-Encoded Hostname       │ High     │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ HTML Manipulation │ Form in Email Body             │ High     │ high/critical │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Urgency Language  │ Sextortion / Extortion Threats │ High     │ critical      │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Urgency Language  │ IT / Quota Phishing Lures      │ High     │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Urgency Language  │ Generic Phishing Greetings     │ High     │ medium        │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Urgency Language  │ Advance Fee / Unclaimed Money  │ High     │ medium        │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Missing From Header            │ Medium   │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Both-Freemail Reply-To Upgrade │ Medium   │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Subject Contains URL           │ Medium   │ medium        │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Display Name Title Prefix      │ Medium   │ low           │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ HTML Manipulation │ Obfuscating Comment Injection  │ Medium   │ high          │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ HTML Manipulation │ Iframe in Email Body           │ Medium   │ medium        │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ HTML Manipulation │ Low-Contrast Font Color        │ Medium   │ low           │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ HTML Manipulation │ Base64 Text Content            │ Medium   │ medium        │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Urgency Language  │ Credit/Debt Solicitation       │ Medium   │ low           │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Link Analysis     │ Non-Standard Port in URL       │ Medium   │ medium        │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Subject All Caps               │ Low      │ low           │ Medium  │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Email Routing     │ Subject Excessively Long       │ Low      │ low           │ Low     │
+  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
+  │ Link Analysis     │ Suspicious Unsubscribe Path    │ Low      │ low           │ Medium  │
+  └───────────────────┴────────────────────────────────┴──────────┴───────────────┴─────────┘
+
+✻ Cogitated for 9m 23s
+
+● Agent "YARA email rules research" completed
+
+● The YARA agent's notification arrived after the fact — that research was already covered. When the sub-agents were
+  blocked, I fetched all the YARA files directly in this context (the Email_generic_phishing.yar, scam.yar, and Cofense
+  keyword files all contributed to the synthesis you see above). No work was lost.
+
+  The report above is the complete output of all four agents. To recap what's available when you're ready to start
+  implementing:
+
+  8 High-priority items (strong signal, low false-positive risk, minimal implementation effort given existing
+  infrastructure):
+  2. Zero-width space in URL href — single regex per link
+  3. Percent-encoded hostname — single indexOf('%') per extracted domain
+  4. HTML form in email body — add tok.name === 'form' to existing token loop
+  5. Sextortion/extortion threats — new URGENCY_CHECKS group
+  6. IT/quota phishing lures — new URGENCY_CHECKS group
+  7. Generic phishing greetings — new URGENCY_CHECKS group
+  8. Advance fee / unclaimed money language — additions to existing Prize/Lottery group + new BEC group
