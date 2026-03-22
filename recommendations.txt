@@ -249,8 +249,6 @@
   ┌───────────────────┬────────────────────────────────┬──────────┬───────────────┬─────────┐
   │      Module       │           Indicator            │ Priority │   Severity    │ FP Risk │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Link Analysis     │ Percent-Encoded Hostname       │ High     │ high          │ Low     │
-  ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ HTML Manipulation │ Form in Email Body             │ High     │ high/critical │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ Urgency Language  │ Sextortion / Extortion Threats │ High     │ critical      │ Low     │
@@ -301,7 +299,6 @@
 
   8 High-priority items (strong signal, low false-positive risk, minimal implementation effort given existing
   infrastructure):
-  3. Percent-encoded hostname — single indexOf('%') per extracted domain
   4. HTML form in email body — add tok.name === 'form' to existing token loop
   5. Sextortion/extortion threats — new URGENCY_CHECKS group
   6. IT/quota phishing lures — new URGENCY_CHECKS group

@@ -1,0 +1,31 @@
+# Copy this file to terraform.tfvars and fill in the values.
+# terraform.tfvars is gitignored — never commit real email addresses or
+# billing account IDs to source control.
+
+# GCP project to deploy into. Must be globally unique.
+# If the project already exists, set create_project = false.
+project_id   = "forensic-email-yourname-001"
+project_name = "Forensic Email"
+
+# Set to true only when creating a brand-new GCP project.
+# Requires billing_account to be set.
+create_project  = false
+billing_account = ""   # e.g. "01ABCD-234EFG-567HJK"
+
+# Email address shown to users on the OAuth authorization prompt.
+# Must be a Google Account or Google Group that you control.
+support_email = "you@example.com"
+
+# Developer contact reported to Google for policy compliance.
+developer_email = "you@example.com"
+
+# Google Accounts that may install the add-on while in Testing status.
+# Remove a user from this list to revoke their test access on next apply.
+test_user_emails = [
+  "tester1@example.com",
+  "tester2@example.com",
+]
+
+# Apps Script project ID from .clasp.json — leave as-is unless you have
+# re-created the Apps Script project.
+apps_script_id = "1qLitJLe1f-o-2vLRBME0c8iTIzVWkOtKpUunq5fRuT_rldSu2s7v9j8H"
