@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/image-heavy.eml",
+  "_description": "Email with 2 images and no readable text triggers Image-Heavy Email indicator",
+  "modules": {
+    "html": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Image-Heavy Email",
+          "description": "/2 images/"
+        }
+      ]
+    }
+  }
+}

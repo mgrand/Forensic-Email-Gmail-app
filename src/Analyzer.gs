@@ -28,7 +28,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject));
   if (mods.credentials)   _concat(indicators, checkCredentialHarvesting(emailData.body));
   if (mods.attachments)   _concat(indicators, checkAttachments(message));
-  if (mods.html)          _concat(indicators, checkHtmlManipulation(emailData.htmlBody));
+  if (mods.html)          _concat(indicators, checkHtmlManipulation(emailData.htmlBody, fromDomain));
 
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);

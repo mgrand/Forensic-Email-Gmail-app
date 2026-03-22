@@ -255,6 +255,28 @@ function buildResultCard(result) {
         );
       }
 
+      if (ind.module === 'HTML Manipulation' &&
+          (ind.category === 'Image-Heavy Email' ||
+           ind.category === 'Image-Heavy Email (trusted)') &&
+          ind.senderDomain) {
+        var ihIsTrusted = ind.category === 'Image-Heavy Email (trusted)';
+        var ihSwitch = CardService.newSwitch()
+          .setFieldName('trust_image_heavy_' + ind.senderDomain)
+          .setValue('true')
+          .setSelected(ihIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onImageHeavyTrustSwitchChanged')
+              .setParameters({ senderDomain: ind.senderDomain })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust image-heavy emails from ' + ind.senderDomain + '.')
+            .setSwitchControl(ihSwitch)
+            .setWrapText(true)
+        );
+      }
+
       if (ind.module === 'Email Routing' &&
           ind.category === 'Recipient Address Mismatch' &&
           (ind.toAddresses || []).length + (ind.ccAddresses || []).length > 1) {
@@ -1103,6 +1125,69 @@ function onReturnPathTrustSwitchChanged(e) {
         ind.category === 'Return-Path Mismatch (trusted)') {
       ind.severity = isTrusted ? 'allowlisted' : 'low';
       ind.category = isTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Image-Heavy Email trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Switch onChange handler for the "Trust image-heavy emails from <domain>"
+ * toggle on Image-Heavy Email indicators.  Toggling ON stores a
+ * trustedImageHeavy property; toggling OFF deletes it.  The result card is
+ * rebuilt immediately so severity and risk rating update without a page
+ * re-open.  Mirrors onReplyToTrustSwitchChanged.
+ */
+function onImageHeavyTrustSwitchChanged(e) {
+  var params       = (e.commonEventObject || {}).parameters || {};
+  var senderDomain = params.senderDomain || '';
+  var isTrusted    = ((e.formInput || {})['trust_image_heavy_' + senderDomain]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (senderDomain) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedImageHeavy.' + senderDomain, timestamp);
+    } else {
+      props.deleteProperty('trustedImageHeavy.' + senderDomain);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Image-Heavy Email' ||
+        ind.category === 'Image-Heavy Email (trusted)') {
+      ind.severity = isTrusted ? 'allowlisted' : 'medium';
+      ind.category = isTrusted ? 'Image-Heavy Email (trusted)' : 'Image-Heavy Email';
     }
   });
 

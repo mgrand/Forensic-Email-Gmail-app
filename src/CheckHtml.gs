@@ -1,6 +1,6 @@
 // CheckHtml.gs — Module 8: HTML Manipulation
 
-function checkHtmlManipulation(htmlBody) {
+function checkHtmlManipulation(htmlBody, senderDomain) {
   var indicators = [];
   if (!htmlBody) return indicators;
 
@@ -300,12 +300,17 @@ function checkHtmlManipulation(htmlBody) {
                 + altWords;
 
   if (imgCount >= CONFIG.IMAGE_ONLY_MIN_IMAGES && wordCount < CONFIG.IMAGE_ONLY_MAX_WORDS) {
+    var imgHeavyTrusted = senderDomain
+      ? !!PropertiesService.getUserProperties().getProperty('trustedImageHeavy.' + senderDomain)
+      : false;
     indicators.push({
-      module: 'HTML Manipulation', severity: 'medium',
-      category: 'Image-Heavy Email',
+      module:      'HTML Manipulation',
+      severity:    imgHeavyTrusted ? 'allowlisted' : 'medium',
+      category:    imgHeavyTrusted ? 'Image-Heavy Email (trusted)' : 'Image-Heavy Email',
       description: 'This email contains ' + imgCount + ' images and only ~' + wordCount +
                    ' readable words (including image alt text). Phishing emails often embed ' +
-                   'text in images to bypass text-based content filters.'
+                   'text in images to bypass text-based content filters.',
+      senderDomain: senderDomain
     });
   }
 

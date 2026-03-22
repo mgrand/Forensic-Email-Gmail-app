@@ -906,6 +906,253 @@ describe('onEmbeddedSuffixTrustSwitchChanged()', function () {
 });
 
 // ---------------------------------------------------------------------------
+// buildResultCard — Image-Heavy Email trust switch
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — Image-Heavy Email trust switch', function () {
+  var IMAGE_HEAVY_IND = {
+    module:      'HTML Manipulation',
+    severity:    'medium',
+    category:    'Image-Heavy Email',
+    description: 'This email contains 2 images and only ~0 readable words (including image alt text). Phishing emails often embed text in images to bypass text-based content filters.',
+    senderDomain: 'image-sender.com'
+  };
+  var TRUSTED_IND = {
+    module:      'HTML Manipulation',
+    severity:    'allowlisted',
+    category:    'Image-Heavy Email (trusted)',
+    description: 'This email contains 2 images and only ~0 readable words (including image alt text). Phishing emails often embed text in images to bypass text-based content filters.',
+    senderDomain: 'image-sender.com'
+  };
+
+  test('MEDIUM Image-Heavy Email indicator shows trust switch in off state', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'MEDIUM', summary: '1 issue.', indicators: [IMAGE_HEAVY_IND] });
+
+    var indSection  = findSection(card, 'Threat Indicators');
+    var decorated   = widgetsOfType(indSection, 'DecoratedText');
+    var trustWidget = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust image-heavy emails from') !== -1;
+    });
+
+    expect(trustWidget).toBeDefined();
+    expect(trustWidget._text).toContain('image-sender.com');
+    expect(trustWidget._switchControl).toBeDefined();
+    expect(trustWidget._switchControl._selected).toBe(false);
+    expect(trustWidget._switchControl._onChangeAction._functionName).toBe('onImageHeavyTrustSwitchChanged');
+    expect(trustWidget._switchControl._onChangeAction._parameters.senderDomain).toBe('image-sender.com');
+  });
+
+  test('ALLOWLISTED Image-Heavy Email (trusted) indicator shows trust switch in on state', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: 'All allowlisted.', indicators: [TRUSTED_IND] });
+
+    var indSection  = findSection(card, 'Threat Indicators');
+    var decorated   = widgetsOfType(indSection, 'DecoratedText');
+    var trustWidget = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust image-heavy emails from') !== -1;
+    });
+
+    expect(trustWidget).toBeDefined();
+    expect(trustWidget._switchControl._selected).toBe(true);
+    expect(trustWidget._switchControl._onChangeAction._parameters.senderDomain).toBe('image-sender.com');
+  });
+
+  test('Image-Heavy Email indicator without senderDomain shows no trust switch', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'MEDIUM', summary: '1 issue.',
+      indicators: [{
+        module:      'HTML Manipulation',
+        severity:    'medium',
+        category:    'Image-Heavy Email',
+        description: 'This email contains 2 images and only ~0 readable words.'
+        // senderDomain intentionally omitted
+      }]
+    });
+
+    var indSection  = findSection(card, 'Threat Indicators');
+    var decorated   = widgetsOfType(indSection, 'DecoratedText');
+    var trustWidget = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust image-heavy emails from') !== -1;
+    });
+
+    expect(trustWidget).toBeUndefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// onImageHeavyTrustSwitchChanged
+// ---------------------------------------------------------------------------
+
+describe('onImageHeavyTrustSwitchChanged()', function () {
+  function makeHighResult() {
+    return {
+      riskRating: 'MEDIUM', summary: '1 threat found.', wasTruncated: false,
+      indicators: [{
+        module:      'HTML Manipulation',
+        severity:    'medium',
+        category:    'Image-Heavy Email',
+        description: 'This email contains 2 images and only ~0 readable words.',
+        senderDomain: 'image-sender.com'
+      }]
+    };
+  }
+
+  function makeTrustedResult() {
+    return {
+      riskRating: 'LOW', summary: 'All allowlisted.', wasTruncated: false,
+      indicators: [{
+        module:      'HTML Manipulation',
+        severity:    'allowlisted',
+        category:    'Image-Heavy Email (trusted)',
+        description: 'This email contains 2 images and only ~0 readable words.',
+        senderDomain: 'image-sender.com'
+      }]
+    };
+  }
+
+  function makeCtx() {
+    return createMainContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (tz === 'UTC' && pattern === "yyyy-MM-dd'T'HH:mm:ss") return '2026-03-22T10:00:00';
+          return '2026-03-22T10:00:00-0000';
+        }
+      }
+    });
+  }
+
+  function callTrustOn(ctx, domain) {
+    var formInput = {};
+    formInput['trust_image_heavy_' + domain] = 'true';
+    return ctx.onImageHeavyTrustSwitchChanged({
+      commonEventObject: { parameters: { senderDomain: domain } },
+      formInput: formInput
+    });
+  }
+
+  function callTrustOff(ctx, domain) {
+    return ctx.onImageHeavyTrustSwitchChanged({
+      commonEventObject: { parameters: { senderDomain: domain } },
+      formInput: {}
+    });
+  }
+
+  // ── Toggling ON (trust) ─────────────────────────────────────────────────
+
+  test('toggle ON stores trustedImageHeavy.<domain> with a UTC timestamp ending in Z', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, 'image-sender.com');
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedImageHeavy.image-sender.com');
+    expect(stored).toBe('2026-03-22T10:00:00Z');
+  });
+
+  test('toggle ON stored timestamp matches YYYY-MM-DDTHH:mm:ssZ format', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, 'image-sender.com');
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedImageHeavy.image-sender.com');
+    expect(stored).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  });
+
+  test('toggle ON updates stored result to allowlisted/trusted category', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, 'image-sender.com');
+
+    var updated = JSON.parse(ctx.PropertiesService.getUserProperties().getProperty('fe_last_result'));
+    var trusted = updated.indicators.filter(function (i) { return i.category === 'Image-Heavy Email (trusted)'; });
+    var untrusted = updated.indicators.filter(function (i) { return i.category === 'Image-Heavy Email'; });
+
+    expect(trusted).toHaveLength(1);
+    expect(trusted[0].severity).toBe('allowlisted');
+    expect(untrusted).toHaveLength(0);
+  });
+
+  test('toggle ON returns an ActionResponse with updateCard navigation', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    var response = callTrustOn(ctx, 'image-sender.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+    expect(response._navigation._card._header._title).toBe('Forensic Email');
+  });
+
+  test('toggle ON does not store any property when senderDomain is empty', function () {
+    var ctx = makeCtx();
+    ctx.onImageHeavyTrustSwitchChanged({
+      commonEventObject: { parameters: { senderDomain: '' } },
+      formInput: { 'trust_image_heavy_': 'true' }
+    });
+
+    var props     = ctx.PropertiesService.getUserProperties().getProperties();
+    var trustKeys = Object.keys(props).filter(function (k) { return k.indexOf('trustedImageHeavy.') === 0; });
+    expect(trustKeys).toHaveLength(0);
+  });
+
+  // ── Toggling OFF (revoke) ───────────────────────────────────────────────
+
+  test('toggle OFF removes the trustedImageHeavy property for the domain', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedImageHeavy.image-sender.com', '2026-03-22T10:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, 'image-sender.com');
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedImageHeavy.image-sender.com');
+    expect(stored).toBeNull();
+  });
+
+  test('toggle OFF updates stored result to medium/untrusted category', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedImageHeavy.image-sender.com', '2026-03-22T10:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, 'image-sender.com');
+
+    var updated   = JSON.parse(ctx.PropertiesService.getUserProperties().getProperty('fe_last_result'));
+    var untrusted = updated.indicators.filter(function (i) { return i.category === 'Image-Heavy Email'; });
+    var trusted   = updated.indicators.filter(function (i) { return i.category === 'Image-Heavy Email (trusted)'; });
+
+    expect(untrusted).toHaveLength(1);
+    expect(untrusted[0].severity).toBe('medium');
+    expect(trusted).toHaveLength(0);
+  });
+
+  test('toggle OFF recalculated riskRating reflects the restored MEDIUM indicator', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedImageHeavy.image-sender.com', '2026-03-22T10:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, 'image-sender.com');
+
+    var updated = JSON.parse(ctx.PropertiesService.getUserProperties().getProperty('fe_last_result'));
+    expect(updated.riskRating).toBe('MEDIUM');
+  });
+
+  test('toggle OFF returns an ActionResponse with updateCard navigation', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedImageHeavy.image-sender.com', '2026-03-22T10:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    var response = callTrustOff(ctx, 'image-sender.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+    expect(response._navigation._card._header._title).toBe('Forensic Email');
+  });
+
+  test('returns an updateCard response when no stored result exists', function () {
+    var ctx      = createMainContext();
+    var response = callTrustOff(ctx, 'image-sender.com');
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+  });
+});
+
+// ---------------------------------------------------------------------------
 // buildSettingsCard
 // ---------------------------------------------------------------------------
 

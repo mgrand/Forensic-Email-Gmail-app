@@ -1,0 +1,10 @@
+From: newsletter@image-sender.com
+To: user@example.com
+Subject: Our Latest Collection
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<img src="https://image-sender.com/img1.jpg" width="600" height="300" alt="">
+<img src="https://image-sender.com/img2.jpg" width="600" height="300" alt="">
+</body></html>
