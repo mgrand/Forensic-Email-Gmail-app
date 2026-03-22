@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/cc-recipient-no-mismatch.eml",
+  "_description": "Delivered-To matches a Cc address — verifies no Recipient Address Mismatch fires when the user is an explicit Cc recipient",
+  "modules": {
+    "routing": {
+      "noIndicators": true
+    }
+  }
+}

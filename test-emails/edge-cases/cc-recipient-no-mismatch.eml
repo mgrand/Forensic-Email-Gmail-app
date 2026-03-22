@@ -1,0 +1,24 @@
+Delivered-To: mgrand@markgrand.com
+From: Alice Sender <alice@example-corp.com>
+To: Bob Smith <bob@example-corp.com>
+Cc: Mark Grand <mgrand@markgrand.com>
+Subject: Q2 planning notes
+Date: Fri, 20 Mar 2026 09:00:00 -0500
+Message-ID: <cc-recipient-test@example-corp.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Hi Bob,
+
+Here are the notes from yesterday's Q2 planning session.
+I've CC'd Mark for visibility.
+
+Key decisions:
+- Feature freeze on April 15
+- Release candidate due April 22
+- Final release April 29
+
+Let me know if you have any questions.
+
+Best,
+Alice

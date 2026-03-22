@@ -1,6 +1,6 @@
 {
   "email": "phishing/You sent a payment.eml",
-  "_description": "PayPal phishing — recipient mismatch, relay through Yahoo, obfuscated phone number",
+  "_description": "PayPal phishing — Delivered-To not in To or Cc (recipient mismatch), relay through Yahoo, obfuscated phone number",
   "modules": {
     "routing": {
       "indicators": [
