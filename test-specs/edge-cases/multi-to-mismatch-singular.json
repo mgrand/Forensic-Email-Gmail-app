@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/multi-to-mismatch-singular.eml",
+  "_description": "Two To addresses, deliveredTo matches neither — description should use singular 'and 1 other email address'",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "/alice@corp\\.com and 1 other email address[^s]/"
+        }
+      ]
+    }
+  }
+}

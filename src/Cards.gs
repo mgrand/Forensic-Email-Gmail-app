@@ -254,6 +254,26 @@ function buildResultCard(result) {
             .setWrapText(true)
         );
       }
+
+      if (ind.module === 'Email Routing' &&
+          ind.category === 'Recipient Address Mismatch' &&
+          (ind.toAddresses || []).length + (ind.ccAddresses || []).length > 1) {
+        indicatorsSection.addWidget(
+          CardService.newButtonSet()
+            .addButton(
+              CardService.newTextButton()
+                .setText('View all addressees')
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('showAllAddressees')
+                    .setParameters({
+                      toAddresses: JSON.stringify(ind.toAddresses || []),
+                      ccAddresses: JSON.stringify(ind.ccAddresses || [])
+                    })
+                )
+            )
+        );
+      }
     });
   }
 
@@ -674,6 +694,57 @@ function showFlaggedLinks(e) {
   }
 
   cardBuilder.addSection(section);
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// showAllAddressees — detail card pushed by the "View all addressees" button
+// ---------------------------------------------------------------------------
+
+/**
+ * Button action handler. Receives the To and Cc address lists serialized as
+ * JSON strings and pushes a card listing every stated recipient organized by
+ * header, so the user can see the full audience of the email.
+ *
+ * @param {Object} e - Add-on event object; e.commonEventObject.parameters must
+ *   contain toAddresses and ccAddresses as JSON-stringified arrays.
+ */
+function showAllAddressees(e) {
+  var params      = (e.commonEventObject || {}).parameters || {};
+  var toAddresses = JSON.parse(params.toAddresses || '[]');
+  var ccAddresses = JSON.parse(params.ccAddresses || '[]');
+
+  var cardBuilder = CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle('Email Addressees')
+        .setSubtitle('Stated recipients of this email')
+    );
+
+  if (toAddresses.length > 0) {
+    var toSection = CardService.newCardSection().setHeader('To');
+    toAddresses.forEach(function(addr) {
+      toSection.addWidget(
+        CardService.newDecoratedText().setText(addr).setWrapText(true)
+      );
+    });
+    cardBuilder.addSection(toSection);
+  }
+
+  if (ccAddresses.length > 0) {
+    var ccSection = CardService.newCardSection().setHeader('Cc');
+    ccAddresses.forEach(function(addr) {
+      ccSection.addWidget(
+        CardService.newDecoratedText().setText(addr).setWrapText(true)
+      );
+    });
+    cardBuilder.addSection(ccSection);
+  }
 
   return CardService.newActionResponseBuilder()
     .setNavigation(

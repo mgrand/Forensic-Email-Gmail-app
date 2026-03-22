@@ -1,0 +1,9 @@
+{
+  "email": "edge-cases/multi-to-no-mismatch.eml",
+  "_description": "Delivered-To matches a non-first address in a multi-recipient To header — no Recipient Address Mismatch should fire",
+  "modules": {
+    "routing": {
+      "noIndicators": true
+    }
+  }
+}

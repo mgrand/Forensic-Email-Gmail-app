@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/multi-to-mismatch-plural.eml",
+  "_description": "Three To addresses, deliveredTo matches none — description should use plural 'and 2 other email addresses'",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch",
+          "description": "/alice@corp\\.com and 2 other email addresses/"
+        }
+      ]
+    }
+  }
+}

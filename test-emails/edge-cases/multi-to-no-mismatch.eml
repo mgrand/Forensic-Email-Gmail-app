@@ -1,0 +1,8 @@
+Delivered-To: second@corp.com
+From: Sender <sender@example.com>
+To: first@example.com, second@corp.com
+Subject: Multi-To no mismatch
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Test email body.

@@ -72,17 +72,18 @@ function checkEmailRouting(headers, from) {
   var deliveredTo  = (headers.deliveredTo || '').trim().toLowerCase();
   var toHeader     = (headers.to || '').trim().toLowerCase();
   if (deliveredTo && toHeader) {
-    var toEmail = (toHeader.match(/<([^>]+)>/) || [null, toHeader])[1].trim();
-    // Extract all addresses from the Cc header so we don't flag a mismatch
-    // when the Delivered-To address is legitimately listed there.
-    var ccHeader = (headers.cc || '').toLowerCase();
-    var ccAddresses = [];
-    var ccRe = /<([^>]+)>/g, ccM;
-    while ((ccM = ccRe.exec(ccHeader)) !== null) ccAddresses.push(ccM[1].trim());
-    if (!ccAddresses.length && ccHeader) ccAddresses.push(ccHeader.trim());
-    var deliveredToInCc = ccAddresses.indexOf(deliveredTo) !== -1;
-    if (toEmail && toEmail !== deliveredTo && !deliveredToInCc) {
-      var toDomain = toEmail.split('@')[1] || '';
+    // Extract all addresses from the To and Cc headers and combine into a
+    // deduplicated list. The mismatch is only flagged when the Delivered-To
+    // address does not appear in either header.
+    var toAddresses = _extractAddresses(toHeader);
+    var ccHeader    = (headers.cc || '').toLowerCase();
+    var ccAddresses = _extractAddresses(ccHeader);
+    var allAddressees = toAddresses.concat(
+      ccAddresses.filter(function(a) { return toAddresses.indexOf(a) === -1; })
+    );
+    if (toAddresses.length && allAddressees.indexOf(deliveredTo) === -1) {
+      var primaryTo = toAddresses[0];
+      var toDomain = primaryTo.split('@')[1] || '';
       var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
       // deliveredToAll is ordered newest-first (topmost header = final delivery).
       // Slice off the final recipient to get the intermediate forwarders, then
@@ -94,18 +95,25 @@ function checkEmailRouting(headers, from) {
         var m = v.match(/<([^>]+)>/);
         return (m ? m[1] : v).trim().toLowerCase();
       });
+      // When multiple recipients appear across To and Cc, describe the stated
+      // audience as "primaryTo and N other email addresses" so the user knows
+      // the full list can be viewed via the button below.
+      var othersCount = allAddressees.length - 1;
+      var toDesc = othersCount > 0
+        ? primaryTo + ' and ' + othersCount + ' other email address' + (othersCount === 1 ? '' : 'es')
+        : primaryTo;
       var recipientDesc;
       if (intermediates.length >= 2) {
-        recipientDesc = 'This email was addressed to ' + toEmail +
+        recipientDesc = 'This email was addressed to ' + toDesc +
                         ', forwarded through the following third parties:\n\u2022 ' +
                         intermediates.join('\n\u2022 ') +
                         '\nand ultimately delivered to ' + deliveredTo + '.';
       } else if (intermediates.length === 1) {
-        recipientDesc = 'This email was addressed to ' + toEmail +
+        recipientDesc = 'This email was addressed to ' + toDesc +
                         ', forwarded through ' + intermediates[0] +
                         ' and ultimately delivered to ' + deliveredTo + '.';
       } else {
-        recipientDesc = 'This email was addressed to ' + toEmail +
+        recipientDesc = 'This email was addressed to ' + toDesc +
                         ' but was delivered to ' + deliveredTo + '.';
       }
       if (recipientSeverity !== 'low') {
@@ -115,7 +123,9 @@ function checkEmailRouting(headers, from) {
       indicators.push({
         module: 'Email Routing', severity: recipientSeverity,
         category: 'Recipient Address Mismatch',
-        description: recipientDesc
+        description: recipientDesc,
+        toAddresses: toAddresses,
+        ccAddresses: ccAddresses
       });
     }
   }

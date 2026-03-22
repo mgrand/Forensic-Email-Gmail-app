@@ -112,6 +112,24 @@ function _extractDomain(emailOrFrom) {
   return emailOrFrom.substring(atIdx + 1).split(/[>?\s]/)[0].toLowerCase().trim();
 }
 
+// Extracts all plain email addresses from a header value that may contain one
+// or more "Display Name <addr>" or bare "addr" entries separated by commas.
+// Returns an array of lowercased addresses.
+function _extractAddresses(headerValue) {
+  if (!headerValue) return [];
+  var addresses = [];
+  var re = /<([^>]+)>/g, m;
+  while ((m = re.exec(headerValue)) !== null) addresses.push(m[1].trim().toLowerCase());
+  if (!addresses.length) {
+    // No angle-bracketed addresses — split on commas for bare address lists.
+    headerValue.split(',').forEach(function(token) {
+      var t = token.trim().toLowerCase();
+      if (t) addresses.push(t);
+    });
+  }
+  return addresses;
+}
+
 function _findBrand(text) {
   for (var i = 0; i < KNOWN_BRANDS.length; i++) {
     if (text.indexOf(KNOWN_BRANDS[i]) !== -1) return KNOWN_BRANDS[i];

@@ -1,0 +1,8 @@
+Delivered-To: delivered@corp.com
+From: Sender <sender@example.com>
+To: alice@corp.com, bob@corp.com, carol@corp.com
+Subject: Multi-To mismatch plural
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Test email body.
