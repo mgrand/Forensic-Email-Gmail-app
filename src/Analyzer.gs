@@ -49,9 +49,23 @@ function _aggregateRisk(indicators) {
     var s = (ind.severity || 'low').toLowerCase();
     if (counts.hasOwnProperty(s)) counts[s]++;
   });
+
+  // SPF Warning, DKIM Missing, and DMARC Not Configured are weak standalone
+  // signals that commonly appear together on legitimate but minimally configured
+  // domains. Treat the entire group as a single medium indicator toward the HIGH
+  // threshold, regardless of how many of the three are present.
+  var WEAK_AUTH = ['SPF Warning', 'DKIM Missing', 'DMARC Not Configured'];
+  var weakAuthCount = indicators.filter(function(ind) {
+    return (ind.severity || 'low').toLowerCase() === 'medium' &&
+           WEAK_AUTH.indexOf(ind.category) !== -1;
+  }).length;
+  var effectiveMedium = weakAuthCount > 0
+    ? (counts.medium - weakAuthCount) + 1
+    : counts.medium;
+
   if (counts.critical > 0 || counts.high >= 3) return 'CRITICAL';
-  if (counts.high > 0 || counts.medium >= 3)   return 'HIGH';
-  if (counts.medium > 0 || counts.low >= 3)  return 'MEDIUM';
+  if (counts.high > 0 || effectiveMedium >= 3)  return 'HIGH';
+  if (counts.medium > 0 || counts.low >= 3)     return 'MEDIUM';
   return 'LOW';
 }
 
