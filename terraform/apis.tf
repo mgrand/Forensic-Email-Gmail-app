@@ -14,10 +14,6 @@ locals {
     # gmail.addons.execute OAuth scopes declared in appsscript.json.
     "gmail.googleapis.com",
 
-    # Calendar read access — backs the calendar.readonly OAuth scope
-    # declared in appsscript.json.
-    "calendar.googleapis.com",
-
     # Google Drive — Apps Script runtime requires Drive access for project
     # file storage even when the add-on itself does not use Drive directly.
     "drive.googleapis.com",

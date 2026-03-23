@@ -32,13 +32,18 @@ output "next_steps" {
     2. Push the add-on source to Apps Script:
          cd .. && clasp push
 
-    3. Create a test deployment in the Apps Script editor:
+    3. Add test users manually (cannot be automated — the IAP OAuth Admin
+       API that supported this was shut down March 19, 2026):
+         GCP Console → APIs & Services → OAuth consent screen → Test users
+         → Add the email addresses from var.test_user_emails
+
+    4. Create a test deployment in the Apps Script editor:
          Deploy → Test deployments → Install
 
-       Each test user listed in var.test_user_emails must repeat step 3
-       in their own Gmail account to install the sidebar add-on.
+       Each test user must repeat step 4 in their own Gmail account to
+       install the sidebar add-on.
 
-    4. Verify in Gmail:
+    5. Verify in Gmail:
          Open Gmail → right-hand sidebar → Forensic Email icon should appear.
          Open any email to trigger onGmailMessage and see the result card.
 
