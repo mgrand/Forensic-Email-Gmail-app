@@ -261,7 +261,14 @@ var URGENCY_CHECKS = [
     strength: 'strong',
     context: 'meant to frighten you into acting quickly',
     patterns: [
-      /legal\s+action/i, /law\s+enforcement/i, /arrest\s+warrant/i,
+      /legal\s+action/i,
+      // Bare "law enforcement" is too common in news and security-awareness text
+      // to flag unconditionally.  Require second-person proximity: the phrase must
+      // appear within 80 characters of "you" or "your", which is how phishing
+      // threats are phrased ("report you to law enforcement", "law enforcement
+      // will be contacting you") but not how journalism uses the term.
+      /(?:you|your)\b.{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b.{0,80}\b(?:you|your)\b/i,
+      /arrest\s+warrant/i,
       // "will be permanently deleted" and "has/have been permanently deleted" are
       // the threat forms used in phishing.  The generic "are permanently deleted"
       // (describing a system process with a recovery path) is intentionally excluded

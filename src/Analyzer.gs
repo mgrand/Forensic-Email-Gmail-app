@@ -228,17 +228,22 @@ function _isNegatedInContext(body, matchIndex, windowSize) {
 
 // Returns true if an informational or passive-notification framing phrase
 // (URGENCY_INFORMATIONAL_RE) appears within windowSize characters on either
-// side of the match at [matchIndex, matchIndex + matchLength) in body.  Such
-// framing indicates the sender is reporting an event to the user rather than
-// coercing them, so the surrounding urgency signal should be suppressed
+// side of, or anywhere inside, the match at [matchIndex, matchIndex + matchLength)
+// in body.  Such framing indicates the sender is reporting an event to the user
+// rather than coercing them, so the surrounding urgency signal should be suppressed
 // (e.g. "We have detected suspicious activity" is a notification, not a threat).
-// The window is checked both before and after the match because informational
-// framing can appear on either side of the trigger phrase.
+//
+// The match text itself is also tested because proximity-based patterns (e.g. the
+// law-enforcement threat detector) can span the entire advisory clause — in that
+// case the informational framing sits inside the match rather than before it.
 function _isInformationalContext(body, matchIndex, matchLength, windowSize) {
-  var before = body.substring(Math.max(0, matchIndex - windowSize), matchIndex);
-  var after  = body.substring(matchIndex + matchLength,
-                              Math.min(body.length, matchIndex + matchLength + windowSize));
-  return URGENCY_INFORMATIONAL_RE.test(before) || URGENCY_INFORMATIONAL_RE.test(after);
+  var before    = body.substring(Math.max(0, matchIndex - windowSize), matchIndex);
+  var matchText = body.substring(matchIndex, matchIndex + matchLength);
+  var after     = body.substring(matchIndex + matchLength,
+                                 Math.min(body.length, matchIndex + matchLength + windowSize));
+  return URGENCY_INFORMATIONAL_RE.test(before) ||
+         URGENCY_INFORMATIONAL_RE.test(matchText) ||
+         URGENCY_INFORMATIONAL_RE.test(after);
 }
 
 // Returns the true public suffix string for the given hostname labels array,
