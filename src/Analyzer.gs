@@ -63,9 +63,21 @@ function _aggregateRisk(indicators) {
     ? (counts.medium - weakAuthCount) + 1
     : counts.medium;
 
+  // 'Hidden Text' and 'Possible Hidden Text' are two descriptions of the same
+  // underlying signal (concealed content). Treat the whole group as a single low
+  // indicator so that having both does not double-count toward the low >= 3 threshold.
+  var HIDDEN_TEXT_CATS = ['Hidden Text', 'Possible Hidden Text'];
+  var hiddenTextCount = indicators.filter(function(ind) {
+    return (ind.severity || 'low').toLowerCase() === 'low' &&
+           HIDDEN_TEXT_CATS.indexOf(ind.category) !== -1;
+  }).length;
+  var effectiveLow = hiddenTextCount > 1
+    ? (counts.low - hiddenTextCount) + 1
+    : counts.low;
+
   if (counts.critical > 0 || counts.high >= 3) return 'CRITICAL';
   if (counts.high > 0 || effectiveMedium >= 3)  return 'HIGH';
-  if (counts.medium > 0 || counts.low >= 3)     return 'MEDIUM';
+  if (counts.medium > 0 || effectiveLow >= 3)   return 'MEDIUM';
   return 'LOW';
 }
 

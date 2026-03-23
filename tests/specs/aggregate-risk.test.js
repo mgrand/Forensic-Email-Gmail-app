@@ -16,6 +16,7 @@
  *   - Single weak-auth alone (table case 5)
  *   - Weak-auth mixed with high / critical indicators
  *   - Allowlisted weak-auth indicators (excluded from roll-up)
+ *   - Hidden Text + Possible Hidden Text grouping (counted as 1 low toward threshold)
  */
 
 const { createAnalyzerContext } = require('../setup/context');
@@ -262,6 +263,64 @@ describe('_aggregateRisk()', function () {
         ind('medium', DMARC),
         ind('critical', 'Complete Authentication Failure'),
       ])).toBe('CRITICAL');
+    });
+
+  });
+
+  // ── Hidden Text / Possible Hidden Text grouping ───────────────────────────
+  //
+  // Both categories describe the same underlying signal (concealed content).
+  // When both are present they count as 1 low indicator, not 2, so they cannot
+  // tip a 1-low email to MEDIUM on their own.
+
+  describe('hidden-text grouping (Hidden Text + Possible Hidden Text = 1 low)', function () {
+
+    test('Hidden Text alone → LOW', function () {
+      expect(ctx._aggregateRisk([ind('low', 'Hidden Text')])).toBe('LOW');
+    });
+
+    test('Possible Hidden Text alone → LOW', function () {
+      expect(ctx._aggregateRisk([ind('low', 'Possible Hidden Text')])).toBe('LOW');
+    });
+
+    test('Hidden Text + Possible Hidden Text → LOW (group counts as 1, not 2)', function () {
+      expect(ctx._aggregateRisk([
+        ind('low', 'Hidden Text'),
+        ind('low', 'Possible Hidden Text'),
+      ])).toBe('LOW');
+    });
+
+    test('Hidden Text + Possible Hidden Text + 1 other low → LOW (effectiveLow = 2)', function () {
+      expect(ctx._aggregateRisk([
+        ind('low', 'Hidden Text'),
+        ind('low', 'Possible Hidden Text'),
+        ind('low', 'Tracking Pixels'),
+      ])).toBe('LOW');
+    });
+
+    test('Hidden Text + Possible Hidden Text + 2 other lows → MEDIUM (effectiveLow = 3)', function () {
+      expect(ctx._aggregateRisk([
+        ind('low', 'Hidden Text'),
+        ind('low', 'Possible Hidden Text'),
+        ind('low', 'Tracking Pixels'),
+        ind('low', 'Archive File'),
+      ])).toBe('MEDIUM');
+    });
+
+    test('Hidden Text alone + 2 other lows → MEDIUM (single instance counts normally)', function () {
+      expect(ctx._aggregateRisk([
+        ind('low', 'Hidden Text'),
+        ind('low', 'Tracking Pixels'),
+        ind('low', 'Archive File'),
+      ])).toBe('MEDIUM');
+    });
+
+    test('Possible Hidden Text alone + 2 other lows → MEDIUM (single instance counts normally)', function () {
+      expect(ctx._aggregateRisk([
+        ind('low', 'Possible Hidden Text'),
+        ind('low', 'Tracking Pixels'),
+        ind('low', 'Archive File'),
+      ])).toBe('MEDIUM');
     });
 
   });
