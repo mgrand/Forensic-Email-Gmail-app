@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/AlphaSights Project_ Automated Software Implementation.eml",
+  "_description": "Sales solicitation with personal callback request — 'give me a call at' must not trigger Fake Customer Support Hotline",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         {},
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html":          {}
+  }
+}

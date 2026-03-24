@@ -1,0 +1,403 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a9d:7e86:0:b0:7d7:e8a4:d8a8 with SMTP id m6csp185668otp;
+        Tue, 24 Mar 2026 13:51:20 -0700 (PDT)
+X-Received: by 2002:a17:903:1b23:b0:2b0:5903:140a with SMTP id d9443c01a7336-2b0b09a890fmr10569115ad.10.1774385480497;
+        Tue, 24 Mar 2026 13:51:20 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774385480; cv=none;
+        d=google.com; s=arc-20240605;
+        b=bSNglpxa8p7wfL5xNMQY3Vdje9jaKy8iLAQA5tGbz9JKUBl2OfevdmhCaV68i7ZJSW
+         Gv3iCmg8Jv7+8QtSYHpzcs4aYsweehCKkbyFQ0nC2tyyywLwvmTfeaAMXSPgiri1cy30
+         IdUVfZF8npmEW0hHJ5Ahygzyr6U7FVgDonrYz9liMcazM/p72aZl3pMa5BpO3uEqw4kH
+         VSBD9wWR2XWTD5oT2iT/TsyYLuwIokgA2r0YTT09vxdNIm3zryHyHhCAZ0R7Qa/QNrwZ
+         hBOdwZ/qhsHAx6ZC2T2+diwjYyaDGyE3PJooJN3miaFo9/CddsARmjhu0G6bbsAKrRHS
+         vFdA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:subject:references
+         :in-reply-to:message-id:to:reply-to:from:date:dkim-signature;
+        bh=1GmYrqDI5MhLSY52woGg5D03/5hAkEwXFr3RqWBJYUI=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=IvEA4B+2GSe+WEIgqL2SHKbmVtmpU6p8u+v/Xek7syLsNYnNJmHob0pToUurPtAtCj
+         d9x90axDZr72PD4av8aVRauUUufK3cIgzdCv622TjDiHvrAoMlRYBvUiiYprkXWvDAKD
+         pVET0wwk2BTeCLVORTpdZ1zLndT7h0/zpF1TaYQ1cSHTWnwWuWRbwuZ9YmfHVgoReUM/
+         LufmACEBVEl4rfRjg+sZmmTEg9XGpo3es8x+/BJb7TBcnlaiHSA1MRxBpr3eRimwTRZu
+         rb64Jc9LWQ2x7sIkMV7XWUfTBuzDK2c9lLB9svAPBEXyP7mu08BXlO8zT5XxmZ2BmnCJ
+         QIuA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@alphasights.com header.s=google2048 header.b="e205d/rl";
+       spf=pass (google.com: domain of abigail.repetto@alphasights.com designates 209.85.220.97 as permitted sender) smtp.mailfrom=abigail.repetto@alphasights.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=alphasights.com;
+       dara=neutral header.i=@markgrand.com
+Return-Path: <abigail.repetto@alphasights.com>
+Received: from mail-sor-f97.google.com (mail-sor-f97.google.com. [209.85.220.97])
+        by mx.google.com with SMTPS id d9443c01a7336-2b08352c404sor81269865ad.6.2026.03.24.13.51.20
+        for <mgrand@markgrand.com>
+        (Google Transport Security);
+        Tue, 24 Mar 2026 13:51:20 -0700 (PDT)
+Received-SPF: pass (google.com: domain of abigail.repetto@alphasights.com designates 209.85.220.97 as permitted sender) client-ip=209.85.220.97;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@alphasights.com header.s=google2048 header.b="e205d/rl";
+       spf=pass (google.com: domain of abigail.repetto@alphasights.com designates 209.85.220.97 as permitted sender) smtp.mailfrom=abigail.repetto@alphasights.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=alphasights.com;
+       dara=neutral header.i=@markgrand.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=alphasights.com; s=google2048; t=1774385480; x=1774990280; darn=markgrand.com;
+        h=content-transfer-encoding:mime-version:subject:references
+         :in-reply-to:message-id:to:reply-to:from:date:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=1GmYrqDI5MhLSY52woGg5D03/5hAkEwXFr3RqWBJYUI=;
+        b=e205d/rlO/wZuz7cQEyY05gaVB/z08LohcknJdLSsAbfjmxTYSIFNJrNRPF79xF1Yn
+         Fc5DqjyqWT7AQgznDNy0CmCkFgLor49d6ZLnMG7aEKC+x93OB12SGkDAqgtt1G4sG4YJ
+         0VqlwiHn5c/radzevrgz3RwGQRMRSBgBP7n4JGADCVTZTQUH2LILPi+dq5lkIHZ2AOBJ
+         v7MoUjxVwREkzGPmrKcMxdL+AVPXxzacqUG5oxHTQ+qVw7JYqMuvSXfcC3qugdLySM0V
+         3v9aUEqrQnmxwvczwR+vRIZbkrM1mR/VLZi0ZLJoCDhj3FLs9fw2fnMHSOqo328OOonQ
+         WICg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1774385480; x=1774990280;
+        h=content-transfer-encoding:mime-version:subject:references
+         :in-reply-to:message-id:to:reply-to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=1GmYrqDI5MhLSY52woGg5D03/5hAkEwXFr3RqWBJYUI=;
+        b=nnhCcKJoXshRabxk+pOfguuTMSgNW/Zzm17+wXRP9jXReWhdnQI80+yWybAocT/CYA
+         oJiLIApvLirkpzprvc5DxAzzx3XpRd+3iiuTbfuCnJ6R4pxux4qjh3sAA5ea0nkvAqFu
+         yOq6lS9udKJ/1NIRqQca5CP0zhrmhYwQk2ZQbe5DMPFLoZ+06E6N1NQyp5tOV0nrrEoD
+         t0Z8c1gSu/1o541VasgmsQJzlBUlO74RJPgfwj3f5qws2UZUXRFqVABwI0UzH0ySOshh
+         uEBW5ptdVfbBEDGzhff8dTHn8+spmQxDVJr75x3RBrGQGumhGBJ6ntW3Vn5ZE9JX4J26
+         RnTg==
+X-Gm-Message-State: AOJu0YzAMUN06D2s8HhuqbfZWYk9llVWVYMRgytTaxHLG2EsikiwmkfB
+	jgMI/I4k74F0mmpbRkc7hEAo8rF2RTbC9axtMy5GJn5oWU+S6Gz7JbLLgTKi/VTGtuAggaUN2fm
+	BpYuC+sY0ECDztejrr5mwocFzJ/7CDd5ZZafWUcIFTLXz9E+YiRabwk1+FPEFMqGglrESFHFHlK
+	ebluPeCE6Wc/1dp9ZvukWDJfo46dgznaitntPZfNBn9gcIrU4ZxqAhqFmmRmK1Lqn8eMhKXodPk
+	ojEmw+RPYqljxQepZF7lhNLi/zaALNIEVugnNTQskEqNgqrbS9zeqAb5FgDuaRAROvdsHwXjqha
+	V/Yi8b4x/47kThDiBw==
+X-Gm-Gg: ATEYQzwJjPTcCWXeoZOzSzTQij/d4+KQV5DJB/lDzNVQ5zcbgLQCfKkoGPgs0SzHb9o
+	7m95gYs1DwbiZmBD25JN1fIQMCNrHEMbF95sW6fdbpKHTYc/7OprO94L6qm6Sd5GTBsKZcuGTSx
+	0OPAMk4w3NrOeL9uMmt4ddnvlSoo6PDNomCizGHeDOB4vDW3Lc4JCY3qd8TZbDWzICbhZKG/dC7
+	/zoqi+cwSjsPbUr9Vy+tNpOb5GmCEePW7c9TD5FwPM5JeKyAH2bV14Wz2v/hQXWqQQzQCXSy4mr
+	lQbtygSPQz9b/53gBXGYN0JO/2CQxBOBPd1bwjeXqoYc1cxEGsbfVWpqpB1fQYQhE9liyMT8G+y
+	5u8l4FDJFv/Q1HHRsCkcLFBf55Mh8KBbPNBqOYZ2fqQX0cgA3unJe1Io5GULR2hA9mpX3uuaeui
+	U7qybuZEv2150fNen1AHE=
+X-Received: by 2002:a17:903:2b0e:b0:2b0:ac1e:973a with SMTP id d9443c01a7336-2b0b0ae8025mr9527545ad.39.1774385478699;
+        Tue, 24 Mar 2026 13:51:18 -0700 (PDT)
+Return-Path: <abigail.repetto@alphasights.com>
+Received: from alphasights.com (ec2-44-194-91-137.compute-1.amazonaws.com. [44.194.91.137])
+        by smtp-relay.gmail.com with ESMTPS id d9443c01a7336-2b0ae48a2dcsm1811615ad.54.2026.03.24.13.51.18
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 24 Mar 2026 13:51:18 -0700 (PDT)
+X-Relaying-Domain: alphasights.com
+Received: from alphasights.com (ip-192-168-40-68.ec2.internal [192.168.40.68])
+	by alphasights.com (Postfix) with ESMTP id A7313EDDA6CBD7D0A0F37
+	for <mgrand@markgrand.com>; Tue, 24 Mar 2026 20:51:17 +0000 (UTC)
+Date: Tue, 24 Mar 2026 20:51:17 +0000
+From: Abigail Repetto <abigail.repetto@alphasights.com>
+Reply-To: Abigail Repetto <abigail.repetto@alphasights.com>
+To: mgrand@markgrand.com
+Message-ID: <92fa840a-00d4-4f92-b2f5-d27781363d9f@alphasights.com>
+In-Reply-To: <dd3a1f38-fb10-4ab2-a86e-aa83d36061be@alphasights.com>
+References: <dd3a1f38-fb10-4ab2-a86e-aa83d36061be@alphasights.com>
+Subject: AlphaSights Project: Automated Software Implementation
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--==_mimepart_69c2f94589b81_13481d4100932";
+ charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Project-Token: yMCzEW3wGIb9KHQ
+X-Outreach-Token: GI_uj6VJuuLyEQ
+X-Tracking-Token: 34e1cfe2-a065-4bcc-af59-15f7305f9bc9
+X-Original-To: mgrand@markgrand.com
+X-Multi-Destinations-Active: 0
+X-Alphasights-Ref: 5e629dda-e9ab-443c-b002-56b324bbc72c
+X-Alphasights-Type: personal
+X-SMTPAPI: {"category":["personal"]}
+
+
+----==_mimepart_69c2f94589b81_13481d4100932
+Content-Type: text/plain;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hi Mark,
+Following up here in case you missed my first message! Again, this would =
+be just a one-off 45-60 minute phone call with my client, regarding agent=
+ic operating systems for software implementation like Avoma, Auctor AI, O=
+live, or Adopt, which we would compensate you for. I would also like to a=
+dd that no prep work is needed for these consultations, and we can work a=
+round your schedule, as l=E2=80=99m sure you=E2=80=99re super busy. Pleas=
+e give me a call at (+1) 914-252-8372, or here is my calendar link to set=
+ up a time to chat for 5 minutes: https://calendar.app.google/rboy4nbngWV=
+QNG537 Thanks so much!
+Best,
+Abigail
+
+----==_mimepart_69c2f94589b81_13481d4100932
+Content-Type: text/html;
+ charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset=3D'UTF-8'>
+<meta content=3D'noindex' name=3D'robot'>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: Helvetica, Arial, "Lucida Grande", sans-serif;
+    font-size: 14px;
+    color: #494f54;
+    padding: 10px;
+  }
+  =
+
+  table {
+    font-size: 14px;
+  }
+  =
+
+  td {
+    padding: 10px;
+    vertical-align: top;
+  }
+  =
+
+  a, a:link, a:active, a:hover {
+    color: #0000ff;
+  }
+  =
+
+  strong, b, h1, h2, h3, h4, h5, th {
+    color: #000000;
+  }
+  =
+
+  h4 {
+    font-size: 16px;
+    margin: 30px 0 5px 0;
+  }
+  =
+
+  .primary_branding, .primary_branding strong {
+    color: #FE5000;
+  }
+  =
+
+  .primary_branding strong {
+    font-size: 12px;
+  }
+  =
+
+  .new_primary_branding, .new_primary_branding strong {
+    color: #FD3001;
+    font-size: 9pt;
+    line-height: 1.5
+  }
+  =
+
+  .new_secondary_branding, .new_secondary_branding strong {
+    color: #001D3A;
+    font-size: 7.5pt;
+  }
+  =
+
+  .new_secondary_branding job_title {
+    font-size: 8pt;
+  }
+  =
+
+  .bullet {
+    color: #FD3001;
+  }
+  =
+
+  .optional_signature, .optional_signature strong {
+    color: #93272C;
+  }
+  =
+
+  .optional_signature strong {
+    font-size: 12px;
+  }
+  =
+
+  .top_half_signature {
+    line-height: 1.4
+  }
+  =
+
+  .signature {
+    font-size: 10px
+  }
+  =
+
+  .signature img.as_logo {
+    padding-bottom: 8px;
+  }
+  =
+
+  .legal_disclaimer {
+    font-size: 12px;
+    color: #C4C4C4;
+  }
+  =
+
+  .legal_disclaimer_new {
+    font-size: 7.5pt;
+    color: #C4C4C4;
+  }
+  =
+
+  .company_name a {
+    color: #494f54;
+    text-decoration: underline;
+  }
+  =
+
+  .muted_text {
+    color: #898989;
+  }
+  =
+
+  .client_oversight_question_response {
+    font-style: italic;
+  }
+  =
+
+  .compliance_links {
+    margin: 25px 0;
+  }
+  =
+
+  .btn {
+    -webkit-border-radius: 4px;
+    -moz-border-radius: 4px;
+    border-radius: 4px;
+    font-size: 15px;
+    padding: 10px 20px;
+    text-decoration: none;
+  }
+  =
+
+  .approve {
+    background-color: #479905;
+  }
+  =
+
+  .decline {
+    background-color: #CF4047;
+  }
+  =
+
+  a.btn {
+    color: #FFFFFF;
+  }
+</style>
+</head>
+<body>
+<p>Hi Mark,</p>
+<p>Following up here in case you missed my first message! Again, this wou=
+ld be just a one-off 45-60 minute phone call with my client, regarding ag=
+entic operating systems for software implementation like Avoma, Auctor AI=
+, Olive, or Adopt, which we would compensate you for. I would also like t=
+o add that no prep work is needed for these consultations, and we can wor=
+k around your schedule, as l&#8217;m sure you&#8217;re super busy. Please=
+ give me a call at (+1) 914-252-8372, or here is my calendar link to set =
+up a time to chat for 5 minutes: https://calendar.app.google/rboy4nbngWVQ=
+NG537 Thanks so much!</p>
+<p>Best,<br />
+Abigail</p>
+<div class=3D'signature'>
+<div class=3D'signature'>
+<div class=3D'top_half_signature'>
+<span class=3D'new_primary_branding'>
+<strong>Abigail Repetto</strong>
+</span>
+<br>
+<span class=3D'new_secondary_branding job_title'>
+<strong>Associate</strong>
+</span>
+<br>
+<span class=3D'new_secondary_branding'>
+T: +1 914-252-8372
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+<a href=3D"https://www.linkedin.com/in/abigailrepetto/">LinkedIn</a>
+</span>
+<br>
+<span class=3D'new_secondary_branding'>
+<p style=3D"margin:0">100 Park Ave, 14th Floor, New York, NY 10017, Unite=
+d States</p>
+</span>
+</div>
+<img src=3D'https://emails-api.alphasights.com/api/v1/webhooks/signature-=
+pixel?token=3DeyJ0cmFja2luZ190b2tlbiI6IjM0ZTFjZmUyLWEwNjUtNGJjYy1hZjU5LTE=
+1ZjczMDVmOWJjOSIsImVtYWlsIjoibWdyYW5kQG1hcmtncmFuZC5jb20iLCJwcm9qZWN0X3Rv=
+a2VuIjoieU1DekVXM3dHSWI5S0hRIn0%3D'>
+<br>
+<br>
+<a href=3D"https://www.alphasights.com"><img height=3D"30" class=3D"as_lo=
+go" src=3D"https://email-assets.alphasights.com/logo_no_tag_line.jpg" /><=
+/a>
+<br>
+<span class=3D'new_secondary_branding'>
+San Francisco&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;New York&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;London&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Hamburg&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Dubai&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Hong Kong&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Shanghai&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Seoul&nbsp;
+<span class=3D'bullet'>
+=E2=80=A2
+</span>
+&nbsp;Tokyo
+</span>
+<br>
+<br>
+</div>
+
+<span class=3D'legal_disclaimer_new'>
+<strong><a style=3D"color: #C4C4C4;" href=3D"http://www.alphasights.com/p=
+rivacy-and-cookie-policy">View our Privacy Policy.</a></strong>
+This e-mail message is intended only for the recipient identified in the
+address of this message. It may contain information that is confidential,=
+
+privileged or subject to legal restrictions and penalties regarding
+its unauthorized disclosure and use. Any unauthorized review, copying,
+disclosure, use or distribution is prohibited. If you have received this =
+e-mail
+message in error, please notify the sender immediately by reply e-mail an=
+d
+delete this message, and any attachments, from your system.
+</span>
+
+</div>
+
+</body>
+</html>
+
+----==_mimepart_69c2f94589b81_13481d4100932--

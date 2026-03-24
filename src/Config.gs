@@ -97,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 416;
+var BUILD_NUMBER = 417;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -351,7 +351,9 @@ var TRANSACTION_FIELD_RE = /donation\s+to|payment\s+to|paid\s+to|transferred?\s+
 // support contact. Legitimate transactional emails rarely embed a named
 // support hotline directly in the body; doing so is a vishing technique
 // used to route victims to an attacker-controlled call center.
-var SUPPORT_HOTLINE_RE = /customer\s+(?:support|service|care)\s+(?:hotline|line|number|desk)|help\s*line|support\s+line|call\s+(?:us\s+)?(?:at|now\s+at)|toll[.\-\s]?free\s+(?:number|line|at)|helpdesk/i;
+// The "call" alternative requires "us" or "now" as a qualifier so that
+// "give me a call at" (a personal callback request) does not match.
+var SUPPORT_HOTLINE_RE = /customer\s+(?:support|service|care)\s+(?:hotline|line|number|desk)|help\s*line|support\s+line|call\s+(?:us\s+)?now\s+at|toll[.\-\s]?free\s+(?:number|line|at)|helpdesk/i;
 
 // UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
 // phishing attacks to their visually equivalent ASCII characters.  Used by
