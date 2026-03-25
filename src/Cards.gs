@@ -394,7 +394,7 @@ function buildHomepageCard() {
     .addSection(
       CardService.newCardSection()
         .addWidget(
-          CardService.newTextParagraph().setText('Build ' + BUILD_NUMBER)
+          CardService.newTextParagraph().setText('Version Beta 1, Build ' + BUILD_NUMBER)
         )
     );
 }
