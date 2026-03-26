@@ -72,7 +72,7 @@ function buildResultCard(result) {
   );
 
   var indicators = result.indicators || [];
-  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, allowlisted: 4 };
+  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
   indicators.sort(function(a, b) {
     var aOrder = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
       var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
@@ -1238,6 +1238,9 @@ function _formatSeverityBadge(severity) {
     case 'medium':      return '<font color="#CC6600"><b>[\u26A0\uFE0F MEDIUM]</b></font>';
     case 'high':        return '<font color="#CC0000"><b>[\u26A0\uFE0F HIGH \u26A0\uFE0F]</b></font>';
     case 'critical':    return '<font color="#8B0000"><b>[\uD83D\uDEA8 CRITICAL \uD83D\uDEA8]</b></font>';
+    // Info indicators are purely informational observations that carry no risk
+    // signal. Displayed in blue to distinguish them from risk indicators.
+    case 'info':        return '<font color="#0277BD">[INFO]</font>';
     // Allowlisted indicators have been reviewed by the user and confirmed as
     // not a threat. Displayed in green with a checkmark to distinguish them
     // from active risk indicators without hiding them from the indicator list.

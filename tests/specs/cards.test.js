@@ -125,16 +125,18 @@ describe('buildResultCard()', function () {
     expect(button._onClickAction._parameters.type).toBe('suspicious');
   });
 
-  test('displays indicators sorted by severity (critical → high → medium → low)', function () {
+  test('displays indicators sorted by severity (critical → high → medium → low → info → allowlisted)', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildResultCard({
       riskRating: 'CRITICAL',
       summary:    'Multiple issues found.',
       indicators: [
-        { module: 'Link Analysis',     severity: 'medium', category: 'URL Shorteners',    description: '1 shortened URL(s)' },
-        { module: 'Authentication',    severity: 'critical', category: 'Complete Auth Failure', description: 'SPF, DKIM, and DMARC all fail' },
-        { module: 'HTML Manipulation', severity: 'low',    category: 'Tracking Pixels',   description: '1 tracking pixel(s)' },
-        { module: 'Urgency Language',  severity: 'high',   category: 'Threats',           description: 'legal action' }
+        { module: 'Link Analysis',     severity: 'medium',      category: 'URL Shorteners',           description: '1 shortened URL(s)' },
+        { module: 'Authentication',    severity: 'critical',    category: 'Complete Auth Failure',     description: 'SPF, DKIM, and DMARC all fail' },
+        { module: 'HTML Manipulation', severity: 'low',         category: 'Tracking Pixels',           description: '1 tracking pixel(s)' },
+        { module: 'Urgency Language',  severity: 'high',        category: 'Threats',                   description: 'legal action' },
+        { module: 'Email Routing',     severity: 'info',        category: 'Return-Path Mismatch',      description: 'bounce address differs from From' },
+        { module: 'Email Routing',     severity: 'allowlisted', category: 'Reply-To Mismatch (trusted)', description: 'user-reviewed domain pair' }
       ]
     });
 
@@ -142,9 +144,9 @@ describe('buildResultCard()', function () {
     expect(indSection).toBeDefined();
 
     var decorated = widgetsOfType(indSection, 'DecoratedText');
-    expect(decorated.length).toBe(4);
+    expect(decorated.length).toBe(6);
 
-    // Verify sorted order: critical, high, medium, low
+    // Verify sorted order: critical, high, medium, low, info, allowlisted
     expect(decorated[0]._topLabel).toContain('Authentication');
     expect(decorated[0]._text).toContain('CRITICAL');
     expect(decorated[1]._topLabel).toContain('Urgency');
@@ -153,6 +155,10 @@ describe('buildResultCard()', function () {
     expect(decorated[2]._text).toContain('MEDIUM');
     expect(decorated[3]._topLabel).toContain('HTML Manipulation');
     expect(decorated[3]._text).toContain('LOW');
+    expect(decorated[4]._topLabel).toContain('Email Routing');
+    expect(decorated[4]._text).toContain('INFO');
+    expect(decorated[5]._topLabel).toContain('Email Routing');
+    expect(decorated[5]._text).toContain('ALLOWLISTED');
   });
 
   test('shows "View Links" button for Link Analysis indicator', function () {

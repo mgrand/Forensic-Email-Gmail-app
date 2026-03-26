@@ -252,7 +252,7 @@ function checkEmailRouting(headers, from) {
                         .getProperty('trustedReturnPath.' + rpPair);
       indicators.push({
         module: 'Email Routing',
-        severity:    rpTrusted ? 'allowlisted' : 'low',
+        severity:    rpTrusted ? 'allowlisted' : 'info',
         category:    rpTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch',
         description: 'The "From" address is ' + emailAddress + ', but the bounce address ' +
                      '("Return-Path") is ' + rpEmail + ' (' + rpDomain + '). ' +

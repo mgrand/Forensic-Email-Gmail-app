@@ -41,10 +41,11 @@ function analyzeEmailLocally(emailData, message, mods) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function _aggregateRisk(indicators) {
-  // 'allowlisted' is tracked for completeness but intentionally excluded from
-  // the roll-up logic — an allowlisted indicator has been reviewed by the user
-  // and confirmed as not a threat, so it must not raise the overall risk rating.
-  var counts = { critical: 0, high: 0, medium: 0, low: 0, allowlisted: 0 };
+  // 'allowlisted' and 'info' are tracked for completeness but intentionally
+  // excluded from the roll-up logic. Allowlisted indicators have been reviewed
+  // by the user and confirmed as not a threat. Info indicators are purely
+  // informational observations that carry no risk signal on their own.
+  var counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0, allowlisted: 0 };
   indicators.forEach(function(ind) {
     var s = (ind.severity || 'low').toLowerCase();
     if (counts.hasOwnProperty(s)) counts[s]++;
@@ -97,11 +98,12 @@ function _buildSummary(riskRating, indicators, mods) {
            activeModules.join(', ') + '.';
   }
 
-  // Indicators the user has explicitly reviewed and cleared do not contribute
-  // to the risk summary lead — they are shown in the indicator list for
-  // transparency but should not imply an unresolved threat.
+  // Allowlisted and info indicators do not contribute to the risk summary lead —
+  // allowlisted items have been reviewed by the user; info items are purely
+  // informational observations that carry no risk signal.
   var contributing = indicators.filter(function(i) {
-    return (i.severity || 'low').toLowerCase() !== 'allowlisted';
+    var s = (i.severity || 'low').toLowerCase();
+    return s !== 'allowlisted' && s !== 'info';
   });
 
   if (contributing.length === 0) {
