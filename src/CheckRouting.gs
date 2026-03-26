@@ -188,7 +188,11 @@ function checkEmailRouting(headers, from) {
   var _sepIdx = displayName.length - emailAddress.length - 1;
   var _endsWithActualAddr = displayName.endsWith(emailAddress) &&
       _sepIdx >= 0 && /[\t\n\r\f\v \u00a0\u1680\u2000-\u200a\u2028\u2029\u202f\u205f\u3000\ufeff<(\[|\/\\:;,'"!]/.test(displayName.charAt(_sepIdx));
-  if (displayName && displayName.indexOf('@') !== -1 && displayName !== emailAddress &&
+  // Require a syntactically plausible email address in the display name (no spaces
+  // around '@', dot-separated domain) to avoid false positives on decorative uses
+  // of '@' such as "community @ Qodo".
+  var _emailLikeInName = /[^\s@]+@[^\s@]*\.[^\s@]+/.test(displayName);
+  if (displayName && _emailLikeInName && displayName !== emailAddress &&
       !_endsWithActualAddr) {
     indicators.push({
       module: 'Email Routing', severity: 'high',

@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Why your AI can't review its own code_.eml",
+  "_description": "Display name uses '@' decoratively ('community @ Qodo') — should NOT trigger Display Name Formatted as Email Address (regression for decorative @ without a valid domain)",
+  "modules": {
+    "routing": {}
+  }
+}
