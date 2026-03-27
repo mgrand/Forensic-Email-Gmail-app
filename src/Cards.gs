@@ -277,6 +277,28 @@ function buildResultCard(result) {
         );
       }
 
+      if (ind.module === 'Urgency Language' &&
+          (ind.category === 'Threats & Intimidation' ||
+           ind.category === 'Threats & Intimidation (trusted)') &&
+          ind.senderDomain) {
+        var tiIsTrusted = ind.category === 'Threats & Intimidation (trusted)';
+        var tiSwitch = CardService.newSwitch()
+          .setFieldName('trust_threats_from_' + ind.senderDomain)
+          .setValue('true')
+          .setSelected(tiIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onThreatsTrustSwitchChanged')
+              .setParameters({ senderDomain: ind.senderDomain })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust threat-language emails from ' + ind.senderDomain + '.')
+            .setSwitchControl(tiSwitch)
+            .setWrapText(true)
+        );
+      }
+
       if (ind.module === 'Email Routing' &&
           ind.category === 'Recipient Address Mismatch' &&
           (ind.toAddresses || []).length + (ind.ccAddresses || []).length > 1) {
@@ -1188,6 +1210,70 @@ function onImageHeavyTrustSwitchChanged(e) {
         ind.category === 'Image-Heavy Email (trusted)') {
       ind.severity = isTrusted ? 'allowlisted' : 'medium';
       ind.category = isTrusted ? 'Image-Heavy Email (trusted)' : 'Image-Heavy Email';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Threats & Intimidation trust management
+// ---------------------------------------------------------------------------
+
+/**
+ * Switch onChange handler for the "Trust threat-language emails from <domain>"
+ * toggle on Threats & Intimidation indicators.  Toggling ON stores a
+ * trustedThreatsFrom property keyed on the sender domain; toggling OFF deletes
+ * it.  The result card is rebuilt immediately so severity and risk rating
+ * update without a page re-open.  Mirrors onImageHeavyTrustSwitchChanged.
+ */
+function onThreatsTrustSwitchChanged(e) {
+  var params       = (e.commonEventObject || {}).parameters || {};
+  var senderDomain = params.senderDomain || '';
+  var isTrusted    = ((e.formInput || {})['trust_threats_from_' + senderDomain]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (senderDomain) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty('trustedThreatsFrom.' + senderDomain, timestamp);
+    } else {
+      props.deleteProperty('trustedThreatsFrom.' + senderDomain);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Threats & Intimidation' ||
+        ind.category === 'Threats & Intimidation (trusted)') {
+      ind.severity = isTrusted ? 'allowlisted' : 'high';
+      ind.category = isTrusted
+        ? 'Threats & Intimidation (trusted)' : 'Threats & Intimidation';
     }
   });
 

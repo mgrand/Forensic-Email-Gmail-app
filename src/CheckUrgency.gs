@@ -19,7 +19,7 @@
 //      medium, so they only contribute to the risk rating when co-occurring
 //      with another signal.
 
-function checkUrgencyLanguage(body, subject) {
+function checkUrgencyLanguage(body, subject, fromDomain) {
   var indicators = [];
   if (!body) return indicators;
 
@@ -62,18 +62,33 @@ function checkUrgencyLanguage(body, subject) {
   });
 
   // Pass 2 — emit indicators, gating weak groups on the co-occurrence threshold.
+  // For the Threats & Intimidation group, apply sender-domain trust: if the
+  // user has previously marked this sender as trusted, the indicator is emitted
+  // at 'allowlisted' severity so it no longer contributes to the risk rating.
+  var threatsTrusted = fromDomain
+    ? !!PropertiesService.getUserProperties().getProperty('trustedThreatsFrom.' + fromDomain)
+    : false;
+
   groupResults.forEach(function(gr) {
     if (gr.matched.length === 0) return;
     if (gr.check.strength === 'weak' &&
         totalWeakMatches < CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD) return;
-    indicators.push({
-      module: 'Urgency Language',
-      severity: gr.check.severity,
-      category: gr.check.label,
+
+    var isThreats = gr.check.label === 'Threats & Intimidation';
+    var severity  = (isThreats && threatsTrusted) ? 'allowlisted' : gr.check.severity;
+    var category  = (isThreats && threatsTrusted)
+      ? 'Threats & Intimidation (trusted)' : gr.check.label;
+
+    var ind = {
+      module:      'Urgency Language',
+      severity:    severity,
+      category:    category,
       description: 'Found ' + gr.matched.length +
                    (gr.matched.length === 1 ? ' phrase ' : ' phrases ') +
                    gr.check.context + ': "' + gr.matched.slice(0, 3).join('", "') + '"'
-    });
+    };
+    if (isThreats && fromDomain) ind.senderDomain = fromDomain;
+    indicators.push(ind);
   });
 
   // Checks B and C: scan the body for a phone number and examine its context.

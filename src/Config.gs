@@ -97,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 420;
+var BUILD_NUMBER = 421;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
