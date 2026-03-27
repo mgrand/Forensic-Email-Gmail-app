@@ -261,14 +261,18 @@ var URGENCY_CHECKS = [
     strength: 'strong',
     context: 'meant to frighten you into acting quickly',
     patterns: [
-      /legal\s+action/i,
+      // Bare "legal action" appears in class-action newsletters, legal journalism,
+      // and informational settlement updates.  Require the threat construction:
+      // a coercive verb ("take/pursue/file/initiate/bring legal action"), the
+      // phrase "face legal action", or explicit targeting ("legal action against
+      // you/your") — the forms used in phishing but not in legitimate email.
+      /(?:(?:take|pursue|file|initiate|bring)\s+legal\s+action|face\s+legal\s+action|legal\s+action\s+against\s+(?:you|your))/i,
       // Bare "law enforcement" is too common in news and security-awareness text
       // to flag unconditionally.  Require second-person proximity: the phrase must
       // appear within 80 characters of "you" or "your", which is how phishing
       // threats are phrased ("report you to law enforcement", "law enforcement
       // will be contacting you") but not how journalism uses the term.
       /(?:you|your)\b.{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b.{0,80}\b(?:you|your)\b/i,
-      /arrest\s+warrant/i,
       // "will be permanently deleted" and "has/have been permanently deleted" are
       // the threat forms used in phishing.  The generic "are permanently deleted"
       // (describing a system process with a recovery path) is intentionally excluded
@@ -277,9 +281,32 @@ var URGENCY_CHECKS = [
       // URGENCY_INFORMATIONAL_RE provides a second layer of protection.
       /will\s+be\s+permanently\s+deleted/i,
       /(?:has|have)\s+been\s+permanently\s+deleted/i,
-      /account\s+terminated/i, /will\s+be\s+prosecuted/i,
-      /criminal\s+charges/i, /your\s+account\s+will\s+be\s+closed/i,
-      /face\s+penalties/i, /debt\s+collect/i, /report\s+you\s+to\b/i
+      /account\s+terminated/i,
+      // Bare "will be prosecuted" appears verbatim in email footers and Terms &
+      // Conditions ("Violators will be prosecuted to the full extent of the law").
+      // Require second-person targeting so that generic passive-voice legal
+      // disclaimers do not fire.
+      /(?:you|your)\b.{0,80}\bwill\s+be\s+prosecuted|\bwill\s+be\s+prosecuted.{0,80}\b(?:you|your)\b/i,
+      // Bare "criminal charges" appears in news digests and class-action newsletters
+      // ("criminal charges were filed against the defendant").  Require second-person
+      // proximity to distinguish threats directed at the reader from third-party
+      // reporting.
+      /(?:you|your)\b.{0,80}\bcriminal\s+charges|\bcriminal\s+charges.{0,80}\b(?:you|your)\b/i,
+      /your\s+account\s+will\s+be\s+closed/i,
+      /face\s+penalties/i,
+      // Bare "arrest warrant" appears in legal news and settlement newsletters
+      // ("an arrest warrant was issued for the suspect").  Require second-person
+      // proximity to distinguish threats directed at the reader from third-party
+      // reporting.
+      /(?:you|your)\b.{0,80}\barrest\s+warrant|\barrest\s+warrant.{0,80}\b(?:you|your)\b/i,
+      // Bare "debt collect" appears in investigative journalism, class-action
+      // newsletters, and consumer-protection content.  Require "you" or "your"
+      // to appear within 80 characters BEFORE "debt collect" — the natural
+      // threat construction ("your account will be referred to debt collection")
+      // — rather than after it, which catches unrelated clauses like "Debt
+      // Collection Investigation ... After You Said 'STOP'?".
+      /(?:you|your)\b.{0,80}\bdebt\s+collect/i,
+      /report\s+you\s+to\b/i
     ]
   },
   {

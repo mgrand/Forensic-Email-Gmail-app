@@ -1,0 +1,7 @@
+{
+  "email": "edge-cases/urgency-legal-bare-no-match.eml",
+  "_description": "Bare legal/threat phrases in informational contexts must not fire: 'Violators will be prosecuted' (T&S footer), 'criminal charges were filed against the defendant' (news), 'arrest warrant was issued for a suspect' (news), 'debt collection practices' (consumer-finance reporting)",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

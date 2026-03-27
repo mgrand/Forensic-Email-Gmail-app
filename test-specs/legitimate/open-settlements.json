@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/⚖️ Open settlements 20260327.eml",
+  "_description": "Class-action newsletter — 'Legal Action' and 'Debt Collection' must not trigger Threats & Intimidation",
+  "modules": {
+    "auth":          {},
+    "routing":       {},
+    "typosquatting": {},
+    "links":         {},
+    "urgency":       { "noIndicators": true },
+    "credentials":   {},
+    "attachments":   {},
+    "html":          {}
+  }
+}

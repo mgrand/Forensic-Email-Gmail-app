@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-threats-fire.eml",
+  "_description": "Threat phrasings with second-person targeting must fire: 'take legal action against you', 'referred to debt collectors', 'you will be prosecuted', 'criminal charges will be filed against you', 'arrest warrant for you'",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Threats & Intimidation"
+        }
+      ]
+    }
+  }
+}
