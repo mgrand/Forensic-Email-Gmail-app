@@ -110,8 +110,16 @@ function _buildSummary(riskRating, indicators, mods) {
     return 'All detected indicators are allowlisted. None are considered a risk by the user.';
   }
 
-  var categories = indicators.map(function(i) { return i.category; });
-  // Deduplicate
+  // Sort by severity so bullet order matches the rendered indicator order in the card.
+  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
+  var sorted = indicators.slice().sort(function(a, b) {
+    var aO = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
+    var bO = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
+    return aO - bO;
+  });
+
+  var categories = sorted.map(function(i) { return i.category; });
+  // Deduplicate while preserving sorted order
   var unique = categories.filter(function(c, idx) { return categories.indexOf(c) === idx; });
 
   var lead;
