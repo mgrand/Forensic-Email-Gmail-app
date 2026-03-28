@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-youve-won.eml",
+  "_description": "Lottery scam using contraction 'you've won' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

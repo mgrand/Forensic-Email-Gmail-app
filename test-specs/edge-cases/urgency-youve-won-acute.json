@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-youve-won-acute.eml",
+  "_description": "Lottery scam using acute accent as apostrophe (you´ve won) — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-dont-delay-acute.eml",
+  "_description": "Urgency email using acute accent as apostrophe (don´t delay) — must trigger Weak Urgency Signals",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Weak Urgency Signals"
+        }
+      ]
+    }
+  }
+}

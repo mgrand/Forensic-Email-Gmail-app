@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-selected-as-winner.eml",
+  "_description": "Lottery scam using 'selected as a winner' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

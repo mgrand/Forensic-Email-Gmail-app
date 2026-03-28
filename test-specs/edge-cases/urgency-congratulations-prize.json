@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-congratulations-prize.eml",
+  "_description": "Lottery scam using 'congratulations ... prize' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

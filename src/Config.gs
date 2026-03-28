@@ -97,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 421;
+var BUILD_NUMBER = 422;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -251,7 +251,7 @@ var URGENCY_CHECKS = [
     context: 'associated with high-pressure sales or social engineering',
     patterns: [
       /act\s+now\b/i, /expires?\s+today/i, /\baction\s+required\b/i,
-      /limited\s+time\s+offer/i, /act\s+fast/i, /don'?t\s+delay/i,
+      /limited\s+time\s+offer/i, /act\s+fast/i, /don[´']?t\s+delay/i,
       /\blast\s+chance\b/i
     ]
   },
@@ -315,10 +315,16 @@ var URGENCY_CHECKS = [
     strength: 'strong',
     context: 'typical of prize or lottery scams',
     patterns: [
-      /you\s+have\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
-      /lottery\s+winner/i, /congratulations.{0,40}prize/i,
-      /you('ve| have)\s+been\s+selected/i, /unclaimed\s+(prize|reward|funds)/i,
-      /inheritance\s+fund/i, /million\s+dollar/i
+      /you(?:[´']ve|\s+have)\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
+      /(?:lottery|sweepstakes)\s+winner/i, /congratulations.{0,40}prize/i,
+      /you([´']ve| have)\s+been\s+selected/i, /unclaimed\s+(prize|reward|funds)/i,
+      /inheritance\s+fund/i,
+      // Require prize/lottery context within 60 chars of "million" so that
+      // innocent mentions of large amounts (fundraisers, news stories) don't
+      // trigger. Pattern fires in both directions: "jackpot of $1 million" and
+      // "million dollar prize".
+      /(?:won|win|prize|jackpot|lottery|sweepstakes).{0,60}million/i,
+      /million.{0,60}(?:prize|jackpot|lottery|sweepstakes)/i
     ]
   },
   {
@@ -366,7 +372,7 @@ var PHONE_RE = /(?:\+?1[\s\-.]?)?\(?\d{3}\)?[\s\-.](?:\d{3})[\s\-.](?:\d{4})/;
 // activity claim near a phone number. A phone number found in this context
 // is almost certainly a fake support number placed to route victims to an
 // attacker-controlled call center.
-var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn'?t authorize|dispute|report\s+(?:a\s+)?fraud|not\s+(?:make|place|initiate)\s+this/i;
+var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn[´']?t authorize|dispute|report\s+(?:a\s+)?fraud|not\s+(?:make|place|initiate)\s+this/i;
 
 // TRANSACTION_FIELD_RE — labels that introduce a payee or recipient field in
 // a payment or donation receipt email. A phone number found near one of these
@@ -477,7 +483,7 @@ var UNICODE_CONFUSABLES = {
 // _NEGATION_RE — matches words and phrases that negate an apparent credential
 // request, indicating the surrounding text is a warning rather than a solicitation.
 // Used by _isNegatedInContext() as a second line of defence after pattern matching.
-var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|shouldn't|should\s+not)\b/i;
+var _NEGATION_RE = /\b(?:never|not|don[´']t|do\s+not|won[´']t|will\s+not|can[´']t|cannot|shouldn[´']t|should\s+not)\b/i;
 
 // URGENCY_INFORMATIONAL_RE — matches passive or notification framing indicating
 // that the surrounding urgency phrase describes an event being reported to the
@@ -495,7 +501,7 @@ var _NEGATION_RE = /\b(?:never|not|don't|do\s+not|won't|will\s+not|can't|cannot|
 // or "cancel the deletion" indicate that the surrounding deletion/termination
 // phrase describes a reversible system process with a recovery path, not a
 // coercive threat (e.g. a GCP project-deletion warning email).
-var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:'re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify)|(?:recover|restore)\s+your|cancel\s+the\s+\w*\s*delet|to\s+recover\s+your)\b/i;
+var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:[´']re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify)|(?:recover|restore)\s+your|cancel\s+the\s+\w*\s*delet|to\s+recover\s+your)\b/i;
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //

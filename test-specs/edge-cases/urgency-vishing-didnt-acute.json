@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-vishing-didnt-acute.eml",
+  "_description": "Vishing email using acute accent as apostrophe (didn´t authorize) — must trigger Vishing Phone Number",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Vishing Phone Number"
+        }
+      ]
+    }
+  }
+}

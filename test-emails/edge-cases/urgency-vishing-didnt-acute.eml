@@ -1,0 +1,13 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Suspicious activity on your account
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+We have detected a charge on your account that you didn´t authorize.
+If you didn´t make this transaction, call us immediately at 1-800-555-0199.
+
+Regards,
+Fraud Prevention Team

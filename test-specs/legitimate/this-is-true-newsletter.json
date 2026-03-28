@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/TRUE 1658_ Waltzing Matilda.eml",
+  "_description": "Legitimate newsletter mentioning a fundraiser reaching 'nearly $1 million' — must not trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "noIndicators": true
+    }
+  }
+}

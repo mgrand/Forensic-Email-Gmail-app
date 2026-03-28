@@ -236,7 +236,7 @@ function _buildEmailData(msg, truncate) {
     subject:        msg.getSubject(),
     from:           msg.getFrom(),
     date:           msg.getDate().toDateString(),
-    body:           truncate ? fullBody.substring(0, CONFIG.BODY_MAX_LENGTH) : fullBody,
+    body:           _normalizeQuoteChars(truncate ? fullBody.substring(0, CONFIG.BODY_MAX_LENGTH) : fullBody),
     bodyForUrgency: truncate
       ? _plainBodyWithoutAltText(htmlBody).substring(0, CONFIG.BODY_MAX_LENGTH)
       : _plainBodyWithoutAltText(htmlBody),
@@ -268,11 +268,38 @@ function _buildEmailData(msg, truncate) {
 
 function _plainBodyWithoutAltText(html) {
   if (!html) return '';
-  return html
+  return _normalizeQuoteChars(html
     .replace(/<img\b[^>]*>/gi, '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim());
+}
+
+// Normalizes apostrophe-like characters and acute accent HTML entities so that
+// indicator patterns can use a simple character class ([´']) rather than
+// enumerating every Unicode variant.
+//
+// Apostrophe normalization — the following are all folded to a plain ASCII
+// apostrophe (U+0027) because they are typographic or encoding variants of
+// the same punctuation mark:
+//   &apos; &#39; &#x27;            — HTML/XML entities
+//   U+2018 ' U+2019 ' U+02BC ʼ    — common Unicode quotation marks and
+//   U+02BB ʻ U+201B ‛              — modifier-letter apostrophes
+//
+// Acute accent normalization — the HTML entities &acute; &#180; &#xB4; are
+// decoded to the actual acute accent character (U+00B4, ´) rather than being
+// folded into the apostrophe.  Because ´ can visually resemble an apostrophe
+// in many fonts, indicator patterns use [´'] to match either.
+function _normalizeQuoteChars(text) {
+  if (!text) return text;
+  return text
+    .replace(/&apos;/gi,  "'")
+    .replace(/&#39;/g,    "'")
+    .replace(/&#x27;/gi,  "'")
+    .replace(/[\u2018\u2019\u02BC\u02BB\u201B]/g, "'")
+    .replace(/&acute;/gi, '\u00B4')
+    .replace(/&#180;/g,   '\u00B4')
+    .replace(/&#xB4;/gi,  '\u00B4');
 }
 
 /**

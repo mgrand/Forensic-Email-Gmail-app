@@ -1,0 +1,795 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:4a19:0:b0:50b:438c:414c with SMTP id x25csp150167qtq;
+        Fri, 27 Mar 2026 19:00:50 -0700 (PDT)
+X-Received: by 2002:a05:620a:4555:b0:8b2:e5da:d317 with SMTP id af79cd13be357-8d01c840332mr670801485a.54.1774663250536;
+        Fri, 27 Mar 2026 19:00:50 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774663250; cv=none;
+        d=google.com; s=arc-20240605;
+        b=EbYeXEDofqNy+EEfO4TpDyC7UpqKvE4/f3fQh/i5djYUokxCqQAkd2JnMYHA02ugGY
+         vqWFBFrhL/Kf3syRxcoeDLOel2UPJazhEd15uqv+nJJ+3WXtqzmebUWJ1uU1Fs8AFvJH
+         8HSGV51z3BwOR6AOFsxnryeq6+sOQmPnl/3mKBqVaVWMaWOHMn9ei78Hq0Gqc/cMW3Ya
+         IDSx2e1sqT8FTaXH45LG+zSz+ThmcL2gPUbVFVJ4wuYHUIv37SioySL4FYdi7YBQ2mgF
+         e5GUXduWb3F7sq2XJN3Kg/FBeGsfRsZUNL8B6chyQdDRwQKBiFQPXIYBH5m+kOfPMNig
+         RlkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:date:list-unsubscribe-post:list-unsubscribe
+         :require-recipient-valid-since:feedback-id:x_id:subject:to:from
+         :mime-version:dkim-signature:dkim-signature:dkim-signature
+         :dkim-signature;
+        bh=gwVSH9nBIOY1iwjq1oqwEThP6/FeMZVIobW5zEMaSm8=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=YmKBcwuJNDBwJUJr1wX1QjVEqxZ/VV+4/BYbLdZPtFi+GWJ7fkVCjbX2aDUrY2dhRt
+         wL8bBnzjMcDWUcMF93Updd7FntrwL8/7HEELErvL4AeyDHzSEM1ARfdXxzAQjfHjXjPc
+         37k0yoVLawoRgllSAS5BOk+QFMJxkOUAhNxYsso4QoKUmTo/4OcRyK+D6EtQK+CToHLZ
+         Fwd7mc7rE5AoJkKQvfE3ZMAByvfkV1wTreHUSJX0+c4ZUuP4MeVLHQWNeyxxH06vuEFf
+         3BtAV9bWQXH2g8/Bhrey6i3IuGEC3qk42MaducHwLT9AeffT/G5gSaCOdVpVgf7W1cxN
+         VIlA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@thisistrue.com header.s=aweber_key_c header.b=SiaZjiWN;
+       dkim=pass header.i=@aweber.com header.s=aweber_key_c header.b=RBHWP6GX;
+       dkim=pass header.i=@thisistrueinc.optin.com header.s=k3 header.b="DW/qXebk";
+       dkim=pass header.i=@optin.com header.s=k3 header.b="XENTm/Fx";
+       spf=pass (google.com: domain of hcwmbcwctczsjixsleyctea0bawcdgzmbmw=@smtp-coi-g05-013.aweber.com designates 204.194.223.13 as permitted sender) smtp.mailfrom="HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=@smtp-coi-g05-013.aweber.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thisistrue.com
+Return-Path: <HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=@smtp-coi-g05-013.aweber.com>
+Received: from smtp-coi-g05-013.aweber.com (smtp-coi-g05-013.aweber.com. [204.194.223.13])
+        by mx.google.com with ESMTPS id af79cd13be357-8d028067860si88211085a.268.2026.03.27.19.00.50
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 27 Mar 2026 19:00:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of hcwmbcwctczsjixsleyctea0bawcdgzmbmw=@smtp-coi-g05-013.aweber.com designates 204.194.223.13 as permitted sender) client-ip=204.194.223.13;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@thisistrue.com header.s=aweber_key_c header.b=SiaZjiWN;
+       dkim=pass header.i=@aweber.com header.s=aweber_key_c header.b=RBHWP6GX;
+       dkim=pass header.i=@thisistrueinc.optin.com header.s=k3 header.b="DW/qXebk";
+       dkim=pass header.i=@optin.com header.s=k3 header.b="XENTm/Fx";
+       spf=pass (google.com: domain of hcwmbcwctczsjixsleyctea0bawcdgzmbmw=@smtp-coi-g05-013.aweber.com designates 204.194.223.13 as permitted sender) smtp.mailfrom="HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=@smtp-coi-g05-013.aweber.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thisistrue.com
+DKIM-Signature: v=1; a=rsa-sha256; d=thisistrue.com; s=aweber_key_c; c=relaxed/relaxed;
+	bh=gwVSH9nBIOY1iwjq1oqwEThP6/FeMZVIobW5zEMaSm8=;
+	h=cc:content-type:content-type:date:date:feedback-id:feedback-id:
+		from:from:list-unsubscribe:list-unsubscribe:list-unsubscribe-post:
+		list-unsubscribe-post:message-id:message-id:mime-version:mime-version:
+		reply-to:require-recipient-valid-since:require-recipient-valid-since:
+		sender:subject:subject:to:to:x-awmessage:x-awmessage:x-mailer:x-mailer:
+		x-subscription:x-subscription:x_id:x_id; t=1774663249; x=1775613649;
+	b=SiaZjiWNK4IU0qpBVC66qXhYFL9hEaTxGXkTmsGQ3DvjOOXxsaZQlbliRhaZeoO5B4T0DVXrA
+	Wx5Op/VqHH90RInMUELS8MxubhsHT1blu93rB6RvViii3WS5vFmEigNGS0KPqbt/4vpDzAI+CFk
+	G4pUOp9ZmKEa7vAAgBOAgON75NHlHHnmh47mD+js4EZ7BlxJ+Evjo71NXC8WDOwhjEH5zUFKmLG
+	3ekV8aq6ccAZcfLk/uUbjDP7EoTtTSi2wwkDZuf7aIydGwkp4E7IuShTztI1XEpP/vz2IaB2y8s
+	vY5fBBZEW/vHcy02MTEvv15GjtD+IBL8euf/L65NLmGQ==;
+DKIM-Signature: v=1; a=rsa-sha256; d=aweber.com; s=aweber_key_c; c=relaxed/relaxed;
+	bh=gwVSH9nBIOY1iwjq1oqwEThP6/FeMZVIobW5zEMaSm8=;
+	h=cc:content-type:content-type:date:date:feedback-id:feedback-id:
+		from:from:list-unsubscribe:list-unsubscribe:list-unsubscribe-post:
+		list-unsubscribe-post:message-id:message-id:mime-version:mime-version:
+		reply-to:require-recipient-valid-since:require-recipient-valid-since:
+		sender:subject:subject:to:to:x-awmessage:x-awmessage:x-mailer:x-mailer:
+		x-subscription:x-subscription:x_id:x_id; t=1774663249; x=1775613649;
+	b=RBHWP6GXaKqyO82aNoCUOHPSVZhEUmyEVNI2u6TJbhusqqEbstSzjbgejqE+q2QYmb0XzAQyd
+	vP3u1dglQbkwXEKw45Odn1g3hq803iioEEBcWNvE+7yVACCWc/4wa88vAqpO95a2EKx7fJPGDFE
+	Ep0n/xGQ+kMGxGWWtReUt9iDzzTXafYXm0ViVkRhZ/b2CY0d/UETbrh54KDoFKP+GfH1PBwTR4+
+	iEHqmZVOAdPbLV44ENU3nhCGSdr6BcKcIfC5FhEYC4XhrWp+laONF72hD1Uuk+E7I0TEuwjj8oM
+	X76mnaN1KqJKsTqRCJvsi0MVkugQajJ+Gz4Zs3jEhXUQ==;
+DKIM-Signature: v=1; a=rsa-sha256; d=thisistrueinc.optin.com; s=k3; c=relaxed/relaxed;
+	bh=gwVSH9nBIOY1iwjq1oqwEThP6/FeMZVIobW5zEMaSm8=;
+	h=cc:content-type:content-type:date:date:feedback-id:feedback-id:
+		from:from:list-unsubscribe:list-unsubscribe:list-unsubscribe-post:
+		list-unsubscribe-post:message-id:message-id:mime-version:mime-version:
+		reply-to:require-recipient-valid-since:require-recipient-valid-since:
+		sender:subject:subject:to:to:x-awmessage:x-awmessage:x-mailer:x-mailer:
+		x-subscription:x-subscription:x_id:x_id; t=1774663249; x=1775613649;
+	b=DW/qXebkE2RMWy1HsOx/KlRrveIW5VCHh3TEWjcf9QRUk9AcO7zpfwjD/M0ctY3Vfs5XBwh92
+	W9GDwyQZHHwD60D6XunsTIykgUMKFryfiRoLKUucy9PYfiF7UQAa35KbcNP9lfgEUjRU33h+WaP
+	5Ezth9PG6q67D9D+F7v5ZxY5mtpXiUF2hq2qW2xphhfHpasQJ0R2sd9bvFcWDJWC3ymfWfw86mj
+	IB+XxNQVPkgasca1y2pyFu11/8+ksLEEkpayYhH9B5lgrn6Av2XgtcQoiJHSkbDF8y9AFUatTVz
+	fWuXIASscO7SLu2Pps4BR/KZyBVdoADFCetexSYx8EYQ==;
+DKIM-Signature: v=1; a=rsa-sha256; d=optin.com; s=k3; c=relaxed/relaxed;
+	bh=gwVSH9nBIOY1iwjq1oqwEThP6/FeMZVIobW5zEMaSm8=;
+	h=cc:content-type:content-type:date:date:feedback-id:feedback-id:
+		from:from:list-unsubscribe:list-unsubscribe:list-unsubscribe-post:
+		list-unsubscribe-post:message-id:message-id:mime-version:mime-version:
+		reply-to:require-recipient-valid-since:require-recipient-valid-since:
+		sender:subject:subject:to:to:x-awmessage:x-awmessage:x-mailer:x-mailer:
+		x-subscription:x-subscription:x_id:x_id; t=1774663249; x=1775613649;
+	b=XENTm/FxMQTWs4edTKnO/eTqhzbw4n7YcUBN6Y9UaLNu1Evf6GcfBvJuxnXfEFv7eRrKHIGxi
+	XRuNqVZD0I+091Vpj5YvHLWQ6M5mNPiU0qlEBRDpBd3cGpEsnHe7vvJKkAT9XZMuk4eAR2ENDLX
+	KfrxL749MqTsAxuiBHsG7pBQ9jQPm3zXT4kpsvQqtRg0RRhE/oWd62j5zlWgb3uNGaSSNll5Nqa
+	2MNfmkmzwlM1GWKtTT3+A7sh5itsLekinaXp7wMatPhqukwzMP3TLHE6H1xlof6yarlq5Q6+O1i
+	aoUqAdzm4v3ArWbCg9picVVM6dppR1oeXhyps+3fXJiQ==;
+Content-Type: multipart/alternative; boundary="===============1719978333872135302=="
+MIME-Version: 1.0
+From: "This is True" <arcie@thisistrue.com>
+To: mgrand@markgrand.com
+Subject: TRUE 1658: Waltzing Matilda
+X-AWMessage: 17a33396-29d8-473b-9194-9f1b4f3ef376
+X_Id: 840648:03-26-2026-23-22-03:mgrand@markgrand.com
+Feedback-ID: A227755:L840648:M17a33396-29d8-473b-9194-9f1b4f3ef376:AWeber
+Require-Recipient-Valid-Since: mgrand@markgrand.com; Sat, 24 Oct 2009
+ 16:59:02 +0000
+X-Subscription: Subscribed on 10/24/2009, via Webform, by 174.49.78.53, from
+ http://www.thisistrue.com/
+List-Unsubscribe: 
+ <https://www.aweber.com/z/r/?HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Mailer: AWeber Composer 2.94.3
+Date: Sat, 28 Mar 2026 02:00:49 +0000
+Message-ID: <f19ad9d62a4911f1b0440e65a04aacc5@smtp-coi-g05-013.aweber.com>
+
+--===============1719978333872135302==
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Melbin Memories . . .
+Since 1994, this is the 1658th issue of Randy Cassingham=E2=80=99s...
+
+Enable images to see header
+
+https://thisistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr
+
+22 March 2026: Waltzing Matilda
+Copyright =C2=A92026
+
+https://thisistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr
+
+A work truck: probably in trouble with his boss, too.
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DJ7KYQJSXp.=
+90RRs9txIK.g
+Missed Signals: California Highway Patrol officers closed a section of U.S.=
+ Highway 101 to investigate a night-time crash in San Mateo. One officer wa=
+tching traffic saw a white pickup truck drive right over the flares marking=
+ the closed lane, headed straight for the patrol car he set up to block the=
+ lane, its emergency lights flashing. There wasn=E2=80=99t much the officer=
+ could do other than step farther away from his car to avoid being hit, and=
+ activate his body camera to ensure everything was recorded as the pickup d=
+river plowed into his car. It wasn=E2=80=99t a case of DWI, but rather DWO =
+=E2=80=94 driving while obliviot: the unnamed man told officers he was watc=
+hing Youtube videos while driving, and =E2=80=9Cdidn=E2=80=99t see=E2=80=9D=
+ the burning flares or flashing lights. (RC/KTVU San Francisco) ...ASMR vid=
+eos: best binged after you get home.
+
+Graduated Results: High School grad sues her school for giving her a diplom=
+a (3.87 GPA!) even though she could only read at a first-grade level. [Prem=
+ium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Lost in Translation: The funniest inept robber story of the week. [Premium =
+Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Mother Russia: Russia wants women who don=E2=80=99t want to have children t=
+o get psychiatric therapy. [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Still No Ad this week as the new scholarship fund
+
+https://thisistrue.com/scholarships/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZc=
+kk7tGSiAPkr
+ slowly ramps up. The idea: those who want to help True but don=E2=80=99t w=
+ant to upgrade themselves can contribute toward the goal of 5 upgrades/week=
+ to omit ads. That page has a quick summary of the first five recipients, w=
+ho I funded myself. Contributors benefit by providing support (and not seei=
+ng ads), as well as knowing exactly what their contribution goes toward. Ex=
+amples: Contribute $22 to pay for half of a one-year scholarship. Contribut=
+e $440 to pay for ten scholarships. Of course, upgrades
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+ also count toward keeping ads out. To contribute, see this page
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DqIi2dBkHNn=
+SHsy3S_TqYzA
+ and choose the new Scholarship option. True really does need support, and =
+I am trying my best not to return to ads. Please help, or upgrade, as you c=
+an. Right now there are just 2 of 5 upgrade credits left, plus 2.8 scholars=
+hips available. Thanks much to all!
+
+Booked: Woman writes book to help her children deal with their father=E2=80=
+=99s death is convicted for his murder. [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+For Extra Volume: Health supplement contains a surprising (and undisclosed)=
+ prescription-only drug. [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Der Weinersobbin: The German man who would have won this year=E2=80=99s Ste=
+lla Award, if it still took new cases. (But I can still write about them in=
+ True!) [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Clear evidence? The thief looks 20 years younger.
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DjObIAI.mve=
+_yAF4G5bSU4g
+Far from Fargo: Angela Lipps, 50, has never been more than one state away f=
+rom her home in Tennessee. Until, that is, police in Fargo, N.D., with the =
+help of facial-recognition software, decided that a person caught on camera=
+ withdrawing money with a fake I.D. was Angela Lipps. Last July she was arr=
+ested, but not extradited until October. On Dec. 5, Fargo police say, they =
+learned she was in custody, and two weeks later, they finally met with her =
+and her lawyer, who says her bank records place her in her home state when =
+police thought she was doing crime in Fargo. The case was dismissed. The Te=
+nnessean, in her summer clothes, was released to the white, winter streets =
+of Fargo. She had lost her car, home, and dog. She says the police haven=E2=
+=80=99t apologized. Police Chief Dave Zibolski says she=E2=80=99s not off t=
+he hook: the case was dismissed without prejudice. (AC/WDAY Fargo, Minnesot=
+a Public Radio) ...After having been investigated without
+prudence.
+
+Deer ME: Hikers find a body, but.... [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Brunch Bunch: Woman gets the beatdown on the dude breaking into her car, an=
+d holds him down until police arrive. Her =E2=80=9Csecret=E2=80=9D is the a=
+musing part. [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Chicken Run: Residents of the =E2=80=9COld North=E2=80=9D area of Sacrament=
+o, Calif., say at least 100 chickens run wild in their neighborhood, and th=
+e number is growing. =E2=80=9CThey=E2=80=99re everywhere,=E2=80=9D Alvin Ma=
+yers said. =E2=80=9CIt=E2=80=99s annoying.=E2=80=9D Locals have asked the c=
+ity of Sacramento for help, but the city says it can=E2=80=99t because of =
+=E2=80=9Ca large and ever-replenishing number of higher priority calls.=E2=
+=80=9D Instead, they recommend residents capture and rehome the chickens th=
+emselves, or if the chickens have an owner, there is an enforcement process=
+. =E2=80=9CIf the owner doesn=E2=80=99t comply, citations would be the next=
+ step,=E2=80=9D the city said. (MS/KCRA Sacramento) ...They used to promise=
+ a chicken for every pot, now it=E2=80=99s just a promise for more paperwor=
+k.
+
+Dumbasses, Eh? A couple of Canuck yobs leave a mess for volunteers to clean=
+ up. [Premium Only
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUD=
+fmWmgEf5Jybw
+]
+
+Richard at work.
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DNDHdoqaw7C=
+MfnTnZ6UHJZQ
+The Goodness of Strangers: Brittany Smith was surprised when she reviewed h=
+er doorbell-cam at her home in Manchester, Tenn.: a DoorDash driver deliver=
+ing food was old enough that he had trouble climbing the several steps to h=
+er front door. =E2=80=9CThis poor guy is struggling to get up my stairs to =
+deliver my very capable daughter her Starbucks,=E2=80=9D she posted online,=
+ asking if anyone could identify the driver. They could: she discovered tha=
+t 78-year-old =E2=80=9CRichard=E2=80=9D wasn=E2=80=99t doing gig work becau=
+se he wanted to get out of the house, but because his wife needed expensive=
+ medication, and there was little left for other necessities, like food, af=
+ter paying for it. Smith put up a fundraiser online to =E2=80=9Chelp Richar=
+d go back into retirement!=E2=80=9D It broke a third of a million dollars i=
+n a few days. When DoorDash CEO Tony Xu found out about the story, he threw=
+ in $20,000 himself, saying Richard had completed more than 6,000 deliverie=
+s for the company. Smith
+stopped the fundraiser as it got to nearly $1 million, noting =E2=80=9CYou =
+all made it possible for him to retire and live comfortably for the remaind=
+er of his life!=E2=80=9D (RC/WZTV Nashville) ...Or until drug companies cra=
+nk up drug prices even more, whichever comes first.
+
+Fire Sale
+
+State Department Slashes Fee to Renounce U.S. Citizenship by 80% to $450
+
+AP headline
+
+Did You Find an Error? Check the Errata Page
+
+https://thisistrue.com/errata/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGS=
+iAPkr
+ for updates.
+
+This Week=E2=80=99s Contributors: MS-Mike Straw, AC-Alexander Cohen, RC-Ran=
+dy Cassingham.
+
+Stories This Week were Written/Edited in Melbourne, Vic., Australia. It was=
+ a special place for us, more here
+
+https://residentialcruising.com/melbourne/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=
+=3DJZckk7tGSiAPkr
+ (with plenty of pics).
+
+You want to read this week=E2=80=99s Honorary Unsubscribe in the archive
+
+https://honoraryunsubscribe.com/pockets-warhol/?awt_a=3D6Ckr&awt_l=3D5_09N&=
+awt_m=3DJZckk7tGSiAPkr
+, because you simply have to see his portrait. And yes, for blind readers, =
+there is descriptive alt-text on photos in the Honorary Unsubscribe archive.
+
+ASMR (Autonomous Sensory Meridian Response
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DAzAnaoveer=
+IpNRXpOL8N_Q
+) is a relaxing paresthesia some people feel in response to certain soft, r=
+epetitive sounds or visuals. Online videos designed to trigger it often fea=
+ture whispering, tapping, brushing, or other gentle noises meant to calm th=
+e viewer. Many people use ASMR content as a kind of relaxation aid or sleep=
+ help. There are quite a few channels on Youtube dedicated to trying to tri=
+gger the effect ...which doesn=E2=80=99t work on me.
+
+Last Week I wrote a bit about trying to do a bit of life/work balancing. Fo=
+r operational reasons we had to miss a port in New Zealand, which sucked fo=
+r me because we were going to see a friend there =E2=80=94 Jacob is one of =
+the guys from my First Responder team who left Colorado a year or so after =
+we did. (He is part of the =E2=80=9Cbrain drain=E2=80=9D I wrote about
+
+https://thisistrue.com/brain-drain/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZck=
+k7tGSiAPkr
+ in my blog last year: I was thinking specifically about him as I wrote tha=
+t entry.)
+
+New Zealand and Australia were definitely part of my Bucket List, and This =
+is True readers were a big part of making Melbourne special.
+
+[pause]
+
+Well, this got longer than I intended, and I realized it would be a good ar=
+ticle for the Residential Cruising site, so I published it there on Monday
+
+https://ResidentialCruising.com/melbourne/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=
+=3DJZckk7tGSiAPkr
+. It=E2=80=99s better to have it on the web anyway, since it=E2=80=99s pack=
+ed with seven photos and a short audio file. And yes, Residential Cruising =
+has alt-text on its illustrations too.
+
+Ten Years Ago in True: The original! =E2=80=94 or is it? Well, read about B=
+oaty McBoatface
+
+https://thisistrue.com/let-the-public-decide/?awt_a=3D6Ckr&awt_l=3D5_09N&aw=
+t_m=3DJZckk7tGSiAPkr
+, what led up to the meme, and what has happened with it since, including m=
+y own very-well-deserved slam at Boeing in 2019.
+
+This Week=E2=80=99s Story of the Week (you=E2=80=99re welcome to share it),=
+ about helping Richard retire, is the Story of the Week, which means you=E2=
+=80=99re welcome to share it from Telegram
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3Dgm9OV.YNXR=
+NA3ZMIgexR7w
+, Mastodon
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DOCYxb.F3Xr=
+KkPex6kYvHTg
+, Instagram
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3Dky4T2GDxGg=
+Mf7worEMRsOw
+, Threads
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DLciFrxhXit=
+Je_kIn2_Eppw
+, Bluesky
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DLCl1GEHXlw=
+ACf5C6l7T9Yg
+, and/or Facebook
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3Dzwa1qhmSkk=
+xpCt8.jt8GrQ
+, or grab from any of those to post elsewhere, and again there is more abou=
+t the story in my blog
+
+https://thisistrue.com/lunch-lady/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk=
+7tGSiAPkr
+.
+
+This Week=E2=80=99s Sunday Reading: You wanna piece of me?! When an oblivio=
+t doesn't learn the first time ...and then claims to be a hero(!!?!) From m=
+y blog in 2010. Animals Love Him, Too (Nom Nom Nom)
+
+https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DO2ehhNSuOS=
+AlcvMMTYyV.A
+.
+
+The Latest Honorary Unsubscribe goes to Pockets Warhol
+
+https://honoraryunsubscribe.com/pockets-warhol/?awt_a=3D6Ckr&awt_l=3D5_09N&=
+awt_m=3DJZckk7tGSiAPkr
+. No, really. Even if a little sad, this one is actually a fun 2-minute Hon=
+orary Unsubscribe.
+
+ =E2=80=A2 Honorary Unsubscribe Archive
+
+   https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DBh9Vb6i=
+UrxWnTnteowllhA
+   .
+
+Basic Subscriptions to This is True are Free at
+
+https://thisistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr
+. All stories are completely rewritten using facts
+from the noted sources. This is True=C2=AE (and Get Out of Hell Free=C2=AE =
+and Stella
+Awards=C2=AE) are registered trademarks of ThisisTrue.Inc. Published weekly=
+ by ThisisTrue.Inc, PO Box 666,
+Ridgway CO 81432 USA (ISSN 1521-1932).
+
+Copyright =C2=A92026 by Randy Cassingham, All Rights Reserved.
+All broadcast, publication, retransmission to email lists, web site or soci=
+al media posting, or any other copying or storage,
+in any medium, online or not, is strictly prohibited without prior written =
+permission from the author. Manual forwarding
+by email to friends is allowed if 1) the text is forwarded in its entirety =
+from the =E2=80=9CSince 1994=E2=80=9D line on top
+through the end of this paragraph and 2) No fee is charged. I request that =
+you forward no more than three copies to any one
+person =E2=80=94 after that, they should get their own free subscription. I=
+ appreciate people who report violations of my copyright.
+
+ =E2=80=A2 This issue sent to mgrand@markgrand.com
+ =E2=80=A2 If you missed it, Last Week=E2=80=99s Issue
+
+   https://thisistrue.com/lastweek/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZck=
+k7tGSiAPkr
+
+ =E2=80=A2 This is the free edition with sample stories from the full editi=
+on. To get them all see Info
+   on Upgrades here
+
+   https://thisistrue.com/upgrade/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk=
+7tGSiAPkr
+   .
+
+ThisIsTrue.Inc
+PO Box 666
+Ridgway CO 81432
+USA
+
+To unsubscribe or change subscriber options, visit:
+https://www.aweber.com/z/r/?HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=3D
+
+
+--===============1719978333872135302==
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Content-Type: text/html; charset="utf-8"
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns=3D"http://www.w3.org/1999/xhtml"><head><title>TRUE 1658: Waltzi=
+ng Matilda</title>
+<meta http-equiv=3D"Content-type" content=3D"text/html; charset=3Dutf-8">
+<style type=3D"text/css">
+p, hr {margin-bottom:10px;}
+</style>
+</head>
+<body style=3D"background-color:white;padding-left:5px;padding-right:5px">
+<span style=3D"color:#fff;display:none;font-size:0;line-height:0;margin:0;p=
+adding:0;visibility:hidden;">Melbin Memories . . . </span>
+<p><span style=3D"color:blue;font-weight:bold;">Since 1994,</span> this is =
+the 1658th issue of Randy Cassingham=E2=80=99s...</p>
+<a href=3D"https://thisistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7=
+tGSiAPkr"><img src=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/o=
+riginal/8e72462b511f4265ae49abd0463cf783.png" alt=3D"Enable images to see h=
+eader" title=3D"This is True - Click to go to web site" border=3D"0"></a>
+<table style=3D"width:100%"><tbody><tr><td><b>22 March 2026:</b> <i>Waltzin=
+g Matilda</i></td>
+<td style=3D"text-align:right;">Copyright =C2=A92026 <a href=3D"https://thi=
+sistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">https://this=
+istrue.com</a></td></tr></tbody></table>
+<hr color=3D"blue">
+
+<p><a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&=
+b=3DJ7KYQJSXp.90RRs9txIK.g"><img src=3D"https://hostedimages-cdn.aweber-sta=
+tic.com/MjI3NzU1/optimized/e36b5861112a444f870d12e6c050ae85.jpeg" align=3D"=
+right" border=3D"0" width=3D"125" alt=3D"A work truck: probably in trouble =
+with his boss, too." title=3D"A work truck: probably in trouble with his bo=
+ss, too - click to see larger."></a><b>Missed Signals:</b> California Highw=
+ay Patrol officers closed a section of U.S. Highway
+101 to investigate a night-time crash in San Mateo. One officer watching tr=
+affic saw a white pickup truck drive right over the flares marking the clos=
+ed lane, headed straight for the patrol car he set up to block the lane, it=
+s emergency lights flashing. There wasn=E2=80=99t much the officer could do=
+ other than step farther away from his car to avoid being hit, and activate=
+ his body camera to ensure everything was recorded as the pickup driver plo=
+wed into his car. It wasn=E2=80=99t a case of DWI, but rather DWO
+=E2=80=94 driving while obliviot: the unnamed man told officers he was watc=
+hing Youtube videos while driving, and =E2=80=9Cdidn=E2=80=99t see=E2=80=9D=
+ the burning flares or flashing lights. (RC/KTVU San Francisco) <i>...ASMR =
+videos: best binged after you get home.</i></p>
+
+<p><b>Graduated Results:</b> High School grad sues her school for giving he=
+r a diploma (3.87 GPA!) even though she could only read at a first-grade le=
+vel. [<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAP=
+kr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click to Upgrade, and thanks!">Prem=
+ium Only</a>]</p>
+
+<p><b>Lost in Translation:</b> The funniest inept robber story of the week.=
+ [<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=
+=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click to Upgrade, and thanks!">Premium =
+Only</a>]</p>
+
+<p><b>Mother Russia:</b> Russia wants women who don=E2=80=99t want to have =
+children to get psychiatric therapy. [<a href=3D"https://clicks.aweber.com/=
+y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Cli=
+ck to Upgrade, and thanks!">Premium Only</a>]</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">Still No Ad</span> this wee=
+k as the new <a href=3D"https://thisistrue.com/scholarships/?awt_a=3D6Ckr&a=
+wt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">scholarship fund</a> slowly ramps up. =
+The idea: those who want to help <i>True</i> but <i>don=E2=80=99t want to</=
+i> upgrade themselves can contribute toward the goal of 5 upgrades/week to =
+omit ads. That page has a quick summary of the first five recipients, who I=
+ funded myself. Contributors benefit by providing support (and not seeing a=
+ds), as well as knowing exactly what
+their contribution goes toward. Examples: Contribute $22 to pay for half of=
+ a one-year scholarship. Contribute $440 to pay for <b>ten</b> scholarships=
+. Of course, <a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk=
+7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw">upgrades</a> <i>also</i> count toward=
+ keeping ads out. To contribute, <a href=3D"https://clicks.aweber.com/y/ct/=
+?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DqIi2dBkHNnSHsy3S_TqYzA">see this page</a>=
+ and choose the new Scholarship option. <i>True</i> really does need suppor=
+t, and I am trying my best not to return to ads.
+Please help, or upgrade, as you can. Right now there are just 2 of 5 upgrad=
+e credits left, plus 2.8 scholarships available. Thanks much to all!</p>
+
+<p><b>Booked:</b> Woman writes book to help her children deal with their fa=
+ther=E2=80=99s death is convicted for his murder. [<a href=3D"https://click=
+s.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw"=
+ title=3D"Click to Upgrade, and thanks!">Premium Only</a>]</p>
+
+<p><b>For Extra Volume:</b> Health supplement contains a surprising (and un=
+disclosed) prescription-only drug. [<a href=3D"https://clicks.aweber.com/y/=
+ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click=
+ to Upgrade, and thanks!">Premium Only</a>]</p>
+
+<p><b>Der Weinersobbin:</b> The German man who would have won this year=E2=
+=80=99s Stella Award, if it still took new cases. (But I can still write ab=
+out them in <i>True!</i>) [<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5=
+_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click to Upgra=
+de, and thanks!">Premium Only</a>]</p>
+
+<p><a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&=
+b=3DjObIAI.mve_yAF4G5bSU4g"><img src=3D"https://hostedimages-cdn.aweber-sta=
+tic.com/MjI3NzU1/optimized/533a2fc404dd409b80fd4671f6e03409.jpeg" align=3D"=
+right" border=3D"0" width=3D"125" alt=3D"Clear evidence? The thief looks 20=
+ years younger." title=3D"Clear evidence? The thief looks 20 years younger =
+- click to see larger."></a><b>Far from Fargo:</b> Angela Lipps, 50, has ne=
+ver been more than one state away from her home in
+Tennessee. Until, that is, police in Fargo, N.D., with the help of facial-r=
+ecognition software, decided that a person caught on camera withdrawing mon=
+ey with a fake I.D. was Angela Lipps. Last July she was arrested, but not e=
+xtradited until October. On Dec. 5, Fargo police say, they learned she was =
+in custody, and two weeks later, they finally met with her and her lawyer, =
+who says her bank records place her in her home state when police thought s=
+he was doing crime in Fargo. The case was
+dismissed. The Tennessean, in her summer clothes, was released to the white=
+, winter streets of Fargo. She had lost her car, home, and dog. She says th=
+e police haven=E2=80=99t apologized. Police Chief Dave Zibolski says she=E2=
+=80=99s not off the hook: the case was dismissed without prejudice. (AC/WDA=
+Y Fargo, Minnesota Public Radio) <i>...After having been investigated witho=
+ut prudence.</i></p>
+
+<p><b>Deer ME:</b> Hikers find a body, but.... [<a href=3D"https://clicks.a=
+weber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" ti=
+tle=3D"Click to Upgrade, and thanks!">Premium Only</a>]</p>
+
+<p><b>Brunch Bunch:</b> Woman gets the beatdown on the dude breaking into h=
+er car, and holds him down until police arrive. Her =E2=80=9Csecret=E2=80=
+=9D is the amusing part. [<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_=
+09N&m=3DJZckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click to Upgrad=
+e, and thanks!">Premium Only</a>]</p>
+
+<p><b>Chicken Run:</b> Residents of the =E2=80=9COld North=E2=80=9D area of=
+ Sacramento, Calif., say at least 100 chickens run wild in their neighborho=
+od, and the number is growing. =E2=80=9CThey=E2=80=99re everywhere,=E2=80=
+=9D Alvin Mayers said. =E2=80=9CIt=E2=80=99s annoying.=E2=80=9D Locals have=
+ asked the city of Sacramento for help, but the city says it can=E2=80=99t =
+because of =E2=80=9Ca large and ever-replenishing number of higher priority=
+ calls.=E2=80=9D Instead, they recommend residents capture and rehome the c=
+hickens themselves, or if the chickens have an owner, there is an
+enforcement process. =E2=80=9CIf the owner doesn=E2=80=99t comply, citation=
+s would be the next step,=E2=80=9D the city said. (MS/KCRA Sacramento) <i>.=
+..They used to promise a chicken for every pot, now it=E2=80=99s just a pro=
+mise for more paperwork.</i></p>
+
+<p><b>Dumbasses, Eh?</b> A couple of Canuck yobs leave a mess for volunteer=
+s to clean up. [<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZ=
+ckk7tGSiAPkr&b=3DswmEU09kUDfmWmgEf5Jybw" title=3D"Click to Upgrade, and tha=
+nks!">Premium Only</a>]</p>
+
+<p><a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&=
+b=3DNDHdoqaw7CMfnTnZ6UHJZQ"><img src=3D"https://hostedimages-cdn.aweber-sta=
+tic.com/MjI3NzU1/optimized/902df0514d334b28ad3e6018fb467340.jpeg" align=3D"=
+right" border=3D"0" width=3D"125" alt=3D"Richard at work." title=3D"Richard=
+ at work - click to see larger."></a><b>The Goodness of Strangers:</b> Brit=
+tany Smith was surprised when she reviewed her doorbell-cam at her home in =
+Manchester, Tenn.: a DoorDash driver delivering food
+was old enough that he had trouble climbing the several steps to her front =
+door. =E2=80=9CThis poor guy is struggling to get up my stairs to deliver m=
+y very capable daughter her Starbucks,=E2=80=9D she posted online, asking i=
+f anyone could identify the driver. They could: she discovered that 78-year=
+-old =E2=80=9CRichard=E2=80=9D wasn=E2=80=99t doing gig work because he wan=
+ted to get out of the house, but because his wife needed expensive medicati=
+on, and there was little left for other necessities, like food, after payin=
+g for it. Smith
+put up a fundraiser online to =E2=80=9Chelp Richard go back into retirement=
+!=E2=80=9D It broke a third of a million dollars in a few days. When DoorDa=
+sh CEO Tony Xu found out about the story, he threw in $20,000 himself, sayi=
+ng Richard had completed more than 6,000 deliveries for the company. Smith =
+stopped the fundraiser as it got to nearly $1 million, noting =E2=80=9CYou =
+all made it possible for him to retire and live comfortably for the remaind=
+er of his life!=E2=80=9D (RC/WZTV Nashville) <i>...Or until drug companies =
+crank
+up drug prices even more, whichever comes first.</i></p>
+
+<hr style=3D"text-align:center" width=3D"50%">
+<p style=3D"text-align:center">Fire Sale
+<br><b>State Department Slashes Fee to Renounce U.S. Citizenship by 80% to =
+$450</b>
+<br>AP headline</p>
+<hr style=3D"text-align:center" width=3D"50%">
+
+<p><span style=3D"color:blue;font-weight:bold;">Did You Find an Error?</spa=
+n> Check the <a href=3D"https://thisistrue.com/errata/?awt_a=3D6Ckr&awt_l=
+=3D5_09N&awt_m=3DJZckk7tGSiAPkr">Errata Page</a> for updates.</p>
+
+<p><b>This Week=E2=80=99s Contributors:</b> MS-Mike Straw, AC-Alexander Coh=
+en, RC-Randy Cassingham.</p>
+
+<hr color=3D"blue">
+
+<p><b>Stories This Week were Written/Edited</b> in Melbourne, Vic., Austral=
+ia. It was a special place for us, <a href=3D"https://residentialcruising.c=
+om/melbourne/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">more here<=
+/a> (with plenty of pics).</p>
+
+<p>You want to read this week=E2=80=99s Honorary Unsubscribe <a href=3D"htt=
+ps://honoraryunsubscribe.com/pockets-warhol/?awt_a=3D6Ckr&awt_l=3D5_09N&awt=
+_m=3DJZckk7tGSiAPkr">in the archive</a>, because you simply have to see his=
+ portrait. And yes, for blind readers, there is descriptive alt-text on pho=
+tos in the Honorary Unsubscribe archive.</p>
+
+<p>ASMR (<a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGS=
+iAPkr&b=3DAzAnaoveerIpNRXpOL8N_Q" title=3D"Wikipedia">Autonomous Sensory Me=
+ridian Response</a>) is a relaxing paresthesia some people feel in response=
+ to certain soft, repetitive sounds or visuals. Online videos designed to t=
+rigger it often feature whispering, tapping, brushing, or other gentle nois=
+es meant to calm the viewer. Many people use ASMR content as a kind of rela=
+xation aid or sleep help. There are quite a few channels on Youtube dedicat=
+ed to trying to trigger the
+effect ...which doesn=E2=80=99t work on me.</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">Last Week</span> I wrote a =
+bit about trying to do a bit of life/work balancing. For operational reason=
+s we had to miss a port in New Zealand, which sucked for me because we were=
+ going to see a friend there =E2=80=94 Jacob is one of the guys from my Fir=
+st Responder team who left Colorado a year or so after we did. (He is part =
+of the =E2=80=9Cbrain drain=E2=80=9D I <a href=3D"https://thisistrue.com/br=
+ain-drain/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">wrote about <=
+/a> in my blog last year: I was thinking specifically
+about him as I wrote that entry.)</p>
+
+<p>New Zealand and Australia were definitely part of my Bucket List, and <i=
+>This is True</i> readers were a big part of making Melbourne special.</p>
+
+<p>[<i>pause</i>]</p>
+
+<p>Well, this got longer than I intended, and I realized it would be a good=
+ article for the Residential Cruising site, so I published it <a href=3D"ht=
+tps://ResidentialCruising.com/melbourne/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=
+=3DJZckk7tGSiAPkr">there on Monday</a>. It=E2=80=99s better to have it on t=
+he web anyway, since it=E2=80=99s packed with seven photos and a short audi=
+o file. And yes, Residential Cruising has alt-text on its illustrations too=
+.</p>
+
+<hr color=3D"blue">
+
+<p><span style=3D"color:blue;font-weight:bold;">Ten Years Ago in True:</spa=
+n> The original! =E2=80=94 or is it? Well, read about <a href=3D"https://th=
+isistrue.com/let-the-public-decide/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZck=
+k7tGSiAPkr">Boaty McBoatface</a>, what led up to the meme, and what has hap=
+pened with it since, including my own very-well-deserved slam at Boeing in =
+2019.</p>
+
+<p>This Week=E2=80=99s Story of the Week (you=E2=80=99re welcome to share i=
+t), about helping Richard retire, is the Story of the Week, which means you=
+=E2=80=99re welcome to share it from <a href=3D"https://clicks.aweber.com/y=
+/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3Dgm9OV.YNXRNA3ZMIgexR7w">Telegram</a>,=
+ <a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=
+=3DOCYxb.F3XrKkPex6kYvHTg">Mastodon</a>, <a href=3D"https://clicks.aweber.c=
+om/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3Dky4T2GDxGgMf7worEMRsOw">Instagram=
+</a>, <a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAP=
+kr&b=3DLciFrxhXitJe_kIn2_Eppw">Threads</a>, <a href=3D"https://clicks.awebe=
+r.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSiAPkr&b=3DLCl1GEHXlwACf5C6l7T9Yg">Bluesk=
+y</a>, and/or <a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZck=
+k7tGSiAPkr&b=3Dzwa1qhmSkkxpCt8.jt8GrQ">Facebook</a>, or grab from any of th=
+ose to post elsewhere, and again there is more about the story <a href=3D"h=
+ttps://thisistrue.com/lunch-lady/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7=
+tGSiAPkr">in my blog</a>.</p>
+
+<p><b>This Week=E2=80=99s Sunday Reading:</b> You wanna piece of me?! When =
+an obliviot doesn't learn the first time ...and then claims to be a hero(!!=
+?!) From my blog in 2010. <a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_=
+09N&m=3DJZckk7tGSiAPkr&b=3DO2ehhNSuOSAlcvMMTYyV.A">Animals Love Him, Too (N=
+om Nom Nom)</a>.</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">The Latest Honorary Unsubsc=
+ribe</span> goes to <b><a href=3D"https://honoraryunsubscribe.com/pockets-w=
+arhol/?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr" title=3D"Click to=
+ read in the archive.">Pockets Warhol</a></b>. No, really. Even if a little=
+ sad, this one is actually a <i>fun</i> 2-minute Honorary Unsubscribe.</p>
+
+<ul><li><a href=3D"https://clicks.aweber.com/y/ct/?l=3D5_09N&m=3DJZckk7tGSi=
+APkr&b=3DBh9Vb6iUrxWnTnteowllhA">Honorary Unsubscribe Archive</a>.</li></ul>
+
+<hr color=3D"blue">
+
+<p><span style=3D"color:blue;font-weight:bold;">Basic Subscriptions to <i>T=
+his is True</i> are Free</span> at=20
+<a href=3D"https://thisistrue.com?awt_a=3D6Ckr&awt_l=3D5_09N&awt_m=3DJZckk7=
+tGSiAPkr">https://thisistrue.com</a>. All stories are completely rewritten =
+using facts=20
+from the noted sources. <b>This is True</b>=C2=AE (and <b>Get Out of Hell F=
+ree</b>=C2=AE and <b>Stella=20
+Awards</b>=C2=AE) are registered trademarks of ThisisTrue.Inc. Published we=
+ekly by ThisisTrue.Inc, PO Box 666,=20
+Ridgway CO 81432 USA (ISSN 1521-1932).</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">Copyright =C2=A92026 by Ran=
+dy Cassingham,</span> All Rights Reserved.=20
+<b>All</b> broadcast, publication, retransmission to email lists, web site =
+or social media posting, or any other copying or storage,=20
+in any medium, online or not, is <b>strictly prohibited</b> without <i>prio=
+r</i> written permission from the author. Manual forwarding=20
+by email to friends is allowed <b>if</b> 1) the text is forwarded <u>in its=
+ entirety</u> from the =E2=80=9CSince 1994=E2=80=9D line on top=20
+through the end of this paragraph and 2) <b>No fee</b> is charged. I <i>req=
+uest</i> that you forward no more than three copies to any one=20
+person =E2=80=94 after that, they should get their own free subscription. I=
+ appreciate people who report violations of my copyright.</p>
+<ul><li>This issue sent to mgrand@markgrand.com</li>
+<li>If you missed it, <a href=3D"https://thisistrue.com/lastweek/?awt_a=3D6=
+Ckr&awt_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">Last Week=E2=80=99s Issue</a></li>
+<li>This is the free edition with sample stories from the full edition. To =
+get them all see <a href=3D"https://thisistrue.com/upgrade/?awt_a=3D6Ckr&aw=
+t_l=3D5_09N&awt_m=3DJZckk7tGSiAPkr">Info
+on Upgrades here</a>.</li></ul>
+
+<div>&nbsp;</div><div align=3D"center" id=3D"aweber_container" style=3D"bac=
+kground-color:#ffffff; width:100% !important"><div id=3D"aweber_rem" style=
+=3D"box-sizing:border-box; color:#000000 !important; font-family:Helvetica,=
+Arial,sans-serif !important; font-size:12px !important; line-height:16px; m=
+argin:0px; max-width:600px; padding:0px 8px; width:100%"><!--[if gte mso 9]=
+><table width=3D"600" style=3D"color: #000000;font-family: Helvetica, Arial=
+, sans-serif;font-size: 12px;line-height: 16px;"><tr><td style=3D"padding:8=
+px;"><![endif]--><div class=3D"rem_align" style=3D"text-align:center;"><spa=
+n style=3D"color:#000000 !important"><br><br>ThisIsTrue.Inc<br>PO Box 666<b=
+r>Ridgway CO 81432<br>USA</span><br><br><a href=3D"https://www.aweber.com/z=
+/r/?HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=3D" rel=3D"noopener noreferrer" sty=
+le=3D"color: #000000;" target=3D"_blank"><span style=3D"color:#000000 !impo=
+rtant">Unsubscribe</span></a> &nbsp; | &nbsp; <a href=3D"https://www.aweber=
+.com/z/r/?HCwMbCwctCzsjIxsLEyctEa0bAwcDGzMbMw=3D" rel=3D"noopener noreferre=
+r" style=3D"color: #000000;" target=3D"_blank"><span style=3D"color:#000000=
+ !important">Change&nbsp;Subscriber&nbsp;Options</span></a><br><br></div><!=
+--[if gte mso 9]></td></tr></table><![endif]--></div></div><img src=3D"http=
+s://openrate.aweber.com/y/o/?l=3D5_09N&m=3DJZckk7tGSiAPkr" width=3D"1" heig=
+ht=3D"1"></body></html>
+--===============1719978333872135302==--

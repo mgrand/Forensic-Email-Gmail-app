@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-unclaimed-funds.eml",
+  "_description": "Lottery scam using 'unclaimed funds' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

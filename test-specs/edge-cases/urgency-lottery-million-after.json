@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-lottery-million-after.eml",
+  "_description": "Lottery scam with prize context after 'million' ($2 million prize) — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

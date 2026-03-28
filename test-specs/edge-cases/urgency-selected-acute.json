@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-selected-acute.eml",
+  "_description": "Lottery scam using acute accent as apostrophe (you´ve been selected) — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

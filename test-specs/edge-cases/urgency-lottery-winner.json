@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-lottery-winner.eml",
+  "_description": "Lottery scam using 'lottery winner' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

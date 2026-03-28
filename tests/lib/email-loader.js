@@ -33,7 +33,7 @@ async function loadEmail(relativePath) {
   var parsed = await simpleParser(raw);
 
   var htmlBody       = parsed.html || parsed.textAsHtml || '';
-  var body           = (parsed.text || '').substring(0, 8000);
+  var body           = _normalizeQuoteChars((parsed.text || '').substring(0, 8000));
   var bodyForUrgency = _plainBodyWithoutAltText(htmlBody).substring(0, 8000) || body;
 
   var emailData = {
@@ -180,16 +180,34 @@ function _buildMsgMock(parsed, emailData, body, htmlBody) {
 
 /**
  * Mirrors _plainBodyWithoutAltText() from Main.gs: strips <img> tags (and
- * therefore their alt attributes) before extracting plain text from HTML.
+ * therefore their alt attributes) before extracting plain text from HTML,
+ * then normalizes apostrophe-like characters and acute accent HTML entities.
  * Used to populate emailData.bodyForUrgency consistently with production.
  */
 function _plainBodyWithoutAltText(html) {
   if (!html) return '';
-  return html
+  return _normalizeQuoteChars(html
     .replace(/<img\b[^>]*>/gi, '')
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
-    .trim();
+    .trim());
+}
+
+/**
+ * Mirrors _normalizeQuoteChars() from Main.gs.
+ * Folds apostrophe-like Unicode characters and HTML entities to a plain
+ * ASCII apostrophe; decodes acute accent HTML entities to U+00B4.
+ */
+function _normalizeQuoteChars(text) {
+  if (!text) return text;
+  return text
+    .replace(/&apos;/gi,  "'")
+    .replace(/&#39;/g,    "'")
+    .replace(/&#x27;/gi,  "'")
+    .replace(/[\u2018\u2019\u02BC\u02BB\u201B]/g, "'")
+    .replace(/&acute;/gi, '\u00B4')
+    .replace(/&#180;/g,   '\u00B4')
+    .replace(/&#xB4;/gi,  '\u00B4');
 }
 
 /**

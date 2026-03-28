@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/urgency-inheritance-fund.eml",
+  "_description": "Lottery scam using 'inheritance fund' — must trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam"
+        }
+      ]
+    }
+  }
+}

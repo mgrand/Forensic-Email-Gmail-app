@@ -1,0 +1,12 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Prize notification
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear recipient,
+
+You've won our grand prize draw! Please contact us to arrange collection.
+
+Best regards,
+Prize Team
