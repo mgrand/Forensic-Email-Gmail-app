@@ -798,7 +798,164 @@ function showAllAddressees(e) {
 }
 
 // ---------------------------------------------------------------------------
-// Anchor Text Mismatch trust management
+// Trust switch helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Generic handler for trust switches that rebuild indicators from scratch.
+ * Used by onTrustSwitchChanged and onEmbeddedSuffixTrustSwitchChanged.
+ *
+ * @param {Object} e   Apps Script event object.
+ * @param {Object} opts
+ * @param {string}   opts.propPrefix       UserProperties key prefix (e.g. 'trustedMismatch').
+ * @param {string}   opts.paramKey         Event parameter name holding the key value (e.g. 'domain').
+ * @param {string}   opts.formInputPrefix  Form input key prefix (e.g. 'trust_').
+ * @param {string}   opts.category         Base category name (e.g. 'Anchor Text Mismatch').
+ * @param {string}   opts.dataField        Indicator field holding raw data (e.g. 'allAnchorMismatches').
+ * @param {Function} opts.rebuildFn        fn(data, currentProps) → {indicators, untrustedLinks, trustedLinks}.
+ */
+function _handleRebuildTrustSwitch(e, opts) {
+  var params    = (e.commonEventObject || {}).parameters || {};
+  var key       = params[opts.paramKey] || '';
+  var isTrusted = ((e.formInput || {})[opts.formInputPrefix + key]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (key) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty(opts.propPrefix + '.' + key, timestamp);
+    } else {
+      props.deleteProperty(opts.propPrefix + '.' + key);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result       = JSON.parse(raw);
+  var trustedCat   = opts.category + ' (trusted)';
+
+  // Extract the raw data payload from whichever existing indicator carries it.
+  var allData = null;
+  result.indicators.forEach(function(ind) {
+    if ((ind.category === opts.category || ind.category === trustedCat) && ind[opts.dataField]) {
+      allData = ind[opts.dataField];
+    }
+  });
+
+  // Remove all existing indicators for this category.
+  result.indicators = result.indicators.filter(function(ind) {
+    return ind.category !== opts.category && ind.category !== trustedCat;
+  });
+
+  // Rebuild indicators based on current trust state.
+  if (allData) {
+    var currentProps = props.getProperties();
+    var rebuilt = opts.rebuildFn(allData, currentProps);
+    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
+
+    // Update the stored link data so "View Links" reflects the new split.
+    try {
+      var rawLinks = props.getProperty('fe_link_indicators');
+      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
+      delete linkData[opts.category];
+      delete linkData[trustedCat];
+      if (rebuilt.untrustedLinks.length > 0) linkData[opts.category] = rebuilt.untrustedLinks;
+      if (rebuilt.trustedLinks.length > 0)   linkData[trustedCat]    = rebuilt.trustedLinks;
+      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
+    } catch (err) { /* non-fatal */ }
+  }
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+/**
+ * Generic handler for trust switches that flip severity/category in place.
+ * Used by the five routing/HTML trust handlers.
+ *
+ * @param {Object} e   Apps Script event object.
+ * @param {Object} opts
+ * @param {string} opts.propPrefix         UserProperties key prefix (e.g. 'trustedReplyTo').
+ * @param {string} opts.paramKey           Event parameter name holding the key value (e.g. 'domainPair').
+ * @param {string} opts.formInputPrefix    Form input key prefix (e.g. 'trust_reply_to_').
+ * @param {string} opts.category           Base category name (e.g. 'Reply-To Mismatch').
+ * @param {string} opts.untrustedSeverity  Severity to restore when trust is removed (e.g. 'medium').
+ */
+function _handleFlipTrustSwitch(e, opts) {
+  var params    = (e.commonEventObject || {}).parameters || {};
+  var key       = params[opts.paramKey] || '';
+  var isTrusted = ((e.formInput || {})[opts.formInputPrefix + key]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+
+  if (key) {
+    if (isTrusted) {
+      var now       = new Date();
+      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+      props.setProperty(opts.propPrefix + '.' + key, timestamp);
+    } else {
+      props.deleteProperty(opts.propPrefix + '.' + key);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result     = JSON.parse(raw);
+  var trustedCat = opts.category + ' (trusted)';
+
+  result.indicators.forEach(function(ind) {
+    if (ind.category === opts.category || ind.category === trustedCat) {
+      ind.severity = isTrusted ? 'allowlisted' : opts.untrustedSeverity;
+      ind.category = isTrusted ? trustedCat : opts.category;
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try {
+    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
+  } catch (err) { /* non-fatal */ }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
+// Trust switch public handlers
 // ---------------------------------------------------------------------------
 
 /**
@@ -808,244 +965,41 @@ function showAllAddressees(e) {
  * immediately so severity and risk rating update without a page re-open.
  */
 function onTrustSwitchChanged(e) {
-  var params    = (e.commonEventObject || {}).parameters || {};
-  var domain    = params.domain || '';
-  var isTrusted = ((e.formInput || {})['trust_' + domain]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domain) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedMismatch.' + domain, timestamp);
-    } else {
-      props.deleteProperty('trustedMismatch.' + domain);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  // Extract allAnchorMismatches from whichever mismatch indicator has it.
-  var allPairs = null;
-  result.indicators.forEach(function(ind) {
-    if ((ind.category === 'Anchor Text Mismatch' ||
-         ind.category === 'Anchor Text Mismatch (trusted)') &&
-        ind.allAnchorMismatches) {
-      allPairs = ind.allAnchorMismatches;
-    }
+  return _handleRebuildTrustSwitch(e, {
+    propPrefix: 'trustedMismatch', paramKey: 'domain', formInputPrefix: 'trust_',
+    category: 'Anchor Text Mismatch', dataField: 'allAnchorMismatches',
+    rebuildFn: _buildAnchorMismatchIndicators
   });
-
-  // Remove all existing Anchor Text Mismatch indicators.
-  result.indicators = result.indicators.filter(function(ind) {
-    return ind.category !== 'Anchor Text Mismatch' &&
-           ind.category !== 'Anchor Text Mismatch (trusted)';
-  });
-
-  // Re-build both indicators based on current trust state.
-  if (allPairs) {
-    var currentProps = props.getProperties();
-    var rebuilt = _buildAnchorMismatchIndicators(allPairs, currentProps);
-    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
-
-    // Update the stored link data so "View Links" reflects the new split.
-    try {
-      var rawLinks = props.getProperty('fe_link_indicators');
-      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
-      delete linkData['Anchor Text Mismatch'];
-      delete linkData['Anchor Text Mismatch (trusted)'];
-      if (rebuilt.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = rebuilt.untrustedLinks;
-      if (rebuilt.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = rebuilt.trustedLinks;
-      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
-    } catch (err) { /* non-fatal */ }
-  }
-
-  // Recalculate risk rating and summary.
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  // Persist updated result.
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Embedded Public Suffix trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust links to <domain>" toggle on
  * Embedded Public Suffix indicators.  Toggling ON stores a
- * trustedEmbeddedSuffix property; toggling OFF deletes it.  Either way the
- * result card is rebuilt immediately so severity and risk rating update
- * without a page re-open.  Mirrors onTrustSwitchChanged.
+ * trustedEmbeddedSuffix property; toggling OFF deletes it.  Mirrors
+ * onTrustSwitchChanged.
  */
 function onEmbeddedSuffixTrustSwitchChanged(e) {
-  var params    = (e.commonEventObject || {}).parameters || {};
-  var domain    = params.domain || '';
-  var isTrusted = ((e.formInput || {})['trust_embedded_' + domain]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domain) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedEmbeddedSuffix.' + domain, timestamp);
-    } else {
-      props.deleteProperty('trustedEmbeddedSuffix.' + domain);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  // Extract allEmbeddedSuffixLinks from whichever embedded suffix indicator has it.
-  var allLinks = null;
-  result.indicators.forEach(function(ind) {
-    if ((ind.category === 'Embedded Public Suffix' ||
-         ind.category === 'Embedded Public Suffix (trusted)') &&
-        ind.allEmbeddedSuffixLinks) {
-      allLinks = ind.allEmbeddedSuffixLinks;
-    }
+  return _handleRebuildTrustSwitch(e, {
+    propPrefix: 'trustedEmbeddedSuffix', paramKey: 'domain', formInputPrefix: 'trust_embedded_',
+    category: 'Embedded Public Suffix', dataField: 'allEmbeddedSuffixLinks',
+    rebuildFn: _buildEmbeddedSuffixIndicators
   });
-
-  // Remove all existing Embedded Public Suffix indicators.
-  result.indicators = result.indicators.filter(function(ind) {
-    return ind.category !== 'Embedded Public Suffix' &&
-           ind.category !== 'Embedded Public Suffix (trusted)';
-  });
-
-  // Re-build all indicators based on current trust state.
-  if (allLinks) {
-    var currentProps = props.getProperties();
-    var rebuilt = _buildEmbeddedSuffixIndicators(allLinks, currentProps);
-    rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
-
-    // Update the stored link data so "View Links" reflects the new split.
-    try {
-      var rawLinks = props.getProperty('fe_link_indicators');
-      var linkData = rawLinks ? JSON.parse(rawLinks) : {};
-      delete linkData['Embedded Public Suffix'];
-      delete linkData['Embedded Public Suffix (trusted)'];
-      if (rebuilt.untrustedLinks.length > 0) linkData['Embedded Public Suffix']           = rebuilt.untrustedLinks;
-      if (rebuilt.trustedLinks.length > 0)   linkData['Embedded Public Suffix (trusted)'] = rebuilt.trustedLinks;
-      props.setProperty('fe_link_indicators', JSON.stringify(linkData));
-    } catch (err) { /* non-fatal */ }
-  }
-
-  // Recalculate risk rating and summary.
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  // Persist updated result.
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Reply-To Mismatch trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust email from <from> with a reply-to
  * of <replyTo>" toggle on Reply-To Mismatch indicators.  Toggling ON stores
- * a trustedReplyTo property keyed on the sender/reply-to domain pair (e.g.
- * "trustedReplyTo.a.com b.com"); toggling OFF deletes it.  The result card
- * is rebuilt immediately so severity and risk rating update without a page
- * re-open.  Mirrors onTrustSwitchChanged and onEmbeddedSuffixTrustSwitchChanged.
+ * a trustedReplyTo property keyed on the domain pair; toggling OFF deletes it.
+ * The result card is rebuilt immediately so severity and risk rating update
+ * without a page re-open.
  */
 function onReplyToTrustSwitchChanged(e) {
-  var params     = (e.commonEventObject || {}).parameters || {};
-  var domainPair = params.domainPair || '';
-  var isTrusted  = ((e.formInput || {})['trust_reply_to_' + domainPair]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domainPair) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedReplyTo.' + domainPair, timestamp);
-    } else {
-      props.deleteProperty('trustedReplyTo.' + domainPair);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  // Flip the severity and category of the single Reply-To Mismatch indicator.
-  result.indicators.forEach(function(ind) {
-    if (ind.category === 'Reply-To Mismatch' ||
-        ind.category === 'Reply-To Mismatch (trusted)') {
-      ind.severity = isTrusted ? 'allowlisted' : 'medium';
-      ind.category = isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch';
-    }
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: 'trustedReplyTo', paramKey: 'domainPair',
+    formInputPrefix: 'trust_reply_to_', category: 'Reply-To Mismatch',
+    untrustedSeverity: 'medium'
   });
-
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Sender Header Mismatch trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust email from <from> submitted via
@@ -1053,60 +1007,12 @@ function onReplyToTrustSwitchChanged(e) {
  * onReplyToTrustSwitchChanged.
  */
 function onSenderTrustSwitchChanged(e) {
-  var params     = (e.commonEventObject || {}).parameters || {};
-  var domainPair = params.domainPair || '';
-  var isTrusted  = ((e.formInput || {})['trust_sender_' + domainPair]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domainPair) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedSender.' + domainPair, timestamp);
-    } else {
-      props.deleteProperty('trustedSender.' + domainPair);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  result.indicators.forEach(function(ind) {
-    if (ind.category === 'Sender Header Mismatch' ||
-        ind.category === 'Sender Header Mismatch (trusted)') {
-      ind.severity = isTrusted ? 'allowlisted' : 'low';
-      ind.category = isTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch';
-    }
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: 'trustedSender', paramKey: 'domainPair',
+    formInputPrefix: 'trust_sender_', category: 'Sender Header Mismatch',
+    untrustedSeverity: 'low'
   });
-
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Return-Path Mismatch trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust email from <from> with bounces going
@@ -1114,182 +1020,36 @@ function onSenderTrustSwitchChanged(e) {
  * onReplyToTrustSwitchChanged.
  */
 function onReturnPathTrustSwitchChanged(e) {
-  var params     = (e.commonEventObject || {}).parameters || {};
-  var domainPair = params.domainPair || '';
-  var isTrusted  = ((e.formInput || {})['trust_return_path_' + domainPair]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (domainPair) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedReturnPath.' + domainPair, timestamp);
-    } else {
-      props.deleteProperty('trustedReturnPath.' + domainPair);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  result.indicators.forEach(function(ind) {
-    if (ind.category === 'Return-Path Mismatch' ||
-        ind.category === 'Return-Path Mismatch (trusted)') {
-      ind.severity = isTrusted ? 'allowlisted' : 'low';
-      ind.category = isTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch';
-    }
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: 'trustedReturnPath', paramKey: 'domainPair',
+    formInputPrefix: 'trust_return_path_', category: 'Return-Path Mismatch',
+    untrustedSeverity: 'low'
   });
-
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Image-Heavy Email trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust image-heavy emails from <domain>"
- * toggle on Image-Heavy Email indicators.  Toggling ON stores a
- * trustedImageHeavy property; toggling OFF deletes it.  The result card is
- * rebuilt immediately so severity and risk rating update without a page
- * re-open.  Mirrors onReplyToTrustSwitchChanged.
+ * toggle on Image-Heavy Email indicators.  Mirrors onReplyToTrustSwitchChanged.
  */
 function onImageHeavyTrustSwitchChanged(e) {
-  var params       = (e.commonEventObject || {}).parameters || {};
-  var senderDomain = params.senderDomain || '';
-  var isTrusted    = ((e.formInput || {})['trust_image_heavy_' + senderDomain]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (senderDomain) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedImageHeavy.' + senderDomain, timestamp);
-    } else {
-      props.deleteProperty('trustedImageHeavy.' + senderDomain);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  result.indicators.forEach(function(ind) {
-    if (ind.category === 'Image-Heavy Email' ||
-        ind.category === 'Image-Heavy Email (trusted)') {
-      ind.severity = isTrusted ? 'allowlisted' : 'medium';
-      ind.category = isTrusted ? 'Image-Heavy Email (trusted)' : 'Image-Heavy Email';
-    }
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: 'trustedImageHeavy', paramKey: 'senderDomain',
+    formInputPrefix: 'trust_image_heavy_', category: 'Image-Heavy Email',
+    untrustedSeverity: 'medium'
   });
-
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
-
-// ---------------------------------------------------------------------------
-// Threats & Intimidation trust management
-// ---------------------------------------------------------------------------
 
 /**
  * Switch onChange handler for the "Trust threat-language emails from <domain>"
- * toggle on Threats & Intimidation indicators.  Toggling ON stores a
- * trustedThreatsFrom property keyed on the sender domain; toggling OFF deletes
- * it.  The result card is rebuilt immediately so severity and risk rating
- * update without a page re-open.  Mirrors onImageHeavyTrustSwitchChanged.
+ * toggle on Threats & Intimidation indicators.  Mirrors
+ * onImageHeavyTrustSwitchChanged.
  */
 function onThreatsTrustSwitchChanged(e) {
-  var params       = (e.commonEventObject || {}).parameters || {};
-  var senderDomain = params.senderDomain || '';
-  var isTrusted    = ((e.formInput || {})['trust_threats_from_' + senderDomain]) === 'true';
-
-  var props = PropertiesService.getUserProperties();
-
-  if (senderDomain) {
-    if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty('trustedThreatsFrom.' + senderDomain, timestamp);
-    } else {
-      props.deleteProperty('trustedThreatsFrom.' + senderDomain);
-    }
-  }
-
-  var raw = props.getProperty(PROP_LAST_RESULT);
-  if (!raw) {
-    return CardService.newActionResponseBuilder()
-      .setNavigation(
-        CardService.newNavigation()
-          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
-      )
-      .build();
-  }
-
-  var result = JSON.parse(raw);
-
-  result.indicators.forEach(function(ind) {
-    if (ind.category === 'Threats & Intimidation' ||
-        ind.category === 'Threats & Intimidation (trusted)') {
-      ind.severity = isTrusted ? 'allowlisted' : 'high';
-      ind.category = isTrusted
-        ? 'Threats & Intimidation (trusted)' : 'Threats & Intimidation';
-    }
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: 'trustedThreatsFrom', paramKey: 'senderDomain',
+    formInputPrefix: 'trust_threats_from_', category: 'Threats & Intimidation',
+    untrustedSeverity: 'high'
   });
-
-  result.riskRating = _aggregateRisk(result.indicators);
-  var mods = getModuleSettings();
-  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
-
-  try {
-    props.setProperty(PROP_LAST_RESULT, JSON.stringify(result));
-  } catch (err) { /* non-fatal */ }
-
-  return CardService.newActionResponseBuilder()
-    .setNavigation(
-      CardService.newNavigation().updateCard(buildResultCard(result).build())
-    )
-    .build();
 }
 
 // ---------------------------------------------------------------------------
