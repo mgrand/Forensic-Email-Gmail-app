@@ -41,7 +41,7 @@ function buildResultCard(result) {
     )
     .addWidget(
       CardService.newTextParagraph()
-        .setText(_formatRiskRating(riskRating) + ' risk')
+        .setText(_formatRiskRating(riskRating, result.indicators) + ' risk')
     )
     .addWidget(
       CardService.newTextParagraph().setText(summary)
@@ -1305,9 +1305,12 @@ function _formatCategory(cat) {
  * CardService TextParagraph supports <b>, <i>, <font color="...">.
  * Background colors and animations are not supported by the platform.
  */
-function _formatRiskRating(rating) {
+function _formatRiskRating(rating, indicators) {
   switch ((rating || '').toUpperCase()) {
-    case 'LOW':      return '<font color="#B8860B">LOW</font>';
+    case 'LOW':
+      return (indicators && indicators.length === 0)
+        ? '<font color="#2E7D32"><b>LOW</b></font>'
+        : '<font color="#B8860B">LOW</font>';
     case 'MEDIUM':   return '<font color="#CC6600"><b>\u26A0\uFE0F MEDIUM</b></font>';
     case 'HIGH':     return '<font color="#CC0000"><b>\u26A0\uFE0F HIGH \u26A0\uFE0F</b></font>';
     case 'CRITICAL': return '<font color="#8B0000"><b>\uD83D\uDEA8 CRITICAL \uD83D\uDEA8</b></font>';

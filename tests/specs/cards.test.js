@@ -64,6 +64,8 @@ describe('buildResultCard()', function () {
     var texts = widgetsOfType(riskSection, 'TextParagraph');
     expect(texts.length).toBeGreaterThanOrEqual(3);
     expect(texts[1]._text).toContain('LOW');
+    expect(texts[1]._text).toContain('#2E7D32');   // green — clean bill of health
+    expect(texts[1]._text).toContain('<b>');        // bold
     expect(texts[2]._text).toContain('No issues detected.');
 
     // Threat Indicators section — should say no indicators
@@ -73,6 +75,23 @@ describe('buildResultCard()', function () {
     expect(indTexts.some(function (t) {
       return t._text.indexOf('No threat indicators') !== -1;
     })).toBe(true);
+  });
+
+  test('LOW risk with indicators present uses dark goldenrod, not green', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW',
+      summary:    'Minor concerns detected.',
+      indicators: [
+        { module: 'Email Routing', severity: 'low', category: 'Reply-To Mismatch', description: 'Reply-To differs from sender.' }
+      ]
+    });
+
+    var riskSection = findSection(card, 'Risk Assessment');
+    var texts = widgetsOfType(riskSection, 'TextParagraph');
+    expect(texts[1]._text).toContain('LOW');
+    expect(texts[1]._text).toContain('#B8860B');   // dark goldenrod — minor concern
+    expect(texts[1]._text).not.toContain('#2E7D32'); // not green
   });
 
   test('renders indicator widgets for MEDIUM risk', function () {
