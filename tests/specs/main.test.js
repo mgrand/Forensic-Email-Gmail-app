@@ -76,6 +76,48 @@ describe('_headerSection()', function () {
 });
 
 // ---------------------------------------------------------------------------
+// _plainBodyWithoutAltText
+// ---------------------------------------------------------------------------
+
+describe('_plainBodyWithoutAltText()', function () {
+  test('returns empty string for falsy input', function () {
+    var ctx = createMainContext();
+    expect(ctx._plainBodyWithoutAltText(null)).toBe('');
+    expect(ctx._plainBodyWithoutAltText(undefined)).toBe('');
+    expect(ctx._plainBodyWithoutAltText('')).toBe('');
+  });
+
+  test('strips non-img tags and replaces them with a space', function () {
+    var ctx = createMainContext();
+    expect(ctx._plainBodyWithoutAltText('<p>Hello <b>world</b></p>')).toBe('Hello world');
+  });
+
+  test('drops <img> tags entirely (no replacement space)', function () {
+    var ctx = createMainContext();
+    // img between two words — no extra space should be inserted
+    expect(ctx._plainBodyWithoutAltText('before<img src="x.png" alt="pic">after'))
+      .toBe('beforeafter');
+  });
+
+  test('handles <img> whose attribute value contains ">"', function () {
+    var ctx = createMainContext();
+    // The '>' inside alt="a>b" must not end the tag early.
+    expect(ctx._plainBodyWithoutAltText('A<img alt="a>b" src="x.png">B')).toBe('AB');
+  });
+
+  test('handles a non-img tag whose attribute value contains ">"', function () {
+    var ctx = createMainContext();
+    // The '>' inside data-x="1>0" must not end the tag early, leaving ">text" visible.
+    expect(ctx._plainBodyWithoutAltText('<span data-x="1>0">text</span>')).toBe('text');
+  });
+
+  test('collapses multiple spaces and trims', function () {
+    var ctx = createMainContext();
+    expect(ctx._plainBodyWithoutAltText('  <p>  hello  </p>  ')).toBe('hello');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // _extractLinks
 // ---------------------------------------------------------------------------
 

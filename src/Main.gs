@@ -268,11 +268,43 @@ function _buildEmailData(msg, truncate) {
 
 function _plainBodyWithoutAltText(html) {
   if (!html) return '';
-  return _normalizeQuoteChars(html
-    .replace(/<img\b[^>]*>/gi, '')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim());
+  var result = [];
+  var i      = 0;
+  var len    = html.length;
+
+  while (i < len) {
+    var lt = html.indexOf('<', i);
+    if (lt === -1) { result.push(html.slice(i)); break; }
+
+    // Collect text before this tag.
+    if (lt > i) result.push(html.slice(i, lt));
+
+    // Scan to the real tag-end '>', honouring quoted attribute values so that
+    // a '>' inside an attribute (e.g. data-x="a>b") does not end the tag early.
+    var j      = lt + 1;
+    var inQ    = '';
+    var tagEnd = -1;
+    while (j < len) {
+      var ch = html.charAt(j);
+      if (inQ) {
+        if (ch === inQ) inQ = '';
+      } else {
+        if      (ch === '"' || ch === "'") inQ = ch;
+        else if (ch === '>')              { tagEnd = j; break; }
+      }
+      j++;
+    }
+
+    if (tagEnd === -1) { result.push(html.slice(lt)); break; } // unclosed tag
+
+    // <img> tags are dropped entirely; all other tags become a single space.
+    var tagName = (html.substring(lt + 1, tagEnd).match(/^\/?(\w+)/) || [])[1] || '';
+    if (tagName.toLowerCase() !== 'img') result.push(' ');
+
+    i = tagEnd + 1;
+  }
+
+  return _normalizeQuoteChars(result.join('').replace(/\s+/g, ' ').trim());
 }
 
 // Normalizes apostrophe-like characters and acute accent HTML entities so that
