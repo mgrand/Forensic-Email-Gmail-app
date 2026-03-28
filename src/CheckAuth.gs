@@ -40,6 +40,32 @@ function checkAuthentication(headers, from) {
   var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
 
   if (!headers.authResults && !headers.arcAuthResults) {
+    var fromDomain = _registeredDomain(_extractDomain(from || ''));
+    var toDomain   = _registeredDomain(_extractDomain(headers.to || ''));
+    var sameDomain = fromDomain && toDomain && fromDomain === toDomain;
+
+    if (sameDomain) {
+      var hasRoutingHeaders =
+        (headers.receivedCount    || 0) > 0 ||
+        (headers.xReceivedCount   || 0) > 0 ||
+        !!headers.dkimSignature         ||
+        !!headers.xForwardedTo          ||
+        !!headers.xOriginalTo           ||
+        !!headers.xGoogleSmtpSource;
+
+      if (!hasRoutingHeaders) {
+        // The From and To addresses share the same registered domain and none
+        // of the headers that would be added by an external mail server are
+        // present (no Received, X-Received, DKIM-Signature, X-Forwarded-To,
+        // X-Original-To, or X-Google-Smtp-Source).  The email was almost
+        // certainly composed and delivered entirely within the same mail system
+        // and never passed through an external MTA.  In that case, no
+        // Authentication-Results header is expected, so the absence of one is
+        // not suspicious.
+        return indicators;
+      }
+    }
+
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'No Authentication Headers',

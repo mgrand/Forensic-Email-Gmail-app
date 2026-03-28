@@ -261,7 +261,16 @@ function _buildEmailData(msg, truncate) {
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',
       xGoogleOriginalFrom: msg.getHeader('X-Google-Original-From') || '',
       resentFrom:          msg.getHeader('Resent-From') || '',
-      resentSender:        msg.getHeader('Resent-Sender') || ''
+      resentSender:        msg.getHeader('Resent-Sender') || '',
+      // Routing-indicator headers — used by checkAuthentication() to determine
+      // whether an email with no Authentication-Results passed through any
+      // external mail server.
+      receivedCount:     _countHeaders(headerSection, 'Received'),
+      xReceivedCount:    _countHeaders(headerSection, 'X-Received'),
+      dkimSignature:     _getFirstHeader(headerSection, 'DKIM-Signature'),
+      xForwardedTo:      _getFirstHeader(headerSection, 'X-Forwarded-To'),
+      xOriginalTo:       _getFirstHeader(headerSection, 'X-Original-To'),
+      xGoogleSmtpSource: msg.getHeader('X-Google-Smtp-Source') || ''
     }
   };
 }

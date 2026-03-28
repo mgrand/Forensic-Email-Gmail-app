@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Feedback on Version Beta 1, build 432.eml",
+  "_description": "Intra-org email (same domain From+To, no routing headers) — No Authentication Headers must not fire",
+  "modules": {
+    "auth": { "noIndicators": true }
+  }
+}

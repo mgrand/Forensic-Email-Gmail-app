@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/no-auth-headers-cross-domain.eml",
+  "_description": "Cross-domain email with no auth headers — No Authentication Headers indicator must still fire",
+  "modules": {
+    "auth": {
+      "indicators": [
+        { "severity": "medium", "category": "No Authentication Headers" }
+      ]
+    }
+  }
+}

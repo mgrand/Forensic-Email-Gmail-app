@@ -72,6 +72,13 @@ async function loadEmail(relativePath) {
       xGoogleOriginalFrom: _getHeader(parsed, 'x-google-original-from'),
       resentFrom:          _getHeader(parsed, 'resent-from'),
       resentSender:        _getHeader(parsed, 'resent-sender'),
+      // Routing-indicator headers — mirrors the fields added in Main.gs.
+      receivedCount:     _countHeader(parsed, 'received'),
+      xReceivedCount:    _countHeader(parsed, 'x-received'),
+      dkimSignature:     _getHeader(parsed, 'dkim-signature'),
+      xForwardedTo:      _getHeader(parsed, 'x-forwarded-to'),
+      xOriginalTo:       _getHeader(parsed, 'x-original-to'),
+      xGoogleSmtpSource: _getHeader(parsed, 'x-google-smtp-source'),
     },
   };
 
