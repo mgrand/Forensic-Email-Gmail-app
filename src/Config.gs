@@ -88,7 +88,12 @@ var CONFIG = {
   // before the email is flagged as a mass mailing. Emails with more unique
   // recipient domains than this threshold are unlikely to be legitimate
   // one-to-one or small-group messages.
-  MASS_RECIPIENT_DOMAIN_THRESHOLD: 6
+  MASS_RECIPIENT_DOMAIN_THRESHOLD: 6,
+
+  // Email address to which module error reports are sent when a user clicks
+  // the "Report this error" button on a Module Error indicator. Pre-filled
+  // into the mailto: link constructed by the card builder.
+  SUPPORT_EMAIL: 'forensic-email@markgrand.com'
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -97,7 +102,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 429;
+var BUILD_NUMBER = 430;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

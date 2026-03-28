@@ -21,14 +21,14 @@ function analyzeEmailLocally(emailData, message, mods) {
   var indicators = [];
   var fromDomain = _extractDomain(emailData.from);
 
-  if (mods.auth)          _concat(indicators, checkAuthentication(emailData.headers, emailData.from));
-  if (mods.routing)       _concat(indicators, checkEmailRouting(emailData.headers, emailData.from));
-  if (mods.typosquatting) _concat(indicators, checkTyposquatting(emailData.from, fromDomain));
-  if (mods.links)         _concat(indicators, checkLinks(emailData.links));
-  if (mods.urgency)       _concat(indicators, checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject, fromDomain));
-  if (mods.credentials)   _concat(indicators, checkCredentialHarvesting(emailData.body));
-  if (mods.attachments)   _concat(indicators, checkAttachments(message));
-  if (mods.html)          _concat(indicators, checkHtmlManipulation(emailData.htmlBody, fromDomain));
+  if (mods.auth)          _runModule('Authentication',       function() { return checkAuthentication(emailData.headers, emailData.from); },                                              indicators);
+  if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from); },                                               indicators);
+  if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
+  if (mods.links)         _runModule('Links',                function() { return checkLinks(emailData.links); },                                                                       indicators);
+  if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject, fromDomain); },   indicators);
+  if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(emailData.body); },                                                         indicators);
+  if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);
+  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, fromDomain); },                                             indicators);
 
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);
@@ -233,6 +233,24 @@ function _levenshtein(a, b) {
 
 function _concat(target, source) {
   source.forEach(function(item) { target.push(item); });
+}
+
+// Runs a single detection module function and appends its results to indicators.
+// If the module throws, pushes a synthetic medium-severity Module Error indicator
+// whose errorDetail field is used by the card builder to construct a pre-filled
+// mailto: link so the user can report the failure.
+function _runModule(name, fn, indicators) {
+  try {
+    _concat(indicators, fn());
+  } catch (e) {
+    indicators.push({
+      module:      name,
+      severity:    'medium',
+      category:    'Module Error',
+      description: 'The ' + name + ' check failed unexpectedly. Some results may be missing.',
+      errorDetail: name + ' threw: ' + e.toString()
+    });
+  }
 }
 
 // Returns true if a negation signal (_NEGATION_RE) appears within windowSize

@@ -122,6 +122,21 @@ function buildResultCard(result) {
         );
       }
 
+      // Module Error indicators get a "Report this error" button that opens the
+      // user's mail client with the error details pre-filled in the body.
+      if (ind.category === 'Module Error' && ind.errorDetail) {
+        var mailtoUrl = 'mailto:' + CONFIG.SUPPORT_EMAIL
+          + '?subject=' + encodeURIComponent('Forensic Email \u2013 Module Error: ' + ind.module)
+          + '&body='    + encodeURIComponent(ind.errorDetail);
+        indicatorsSection.addWidget(
+          CardService.newButtonSet().addButton(
+            CardService.newTextButton()
+              .setText('Report this error')
+              .setOpenLink(CardService.newOpenLink().setUrl(mailtoUrl))
+          )
+        );
+      }
+
       // Link Analysis indicators get a "View Links" button that pushes a card
       // listing every flagged URL for this category, separated by dividers.
       // Anchor Text Mismatch indicators additionally show a trust management button:
