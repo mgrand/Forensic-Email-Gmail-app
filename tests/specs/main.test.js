@@ -131,6 +131,43 @@ describe('_extractLinks()', function () {
     expect(links[0].text).toHaveLength(ctx.CONFIG.ANCHOR_TEXT_MAX_LENGTH);
   });
 
+  test('extracts href from single-quoted href attributes', function () {
+    var ctx = createMainContext();
+    var html = "<a href='https://example.com/page'>Click here</a>";
+    var links = ctx._extractLinks(html);
+
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe('https://example.com/page');
+    expect(links[0].text).toBe('Click here');
+  });
+
+  test('does not truncate double-quoted href containing an apostrophe', function () {
+    var ctx = createMainContext();
+    var html = '<a href="https://example.com/it\'s-here">Link</a>';
+    var links = ctx._extractLinks(html);
+
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe("https://example.com/it's-here");
+  });
+
+  test('does not truncate single-quoted href containing a double-quote', function () {
+    var ctx = createMainContext();
+    var html = '<a href=\'https://example.com/say-"hello"\'>Link</a>';
+    var links = ctx._extractLinks(html);
+
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe('https://example.com/say-"hello"');
+  });
+
+  test('skips anchor-only (#) links in single-quoted hrefs', function () {
+    var ctx = createMainContext();
+    var html = "<a href='#section'>Jump</a><a href='https://real.com'>Real</a>";
+    var links = ctx._extractLinks(html);
+
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe('https://real.com');
+  });
+
   test('returns empty array for null/undefined input', function () {
     var ctx = createMainContext();
     expect(ctx._extractLinks(null)).toEqual([]);
