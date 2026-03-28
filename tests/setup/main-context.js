@@ -21,6 +21,7 @@ var ALL_FILES = [
   'CheckAttachments.gs',
   'CheckHtml.gs',
   'Cards.gs',
+  'TrustActions.gs',
   'Main.gs'
 ];
 

@@ -7,9 +7,11 @@ const path = require('path');
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
 // Cards.gs depends on Config.gs (for PROP_STATISTICS and CONFIG constants) and
-// Settings.gs (for getModuleSettings()).  Load order matters: Config first,
-// then Settings, then Cards.
-var CARDS_FILES = ['Config.gs', 'Settings.gs', 'Cards.gs'];
+// Settings.gs (for getModuleSettings()).  TrustActions.gs depends on Cards.gs
+// (buildResultCard, _formatSeverityBadge) and Analyzer.gs helpers
+// (_aggregateRisk, _buildSummary).  Load order: Config → Analyzer → Settings
+// → Cards → TrustActions.
+var CARDS_FILES = ['Config.gs', 'Analyzer.gs', 'Settings.gs', 'Cards.gs', 'TrustActions.gs'];
 
 /**
  * Builds a fresh Node.js vm context that contains Google API mocks and has
