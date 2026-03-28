@@ -27,6 +27,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // emails rarely put a support number in the subject; doing so is a vishing
   // technique used to prompt victims into calling an attacker-controlled number.
   if (subject) {
+    PHONE_RE.lastIndex = 0;
     var subjectPhoneM = PHONE_RE.exec(subject);
     if (subjectPhoneM) {
       indicators.push({
@@ -48,6 +49,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   URGENCY_CHECKS.forEach(function(check) {
     var matched = [];
     check.patterns.forEach(function(pattern) {
+      pattern.lastIndex = 0;
       var m = pattern.exec(body);
       if (m && matched.indexOf(m[0]) === -1) {
         if (!_isInformationalContext(body, m.index, m[0].length, CONFIG.NEGATION_WINDOW)) {
@@ -94,6 +96,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // Checks B and C: scan the body for a phone number and examine its context.
   // Both checks share a single PHONE_RE pass; the surrounding text window is
   // searched separately for fraud-language and transaction-field signals.
+  PHONE_RE.lastIndex = 0;
   var bodyPhoneM = PHONE_RE.exec(body);
   if (bodyPhoneM) {
     var phoneNum    = bodyPhoneM[0];
@@ -103,6 +106,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
 
     // Check B: phone number alongside fraud/unauthorized-activity language —
     // a pattern used to pressure victims into calling a fake support number.
+    VISHING_FRAUD_CONTEXT_RE.lastIndex = 0;
     var fraudM = VISHING_FRAUD_CONTEXT_RE.exec(phoneWindow);
     if (fraudM) {
       indicators.push({
@@ -117,6 +121,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     // Check C: phone number appearing near a transaction recipient or merchant
     // field label — a sign that an attacker injected a fake support number into
     // the payee name of a legitimate payment-platform receipt.
+    TRANSACTION_FIELD_RE.lastIndex = 0;
     var txM = TRANSACTION_FIELD_RE.exec(phoneWindow);
     if (txM) {
       indicators.push({
@@ -134,6 +139,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     // transactional emails rarely embed a named support line directly in the
     // body — presenting a phone number this way is a vishing technique used
     // to route victims to an attacker-controlled call center.
+    SUPPORT_HOTLINE_RE.lastIndex = 0;
     var hotlineM = SUPPORT_HOTLINE_RE.exec(phoneWindow);
     if (hotlineM) {
       indicators.push({

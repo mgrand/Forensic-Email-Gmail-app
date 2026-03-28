@@ -25,6 +25,7 @@ function checkCredentialHarvesting(body) {
     var example = '';
     check.patterns.forEach(function(pattern) {
       if (!found) {
+        pattern.lastIndex = 0;
         var m = pattern.exec(body);
         if (m && !_isNegatedInContext(body, m.index, CONFIG.NEGATION_WINDOW)) {
           found = true;
