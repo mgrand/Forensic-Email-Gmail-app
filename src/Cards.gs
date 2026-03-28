@@ -431,7 +431,19 @@ function buildHomepageCard() {
     .addSection(
       CardService.newCardSection()
         .addWidget(
-          CardService.newTextParagraph().setText('Version Beta 1, Build ' + BUILD_NUMBER)
+          CardService.newTextParagraph().setText('Version ' + VERSION + ', Build ' + BUILD_NUMBER)
+        )
+        .addWidget(
+          CardService.newButtonSet().addButton(
+            CardService.newTextButton()
+              .setText('Send Comments or Feedback')
+              .setOpenLink(
+                CardService.newOpenLink().setUrl(
+                  'mailto:' + CONFIG.SUPPORT_EMAIL
+                    + '?subject=' + encodeURIComponent('Feedback on Version ' + VERSION + ', build ' + BUILD_NUMBER)
+                )
+              )
+          )
         )
     );
 }

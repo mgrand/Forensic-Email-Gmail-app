@@ -361,6 +361,25 @@ describe('buildHomepageCard()', function () {
     expect(button._text).toBe('Refresh Statistics');
     expect(button._onClickAction._functionName).toBe('refreshHomepage');
   });
+
+  test('version section has a feedback button with correct mailto URL', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildHomepageCard();
+
+    // Version section is the last section on the card.
+    var versionSection = card._sections[card._sections.length - 1];
+
+    var buttonSets = widgetsOfType(versionSection, 'ButtonSet');
+    expect(buttonSets.length).toBe(1);
+
+    var button = buttonSets[0]._buttons[0];
+    expect(button._text).toBe('Send Comments or Feedback');
+
+    var url = button._openLink._url;
+    expect(url).toContain('mailto:');
+    expect(url).toContain(encodeURIComponent('Feedback on Version'));
+    expect(url).toContain(encodeURIComponent('build ' + ctx.BUILD_NUMBER));
+  });
 });
 
 // ---------------------------------------------------------------------------

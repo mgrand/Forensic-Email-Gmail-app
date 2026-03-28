@@ -70,9 +70,11 @@ function create() {
     // ButtonSet
     obj.addButton = adder('_buttons');
 
-    // TextButton
+    // TextButton / OpenLink
     obj.setOnClickAction   = setter('_onClickAction');
     obj.setTextButtonStyle = setter('_textButtonStyle');
+    obj.setOpenLink        = setter('_openLink');
+    obj.setUrl             = setter('_url');
 
     // Action
     obj.setFunctionName = setter('_functionName');
@@ -103,6 +105,7 @@ function create() {
     newDivider:               function () { return { _type: 'Divider' }; },
     newButtonSet:             function () { return makeMock('ButtonSet'); },
     newTextButton:            function () { return makeMock('TextButton'); },
+    newOpenLink:              function () { return makeMock('OpenLink'); },
     newAction:                function () { return makeMock('Action'); },
     newSwitch:                function () { return makeMock('Switch'); },
     newActionResponseBuilder: function () { return makeMock('ActionResponseBuilder'); },
