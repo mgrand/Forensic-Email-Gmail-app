@@ -97,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 427;
+var BUILD_NUMBER = 428;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -180,6 +180,16 @@ var PUBLIC_SUFFIXES_SET = (function () {
     'us', 'uk', 'ca', 'au', 'de', 'fr', 'it', 'es', 'nl',
     'ch', 'se', 'no', 'dk', 'pl', 'ru', 'cn', 'jp', 'kr',
     'in', 'br', 'mx', 'za', 'nz', 'sg', 'hk', 'tw',
+    // Additional ccTLDs — countries whose ccSLDs appear in section 3 but whose
+    // bare TLD also appears in the wild and must be recognised for anchor-text detection
+    'be', 'at', 'fi', 'ie', 'gr', 'pt', 'cz', 'hu', 'ro', 'ua', 'by',
+    'tr', 'ae', 'sa', 'il', 'id', 'th', 'vn', 'my', 'ph', 'ar', 'cl', 'ng', 'eu',
+
+    // ── 2b. New generic TLDs ──────────────────────────────────────────────────
+    'info', 'mobi', 'name', 'pro', 'jobs', 'tel',
+    'tv',   'me',
+    'xyz',  'online', 'store', 'tech', 'site',  'club',
+    'live', 'news',   'shop',  'cloud', 'email',
 
     // ── 3. Common ccSLDs ──────────────────────────────────────────────────────
     // UK
@@ -231,6 +241,18 @@ var PUBLIC_SUFFIXES_SET = (function () {
   var set = {};
   s.forEach(function (v) { set[v] = true; });
   return set;
+}());
+
+// TEXT_DOMAIN_RE — regex that detects a bare domain name in anchor text.
+// Built from PUBLIC_SUFFIXES_SET so the two stay in sync automatically.
+// Keys are sorted longest-first so multi-label suffixes (e.g. co.uk) are tried
+// before their component TLDs (e.g. uk), preventing a partial match that would
+// leave the leading label out of the capture group.
+var TEXT_DOMAIN_RE = (function () {
+  var suffixes = Object.keys(PUBLIC_SUFFIXES_SET)
+    .sort(function (a, b) { return b.length - a.length; })
+    .map(function (s) { return s.replace(/\./g, '\\.'); });
+  return new RegExp('\\b((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
 }());
 
 // ─────────────────────────────────────────────────────────────────────────────

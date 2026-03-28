@@ -1,0 +1,23 @@
+From: alerts@scam.com
+To: victim@example.com
+Subject: Notifications from various services
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+
+<html>
+<body>
+<p>Please review the following notifications:</p>
+
+<!-- All links go to evil.com so the 5 mismatches produce one grouped indicator.
+     Each anchor text contains a multi-label ccSLD domain (e.g. example.co.uk)
+     that the old hardcoded regex could not detect — only TEXT_DOMAIN_RE built
+     from PUBLIC_SUFFIXES_SET can match these. -->
+<a href="https://evil.com/uk">Visit example.co.uk for details</a>
+<a href="https://evil.com/au">Download from mysite.com.au</a>
+<a href="https://evil.com/jp">Read the guide at techblog.co.jp</a>
+<a href="https://evil.com/br">Complete your order at shop.com.br</a>
+<a href="https://evil.com/nz">See info.co.nz for more</a>
+
+</body>
+</html>

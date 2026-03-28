@@ -1,0 +1,11 @@
+{
+  "email": "edge-cases/anchor-mismatch-ccslds.eml",
+  "_description": "Anchor text containing multi-label ccSLD domains (.co.uk .com.au .co.jp .com.br .co.nz) mismatches the href destination — all 5 flagged as HIGH",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Anchor Text Mismatch", "description": "5 links" }
+      ]
+    }
+  }
+}
