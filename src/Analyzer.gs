@@ -317,32 +317,8 @@ function _registeredDomain(domain) {
   var labels = domain.toLowerCase().split('.');
   if (labels.length <= 2) return domain.toLowerCase();
 
-  // Two-part public suffixes where the organisational label is the third-from-last.
-  var TWO_PART_TLDS = [
-    'co.uk', 'org.uk', 'me.uk', 'net.uk', 'ltd.uk', 'plc.uk', 'gov.uk', 'sch.uk',
-    'co.au', 'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au', 'asn.au', 'id.au',
-    'co.nz', 'com.nz', 'net.nz', 'org.nz', 'govt.nz', 'school.nz',
-    'co.jp', 'ne.jp', 'or.jp', 'ac.jp', 'ad.jp', 'ed.jp', 'go.jp',
-    'co.in', 'net.in', 'org.in', 'gov.in', 'ac.in', 'res.in',
-    'co.za', 'org.za', 'net.za', 'gov.za', 'edu.za',
-    'com.br', 'net.br', 'org.br', 'gov.br', 'edu.br',
-    'com.mx', 'net.mx', 'org.mx', 'gob.mx',
-    'co.kr', 'or.kr', 'ne.kr', 'go.kr', 're.kr',
-    'com.cn', 'net.cn', 'org.cn', 'gov.cn', 'edu.cn',
-    'com.hk', 'net.hk', 'org.hk', 'gov.hk', 'edu.hk',
-    'com.sg', 'net.sg', 'org.sg', 'edu.sg', 'gov.sg',
-    'co.il', 'net.il', 'org.il', 'gov.il', 'ac.il',
-    'com.ar', 'net.ar', 'org.ar', 'gov.ar',
-    'com.tr', 'net.tr', 'org.tr', 'gov.tr',
-    'com.vn', 'net.vn', 'org.vn', 'gov.vn',
-    'com.my', 'net.my', 'org.my', 'gov.my', 'edu.my',
-    'com.ph', 'net.ph', 'org.ph', 'gov.ph',
-    'co.ke', 'or.ke', 'go.ke', 'ac.ke',
-    'com.ng', 'org.ng', 'net.ng', 'gov.ng'
-  ];
-
   var lastTwo = labels.slice(-2).join('.');
-  if (TWO_PART_TLDS.indexOf(lastTwo) !== -1 && labels.length >= 3) {
+  if (PUBLIC_SUFFIXES_SET[lastTwo] && labels.length >= 3) {
     // Registered domain = third-from-last + two-part TLD
     return labels.slice(-3).join('.');
   }

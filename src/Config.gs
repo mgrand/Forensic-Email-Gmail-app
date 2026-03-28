@@ -97,7 +97,7 @@ var CONFIG = {
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 423;
+var BUILD_NUMBER = 424;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -182,19 +182,48 @@ var PUBLIC_SUFFIXES_SET = (function () {
     'in', 'br', 'mx', 'za', 'nz', 'sg', 'hk', 'tw',
 
     // ── 3. Common ccSLDs ──────────────────────────────────────────────────────
-    'co.uk',  'org.uk', 'me.uk',  'ac.uk',  'gov.uk',
-    'com.au', 'org.au', 'net.au', 'edu.au', 'gov.au', 'id.au',
-    'co.jp',  'or.jp',  'ne.jp',  'ac.jp',  'go.jp',
-    'com.br', 'org.br', 'net.br', 'edu.br', 'gov.br',
-    'co.in',  'org.in', 'net.in',
-    'com.cn', 'org.cn', 'net.cn', 'edu.cn', 'gov.cn',
-    'com.mx', 'org.mx', 'gob.mx',
-    'com.ar', 'org.ar', 'gob.ar',
-    'co.nz',  'org.nz', 'govt.nz','ac.nz',
+    // UK
+    'co.uk',  'org.uk', 'me.uk',  'net.uk', 'ac.uk',  'gov.uk',
+    'ltd.uk', 'plc.uk', 'sch.uk',
+    // Australia
+    'co.au',  'com.au', 'net.au', 'org.au', 'edu.au', 'gov.au',
+    'asn.au', 'id.au',
+    // New Zealand
+    'co.nz',  'com.nz', 'net.nz', 'org.nz', 'govt.nz','school.nz','ac.nz',
+    // Japan
+    'co.jp',  'ne.jp',  'or.jp',  'ac.jp',  'ad.jp',  'ed.jp',  'go.jp',
+    // India
+    'co.in',  'net.in', 'org.in', 'gov.in', 'ac.in',  'res.in',
+    // South Africa
     'co.za',  'org.za', 'net.za', 'edu.za', 'gov.za',
-    'com.sg', 'edu.sg', 'gov.sg',
-    'com.hk', 'edu.hk', 'gov.hk',
-    'com.tr', 'org.tr', 'edu.tr', 'gov.tr',
+    // Brazil
+    'com.br', 'net.br', 'org.br', 'edu.br', 'gov.br',
+    // Mexico
+    'com.mx', 'net.mx', 'org.mx', 'gob.mx',
+    // South Korea
+    'co.kr',  'or.kr',  'ne.kr',  'go.kr',  're.kr',
+    // China
+    'com.cn', 'net.cn', 'org.cn', 'edu.cn', 'gov.cn',
+    // Hong Kong
+    'com.hk', 'net.hk', 'org.hk', 'edu.hk', 'gov.hk',
+    // Singapore
+    'com.sg', 'net.sg', 'org.sg', 'edu.sg', 'gov.sg',
+    // Israel
+    'co.il',  'net.il', 'org.il', 'gov.il', 'ac.il',
+    // Argentina
+    'com.ar', 'net.ar', 'org.ar', 'gov.ar', 'gob.ar',
+    // Turkey
+    'com.tr', 'net.tr', 'org.tr', 'edu.tr', 'gov.tr',
+    // Vietnam
+    'com.vn', 'net.vn', 'org.vn', 'gov.vn',
+    // Malaysia
+    'com.my', 'net.my', 'org.my', 'edu.my', 'gov.my',
+    // Philippines
+    'com.ph', 'net.ph', 'org.ph', 'gov.ph',
+    // Kenya
+    'co.ke',  'or.ke',  'go.ke',  'ac.ke',
+    // Nigeria
+    'com.ng', 'net.ng', 'org.ng', 'gov.ng',
 
     // ── 4. Hosting-platform effective TLDs ────────────────────────────────────
     'github.io', 'gitlab.io', 'vercel.app', 'netlify.app'

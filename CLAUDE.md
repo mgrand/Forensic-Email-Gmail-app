@@ -137,7 +137,7 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 
 | Constant | Value | Used by |
 |---|---|---|
-| `BODY_MAX_LENGTH` | 8000 | Main.gs — plain-text body truncation |
+| `BODY_MAX_LENGTH` | 10000 | Main.gs — plain-text body truncation |
 | `MAX_LINKS` | 30 | Main.gs — link extraction cap |
 | `ANCHOR_TEXT_MAX_LENGTH` | 100 | Main.gs — anchor text truncation |
 | `NEGATION_WINDOW` | 80 | CheckCredentials.gs — lookback chars for negation guard |
