@@ -72,6 +72,12 @@ function checkEmailRouting(headers, from) {
   var deliveredTo  = (headers.deliveredTo || '').trim().toLowerCase();
   var toHeader     = (headers.to || '').trim().toLowerCase();
   if (deliveredTo && toHeader) {
+    // Sent-mail suppression: when exactly one Delivered-To header is present
+    // and its address matches the From address, this email sits in the
+    // sender's own mailbox.  The To header names the external recipient, so
+    // Delivered-To will never match it — that is expected and is not a
+    // routing anomaly.
+    var isSenderOwnMailbox = headers.deliveredToCount === 1 && deliveredTo === emailAddress;
     // Extract all addresses from the To and Cc headers and combine into a
     // deduplicated list. The mismatch is only flagged when the Delivered-To
     // address does not appear in either header.
@@ -81,7 +87,7 @@ function checkEmailRouting(headers, from) {
     var allAddressees = toAddresses.concat(
       ccAddresses.filter(function(a) { return toAddresses.indexOf(a) === -1; })
     );
-    if (toAddresses.length && allAddressees.indexOf(deliveredTo) === -1) {
+    if (!isSenderOwnMailbox && toAddresses.length && allAddressees.indexOf(deliveredTo) === -1) {
       var primaryTo = toAddresses[0];
       var toDomain = primaryTo.split('@')[1] || '';
       var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
