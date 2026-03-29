@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/anchor-mismatch-single.eml",
+  "_description": "Anchor text mismatch with trust state pre-set — should produce Anchor Text Mismatch (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedMismatch.actual-destination.com": "true"
+  },
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Anchor Text Mismatch (trusted)",
+          "description": "/marked as trusted/"
+        }
+      ]
+    }
+  }
+}

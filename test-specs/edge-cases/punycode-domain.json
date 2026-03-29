@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/punycode-domain.eml",
+  "_description": "Email contains a link with an xn-- punycode domain — should trigger Homograph / Punycode Domain at high severity",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Homograph / Punycode Domains",
+          "description": "/international characters/"
+        }
+      ]
+    }
+  }
+}

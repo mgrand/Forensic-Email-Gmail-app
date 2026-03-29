@@ -1,0 +1,15 @@
+{
+  "email": "phishing/domain-embedding-trick.eml",
+  "_description": "Sender domain paypal.com.attacker.com embeds paypal.com as a non-terminal component — should trigger Domain Embedding Trick",
+  "modules": {
+    "typosquatting": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Domain Embedding Trick",
+          "description": "/paypal\\.com/"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.dmarcnone@new-startup.com>
+From: Info <info@new-startup.com>
+To: customer@example.com
+Subject: Welcome to New Startup
+Authentication-Results: mx.google.com;
+  spf=pass smtp.mailfrom=new-startup.com;
+  dkim=pass header.d=new-startup.com;
+  dmarc=none
+Content-Type: text/plain; charset=UTF-8
+
+Welcome aboard! Thank you for signing up.

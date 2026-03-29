@@ -1,0 +1,15 @@
+{
+  "email": "phishing/address-local-part-spoofing.eml",
+  "_description": "Email local-part paypal.security@gmail.com contains 'paypal' brand but domain is free provider — should trigger Address Local-Part Spoofing",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Address Local-Part Spoofing",
+          "description": "/paypal\\.security@gmail\\.com/"
+        }
+      ]
+    }
+  }
+}

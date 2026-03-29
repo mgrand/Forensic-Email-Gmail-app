@@ -1,0 +1,15 @@
+{
+  "email": "phishing/credit-card-request.eml",
+  "_description": "Body contains 'enter your credit card number' — should trigger Credit / Debit Card credential harvesting indicator",
+  "modules": {
+    "credentials": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Credit / Debit Card",
+          "description": "/credit card number/"
+        }
+      ]
+    }
+  }
+}

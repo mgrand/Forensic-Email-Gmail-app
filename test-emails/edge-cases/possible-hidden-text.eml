@@ -1,0 +1,11 @@
+From: newsletter@example.com
+To: user@example.com
+Subject: Your account update
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Your account has been updated successfully.</p>
+<span style="display:none">Click here now</span>
+<p>Thank you for your continued support.</p>
+</body></html>

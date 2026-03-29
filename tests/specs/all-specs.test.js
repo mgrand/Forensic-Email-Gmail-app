@@ -111,6 +111,17 @@ if (allSpecs.length === 0) {
           beforeAll(function () {
             var ctx = createAnalyzerContext();
 
+            // Pre-populate UserProperties from spec.userProperties if present.
+            // This lets specs simulate trust state (e.g. trustedReplyTo.*,
+            // trustedThreatsFrom.*, trustedImageHeavy.*) so that allowlisted
+            // indicator variants can be tested without a live UI interaction.
+            if (spec.userProperties) {
+              var userStore = ctx.PropertiesService.getUserProperties();
+              Object.keys(spec.userProperties).forEach(function (key) {
+                userStore.setProperty(key, spec.userProperties[key]);
+              });
+            }
+
             // Each check*() function in Analyzer.gs has its own signature.
             // Extract the sender domain once for modules that need it.
             var _fromDomainMatch = /<[^@]*@([^>]+)>/.exec(emailData.from || '') ||

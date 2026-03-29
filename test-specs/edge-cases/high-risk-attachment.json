@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/high-risk-attachment.eml",
+  "_description": "Email contains a .exe attachment without a double extension — should trigger High-Risk File Type at high severity",
+  "modules": {
+    "attachments": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "High-Risk File Type",
+          "description": "/updater\\.exe/"
+        }
+      ]
+    }
+  }
+}

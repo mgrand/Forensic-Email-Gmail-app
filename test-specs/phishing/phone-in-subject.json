@@ -1,0 +1,15 @@
+{
+  "email": "phishing/phone-in-subject.eml",
+  "_description": "Subject line contains a phone number not labeled as an account or order identifier — should trigger Phone Number in Subject Line",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Phone Number in Subject Line",
+          "description": "/555-123-4567/"
+        }
+      ]
+    }
+  }
+}

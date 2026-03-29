@@ -1,0 +1,15 @@
+{
+  "email": "phishing/ip-address-link.eml",
+  "_description": "Email contains a link to a bare IP address (198.51.100.42) — should trigger IP Address Links at high severity",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "IP Address Links",
+          "description": "/raw IP address/"
+        }
+      ]
+    }
+  }
+}

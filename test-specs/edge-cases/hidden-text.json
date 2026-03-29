@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/hidden-text.eml",
+  "_description": "HTML body contains a display:none div with more than 10 words — should trigger Hidden Text at low severity",
+  "modules": {
+    "html": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Hidden Text",
+          "description": "/hidden from view/"
+        }
+      ]
+    }
+  }
+}

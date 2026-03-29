@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/dmarc-not-configured.eml",
+  "_description": "Authentication-Results with dmarc=none — should trigger DMARC Not Configured at medium severity",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "DMARC Not Configured",
+          "description": "/No DMARC policy/"
+        }
+      ]
+    }
+  }
+}

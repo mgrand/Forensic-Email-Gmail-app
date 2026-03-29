@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/dkim-none.eml",
+  "_description": "Authentication-Results with dkim=none — should trigger DKIM Missing at medium severity",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "DKIM Missing",
+          "description": "/No DKIM signature/"
+        }
+      ]
+    }
+  }
+}

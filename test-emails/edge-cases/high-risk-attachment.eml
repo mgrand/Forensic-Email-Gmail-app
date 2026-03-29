@@ -1,0 +1,18 @@
+From: Sender <sender@example.com>
+To: recipient@example.com
+Subject: Important tool attached
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="boundary456"
+
+--boundary456
+Content-Type: text/plain; charset=UTF-8
+
+Please run the attached tool to update your software.
+
+--boundary456
+Content-Type: application/octet-stream; name="updater.exe"
+Content-Disposition: attachment; filename="updater.exe"
+Content-Transfer-Encoding: base64
+
+dGVzdA==
+--boundary456--

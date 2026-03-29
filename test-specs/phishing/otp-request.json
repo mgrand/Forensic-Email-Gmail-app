@@ -1,0 +1,15 @@
+{
+  "email": "phishing/otp-request.eml",
+  "_description": "Body contains 'provide your verification code' — should trigger OTP / Verification Code credential harvesting indicator",
+  "modules": {
+    "credentials": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "OTP / Verification Code",
+          "description": "/verification code/"
+        }
+      ]
+    }
+  }
+}

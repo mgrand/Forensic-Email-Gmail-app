@@ -1,0 +1,14 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.dkimunaligned@relay.example.com>
+From: Marketing Team <newsletter@companyco.com>
+To: user@example.com
+Subject: Our latest newsletter
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailchimp.com; s=k1;
+  h=from:to:subject:date; b=dGVzdA==
+Authentication-Results: mx.google.com;
+  spf=pass smtp.mailfrom=companyco.com;
+  dkim=pass header.i=@mailchimp.com header.s=k1 header.b=dGVzdA==
+Content-Type: text/plain; charset=UTF-8
+
+Thank you for subscribing to our newsletter.

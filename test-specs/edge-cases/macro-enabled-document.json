@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/macro-enabled-document.eml",
+  "_description": "Email contains a .xlsm macro-enabled spreadsheet — should trigger Macro-Enabled Document at medium severity",
+  "modules": {
+    "attachments": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Macro-Enabled Document",
+          "description": "/Q1-Report\\.xlsm/"
+        }
+      ]
+    }
+  }
+}

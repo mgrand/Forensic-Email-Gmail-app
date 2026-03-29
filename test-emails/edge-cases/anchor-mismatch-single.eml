@@ -1,0 +1,11 @@
+From: alerts@sender.com
+To: user@example.com
+Subject: Account notice
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Authentication-Results: mx.google.com; spf=pass; dkim=pass; dmarc=pass
+
+<html><body>
+<p>Please review your account.</p>
+<a href="https://actual-destination.com/harvest">Visit legitimate-bank.com</a>
+</body></html>

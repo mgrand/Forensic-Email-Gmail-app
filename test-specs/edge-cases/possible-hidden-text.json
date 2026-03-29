@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/possible-hidden-text.eml",
+  "_description": "HTML body contains a display:none span with 3 words and no a11y class — should trigger Possible Hidden Text at low severity",
+  "modules": {
+    "html": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Possible Hidden Text",
+          "description": "/short hidden/"
+        }
+      ]
+    }
+  }
+}

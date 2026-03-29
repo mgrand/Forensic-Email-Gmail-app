@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/reply-to-mismatch.eml",
+  "_description": "Reply-To domain (attacker-redirect.com) differs from From domain (legit-company.com) — should trigger Reply-To Mismatch at medium severity",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Reply-To Mismatch",
+          "description": "/attacker-redirect\\.com/"
+        }
+      ]
+    }
+  }
+}

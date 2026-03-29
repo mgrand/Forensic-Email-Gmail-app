@@ -1,0 +1,15 @@
+{
+  "email": "phishing/prize-lottery-scam.eml",
+  "_description": "Body contains 'You've won' and 'claim your prize' — should trigger Prize / Lottery Scam at medium severity",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Prize / Lottery Scam",
+          "description": "/you.ve won/i"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.iplink@suspicious-sender.com>
+From: Security Team <noreply@suspicious-sender.com>
+To: victim@example.com
+Subject: Verify your account
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Your account requires immediate attention.</p>
+<a href="http://198.51.100.42/account/verify">Click here to verify your account</a>
+</body></html>

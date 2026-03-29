@@ -1,0 +1,12 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.creditcard@phisher.com>
+From: Billing Support <billing@phisher.com>
+To: victim@example.com
+Subject: Update your payment method
+Content-Type: text/plain; charset=UTF-8
+
+Your subscription payment failed. Please update your payment details.
+
+To restore access, enter your credit card number along with the billing
+address associated with your account.

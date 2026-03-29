@@ -260,6 +260,12 @@ This prevents the repo from reaching a state where a spec references an `.eml` f
 
 **Module keys:** `auth`, `routing`, `typosquatting`, `links`, `urgency`, `credentials`, `attachments`, `html`
 
+**Top-level spec fields:**
+- `"email"` — path to the .eml fixture relative to `test-emails/`
+- `"_description"` — optional label shown in Jest output
+- `"modules"` — map of module key → assertion object (see below)
+- `"userProperties"` — optional map of `PropertiesService` key → value strings pre-loaded into the mock UserProperties store before each module runs. Use this to simulate trust state (e.g. `"trustedReplyTo.a.com b.com": "true"`) so that allowlisted indicator variants can be tested.
+
 **Assertion options per module entry:**
 - `"noIndicators": true` — assert zero indicators returned
 - `"indicators": [...]` — assert at least one actual indicator matches each entry

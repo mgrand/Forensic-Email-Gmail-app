@@ -1,0 +1,15 @@
+{
+  "email": "phishing/phone-transaction-details.eml",
+  "_description": "Phone number appears alongside 'Payment to' transaction field label — should trigger Phone Number in Transaction Details",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Phone Number in Transaction Details",
+          "description": "/555-123-4567/"
+        }
+      ]
+    }
+  }
+}

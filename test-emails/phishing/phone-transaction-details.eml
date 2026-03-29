@@ -1,0 +1,15 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.phonetx@payment-platform.com>
+From: Payment Notification <noreply@payment-platform.com>
+To: user@example.com
+Subject: Payment Receipt
+Content-Type: text/plain; charset=UTF-8
+
+Your payment receipt is shown below.
+
+Payment to: CALL 555-123-4567 SUPPORT
+Amount: $750.00
+Date: March 25, 2026
+
+If you did not authorize this transaction, please contact us.

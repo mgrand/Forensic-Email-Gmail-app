@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/return-path-mismatch.eml",
+  "_description": "Return-Path mismatch with trust state pre-set — should produce Return-Path Mismatch (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedReturnPath.brand.com sendgrid.net": "true"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Return-Path Mismatch (trusted)",
+          "description": "/sendgrid\\.net/"
+        }
+      ]
+    }
+  }
+}

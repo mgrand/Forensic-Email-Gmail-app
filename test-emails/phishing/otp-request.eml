@@ -1,0 +1,12 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.otprequest@phisher.com>
+From: Account Security <security@phisher.com>
+To: victim@example.com
+Subject: Verify your login
+Content-Type: text/plain; charset=UTF-8
+
+A login attempt was detected on your account.
+
+Please provide your verification code to confirm this was you.
+If you did not initiate this login, secure your account immediately.

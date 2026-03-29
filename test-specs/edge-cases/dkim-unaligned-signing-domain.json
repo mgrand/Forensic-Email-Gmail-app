@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/dkim-unaligned-signing-domain.eml",
+  "_description": "DKIM signed by mailchimp.com relay but From is companyco.com with no dmarc=pass — should trigger DKIM Unaligned Signing Domain",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "DKIM Unaligned Signing Domain",
+          "description": "/mailchimp\\.com/"
+        }
+      ]
+    }
+  }
+}

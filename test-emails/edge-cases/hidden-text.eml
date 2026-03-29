@@ -1,0 +1,11 @@
+From: newsletter@example.com
+To: user@example.com
+Subject: Your monthly digest
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+
+<html><body>
+<p>Welcome to your monthly digest.</p>
+<div style="display:none">This hidden content is designed to manipulate spam filters with invisible injected text that you are not meant to see at all.</div>
+<p>Thank you for subscribing.</p>
+</body></html>

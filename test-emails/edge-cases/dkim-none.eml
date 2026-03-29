@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Wed, 25 Mar 2026 10:00:00 +0000
+Message-ID: <20260325100000.dkimnone@example.com>
+From: Newsletter <info@example-sender.com>
+To: user@example.com
+Subject: Your weekly update
+Authentication-Results: mx.google.com;
+  spf=pass smtp.mailfrom=example-sender.com;
+  dkim=none;
+  dmarc=pass
+Content-Type: text/plain; charset=UTF-8
+
+Here is your weekly newsletter update. Thank you for subscribing.

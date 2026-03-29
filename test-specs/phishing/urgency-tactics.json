@@ -1,0 +1,15 @@
+{
+  "email": "phishing/urgency-tactics.eml",
+  "_description": "Body contains 'immediate action required' and 'within 24 hours' — should trigger Urgency Tactics at medium severity",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Urgency Tactics",
+          "description": "/immediate action required/i"
+        }
+      ]
+    }
+  }
+}

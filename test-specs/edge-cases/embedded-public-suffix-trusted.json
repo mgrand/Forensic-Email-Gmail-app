@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/embedded-edu-suffix.eml",
+  "_description": "Embedded public suffix with trust state pre-set — should produce Embedded Public Suffix (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedEmbeddedSuffix.registrar.mit.edu.evil.com": "true"
+  },
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Embedded Public Suffix (trusted)",
+          "description": "/marked as trusted/"
+        }
+      ]
+    }
+  }
+}

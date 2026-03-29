@@ -1,0 +1,15 @@
+{
+  "email": "phishing/lookalike-domain.eml",
+  "_description": "Sender domain paypai.com is a character-substitution lookalike of paypal.com (Levenshtein distance 1) — should trigger Lookalike Domain",
+  "modules": {
+    "typosquatting": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Lookalike Domain",
+          "description": "/paypai\\.com.*paypal\\.com/"
+        }
+      ]
+    }
+  }
+}

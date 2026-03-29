@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/sender-header-mismatch.eml",
+  "_description": "Sender header mismatch with trust state pre-set — should produce Sender Header Mismatch (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedSender.brand.com mailchimp.com": "true"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Sender Header Mismatch (trusted)",
+          "description": "/mailchimp\\.com/"
+        }
+      ]
+    }
+  }
+}

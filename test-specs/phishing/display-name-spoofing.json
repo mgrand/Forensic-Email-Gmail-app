@@ -1,0 +1,15 @@
+{
+  "email": "phishing/display-name-spoofing.eml",
+  "_description": "From display name 'PayPal Support' with sending address at gmail.com — should trigger Display Name Spoofing",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Display Name Spoofing",
+          "description": "/PayPal.*gmail\\.com/"
+        }
+      ]
+    }
+  }
+}

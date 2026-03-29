@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/threats-intimidation.eml",
+  "_description": "Threat language from a trusted sender domain — should produce Threats & Intimidation (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedThreatsFrom.legal-firm.com": "true"
+  },
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Threats & Intimidation (trusted)",
+          "description": "/legal action/i"
+        }
+      ]
+    }
+  }
+}

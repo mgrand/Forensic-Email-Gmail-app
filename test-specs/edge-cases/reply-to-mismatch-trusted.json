@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/reply-to-mismatch.eml",
+  "_description": "Reply-To mismatch with trust state pre-set — should produce Reply-To Mismatch (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedReplyTo.legit-company.com attacker-redirect.com": "true"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Reply-To Mismatch (trusted)",
+          "description": "/attacker-redirect\\.com/"
+        }
+      ]
+    }
+  }
+}
