@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-vishing-south-africa.eml",
+  "_description": "South African +27 phone number alongside unauthorized-transaction language — must trigger Vishing Phone Number",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Vishing Phone Number"
+        }
+      ]
+    }
+  }
+}

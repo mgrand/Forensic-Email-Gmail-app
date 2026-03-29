@@ -26,18 +26,29 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // Check A: phone number embedded in the subject line. Legitimate transactional
   // emails rarely put a support number in the subject; doing so is a vishing
   // technique used to prompt victims into calling an attacker-controlled number.
+  //
+  // Suppression: if the number is immediately preceded (within
+  // CONFIG.PHONE_SUBJECT_LABEL_WINDOW characters) by a word that labels it as
+  // a non-phone identifier (e.g. "account", "order", "ref"), the indicator is
+  // suppressed — the sender has explicitly named the number as something other
+  // than a contact number.
   if (subject) {
     PHONE_RE.lastIndex = 0;
     var subjectPhoneM = PHONE_RE.exec(subject);
     if (subjectPhoneM) {
-      indicators.push({
-        module: 'Urgency Language', severity: 'high',
-        category: 'Phone Number in Subject Line',
-        description: 'The subject line contains a phone number (' + subjectPhoneM[0] + '). ' +
-                     'Legitimate transactional emails rarely embed support contact numbers ' +
-                     'in the subject line — this is a vishing technique used to prompt ' +
-                     'victims into calling an attacker-controlled number.'
-      });
+      var lookbackStart   = Math.max(0, subjectPhoneM.index - CONFIG.PHONE_SUBJECT_LABEL_WINDOW);
+      var subjectLookback = subject.slice(lookbackStart, subjectPhoneM.index);
+      NON_PHONE_LABEL_RE.lastIndex = 0;
+      if (!NON_PHONE_LABEL_RE.test(subjectLookback)) {
+        indicators.push({
+          module: 'Urgency Language', severity: 'high',
+          category: 'Phone Number in Subject Line',
+          description: 'The subject line contains a phone number (' + subjectPhoneM[0] + '). ' +
+                       'Legitimate transactional emails rarely embed support contact numbers ' +
+                       'in the subject line — this is a vishing technique used to prompt ' +
+                       'victims into calling an attacker-controlled number.'
+        });
+      }
     }
   }
 

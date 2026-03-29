@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-hotline-australia.eml",
+  "_description": "Australian +61 phone number (1+4+4 grouping, minimum single-digit area code) labeled as helpdesk — must trigger Fake Customer Support Hotline",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Fake Customer Support Hotline"
+        }
+      ]
+    }
+  }
+}

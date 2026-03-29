@@ -1,0 +1,13 @@
+From: Sender <noreply@example.com>
+To: recipient@example.com
+Subject: Security Alert
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+We have detected a charge on your account that you did not authorize.
+If you did not make this transaction, call us immediately at +33 1 23 45 67 89.
+
+Regards,
+Fraud Prevention Team

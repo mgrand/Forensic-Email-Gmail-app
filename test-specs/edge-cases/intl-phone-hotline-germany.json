@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-hotline-germany.eml",
+  "_description": "German +49 phone number labeled as customer support hotline — must trigger Fake Customer Support Hotline",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Fake Customer Support Hotline"
+        }
+      ]
+    }
+  }
+}

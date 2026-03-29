@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-vishing-nigeria.eml",
+  "_description": "Nigerian +234 phone number (3-digit country code) alongside hacked-account language — must trigger Vishing Phone Number",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Vishing Phone Number"
+        }
+      ]
+    }
+  }
+}

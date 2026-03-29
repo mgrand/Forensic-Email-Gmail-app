@@ -1,0 +1,15 @@
+From: Sender <noreply@example.com>
+To: recipient@example.com
+Subject: Payment Receipt
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+Your transaction details:
+
+Payment to +86 138 0013 8000 has been processed.
+Amount: $500.00
+
+Regards,
+Payment Team

@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-vishing-israel.eml",
+  "_description": "Israeli +972 phone number (3-digit country code) alongside unauthorized-access language — must trigger Vishing Phone Number",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Vishing Phone Number"
+        }
+      ]
+    }
+  }
+}

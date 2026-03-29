@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-transaction-china.eml",
+  "_description": "Chinese +86 phone number (3+4+4 grouping) in payment-to transaction field — must trigger Phone Number in Transaction Details",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Phone Number in Transaction Details"
+        }
+      ]
+    }
+  }
+}

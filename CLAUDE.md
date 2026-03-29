@@ -147,6 +147,8 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 | `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count threshold separating Hidden Text (LOW) from Possible Hidden Text (LOW) |
 | `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.gs — image-only heuristic |
 | `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.gs — snippet truncation |
+| `PHONE_CONTEXT_WINDOW` | 300 | CheckUrgency.gs — chars to scan on each side of a body phone match for fraud/transaction/hotline context |
+| `PHONE_SUBJECT_LABEL_WINDOW` | 40 | CheckUrgency.gs — lookback chars before a subject phone match for non-phone labels (e.g. "account", "order") |
 
 ### Key implementation notes
 

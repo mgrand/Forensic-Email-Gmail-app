@@ -84,6 +84,13 @@ var CONFIG = {
   // payment-receipt paragraph without reaching unrelated sections of the body.
   PHONE_CONTEXT_WINDOW: 300,
 
+  // Number of characters to scan immediately before a phone number match in
+  // the subject line when checking for a non-phone-number label (e.g.
+  // "account", "order", "ref"). A label appearing within this window
+  // indicates the number is a non-phone identifier and the indicator is
+  // suppressed.
+  PHONE_SUBJECT_LABEL_WINDOW: 40,
+
   // Maximum number of distinct registered domains allowed in the To header
   // before the email is flagged as a mass mailing. Emails with more unique
   // recipient domains than this threshold are unlikely to be legitimate
@@ -105,7 +112,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 433;
+var BUILD_NUMBER = 434;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -420,12 +427,35 @@ var URGENCY_CHECKS = [
   }
 ];
 
-// PHONE_RE — matches standard North American phone numbers using real digits
-// only (complement to the obfuscated-phone patterns in URGENCY_CHECKS, which
-// catch letter-substituted numbers). Requires at least one visible separator
-// between digit groups so that bare numeric strings such as transaction IDs,
-// account numbers, and order numbers are not matched.
-var PHONE_RE = /(?:\+?1[\s\-.]?)?\(?\d{3}\)?[\s\-.](?:\d{3})[\s\-.](?:\d{4})/;
+// PHONE_RE — matches phone numbers in two formats:
+//
+//   NANP (North American): optional +1 country prefix, three-digit area code
+//   (optionally parenthesised), three-digit exchange, four-digit subscriber
+//   number, each group separated by a space, hyphen, or dot. The (?<!\d) /
+//   (?!\d) boundary assertions prevent the pattern from matching a digit run
+//   that is longer than a phone number (e.g. an account number such as
+//   "402-880 0248000200" — the "0248" group is followed by more digits and
+//   is therefore rejected).
+//
+//   International (E.164-style): a leading + followed by a 1–3 digit country
+//   code and then 2–5 separator-delimited digit groups of 1–8 digits each.
+//   The + prefix is the distinguishing feature; without it, international
+//   numbers are indistinguishable from arbitrary numeric identifiers and are
+//   not matched. The (?!\d) assertion prevents matching a group that continues
+//   into a longer numeric string.
+var PHONE_RE = /(?<!\d)(?:\+?1[\s\-.]?)?\(?\d{3}\)?[\s\-.](?:\d{3})[\s\-.](?:\d{4})(?!\d)|\+[1-9]\d{0,2}(?:[\s\-.]\d{1,8}){2,5}(?!\d)/;
+
+// NON_PHONE_LABEL_RE — matches a keyword that labels a number as a non-phone
+// identifier (e.g. "account", "order", "ref"), followed only by optional
+// separator characters up to the end of the string ($). The end-anchor is
+// intentional: this pattern is tested against the characters immediately
+// before a phone number match (the lookback window), so $ means "immediately
+// before the number". Requiring the label to appear at the end of the
+// lookback prevents distant occurrences of "account" — such as "your account
+// has been compromised, call +44..." — from suppressing the indicator.
+// The separators [\s:.\-#]* allow for formats like "Account:", "Order #",
+// "Ref. ", and "Invoice No: ".
+var NON_PHONE_LABEL_RE = /\b(?:account|acct|order|invoice|inv|ref(?:erence)?|confirmation|tracking|case|ticket|serial|policy|member|transaction|receipt|booking|reservation|claim|record|doc(?:ument)?|no|num(?:ber)?|id)\b[\s:.\-#]*$/i;
 
 // VISHING_FRAUD_CONTEXT_RE — keywords indicating a fraud or unauthorized-
 // activity claim near a phone number. A phone number found in this context

@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-subject-uk.eml",
+  "_description": "UK +44 phone number in subject line — must trigger Phone Number in Subject Line",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Phone Number in Subject Line"
+        }
+      ]
+    }
+  }
+}

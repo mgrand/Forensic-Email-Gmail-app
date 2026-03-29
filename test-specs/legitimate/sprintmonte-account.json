@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Sprintmonte account 402-880 0248000200.eml",
+  "_description": "Subject contains account number '402-880 0248000200' — must not trigger Phone Number in Subject Line",
+  "modules": {
+    "urgency": { "noIndicators": true }
+  }
+}

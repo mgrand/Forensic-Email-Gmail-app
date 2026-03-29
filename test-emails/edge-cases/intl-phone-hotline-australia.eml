@@ -1,0 +1,13 @@
+From: Sender <noreply@example.com>
+To: recipient@example.com
+Subject: Billing Notice
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+Your invoice is ready.
+Helpdesk: +61 2 1234 5678
+
+Regards,
+Billing Team

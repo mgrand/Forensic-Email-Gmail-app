@@ -1,0 +1,13 @@
+From: Sender <noreply@example.com>
+To: recipient@example.com
+Subject: Security Alert
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+We detected an unauthorized transaction on your account.
+If you did not make this transaction, call +27 82 123 4567 to dispute.
+
+Regards,
+Fraud Prevention Team

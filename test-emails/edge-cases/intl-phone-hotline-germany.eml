@@ -1,0 +1,13 @@
+From: Sender <noreply@example.com>
+To: recipient@example.com
+Subject: Payment Confirmation
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+
+Dear customer,
+
+Your payment has been processed.
+Customer support hotline: +49 30 12345678
+
+Regards,
+Billing Team

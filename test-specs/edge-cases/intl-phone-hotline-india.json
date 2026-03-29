@@ -1,0 +1,14 @@
+{
+  "email": "edge-cases/intl-phone-hotline-india.eml",
+  "_description": "Indian +91 phone number (5+5 digit grouping) labeled as customer support line — must trigger Fake Customer Support Hotline",
+  "modules": {
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Fake Customer Support Hotline"
+        }
+      ]
+    }
+  }
+}
