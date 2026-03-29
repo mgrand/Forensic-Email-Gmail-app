@@ -1,0 +1,15 @@
+{
+  "email": "edge-cases/mass-multi-domain-recipient.eml",
+  "_description": "Email sent to 7 recipients across 7 domains — exceeds threshold, triggers Mass Multi-Domain Recipient List at medium severity",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Mass Multi-Domain Recipient List",
+          "description": "/7 recipients across 7/"
+        }
+      ]
+    }
+  }
+}

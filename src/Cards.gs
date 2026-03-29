@@ -270,6 +270,28 @@ function buildResultCard(result) {
         );
       }
 
+      if (ind.module === 'Email Routing' &&
+          (ind.category === 'Mass Multi-Domain Recipient List' ||
+           ind.category === 'Mass Multi-Domain Recipient List (trusted)') &&
+          ind.fromAddress) {
+        var mmdrIsTrusted = ind.category === 'Mass Multi-Domain Recipient List (trusted)';
+        var mmdrSwitch = CardService.newSwitch()
+          .setFieldName('trust_mass_recipient_from_' + ind.fromAddress)
+          .setValue('true')
+          .setSelected(mmdrIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onMassRecipientTrustSwitchChanged')
+              .setParameters({ fromAddress: ind.fromAddress })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText('Trust mass-recipient emails from ' + ind.fromAddress + '.')
+            .setSwitchControl(mmdrSwitch)
+            .setWrapText(true)
+        );
+      }
+
       if (ind.module === 'HTML Manipulation' &&
           (ind.category === 'Image-Heavy Email' ||
            ind.category === 'Image-Heavy Email (trusted)') &&

@@ -277,6 +277,9 @@ function checkEmailRouting(headers, from) {
   // registered domains, the email is almost certainly a bulk mailing — a
   // hallmark of phishing campaigns that blast identical messages to harvested
   // contact lists.
+  // Trust is keyed on the full From address so the user can approve a specific
+  // known bulk sender (e.g. a legitimate mailing-list service) without
+  // silently trusting all future mass-recipient emails from any sender.
   var toAddressesForDomainCheck = _extractAddresses((headers.to || '').toLowerCase());
   var recipientDomains = [];
   toAddressesForDomainCheck.forEach(function(addr) {
@@ -284,15 +287,22 @@ function checkEmailRouting(headers, from) {
     if (rd && recipientDomains.indexOf(rd) === -1) recipientDomains.push(rd);
   });
   if (recipientDomains.length > CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD) {
+    var massRecipientTrusted = emailAddress
+      ? !!PropertiesService.getUserProperties()
+            .getProperty('trustedMassRecipientFrom.' + emailAddress)
+      : false;
     indicators.push({
-      module: 'Email Routing', severity: 'medium',
-      category: 'Mass Multi-Domain Recipient List',
+      module: 'Email Routing',
+      severity:    massRecipientTrusted ? 'allowlisted' : 'medium',
+      category:    massRecipientTrusted ? 'Mass Multi-Domain Recipient List (trusted)'
+                                        : 'Mass Multi-Domain Recipient List',
       description: 'This email was sent to ' + toAddressesForDomainCheck.length +
                    ' recipients across ' + recipientDomains.length +
                    ' different organizations. Phishing campaigns frequently blast ' +
                    'identical emails to harvested contact lists — the presence of many ' +
                    'unrelated recipient domains in a single message is a strong indicator ' +
-                   'of a bulk mailing campaign.'
+                   'of a bulk mailing campaign.',
+      fromAddress: emailAddress || null
     });
   }
 

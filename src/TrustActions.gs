@@ -2,7 +2,7 @@
 //
 // showHiddenElements, showFlaggedLinks, showAllAddressees push drill-down cards
 // from buttons in the result card.  _handleRebuildTrustSwitch and
-// _handleFlipTrustSwitch are the two generic trust-switch engines; the seven
+// _handleFlipTrustSwitch are the two generic trust-switch engines; the eight
 // on*TrustSwitchChanged functions are the public Apps Script action callbacks.
 
 // ---------------------------------------------------------------------------
@@ -487,6 +487,22 @@ function onImageHeavyTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
     propPrefix: 'trustedImageHeavyFrom', paramKey: 'fromAddress',
     formInputPrefix: 'trust_image_heavy_from_', category: 'Image-Heavy Email',
+    untrustedSeverity: 'medium'
+  });
+}
+
+/**
+ * Switch onChange handler for the "Trust mass-recipient emails from <address>"
+ * toggle on Mass Multi-Domain Recipient List indicators.  Toggling ON stores a
+ * trustedMassRecipientFrom property keyed on the full From address; toggling
+ * OFF deletes it.  Mirrors onImageHeavyTrustSwitchChanged.
+ */
+function onMassRecipientTrustSwitchChanged(e) {
+  return _handleFlipTrustSwitch(e, {
+    propPrefix:        'trustedMassRecipientFrom',
+    paramKey:          'fromAddress',
+    formInputPrefix:   'trust_mass_recipient_from_',
+    category:          'Mass Multi-Domain Recipient List',
     untrustedSeverity: 'medium'
   });
 }

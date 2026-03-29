@@ -1,0 +1,17 @@
+{
+  "email": "edge-cases/mass-multi-domain-recipient.eml",
+  "_description": "Mass-recipient email from a trusted sender address — should produce Mass Multi-Domain Recipient List (trusted) at allowlisted severity",
+  "userProperties": {
+    "trustedMassRecipientFrom.campaigns@bulk-mailer.com": "true"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Mass Multi-Domain Recipient List (trusted)"
+        }
+      ]
+    }
+  }
+}
