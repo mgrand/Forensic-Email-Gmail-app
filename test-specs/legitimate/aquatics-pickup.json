@@ -1,0 +1,11 @@
+{
+  "email": "legitimate/Aquatics pick up.eml",
+  "_description": "Display name 'melissa' must not trigger Display Name Spoofing — 'ssa' is a substring of 'melissa' but not a standalone brand keyword",
+  "modules": {
+    "routing": {
+      "indicators": [
+        { "severity": "medium", "category": "Recipient Address Mismatch" }
+      ]
+    }
+  }
+}

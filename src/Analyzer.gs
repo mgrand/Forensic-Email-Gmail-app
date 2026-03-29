@@ -166,7 +166,28 @@ function _extractAddresses(headerValue) {
   return addresses;
 }
 
+// Returns the first brand name found as a whole word in text, or null.
+// Whole-word matching prevents substrings like "ssa" inside "melissa" from
+// matching the SSA brand keyword.  Use this for free-text fields like display
+// names where brand keywords appear as discrete words.
 function _findBrand(text) {
+  for (var i = 0; i < KNOWN_BRANDS.length; i++) {
+    var brand = KNOWN_BRANDS[i];
+    var idx = text.indexOf(brand);
+    while (idx !== -1) {
+      var before = idx === 0 || !/[a-z0-9]/.test(text[idx - 1]);
+      var after  = idx + brand.length === text.length || !/[a-z0-9]/.test(text[idx + brand.length]);
+      if (before && after) return brand;
+      idx = text.indexOf(brand, idx + 1);
+    }
+  }
+  return null;
+}
+
+// Returns the first brand name found anywhere in text as a substring, or null.
+// Use this for condensed identifiers like stripped email local-parts where
+// punctuation has been removed (e.g. "paypalsecurity" → "paypal").
+function _findBrandSubstring(text) {
   for (var i = 0; i < KNOWN_BRANDS.length; i++) {
     if (text.indexOf(KNOWN_BRANDS[i]) !== -1) return KNOWN_BRANDS[i];
   }

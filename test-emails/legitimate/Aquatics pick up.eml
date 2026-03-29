@@ -1,0 +1,89 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 10.223.180.196 with SMTP id bv4csp420477fab;
+        Sun, 5 Aug 2012 07:13:59 -0700 (PDT)
+Received: by 10.236.81.111 with SMTP id l75mr1323135yhe.77.1344176039285;
+        Sun, 05 Aug 2012 07:13:59 -0700 (PDT)
+Return-Path: <wmlgeorgia@yahoo.com>
+Received: from uscentral12.myserverhosts.com (uscentral12.myserverhosts.com. [173.193.4.130])
+        by mx.google.com with ESMTPS id p13si7169122anm.129.2012.08.05.07.13.58
+        (version=TLSv1/SSLv3 cipher=OTHER);
+        Sun, 05 Aug 2012 07:13:59 -0700 (PDT)
+Received-SPF: neutral (google.com: 173.193.4.130 is neither permitted nor denied by best guess record for domain of wmlgeorgia@yahoo.com) client-ip=173.193.4.130;
+Authentication-Results: mx.google.com; spf=neutral (google.com: 173.193.4.130 is neither permitted nor denied by best guess record for domain of wmlgeorgia@yahoo.com) smtp.mail=wmlgeorgia@yahoo.com; dkim=pass (test mode) header.i=@yahoo.com
+Received: from nm3.bullet.mail.sp2.yahoo.com ([98.139.91.73]:48710)
+	by uscentral12.myserverhosts.com with smtp (Exim 4.77)
+	(envelope-from <wmlgeorgia@yahoo.com>)
+	id 1Sy1ab-000Aqr-Pc
+	for troop_205@troop205.org; Sun, 05 Aug 2012 09:13:53 -0500
+Received: from [98.139.91.68] by nm3.bullet.mail.sp2.yahoo.com with NNFMP; 05 Aug 2012 14:13:52 -0000
+Received: from [98.139.91.7] by tm8.bullet.mail.sp2.yahoo.com with NNFMP; 05 Aug 2012 14:13:52 -0000
+Received: from [127.0.0.1] by omp1007.mail.sp2.yahoo.com with NNFMP; 05 Aug 2012 14:13:52 -0000
+X-Yahoo-Newman-Property: ymail-3
+X-Yahoo-Newman-Id: 698314.85433.bm@omp1007.mail.sp2.yahoo.com
+Received: (qmail 84909 invoked by uid 60001); 5 Aug 2012 14:13:52 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s1024; t=1344176032; bh=u/ljnq/L3JEm+C7N2h/t7iPgnqH8ql99Bv9EyP3bIGY=; h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Subject:To:Cc:MIME-Version:Content-Type; b=uUc7aMkSyGEWsd3qluG1nd/OML1o7oSvL80EtHyt41V7iNmpip3i0YoCHx7OMxzFN+5eVp4uNm1Woj9ojRf/rxMcRw3FVFKYDmS8wlvIJgPRjODvj9oMiE45U3n2ZAZ6mDhHKu+DZZ/m9fQirRt09PLLt/GFTindwQSxC+NSC5A=
+DomainKey-Signature:a=rsa-sha1; q=dns; c=nofws;
+  s=s1024; d=yahoo.com;
+  h=X-YMail-OSG:Received:X-Mailer:Message-ID:Date:From:Subject:To:Cc:MIME-Version:Content-Type;
+  b=XmEwGxKjGgcqW4IC91dCe7o8pGhg2CYSBjIN+j8N3aRgLNFzCB9Hzc/xB68Ac0W+ecXyN/fTTEy6Qn0rdLfjr5Hppdpyc+Vnj8lOnuCOFbTnH+3R/etA5WOppwcNtwTVN6i1QHnm8L318dFNXN9nGyfZ96skt/f4TRg37siB8PQ=;
+X-YMail-OSG: tNWr9HUVM1ngKucwh5td1KLcHfCCwAsjkjtgT353OfP1Ssm
+ FDb7FS1s9OSVj5SCE.nCTrTk28sBA2ZtYAbpLHEsqq856QSk1Io4dyJvp_uP
+ NVkef.Bp5dt9uNeB2P.netNVyOCEZ1spuW0h_ybWOflps.lNGZkCos5jAFme
+ ECmkpctKvzOERDD2hXq0mxEjG5vw9UJxsXLrGjHEWwVKUuLXGOVdqpfE93mb
+ kYKPtE2cpN9l0DIFOGscCwtlgTCt6Oz11xyL.rveBd.q3WthO_kNInrhfW.X
+ dpGLTipk2Qzrcv2vmf9meTJ7ZVRgM0vo0.vFHndgKA9Thwc3ENE0_RGGpsv.
+ s8cMqGnPUDuce_N79_95WxDiRBH2_cvIEaPZ9CMRgYvP1mPVCYpQHAECLkdE
+ 2O_YM8Ad.ae4w7m0AY.gtmXaGiV8ifGtsjqGRkfr7IPbGPzcVXKmVPz_.esb
+ qjUnJU0bceN3g7C_H6mof92cE7Fla8Ry0.LxPfaZJ5iGFiQrHTsl0AgAvxm.
+ JsMHOXuHECVh3jVYDwThCG8X_rhTneU.qkqKp9TYZb_E0
+Received: from [70.193.130.156] by web111719.mail.gq1.yahoo.com via HTTP; Sun, 05 Aug 2012 07:13:51 PDT
+X-Mailer: YahooMailWebService/0.8.120.356233
+Message-ID: <1344176031.84843.androidMobile@web111719.mail.gq1.yahoo.com>
+Date: Sun, 5 Aug 2012 07:13:51 -0700 (PDT)
+From: melissa <wmlgeorgia@yahoo.com>
+Subject: Aquatics pick up
+To: "troop_205@troop205.org" <troop_205@troop205.org>,
+  Laura Wheeler <wheel46@bellsouth.net>
+Cc: Laura Wheeler <wheel46@bellsouth.net>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="-1160175678-1986242320-1344176031=:84843"
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - uscentral12.myserverhosts.com
+X-AntiAbuse: Original Domain - troop205.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - yahoo.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+
+---1160175678-1986242320-1344176031=:84843
+Content-Type: text/plain; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+=0AHi I just got the call.from Will that they will be at st Brendans in twe=
+nty to thirty minutes. Thks Melissa=0A=0ASent from Yahoo! Mail on Android=
+=0A=0AFrom: Laura Wheeler <wheel46@bellsouth.net>; =0ATo: <troop_205@troop2=
+05.org>; =0ACc: 'Laura Wheeler' <wheel46@bellsouth.net>; =0ASubject: Troop =
+205 Aquatics Weekend 2012 Pictures =0ASent: Sun, Aug 5, 2012 1:05:35 AM =0A=
+=0APictures to share with you from Aquatics Weekend 2012 at Lake Lanier.=0A=
+=0ALaura Wheeler=A0 =0A=0AThe sender has included tags, so you can do more =
+with these photos. Download=0APhotoshop (R) Album Starter Edition-Free! =0A=
+http://www.adobe.com/aboutstarteredition=0A=0A
+---1160175678-1986242320-1344176031=:84843
+Content-Type: text/html; charset=iso-8859-1
+Content-Transfer-Encoding: quoted-printable
+
+<table cellspacing=3D"0" cellpadding=3D"0" border=3D"0"><tr><td valign=3D"t=
+op" style=3D"font: inherit;"><p><br>=0AHi I just got the call.from Will tha=
+t they will be at st Brendans in twenty to thirty minutes. Thks Melissa</p>=
+=0A<p>Sent from Yahoo! Mail on Android<br></p>=0A<p><b>From: </b>Laura Whee=
+ler <wheel46@bellsouth.net>; <br>=0A<b>To: </b><troop_205@troop205.org>; <b=
+r>=0A<b>Cc: </b>'Laura Wheeler' <wheel46@bellsouth.net>; <br>=0A<b>Subject:=
+ </b>Troop 205 Aquatics Weekend 2012 Pictures <br>=0A<b>Sent: </b>Sun, Aug =
+5, 2012 1:05:35 AM </p>=0A<p>Pictures to share with you from Aquatics Weeke=
+nd 2012 at Lake Lanier.</p>=0A<p>Laura Wheeler&#160; </p>=0A<p>The sender h=
+as included tags, so you can do more with these photos. Download<br>=0APhot=
+oshop (R) Album Starter Edition-Free! <br>=0A<a href=3D"http://www.adobe.co=
+m/aboutstarteredition">http://www.adobe.com/aboutstarteredition</a></p>=0A<=
+/td></tr></table>
+---1160175678-1986242320-1344176031=:84843--
