@@ -40,6 +40,21 @@ function checkAuthentication(headers, from) {
   var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
 
   if (!headers.authResults && !headers.arcAuthResults) {
+    // Suppression case 1 — sender's own mailbox (sent mail).
+    // When there is exactly one Delivered-To header and its address matches
+    // the From address, the email sits in the sender's own mailbox.  It was
+    // composed locally (e.g. via the Gmail web UI) and never transited an
+    // external MTA, so no Authentication-Results header is stamped and its
+    // absence is not suspicious.  Guard on deliveredToCount === 1 to exclude
+    // forwarding chains, where multiple Delivered-To headers are present and
+    // auth headers would exist on legitimately forwarded mail.
+    var fromAddr = (from || '').replace(/^.*<([^>]+)>.*$/, '$1').trim().toLowerCase();
+    var deliveredTo = (headers.deliveredTo || '').trim().toLowerCase();
+    if (headers.deliveredToCount === 1 && fromAddr && deliveredTo === fromAddr) {
+      return indicators;
+    }
+
+    // Suppression case 2 — intra-org direct-send.
     var fromDomain = _registeredDomain(_extractDomain(from || ''));
     var toDomain   = _registeredDomain(_extractDomain(headers.to || ''));
     var sameDomain = fromDomain && toDomain && fromDomain === toDomain;

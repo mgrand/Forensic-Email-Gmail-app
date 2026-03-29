@@ -1,0 +1,8 @@
+{
+  "email": "legitimate/Still a fan.eml",
+  "_description": "Sent email in sender's own mailbox — Delivered-To matches From; no auth headers expected",
+  "modules": {
+    "auth": { "noIndicators": true },
+    "routing": {}
+  }
+}
