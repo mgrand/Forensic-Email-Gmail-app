@@ -254,6 +254,16 @@ function showAllAddressees(e) {
 // ---------------------------------------------------------------------------
 
 /**
+ * Returns the current UTC time as an ISO 8601 string (e.g. "2026-03-29T14:30:45Z").
+ * Used as the stored value for all trust-switch UserProperties entries so that
+ * the rough date of the trust decision is visible in the Apps Script property
+ * inspector.
+ */
+function _nowUtcTimestamp() {
+  return Utilities.formatDate(new Date(), 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
+}
+
+/**
  * Generic handler for trust switches that rebuild indicators from scratch.
  * Used by onTrustSwitchChanged and onEmbeddedSuffixTrustSwitchChanged.
  *
@@ -275,9 +285,7 @@ function _handleRebuildTrustSwitch(e, opts) {
 
   if (key) {
     if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty(opts.propPrefix + '.' + key, timestamp);
+      props.setProperty(opts.propPrefix + '.' + key, _nowUtcTimestamp());
     } else {
       props.deleteProperty(opts.propPrefix + '.' + key);
     }
@@ -363,9 +371,7 @@ function _handleFlipTrustSwitch(e, opts) {
 
   if (key) {
     if (isTrusted) {
-      var now       = new Date();
-      var timestamp = Utilities.formatDate(now, 'UTC', "yyyy-MM-dd'T'HH:mm:ss") + 'Z';
-      props.setProperty(opts.propPrefix + '.' + key, timestamp);
+      props.setProperty(opts.propPrefix + '.' + key, _nowUtcTimestamp());
     } else {
       props.deleteProperty(opts.propPrefix + '.' + key);
     }
@@ -518,4 +524,62 @@ function onThreatsTrustSwitchChanged(e) {
     formInputPrefix: 'trust_threats_from_', category: 'Threats & Intimidation',
     untrustedSeverity: 'high'
   });
+}
+
+/**
+ * Switch onChange handler for the "<toAddress> is expected to forward emails
+ * to <deliveredToAddress>" toggle on Recipient Address Mismatch indicators.
+ * Toggling ON stores a trustedRecipientMismatch property keyed on the single
+ * To address; toggling OFF deletes it.  The switch is only shown for
+ * single-To messages — see checkEmailRouting() in CheckRouting.gs.
+ *
+ * A custom handler is used instead of _handleFlipTrustSwitch because the
+ * untrusted severity ('medium' or 'low') varies per message and is stored in
+ * the indicator's originalSeverity field rather than being a fixed constant.
+ */
+function onRecipientMismatchTrustSwitchChanged(e) {
+  var params    = (e.commonEventObject || {}).parameters || {};
+  var toAddress = params.toAddress || '';
+  var isTrusted = ((e.formInput || {})['trust_recipient_mismatch_' + toAddress]) === 'true';
+
+  var props = PropertiesService.getUserProperties();
+  if (toAddress) {
+    if (isTrusted) {
+      props.setProperty('trustedRecipientMismatch.' + toAddress, _nowUtcTimestamp());
+    } else {
+      props.deleteProperty('trustedRecipientMismatch.' + toAddress);
+    }
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result     = JSON.parse(raw);
+  var trustedCat = 'Recipient Address Mismatch (trusted)';
+
+  result.indicators.forEach(function (ind) {
+    if (ind.category === 'Recipient Address Mismatch' || ind.category === trustedCat) {
+      ind.severity = isTrusted ? 'allowlisted' : (ind.originalSeverity || 'medium');
+      ind.category = isTrusted ? trustedCat : 'Recipient Address Mismatch';
+    }
+  });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
 }

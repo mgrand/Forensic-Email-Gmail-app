@@ -1,0 +1,17 @@
+{
+  "email": "edge-cases/multi-to-mismatch-plural.eml",
+  "_description": "Multiple To addresses — trust property pre-set for alice@corp.com but must be ignored; indicator should remain medium",
+  "userProperties": {
+    "trustedRecipientMismatch.alice@corp.com": "2026-01-01T00:00:00Z"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Recipient Address Mismatch"
+        }
+      ]
+    }
+  }
+}

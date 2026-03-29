@@ -126,12 +126,28 @@ function checkEmailRouting(headers, from) {
         recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
                          'by placing a decoy address in the "To" field.';
       }
+      // Trust is keyed on the To address so the user can approve a specific
+      // forwarding source (e.g. "alias@work.com is expected to forward here").
+      // Only applicable when there is exactly one To address; when multiple To
+      // addresses are present there is no single unambiguous forwarding source.
+      var toAddress    = toAddresses.length === 1 ? toAddresses[0] : null;
+      var isTrustedRAM = toAddress
+        ? !!PropertiesService.getUserProperties()
+              .getProperty('trustedRecipientMismatch.' + toAddress)
+        : false;
       indicators.push({
-        module: 'Email Routing', severity: recipientSeverity,
-        category: 'Recipient Address Mismatch',
+        module: 'Email Routing',
+        severity:    isTrustedRAM ? 'allowlisted' : recipientSeverity,
+        category:    isTrustedRAM ? 'Recipient Address Mismatch (trusted)'
+                                  : 'Recipient Address Mismatch',
         description: recipientDesc,
-        toAddresses: toAddresses,
-        ccAddresses: ccAddresses
+        toAddresses:       toAddresses,
+        ccAddresses:       ccAddresses,
+        // toAddress and deliveredToAddress are set only for single-To messages and
+        // are used by the trust switch widget and the trust handler.
+        toAddress:          toAddress,
+        deliveredToAddress: toAddress ? deliveredTo : null,
+        originalSeverity:   recipientSeverity
       });
     }
   }

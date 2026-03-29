@@ -337,7 +337,31 @@ function buildResultCard(result) {
       }
 
       if (ind.module === 'Email Routing' &&
-          ind.category === 'Recipient Address Mismatch' &&
+          (ind.category === 'Recipient Address Mismatch' ||
+           ind.category === 'Recipient Address Mismatch (trusted)') &&
+          ind.toAddress) {
+        var ramIsTrusted = ind.category === 'Recipient Address Mismatch (trusted)';
+        var ramSwitch = CardService.newSwitch()
+          .setFieldName('trust_recipient_mismatch_' + ind.toAddress)
+          .setValue('true')
+          .setSelected(ramIsTrusted)
+          .setOnChangeAction(
+            CardService.newAction()
+              .setFunctionName('onRecipientMismatchTrustSwitchChanged')
+              .setParameters({ toAddress: ind.toAddress })
+          );
+        indicatorsSection.addWidget(
+          CardService.newDecoratedText()
+            .setText(ind.toAddress + ' is expected to forward emails to ' +
+                     ind.deliveredToAddress + '.')
+            .setSwitchControl(ramSwitch)
+            .setWrapText(true)
+        );
+      }
+
+      if (ind.module === 'Email Routing' &&
+          (ind.category === 'Recipient Address Mismatch' ||
+           ind.category === 'Recipient Address Mismatch (trusted)') &&
           (ind.toAddresses || []).length + (ind.ccAddresses || []).length > 1) {
         indicatorsSection.addWidget(
           CardService.newButtonSet()

@@ -1,0 +1,17 @@
+{
+  "email": "edge-cases/recipient-mismatch-one-hop.eml",
+  "_description": "Recipient Address Mismatch with trust pre-set on the single To address — should produce allowlisted (trusted) indicator",
+  "userProperties": {
+    "trustedRecipientMismatch.decoy@example.com": "2026-01-01T00:00:00Z"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Recipient Address Mismatch (trusted)"
+        }
+      ]
+    }
+  }
+}
