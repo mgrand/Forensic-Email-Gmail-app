@@ -1,8 +1,8 @@
 {
   "email": "edge-cases/image-heavy.eml",
-  "_description": "Image-heavy email from a trusted sender domain — should produce Image-Heavy Email (trusted) at allowlisted severity",
+  "_description": "Image-heavy email from a trusted sender address — should produce Image-Heavy Email (trusted) at allowlisted severity",
   "userProperties": {
-    "trustedImageHeavy.image-sender.com": "true"
+    "trustedImageHeavyFrom.newsletter@image-sender.com": "true"
   },
   "modules": {
     "html": {

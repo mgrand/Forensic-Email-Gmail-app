@@ -480,13 +480,13 @@ function onReturnPathTrustSwitchChanged(e) {
 }
 
 /**
- * Switch onChange handler for the "Trust image-heavy emails from <domain>"
+ * Switch onChange handler for the "Trust image-heavy emails from <address>"
  * toggle on Image-Heavy Email indicators.  Mirrors onReplyToTrustSwitchChanged.
  */
 function onImageHeavyTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedImageHeavy', paramKey: 'senderDomain',
-    formInputPrefix: 'trust_image_heavy_', category: 'Image-Heavy Email',
+    propPrefix: 'trustedImageHeavyFrom', paramKey: 'fromAddress',
+    formInputPrefix: 'trust_image_heavy_from_', category: 'Image-Heavy Email',
     untrustedSeverity: 'medium'
   });
 }

@@ -273,20 +273,20 @@ function buildResultCard(result) {
       if (ind.module === 'HTML Manipulation' &&
           (ind.category === 'Image-Heavy Email' ||
            ind.category === 'Image-Heavy Email (trusted)') &&
-          ind.senderDomain) {
+          ind.fromAddress) {
         var ihIsTrusted = ind.category === 'Image-Heavy Email (trusted)';
         var ihSwitch = CardService.newSwitch()
-          .setFieldName('trust_image_heavy_' + ind.senderDomain)
+          .setFieldName('trust_image_heavy_from_' + ind.fromAddress)
           .setValue('true')
           .setSelected(ihIsTrusted)
           .setOnChangeAction(
             CardService.newAction()
               .setFunctionName('onImageHeavyTrustSwitchChanged')
-              .setParameters({ senderDomain: ind.senderDomain })
+              .setParameters({ fromAddress: ind.fromAddress })
           );
         indicatorsSection.addWidget(
           CardService.newDecoratedText()
-            .setText('Trust image-heavy emails from ' + ind.senderDomain + '.')
+            .setText('Trust image-heavy emails from ' + ind.fromAddress + '.')
             .setSwitchControl(ihSwitch)
             .setWrapText(true)
         );

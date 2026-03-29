@@ -28,7 +28,7 @@ function analyzeEmailLocally(emailData, message, mods) {
   if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject, fromDomain); },   indicators);
   if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(emailData.body); },                                                         indicators);
   if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);
-  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, fromDomain); },                                             indicators);
+  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from); },                                           indicators);
 
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);
