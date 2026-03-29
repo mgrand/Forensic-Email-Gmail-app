@@ -1,3 +1,4 @@
+Delivered-To: recipient@otherdomain.com
 From: sender@example.com
 To: recipient@otherdomain.com
 Subject: Cross-domain email with no auth headers

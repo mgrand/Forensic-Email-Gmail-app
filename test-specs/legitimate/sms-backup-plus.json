@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/SMS with Nicole Grand (1).eml",
+  "_description": "SMS Backup+ import — directly inserted into Gmail, no MTA routing, no auth headers expected",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         { "noIndicators": true },
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html":          { "noIndicators": true }
+  }
+}

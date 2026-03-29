@@ -81,6 +81,17 @@ function checkAuthentication(headers, from) {
       }
     }
 
+    // Suppression case 3 — directly imported email (no MTA routing at all).
+    // Emails inserted directly into a Gmail mailbox by a local app (e.g. an
+    // SMS backup tool or a mail-migration utility) bypass SMTP routing
+    // entirely.  They carry no Received headers (never handled by any MTA)
+    // and no Delivered-To header (never delivered through a normal relay
+    // path).  The absence of Authentication-Results headers is expected for
+    // such messages, so the indicator should not fire.
+    if ((headers.receivedCount || 0) === 0 && (headers.deliveredToCount || 0) === 0) {
+      return indicators;
+    }
+
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'No Authentication Headers',
