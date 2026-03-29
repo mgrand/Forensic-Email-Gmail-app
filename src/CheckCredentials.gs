@@ -25,7 +25,7 @@ function checkCredentialHarvesting(body) {
     var example = '';
     check.patterns.forEach(function(pattern) {
       if (!found) {
-        pattern.lastIndex = 0;
+        pattern.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
         var m = pattern.exec(body);
         if (m && !_isNegatedInContext(body, m.index, CONFIG.NEGATION_WINDOW)) {
           found = true;

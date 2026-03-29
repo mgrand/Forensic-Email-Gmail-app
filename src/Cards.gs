@@ -75,8 +75,8 @@ function buildResultCard(result) {
   var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
   indicators.sort(function(a, b) {
     var aOrder = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
-      var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
-      return aOrder - bOrder;
+    var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
+    return aOrder - bOrder;
   });
   if (indicators.length === 0) {
     indicatorsSection.addWidget(

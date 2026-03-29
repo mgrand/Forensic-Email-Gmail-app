@@ -33,12 +33,12 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // suppressed — the sender has explicitly named the number as something other
   // than a contact number.
   if (subject) {
-    PHONE_RE.lastIndex = 0;
+    PHONE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
     var subjectPhoneM = PHONE_RE.exec(subject);
     if (subjectPhoneM) {
       var lookbackStart   = Math.max(0, subjectPhoneM.index - CONFIG.PHONE_SUBJECT_LABEL_WINDOW);
       var subjectLookback = subject.slice(lookbackStart, subjectPhoneM.index);
-      NON_PHONE_LABEL_RE.lastIndex = 0;
+      NON_PHONE_LABEL_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
       if (!NON_PHONE_LABEL_RE.test(subjectLookback)) {
         indicators.push({
           module: 'Urgency Language', severity: 'high',
@@ -60,7 +60,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   URGENCY_CHECKS.forEach(function(check) {
     var matched = [];
     check.patterns.forEach(function(pattern) {
-      pattern.lastIndex = 0;
+      pattern.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
       var m = pattern.exec(body);
       if (m && matched.indexOf(m[0]) === -1) {
         if (!_isInformationalContext(body, m.index, m[0].length, CONFIG.NEGATION_WINDOW)) {
@@ -107,7 +107,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // Checks B and C: scan the body for a phone number and examine its context.
   // Both checks share a single PHONE_RE pass; the surrounding text window is
   // searched separately for fraud-language and transaction-field signals.
-  PHONE_RE.lastIndex = 0;
+  PHONE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
   var bodyPhoneM = PHONE_RE.exec(body);
   if (bodyPhoneM) {
     var phoneNum    = bodyPhoneM[0];
@@ -117,7 +117,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
 
     // Check B: phone number alongside fraud/unauthorized-activity language —
     // a pattern used to pressure victims into calling a fake support number.
-    VISHING_FRAUD_CONTEXT_RE.lastIndex = 0;
+    VISHING_FRAUD_CONTEXT_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
     var fraudM = VISHING_FRAUD_CONTEXT_RE.exec(phoneWindow);
     if (fraudM) {
       indicators.push({
@@ -132,7 +132,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     // Check C: phone number appearing near a transaction recipient or merchant
     // field label — a sign that an attacker injected a fake support number into
     // the payee name of a legitimate payment-platform receipt.
-    TRANSACTION_FIELD_RE.lastIndex = 0;
+    TRANSACTION_FIELD_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
     var txM = TRANSACTION_FIELD_RE.exec(phoneWindow);
     if (txM) {
       indicators.push({
@@ -150,7 +150,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     // transactional emails rarely embed a named support line directly in the
     // body — presenting a phone number this way is a vishing technique used
     // to route victims to an attacker-controlled call center.
-    SUPPORT_HOTLINE_RE.lastIndex = 0;
+    SUPPORT_HOTLINE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
     var hotlineM = SUPPORT_HOTLINE_RE.exec(phoneWindow);
     if (hotlineM) {
       indicators.push({

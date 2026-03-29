@@ -224,7 +224,7 @@ function _normalizeQuoteChars(text) {
  */
 function _extractLinks(html) {
   var links = [];
-  var re = /<a[^>]+href=["']([^"'#][^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi;
+  var re = /<a(?:[^>"']|"[^"]*"|'[^']*')+href=["']([^"'#][^"']*)["'](?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a>/gi;
   var m;
   while ((m = re.exec(html)) !== null && links.length < 30) {
     var href = m[1];

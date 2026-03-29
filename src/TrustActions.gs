@@ -481,7 +481,7 @@ function onReturnPathTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
     propPrefix: 'trustedReturnPath', paramKey: 'domainPair',
     formInputPrefix: 'trust_return_path_', category: 'Return-Path Mismatch',
-    untrustedSeverity: 'low'
+    untrustedSeverity: 'info'
   });
 }
 

@@ -210,6 +210,15 @@ describe('_extractLinks()', function () {
     expect(links[0].href).toBe('https://real.com');
   });
 
+  test('extracts href when a preceding attribute value contains ">"', function () {
+    var ctx = createMainContext();
+    var html = '<a data-x="a>b" href="https://example.com/page">Link</a>';
+    var links = ctx._extractLinks(html);
+
+    expect(links).toHaveLength(1);
+    expect(links[0].href).toBe('https://example.com/page');
+  });
+
   test('returns empty array for null/undefined input', function () {
     var ctx = createMainContext();
     expect(ctx._extractLinks(null)).toEqual([]);

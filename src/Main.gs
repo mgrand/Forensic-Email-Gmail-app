@@ -226,8 +226,8 @@ function _headerSection(rawContent) {
  * @returns {Object} emailData ready to pass to analyzeEmailLocally().
  */
 function _buildEmailData(msg, truncate) {
-  var htmlBody      = msg.getBody();
-  var fullBody      = msg.getPlainBody();
+  var htmlBody      = msg.getBody() || '';
+  var fullBody      = msg.getPlainBody() || '';
   var rawContent    = msg.getRawContent();
   var headerSection = _headerSection(rawContent);
   var wasTruncated  = truncate && fullBody.length > CONFIG.BODY_MAX_LENGTH;
@@ -353,7 +353,7 @@ function _normalizeQuoteChars(text) {
  */
 function _extractLinks(html) {
   var links = [];
-  var re = /<a[^>]+href=(?:"([^"#][^"]*)"|'([^'#][^']*)')[ \t\r\n]*[^>]*>([\s\S]*?)<\/a>/gi;
+  var re = /<a(?:[^>"']|"[^"]*"|'[^']*')+href=(?:"([^"#][^"]*)"|'([^'#][^']*)')(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a>/gi;
   var m;
   while ((m = re.exec(html)) !== null && links.length < CONFIG.MAX_LINKS) {
     var href = m[1] || m[2];
