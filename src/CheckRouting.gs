@@ -22,12 +22,13 @@ function checkEmailRouting(headers, from) {
     }
   }
 
-  // Check 2: email local-part contains a brand keyword while domain is a free provider.
+  // Check 2: email local-part starts with a brand keyword while domain is a free provider.
   // Punctuation and digits are stripped so that "paypal.security" → "paypalsecurity"
-  // still matches; substring search is used because the local-part is a condensed
-  // identifier, not free text.
+  // still matches.  Only a brand at the very start of the stripped local-part is
+  // flagged — a brand found mid-string is almost always a coincidental substring of a
+  // real person's name (e.g. "melissa" contains "ssa") and would produce false positives.
   var localPart = (emailAddress.split('@')[0] || '').replace(/[.\-_0-9]/g, '');
-  var brandInLocal = _findBrandSubstring(localPart);
+  var brandInLocal = _findBrandPrefix(localPart);
   if (brandInLocal && FREE_EMAIL_PROVIDERS.indexOf(fromDomain) !== -1) {
     var alreadyFlagged = indicators.some(function(i) { return i.category === 'Display Name Spoofing'; });
     if (!alreadyFlagged) {

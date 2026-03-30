@@ -194,6 +194,18 @@ function _findBrandSubstring(text) {
   return null;
 }
 
+// Returns the first brand name that appears as a prefix of text, or null.
+// Use this for stripped email local-parts: a brand name at the very start
+// strongly implies impersonation (e.g. "paypalsecurity" → "paypal"), whereas
+// a brand found mid-string is almost always a coincidental substring of a
+// real person's name (e.g. "melissa" happens to contain "ssa").
+function _findBrandPrefix(text) {
+  for (var i = 0; i < KNOWN_BRANDS.length; i++) {
+    if (text.indexOf(KNOWN_BRANDS[i]) === 0) return KNOWN_BRANDS[i];
+  }
+  return null;
+}
+
 function _normalizeForHomoglyph(s) {
   var result = '';
   for (var i = 0; i < s.length; i++) {

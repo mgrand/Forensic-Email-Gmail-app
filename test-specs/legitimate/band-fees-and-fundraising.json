@@ -1,0 +1,18 @@
+{
+  "email": "legitimate/Band Fees and Fundraising.eml",
+  "_description": "Legitimate school band booster email — local-part 'melissafordham' must not trigger Address Local-Part Spoofing via the mid-string SSA substring",
+  "modules": {
+    "auth": {},
+    "routing": {
+      "indicators": [
+        { "severity": "low", "category": "Sender Header Mismatch" }
+      ]
+    },
+    "typosquatting": { "noIndicators": true },
+    "links": { "noIndicators": true },
+    "urgency": { "noIndicators": true },
+    "credentials": { "noIndicators": true },
+    "attachments": { "noIndicators": true },
+    "html": { "noIndicators": true }
+  }
+}
