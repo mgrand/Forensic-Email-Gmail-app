@@ -1,0 +1,15 @@
+{
+  "email": "phishing/Mark, another project_.eml",
+  "_description": "Machine-generated sender address — hex tracking token in local-part should be flagged",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Machine-Generated Sender Address",
+          "description": "690938461624470001975c79"
+        }
+      ]
+    }
+  }
+}

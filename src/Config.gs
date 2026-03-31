@@ -97,6 +97,14 @@ var CONFIG = {
   // one-to-one or small-group messages.
   MASS_RECIPIENT_DOMAIN_THRESHOLD: 6,
 
+  // Minimum number of hex characters (after stripping embedded '.' and '-'
+  // separators) in a token found in an email address local-part for the
+  // address to be considered machine-generated. Tokens shorter than this
+  // could be coincidental hex substrings in a human-readable local-part
+  // (e.g. a short plus-addressing tag such as "billing+cafe"); 16
+  // characters is long enough to be unambiguously auto-generated.
+  MIN_GENERATED_HEX_TOKEN_LENGTH: 16,
+
   // Email address to which module error reports are sent when a user clicks
   // the "Report this error" button on a Module Error indicator. Pre-filled
   // into the mailto: link constructed by the card builder.
@@ -112,7 +120,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 447;
+var BUILD_NUMBER = 448;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
