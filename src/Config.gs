@@ -40,10 +40,20 @@ var CONFIG = {
   // a large fraction of all short strings.
   MIN_TYPO_BASE_LENGTH: 4,
 
-  // Maximum Levenshtein edit distance between the sender's domain base and
-  // a known target domain for the pair to be flagged as a character-
-  // substitution lookalike (e.g. "paypa1" vs "paypal" = distance 1).
+  // Maximum Damerau-Levenshtein edit distance between the sender's domain
+  // base and a known target domain for the pair to be flagged as a
+  // character-substitution lookalike (e.g. "paypa1" vs "paypal" = distance 1).
+  // This is an absolute cap; the effective limit may be lower due to
+  // MAX_TYPO_EDIT_RATIO (see below).
   MAX_LEVENSHTEIN_DISTANCE: 2,
+
+  // Maximum fraction of the longer string's length that may consist of edits
+  // for the pair to be considered a lookalike. The effective max edit distance
+  // is min(MAX_LEVENSHTEIN_DISTANCE, floor(maxLen * MAX_TYPO_EDIT_RATIO)).
+  // This prevents short words (4–5 chars) from matching with 2 edits, which
+  // would mean 40–50% of the word is different — far too dissimilar for a
+  // human to perceive as a lookalike.
+  MAX_TYPO_EDIT_RATIO: 0.3,
 
   // Maximum allowed difference in string length between the sender domain
   // base and the target domain base. Pairs that differ by more than this
@@ -120,7 +130,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 448;
+var BUILD_NUMBER = 449;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

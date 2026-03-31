@@ -246,22 +246,40 @@ function _agree(n, sg, pl) {
 }
 
 /**
- * Iterative Levenshtein distance.
+ * Optimal String Alignment distance (restricted Damerau-Levenshtein).
+ * Counts insertions, deletions, substitutions, and adjacent transpositions
+ * each as a single edit. Transpositions matter because humans perceive
+ * letter swaps (e.g. "goolge" → "google") as minor misspellings, so they
+ * should cost 1 edit rather than the 2 that plain Levenshtein charges.
  */
 function _levenshtein(a, b) {
   var m = a.length, n = b.length;
-  var prev = [], curr = [];
-  for (var j = 0; j <= n; j++) prev[j] = j;
-  for (var i = 1; i <= m; i++) {
-    curr[0] = i;
-    for (var j = 1; j <= n; j++) {
-      curr[j] = a[i - 1] === b[j - 1]
-        ? prev[j - 1]
-        : 1 + Math.min(prev[j], curr[j - 1], prev[j - 1]);
-    }
-    prev = curr.slice();
+  // Two-row buffer is not enough for transposition lookback; use a full
+  // (m+1) × (n+1) matrix.  Domain bases are short (≤ ~15 chars), so
+  // memory is negligible.
+  var d = [];
+  for (var i = 0; i <= m; i++) {
+    d[i] = [];
+    d[i][0] = i;
   }
-  return prev[n];
+  for (var j = 0; j <= n; j++) d[0][j] = j;
+
+  for (var i = 1; i <= m; i++) {
+    for (var j = 1; j <= n; j++) {
+      var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(
+        d[i - 1][j] + 1,       // deletion
+        d[i][j - 1] + 1,       // insertion
+        d[i - 1][j - 1] + cost // substitution
+      );
+      // Adjacent transposition: swap of two consecutive characters
+      if (i > 1 && j > 1 &&
+          a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + cost);
+      }
+    }
+  }
+  return d[m][n];
 }
 
 function _concat(target, source) {

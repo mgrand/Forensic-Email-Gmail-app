@@ -7,6 +7,13 @@ function checkTyposquatting(from, fromDomain) {
   // If the sender is one of the known legitimate targets, nothing to flag.
   if (PHISHING_TARGET_DOMAINS.indexOf(fromDomain) !== -1) return indicators;
 
+  // Extract the registered domain (e.g. "luma-mail.com" from
+  // "user.luma-mail.com") and derive its base label.  This prevents generic
+  // subdomain prefixes like "user" or "mail" from being compared against
+  // brand names — only the organizational identity matters.
+  var registered = _registeredDomain(fromDomain);
+  var senderBase = registered.replace(/\.[^.]+(?:\.[^.]+)?$/, '');
+
   for (var i = 0; i < PHISHING_TARGET_DOMAINS.length; i++) {
     var target     = PHISHING_TARGET_DOMAINS[i];
     var targetBase = target.replace(/\.[^.]+$/, ''); // strip TLD (e.g. 'paypal')
@@ -25,8 +32,6 @@ function checkTyposquatting(from, fromDomain) {
       });
       return indicators;
     }
-
-    var senderBase = fromDomain.split('.')[0];
 
     // Trick 2: brand name used as prefix or suffix with a hyphen
     // e.g. "paypal-security.com", "secure-microsoft.com"
@@ -50,9 +55,7 @@ function checkTyposquatting(from, fromDomain) {
       var normHomoglyph = _normalizeForTypo(homoglyphNorm);
       var normTgt       = _normalizeForTypo(targetBase);
       if (normHomoglyph === normTgt ||
-          (normHomoglyph.length >= CONFIG.MIN_TYPO_BASE_LENGTH &&
-           Math.abs(normHomoglyph.length - normTgt.length) <= CONFIG.MAX_LEVENSHTEIN_LENGTH_DIFF &&
-           _levenshtein(normHomoglyph, normTgt) <= CONFIG.MAX_LEVENSHTEIN_DISTANCE)) {
+          _isTypoDistance(normHomoglyph, normTgt)) {
         indicators.push({
           module: 'Typosquatting', severity: 'high',
           category: 'Unicode Homoglyph Domain',
@@ -64,13 +67,13 @@ function checkTyposquatting(from, fromDomain) {
       }
     }
 
-    // Trick 4: character-substitution lookalike, caught by Levenshtein distance
+    // Trick 4: character-substitution lookalike, caught by Damerau-Levenshtein
+    // distance scaled by word length so that short words require a closer match.
+    // An exact match after normalization (e.g. "paypa1" normalizes to "paypal")
+    // is also flagged — the raw bases are already known to differ.
     var normSender = _normalizeForTypo(senderBase);
     var normTarget = _normalizeForTypo(targetBase);
-    if (normSender !== normTarget &&
-        normSender.length >= CONFIG.MIN_TYPO_BASE_LENGTH &&
-        Math.abs(normSender.length - normTarget.length) <= CONFIG.MAX_LEVENSHTEIN_LENGTH_DIFF &&
-        _levenshtein(normSender, normTarget) <= CONFIG.MAX_LEVENSHTEIN_DISTANCE) {
+    if (normSender === normTarget || _isTypoDistance(normSender, normTarget)) {
       indicators.push({
         module: 'Typosquatting', severity: 'high',
         category: 'Lookalike Domain',
@@ -82,4 +85,27 @@ function checkTyposquatting(from, fromDomain) {
   }
 
   return indicators;
+}
+
+/**
+ * Returns true when two normalized domain bases are close enough to be
+ * considered a typosquatting pair.  Enforces three gates:
+ *   1. Both strings must meet CONFIG.MIN_TYPO_BASE_LENGTH.
+ *   2. Their lengths must not differ by more than CONFIG.MAX_LEVENSHTEIN_LENGTH_DIFF.
+ *   3. The Damerau-Levenshtein distance must not exceed the *effective* max,
+ *      which is min(CONFIG.MAX_LEVENSHTEIN_DISTANCE,
+ *                   floor(maxLen * CONFIG.MAX_TYPO_EDIT_RATIO)).
+ *      The ratio gate ensures that short words (4–5 chars) require a tighter
+ *      match — humans do not perceive 40–50% character changes as "similar".
+ */
+function _isTypoDistance(a, b) {
+  if (a.length < CONFIG.MIN_TYPO_BASE_LENGTH) return false;
+  var maxLen = Math.max(a.length, b.length);
+  if (Math.abs(a.length - b.length) > CONFIG.MAX_LEVENSHTEIN_LENGTH_DIFF) return false;
+  var effectiveMax = Math.min(
+    CONFIG.MAX_LEVENSHTEIN_DISTANCE,
+    Math.floor(maxLen * CONFIG.MAX_TYPO_EDIT_RATIO)
+  );
+  if (effectiveMax < 1) return false;
+  return _levenshtein(a, b) <= effectiveMax;
 }
