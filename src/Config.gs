@@ -112,7 +112,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 444;
+var BUILD_NUMBER = 445;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -174,6 +174,69 @@ var URL_SHORTENER_DOMAINS = [
   'rebrand.ly', 'cutt.ly', 'short.io', 'is.gd', 'v.gd',
   'tiny.cc', 'rb.gy', 'shorturl.at', 'lnkd.in', 'smarturl.it'
 ];
+
+// MARKETING_ESPS_SET — O(1) lookup set of registered domains belonging to
+// commercial email service providers that send bulk or marketing email on behalf
+// of their customers.  Used by checkEmailRouting() to distinguish an expected
+// ESP routing arrangement (Sender / Return-Path at an ESP domain) from a
+// genuinely anomalous third-party relay.
+//
+// Keys are registered domains (e.g. 'list-manage.com' covers all Mailchimp
+// subdomains such as 'us20.list-manage.com').  The check passes each domain
+// through _registeredDomain() before lookup, so all subdomains are matched.
+var MARKETING_ESPS_SET = (function () {
+  var s = [
+    // Mailchimp / Intuit Mailchimp — includes bounce-handling registered domains
+    'mailchimp.com', 'list-manage.com', 'mcsv.net',
+    // Constant Contact
+    'constantcontact.com', 'ctct.net',
+    // SendGrid (Twilio SendGrid)
+    'sendgrid.com', 'sendgrid.net',
+    // Mailgun (Sinch Mailgun)
+    'mailgun.org', 'mailgun.info',
+    // Brevo (formerly Sendinblue)
+    'brevo.com', 'sendinblue.com',
+    // Klaviyo
+    'klaviyo.com',
+    // HubSpot
+    'hubspot.com', 'hs-email.com', 'hubspotemail.net',
+    // Marketo (Adobe Marketo Engage)
+    'marketo.com', 'mktomail.com',
+    // Salesforce Marketing Cloud (formerly ExactTarget / Pardot)
+    'salesforcemarketingcloud.com', 'exacttarget.com', 'pardot.com',
+    // Campaign Monitor / Marigold
+    'campaignmonitor.com', 'createsend.com',
+    // ActiveCampaign
+    'activecampaign.com',
+    // GetResponse
+    'getresponse.com',
+    // AWeber
+    'aweber.com',
+    // Drip
+    'drip.com',
+    // Keap (formerly Infusionsoft)
+    'keap.com', 'infusionmail.com',
+    // MailerLite
+    'mailerlite.com',
+    // Omnisend
+    'omnisend.com',
+    // ConvertKit / Kit
+    'convertkit.com',
+    // SparkPost (Bird / MessageBird)
+    'sparkpost.com',
+    // Postmark
+    'postmarkapp.com',
+    // Iterable
+    'iterable.com',
+    // Amazon Simple Email Service
+    'amazonses.com',
+    // Hatch
+    'usehatchapp.com'
+  ];
+  var set = {};
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
 
 // PUBLIC_SUFFIXES_SET — O(1) lookup set of known public suffixes used by the
 // embedded-suffix detector and the true-suffix extractor.  A public suffix is

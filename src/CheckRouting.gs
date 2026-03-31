@@ -242,6 +242,10 @@ function checkEmailRouting(headers, from) {
     });
   }
 
+  // Tracks the first marketing ESP domain found across Checks 8 and 9 so a
+  // single Mass Marketing indicator can be emitted after both checks run.
+  var marketingEspDomain = null;
+
   // Check 8: RFC 5322 Sender header identifies who actually submitted the message,
   // distinct from the From author. When present and from a different registered
   // domain, the submission agent is a third party — common with ESPs, but also
@@ -252,18 +256,23 @@ function checkEmailRouting(headers, from) {
     var senderDomain = _extractDomain(senderEmail);
     if (senderDomain && fromDomain &&
         _registeredDomain(senderDomain) !== _registeredDomain(fromDomain)) {
-      var senderPair    = fromDomain + ' ' + senderDomain;
-      var senderTrusted = !!PropertiesService.getUserProperties()
-                            .getProperty('trustedSender.' + senderPair);
-      indicators.push({
-        module: 'Email Routing',
-        severity:    senderTrusted ? 'allowlisted' : 'low',
-        category:    senderTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch',
-        description: 'The "From" address is ' + emailAddress + ', but the "Sender" header — which ' +
-                     'identifies who actually submitted the message — shows ' + senderEmail +
-                     ' (' + senderDomain + '), a different organization.',
-        domainPair: senderPair
-      });
+      if (MARKETING_ESPS_SET[_registeredDomain(senderDomain)]) {
+        // Known marketing ESP — suppress the mismatch indicator; emit Mass Marketing below.
+        if (!marketingEspDomain) marketingEspDomain = senderDomain;
+      } else {
+        var senderPair    = fromDomain + ' ' + senderDomain;
+        var senderTrusted = !!PropertiesService.getUserProperties()
+                              .getProperty('trustedSender.' + senderPair);
+        indicators.push({
+          module: 'Email Routing',
+          severity:    senderTrusted ? 'allowlisted' : 'low',
+          category:    senderTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch',
+          description: 'The "From" address is ' + emailAddress + ', but the "Sender" header — which ' +
+                       'identifies who actually submitted the message — shows ' + senderEmail +
+                       ' (' + senderDomain + '), a different organization.',
+          domainPair: senderPair
+        });
+      }
     }
   }
 
@@ -277,19 +286,39 @@ function checkEmailRouting(headers, from) {
     var rpDomain = _extractDomain(rpEmail);
     if (rpDomain && fromDomain &&
         _registeredDomain(rpDomain) !== _registeredDomain(fromDomain)) {
-      var rpPair    = fromDomain + ' ' + rpDomain;
-      var rpTrusted = !!PropertiesService.getUserProperties()
-                        .getProperty('trustedReturnPath.' + rpPair);
-      indicators.push({
-        module: 'Email Routing',
-        severity:    rpTrusted ? 'allowlisted' : 'info',
-        category:    rpTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch',
-        description: 'The "From" address is ' + emailAddress + ', but the bounce address ' +
-                     '("Return-Path") is ' + rpEmail + ' (' + rpDomain + '). ' +
-                     'Replies and delivery failures would go to a different organization.',
-        domainPair: rpPair
-      });
+      if (MARKETING_ESPS_SET[_registeredDomain(rpDomain)]) {
+        // Known marketing ESP bounce domain — suppress the mismatch; emit Mass Marketing below.
+        if (!marketingEspDomain) marketingEspDomain = rpDomain;
+      } else {
+        var rpPair    = fromDomain + ' ' + rpDomain;
+        var rpTrusted = !!PropertiesService.getUserProperties()
+                          .getProperty('trustedReturnPath.' + rpPair);
+        indicators.push({
+          module: 'Email Routing',
+          severity:    rpTrusted ? 'allowlisted' : 'info',
+          category:    rpTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch',
+          description: 'The "From" address is ' + emailAddress + ', but the bounce address ' +
+                       '("Return-Path") is ' + rpEmail + ' (' + rpDomain + '). ' +
+                       'Replies and delivery failures would go to a different organization.',
+          domainPair: rpPair
+        });
+      }
     }
+  }
+
+  // Check 8/9 follow-up: if either the Sender or Return-Path domain belongs to a
+  // known marketing ESP, surface a single informational Mass Marketing indicator.
+  if (marketingEspDomain) {
+    indicators.push({
+      module: 'Email Routing',
+      severity: 'low',
+      category: 'Mass Marketing',
+      description: 'This email was submitted through ' + marketingEspDomain +
+                   ', a commercial email marketing platform, on behalf of ' +
+                   fromDomain + '. Marketing emails sent via third-party ' +
+                   'platforms are sometimes used to deliver phishing content ' +
+                   'under the guise of legitimate services.'
+    });
   }
 
   // Check 10: Mass multi-domain recipient list. When the To header contains

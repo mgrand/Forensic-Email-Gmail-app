@@ -28,7 +28,7 @@ const path                    = require('path');
 const { loadAllSpecs }        = require('../lib/spec-loader');
 const { loadEmail }           = require('../lib/email-loader');
 const { createAnalyzerContext } = require('../setup/context');
-const { matchIndicators }     = require('../lib/matcher');
+const { matchIndicators, assertAbsentCategories } = require('../lib/matcher');
 
 // ---------------------------------------------------------------------------
 // Module key → Analyzer.gs function name mapping
@@ -188,6 +188,18 @@ if (allSpecs.length === 0) {
           } else {
             test('runs without error', function () {
               expect(Array.isArray(indicators)).toBe(true);
+            });
+          }
+
+          // ── absentCategories ──────────────────────────────────────────────
+          // Optional array of indicator category names that must not appear in
+          // the actual output.  Can be combined with noIndicators or indicators.
+          if (moduleSpec.absentCategories && moduleSpec.absentCategories.length > 0) {
+            test('produces no indicators in absent categories', function () {
+              var failures = assertAbsentCategories(moduleSpec.absentCategories, indicators);
+              if (failures.length > 0) {
+                throw new Error(failures.join('\n\n'));
+              }
             });
           }
         }); // describe module

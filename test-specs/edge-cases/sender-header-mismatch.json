@@ -1,13 +1,13 @@
 {
   "email": "edge-cases/sender-header-mismatch.eml",
-  "_description": "Sender header from mailchimp.com while From is brand.com — should trigger Sender Header Mismatch at low severity",
+  "_description": "Sender header from unknown-relay.com while From is brand.com — should trigger Sender Header Mismatch at low severity",
   "modules": {
     "routing": {
       "indicators": [
         {
           "severity": "low",
           "category": "Sender Header Mismatch",
-          "description": "/mailchimp\\.com/"
+          "description": "/unknown-relay\\.com/"
         }
       ]
     }

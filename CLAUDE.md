@@ -269,6 +269,7 @@ This prevents the repo from reaching a state where a spec references an `.eml` f
 **Assertion options per module entry:**
 - `"noIndicators": true` — assert zero indicators returned
 - `"indicators": [...]` — assert at least one actual indicator matches each entry
+- `"absentCategories": [...]` — assert that no actual indicator has a category in this list; can be combined with `indicators`
 - `{}` (empty) — assert only that the function runs without error and returns an array
 
 String values in indicator entries may be plain strings (exact match for `category`/`severity`; substring match for `description`) or `/pattern/flags` regex strings.

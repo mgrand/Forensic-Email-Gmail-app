@@ -1,0 +1,16 @@
+{
+  "email": "edge-cases/marketing-esp.eml",
+  "_description": "Sender and Return-Path from Mailchimp (list-manage.com) while From is brandcompany.com — should trigger Mass Marketing, not Sender Header Mismatch or Return-Path Mismatch",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Mass Marketing",
+          "description": "/list-manage\\.com/"
+        }
+      ],
+      "absentCategories": ["Sender Header Mismatch", "Return-Path Mismatch"]
+    }
+  }
+}

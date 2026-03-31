@@ -1,13 +1,13 @@
 {
   "email": "edge-cases/return-path-mismatch.eml",
-  "_description": "Return-Path from sendgrid.net while From is brand.com — should trigger Return-Path Mismatch at info severity",
+  "_description": "Return-Path from unknown-relay.com while From is brand.com — should trigger Return-Path Mismatch at info severity",
   "modules": {
     "routing": {
       "indicators": [
         {
           "severity": "info",
           "category": "Return-Path Mismatch",
-          "description": "/sendgrid\\.net/"
+          "description": "/unknown-relay\\.com/"
         }
       ]
     }

@@ -91,4 +91,26 @@ function _buildMatcher(field, value) {
   return function (actual) { return actual === value; };
 }
 
-module.exports = { matchIndicators: matchIndicators };
+/**
+ * Asserts that none of the actualIndicators has a category listed in
+ * absentCategories.  Returns an array of human-readable failure messages.
+ *
+ * @param {string[]} absentCategories  Category names that must not be present.
+ * @param {Object[]} actualIndicators  Indicators returned by a check*() function.
+ * @returns {string[]}
+ */
+function assertAbsentCategories(absentCategories, actualIndicators) {
+  var failures = [];
+  absentCategories.forEach(function (category) {
+    var found = actualIndicators.some(function (ind) { return ind.category === category; });
+    if (found) {
+      failures.push(
+        'Expected no indicator with category "' + category + '" but one was found.\n' +
+        '  Actual: ' + JSON.stringify(actualIndicators, null, 4)
+      );
+    }
+  });
+  return failures;
+}
+
+module.exports = { matchIndicators: matchIndicators, assertAbsentCategories: assertAbsentCategories };
