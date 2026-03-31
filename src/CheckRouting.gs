@@ -315,9 +315,7 @@ function checkEmailRouting(headers, from) {
       category: 'Mass Marketing',
       description: 'This email was submitted through ' + marketingEspDomain +
                    ', a commercial email marketing platform, on behalf of ' +
-                   fromDomain + '. Marketing emails sent via third-party ' +
-                   'platforms are sometimes used to deliver phishing content ' +
-                   'under the guise of legitimate services.'
+                   fromDomain + '.'
     });
   }
 
