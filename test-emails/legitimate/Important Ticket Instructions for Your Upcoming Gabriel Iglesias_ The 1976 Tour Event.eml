@@ -1,0 +1,1079 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:4a19:0:b0:50b:438c:414c with SMTP id x25csp1585543qtq;
+        Mon, 30 Mar 2026 11:30:58 -0700 (PDT)
+X-Received: by 2002:a05:620a:c47:b0:8cd:c01f:fd25 with SMTP id af79cd13be357-8d01c5e2339mr1828935885a.14.1774895457837;
+        Mon, 30 Mar 2026 11:30:57 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774895457; cv=none;
+        d=google.com; s=arc-20240605;
+        b=HDvh2YSbSYJSLqS2Q77aZL0DwgmmIeCumwIgTOU6YjtInEbIwAzp19g9P2H7fNECZC
+         ZNYLk/MT5ZZerUQ3kwACjbwL8owKYL0bKjcykWQdorKQAJl9uNhs5M9QIcJCrjP48l+e
+         9ghLDG25l9wxInaEuApM27xnVLZIBDJEjJlATzsSU7bYaNW8uSoM/sqHAZmOAn1l10DE
+         VZ8W1bD4v73e9D+cNOlJk69C9ehVmi9QveJwOb3iDqa++He6EKnwIsT2u4XVe25P9IY2
+         kcQzvmdbf2j9LjK0kXzO9gTYlX/u6+E84ViW43eDVTvrX+9JpDMQfqG1NmZmwWgNM1Z+
+         59xg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:message-id:reply-to:mime-version
+         :list-help:date:subject:to:from:dkim-signature:dkim-signature;
+        bh=1T5uPDQvW7G93ed1dQbXEbhzM9+9FnUBTjy0gp5ZiLQ=;
+        fh=r+lJM8eaBT+vUVb1ldT0HpGA4RBOVOXYNF4zSqH7cJQ=;
+        b=Eduq96vQx2ZTw1PVXYYWhJ0YJ73arc6PQMF2jSP51NC1D3OqBFXwOEn9By+2lailfc
+         0QKQbOz6kNpV2XvVIr3acpmBrXaAjcQRJRLgjQP6kznuDtvmAnjCN7th4ZMf2cj+fzeN
+         XmtmvP0vNg55Tyc7S4dtgCL7P3Obub5R0hFNW/94MP8BdcGMpVAAvfBiSqaT52m+/D1V
+         jeD/RZSyH46w5lSaFR+B6+pnEFrxxyEDtKK5mi6huzHnKHDQ90U8y5j1ZQ7o23U1fgGy
+         4sA5TRBGGgcCtrwQc2Jt43td5WWsWQHOzE8WgFig267WcE3bhZmtqojmrIGA9+g7mnVe
+         dlNQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.ticketmaster.com header.s=200608 header.b=ayxhltWt;
+       dkim=pass header.i=@s7.y.mc.salesforce.com header.s=fbldkim7 header.b=5MF6KpOm;
+       spf=pass (google.com: domain of bounce-i3tyog3tbhwuthmaxi6tu2snhy.70250@bounce.email.ticketmaster.com designates 13.111.65.133 as permitted sender) smtp.mailfrom=bounce-I3TYOG3TBHWUTHMAXI6TU2SNHY.70250@bounce.email.ticketmaster.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=email.ticketmaster.com
+Return-Path: <bounce-I3TYOG3TBHWUTHMAXI6TU2SNHY.70250@bounce.email.ticketmaster.com>
+Received: from mta45.email.ticketmaster.com (mta45.email.ticketmaster.com. [13.111.65.133])
+        by mx.google.com with ESMTPS id af79cd13be357-8d0280c0d27si841123785a.506.2026.03.30.11.30.57
+        for <MGRAND@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 30 Mar 2026 11:30:57 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-i3tyog3tbhwuthmaxi6tu2snhy.70250@bounce.email.ticketmaster.com designates 13.111.65.133 as permitted sender) client-ip=13.111.65.133;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.ticketmaster.com header.s=200608 header.b=ayxhltWt;
+       dkim=pass header.i=@s7.y.mc.salesforce.com header.s=fbldkim7 header.b=5MF6KpOm;
+       spf=pass (google.com: domain of bounce-i3tyog3tbhwuthmaxi6tu2snhy.70250@bounce.email.ticketmaster.com designates 13.111.65.133 as permitted sender) smtp.mailfrom=bounce-I3TYOG3TBHWUTHMAXI6TU2SNHY.70250@bounce.email.ticketmaster.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=email.ticketmaster.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=email.ticketmaster.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:
+ Content-Type:Content-Transfer-Encoding; i=newsletter@email.ticketmaster.com;
+ bh=1T5uPDQvW7G93ed1dQbXEbhzM9+9FnUBTjy0gp5ZiLQ=;
+ b=ayxhltWt52cIUugl9jJ/uK/dExMQtZPtSUR2Q9PxqlbGLErevXLZC1hHdBkaVwY8btAerX/wrBX7
+   pcNC89UPhEEV3KfhAHTsNPhIRtBNqEdOv8T+wt2FrEcClVW6UARiwr1lCuQBmOeCFAO7Sl9HRu/N
+   zdElVLuL6MEGT9gJdB0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim7; d=s7.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:
+ Content-Type:Content-Transfer-Encoding;
+ bh=1T5uPDQvW7G93ed1dQbXEbhzM9+9FnUBTjy0gp5ZiLQ=;
+ b=5MF6KpOmp0FjJgbS6wO4hwZI2DcccgnqRrauDaxp/T4Ni6W07THAKcQHwUWVkaHwWWWJs1TaRkqu
+   75QUL5NaW6v2Yn+YDiz/LF6kVhvzZcx+jwW623gw1Bt9biZqnAHniteI8gwajsrH6bMqN2GbD6ZH
+   Z+TkPQtXNuoQPlt1n81F3FMSo8kYIJnsuVoWhrnYDWmq01pa4MLoty5UwIGi8v9pZf9KweR0vjR0
+   8zEXS6h9fbu/uHJtpCkXpwI4fl2E2hHJ1wmscHNkq28kVUmyopB1PGZFYcjnvGpac8m/kiABUT1I
+   IMFtx9GQRwzwPXNbTbx9+ohxjglpcbqRwtJXJA==
+Received: by mta45.email.ticketmaster.com id hpb0m22fmd45 for <MGRAND@MARKGRAND.COM>; Mon, 30 Mar 2026 18:30:57 +0000 (envelope-from <bounce-I3TYOG3TBHWUTHMAXI6TU2SNHY.70250@bounce.email.ticketmaster.com>)
+From: "Ticketmaster" <newsletter@email.ticketmaster.com>
+To: <MGRAND@MARKGRAND.COM>
+Subject: Important Ticket Instructions for Your Upcoming Gabriel Iglesias: The 1976 Tour Event
+Date: Mon, 30 Mar 2026 12:30:56 -0600
+List-Help: <https://click.email.ticketmaster.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI3MjIyODk1IiwicyI6IjEwNjQwNDQ2NSIsImxpZCI6IjIxIiwiaiI6IjEwMzcyMTEiLCJqYiI6IjEzNTE4MSIsImQiOiI3MDI1MCJ9.avaBKKnuq_FxQW1MCvC6J4_WocmTyBSUjMNQolubgfE>
+MIME-Version: 1.0
+Reply-To: "Do Not Reply" <reply-KT3NOVL2TFDEZEJTDCKPUT6NBI.70250@email.ticketmaster.com>
+X-SFMC-Stack: 7
+x-job: 7222895_1037211
+Message-ID: <a6ea2790-e963-45de-9304-56f262563d1e@atl1s07mta1670.xt.local>
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <title>
+    </title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0"/>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <!--[if (gte mso 9)|(IE)]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml><![endif]-->
+    <!-- Make sure Arial is first in the font-family for Outlook & add Outlook-only classes -->
+    <!--[if mso]>  <style type="text/css">  body, table, td { font-family: Arial, Helvetica, sans-serif !important; }  .mso-no-border { border: none !important; } .mso-border { border: 2px solid #003a5d !important; } .ps-download-wrapper {padding:0 !important; border:0 !important;} </style>  <![endif]-->
+    <!-- Custom Font Definitions -->
+    <!-- use the following in the module code: font-family: Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; font-style: normal; font-weight: 300; font-family: Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-style: normal; font-weight: 600; -->
+    <style type="text/css">
+      @font-face {
+        font-family: 'Averta-Regular';
+        src: url('http://media.ticketmaster.com/en-us/img/email/cend/Averta-Regular.eot') format('eot');
+        src: url('http://media.ticketmaster.com/en-us/img/email/cend/Averta-Regular.woff') format('woff'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/Averta-Regular.woff2') format('woff2'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/Averta-Regular.otf') format('opentype'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/Averta-Regular.ttf') format('truetype');
+        font-weight: 300 !important;
+        font-style: normal;
+      }
+      @font-face {
+        font-family: 'Averta-Semibold';
+        src: url('http://media.ticketmaster.com/en-us/img/email/cend/avertape-semibold-webfont.eot') format('eot');
+        src: url('http://media.ticketmaster.com/en-us/img/email/cend/avertape-semibold-webfont.woff') format('woff'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/avertape-semibold-webfont.woff2') format('woff2'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/avertape-semibold-webfont.otf') format('opentype'),
+          url('http://media.ticketmaster.com/en-us/img/email/cend/avertape-semibold-webfont.ttf') format('truetype');
+        /*font-weight: 600 !important;*/
+        font-style: normal;
+      }
+    </style>
+    <style type="text/css">
+      [style*="Font-Averta-Regular"] {
+        font-family: 'Averta-Regular', Arial, Helvetica, sans-serif !important;
+        font-weight: 300 !important;
+        font-style: normal !important;
+      }
+      [style*="Font-Averta-Semibold"] {
+        font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif !important;
+        font-weight: 600 !important;
+        font-style: normal !important;
+      }
+    </style>
+    <style type="text/css">
+      #outlook a {
+        padding: 0;
+      }
+      .ReadMsgBody, .ExternalClass {
+        width: 100%;
+      }
+      .ExternalClass * {
+        line-height: 100%;
+      }
+      .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass p, .ExternalClass div {
+        line-height: 100%;
+        mso-line-height-rule: exactly;
+      }
+      body, table, td, a {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+        margin: 0 !important;
+      }
+      table, td {
+        mso-table-lspace: 0pt;
+        mso-table-rspace: 0pt;
+      }
+      img {
+        border: 0;
+        line-height: 100%;
+        outline: none;
+        text-decoration: none;
+        -ms-interpolation-mode: bicubic;
+      }
+      table {
+        border-collapse: collapse !important;
+      }
+      body {
+        height: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 100% !important;
+      }
+      a[x-apple-data-detectors] {
+        color: inherit !important;
+        text-decoration: none !important;
+        font-size: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+      }
+      @-ms-viewport {
+        width: device-width;
+      }
+      /* div, button { display:block !important; } */
+      #MessageViewBody a {
+        color: inherit;
+        text-decoration: none;
+        font-size: inherit;
+        font-family: inherit;
+        font-weight: inherit;
+        line-height: inherit;
+      }
+      /* Samsung link fix */
+    </style>
+    <style>
+      .stack-heroInfo, .artist-image-hero  {
+        vertical-align: top !important;
+      }
+      .artist-image-small img {
+        width: 100px !important;
+        height: auto !important;
+        display:block !important;
+        max-width: 100px !important;
+        max-height: 80px !important;
+      }
+      .artist-image-hero img {
+        width: 180px !important;
+        height: auto !important;
+        display:block !important;
+        max-width: 180px !important;
+      }
+    </style>
+    <style>
+      .appleLinksBlack a {
+        color: #ffffff !important;
+        text-decoration: none !important;
+      }
+    </style>
+         <style type="text/css">
+      table.stylingblock-content-wrapper > tbody > tr {
+        font-size:0 !important;
+        line-height: 0 !important;
+        outline:0 !important;
+        box-shadow:none !important;
+        border: 0 !important;
+      }
+      .cke_editable.cke_show_borders table.cke_show_border, table {
+        border: none;
+        outline: none !important;
+        border-color: transparent !important;
+      }
+      a {
+        text-decoration: none !important;
+      }
+      td.stylingblock-content-wrapper {
+        font-size:16px !important;
+        line-height: normal !important;
+      }
+      .tm_cen_body *,.tm_cen_body a, .tm_cen_card_a *, .tm_cen_card_a a {
+        text-decoration:none !important;
+      }
+      .cen_2ImagesBlock a {
+        color:#026cdf !important;
+      }
+      
+      .noTableFloat table {float:none!important;width:auto!important;}
+    </style>
+    <style>
+      /** PostPurchase custom css START **/
+      table.bdr-noCollapse, .bdr-noCollapse {
+        border-collapse: initial !important;
+      }
+      .TopBlueBorder {
+        border-top: 4px solid #026cdf!important;
+      }
+      /** PostPurchase custom css END **/
+    </style>
+    <style>
+      @media only screen and (max-device-width: 450px), screen and (max-width: 450px) {
+        /* new css starts here */
+        .full-width {
+          width: 100% !important;
+          min-width: 100% !important;
+        }
+        .headerPadding {
+          padding: 20px 15px 20px 15px !important;
+        }
+        .headerPadding .tmLogo {
+          width: 125px !important;
+        }
+        .padding-XlHr {
+          padding-right: 24px !important;
+          padding-left: 24px !important;
+        }
+        .artist-image-hero img {
+          width: 100% !important;
+          border-radius: 0px !important;
+          max-width: 100% !important;
+          height: auto!important;
+        }
+        .stack-heroInfo {
+          display: block !important;
+          padding: 0 24px 0 24px !important;
+        }
+        .artist-image-hero {
+          display: block !important;
+          width:100% !important;
+        }
+        .eventHeroInfoHeading {
+          font-size: 32px !important;
+        }
+        .eventHeroInfoTxt {
+          font-size: 20px !important;
+          line-height: 25px !important;
+        }
+        .downloadAppWrapper {
+          padding: 16px 16px 16px 16px !important;
+        }
+        .downloadAppLogo {
+          padding: 0 21px 0 0 !important;
+        }
+        .downloadAppLogo img {
+          width:101px !important;
+          max-width: 101px !important;
+        }
+        .downloadAppText {
+          font-size: 18px !important;
+          line-height: 21px !important;
+        }
+        .downloadStoreImage {
+          width:auto !important;
+          padding: 17px 0 0 0 !important;
+        }
+        .downloadAppleStore {
+          padding: 17px 8px 0 0 !important;
+        }
+        .downloadStoreImage img {
+          width:45% !important;
+          height: 25px !important;
+          display:block !important;
+        }
+        /* new css ends here */
+        .container {
+          width: 100% !important;
+          height: auto !important;
+        }
+        .show {
+          display: block !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          overflow: visible !important;
+          width: auto !important;
+          max-height: inherit !important;
+        }
+        .hide {
+          display: none !important;
+        }
+        .stack .column {
+          display: block !important;
+          width: 100% !important;
+        }
+        .stack-auto {
+          display: block !important;
+          width: auto !important;
+        }
+        .stack-keepwidth {
+          display: block !important;
+        }
+        .display-header {
+          display: table-header-group !important;
+        }
+        .display-footer {
+          display: table-footer-group !important;
+        }
+        .center {
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .align-center {
+          text-align: center !important;
+        }
+        .align-left {
+          text-align: left !important;
+        }
+        .align-right {
+          text-align: right !important;
+        }
+        .center-img img {
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .center-table table {
+          margin-left: auto !important;
+          margin-right: auto !important;
+        }
+        .left-table table {
+          float: left !important;
+        }
+        .right-table table {
+          float: right !important;
+        }
+        .add-break {
+          display: block !important;
+          width: 100% !important;
+          height: 0 !important;
+          font-size: 0 !important;
+          line-height: 0 !important;
+        }
+        .width-full {
+          width: 100% !important;
+          height: auto !important;
+        }
+        .width-half {
+          width: 50% !important;
+          height: auto !important;
+        }
+        .width-third {
+          width: 33.33% !important;
+          height: auto !important;
+        }
+        .width-quarter {
+          width: 25% !important;
+          height: auto !important;
+        }
+        .width-auto {
+          width: auto !important;
+        }
+        .height-auto {
+          height: auto !important;
+        }
+        .width-full-img img {
+          width: 100% !important;
+          height: auto !important;
+        }
+        .pad-0 {
+          padding: 0 !important;
+        }
+        .margin-0 {
+          margin: 0 !important;
+        }
+        .pad-0LR {
+          padding-right: 0 !important;
+          padding-left: 0 !important;
+        }
+        .pad-0T {
+          padding-top: 0 !important;
+        }
+        .pad-0B {
+          padding-bottom: 0 !important;
+        }
+        .pad-0L {
+          padding-left: 0 !important;
+        }
+        .pad-0R {
+          padding-right: 0 !important;
+        }
+        .pad-5T {
+          padding-top: 5px !important;
+        }
+        .pad-5B {
+          padding-bottom: 5px !important;
+        }
+        .pad-5L {
+          padding-left: 5px !important;
+        }
+        .pad-5R {
+          padding-right: 5px !important;
+        }
+        .pad-10T {
+          padding-top: 10px !important;
+        }
+        .pad-10B {
+          padding-bottom: 10px !important;
+        }
+        .pad-10L {
+          padding-left: 10px !important;
+        }
+        .pad-10R {
+          padding-right: 10px !important;
+        }
+        .pad-10LR {
+          padding-right: 10px !important;
+          padding-left: 10px !important;
+        }
+        .pad-15T {
+          padding-top: 15px !important;
+        }
+        .pad-15B {
+          padding-bottom: 15px !important;
+        }
+        .pad-15L {
+          padding-left: 15px !important;
+        }
+        .pad-15R {
+          padding-right: 15px !important;
+        }
+        .pad-20T {
+          padding-top: 20px !important;
+        }
+        .pad-20B {
+          padding-bottom: 20px !important;
+        }
+        .pad-20L {
+          padding-left: 20px !important;
+        }
+        .pad-20R {
+          padding-right: 20px !important;
+        }
+        .pad-20LR {
+          padding-right: 20px !important;
+          padding-left: 20px !important;
+        }
+        .pad-23R {
+          padding-right: 23px !important;
+        }
+        .pad-23L {
+          padding-left: 23px !important;
+        }
+        .pad-25T {
+          padding-top: 25px !important;
+        }
+        .pad-25B {
+          padding-bottom: 25px !important;
+        }
+        .pad-25L {
+          padding-left: 25px !important;
+        }
+        .pad-25R {
+          padding-right: 25px !important;
+        }
+        .pad-30T {
+          padding-top: 30px !important;
+        }
+        .pad-30B {
+          padding-bottom: 30px !important;
+        }
+        .pad-30L {
+          padding-left: 30px !important;
+        }
+        .pad-30R {
+          padding-right: 30px !important;
+        }
+        .pad-46R {
+          padding-right: 46px !important;
+        }
+        .pad-48R {
+          padding-right: 48px !important;
+        }
+        .pad-50R {
+          padding-right: 50px !important;
+        }
+        .fnt-10 {
+          font-size: 10px !important;
+          line-height: 14px !important;
+        }
+        .fnt-11 {
+          font-size: 11px !important;
+          line-height: 15px !important;
+        }
+        .fnt-12 {
+          font-size: 12px !important;
+          line-height: 16px !important;
+        }
+        .fnt-14 {
+          font-size: 14px !important;
+          line-height: 18px !important;
+        }
+        .fnt-16 {
+          font-size: 16px !important;
+          line-height: 20px !important;
+        }
+        .fnt-18 {
+          font-size: 18px !important;
+          line-height: 22px !important;
+        }
+        .fnt-20 {
+          font-size: 20px !important;
+          line-height: 24px !important;
+        }
+        .fnt-22 {
+          font-size: 22px !important;
+          line-height: 26px !important;
+        }
+        .fnt-24 {
+          font-size: 24px !important;
+          line-height: 28px !important;
+        }
+        .fnt-30 {
+          font-size: 30px !important;
+          line-height: 34px !important;
+        }
+        .fnt-32 {
+          font-size: 32px !important;
+          line-height: 36px !important;
+        }
+        .border-0 {
+          border: 0 !important;
+        }
+        .border-0T {
+          border-top: 0 !important;
+        }
+        .border-0B {
+          border-bottom: 0 !important;
+        }
+        .border-0L {
+          border-left: 0 !important;
+        }
+        .border-0R {
+          border-right: 0 !important;
+        }
+        .border-1T {
+          border-top: 1px #eeeeee solid !important;
+        }
+        .border-1B {
+          border-bottom: 1px #eeeeee solid !important;
+        }
+        .border-1L {
+          border-left: 1px #eeeeee solid !important;
+        }
+        .border-1R {
+          border-right: 1px #eeeeee solid !important;
+        }
+        .border-2T {
+          border-top: 2px #eeeeee solid !important;
+        }
+        .border-2B {
+          border-bottom: 2px #eeeeee solid !important;
+        }
+        .border-2L {
+          border-left: 2px #eeeeee solid !important;
+        }
+        .border-2R {
+          border-right: 2px #eeeeee solid !important;
+        }
+        .header-logo {
+          width: 100px !important;
+        }
+        .header-logo img {
+          width: 100px !important;
+        }
+        .header-links {
+          font-size: 13px !important;
+          line-height: 16px !important;
+        }
+        .headline-text {
+          font-size: 32px !important;
+          line-height: 40px !important;
+        }
+        .tmLogo {
+          width: 125px !important;
+        }
+        .white-footer-address a {
+          color:#ffffff!important; text-decoration:none!important;
+        }
+        .appDL-spacer {
+          display:inline-block !important;
+        }
+        .appDL-Logo-sm img {
+          max-width: 61px !important;
+          width: 61px !important;
+          height: 61px !important;
+        }
+        .pp-AD-satrs img {
+          min-width: 20px !important;
+          width: 20px !important;
+          height: 18px !important;
+        }
+        .appDL-btns img {
+        width: auto !important;
+          height: 37px !important;
+        }
+      }
+    </style>
+    <style>
+      @media only screen and (max-device-width: 450px), screen and (max-width: 450px) {
+        .cen-downloadAppText {
+          font-size: 22px !important;
+          line-height: 25px !important;
+        }
+        .cen-downloadStoreImage {
+          width:110px !important;
+          padding: 10px 0 0 0 !important;
+        }
+        .cen-downloadAppleStore {
+          width:100px !important;
+          padding: 10px 7px 0 0 !important;
+        }
+        .cen-downloadStoreImage img, 
+        .cen-downloadAppleStore img{
+          width:auto !important;
+          height: 33px !important;
+          display:block !important;
+        }
+        .cen-downloadAppLogo img {
+          width:95px !important;
+          height:95px !important;
+          max-width: 95px !important;
+        }
+        .clearTableAlign {
+          float:none !important
+        }
+        .cv-refundIcon img {
+          width:80px !important;
+          height:80px !important;
+          object-fit: contain;
+          max-width: 80px !important;
+        }
+        .cen-star-rating img {
+          max-width: 24px;
+        }
+        .cen-img-sm img {
+          height:30px !important;
+          width:auto !important;
+        }
+        .cen-fnt-16 {
+          font-size: 16px !important;
+        }
+        .cen-fnt-24 {
+          font-size: 24px !important;
+        }
+        .cen-tm-logo {
+          padding-bottom: 24px !important;
+        }
+        .cen-subheadline {
+          padding-top: 4px !important;
+        }
+        .cen-subheadline-spacer {
+          font-size: 4px !important;
+          line-height: 4px !important;
+        }
+        .ppEventInfo_sm_image {
+          width: 123px !important;
+          max-width: 123px !important;
+          height: auto !important;
+        }
+      }
+      @media only screen and (max-device-width: 445px), screen and (max-width: 445px) {
+        tr.timeRow > td span {
+          font-size: 55px !important;
+        }
+        .cen-sm-fnt-28 {
+          font-size: 28px !important;
+        }
+      }
+      @media only screen and (max-device-width: 380px), screen and (max-width: 380px){
+        .downloadAppLogo img {
+          width: 85px !important;
+          max-width: 85px !important;
+        }
+        .downloadAppText {
+          font-size: 15px !important;
+          line-height: 16px !important;
+        }
+        .star-rating img {
+          max-width: 15px;
+        }
+        .eventHeroInfoTxt {
+          font-size: 18px !important;
+          line-height: 24px !important;
+        }
+        .downloadAppleStore {
+          padding: 12px 8px 0 0 !important;
+        }
+        .downloadStoreImage img {
+          height: 22px !important;
+          max-width: 100%;
+        }
+        .downloadStoreImage {
+          width: 45% !important;
+          padding: 12px 0 0 0 !important;
+        }
+      }
+    </style>
+    <!--[if gt mso 15]>       <style type="text/css" media="all">         /* Outlook 2016 Height Fix */         table, tr, td {border-collapse: collapse;}         tr { font-size:0px; line-height:0px; border-collapse: collapse; }       </style>     <![endif]-->
+    <!--  -->
+    
+<!----><!---->
+
+
+
+<!---->
+
+    
+    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----></td></tr></table>
+    
+  </head>
+  <body style="margin: 0px; padding:0px; -webkit-text-size-adjust:none; -ms-text-size-adjust: none;"><style type="text/css">
+div.preheader 
+{ display: none !important; } 
+</style>
+<div class="preheader" style="font-size: 1px; display: none !important;">Add your tickets to your (virtual) wallet and you're good to go.</div>
+    <!--  -->
+    <div style="display: none; max-height: 0px; overflow: hidden;">
+    </div>
+    <div style="font-size:0; line-height:0;">
+      <img src="https://click.email.ticketmaster.com/open.aspx?Y2AJTY25K6VEVFDGRQ36SMPA5A.70250&d=70250&bmt=0" width="1" height="1" alt="">
+        </div>
+      <table border="0" cellpadding="0" cellspacing="0" width="100%">
+        <tr>
+          <td bgcolor="">
+            <div align="center">
+              <table border="0" cellpadding="0" cellspacing="0" width="600" bgcolor="#FFFFFF" class="container">
+                <tr>
+                  <td width="600" align="center" valign="top" class="container">
+                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!----><table align="center" bgcolor="#000000" cellpadding="0" cellspacing="0" class="container" style="width:100%; min-width:100%;">
+	
+		<tr>
+			<td style="word-break: break-word; vertical-align: top;padding: 32px 10px;border-top: 4px solid #02032f;" valign="top">
+				<table align="center" bgcolor="#000000" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+					
+						<tr style="vertical-align: top;" valign="middle">
+							<td align="center" style="word-break: break-word; vertical-align: top;" valign="top">
+								<a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjQxMDg1NzMyLWQwNjUtNDRlYy1iYTM3LWFhZmFkOTc3Mzc4MiIsImRla1ZlcnNpb24iOjEsIml2IjoiS0pCc2pXUWNvYkN6N3ZuUWRMdzA1QT09IiwiY2lwaGVyVGV4dCI6ImRXeThKQUN6Q0V3ZG80WWp1R2JrejdnT1o5aEdwWGpKSlZVNjhGSUZBVGlYRDlUbHhySUFYRGYzT0MyU0d3K1dueHJ5dnI1L3g1RDV3c2dEbk40YXVZUzZQWnRaM09UQ2pFVGhCN3dva0d5TlpCeWhzTFB1K2RCMHZEVGsiLCJhdXRoVGFnIjoiM2hxNWhMbzltMW5jNU1LTVJPRUh2QT09In0%3D" target="_blank"><img data-assetid="41716" height="19" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/47/db8265cc-88ff-4428-9b9d-b14cbf094e3a.png" style="width: 127px; max-width: 127px; border-radius: 4px; display: block; padding: 0px; text-align: center; height: 19px;" width="127"></a></td></tr></table></td></tr><!----><tr>
+			<td align="center" class="cen-sm-fnt-28" style="padding:0 10px; font-family: 'Averta-Regular', Arial, Helvetica, sans-serif;font-weight: 600;color:#ffffff;font-size:32px;line-height: 1.13;">
+				YOUR EVENT IS HAPPENING SOON</td></tr><!----><!----><tr>
+			<td align="center" class="cen-subheadline-spacer" style="color: #ffffff; font-size: 7px; line-height: 7px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><!----><!----><tr>
+			<td align="center" class="pad-25R pad-25L" style="padding:0px 10px 1px; font-family: 'Averta-Regular', Arial, Helvetica, sans-serif;font-weight: 300;background-color:#000000;">
+				<span style="font-size:20px;"><span style="color:#ffffff;"><span style="line-height: 1;">Here's how to access your mobile tickets.</span></span></span></td></tr><!----><!----><tr>
+			<td align="center" style="color: #026CDF; font-family: Arial, Helvetica, sans-serif; font-weight: normal; line-height: 32px; font-size: 32px" valign="top">
+				&nbsp;</td></tr><!----><!----><!----><tr>
+			<td align="center" style="color: #026CDF; font-family: Arial, Helvetica, sans-serif; font-weight: normal; line-height: 14px; font-size: 14px" valign="top">
+				&nbsp;</td></tr><!----></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----><!-- START LOOP --><!----> <!----><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	<!----><tr>
+			<td align="center" bgcolor="transparent" class="container" style="border:0px;padding:0px;">
+				<a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjAxZjljOGM0LTk2ZTgtNGE1ZC1hYTYyLTllNzliODNhZGNlMiIsImRla1ZlcnNpb24iOjEsIml2Ijoid1VuVjEvNkZISDNmT1dMdGFvK2F3UT09IiwiY2lwaGVyVGV4dCI6IkNCR3lkeFFlSFdDSTNSUlJJYUVkNTE5THNLais2bEZDNGJoR0luWjQvTTQwZllLU0ZGNEwzWEpDRnJvYk5BN2p5bWZxM3lZY095cWpFOEF0dnBvaUw0SldCWlJFNDJ2QzBoR2EvSGpCU2RYWC9vVWNmZDg1WXUxcWo1ckIiLCJhdXRoVGFnIjoibWlJdmdsWUZsRVRqYThMU0VacjhlQT09In0%3D" style="text-decoration: none;padding: 0;border: 0" target="_blank" title=""><img alt="Gabriel Iglesias: The 1976 Tour" border="0" src="https://s1.ticketm.net/dam/a/f02/33a32096-d2fb-45cf-9d95-b71260f94f02_RETINA_PORTRAIT_16_9.jpg" style="max-width:600px; padding: 0px; border:0; text-align: center; height: auto; width: 100%; display:block; color: #026cdf;" width="600"></a></td></tr><tr>
+			<td align="center" bgcolor="transparent" class="pad-10R pad-10L" style="padding:12px 10px 0px">
+				<!-- Button : BEGIN --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" style="max-width: 600px;" width="100%">
+					<!-- Event Name : BEGIN --><!----><tr style="vertical-align: top;" valign="top">
+							<td align="left" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-style: normal; font-weight: 600; font-size: 26px; line-height: 30px; color: #262626; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:left;padding-bottom:16px;padding-top:12px" valign="top">
+								Gabriel Iglesias: The 1976 Tour</td></tr><!----><!-- Event Name : END --><!-- OnSale Date and Time : BEGIN --><!--  --><!-- OnSale Date and Time Row : END --><!-- Spacing : BEGIN --><!--  --><!--Spacing : END --><!-- Event Date and Time : BEGIN --><!--  --><!-- Event Date and Time Row : END --><!-- Address Row : BEGIN --><!--  --><tr style="vertical-align: top;" valign="top">
+							<td align="left" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 20px; color: #262626; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:left;padding: 0;" valign="top">
+								State Farm Arena, Atlanta, GA</td></tr><!--  --><!-- Address Row : End --><!--  --></table></td></tr></table><!--  --><!--  --><!----><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!----><!----><!-- END LOOP --><!----><!----></td></tr></table>
+                    
+                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+ 
+  <tr>
+   <td class="padding-XlHr" style="padding:20px 40px 20px 40px">
+    <table border="0" cellpadding="0" cellspacing="0" style="width=100%" width="100%">
+     
+      <tr>
+       <td class="padding-XlHr" style="padding:0 0 0 0;height: 1px;background-color: #d7d8da;font-size:1px;line-height:1px;">
+        &nbsp;</td></tr></table></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----><table align="center" bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="tm_cen_body" style="min-width:100%;" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-12" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><!----><!----><tr>
+			<td align="center" class="pad-25R pad-25L" style="padding:12px 40px 0px; font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular';font-weight: 300; line-height: 22px; font-size:16px; color:#262626;">
+				<span style="font-size:16px;"><span style="color:#262626;"><span style="line-height: 22px;">Hey, Mark! Make sure your mobile tickets are ready to go for your upcoming event. Here’s how to access them.</span></span></span></td></tr><!----><tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-12" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!--  --> <!----></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----><table align="center" bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="tm_cen_body" style="min-width:100%;" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-0" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><!----><!----><tr>
+			<td align="center" class="pad-25R pad-25L" style="padding:12px 40px 0px; font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular';font-weight: 300; line-height: 22px; font-size:16px; color:#262626;">
+				<span style="font-size:14px;"><span style="color:#262626;"><span style="line-height: 22px;">Note: Screenshots or printouts will not be accepted at entry. If you run into any issues at the venue, the team at the box office will be happy to assist you.</span></span></span></td></tr><!----><tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-12" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!--  --> <!----></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><tr>
+			<td align="center" bgcolor="#ffffff" class="pad-25R pad-25L" style="padding:0px 40px 0px">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+					
+						<tr>
+							<td align="left" style="text-align:center;padding:0 0 16px;height:80px;" valign="top">
+								<a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImRjMjgyYzdlLTE2YzgtNDJjYS05ZDZkLTMxMzdiMTIzMTBlMyIsImRla1ZlcnNpb24iOjEsIml2IjoiT3ltNjFnWjBtRk9tQ3pwcDBrNlkzUT09IiwiY2lwaGVyVGV4dCI6IkYyNFZZb0NENG0yTVp0ZEsrRjJNcEVXS2hBOHdjZFpKcUR0TTVjQkFpd3Vudkp5R3FjT2d2VVRUcFdRVEdMaUhZak41TWtFNDJvYm9YUnA3ZDM5bkNXTlN0WkJ4UjNIbGtRNWV6cDg3S2JyV0JuU1lVNllMT21uU1RwamQiLCJhdXRoVGFnIjoiZjJjSlkxSzFrSEZIY2VXUkRsN09udz09In0%3D" style="text-decoration: none;" target="_blank" title="Download App"><img alt="" data-assetid="80875" height="80" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/1/MTE_Icon1.png" style="padding: 0px; height: 80px; width: 80px; min-height: 80px; border: 0px;" width="80"></a></td></tr><tr>
+							<td align="left" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-style: normal; font-weight: 600; font-size: 20px; line-height: 25px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0 0 12px;" valign="top">
+								<a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjRmYjUwMzFhLTA2ODUtNDJjMi04MTQwLWU0MzY2NDUyOTI4OSIsImRla1ZlcnNpb24iOjEsIml2IjoidFFtSVU4a1B4cHRtLzlBemIvZlpGZz09IiwiY2lwaGVyVGV4dCI6Im5vb2UwdUkrZmV4OTZqOUxSK2RHOWcxLzYxY1ppbkl4dm5jZmZHR21aTFhSdnpwdDBpUW02b2dOMVR3MGkwS1hhUHQ4YnFNRVp5QXk4aEsvRDJRRk5iTE9uQ0c2TVpsTGpVazhxOHUxQ1loVHlRL0dtMmIvMEROdjk5a1ciLCJhdXRoVGFnIjoiWkFVMXNzNmNJYm94bVV1TlNUeXJ5dz09In0%3D" style="color:#262626;text-decoration:none;" target="_blank" title="Download App">Download the Ticketmaster App</a></td></tr><tr>
+							<td align="left" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 20px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0px;" valign="top">
+								Sign in to your account and go to My Events to easily access your tickets. You can also add them to your mobile wallet.</td></tr></table></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table><!-- /Spacer 12 --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="transparent" class="pad-25R pad-25L" style="padding:0px 40px 0px">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+					
+						<tr>
+							<td align="center" bgcolor="transparent" style="padding:0px 0px 0px">
+								<!-- Button : BEGIN --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+									
+										<tr>
+											<td align="center" height="50" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-weight:600; border-radius: 6px; background: #026cdf; text-align: center;">
+												<a  class="getStartedButtonLink" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImIwMDdjMzc4LTIyYWItNDQ5My04YTUyLTVkNTU5MDgzZmQ3ZSIsImRla1ZlcnNpb24iOjEsIml2IjoiYllOSVhmbkpaclBtc3ZwTGtwYzBaZz09IiwiY2lwaGVyVGV4dCI6ImRnT3p5YlZnL085aStXR1crNUgxdllZN0xFTmhlTGR1NHZtYmg4Yk4yRCs4NWNFOXNRLy9qQ2E2UGlYQVIzS2hSd3VOcTNLWUkxUGt0cEdKUzhNaUcxZGFSLzdqSEMzcE1EL1d6WFZ0ZzBoZCtjbG1zK2F5K2t1U2x6Um0iLCJhdXRoVGFnIjoid3lJYlYxcEgvdU1jTGVrd1A5Yk5kUT09In0%3D" style="font-size: 18px; line-height: 1; text-align: center; text-decoration: none; display: block; border-radius: 4px; font-weight: 600;display:inline-block;min-width:260px;width:100%;" target="_blank"><span class="button-link" style=" color:#ffffff;line-height:1;display:inline-block;padding:12px 0;width:100%;">Download the App</span> </a></td></tr></table><!-- Button : END --></td></tr></table></td></tr></table><!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table><!-- /Spacer 12 --></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><tr>
+			<td align="center" bgcolor="#ffffff" class="pad-25R pad-25L" style="padding:0px 40px 0px">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+					
+						<tr>
+							<td align="left" style="text-align:center;padding:0 0 16px;height:80px;" valign="top">
+								<a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjU5ZjdjMTc4LTZhOTgtNGI4YS1iMGM4LTJmMmRlNThkMDJmMyIsImRla1ZlcnNpb24iOjEsIml2IjoiYi9MYm9xMzlWN3ZkdlA5RHF1b1dxdz09IiwiY2lwaGVyVGV4dCI6Ikp6VS9kSVNEbktQcWRRZ0V2b1dFZnFsdTRKRUthM3Jkb1U4dWZiYVplTDdTQWNYckY2OElQTlZWa0wvRGVGVC8zUWFzQkQ4cVZQdklFVXBpOE5QSFRWUWhXSUlUeFdSR2lEdWFJVEp2OHR1aXJmMVh1OTI4LzBPcTZoYXIiLCJhdXRoVGFnIjoiMDhkTlZDRllnaFBGWkVhSU81b2hNZz09In0%3D" style="text-decoration: none;" target="_blank" title="Add to Wallet"><img alt="" data-assetid="80876" height="80" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/1/MTE_Icon2.png" style="padding: 0px; height: 80px; width: 80px; min-height: 80px; text-align: center; border: 0px;" width="80"></a></td></tr><tr>
+							<td align="left" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-style: normal; font-weight: 600; font-size: 20px; line-height: 25px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0 0 12px;" valign="top">
+								<a   data-linkto="https://" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImE4OTZjNzdhLTRlZmMtNGNiMS05MWM5LTljNjEzMjlmYzk2MiIsImRla1ZlcnNpb24iOjEsIml2IjoiQlBaY3pZaXBEYzJXbHdJbGlBTG1jdz09IiwiY2lwaGVyVGV4dCI6IlE3TUZmRzVyMWYzcExTVlZKR0lUcmRBL0lWRFNJRUpTYWtWb3hTaDdmTDh0MjhpRkcrcnZOVjVtalYzOUxLUHpqZ2xHUFd0eUd4QTdXS1RWb0xOZ0E4VVRvQWlHTzV2cWxra2M1ejBFOWx6TmlLa056WmFYQWlXSUF1WnoiLCJhdXRoVGFnIjoiczJBRHhST2dDSVk3bStxV1NSem5QUT09In0%3D" style="color:#262626;text-decoration:none;" target="_blank" title="Add To Wallet">Your Phone Is Your Ticket</a></td></tr><tr>
+							<td align="left" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 20px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0px;" valign="top">
+								On event day, scan your ticket directly from the Ticketmaster App or your mobile wallet, and you&rsquo;re in!</td></tr></table></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table><!-- /Spacer 12 --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="transparent" class="pad-25R pad-25L" style="padding:0px 40px 0px">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+					
+						<tr>
+							<td align="center" bgcolor="transparent" style="padding:0px 0px 0px">
+								<!-- Button : BEGIN --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+									
+										<tr>
+											<td align="center" height="50" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-weight:600; border-radius: 6px; background: #026cdf; text-align: center;">
+												<a  class="getStartedButtonLink" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImY5NmJlMzU1LTZjNTAtNDBiYi05NTk3LWU5ZjExMDAwOTMwMSIsImRla1ZlcnNpb24iOjEsIml2IjoibnY3VzBlZGJuamp4WU5iUXFjUmE1UT09IiwiY2lwaGVyVGV4dCI6IisrSEpPZWtqQnN4Q2t4OW91Qy9kckU1ZmFydGV4cEFKd1FlbHI1SDROU1FlNkZNQ2hCNGRIZ0o5dUJmV1lpOVJYTDBBMmRFN2hoaEhWd1BLUXBlaTI1OWh5MmFrdGN5SVdrbHNlQW1lL3RiUjUxdWVPUEZnMXRDcHhGcmwiLCJhdXRoVGFnIjoibDZMYm4ySExacVMxekloYVNXeDRDUT09In0%3D" style="font-size: 18px; line-height: 1; text-align: center; text-decoration: none; display: block; border-radius: 4px; font-weight: 600;display:inline-block;min-width:260px;width:100%;" target="_blank"><span class="button-link" style=" color:#ffffff;line-height:1;display:inline-block;padding:12px 0;width:100%;">View Your Tickets</span> </a></td></tr></table><!-- Button : END --></td></tr></table></td></tr></table><!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table><!-- /Spacer 12 --></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table border="0" cellpadding="0" cellspacing="0" width="100%">
+ 
+  <tr>
+   <td class="padding-XlHr" style="padding:20px 40px 20px 40px">
+    <table border="0" cellpadding="0" cellspacing="0" style="width=100%" width="100%">
+     
+      <tr>
+       <td class="padding-XlHr" style="padding:0 0 0 0;height: 1px;background-color: #d7d8da;font-size:1px;line-height:1px;">
+        &nbsp;</td></tr></table></td></tr></table></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+ 
+  <tr>
+   <td align="center" class="spacer-12" bgcolor="#FFFFFF" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+    &nbsp;</td></tr></table><!-- /Spacer 12 --></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!-- Spacer-12 Table Start--><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!-- Spacer-12 Table End --> <!-- Main Table Start --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="#ffffff" class="pad-25R pad-25L" style="padding:0px 40px 0px">
+				<table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+					
+						<tr>
+							<td align="left" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-style: normal; font-weight: 600; font-size: 20px; line-height: 25px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0 0 12px;" valign="top">
+								<a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6Ijg1ZDU2Y2VmLWVlMjEtNGIzMC1iYTE0LWRlOGY4YmQ0Y2RiMSIsImRla1ZlcnNpb24iOjEsIml2IjoiOWx2elowVjUvSkVlZGRRTGw1ZjIvdz09IiwiY2lwaGVyVGV4dCI6IkFYNEEzNksrS3haNktRb0JoUnA5VUpaeFJJbU4wazhKMWp1U2ZKVlgrUDg0N3lCcjZFS0tXNzNJdXQyUVM3Mm9TT1VLMVUxV2JDQ3lwNTU4bG1yUmUxdVQ2QXY0MVRpRmQvWmI4MmRGZWZ5UkhuWFVDNWVYOXY4PSIsImF1dGhUYWciOiJwNTU4bG1yUmUxdVQ2QXY0MVRpRmR3PT0ifQ%3D%3D" style="color:#262626;text-decoration:none;" target="_blank" title="TransferTickets">Need to Transfer Tickets?</a></td></tr><tr>
+							<td align="left" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 20px; color: #00000; mso-line-height-rule: exactly;word-break: break-word; vertical-align: top;text-align:center;padding:0px;" valign="top">
+								It&rsquo;s easy to send tickets to someone else directly from the Ticketmaster App, so you can meet at your seats!<br>
+								<a   data-linkto="https://" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImI2ZTQyOTU1LThjZGYtNDlkOS1iMTI3LTk5OTczNmNiY2QxMCIsImRla1ZlcnNpb24iOjEsIml2IjoiSThicWVvSzZnckFSU0hzVmgyRTZVdz09IiwiY2lwaGVyVGV4dCI6IjhPL2cvbFRxS21DZThzM3JuMCtHVGgxVTFjV21OWEFnSUpJVzFUMXNCRVV3Sml6Y2J2T0dGa3ZwMzJmUGlSU0JJbnNheGFQU0xzZlcwRVB6eVZGelY4MEdrUmZaTmpmb2VTUEc2bnFDdW9Ld0VVaDdGWWRoT2xNPSIsImF1dGhUYWciOiIwRVB6eVZGelY4MEdrUmZaTmpmb2VRPT0ifQ%3D%3D" style="text-decoration:none; color: #026cdf;" title="Learn more about transferring tickets*.">Learn more about transferring tickets.*</a></td></tr></table></td></tr></table> <!-- Main Table End --> <!-- Spacer-12 Table --><table align="center" border="0" cellpadding="0" cellspacing="0" class="container" width="100%">
+	
+		<tr>
+			<td align="center" class="spacer-12" style="color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!-- Spacer-12 Table End --></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----> <!----></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----><table align="center" bgcolor="transparent" border="0" cellpadding="0" cellspacing="0" class="tm_cen_body" style="min-width:100%;" width="100%">
+	
+		<tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-12" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr><!----><!----><!----><tr>
+			<td class="pad-25R pad-25L" style="padding: 12px 40px 0px; font-family: Averta-Regular, Arial, Helvetica, sans-serif, Font-Averta-Regular; font-weight: 300; line-height: 22px; font-size: 16px; color: rgb(38, 38, 38); text-align: center;">
+				Have questions? Visit our <a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImU1NzRhZjMwLTNmMzItNDFhYS04Njg2LTkyZjg5NjNiYjEwOCIsImRla1ZlcnNpb24iOjEsIml2IjoiMC9la0R0MG1obVoyc1RhTU1ja0dxZz09IiwiY2lwaGVyVGV4dCI6Ik5SME1oM0FJa2ZBSFNxQk80ek9jdkYvb21zd09zeUc3WTFEdTJLSUg3bTVJWWJNdHFyeTMvWUdURlpCcVltUlB4TDd3ZFhiVVFrcERmZGE3c093RXpQdDlRem85OHBsS002ZWRiUDdUOTZRTzNTYUdabmF4Tm93eHlRYXEiLCJhdXRoVGFnIjoiN0FUTSszMURPajN5bVVvenA1MXMvZz09In0%3D" style="color:#026cdf;text-decoration:none;" title="Help Center">Help Center</a> to learn more.<br>
+				<br>
+				<span style="font-size:16px;"><span style="color:#262626;"><span style="line-height: 22px;">*Some tickets may not be eligible for transfer.</span></span></span></td></tr><!----><tr>
+			<td align="center" bgcolor="#FFFFFF" class="spacer-12" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+				&nbsp;</td></tr></table> <!--  --> <!----></td></tr></table><table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!-- Spacer 12 --><table border="0" cellpadding="0" cellspacing="0" width="100%">
+ 
+  <tr>
+   <td align="center" class="spacer-12" bgcolor="#FFFFFF" style="background-color: #FFFFFF; color: #ffffff; font-size: 12px; line-height: 12px; font-family: Arial, Helvetica, sans-serif; mso-line-height-rule: exactly; font-weight: normal;" valign="top">
+    &nbsp;</td></tr></table><!-- /Spacer 12 --></td></tr></table>
+                    
+                    <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> <!----><!----><table align="center" bgcolor="#FFFFFF" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+	
+		<tr style="vertical-align: top;" valign="top">
+			<td class="padding-XlHr" style="word-break: break-word; vertical-align: top;padding: 12px 40px 12px 40px" valign="top">
+				<table bgcolor="#FFFFFF" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+					
+						<tr>
+							<td class="pad-15R" style="padding:24px;background-color:#1f262d; border-radius:8px; display:block;overflow: hidden;">
+								<table bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+									
+										<tr>
+											<td class="cen-downloadAppLogo" style="padding: 0 0 0 0;" valign="middle" width="72">
+												<img alt="" data-assetid="36072" height="" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/59083c09-d4e8-43dd-8a56-a735878fae4b.png" style="max-width:72px; width: 72px; border-radius: 4px; display: inline-block; padding: 0px; text-align: center; height:72px; vertical-align: middle;" width="72"></td><td class="pad-20L" style="padding: 0 0 0 26px;" valign="middle">
+												<table bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+													
+														<tr style="vertical-align: top;" valign="middle">
+															<td style="word-break: break-word; vertical-align: top;padding: 0px 0px 0px 0px" valign="top">
+																<table align="left" bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="top" width="240">
+																	
+																		<tr>
+																			<td>
+																				<table bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="top" width="100%">
+																					
+																						<tr style="" valign="">
+																							<td align="left" style="mso-line-height-rule: exactly;word-break: break-word;" valign="top">
+																								<table cellpadding="0" cellspacing="0" valign="top" width="100%">
+																									
+																										<tr>
+																											<td align="" class="cen-downloadAppText pad-0T" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif; font-style: normal; font-weight: 600; font-size: 24px; line-height: 28px;color: #ffffff;padding:6px 0 5px;white-space:nowrap;min-width:210px;">
+																												Download the App</td></tr></table><table bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="cen-star-rating" valign="top">
+																									
+																										<tr>
+																											<td style="padding:0 3px 0 0;">
+																												<img alt="star" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/1692d56a-68ca-46e8-8bdc-9a07b5f79c03.png" width="24"></td><td style="padding:0 3px 0 0;">
+																												<img alt="star" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/1692d56a-68ca-46e8-8bdc-9a07b5f79c03.png" width="24"></td><td style="padding:0 3px 0 0;">
+																												<img alt="star" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/1692d56a-68ca-46e8-8bdc-9a07b5f79c03.png" width="24"></td><td style="padding:0 3px 0 0;">
+																												<img alt="star" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/1692d56a-68ca-46e8-8bdc-9a07b5f79c03.png" width="24"></td><td>
+																												<img alt="star" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/1692d56a-68ca-46e8-8bdc-9a07b5f79c03.png" width="24"></td></tr></table></td></tr></table></td></tr></table><table align="right" bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="" width="100">
+																	
+																		<tr>
+																			<td class="stack" style="vertical-align: middle;" valign="middle" width="100">
+																				<table align="right" bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="container" valign="top" width="100">
+																					
+																						<tr style="vertical-align: top;" valign="top">
+																							<td align="left" class="pad-5T" style="background-color:#1f262d; padding:2px 0 0;line-height:1px;">
+																								<table align="left" bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="width-auto" valign="top" width="100">
+																									
+																										<tr style="vertical-align: top;" valign="top">
+																											<td align="" class="pad-5T cen-img-sm" style="background-color:#1f262d; padding: 0 0;line-height:1px;">
+																												<a   data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImIwOGNjMjUzLTNiYjAtNDI0Ni1iZjkxLWQ1NDk2YmNmODkwNiIsImRla1ZlcnNpb24iOjEsIml2IjoiRnJBdnIxYS90K2RNaGNjRGx6RTZhUT09IiwiY2lwaGVyVGV4dCI6Ik43c1dhcm1WNmNQc3piMllianNQU0FHTzRnOW9hKysxTDEySXNqVEltM2cxS0Y4RUZ5Ym1ockQ0OTltakI2c3ZHWmZCU0JCZmV3bEh2ck9PM1Z6S3lrMUNSVEpTc2w2Z2FmSzlHVDBXc0MrdlZyKzM1MHlGeHdPWE1UcHAiLCJhdXRoVGFnIjoiWE1yS1RVSkZNbEt5WHFCcDhyMFpQUT09In0%3D" style="padding: 0; display:inline-block" title=""><img alt="iOSLink" height="33" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/3241ca2a-3ec3-4208-82cd-bcf173ec552a.png" style="height: 33px; width:100px; display: block;" width="100"></a><table bgcolor="#1f262d" cellpadding="0" cellspacing="0" class="hide" style="background-color:#1f262d;" valign="top" width="100%">
+																													
+																														<tr>
+																															<td align="" class="cen-downloadAppText pad-0T" height="5" style="font-family: 'Averta-Regular', Arial, Helvetica, sans-serif; font-style: normal; font-weight: 600; font-size: 5px; line-height: 5px;color: #1f262d;padding:0px;white-space:nowrap;">
+																																&nbsp;</td></tr></table> <a  class="pad-5L"  data-linkto="other" href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjQxMjE2MTkxLTA3MTAtNDYxOC05OGQ2LTBkOGM3NzA5MjVkYyIsImRla1ZlcnNpb24iOjEsIml2IjoiM0gvSWpHOGNZbFhnbUEvS3lwZ2gxQT09IiwiY2lwaGVyVGV4dCI6InNteEcwL0swOXBmdFg2NVJjUEhhVHo1Vi85ZkRNKzVtdFZRYk00OFJJcHBaRGcwT2hNeVRRSTF6bG5hU0VFV3BhTWZLLytXSjdkN2xzQUh5Wm5VakdoQUFLU2FqUDVSQ0szUGViTFRjZjhpTWJ4eGlWZUNZRDhyS21DSFUiLCJhdXRoVGFnIjoiZFNNYUVBQXBKcU0vbEVJcmM5NXN0QT09In0%3D" style="padding: 0; display:inline-block" title=""><img alt="androidLink" height="33" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/44/82e88534-d4c2-4bfa-b534-3b3f698ab36e.png" style="height: 33px; width:100px; display: block;" width="100"></a></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table></td></tr></table><!----></td></tr></table>
+<!---->
+<table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><!-- TM Footer Wrapper --><table align="center" bgcolor="#1f262d" border="0" cellpadding="0" cellspacing="0" class="TM_Footer_Wrapper" style="min-width:100%" width="100%">
+ 
+  <tr>
+   <td align="center" style="padding: 0 10px 0 10px;">
+    <!-- TM Social --><table align="center" bgcolor="#1f262d" border="0" cellpadding="0" cellspacing="0" width="100%">
+     
+      <tr>
+       <td align="center" class="mobile-padding16W" style="padding:33px 0 20px 0;" valign="middle">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" class="full-width" width="100%">
+         
+          <tr>
+           <td align="center" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; font-size: 12px; line-height: 21px; color: #ffffff; padding-bottom:24px;" valign="middle">
+            Stay Connected</td></tr><tr>
+           <td align="center">
+            <table align="center" border="0" cellpadding="0" cellspacing="0">
+             
+              <tr>
+               <td align="left" height="20" style="padding-right: 37px;" valign="middle" width="9">
+                <a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjBmMGRiZDZjLTE5YzAtNGM0YS1hOWZmLTc5ZjRhYjliNGZmMCIsImRla1ZlcnNpb24iOjEsIml2Ijoidjl1bm9HQk0zcXBLd29oeW5LZlFiZz09IiwiY2lwaGVyVGV4dCI6Ik50S3FFVW5Sb1ZMRGdFUlRYWDBLT1FIRmxnZ2lvN3QzMFZMYWNCWWRrcjNlSVZsU0E5aTJvcTJoSkFJaytUdGZpbVZnOWgrMFVJbTVvSE5SU1l5RDN3NVd4by9aRThUVGViL2JwNkJnVE42cVNzS0ljcHluMEc0PSIsImF1dGhUYWciOiJvSE5SU1l5RDN3NVd4by9aRThUVGVRPT0ifQ%3D%3D"><img alt="Facebook" border="0" height="17" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/a87166f5-45cb-4d6f-b291-f7e1b90599af.png" style="display: block;" width="9"></a></td><td align="left" height="20" style="padding-right: 37px;" valign="middle" width="17">
+                <a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImY4ZTNkYTcyLWYxNGQtNDhkYS05Yjc0LTRiZWRmNTg1ZTdmZSIsImRla1ZlcnNpb24iOjEsIml2IjoiUEJUVkN2NkxvVkU1Mk4zMUNKU0N6QT09IiwiY2lwaGVyVGV4dCI6IkF3aVJLZVhPUkxCUEtqQXp3TFRkMlJScjcwNUp4RXJjNFRVRFlMbDAvTEVEWEQvZUhHZGJrTWJtR2pXMUZUWEoxUDZJdlFhdVQ5ZHJYOVJlN3I0MUJXZklQNk1nbkdKemFEd1UxUXIraTZGUk9kamQ5UWlVZ3N3PSIsImF1dGhUYWciOiJYOVJlN3I0MUJXZklQNk1nbkdKemFBPT0ifQ%3D%3D"><img alt="Instagram" border="0" height="17" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/20aef770-56ae-4d0a-b957-ea3a616a7075.png" style="display: block;" width="17"></a></td><td align="left" height="20" valign="middle" width="20">
+                <a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjNmNjBjZTU4LWI3N2YtNDc5Zi1hZWRmLTFhM2VjZWI1ZjU0MSIsImRla1ZlcnNpb24iOjEsIml2IjoiVTFHYkJnekh0elpoWWU1UWR1bjc3QT09IiwiY2lwaGVyVGV4dCI6Im5aWW0xSFBSOENCZjVvWHE5QkR0ZzJWaXc2d3FrQnVGZUVQMkdyY0p1R3ZuUWR4OCs4NDB3YnF4bndDSEYxMTFGYWlXUlpDUDRBOUgyRFViRnFHd2VZNi9QazRZUlVZbEVWTlJtd1lNeDdjMllXSHVVSGJwKyt3PSIsImF1dGhUYWciOiIyRFViRnFHd2VZNi9QazRZUlVZbEVRPT0ifQ%3D%3D"><img alt="Twitter" border="0" height="17" src="https://image.email.ticketmaster.com/lib/fe8c137277660c7470/m/35/26f399ad-2f2a-449f-9f7e-715214f0bcd6.png" style="display: block;" width="20"></a></td></tr></table></td></tr></table></td></tr></table><!-- TM Social --></td></tr><tr>
+   <td align="center" style="padding: 0 10px 0 10px;">
+    <!-- TM Footer --><table align="center" bgcolor="#1f262d" border="0" cellpadding="0" cellspacing="0" class="footernav-wrapper" width="100%">
+     
+      <tr>
+       <td align="center">
+        <table align="center" border="0" cellpadding="0" cellspacing="0" class="full-width" width="100%">
+         
+          <tr>
+           <td align="center" class="mobile-padding16W" style="padding-bottom:30px;" valign="middle">
+            <table align="center" border="0" cellpadding="0" cellspacing="0" width="100%">
+             
+              <tr>
+               <td align="center" valign="top">
+                <table align="center" border="0" cellpadding="0" cellspacing="0" class="footer-nav">
+                 
+                  <tr>
+                   <td align="center" style="text-align:center;" valign="top">
+                    <table align="center" border="0" cellpadding="0" cellspacing="0" class="stackTbl" style="display: inline-table;" width="100%">
+                     
+                      <tr>
+                       <td align="center" valign="top">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0">
+                         
+                          <tr>
+                           <td align="center" class="white-text-link" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; color: #FFFFFF; font-size: 12px; line-height: 16px; padding: 0px;font-weight: 600;" valign="top">
+                            <a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjZkYzJlNzA3LWIzNTMtNGJjZC05NDliLThhZGY4MmZjZTdhMiIsImRla1ZlcnNpb24iOjEsIml2Ijoid2hnYll4YlFvMDE5aW1PMEp4T05VZz09IiwiY2lwaGVyVGV4dCI6ImkvMjZYMmJ1VXp2dHVubjR6WGpndjdEWjFkdWIra21mQ3VGOFFyd0psaTBPU1c5b0JWNUV0RzhMeGZ1UUdnK2loYlRkSVloMGZFa3dRc1BFY3FVaUpNeUNwRlBVZTNMa3NYY1B6QVhDR0J0akZ0Q2pUWDJLWTdRbkU0MVMiLCJhdXRoVGFnIjoicFNJa3pJS2tVOVI3Y3VTeGR3L01CUT09In0%3D" style="color: #FFFFFF; text-decoration: none;" target="_blank">Ticketmaster</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 
+<a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6IjdkZmZmMmE5LTNmMzYtNGQ0OC05MWVmLTA5ZWU0OTA1OWJhYiIsImRla1ZlcnNpb24iOjEsIml2IjoiY0Zuc3JIVk5tZkNDaTdLTTgwRDI4UT09IiwiY2lwaGVyVGV4dCI6InNiWCt0SFN6NHVJK3JOeXNnaC91Q2MyczlJTEs2Ykx0RHR3RjdTTHBydzM0dmxGczdPZUxITlhRNVZpRTd5SkUvZTd6UDUwK3BtR1JwQ3RFZDI3cVBPNzZMRUY0VHRGaUFWK0RaZTF3V2V5c2RVMlo4SUtMc296elFQYngiLCJhdXRoVGFnIjoiYnVvODd2b3NRWGhPMFdJQlg0Tmw3UT09In0%3D" style="color: #FFFFFF; text-decoration: none;" target="_blank">About</a> &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 
+<a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImMxODY1M2ViLTcyNGYtNGFmZC04MzVkLWUyZjdjOWRhNjA2YiIsImRla1ZlcnNpb24iOjEsIml2IjoiNXRkVEgyOUExM3ZZMlhZWnRvZHhMUT09IiwiY2lwaGVyVGV4dCI6IkpieUc3enI2L2dYYXNmYkk0L0x4V1MxWFowR2h2a0lBSDl0TjFaREdpbjBwT3MxNG1ueENaaE5kNVJSZ2NmY3pjQjFMakV0Nm82d3oxMmJZdzRVMlRBK0FsY25oRkZBQWxXVkkrVC9tMTFNZmIwRFhlOWpaZGhtMmgzRXQiLCJhdXRoVGFnIjoiaFRaTUQ0Q1Z5ZUVVVUFDVlpVajVQdz09In0%3D" style="color: #FFFFFF; text-decoration: none;" target="_blank">Terms of Use</a> <span>&nbsp;&nbsp;&nbsp;|</span></td></tr></table></td></tr><tr>
+                       <td align="center" valign="top">
+                        <table align="center" border="0" cellpadding="0" cellspacing="0">
+                         
+                          <tr>
+                           <td align="center" class="white-text-link" style="font-family: 'Averta-Semibold', Arial, Helvetica, sans-serif, 'Font-Averta-Semibold'; color: #FFFFFF; font-size: 12px; line-height: 16px; font-weight: 600; text-align: center; padding: 0px 0px 0px 0px;" valign="top">
+                            <a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6Ijk1MmNiZjdhLTFmYzMtNGM4Yi04ZDJiLWQxNDU4ZmE5ODI0OCIsImRla1ZlcnNpb24iOjEsIml2IjoiVHdVY3JhbGlqdWszVTIwWmdiQVZkdz09IiwiY2lwaGVyVGV4dCI6InkrS3UwVlhLeHE5dTdwUDRXS3FUazVGdVM1azlXa1NabHlEWVlIWUo1VWgxWHpNSlhSL3I2Ump5VkFZSDgzZnZWaEo0amtsc2IwQVNwc2w4WFM0VlBueDdKWU9JYWx2ZVBLeUl1amhQQlJ5dHFXS082VGRUYlJtQnNCVjMiLCJhdXRoVGFnIjoiTGhVK2ZIc2xnNGhxVzk0OHJJaTZPQT09In0%3D" style="color: #FFFFFF; text-decoration: none;" target="_blank">Privacy</a>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp; 
+<a  href="https://click.email.ticketmaster.com/?qs=eyJkZWtJZCI6ImZlZmQ0MGQ5LTA1NzYtNDRkMy1hMjYzLWZhNjEzZjhhMzQ4ZCIsImRla1ZlcnNpb24iOjEsIml2IjoiUVZDWXNVUWhzTm8xUU1XYUozSjZEQT09IiwiY2lwaGVyVGV4dCI6Ilh0Z0xRY0tmY0pFWHY3YmJKQU5Ka3lpRnBLQ3BqcU5rNkFvbzVQK1UramRiclVtd0NLK0VDOGJGY3NmL05ic2JUZXUvQnYzUzFWUDhFSXgrcjhnbnNtcFFPNjVsNXVhdm5reEN3MFpCVUppeFJDR3cyalZBeFpvbmNub00iLCJhdXRoVGFnIjoieUNleWFsQTdybVhtNXErZVRFTERSZz09In0%3D" style="color: #FFFFFF; text-decoration: none;" target="_blank">International</a></td></tr></table></td></tr></table></td></tr></table></td></tr><tr>
+               <td align="center" class="white-text-link" style="font-family:'Averta-Regular', Arial, Helvetica, sans-serif, 'Font-Averta-Regular'; color: #FFFFFF; font-size: 12px; line-height: 20px; font-weight: normal; padding-top: 16px;">
+                <span class="appleLinksBlack" style="color:#ffffff; text-decoration:none">707 Virginia Street East, Suite 170, Charleston, WV&nbsp;25301</span><br>
+                &copy; 2026 Ticketmaster. All rights reserved.</td></tr></table></td></tr></table><!-- /TM Footer Wrapper --></td></tr></table></td></tr></table></td></tr></table>
+<!---->
+                    
+                  </td>
+                </tr>
+              </table>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <!---->
+      
+      </body>
+    </html>

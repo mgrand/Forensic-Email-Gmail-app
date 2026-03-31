@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Important Ticket Instructions for Your Upcoming Gabriel Iglesias_ The 1976 Tour Event.eml",
+  "_description": "Ticketmaster transactional email — *.email.ticketmaster.com subdomains must not trigger Embedded Public Suffix",
+  "modules": {
+    "links": {
+      "absentCategories": ["Embedded Public Suffix"]
+    }
+  }
+}

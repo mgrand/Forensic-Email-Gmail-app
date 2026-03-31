@@ -357,7 +357,8 @@ function _getTrueSuffix(labels) {
 // flagged — only suffixes with at least one label on each side are embedded.
 function _hasEmbeddedPublicSuffix(prefixLabels) {
   for (var i = 1; i < prefixLabels.length; i++) {
-    if (PUBLIC_SUFFIXES_SET[prefixLabels[i]]) return true;
+    if (PUBLIC_SUFFIXES_SET[prefixLabels[i]] &&
+        !EMBEDDED_SUFFIX_SKIP_SET[prefixLabels[i]]) return true;
     if (i + 1 < prefixLabels.length &&
         PUBLIC_SUFFIXES_SET[prefixLabels[i] + '.' + prefixLabels[i + 1]]) return true;
   }

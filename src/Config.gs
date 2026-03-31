@@ -130,7 +130,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 449;
+var BUILD_NUMBER = 450;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -333,6 +333,26 @@ var PUBLIC_SUFFIXES_SET = (function () {
 
     // ── 4. Hosting-platform effective TLDs ────────────────────────────────────
     'github.io', 'gitlab.io', 'vercel.app', 'netlify.app'
+  ];
+  var set = {};
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
+
+// EMBEDDED_SUFFIX_SKIP_SET — new generic TLDs that are also common English
+// words routinely used as hostname labels by legitimate marketing and platform
+// infrastructure (e.g. click.email.company.com, cdn.cloud.company.com).
+// They carry no brand-trust equity worth impersonating via embedding, so they
+// are excluded from the embedded-phishing check in _hasEmbeddedPublicSuffix
+// while remaining in PUBLIC_SUFFIXES_SET for suffix recognition.
+//
+// Inclusion criteria: the label is (a) in the new-gTLD group of
+// PUBLIC_SUFFIXES_SET, (b) a common English word used naturally as a hostname
+// label, and (c) not observed in real phishing samples as an embedded suffix.
+var EMBEDDED_SUFFIX_SKIP_SET = (function () {
+  var s = [
+    'email', 'live', 'news', 'shop', 'cloud',
+    'online', 'store', 'tech', 'site', 'club', 'tv'
   ];
   var set = {};
   s.forEach(function (v) { set[v] = true; });
