@@ -353,5 +353,22 @@ function checkEmailRouting(headers, from) {
     });
   }
 
+  // Check 11: From domain is itself a known marketing ESP. When the From address
+  // uses the ESP's own domain (e.g. anytime_...@app.usehatchapp.com) instead of
+  // the sender's organization domain, the actual sender is not identifiable from
+  // the From address. This is distinct from checks 8/9, which detect ESP routing
+  // behind a legitimate organization's From domain (Sender/Return-Path mismatch).
+  if (fromDomain && MARKETING_ESPS_SET[_registeredDomain(fromDomain)]) {
+    indicators.push({
+      module: 'Email Routing',
+      severity: 'low',
+      category: 'Opaque Marketing Platform Sender',
+      description: 'The from address used ' + fromDomain +
+                   ', a commercial email-marketing platform, as its domain. ' +
+                   'This makes it difficult to identify the actual organization ' +
+                   'that sent this email.'
+    });
+  }
+
   return indicators;
 }

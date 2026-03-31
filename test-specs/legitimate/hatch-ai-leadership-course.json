@@ -1,0 +1,15 @@
+{
+  "email": "phishing/Mark, another project_.eml",
+  "_description": "Hatch ESP: From domain is a marketing platform — opaque sender indicator",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Opaque Marketing Platform Sender",
+          "description": "app.usehatchapp.com"
+        }
+      ]
+    }
+  }
+}

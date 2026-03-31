@@ -1,0 +1,145 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:4a19:0:b0:50b:438c:414c with SMTP id x25csp1452126qtq;
+        Mon, 30 Mar 2026 08:04:12 -0700 (PDT)
+X-Received: by 2002:a05:6820:160c:b0:67d:e140:344a with SMTP id 006d021491bc7-67e18705d34mr6522595eaf.40.1774883052136;
+        Mon, 30 Mar 2026 08:04:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1774883052; cv=none;
+        d=google.com; s=arc-20240605;
+        b=K1s42rKAmE/j7UQZp3X8fto6qZ4U6qE6gY9HTBfvIdX6MUNNSWSfmFJBpeSQ7MVG60
+         ScjN40k2nPf8EUVbUI28KTUBbh84QDU02MbEjngLF9/A8k7gFpkzanJqc3NDXmi9jtH3
+         gyfVyvo8EDS+YqaOCZPovc1KWAU59VtrcUb8efcMJhJ1lC0hgjc3dScItPMIZihQzb0S
+         AjswOcjNhtBLo2HXBDmBSfdIOlwxCDz6E1ixVJgIeL+QnswfE3IZkM7knGxfR2EW8V1D
+         BfNm/XdJefDqDSxkqf+HBULst0paNnZHYiIst/znt0+xzP+v+on+IuMyqMJ2WTl+SEux
+         LLVA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:list-unsubscribe-post:list-unsubscribe:subject:message-id
+         :mime-version:from:date:dkim-signature;
+        bh=rhBGYa/Af1e7+NYbrn88hLY8jGtzaGSszlb0VqryKLk=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=Ai5ipX/S/P6tiR1SVtnALcePN6dZrQ3m8mG8DEODlae9P6nvUXa9ER1s8rkhGKHkry
+         42d3vyGOdw2lLGQxm8W4OfUFEfpdIk4Qx/dWVIE5yHKOHt6H18FYAia1t64fms5c4DZK
+         bjKKQdQ2EE8MBAnc5Z3mLMiHHJv9vGHwbrNQHpjgNiSFK+/zEnpLwqUW2IgGKdMEhtFL
+         tAACzk2wwCkXE1Nf9Y3x7cbxwvmZ0qYR/js2GO1Cq0X2ntzaHsDnXepPeksHLEhF3ETn
+         zohFsNXzL8PvbMT34jwOF9pGRZ049NqfxfoCAkMdKjJOXdLacq+lXS9qpAcK0QVdaoP2
+         x18g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@usehatchapp.com header.s=s1 header.b=bavz03mW;
+       spf=pass (google.com: domain of bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com designates 149.72.48.254 as permitted sender) smtp.mailfrom="bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=app.usehatchapp.com
+Return-Path: <bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com>
+Received: from wrqvphfz.outbound-mail.sendgrid.net (wrqvphfz.outbound-mail.sendgrid.net. [149.72.48.254])
+        by mx.google.com with ESMTPS id af79cd13be357-8d0280ac8e2si894086885a.467.2026.03.30.08.04.11
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 30 Mar 2026 08:04:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com designates 149.72.48.254 as permitted sender) client-ip=149.72.48.254;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@usehatchapp.com header.s=s1 header.b=bavz03mW;
+       spf=pass (google.com: domain of bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com designates 149.72.48.254 as permitted sender) smtp.mailfrom="bounces+6442896-2714-mgrand=markgrand.com@email.usehatchapp.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=app.usehatchapp.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=usehatchapp.com;
+	h=content-type:date:from:mime-version:subject:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:from:subject:to;
+	s=s1; t=1774883051; bh=rhBGYa/Af1e7+NYbrn88hLY8jGtzaGSszlb0VqryKLk=;
+	b=bavz03mWVmoBWpNDB68+uppHyJV7/QfzGJ9gg3+nM743rV2KyPEJ0Y2V8TlfLJVZCCQ4
+	XC7XuMETlc2lbVJvvBZAAtNb7BR3pERFWjYFr+YwHROgQ741HdeFvzGPBRhqowtTuTqQhw
+	1ezK1vD1nvupHmiNtabNg/XRtKE9Dq6x+R5hb0cybZbDCcyHr9oM8tbibXl6HX+bAPfz+G
+	uSMxctY152k7xUnRWjmFwhhl5rxif+J2kX7UZn0A7eFz0VVo/qA5/imWs9nuQ8dFhSRtmY
+	qPkiV6PaEvTNTGiu/dlygRewytikvx2fjZPFmKUhqBwi748BLmhYWQgAVRhelbNw==
+Received: by recvd-74568cc5c-nwn5h with SMTP id recvd-74568cc5c-nwn5h-1-69CA90EB-98
+	2026-03-30 15:04:11.325010514 +0000 UTC m=+1799351.349258415
+Received: from NjQ0Mjg5Ng (unknown)
+	by geopod-ismtpd-112 (SG) with HTTP
+	id DeCIpt0tQECh_oL2l-Ag_g
+	Mon, 30 Mar 2026 15:04:11.322 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=0f4711280e1ba21544095fd8a69bbc3781af50015a640a279f2e405e794a
+Date: Mon, 30 Mar 2026 15:04:11 +0000 (UTC)
+From: "Anytime Heating, Cooling & Plumbing"
+	<anytime_heating_cooling__plumbing.690938461624470001975c79@app.usehatchapp.com>
+Mime-Version: 1.0
+Message-ID: <DeCIpt0tQECh_oL2l-Ag_g@geopod-ismtpd-112>
+Subject: Mark, another project?
+List-Unsubscribe: 
+ =?us-ascii?Q?=3Chttps=3A=2F=2Fapp=2Eusehatchapp=2Ecom=2Fv1=2Fmessaging=2Femails=2Funsubscribe=3Ft?=
+ =?us-ascii?Q?oken=3DLYAk=5F0-PB-GoevejxteZ85F2PihE1dWrbr?=
+ =?us-ascii?Q?tGjZFUA10HZiRjvvU2xGvIPQXd2pWnLXpi8hkoC?=
+ =?us-ascii?Q?=5FahQ0Bxs6a5BAiCr5mmLiSKTm-TeLZ7tU7djCpt?=
+ =?us-ascii?Q?FGYH08lVqj9IIXspy8R8d=5FAdEiUOtzrPUB=5FSsrB?=
+ =?us-ascii?Q?4-WPiJ-k6DT=5F4LSCHfc9T2oSYqi5HmVcFhXVbjH?=
+ =?us-ascii?Q?IFtAsA=5FtS-2Myjw=5FKnOpIJ1Q=3D=3D=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EQTJuPvzd1yzFZqv=2FAe7gMejAIU3FiCqqNRqIHsWQAS=2FlZNryYPZdHn9Kg?=
+ =?us-ascii?Q?Jr9KWo=2F1RUkHeEA42b8Rkh0YsoYsedqYbSnCMes?=
+ =?us-ascii?Q?2aosOr=2Fh9rBqXHHWMWWAbMvJHbEQU=2FNgr7Wy910?=
+ =?us-ascii?Q?aYH5NuYBzUu+Lt6KTWSqEUgJgweXscK2N0JHf26?=
+ =?us-ascii?Q?Pw8YEuq7i1MTBJC+wR55hPqfuzqqHaH0uAR9SJy?=
+ =?us-ascii?Q?5imahMkhAeRI0GygC7kNsJ=2FgNjo++UQMIILQIzs?=
+ =?us-ascii?Q?84X55+Bd11DsMmSZeUVonps6q6mz42eIw+Av+dV?=
+ =?us-ascii?Q?9XmMLcEep=2FvHhOQMVDg+U+fBrQ6uF=2FqEtipbM+U?=
+ =?us-ascii?Q?xRry7PDzCJyjw2JF8YpCFm5Cr=2F1n8J7Vs=3D?=
+To: Mark Grand <mgrand@markgrand.com>
+X-Entity-ID: u001.DhzRSbajxjgJ+xEg9B7TwA==
+
+--0f4711280e1ba21544095fd8a69bbc3781af50015a640a279f2e405e794a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+
+Mark,
+
+We hope you've been well since we completed your last project! We enjoyed w=
+orking with you, so we're reaching out to see if you are interested in havi=
+ng your water heater flushed or if have any additional projects coming up/
+
+Let us know!
+
+Anytime Heating, Cooling & PlumbingClick here to unsubscribe: https://u6442=
+896.ct.sendgrid.net/ls/click?upn=3Du001.DxabLfcIPbq-2Bq-2BOrMMpkeqzmtYmeZVg=
+UmGZS4wqXv2XgkdGyTEPcVRrfs3BK1je5-2F90sT-2B2Zi-2Fr8b4WcjLbCzdTdovPtrnMFaA0s=
+wSIdS5ogbfKldXmnGtq3xP4hdTuUf8n9osZvFqwvxm8rGVRUDEbTA8hfVk9hS8-2BYkd9xvJyNx=
+AbtVoRR7p8hAoGIdzaznpNTiPcVJvMxrzv0KrC2vo6-2F-2B90oWdd3pdlW9mON8EvUR-2BiLAK=
+ytPv-2F-2B72C5lHoQrYttXYfxe2HemUln0pJped-2BgAM9JMnNhti-2BsfWJH-2FwGxZljOEUt=
+BPaMIarMiE4XCvEF3dmKIBF5FmWHdfpJJSBE-2FFblNbUD6JlbNjosjEPIINxN7p0x3AlxpTAIJ=
+7nEnLnviElqT8VKgiHWk-2FDJlNg-3D-3DxEUC_A9N11h3C-2B-2FQkNNLQekxWtvnHEALEPLy-=
+2Fs8ySbWcAdxkP9Wka-2B-2FwH4t99SgRDMTyfCZ3tK3YE5M-2FJqyo2wdC18VKhmRd-2BVHCUE=
+MPWzwZ4evG5xqCwIXse9EPCNWA38BbVMQrQMbVjta8YMxIxHuknob-2BZNRietsxNleRwsLJvNR=
+J1EuHYAAi3E5BUNT77Qg3PSJueuy8ieN4jLS9MCWn59w-3D-3D
+--0f4711280e1ba21544095fd8a69bbc3781af50015a640a279f2e405e794a
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Mime-Version: 1.0
+
+<html><head><title></title></head><body style=3D"height: auto; min-height: =
+auto;">Mark,<br/><br/>We hope you&#39;ve been well since we completed your =
+last project! We enjoyed working with you, so we&#39;re reaching out to see=
+ if you are interested in having your water heater flushed or if have any a=
+dditional projects coming up/<br/><br/>Let us know!<br/><br/>Anytime Heatin=
+g, Cooling &amp; Plumbing<img src=3D"https://u6442896.ct.sendgrid.net/wf/op=
+en?upn=3Du001.28-2BoOn43o6Yr-2BBcvW6A2g7JF2sGPdKUqjL5d0WgqNp7mCc-2FmxizGLQQ=
+AfC6wiAFZ9D0N2JewLzwhEaq-2B3AnBmE0rJc8L6x5oyK-2FVzsu-2F0-2FVLjHb5YIZGFI3tS8=
+MKJAbofYCokuf0haW6gcO-2Fzedl4VdSR-2FNhPQCzBxQn8pErJABpAEe0CbJQa-2FsOxSIFw0Q=
+68gWn6ea4HrutWhjg7HkmYw-3D-3D" alt=3D"" width=3D"1" height=3D"1" border=3D"=
+0" style=3D"height:1px !important;width:1px !important;border-width:0 !impo=
+rtant;margin-top:0 !important;margin-bottom:0 !important;margin-right:0 !im=
+portant;margin-left:0 !important;padding-top:0 !important;padding-bottom:0 =
+!important;padding-right:0 !important;padding-left:0 !important;"/></body><=
+/html><footer style=3D"text-align: left; font-size: 10px; margin-top: 50px;=
+">
+  <hr style=3D"border: none; border-top: 1px solid #888; width: 100%; max-w=
+idth: 300px; margin: 10px 0;">
+  <p><a href=3D"https://u6442896.ct.sendgrid.net/ls/click?upn=3Du001.DxabLf=
+cIPbq-2Bq-2BOrMMpkeqzmtYmeZVgUmGZS4wqXv2XgkdGyTEPcVRrfs3BK1je5-2F90sT-2B2Zi=
+-2Fr8b4WcjLbCzdTdovPtrnMFaA0swSIdS5ogbfKldXmnGtq3xP4hdTuUf8n9osZvFqwvxm8rGV=
+RUDEbTA8hfVk9hS8-2BYkd9xvJyNxAbtVoRR7p8hAoGIdzaznpNTiPcVJvMxrzv0KrC2vo6-2F-=
+2B90oWdd3pdlW9mON8EvUR-2BiLAKytPv-2F-2B72C5lHoQrYttXYfxe2HemUln0pJped-2BgAM=
+9JMnNhti-2BsfWJH-2FwGxZljOEUtBPaMIarMiE4XCvEF3dmKIBF5FmWHdfpJJSBE-2FFblNbUD=
+6JlbNjosjEPIINxN7p0x3AlxpTAIJ7nEnLnviElqT8VKgiHWk-2FDJlNg-3D-3DFwEn_A9N11h3=
+C-2B-2FQkNNLQekxWtvnHEALEPLy-2Fs8ySbWcAdxkP9Wka-2B-2FwH4t99SgRDMTyfaJB81T9S=
+CPzUQnnmzpqQ0dWqdPWKixD3WNDzRzjGroQbCkDb9-2FsOK7fqGbYNWVOCELWbZ5xBJSaODTdSl=
+HG4mR-2B-2BOOX5OUuSDVTxsQ77TtyFpAG8H2eEINtsQlc9QpLAkexHNd-2FoHSOk9dv3VJEtkg=
+-3D-3D"> Unsubscribe </a></p>
+</footer>
+
+--0f4711280e1ba21544095fd8a69bbc3781af50015a640a279f2e405e794a--
