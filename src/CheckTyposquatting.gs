@@ -12,6 +12,13 @@ function checkTyposquatting(from, fromDomain) {
   // subdomain prefixes like "user" or "mail" from being compared against
   // brand names — only the organizational identity matters.
   var registered = _registeredDomain(fromDomain);
+
+  // If the sender's registered domain is itself a known target, it cannot be
+  // typosquatting — two legitimate brands may have similar names (e.g. ups /
+  // usps) and a subdomain like "email.informeddelivery.usps.com" should not
+  // be flagged as a lookalike of "ups.com".
+  if (PHISHING_TARGET_DOMAINS.indexOf(registered) !== -1) return indicators;
+
   var senderBase = registered.replace(/\.[^.]+(?:\.[^.]+)?$/, '');
 
   for (var i = 0; i < PHISHING_TARGET_DOMAINS.length; i++) {

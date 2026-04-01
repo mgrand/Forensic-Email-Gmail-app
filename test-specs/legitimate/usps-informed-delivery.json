@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Your Daily Digest for Wed, 4_1 is ready to view.eml",
+  "_description": "USPS Informed Delivery from email.informeddelivery.usps.com must not trigger Lookalike Domain against ups.com",
+  "modules": {
+    "typosquatting": { "noIndicators": true }
+  }
+}
