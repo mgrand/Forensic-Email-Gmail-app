@@ -92,67 +92,85 @@ function checkEmailRouting(headers, from) {
       ccAddresses.filter(function(a) { return toAddresses.indexOf(a) === -1; })
     );
     if (!isSenderOwnMailbox && toAddresses.length && allAddressees.indexOf(deliveredTo) === -1) {
-      var primaryTo = toAddresses[0];
-      var toDomain = primaryTo.split('@')[1] || '';
-      var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
-      // deliveredToAll is ordered newest-first (topmost header = final delivery).
-      // Slice off the final recipient to get the intermediate forwarders, then
-      // reverse so they appear in chronological forwarding order.
-      var deliveredToAll = headers.deliveredToAll || [];
-      // Normalize each intermediate value to a plain email address, stripping
-      // any display-name prefix (e.g. '"mailing list" <addr>' → 'addr').
-      var intermediates  = deliveredToAll.slice(1).reverse().map(function (v) {
-        var m = v.match(/<([^>]+)>/);
-        return (m ? m[1] : v).trim().toLowerCase();
-      });
-      // When multiple recipients appear across To and Cc, describe the stated
-      // audience as "primaryTo and N other email addresses" so the user knows
-      // the full list can be viewed via the button below.
-      var othersCount = allAddressees.length - 1;
-      var toDesc = othersCount > 0
-        ? primaryTo + ' and ' + othersCount + ' other email address' + (othersCount === 1 ? '' : 'es')
-        : primaryTo;
-      var recipientDesc;
-      if (intermediates.length >= 2) {
-        recipientDesc = 'This email was addressed to ' + toDesc +
-                        ', forwarded through the following third parties:\n\u2022 ' +
-                        intermediates.join('\n\u2022 ') +
-                        '\nand ultimately delivered to ' + deliveredTo + '.';
-      } else if (intermediates.length === 1) {
-        recipientDesc = 'This email was addressed to ' + toDesc +
-                        ', forwarded through ' + intermediates[0] +
-                        ' and ultimately delivered to ' + deliveredTo + '.';
+      // Check whether the recipient appears in the Bcc header. When a Bcc
+      // header is present (common in sent-folder copies and some mail
+      // servers), a match means the sender intentionally hid the recipient
+      // — this is a benign explanation for the To/Delivered-To mismatch.
+      var bccHeader    = (headers.bcc || '').toLowerCase();
+      var bccAddresses = _extractAddresses(bccHeader);
+      if (bccAddresses.indexOf(deliveredTo) !== -1) {
+        indicators.push({
+          module: 'Email Routing',
+          severity: 'low',
+          category: 'BCC Recipient',
+          description: 'Your address (' + deliveredTo +
+            ') appears in this email\'s Bcc header rather than the To or Cc' +
+            ' fields. This is normal for messages where the sender' +
+            ' intentionally hid the recipient list.'
+        });
       } else {
-        recipientDesc = 'This email was addressed to ' + toDesc +
-                        ' but was delivered to ' + deliveredTo + '.';
+        var primaryTo = toAddresses[0];
+        var toDomain = primaryTo.split('@')[1] || '';
+        var recipientSeverity = toDomain.indexOf('group') !== -1 ? 'low' : 'medium';
+        // deliveredToAll is ordered newest-first (topmost header = final delivery).
+        // Slice off the final recipient to get the intermediate forwarders, then
+        // reverse so they appear in chronological forwarding order.
+        var deliveredToAll = headers.deliveredToAll || [];
+        // Normalize each intermediate value to a plain email address, stripping
+        // any display-name prefix (e.g. '"mailing list" <addr>' → 'addr').
+        var intermediates  = deliveredToAll.slice(1).reverse().map(function (v) {
+          var m = v.match(/<([^>]+)>/);
+          return (m ? m[1] : v).trim().toLowerCase();
+        });
+        // When multiple recipients appear across To and Cc, describe the stated
+        // audience as "primaryTo and N other email addresses" so the user knows
+        // the full list can be viewed via the button below.
+        var othersCount = allAddressees.length - 1;
+        var toDesc = othersCount > 0
+          ? primaryTo + ' and ' + othersCount + ' other email address' + (othersCount === 1 ? '' : 'es')
+          : primaryTo;
+        var recipientDesc;
+        if (intermediates.length >= 2) {
+          recipientDesc = 'This email was addressed to ' + toDesc +
+                          ', forwarded through the following third parties:\n\u2022 ' +
+                          intermediates.join('\n\u2022 ') +
+                          '\nand ultimately delivered to ' + deliveredTo + '.';
+        } else if (intermediates.length === 1) {
+          recipientDesc = 'This email was addressed to ' + toDesc +
+                          ', forwarded through ' + intermediates[0] +
+                          ' and ultimately delivered to ' + deliveredTo + '.';
+        } else {
+          recipientDesc = 'This email was addressed to ' + toDesc +
+                          ' but was delivered to ' + deliveredTo + '.';
+        }
+        if (recipientSeverity !== 'low') {
+          recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
+                           'by placing a decoy address in the "To" field.';
+        }
+        // Trust is keyed on the To address so the user can approve a specific
+        // forwarding source (e.g. "alias@work.com is expected to forward here").
+        // Only applicable when there is exactly one To address; when multiple To
+        // addresses are present there is no single unambiguous forwarding source.
+        var toAddress    = toAddresses.length === 1 ? toAddresses[0] : null;
+        var isTrustedRAM = toAddress
+          ? !!PropertiesService.getUserProperties()
+                .getProperty('trustedRecipientMismatch.' + toAddress)
+          : false;
+        indicators.push({
+          module: 'Email Routing',
+          severity:    isTrustedRAM ? 'allowlisted' : recipientSeverity,
+          category:    isTrustedRAM ? 'Recipient Address Mismatch (trusted)'
+                                    : 'Recipient Address Mismatch',
+          description: recipientDesc,
+          toAddresses:       toAddresses,
+          ccAddresses:       ccAddresses,
+          // toAddress and deliveredToAddress are set only for single-To messages and
+          // are used by the trust switch widget and the trust handler.
+          toAddress:          toAddress,
+          deliveredToAddress: toAddress ? deliveredTo : null,
+          originalSeverity:   recipientSeverity
+        });
       }
-      if (recipientSeverity !== 'low') {
-        recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
-                         'by placing a decoy address in the "To" field.';
-      }
-      // Trust is keyed on the To address so the user can approve a specific
-      // forwarding source (e.g. "alias@work.com is expected to forward here").
-      // Only applicable when there is exactly one To address; when multiple To
-      // addresses are present there is no single unambiguous forwarding source.
-      var toAddress    = toAddresses.length === 1 ? toAddresses[0] : null;
-      var isTrustedRAM = toAddress
-        ? !!PropertiesService.getUserProperties()
-              .getProperty('trustedRecipientMismatch.' + toAddress)
-        : false;
-      indicators.push({
-        module: 'Email Routing',
-        severity:    isTrustedRAM ? 'allowlisted' : recipientSeverity,
-        category:    isTrustedRAM ? 'Recipient Address Mismatch (trusted)'
-                                  : 'Recipient Address Mismatch',
-        description: recipientDesc,
-        toAddresses:       toAddresses,
-        ccAddresses:       ccAddresses,
-        // toAddress and deliveredToAddress are set only for single-To messages and
-        // are used by the trust switch widget and the trust handler.
-        toAddress:          toAddress,
-        deliveredToAddress: toAddress ? deliveredTo : null,
-        originalSeverity:   recipientSeverity
-      });
     }
   }
 

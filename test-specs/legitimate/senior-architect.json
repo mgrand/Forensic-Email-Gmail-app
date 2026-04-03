@@ -1,0 +1,12 @@
+{
+  "email": "legitimate/Senior Architect.eml",
+  "_description": "BCC recipient — delivered-to address appears in Bcc header, not To/Cc",
+  "modules": {
+    "routing": {
+      "indicators": [
+        { "severity": "low", "category": "BCC Recipient", "description": "Bcc header" }
+      ],
+      "absentCategories": ["Recipient Address Mismatch"]
+    }
+  }
+}

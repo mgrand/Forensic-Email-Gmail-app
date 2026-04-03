@@ -256,6 +256,7 @@ function _buildEmailData(msg, truncate) {
       deliveredToAll:      _getAllHeaders(headerSection, 'Delivered-To'),
       to:                  _getFirstHeader(headerSection, 'To'),
       cc:                  _getFirstHeader(headerSection, 'Cc'),
+      bcc:                 _getFirstHeader(headerSection, 'Bcc'),
       sender:              msg.getHeader('Sender') || '',
       returnPath:          msg.getHeader('Return-Path') || '',
       xYahooForwarded:     msg.getHeader('X-Yahoo-Forwarded') || '',

@@ -1,0 +1,489 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:a08a:b0:50b:438c:414c with SMTP id jv10csp388640qtb;
+        Wed, 1 Apr 2026 13:28:32 -0700 (PDT)
+X-Forwarded-Encrypted: i=3; AJvYcCVxNxvSlNYxLeqDkbQTsT5rnB/P5mz5t9NDduQ+ZFsjOv4DBqxJHcavRe7v2e5+uzy0hcGLT50=@markgrand.com
+X-Received: by 2002:a05:690c:9201:b0:7a2:a8dd:1660 with SMTP id 00721157ae682-7a2a8dd217bmr31233947b3.54.1775075311759;
+        Wed, 01 Apr 2026 13:28:31 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1775075311; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=SyyK4/U5UYkDViLD1VOJ6NlwH2/vQuZ36ivBU1G1oq3zjBCeYkYxdC/caIfVzBAS3f
+         MKnPvHpjrEf6thhJv85ZTcgdgj/rF0kdCSx6+yQEufZtLxubDj4xCB62VP+y92nOdZUi
+         R5MkG+kB29zWMnax5RYgimw8De/1cNOnZ2b+u/7K0qFrFnh9ays3ouWnSuAs3+rTpYet
+         eUBaJLdmlbbyIEV8uARZrGbwLFBbXnxd1io7bGnGDG7jE4/GocD5ltDetoLkXsGb+AbB
+         CsUiqNxh89Kd+NODHsZq68aC/OAWew2qxLLpcG7ixtru2YOwgm9kqxXmme6v4FfdJ8k6
+         /1TQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=93htdl8/6SGtvbFVRvrbKGAIO7YT0uvTLPNSqSpWNWw=;
+        fh=wCRMcQ587Sy8WEQnWsQ5VIeDMW8WSpKtiRy/5UQFf8E=;
+        b=Eq09qvcVIZfMPw40gRD6A4EW/8/JJWYToeQYlU+k/lEILbU5R6ovhaduyPTdAnjW7j
+         l2Eho6WOhpYX9com50Qup5fyz3L1XddFqTc3SNs1MjWs0LJbPGdnCaScJpyZJoBGRk9p
+         Iz+FJ7L541InVv8YU2e5AOvP/3CQN/+5KtCZumCSfkTt1SoLflfs2BwoyzNjS6EeKzw9
+         +qxmK9XcYuVnjrR4F7MVUVWdJpJ79LoD9cI/OOZNKZdlN0VepSBYhpBZHG2C71OycBpq
+         ejFDgbuj40O8JTmyXEES3Cpl5eOjjXS6VoN2mcCbAshg6q3/7xxGzVYIu3c2UQU9yfxS
+         zKiw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=Uy7oslZp;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of vishalholge.agilee@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=vishalholge.agilee@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=neutral header.i=@markgrand.com
+Return-Path: <vishalholge.agilee@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 00721157ae682-7a36ee2f25esor5161117b3.7.2026.04.01.13.28.31
+        for <mgrand@markgrand.com>
+        (Google Transport Security);
+        Wed, 01 Apr 2026 13:28:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of vishalholge.agilee@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=Uy7oslZp;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of vishalholge.agilee@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=vishalholge.agilee@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=neutral header.i=@markgrand.com
+ARC-Seal: i=1; a=rsa-sha256; t=1775075311; cv=none;
+        d=google.com; s=arc-20240605;
+        b=CQyriDL/+gnxntU8hO821j9avCDzAaA+aE1bSv+uf0OAc+MJ4Lv1FrbMaBwrqhD6Mw
+         kErFYgx+ncWTeqraqKwYmZanU4+YKukurkqVyvmPTmcvOIvPVpRpsHZQ1OOpSuo6W9Dx
+         i7aqDpDHWdFcnYSjVffGAQH6XDA/hZa1+9xFaQ37hac0SdGLuIaksSRgveQZk7pF9znf
+         toF7ss3reR3SuzAoq5zjhEwdgNp0CkdZ/gYxDgsRC0MGj1hAA40vRABW5ISWaJtYf9Ul
+         4yjd9TFsUjQ2mEe8fyslifJZvo/fLsCc9/mZvvI0eIaVRzGr9P2oAkb0Ma8J1rDZu2hZ
+         XR4g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=93htdl8/6SGtvbFVRvrbKGAIO7YT0uvTLPNSqSpWNWw=;
+        fh=wCRMcQ587Sy8WEQnWsQ5VIeDMW8WSpKtiRy/5UQFf8E=;
+        b=bKyQ1uhuWblqyCITLgYISrTQO6sgWB9oXZhknbXk6eISW72XzpygHW17JL6mR/0A0l
+         sykBS5VDprL5zq0nMvILpocOc0OeKjidbqOCY+SHxOKr6Y0OomHTHLOhdiBxqphxl9CL
+         x8tYtzlJkl0JfGSdFmHKOQW+yEJ7TbRUDK+NsMTEpijPgkwbskAeahZEjsad1pprWV0M
+         lTQUW4gOVxMGgiLw/hvzEqPfenaaj32Zh/xDXR9yEsCvjlIbeOrop+E+KHJSXiuNyT5r
+         GuamqT2OPmAfyKmV6LWaGfiLyNejtVJC68DU5nj9yHMLIY1XArLFmePL8b622g++Ppdz
+         KarQ==;
+        darn=markgrand.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1775075311; x=1775680111; darn=markgrand.com;
+        h=to:subject:message-id:date:from:mime-version:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=93htdl8/6SGtvbFVRvrbKGAIO7YT0uvTLPNSqSpWNWw=;
+        b=Uy7oslZp+x9oDWVGvaBQMUqHRazWI1j2zLa6D8nI7gxO74HHK94iVX4G+76F0JByjL
+         1kW8zIUpnZPJmr+D6mRa3L1o6FiJn3r74+25Rxg4cZonb1p7tuSjtaUFCWCeebcPJURA
+         YlBbrAGiXbIY5e+e9kM5wkL3O/xr8lnn4FBVnUP4Sq09hDtwrFlc5bu86QtQN2f5IF0+
+         IXTgiWGHcAJdK7OJrBppMFEwXS/UabQ8Q0MTXWW/kIVAXydnCIDI+Ljk76p7q0I1VyCw
+         tNPUknJsV/STDv96waMKDb5MLd7sjyIVpmTi9Lebbwz8506FAy5zPyQ0MMp66TkyhybP
+         +G2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1775075311; x=1775680111;
+        h=to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=93htdl8/6SGtvbFVRvrbKGAIO7YT0uvTLPNSqSpWNWw=;
+        b=AQTyOwzGhtxuhskPO5ruV0BmAYPEjJsBZC4u2fa6+K1ZA42Hvr0V3HWdcvXYXHQDUs
+         u/hR3e6CPIE4hUPNpndRDAl1jRa3gfR4VZA7Cmihr2z715xhT4QeT7jp7GPL/uWiaQ4v
+         HQs/gJk8c1I+h1ImiWGD+X+2GJ4rP8tDzhOUBRQHQ2mQWNr11lE62Hup554tC+JFRIU7
+         3jxoud6cQAPxIU0dUsTCyv+w2BrMX26yJz2gBA6c/wysQc3VuzG9TTkthc6gPKRyx2pe
+         9APZvL7YlGjwDzaQCW9k3tTrwJdmlERVbgUKlqbcnYiBF8d8e3ysCY3PzgMWH+a4UiID
+         OD7w==
+X-Forwarded-Encrypted: i=1; AJvYcCV+9oI13phhZzOuhLyUNHukg9r31Mpjdh3kXk1eoGf0s9KNodb9wUPqGb5mBXLveNndV5E9u84=@markgrand.com
+X-Gm-Message-State: AOJu0YyEixOASxz7jikGGk0EY4XGu/dGA/HXBePpp5UMahrGJgqVkI5R
+	03EH1bPSgLCn1RfglW9o+YiNXshD//dZTwv8GkjjoMpbaLgkgL0QFvlHCVp/MSG+GBC+upSNNvy
+	O1qOFuy+8gN8XEa+fRQxpoEBKZl410Dk=
+X-Gm-Gg: ATEYQzxiDfERRjeYOw3b+ZOdgswC/8Ak9MA/HY46FhW9L3awNSc2wb1bZrf1kEAZ3fH
+	4jzSEcZMXmjck3MzfM/O3n5Ra2nDj2/ud0ToJc/++zyyorBQUftrObAKonqxmOgF9oMa+aE5Zmq
+	T8Ctv29EqXtgNqSPqQlX5Y7J/XfGHsv/ijdb8Kto9gRFl283FnciQ91PBod4FkinioRiL/cHPS6
+	U1tDaamY1IdvQuzrdEnf5/+UyPK7PYWs8FscWy8cgoVv/I+cw0PGbC7GeIIF8huhqAuPKlgEn2V
+	v7bsaYRhqzKDSg==
+X-Received: by 2002:a05:690c:385:b0:79a:dedc:59ea with SMTP id
+ 00721157ae682-7a212630ee5mr55905597b3.42.1775075311076; Wed, 01 Apr 2026
+ 13:28:31 -0700 (PDT)
+MIME-Version: 1.0
+From: vishal holge <vishalholge.agilee@gmail.com>
+Date: Wed, 1 Apr 2026 15:28:16 -0500
+X-Gm-Features: AQROBzDLe4MyVtFR7eFLkUzCgchHuSpl56BOSQP5_ii0JL-NeIhwJW2I8KDRotc
+Message-ID: <CAA5=wKqT0HjJj6a-WPYzGHLXe6wMex1pvg=+wBPOmBsQ5drdjg@mail.gmail.com>
+Subject: Senior Architect
+To: vishal_holge@aesincus.com
+Content-Type: multipart/alternative; boundary="0000000000005dc95d064e6bed12"
+Bcc: mgrand@markgrand.com
+
+--0000000000005dc95d064e6bed12
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+
+
+This is Vishal Holge from Agile Enterprise Solutions Inc
+
+
+Job Title: Senior Architect
+
+Location: AT&T, Plano, TX, USA
+
+Contract
+
+
+Job Summary:
+
+We are seeking a highly skilled and experienced Senior Architect with a
+strong background in Java programming to join our dynamic team at AT&T in
+Plano, TX. The ideal candidate will have a proven track record of designing
+and implementing robust architectural solutions that meet business needs
+while ensuring scalability, performance, and security. This role requires a
+deep understanding of software architecture principles, design patterns,
+and best practices, along with the ability to lead technical discussions
+and mentor junior team members.
+
+Responsibilities:
+
+   - Design and develop high level architecture for software applications,
+   ensuring alignment with business goals and technical requirements.
+   - Collaborate with cross functional teams to gather requirements and
+   translate them into architectural solutions.
+   - Lead the evaluation and selection of technology stacks, frameworks,
+   and tools to be used in projects.
+   - Provide technical leadership and guidance to development teams
+   throughout the software development lifecycle.
+   - Conduct code reviews and ensure adherence to coding standards and best
+   practices.
+   - Identify and mitigate architectural risks and issues, proposing
+   solutions to enhance system performance and reliability.
+   - Stay current with industry trends and emerging technologies,
+   recommending improvements to existing systems and processes.
+   - Mentor and train junior architects and developers, fostering a culture
+   of continuous learning and improvement.
+
+Mandatory Skills:
+
+   - Strong proficiency in Java programming, with extensive experience in
+   building enterprise level applications.
+   - In depth knowledge of software architecture principles, design
+   patterns, and best practices.
+   - Experience with microservices architecture and cloud based solutions
+   (AWS, Azure, or Google Cloud).
+   - Proven ability to lead technical discussions and make architectural
+   decisions.
+   - Strong analytical and problem solving skills, with a focus on
+   delivering high quality solutions.
+
+Preferred Skills:
+
+   - Experience with containerization technologies (Docker, Kubernetes).
+   - Familiarity with front end technologies (Angular, React, or Vue.js).
+   - Knowledge of database technologies (SQL, NoSQL) and data modeling.
+   - Experience with Agile methodologies and DevOps practices.
+   - Excellent communication and interpersonal skills, with the ability to
+   work collaboratively in a team environment.
+
+Qualifications:
+
+   - Bachelor's degree in Computer Science, Information Technology, or a
+   related field.
+   - 10 15 years of experience in software development and architecture.
+   - Proven experience in leading architectural design and implementation
+   for large scale applications.
+   - Relevant certifications in architecture or cloud technologies are a
+   plus.
+
+If you are a passionate architect with a strong Java background and a
+desire to drive innovation in a fast paced environment, we encourage you to
+apply and join our team at AT&T.
+
+
+
+Thanks & Regards
+
+Vishal Holge
+
+Ph: 972-440-0083
+
+Email : vishal_holge@aesincus.com  | www.aesincus.com
+
+Agile Enterprise Solutions, Inc || Ensuring client=E2=80=99s Success
+
+
+
+2591 Dallas Parkway Suite 300 Frisco, TX 75034
+
+
+
+Note: If you wish to opt out from our mails, please click here to
+Unsubscribe.
+
+--0000000000005dc95d064e6bed12
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div class=3D"gmail_default" style=3D""><p class=3D"MsoNor=
+mal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"arial, sans-serif">Hi,=
+</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">=C2=A0</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">This is Vishal Holge from Agile Enterprise Solutions Inc</fo=
+nt></p><p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=
+=3D"arial, sans-serif"><br></font></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Job Title: Senior Architect</=
+font></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Location: AT&amp;T, Plano, TX=
+, USA</font></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Contract</font></span></p><p =
+class=3D"MsoNormal" style=3D"background-image:initial;background-position:i=
+nitial;background-size:initial;background-repeat:initial;background-origin:=
+initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"col=
+or:black"><font face=3D"arial, sans-serif"><br></font></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Job Summary:</font></span></p=
+>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">We are seeking a highly skill=
+ed and
+experienced Senior Architect with a strong background in Java programming t=
+o
+join our dynamic team at AT&amp;T in Plano, TX. The ideal candidate will ha=
+ve a
+proven track record of designing and implementing robust architectural
+solutions that meet business needs while ensuring scalability, performance,=
+ and
+security. This role requires a deep understanding of software architecture
+principles, design patterns, and best practices, along with the ability to =
+lead
+technical discussions and mentor junior team members.</font></span></p>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Responsibilities:</font></spa=
+n></p>
+
+<ul type=3D"disc" style=3D"margin-bottom:0in">
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Design and develop high
+     level architecture for software applications, ensuring alignment with
+     business goals and technical requirements.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Collaborate with cross
+     functional teams to gather requirements and translate them into archit=
+ectural
+     solutions.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Lead the evaluation and
+     selection of technology stacks, frameworks, and tools to be used in
+     projects.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Provide technical
+     leadership and guidance to development teams throughout the software
+     development lifecycle.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Conduct code reviews and
+     ensure adherence to coding standards and best practices.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Identify and mitigate
+     architectural risks and issues, proposing solutions to enhance system
+     performance and reliability.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Stay current with
+     industry trends and emerging technologies, recommending improvements t=
+o
+     existing systems and processes.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Mentor and train junior
+     architects and developers, fostering a culture of continuous learning =
+and
+     improvement.</font></li>
+</ul>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Mandatory Skills:</font></spa=
+n></p>
+
+<ul type=3D"disc" style=3D"margin-bottom:0in">
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Strong proficiency in
+     Java programming, with extensive experience in building enterprise lev=
+el
+     applications.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">In depth knowledge of
+     software architecture principles, design patterns, and best practices.=
+</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Experience with
+     microservices architecture and cloud based solutions (AWS, Azure, or
+     Google Cloud).</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Proven ability to lead
+     technical discussions and make architectural decisions.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Strong analytical and
+     problem solving skills, with a focus on delivering high quality soluti=
+ons.</font></li>
+</ul>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Preferred Skills:</font></spa=
+n></p>
+
+<ul type=3D"disc" style=3D"margin-bottom:0in">
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Experience with containerization
+     technologies (Docker, Kubernetes).</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Familiarity with front
+     end technologies (Angular, React, or Vue.js).</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Knowledge of database
+     technologies (SQL, NoSQL) and data modeling.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Experience with Agile
+     methodologies and DevOps practices.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Excellent communication
+     and interpersonal skills, with the ability to work collaboratively in =
+a
+     team environment.</font></li>
+</ul>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">Qualifications:</font></span>=
+</p>
+
+<ul type=3D"disc" style=3D"margin-bottom:0in">
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Bachelor&#39;s degree in
+     Computer Science, Information Technology, or a related field.</font></=
+li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">10 15 years of
+     experience in software development and architecture.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Proven experience in
+     leading architectural design and implementation for large scale
+     applications.</font></li>
+ <li class=3D"MsoNormal" style=3D"color:black;background-image:initial;back=
+ground-position:initial;background-size:initial;background-repeat:initial;b=
+ackground-origin:initial;background-clip:initial;margin:0in 0in 0.0001pt"><=
+font face=3D"arial, sans-serif">Relevant certifications
+     in architecture or cloud technologies are a plus.</font></li>
+</ul>
+
+<p class=3D"MsoNormal" style=3D"background-image:initial;background-positio=
+n:initial;background-size:initial;background-repeat:initial;background-orig=
+in:initial;background-clip:initial;margin:0in 0in 0.0001pt"><span style=3D"=
+color:black"><font face=3D"arial, sans-serif">If you are a passionate archi=
+tect
+with a strong Java background and a desire to drive innovation in a fast pa=
+ced
+environment, we encourage you to apply and join our team at AT&amp;T.</font=
+></span></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">=C2=A0</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><a name=3D"_MailAu=
+toSig"><font face=3D"arial, sans-serif">Thanks
+&amp; Regards</font></a></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">Vishal Holge</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">Ph: 972-440-0083 </font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">Email : <a href=3D"mailto:vishal_holge@aesincus.com">vishal_=
+holge@aesincus.com</a>=C2=A0 | <a href=3D"http://www.aesincus.com">www.aesi=
+ncus.com</a>=C2=A0 </font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">Agile Enterprise Solutions, Inc || Ensuring client=E2=80=99s=
+ Success </font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">=C2=A0</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">2591 Dallas Parkway Suite 300 Frisco, TX 75034</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">=C2=A0</font></p>
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">Note: If you wish to opt out from our mails, please click
+here to Unsubscribe.</font></p>
+
+
+
+<p class=3D"MsoNormal" style=3D"margin:0in 0in 0.0001pt"><font face=3D"aria=
+l, sans-serif">=C2=A0</font></p></div></div>
+
+--0000000000005dc95d064e6bed12--
