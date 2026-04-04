@@ -267,8 +267,9 @@ describe('onGmailMessage()', function () {
     expect(messageIdUsed).toBe('msg-123');
     // result should be a built card (mock object with _type)
     expect(result._type).toBe('CardBuilder');
-    // Should have sections (Risk Assessment, Threat Indicators, Legal Notice)
-    expect(result._sections.length).toBe(3);
+    // Should have sections (Risk Assessment, Threat Indicators — legal notice
+    // is inside the collapsible indicators section, not a separate section)
+    expect(result._sections.length).toBe(2);
   });
 });
 

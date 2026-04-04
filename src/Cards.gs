@@ -63,11 +63,17 @@ function buildResultCard(result) {
   riskSection.addWidget(CardService.newDivider());
 
   // ── Threat Indicators ─────────────────────────────────────────────────────
-  // Collapsible so the card stays compact; first 3 indicators always visible.
+  // Collapsible so that the Legal Notice (appended at the end) is hidden
+  // behind "Show more" by default.  All indicator widgets are uncollapsible
+  // so they remain visible; only the legal notice is behind "Show more".
   var indicatorsSection = CardService.newCardSection()
-    .setCollapsible(true)
-    .setNumUncollapsibleWidgets(4);
-  indicatorsSection.addWidget(
+    .setCollapsible(true);
+  var _indicatorWidgetCount = 0;
+  function _addIndicatorWidget(widget) {
+    indicatorsSection.addWidget(widget);
+    _indicatorWidgetCount++;
+  }
+  _addIndicatorWidget(
     CardService.newTextParagraph().setText('<b>Threat Indicators</b>')
   );
 
@@ -79,7 +85,7 @@ function buildResultCard(result) {
     return aOrder - bOrder;
   });
   if (indicators.length === 0) {
-    indicatorsSection.addWidget(
+    _addIndicatorWidget(
       CardService.newTextParagraph()
         .setText('No threat indicators detected. This email passed all active checks.')
     );
@@ -88,14 +94,14 @@ function buildResultCard(result) {
       // Separator between indicators; the closing divider at the section
       // bottom handles the line after the last one.
       if (idx > 0) {
-        indicatorsSection.addWidget(CardService.newDivider());
+        _addIndicatorWidget(CardService.newDivider());
       }
 
       // Label: [Module] Category
       var moduleTag = ind.module ? '[' + ind.module + '] ' : '';
       var label = moduleTag + _formatCategory(ind.category);
 
-      indicatorsSection.addWidget(
+      _addIndicatorWidget(
         CardService.newDecoratedText()
           .setTopLabel(label)
           .setText(_formatSeverityBadge(ind.severity) + '  ' + (ind.description || ''))
@@ -108,7 +114,7 @@ function buildResultCard(result) {
       if (ind.module === 'HTML Manipulation' &&
           (ind.category === 'Hidden Text' || ind.category === 'Possible Hidden Text')) {
         var snippetType = (ind.category === 'Hidden Text') ? 'suspicious' : 'ambiguous';
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newButtonSet()
             .addButton(
               CardService.newTextButton()
@@ -128,7 +134,7 @@ function buildResultCard(result) {
         var mailtoUrl = 'mailto:' + CONFIG.SUPPORT_EMAIL
           + '?subject=' + encodeURIComponent('Forensic Email \u2013 Module Error: ' + ind.module)
           + '&body='    + encodeURIComponent(ind.errorDetail);
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newButtonSet().addButton(
             CardService.newTextButton()
               .setText('Report this error')
@@ -166,14 +172,14 @@ function buildResultCard(result) {
                 .setFunctionName('onTrustSwitchChanged')
                 .setParameters({ domain: ind.trustDomain })
             );
-          indicatorsSection.addWidget(
+          _addIndicatorWidget(
             CardService.newDecoratedText()
               .setText('Trust links actually going to ' + ind.trustDomain)
               .setSwitchControl(trustSwitch)
               .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
               .setWrapText(true)
           );
-          indicatorsSection.addWidget(viewLinksButtonSet);
+          _addIndicatorWidget(viewLinksButtonSet);
         } else if ((ind.category === 'Embedded Public Suffix' ||
                     ind.category === 'Embedded Public Suffix (trusted)') && ind.trustDomain) {
           var embIsTrusted = ind.category === 'Embedded Public Suffix (trusted)';
@@ -186,16 +192,16 @@ function buildResultCard(result) {
                 .setFunctionName('onEmbeddedSuffixTrustSwitchChanged')
                 .setParameters({ domain: ind.trustDomain })
             );
-          indicatorsSection.addWidget(
+          _addIndicatorWidget(
             CardService.newDecoratedText()
               .setText('Trust links to ' + ind.trustDomain)
               .setSwitchControl(embTrustSwitch)
               .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
               .setWrapText(true)
           );
-          indicatorsSection.addWidget(viewLinksButtonSet);
+          _addIndicatorWidget(viewLinksButtonSet);
         } else {
-          indicatorsSection.addWidget(viewLinksButtonSet);
+          _addIndicatorWidget(viewLinksButtonSet);
         }
       }
 
@@ -215,7 +221,7 @@ function buildResultCard(result) {
               .setFunctionName('onReplyToTrustSwitchChanged')
               .setParameters({ domainPair: ind.domainPair })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust email from ' + domainParts[0] +
                      ' with a reply-to of ' + domainParts[1] + '.')
@@ -239,7 +245,7 @@ function buildResultCard(result) {
               .setFunctionName('onSenderTrustSwitchChanged')
               .setParameters({ domainPair: ind.domainPair })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust email from ' + sParts[0] + ' submitted via ' + sParts[1] + '.')
             .setSwitchControl(sSwitch)
@@ -262,7 +268,7 @@ function buildResultCard(result) {
               .setFunctionName('onReturnPathTrustSwitchChanged')
               .setParameters({ domainPair: ind.domainPair })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust email from ' + rpParts[0] + ' with bounces going to ' + rpParts[1] + '.')
             .setSwitchControl(rpSwitch)
@@ -284,7 +290,7 @@ function buildResultCard(result) {
               .setFunctionName('onMassRecipientTrustSwitchChanged')
               .setParameters({ fromAddress: ind.fromAddress })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust mass-recipient emails from ' + ind.fromAddress + '.')
             .setSwitchControl(mmdrSwitch)
@@ -306,7 +312,7 @@ function buildResultCard(result) {
               .setFunctionName('onImageHeavyTrustSwitchChanged')
               .setParameters({ fromAddress: ind.fromAddress })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust image-heavy emails from ' + ind.fromAddress + '.')
             .setSwitchControl(ihSwitch)
@@ -328,7 +334,7 @@ function buildResultCard(result) {
               .setFunctionName('onThreatsTrustSwitchChanged')
               .setParameters({ senderDomain: ind.senderDomain })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText('Trust threat-language emails from ' + ind.senderDomain + '.')
             .setSwitchControl(tiSwitch)
@@ -350,7 +356,7 @@ function buildResultCard(result) {
               .setFunctionName('onRecipientMismatchTrustSwitchChanged')
               .setParameters({ toAddress: ind.toAddress })
           );
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newDecoratedText()
             .setText(ind.toAddress + ' is expected to forward emails to ' +
                      ind.deliveredToAddress + '.')
@@ -363,7 +369,7 @@ function buildResultCard(result) {
           (ind.category === 'Recipient Address Mismatch' ||
            ind.category === 'Recipient Address Mismatch (trusted)') &&
           (ind.toAddresses || []).length + (ind.ccAddresses || []).length > 1) {
-        indicatorsSection.addWidget(
+        _addIndicatorWidget(
           CardService.newButtonSet()
             .addButton(
               CardService.newTextButton()
@@ -382,10 +388,16 @@ function buildResultCard(result) {
     });
   }
 
-  // Single line at the bottom of the last section (no framework separator follows it).
-  indicatorsSection.addWidget(CardService.newDivider());
+  // Single line at the bottom of the indicators list.
+  _addIndicatorWidget(CardService.newDivider());
+
+  // All indicator widgets above are always visible; only the legal notice
+  // below is hidden behind "Show more".
+  indicatorsSection.setNumUncollapsibleWidgets(_indicatorWidgetCount);
 
   // ── Legal Notice ──────────────────────────────────────────────────────────
+  // Appended inside the collapsible indicators section so it is hidden behind
+  // "Show more" by default and only revealed when the user expands the list.
   // Four-paragraph legal notice covering: no professional advice, accuracy
   // limitations, data privacy, and limitation of liability.  When threat
   // indicators are present the accuracy paragraph additionally notes that
@@ -427,13 +439,12 @@ function buildResultCard(result) {
       'of this application. The user assumes sole responsibility for evaluating the safety of ' +
       'any email and for any actions taken in reliance upon the information provided herein.';
 
-  var disclaimerSection = CardService.newCardSection()
-    .addWidget(
-      CardService.newTextParagraph().setText('<b>LEGAL NOTICE</b>')
-    )
-    .addWidget(
-      CardService.newTextParagraph().setText(disclaimerText)
-    );
+  indicatorsSection.addWidget(
+    CardService.newTextParagraph().setText('<b>LEGAL NOTICE</b>')
+  );
+  indicatorsSection.addWidget(
+    CardService.newTextParagraph().setText(disclaimerText)
+  );
 
   return CardService.newCardBuilder()
     .setHeader(
@@ -445,8 +456,7 @@ function buildResultCard(result) {
         .setImageAltText('Forensic Email')
     )
     .addSection(riskSection)
-    .addSection(indicatorsSection)
-    .addSection(disclaimerSection);
+    .addSection(indicatorsSection);
 }
 
 // ---------------------------------------------------------------------------

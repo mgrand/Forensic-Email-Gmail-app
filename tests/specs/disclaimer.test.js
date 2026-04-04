@@ -15,34 +15,33 @@ const { createCardsContext } = require('../setup/cards-context');
 // ---------------------------------------------------------------------------
 
 /**
- * Finds the Legal Notice section mock inside a card builder mock.
- * Returns the section object or undefined if not found.
+ * Finds the Legal Notice widgets inside the indicators section of a card
+ * builder mock.  The disclaimer is appended to the collapsible indicators
+ * section (hidden behind "Show more" by default) rather than living in its
+ * own section.  Returns an object with `titleWidget` and `textWidget`, or
+ * undefined if not found.
  */
-function findDisclaimerSection(card) {
-  return (card._sections || []).find(function (s) {
-    // Legacy: native section header
-    if (s._header === 'LEGAL NOTICE') return true;
-    // Current: title is a bold TextParagraph prepended as the first widget
-    var firstWidget = (s._widgets || [])[0];
-    return firstWidget &&
-           firstWidget._type === 'TextParagraph' &&
-           firstWidget._text &&
-           firstWidget._text.indexOf('LEGAL NOTICE') !== -1;
-  });
+function findDisclaimerWidgets(card) {
+  for (var si = 0; si < (card._sections || []).length; si++) {
+    var widgets = card._sections[si]._widgets || [];
+    for (var wi = 0; wi < widgets.length; wi++) {
+      var w = widgets[wi];
+      if (w._type === 'TextParagraph' && w._text &&
+          w._text.indexOf('LEGAL NOTICE') !== -1) {
+        return { titleWidget: w, textWidget: widgets[wi + 1] };
+      }
+    }
+  }
+  return undefined;
 }
 
 /**
- * Returns the _text value of the first non-title TextParagraph widget in a
- * section, or undefined if none exists.  Skips the section-title paragraph
- * (which is wrapped in <b>...</b> and contains no legal content).
+ * Returns the disclaimer body text from the widgets object returned by
+ * findDisclaimerWidgets, or undefined if not found.
  */
-function getTextParagraph(section) {
-  var widget = (section._widgets || []).find(function (w) {
-    if (w._type !== 'TextParagraph') return false;
-    // Skip widgets that are purely a bold section title (<b>TITLE</b> with no other content).
-    return !/^<b>[^<]*<\/b>$/.test(w._text || '');
-  });
-  return widget ? widget._text : undefined;
+function getDisclaimerText(disclaimerWidgets) {
+  if (!disclaimerWidgets || !disclaimerWidgets.textWidget) return undefined;
+  return disclaimerWidgets.textWidget._text;
 }
 
 // ---------------------------------------------------------------------------
@@ -58,10 +57,10 @@ describe('Legal Notice section in buildResultCard()', function () {
       indicators: []
     });
 
-    var section = findDisclaimerSection(card);
-    expect(section).toBeDefined();
+    var dw = findDisclaimerWidgets(card);
+    expect(dw).toBeDefined();
 
-    var text = getTextParagraph(section);
+    var text = getDisclaimerText(dw);
     expect(text).toBeDefined();
 
     // Must contain section titles
@@ -97,10 +96,10 @@ describe('Legal Notice section in buildResultCard()', function () {
       ]
     });
 
-    var section = findDisclaimerSection(card);
-    expect(section).toBeDefined();
+    var dw = findDisclaimerWidgets(card);
+    expect(dw).toBeDefined();
 
-    var text = getTextParagraph(section);
+    var text = getDisclaimerText(dw);
     expect(text).toBeDefined();
 
     // Must contain section titles
