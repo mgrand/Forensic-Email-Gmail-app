@@ -359,7 +359,12 @@ function _extractLinks(html) {
   while ((m = re.exec(html)) !== null && links.length < CONFIG.MAX_LINKS) {
     var href = m[1] || m[2];
     if (href.indexOf('mailto:') === 0 || href.indexOf('javascript:') === 0) continue;
-    var text = m[3].replace(/<[^>]+>/g, '').trim().substring(0, CONFIG.ANCHOR_TEXT_MAX_LENGTH);
+    var text = m[3]
+      .replace(/<\/?(div|p|li|br|tr|td|th|h[1-6]|ol|ul|table|blockquote|hr|dt|dd|dl|pre|section|article|header|footer|nav|aside|figcaption|figure|main|details|summary)\b[^>]*\/?>/gi, ' ')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .substring(0, CONFIG.ANCHOR_TEXT_MAX_LENGTH);
     links.push({ href: href, text: text });
   }
   return links;

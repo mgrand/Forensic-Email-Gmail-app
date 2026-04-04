@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Was war das Unverschämteste, das ein Besucher mal bei Dir zu Hause gemacht hat_.eml",
+  "_description": "German-language Quora digest — block-level tags in anchor text must not create false domain matches (e.g. Parkflächen.Es → chen.es)",
+  "modules": {
+    "links": {
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}

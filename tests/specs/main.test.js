@@ -225,6 +225,45 @@ describe('_extractLinks()', function () {
     expect(ctx._extractLinks(undefined)).toEqual([]);
     expect(ctx._extractLinks('')).toEqual([]);
   });
+
+  test('block-level tags insert a space so adjacent text segments are not concatenated', function () {
+    var ctx = createMainContext();
+    // Without the fix, "Parkflächen." + "Es" would concatenate to "Parkflächen.Es",
+    // causing TEXT_DOMAIN_RE to match "chen.es" as a Spanish domain.
+    var html = '<a href="https://example.com">' +
+      '<ul><li><span>Parkfl\u00e4chen.</span></li>' +
+      '<li><span>Es sind viele.</span></li></ul>' +
+      '</a>';
+    var links = ctx._extractLinks(html);
+    expect(links[0].text).toMatch(/Parkfl\u00e4chen\.\s+Es/);
+    expect(links[0].text).not.toMatch(/Parkfl\u00e4chen\.Es/);
+  });
+
+  test('p and div boundaries insert a space', function () {
+    var ctx = createMainContext();
+    var html = '<a href="https://example.com">' +
+      '<div>First line.</div><div>Second line.</div>' +
+      '<p>Third.</p><p>Fourth.</p>' +
+      '</a>';
+    var links = ctx._extractLinks(html);
+    expect(links[0].text).not.toMatch(/line\.Second/);
+    expect(links[0].text).not.toMatch(/Second line\.Third/);
+  });
+
+  test('br inserts a space', function () {
+    var ctx = createMainContext();
+    var html = '<a href="https://example.com">First.<br>Second.</a>';
+    var links = ctx._extractLinks(html);
+    expect(links[0].text).toMatch(/First\.\s+Second/);
+    expect(links[0].text).not.toMatch(/First\.Second/);
+  });
+
+  test('inline tags (span, b, em) do not insert extra spaces', function () {
+    var ctx = createMainContext();
+    var html = '<a href="https://example.com"><span><b>Bold</b> and <em>italic</em></span></a>';
+    var links = ctx._extractLinks(html);
+    expect(links[0].text).toBe('Bold and italic');
+  });
 });
 
 // ---------------------------------------------------------------------------
