@@ -122,6 +122,65 @@ var CONFIG = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Severity ordering
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Canonical severity sort order used by the summary builder and the card
+// renderer to present indicators from most to least severe.
+var SEVERITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Risk-aggregation category groups
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Weak authentication categories that are grouped as a single medium signal
+// toward the HIGH threshold in _aggregateRisk().
+var WEAK_AUTH_CATEGORIES = ['SPF Warning', 'DKIM Missing', 'DMARC Not Configured'];
+
+// Hidden-text categories that are grouped as a single low signal toward the
+// low >= 3 threshold in _aggregateRisk().
+var HIDDEN_TEXT_CATEGORIES = ['Hidden Text', 'Possible Hidden Text'];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Trust property key prefixes
+// ─────────────────────────────────────────────────────────────────────────────
+
+// All UserProperties key prefixes used for trust-switch state. Centralised
+// here so that Check modules, Cards.gs, and TrustActions.gs reference the
+// same strings.
+var TRUST_KEYS = {
+  MISMATCH:           'trustedMismatch.',
+  EMBEDDED_SUFFIX:    'trustedEmbeddedSuffix.',
+  REPLY_TO:           'trustedReplyTo.',
+  SENDER:             'trustedSender.',
+  RETURN_PATH:        'trustedReturnPath.',
+  MASS_RECIPIENT:     'trustedMassRecipientFrom.',
+  THREATS:            'trustedThreatsFrom.',
+  IMAGE_HEAVY:        'trustedImageHeavyFrom.',
+  RECIPIENT_MISMATCH: 'trustedRecipientMismatch.'
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Detection module registry
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Single source of truth for all detection modules.  Used by:
+//   - analyzeEmailLocally() — module label for _runModule
+//   - getModuleSettings() / saveModuleSettings() — property key
+//   - buildSettingsCard() — label and hint text
+//   - _buildSummary() — human-readable module names
+var DETECTION_MODULES = [
+  { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks',                            summaryLabel: 'authentication' },
+  { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address', summaryLabel: 'email routing' },
+  { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks',     summaryLabel: 'typosquatting' },
+  { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch',                summaryLabel: 'link analysis' },
+  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams',                     summaryLabel: 'urgency language' },
+  { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers',                 summaryLabel: 'credential harvesting' },
+  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks',               summaryLabel: 'attachments' },
+  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails',            summaryLabel: 'HTML manipulation' }
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Build metadata
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -130,7 +189,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 457;
+var BUILD_NUMBER = 458;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

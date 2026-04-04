@@ -302,12 +302,13 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
   if (imgCount >= CONFIG.IMAGE_ONLY_MIN_IMAGES && wordCount < CONFIG.IMAGE_ONLY_MAX_WORDS) {
     var fromAddress = _extractAddresses(fromHeader)[0] || null;
     var imgHeavyTrusted = fromAddress
-      ? !!PropertiesService.getUserProperties().getProperty('trustedImageHeavyFrom.' + fromAddress)
+      ? !!PropertiesService.getUserProperties().getProperty(TRUST_KEYS.IMAGE_HEAVY + fromAddress)
       : false;
+    var imgInd = _trustAwareIndicator('medium', 'Image-Heavy Email', imgHeavyTrusted);
     indicators.push({
       module:      'HTML Manipulation',
-      severity:    imgHeavyTrusted ? 'allowlisted' : 'medium',
-      category:    imgHeavyTrusted ? 'Image-Heavy Email (trusted)' : 'Image-Heavy Email',
+      severity:    imgInd.severity,
+      category:    imgInd.category,
       description: 'This email contains ' + imgCount + ' images and only ~' + wordCount +
                    ' readable words (including image alt text). Phishing emails often embed ' +
                    'text in images to bypass text-based content filters.',

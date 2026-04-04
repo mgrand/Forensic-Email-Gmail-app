@@ -79,7 +79,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // user has previously marked this sender as trusted, the indicator is emitted
   // at 'allowlisted' severity so it no longer contributes to the risk rating.
   var threatsTrusted = fromDomain
-    ? !!PropertiesService.getUserProperties().getProperty('trustedThreatsFrom.' + fromDomain)
+    ? !!PropertiesService.getUserProperties().getProperty(TRUST_KEYS.THREATS + fromDomain)
     : false;
 
   groupResults.forEach(function(gr) {
@@ -88,14 +88,14 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
         totalWeakMatches < CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD) return;
 
     var isThreats = gr.check.label === 'Threats & Intimidation';
-    var severity  = (isThreats && threatsTrusted) ? 'allowlisted' : gr.check.severity;
-    var category  = (isThreats && threatsTrusted)
-      ? 'Threats & Intimidation (trusted)' : gr.check.label;
+    var trustInd  = isThreats
+      ? _trustAwareIndicator(gr.check.severity, gr.check.label, threatsTrusted)
+      : { severity: gr.check.severity, category: gr.check.label };
 
     var ind = {
       module:      'Urgency Language',
-      severity:    severity,
-      category:    category,
+      severity:    trustInd.severity,
+      category:    trustInd.category,
       description: 'Found ' + gr.matched.length +
                    (gr.matched.length === 1 ? ' phrase ' : ' phrases ') +
                    gr.check.context + ': "' + gr.matched.slice(0, 3).join('", "') + '"'

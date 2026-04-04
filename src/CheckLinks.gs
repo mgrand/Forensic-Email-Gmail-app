@@ -149,24 +149,13 @@ function checkLinks(links) {
   // Pre-compute deduplicated anchor mismatch groups for storage and indicator
   // building below.  Trust status is checked once here using the properties
   // read at function entry so the split is consistent throughout.
-  var anchorAllUnique = [];
-  var anchorSeenKeys  = {};
-  anchorMismatchLinks.forEach(function(ml) {
-    var mkey = ml.textDomain + '\t' + ml.urlDomain;
-    if (!anchorSeenKeys[mkey]) {
-      anchorSeenKeys[mkey] = true;
-      anchorAllUnique.push(ml);
-    }
+  var anchorAllUnique = _deduplicateByKey(anchorMismatchLinks, function(ml) {
+    return ml.textDomain + '\t' + ml.urlDomain;
   });
   // Pre-compute deduplicated embedded suffix links by full hostname so each
   // unique trust unit produces a separate indicator.
-  var embeddedAllUnique = [];
-  var embeddedSeenKeys  = {};
-  embeddedSuffixLinks.forEach(function(l) {
-    if (!embeddedSeenKeys[l.embeddedDomain]) {
-      embeddedSeenKeys[l.embeddedDomain] = true;
-      embeddedAllUnique.push(l);
-    }
+  var embeddedAllUnique = _deduplicateByKey(embeddedSuffixLinks, function(l) {
+    return l.embeddedDomain;
   });
 
   var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
@@ -247,19 +236,17 @@ function checkLinks(links) {
   }
   if (redirectTrackingLinks.length > 0) {
     // Deduplicate pairs by (tracker, target) key, then group by tracker.
-    var rtSeen    = {};
+    var rtUnique  = _deduplicateByKey(redirectTrackingLinks, function(rl) {
+      return rl.tracker + '\t' + rl.target;
+    });
     var rtOrder   = [];   // trackers in first-seen order
     var rtGroups  = {};   // tracker → [target, ...]
-    redirectTrackingLinks.forEach(function(rl) {
-      var pkey = rl.tracker + '\t' + rl.target;
-      if (!rtSeen[pkey]) {
-        rtSeen[pkey] = true;
-        if (!rtGroups[rl.tracker]) {
-          rtGroups[rl.tracker] = [];
-          rtOrder.push(rl.tracker);
-        }
-        rtGroups[rl.tracker].push(rl.target);
+    rtUnique.forEach(function(rl) {
+      if (!rtGroups[rl.tracker]) {
+        rtGroups[rl.tracker] = [];
+        rtOrder.push(rl.tracker);
       }
+      rtGroups[rl.tracker].push(rl.target);
     });
     var rtBlocks = rtOrder.map(function(tracker) {
       var targets = rtGroups[tracker];
@@ -302,7 +289,7 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
   var untrusted = [];
   var trusted   = [];
   allPairs.forEach(function(pair) {
-    if (userProps['trustedMismatch.' + pair.urlDomain]) {
+    if (userProps[TRUST_KEYS.MISMATCH + pair.urlDomain]) {
       trusted.push(pair);
     } else {
       untrusted.push(pair);
@@ -371,7 +358,7 @@ function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
   var untrusted = [];
   var trusted   = [];
   allLinks.forEach(function(link) {
-    if (userProps['trustedEmbeddedSuffix.' + link.embeddedDomain]) {
+    if (userProps[TRUST_KEYS.EMBEDDED_SUFFIX + link.embeddedDomain]) {
       trusted.push(link);
     } else {
       untrusted.push(link);

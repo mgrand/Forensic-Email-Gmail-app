@@ -269,12 +269,12 @@ function _nowUtcTimestamp() {
  *
  * @param {Object} e   Apps Script event object.
  * @param {Object} opts
- * @param {string}   opts.propPrefix       UserProperties key prefix (e.g. 'trustedMismatch').
+ * @param {string}   opts.propPrefix       UserProperties key prefix including trailing dot (e.g. TRUST_KEYS.MISMATCH).
  * @param {string}   opts.paramKey         Event parameter name holding the key value (e.g. 'domain').
  * @param {string}   opts.formInputPrefix  Form input key prefix (e.g. 'trust_').
  * @param {string}   opts.category         Base category name (e.g. 'Anchor Text Mismatch').
  * @param {string}   opts.dataField        Indicator field holding raw data (e.g. 'allAnchorMismatches').
- * @param {Function} opts.rebuildFn        fn(data, currentProps) → {indicators, untrustedLinks, trustedLinks}.
+ * @param {Function} opts.rebuildFn        fn(data, currentProps) ��� {indicators, untrustedLinks, trustedLinks}.
  */
 function _handleRebuildTrustSwitch(e, opts) {
   var params    = (e.commonEventObject || {}).parameters || {};
@@ -285,9 +285,9 @@ function _handleRebuildTrustSwitch(e, opts) {
 
   if (key) {
     if (isTrusted) {
-      props.setProperty(opts.propPrefix + '.' + key, _nowUtcTimestamp());
+      props.setProperty(opts.propPrefix + key, _nowUtcTimestamp());
     } else {
-      props.deleteProperty(opts.propPrefix + '.' + key);
+      props.deleteProperty(opts.propPrefix + key);
     }
   }
 
@@ -356,7 +356,7 @@ function _handleRebuildTrustSwitch(e, opts) {
  *
  * @param {Object} e   Apps Script event object.
  * @param {Object} opts
- * @param {string} opts.propPrefix         UserProperties key prefix (e.g. 'trustedReplyTo').
+ * @param {string} opts.propPrefix         UserProperties key prefix including trailing dot (e.g. TRUST_KEYS.REPLY_TO).
  * @param {string} opts.paramKey           Event parameter name holding the key value (e.g. 'domainPair').
  * @param {string} opts.formInputPrefix    Form input key prefix (e.g. 'trust_reply_to_').
  * @param {string} opts.category           Base category name (e.g. 'Reply-To Mismatch').
@@ -371,9 +371,9 @@ function _handleFlipTrustSwitch(e, opts) {
 
   if (key) {
     if (isTrusted) {
-      props.setProperty(opts.propPrefix + '.' + key, _nowUtcTimestamp());
+      props.setProperty(opts.propPrefix + key, _nowUtcTimestamp());
     } else {
-      props.deleteProperty(opts.propPrefix + '.' + key);
+      props.deleteProperty(opts.propPrefix + key);
     }
   }
 
@@ -424,7 +424,7 @@ function _handleFlipTrustSwitch(e, opts) {
  */
 function onTrustSwitchChanged(e) {
   return _handleRebuildTrustSwitch(e, {
-    propPrefix: 'trustedMismatch', paramKey: 'domain', formInputPrefix: 'trust_',
+    propPrefix: TRUST_KEYS.MISMATCH, paramKey: 'domain', formInputPrefix: 'trust_',
     category: 'Anchor Text Mismatch', dataField: 'allAnchorMismatches',
     rebuildFn: _buildAnchorMismatchIndicators
   });
@@ -438,7 +438,7 @@ function onTrustSwitchChanged(e) {
  */
 function onEmbeddedSuffixTrustSwitchChanged(e) {
   return _handleRebuildTrustSwitch(e, {
-    propPrefix: 'trustedEmbeddedSuffix', paramKey: 'domain', formInputPrefix: 'trust_embedded_',
+    propPrefix: TRUST_KEYS.EMBEDDED_SUFFIX, paramKey: 'domain', formInputPrefix: 'trust_embedded_',
     category: 'Embedded Public Suffix', dataField: 'allEmbeddedSuffixLinks',
     rebuildFn: _buildEmbeddedSuffixIndicators
   });
@@ -453,7 +453,7 @@ function onEmbeddedSuffixTrustSwitchChanged(e) {
  */
 function onReplyToTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedReplyTo', paramKey: 'domainPair',
+    propPrefix: TRUST_KEYS.REPLY_TO, paramKey: 'domainPair',
     formInputPrefix: 'trust_reply_to_', category: 'Reply-To Mismatch',
     untrustedSeverity: 'medium'
   });
@@ -466,7 +466,7 @@ function onReplyToTrustSwitchChanged(e) {
  */
 function onSenderTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedSender', paramKey: 'domainPair',
+    propPrefix: TRUST_KEYS.SENDER, paramKey: 'domainPair',
     formInputPrefix: 'trust_sender_', category: 'Sender Header Mismatch',
     untrustedSeverity: 'low'
   });
@@ -479,7 +479,7 @@ function onSenderTrustSwitchChanged(e) {
  */
 function onReturnPathTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedReturnPath', paramKey: 'domainPair',
+    propPrefix: TRUST_KEYS.RETURN_PATH, paramKey: 'domainPair',
     formInputPrefix: 'trust_return_path_', category: 'Return-Path Mismatch',
     untrustedSeverity: 'info'
   });
@@ -491,7 +491,7 @@ function onReturnPathTrustSwitchChanged(e) {
  */
 function onImageHeavyTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedImageHeavyFrom', paramKey: 'fromAddress',
+    propPrefix: TRUST_KEYS.IMAGE_HEAVY, paramKey: 'fromAddress',
     formInputPrefix: 'trust_image_heavy_from_', category: 'Image-Heavy Email',
     untrustedSeverity: 'medium'
   });
@@ -505,7 +505,7 @@ function onImageHeavyTrustSwitchChanged(e) {
  */
 function onMassRecipientTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix:        'trustedMassRecipientFrom',
+    propPrefix:        TRUST_KEYS.MASS_RECIPIENT,
     paramKey:          'fromAddress',
     formInputPrefix:   'trust_mass_recipient_from_',
     category:          'Mass Multi-Domain Recipient List',
@@ -520,7 +520,7 @@ function onMassRecipientTrustSwitchChanged(e) {
  */
 function onThreatsTrustSwitchChanged(e) {
   return _handleFlipTrustSwitch(e, {
-    propPrefix: 'trustedThreatsFrom', paramKey: 'senderDomain',
+    propPrefix: TRUST_KEYS.THREATS, paramKey: 'senderDomain',
     formInputPrefix: 'trust_threats_from_', category: 'Threats & Intimidation',
     untrustedSeverity: 'high'
   });
@@ -545,9 +545,9 @@ function onRecipientMismatchTrustSwitchChanged(e) {
   var props = PropertiesService.getUserProperties();
   if (toAddress) {
     if (isTrusted) {
-      props.setProperty('trustedRecipientMismatch.' + toAddress, _nowUtcTimestamp());
+      props.setProperty(TRUST_KEYS.RECIPIENT_MISMATCH + toAddress, _nowUtcTimestamp());
     } else {
-      props.deleteProperty('trustedRecipientMismatch.' + toAddress);
+      props.deleteProperty(TRUST_KEYS.RECIPIENT_MISMATCH + toAddress);
     }
   }
 

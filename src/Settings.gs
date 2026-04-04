@@ -2,30 +2,19 @@
 // UserProperties persist across sessions and survive redeployments.
 // No API key is required; all analysis runs locally in Apps Script.
 
-// Module keys stored in UserProperties. Default is enabled (true) when absent.
-var MODULE_KEYS = {
-  auth:          'mod_auth',
-  routing:       'mod_routing',
-  typosquatting: 'mod_typosquatting',
-  links:         'mod_links',
-  urgency:       'mod_urgency',
-  credentials:   'mod_credentials',
-  attachments:   'mod_attachments',
-  html:          'mod_html'
-};
-
 /**
  * Returns the current module enable/disable settings for the active user.
  * Modules default to enabled (true) when no setting has been stored yet.
+ * Module keys are sourced from the DETECTION_MODULES registry in Config.gs.
  *
  * @returns {{ auth, routing, typosquatting, links, urgency, credentials, attachments, html }}
  */
 function getModuleSettings() {
   var props = PropertiesService.getUserProperties();
   var mods  = {};
-  Object.keys(MODULE_KEYS).forEach(function(mod) {
-    var stored = props.getProperty(MODULE_KEYS[mod]);
-    mods[mod] = stored !== 'false'; // true when 'true' or when not yet set
+  DETECTION_MODULES.forEach(function(mod) {
+    var stored = props.getProperty(mod.key);
+    mods[mod.modKey] = stored !== 'false'; // true when 'true' or when not yet set
   });
   return mods;
 }
@@ -48,14 +37,13 @@ function saveModuleSettings(e) {
   // Capture the current settings before overwriting them so we can detect changes.
   var oldMods = getModuleSettings();
 
-  Object.keys(MODULE_KEYS).forEach(function(mod) {
-    var propKey = MODULE_KEYS[mod];
-    props.setProperty(propKey, input[propKey] === 'true' ? 'true' : 'false');
+  DETECTION_MODULES.forEach(function(mod) {
+    props.setProperty(mod.key, input[mod.key] === 'true' ? 'true' : 'false');
   });
 
   var newMods = getModuleSettings();
-  var settingsChanged = Object.keys(MODULE_KEYS).some(function(mod) {
-    return oldMods[mod] !== newMods[mod];
+  var settingsChanged = DETECTION_MODULES.some(function(mod) {
+    return oldMods[mod.modKey] !== newMods[mod.modKey];
   });
 
   // Settings changed and we have an email context — re-scan immediately so

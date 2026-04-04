@@ -55,10 +55,9 @@ function _aggregateRisk(indicators) {
   // signals that commonly appear together on legitimate but minimally configured
   // domains. Treat the entire group as a single medium indicator toward the HIGH
   // threshold, regardless of how many of the three are present.
-  var WEAK_AUTH = ['SPF Warning', 'DKIM Missing', 'DMARC Not Configured'];
   var weakAuthCount = indicators.filter(function(ind) {
     return (ind.severity || 'low').toLowerCase() === 'medium' &&
-           WEAK_AUTH.indexOf(ind.category) !== -1;
+           WEAK_AUTH_CATEGORIES.indexOf(ind.category) !== -1;
   }).length;
   var effectiveMedium = weakAuthCount > 0
     ? (counts.medium - weakAuthCount) + 1
@@ -67,10 +66,9 @@ function _aggregateRisk(indicators) {
   // 'Hidden Text' and 'Possible Hidden Text' are two descriptions of the same
   // underlying signal (concealed content). Treat the whole group as a single low
   // indicator so that having both does not double-count toward the low >= 3 threshold.
-  var HIDDEN_TEXT_CATS = ['Hidden Text', 'Possible Hidden Text'];
   var hiddenTextCount = indicators.filter(function(ind) {
     return (ind.severity || 'low').toLowerCase() === 'low' &&
-           HIDDEN_TEXT_CATS.indexOf(ind.category) !== -1;
+           HIDDEN_TEXT_CATEGORIES.indexOf(ind.category) !== -1;
   }).length;
   var effectiveLow = hiddenTextCount > 1
     ? (counts.low - hiddenTextCount) + 1
@@ -84,13 +82,8 @@ function _aggregateRisk(indicators) {
 
 function _buildSummary(riskRating, indicators, mods) {
   var activeModules = [];
-  var modLabels = {
-    auth: 'authentication', routing: 'email routing', typosquatting: 'typosquatting',
-    links: 'link analysis', urgency: 'urgency language', credentials: 'credential harvesting',
-    attachments: 'attachments', html: 'HTML manipulation'
-  };
-  Object.keys(modLabels).forEach(function(k) {
-    if (mods[k]) activeModules.push(modLabels[k]);
+  DETECTION_MODULES.forEach(function(mod) {
+    if (mods[mod.modKey]) activeModules.push(mod.summaryLabel);
   });
 
   if (indicators.length === 0) {
@@ -111,10 +104,9 @@ function _buildSummary(riskRating, indicators, mods) {
   }
 
   // Sort by severity so bullet order matches the rendered indicator order in the card.
-  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
   var sorted = indicators.slice().sort(function(a, b) {
-    var aO = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
-    var bO = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
+    var aO = SEVERITY_ORDER.hasOwnProperty(a.severity) ? SEVERITY_ORDER[a.severity] : 3;
+    var bO = SEVERITY_ORDER.hasOwnProperty(b.severity) ? SEVERITY_ORDER[b.severity] : 3;
     return aO - bO;
   });
 
@@ -140,6 +132,44 @@ function _buildSummary(riskRating, indicators, mods) {
 // ─────────────────────────────────────────────────────────────────────────────
 // Internal helpers (shared across modules)
 // ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Returns a severity/category pair adjusted for trust state.  When isTrusted
+ * is true, severity becomes 'allowlisted' and ' (trusted)' is appended to the
+ * category.  Eliminates the repetitive ternary pattern used across Check modules.
+ *
+ * @param {string}  baseSeverity - Severity when not trusted (e.g. 'medium').
+ * @param {string}  baseCategory - Category name (e.g. 'Reply-To Mismatch').
+ * @param {boolean} isTrusted    - Whether the user has marked this as trusted.
+ * @returns {{ severity: string, category: string }}
+ */
+function _trustAwareIndicator(baseSeverity, baseCategory, isTrusted) {
+  return {
+    severity: isTrusted ? 'allowlisted' : baseSeverity,
+    category: isTrusted ? baseCategory + ' (trusted)' : baseCategory
+  };
+}
+
+/**
+ * Returns a new array with duplicates removed, preserving first-seen order.
+ * keyFn(item) must return a string key; the first item with each key is kept.
+ *
+ * @param {Array}    items - Input array.
+ * @param {Function} keyFn - Function that returns a deduplication key string.
+ * @returns {Array} Deduplicated array.
+ */
+function _deduplicateByKey(items, keyFn) {
+  var seen = {};
+  var result = [];
+  items.forEach(function(item) {
+    var k = keyFn(item);
+    if (!seen[k]) {
+      seen[k] = true;
+      result.push(item);
+    }
+  });
+  return result;
+}
 
 // Surrogate-pair-safe substring: if the limit falls between the two code
 // units of a UTF-16 surrogate pair, back off by one so the pair is not split.

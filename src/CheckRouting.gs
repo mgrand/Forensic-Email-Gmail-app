@@ -55,11 +55,12 @@ function checkEmailRouting(headers, from) {
       // silently trusting all future Reply-To mismatches from either domain.
       var domainPair = fromDomain + ' ' + replyToDomain;
       var isTrusted  = !!PropertiesService.getUserProperties()
-                          .getProperty('trustedReplyTo.' + domainPair);
+                          .getProperty(TRUST_KEYS.REPLY_TO + domainPair);
+      var trustInd   = _trustAwareIndicator('medium', 'Reply-To Mismatch', isTrusted);
       indicators.push({
         module: 'Email Routing',
-        severity:    isTrusted ? 'allowlisted' : 'medium',
-        category:    isTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch',
+        severity:    trustInd.severity,
+        category:    trustInd.category,
         description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
                      replyToDomain + ' instead — a different organization.',
         domainPair: domainPair
@@ -158,13 +159,13 @@ function checkEmailRouting(headers, from) {
         var toAddress    = toAddresses.length === 1 ? toAddresses[0] : null;
         var isTrustedRAM = toAddress
           ? !!PropertiesService.getUserProperties()
-                .getProperty('trustedRecipientMismatch.' + toAddress)
+                .getProperty(TRUST_KEYS.RECIPIENT_MISMATCH + toAddress)
           : false;
+        var ramInd = _trustAwareIndicator(recipientSeverity, 'Recipient Address Mismatch', isTrustedRAM);
         indicators.push({
           module: 'Email Routing',
-          severity:    isTrustedRAM ? 'allowlisted' : recipientSeverity,
-          category:    isTrustedRAM ? 'Recipient Address Mismatch (trusted)'
-                                    : 'Recipient Address Mismatch',
+          severity:    ramInd.severity,
+          category:    ramInd.category,
           description: recipientDesc,
           toAddresses:       toAddresses,
           ccAddresses:       ccAddresses,
@@ -284,11 +285,12 @@ function checkEmailRouting(headers, from) {
       } else {
         var senderPair    = fromDomain + ' ' + senderDomain;
         var senderTrusted = !!PropertiesService.getUserProperties()
-                              .getProperty('trustedSender.' + senderPair);
+                              .getProperty(TRUST_KEYS.SENDER + senderPair);
+        var senderInd     = _trustAwareIndicator('low', 'Sender Header Mismatch', senderTrusted);
         indicators.push({
           module: 'Email Routing',
-          severity:    senderTrusted ? 'allowlisted' : 'low',
-          category:    senderTrusted ? 'Sender Header Mismatch (trusted)' : 'Sender Header Mismatch',
+          severity:    senderInd.severity,
+          category:    senderInd.category,
           description: 'The "From" address is ' + emailAddress + ', but the "Sender" header — which ' +
                        'identifies who actually submitted the message — shows ' + senderEmail +
                        ' (' + senderDomain + '), a different organization.',
@@ -314,11 +316,12 @@ function checkEmailRouting(headers, from) {
       } else {
         var rpPair    = fromDomain + ' ' + rpDomain;
         var rpTrusted = !!PropertiesService.getUserProperties()
-                          .getProperty('trustedReturnPath.' + rpPair);
+                          .getProperty(TRUST_KEYS.RETURN_PATH + rpPair);
+        var rpInd     = _trustAwareIndicator('info', 'Return-Path Mismatch', rpTrusted);
         indicators.push({
           module: 'Email Routing',
-          severity:    rpTrusted ? 'allowlisted' : 'info',
-          category:    rpTrusted ? 'Return-Path Mismatch (trusted)' : 'Return-Path Mismatch',
+          severity:    rpInd.severity,
+          category:    rpInd.category,
           description: 'The "From" address is ' + emailAddress + ', but the bounce address ' +
                        '("Return-Path") is ' + rpEmail + ' (' + rpDomain + '). ' +
                        'Replies and delivery failures would go to a different organization.',
@@ -358,13 +361,13 @@ function checkEmailRouting(headers, from) {
   if (recipientDomains.length > CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD) {
     var massRecipientTrusted = emailAddress
       ? !!PropertiesService.getUserProperties()
-            .getProperty('trustedMassRecipientFrom.' + emailAddress)
+            .getProperty(TRUST_KEYS.MASS_RECIPIENT + emailAddress)
       : false;
+    var massInd = _trustAwareIndicator('medium', 'Mass Multi-Domain Recipient List', massRecipientTrusted);
     indicators.push({
       module: 'Email Routing',
-      severity:    massRecipientTrusted ? 'allowlisted' : 'medium',
-      category:    massRecipientTrusted ? 'Mass Multi-Domain Recipient List (trusted)'
-                                        : 'Mass Multi-Domain Recipient List',
+      severity:    massInd.severity,
+      category:    massInd.category,
       description: 'This email was sent to ' + toAddressesForDomainCheck.length +
                    ' recipients across ' + recipientDomains.length +
                    ' different organizations. Phishing campaigns frequently blast ' +

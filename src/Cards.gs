@@ -1,17 +1,8 @@
 // Cards.gs — All CardService card builders for the Forensic Email add-on.
-
-// Module configuration used by the settings card.
-// Kept here so both Cards.gs (display) and Settings.gs (save) reference the same shape.
-var MODULE_CONFIG = [
-  { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks' },
-  { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address' },
-  { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks' },
-  { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch' },
-  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams' },
-  { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers' },
-  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks' },
-  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails' }
-];
+//
+// Module configuration (labels, hints, keys) lives in DETECTION_MODULES in
+// Config.gs — the single source of truth shared by Cards.gs, Settings.gs,
+// and Analyzer.gs.
 
 // ---------------------------------------------------------------------------
 // buildResultCard — the main analysis output
@@ -24,6 +15,93 @@ var FORENSIC_EMAIL_ICON_URL =
 // Icon for Anchor Text Mismatch indicators; served from the public artifacts GitHub repo.
 var ANCHOR_MISMATCH_ICON_URL =
   'https://raw.githubusercontent.com/mgrand/forensic-email-public-artifacts/master/icons/icon48.png';
+
+// ---------------------------------------------------------------------------
+// Trust switch configuration — data-driven definitions for all trust toggles
+// ---------------------------------------------------------------------------
+
+// Each entry describes one type of trust switch that can appear on an indicator.
+// _buildTrustSwitchWidget() uses this table to render the correct switch for
+// any matching indicator, eliminating the repetitive per-category blocks.
+//
+// Fields:
+//   module        — indicator module name to match
+//   category      — base category name (without ' (trusted)' suffix)
+//   keyField      — indicator field holding the trust key value
+//   fieldPrefix   — CardService switch fieldName prefix
+//   handler       — Apps Script function name for the switch onChange action
+//   paramKey      — parameter key name passed to the handler
+//   textFn        — function(ind) returning the switch label text
+//   iconUrl       — optional icon URL for the switch widget
+var TRUST_SWITCH_DEFS = [
+  {
+    module: 'Link Analysis', category: 'Anchor Text Mismatch',
+    keyField: 'trustDomain', fieldPrefix: 'trust_',
+    handler: 'onTrustSwitchChanged', paramKey: 'domain',
+    textFn: function(ind) { return 'Trust links actually going to ' + ind.trustDomain; },
+    iconUrl: ANCHOR_MISMATCH_ICON_URL
+  },
+  {
+    module: 'Link Analysis', category: 'Embedded Public Suffix',
+    keyField: 'trustDomain', fieldPrefix: 'trust_embedded_',
+    handler: 'onEmbeddedSuffixTrustSwitchChanged', paramKey: 'domain',
+    textFn: function(ind) { return 'Trust links to ' + ind.trustDomain; },
+    iconUrl: ANCHOR_MISMATCH_ICON_URL
+  },
+  {
+    module: 'Email Routing', category: 'Reply-To Mismatch',
+    keyField: 'domainPair', fieldPrefix: 'trust_reply_to_',
+    handler: 'onReplyToTrustSwitchChanged', paramKey: 'domainPair',
+    textFn: function(ind) {
+      var parts = ind.domainPair.split(' ');
+      return 'Trust email from ' + parts[0] + ' with a reply-to of ' + parts[1] + '.';
+    }
+  },
+  {
+    module: 'Email Routing', category: 'Sender Header Mismatch',
+    keyField: 'domainPair', fieldPrefix: 'trust_sender_',
+    handler: 'onSenderTrustSwitchChanged', paramKey: 'domainPair',
+    textFn: function(ind) {
+      var parts = ind.domainPair.split(' ');
+      return 'Trust email from ' + parts[0] + ' submitted via ' + parts[1] + '.';
+    }
+  },
+  {
+    module: 'Email Routing', category: 'Return-Path Mismatch',
+    keyField: 'domainPair', fieldPrefix: 'trust_return_path_',
+    handler: 'onReturnPathTrustSwitchChanged', paramKey: 'domainPair',
+    textFn: function(ind) {
+      var parts = ind.domainPair.split(' ');
+      return 'Trust email from ' + parts[0] + ' with bounces going to ' + parts[1] + '.';
+    }
+  },
+  {
+    module: 'Email Routing', category: 'Mass Multi-Domain Recipient List',
+    keyField: 'fromAddress', fieldPrefix: 'trust_mass_recipient_from_',
+    handler: 'onMassRecipientTrustSwitchChanged', paramKey: 'fromAddress',
+    textFn: function(ind) { return 'Trust mass-recipient emails from ' + ind.fromAddress + '.'; }
+  },
+  {
+    module: 'HTML Manipulation', category: 'Image-Heavy Email',
+    keyField: 'fromAddress', fieldPrefix: 'trust_image_heavy_from_',
+    handler: 'onImageHeavyTrustSwitchChanged', paramKey: 'fromAddress',
+    textFn: function(ind) { return 'Trust image-heavy emails from ' + ind.fromAddress + '.'; }
+  },
+  {
+    module: 'Urgency Language', category: 'Threats & Intimidation',
+    keyField: 'senderDomain', fieldPrefix: 'trust_threats_from_',
+    handler: 'onThreatsTrustSwitchChanged', paramKey: 'senderDomain',
+    textFn: function(ind) { return 'Trust threat-language emails from ' + ind.senderDomain + '.'; }
+  },
+  {
+    module: 'Email Routing', category: 'Recipient Address Mismatch',
+    keyField: 'toAddress', fieldPrefix: 'trust_recipient_mismatch_',
+    handler: 'onRecipientMismatchTrustSwitchChanged', paramKey: 'toAddress',
+    textFn: function(ind) {
+      return ind.toAddress + ' is expected to forward emails to ' + ind.deliveredToAddress + '.';
+    }
+  }
+];
 
 /**
  * Builds the analysis result card.
@@ -78,10 +156,9 @@ function buildResultCard(result) {
   );
 
   var indicators = result.indicators || [];
-  var _severityOrder = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
   indicators.sort(function(a, b) {
-    var aOrder = _severityOrder.hasOwnProperty(a.severity) ? _severityOrder[a.severity] : 3;
-    var bOrder = _severityOrder.hasOwnProperty(b.severity) ? _severityOrder[b.severity] : 3;
+    var aOrder = SEVERITY_ORDER.hasOwnProperty(a.severity) ? SEVERITY_ORDER[a.severity] : 3;
+    var bOrder = SEVERITY_ORDER.hasOwnProperty(b.severity) ? SEVERITY_ORDER[b.severity] : 3;
     return aOrder - bOrder;
   });
   if (indicators.length === 0) {
@@ -143,11 +220,7 @@ function buildResultCard(result) {
         );
       }
 
-      // Link Analysis indicators get a "View Links" button that pushes a card
-      // listing every flagged URL for this category, separated by dividers.
-      // Anchor Text Mismatch indicators additionally show a trust management button:
-      //   HIGH severity        → "I trust this"       (opens a confirmation card)
-      //   ALLOWLISTED severity → "I don't trust this" (removes trust and rebuilds card)
+      // Link Analysis indicators get a "View Links" button.
       if (ind.module === 'Link Analysis') {
         var viewLinksButtonSet = CardService.newButtonSet()
           .addButton(
@@ -160,211 +233,16 @@ function buildResultCard(result) {
               )
           );
 
-        if ((ind.category === 'Anchor Text Mismatch' ||
-             ind.category === 'Anchor Text Mismatch (trusted)') && ind.trustDomain) {
-          var isTrusted = ind.category === 'Anchor Text Mismatch (trusted)';
-          var trustSwitch = CardService.newSwitch()
-            .setFieldName('trust_' + ind.trustDomain)
-            .setValue('true')
-            .setSelected(isTrusted)
-            .setOnChangeAction(
-              CardService.newAction()
-                .setFunctionName('onTrustSwitchChanged')
-                .setParameters({ domain: ind.trustDomain })
-            );
-          _addIndicatorWidget(
-            CardService.newDecoratedText()
-              .setText('Trust links actually going to ' + ind.trustDomain)
-              .setSwitchControl(trustSwitch)
-              .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
-              .setWrapText(true)
-          );
-          _addIndicatorWidget(viewLinksButtonSet);
-        } else if ((ind.category === 'Embedded Public Suffix' ||
-                    ind.category === 'Embedded Public Suffix (trusted)') && ind.trustDomain) {
-          var embIsTrusted = ind.category === 'Embedded Public Suffix (trusted)';
-          var embTrustSwitch = CardService.newSwitch()
-            .setFieldName('trust_embedded_' + ind.trustDomain)
-            .setValue('true')
-            .setSelected(embIsTrusted)
-            .setOnChangeAction(
-              CardService.newAction()
-                .setFunctionName('onEmbeddedSuffixTrustSwitchChanged')
-                .setParameters({ domain: ind.trustDomain })
-            );
-          _addIndicatorWidget(
-            CardService.newDecoratedText()
-              .setText('Trust links to ' + ind.trustDomain)
-              .setSwitchControl(embTrustSwitch)
-              .setStartIcon(CardService.newIconImage().setIconUrl(ANCHOR_MISMATCH_ICON_URL))
-              .setWrapText(true)
-          );
-          _addIndicatorWidget(viewLinksButtonSet);
-        } else {
-          _addIndicatorWidget(viewLinksButtonSet);
-        }
+        // Render a trust switch above View Links if one is defined for this category.
+        var linkTrustRendered = _renderTrustSwitch(ind, _addIndicatorWidget);
+        _addIndicatorWidget(viewLinksButtonSet);
+      } else {
+        // Non-link indicators: render trust switch if one matches.
+        _renderTrustSwitch(ind, _addIndicatorWidget);
       }
 
-      if (ind.module === 'Email Routing' &&
-          (ind.category === 'Reply-To Mismatch' ||
-           ind.category === 'Reply-To Mismatch (trusted)') &&
-          ind.domainPair) {
-        var rtIsTrusted  = ind.category === 'Reply-To Mismatch (trusted)';
-        // domainPair is "fromDomain replyToDomain", e.g. "a.com b.com"
-        var domainParts  = ind.domainPair.split(' ');
-        var rtSwitch = CardService.newSwitch()
-          .setFieldName('trust_reply_to_' + ind.domainPair)
-          .setValue('true')
-          .setSelected(rtIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onReplyToTrustSwitchChanged')
-              .setParameters({ domainPair: ind.domainPair })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust email from ' + domainParts[0] +
-                     ' with a reply-to of ' + domainParts[1] + '.')
-            .setSwitchControl(rtSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'Email Routing' &&
-          (ind.category === 'Sender Header Mismatch' ||
-           ind.category === 'Sender Header Mismatch (trusted)') &&
-          ind.domainPair) {
-        var sIsTrusted = ind.category === 'Sender Header Mismatch (trusted)';
-        var sParts     = ind.domainPair.split(' ');
-        var sSwitch = CardService.newSwitch()
-          .setFieldName('trust_sender_' + ind.domainPair)
-          .setValue('true')
-          .setSelected(sIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onSenderTrustSwitchChanged')
-              .setParameters({ domainPair: ind.domainPair })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust email from ' + sParts[0] + ' submitted via ' + sParts[1] + '.')
-            .setSwitchControl(sSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'Email Routing' &&
-          (ind.category === 'Return-Path Mismatch' ||
-           ind.category === 'Return-Path Mismatch (trusted)') &&
-          ind.domainPair) {
-        var rpIsTrusted = ind.category === 'Return-Path Mismatch (trusted)';
-        var rpParts     = ind.domainPair.split(' ');
-        var rpSwitch = CardService.newSwitch()
-          .setFieldName('trust_return_path_' + ind.domainPair)
-          .setValue('true')
-          .setSelected(rpIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onReturnPathTrustSwitchChanged')
-              .setParameters({ domainPair: ind.domainPair })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust email from ' + rpParts[0] + ' with bounces going to ' + rpParts[1] + '.')
-            .setSwitchControl(rpSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'Email Routing' &&
-          (ind.category === 'Mass Multi-Domain Recipient List' ||
-           ind.category === 'Mass Multi-Domain Recipient List (trusted)') &&
-          ind.fromAddress) {
-        var mmdrIsTrusted = ind.category === 'Mass Multi-Domain Recipient List (trusted)';
-        var mmdrSwitch = CardService.newSwitch()
-          .setFieldName('trust_mass_recipient_from_' + ind.fromAddress)
-          .setValue('true')
-          .setSelected(mmdrIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onMassRecipientTrustSwitchChanged')
-              .setParameters({ fromAddress: ind.fromAddress })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust mass-recipient emails from ' + ind.fromAddress + '.')
-            .setSwitchControl(mmdrSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'HTML Manipulation' &&
-          (ind.category === 'Image-Heavy Email' ||
-           ind.category === 'Image-Heavy Email (trusted)') &&
-          ind.fromAddress) {
-        var ihIsTrusted = ind.category === 'Image-Heavy Email (trusted)';
-        var ihSwitch = CardService.newSwitch()
-          .setFieldName('trust_image_heavy_from_' + ind.fromAddress)
-          .setValue('true')
-          .setSelected(ihIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onImageHeavyTrustSwitchChanged')
-              .setParameters({ fromAddress: ind.fromAddress })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust image-heavy emails from ' + ind.fromAddress + '.')
-            .setSwitchControl(ihSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'Urgency Language' &&
-          (ind.category === 'Threats & Intimidation' ||
-           ind.category === 'Threats & Intimidation (trusted)') &&
-          ind.senderDomain) {
-        var tiIsTrusted = ind.category === 'Threats & Intimidation (trusted)';
-        var tiSwitch = CardService.newSwitch()
-          .setFieldName('trust_threats_from_' + ind.senderDomain)
-          .setValue('true')
-          .setSelected(tiIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onThreatsTrustSwitchChanged')
-              .setParameters({ senderDomain: ind.senderDomain })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText('Trust threat-language emails from ' + ind.senderDomain + '.')
-            .setSwitchControl(tiSwitch)
-            .setWrapText(true)
-        );
-      }
-
-      if (ind.module === 'Email Routing' &&
-          (ind.category === 'Recipient Address Mismatch' ||
-           ind.category === 'Recipient Address Mismatch (trusted)') &&
-          ind.toAddress) {
-        var ramIsTrusted = ind.category === 'Recipient Address Mismatch (trusted)';
-        var ramSwitch = CardService.newSwitch()
-          .setFieldName('trust_recipient_mismatch_' + ind.toAddress)
-          .setValue('true')
-          .setSelected(ramIsTrusted)
-          .setOnChangeAction(
-            CardService.newAction()
-              .setFunctionName('onRecipientMismatchTrustSwitchChanged')
-              .setParameters({ toAddress: ind.toAddress })
-          );
-        _addIndicatorWidget(
-          CardService.newDecoratedText()
-            .setText(ind.toAddress + ' is expected to forward emails to ' +
-                     ind.deliveredToAddress + '.')
-            .setSwitchControl(ramSwitch)
-            .setWrapText(true)
-        );
-      }
-
+      // Recipient Address Mismatch: "View all addressees" button when multiple
+      // recipients are present across To and Cc headers.
       if (ind.module === 'Email Routing' &&
           (ind.category === 'Recipient Address Mismatch' ||
            ind.category === 'Recipient Address Mismatch (trusted)') &&
@@ -605,16 +483,16 @@ function buildSettingsCard(statusMessage) {
     );
   }
 
-  MODULE_CONFIG.forEach(function(config) {
+  DETECTION_MODULES.forEach(function(mod) {
     var sw = CardService.newSwitch()
-      .setFieldName(config.key)
+      .setFieldName(mod.key)
       .setValue('true')
-      .setSelected(mods[config.modKey]);
+      .setSelected(mods[mod.modKey]);
 
     section.addWidget(
       CardService.newDecoratedText()
-        .setText(config.label)
-        .setBottomLabel(config.hint)
+        .setText(mod.label)
+        .setBottomLabel(mod.hint)
         .setSwitchControl(sw)
         .setWrapText(true)
     );
@@ -640,6 +518,56 @@ function buildSettingsCard(statusMessage) {
 // helpers, and on*TrustSwitchChanged handlers live in TrustActions.gs.
 // _formatSeverityBadge (below) is shared — both files use the same Apps Script
 // global namespace.
+
+// ---------------------------------------------------------------------------
+// Trust switch renderer
+// ---------------------------------------------------------------------------
+
+/**
+ * Checks whether the given indicator matches any entry in TRUST_SWITCH_DEFS
+ * and, if so, builds and adds the appropriate trust-switch widget via addFn.
+ * Returns true if a switch was rendered, false otherwise.
+ *
+ * @param {Object}   ind   - The indicator object.
+ * @param {Function} addFn - Callback to add a widget (e.g. _addIndicatorWidget).
+ * @returns {boolean}
+ */
+function _renderTrustSwitch(ind, addFn) {
+  var baseCategory = ind.category.replace(/ \(trusted\)$/, '');
+  for (var i = 0; i < TRUST_SWITCH_DEFS.length; i++) {
+    var def = TRUST_SWITCH_DEFS[i];
+    if (ind.module !== def.module || baseCategory !== def.category) continue;
+    if (!ind[def.keyField]) continue;
+
+    var isTrusted = ind.category !== baseCategory; // has ' (trusted)' suffix
+    var keyValue  = ind[def.keyField];
+    var params    = {};
+    params[def.paramKey] = keyValue;
+
+    var trustSwitch = CardService.newSwitch()
+      .setFieldName(def.fieldPrefix + keyValue)
+      .setValue('true')
+      .setSelected(isTrusted)
+      .setOnChangeAction(
+        CardService.newAction()
+          .setFunctionName(def.handler)
+          .setParameters(params)
+      );
+
+    var widget = CardService.newDecoratedText()
+      .setText(def.textFn(ind))
+      .setSwitchControl(trustSwitch)
+      .setWrapText(true);
+
+    if (def.iconUrl) {
+      widget.setStartIcon(CardService.newIconImage().setIconUrl(def.iconUrl));
+    }
+
+    addFn(widget);
+    return true;
+  }
+  return false;
+}
 
 // ---------------------------------------------------------------------------
 // Helpers
