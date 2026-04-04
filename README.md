@@ -115,17 +115,18 @@ Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to 
 | Medium | DMARC Not Configured |
 
 ### Email Routing
-Examines the From header, reply routing, relay headers, and recipient addressing for nine common deception patterns:
+Examines the From header, reply routing, relay headers, and recipient addressing for ten common patterns:
 
 1. A display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`)
 2. A local part of the email address that impersonates a brand via the same free-provider trick
 3. A Reply-To domain that differs from the From domain, which redirects your reply to an attacker-controlled address
 4. A mismatch between the `To` header (who the email claims it was sent to) and the `Delivered-To` header (who the receiving mail server actually delivered it to), which is a hallmark of mass phishing campaigns that hide the real recipient list
-5. Forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin
-6. A display name formatted as an email address (e.g. `"user@example.com" <attacker@evil.com>`), a trick used to make the visible name look like a trusted address
-7. An undisclosed-recipients `To` header, which hides the real distribution list
-8. A `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author
-9. A `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender
+5. A `Bcc` header that contains the delivered-to address, indicating the recipient was intentionally hidden via blind carbon copy — a benign explanation for why the recipient's address does not appear in the `To` or `Cc` fields
+6. Forwarding headers (`X-Yahoo-Forwarded`, `X-Google-Original-From`, `Resent-From`, `Resent-Sender`) that reveal the email passed through a free email provider account before reaching the recipient, a technique used to obscure a phishing campaign's origin
+7. A display name formatted as an email address (e.g. `"user@example.com" <attacker@evil.com>`), a trick used to make the visible name look like a trusted address
+8. An undisclosed-recipients `To` header, which hides the real distribution list
+9. A `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author
+10. A `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender
 
 | Severity | Threat Indicator |
 |---|---|
@@ -135,6 +136,7 @@ Examines the From header, reply routing, relay headers, and recipient addressing
 | Medium | Reply-To Mismatch |
 | Medium | Recipient Address Mismatch |
 | Medium | Undisclosed Recipients |
+| Low | BCC Recipient |
 | Low | Forwarded via Free Email Provider |
 | Low | Sender Header Mismatch |
 | Low | Return-Path Mismatch |

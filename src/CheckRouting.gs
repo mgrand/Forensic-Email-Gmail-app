@@ -72,7 +72,11 @@ function checkEmailRouting(headers, from) {
   // message was actually delivered to.  If it differs from the To header, the
   // recipient was hidden — a technique used in mass phishing to send one
   // identical message to thousands of targets while making each copy appear
-  // addressed to someone else.
+  // addressed to someone else.  However, if a Bcc header is present and
+  // contains the delivered-to address, the mismatch is expected — the sender
+  // intentionally hid the recipient via blind carbon copy.  In that case a
+  // low-severity "BCC Recipient" indicator is emitted instead of the
+  // medium-severity "Recipient Address Mismatch".
   var deliveredTo  = (headers.deliveredTo || '').trim().toLowerCase();
   var toHeader     = (headers.to || '').trim().toLowerCase();
   if (deliveredTo && toHeader) {
