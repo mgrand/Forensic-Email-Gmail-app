@@ -176,7 +176,7 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
     var closePos  = _findMatchingCloseIdx(tokens, ti);
     var innerHtml = closePos !== -1
       ? _innerHtmlExcludingOverrides(htmlBody, tokens, ti, closePos, styleVal)
-      : htmlBody.substring(tok.endIndex + 1, tok.endIndex + 301); // fallback: 300 chars
+      : _safeSubstring(htmlBody.substring(tok.endIndex + 1), 300); // fallback: 300 chars
 
     // [B] Strip <style> blocks (CSS rules are not visible text), then strip
     // remaining tags and decode HTML entities before word-splitting so that
@@ -194,10 +194,10 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
       suspiciousHidden++;
       hiddenSnippets.push({
         tag:   tok.name,
-        style: styleVal.substring(0, CONFIG.SNIPPET_STYLE_MAX),
-        cls:   classVal ? classVal.substring(0, CONFIG.SNIPPET_CLASS_MAX) : '',
+        style: _safeSubstring(styleVal, CONFIG.SNIPPET_STYLE_MAX),
+        cls:   classVal ? _safeSubstring(classVal, CONFIG.SNIPPET_CLASS_MAX) : '',
         aria:  ariaHidden,
-        text:  innerText.substring(0, CONFIG.SNIPPET_TEXT_MAX),
+        text:  _safeSubstring(innerText, CONFIG.SNIPPET_TEXT_MAX),
         type:  'suspicious'
       });
       // [C] Consume this element's byte range to suppress its nested children
@@ -207,10 +207,10 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
       ambiguousHidden++;
       hiddenSnippets.push({
         tag:   tok.name,
-        style: styleVal.substring(0, CONFIG.SNIPPET_STYLE_MAX),
-        cls:   classVal ? classVal.substring(0, CONFIG.SNIPPET_CLASS_MAX) : '',
+        style: _safeSubstring(styleVal, CONFIG.SNIPPET_STYLE_MAX),
+        cls:   classVal ? _safeSubstring(classVal, CONFIG.SNIPPET_CLASS_MAX) : '',
         aria:  ariaHidden,
-        text:  innerText.substring(0, CONFIG.SNIPPET_TEXT_MAX),
+        text:  _safeSubstring(innerText, CONFIG.SNIPPET_TEXT_MAX),
         type:  'ambiguous'
       });
       // [C] Consume this element's byte range to suppress its nested children

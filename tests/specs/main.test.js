@@ -264,6 +264,93 @@ describe('_extractLinks()', function () {
     var links = ctx._extractLinks(html);
     expect(links[0].text).toBe('Bold and italic');
   });
+
+  test('anchor text truncation does not split a surrogate pair', function () {
+    var ctx = createMainContext();
+    var maxLen = ctx.CONFIG.ANCHOR_TEXT_MAX_LENGTH; // 100
+    // Build anchor text that is exactly maxLen code units, with the last
+    // character being a surrogate pair (emoji 😀 = \uD83D\uDE00).
+    // The high surrogate lands at index maxLen-1, low at maxLen — a naive
+    // substring(0, maxLen) would orphan the high surrogate.
+    var filler = 'A'.repeat(maxLen - 1);
+    var emoji  = '\uD83D\uDE00';
+    var html = '<a href="https://example.com">' + filler + emoji + 'extra</a>';
+    var links = ctx._extractLinks(html);
+
+    // _safeSubstring must back off to maxLen-1 (dropping the emoji entirely)
+    expect(links[0].text).toBe(filler);
+    // Verify no orphaned surrogates in the result
+    for (var i = 0; i < links[0].text.length; i++) {
+      var code = links[0].text.charCodeAt(i);
+      expect(code < 0xD800 || code > 0xDFFF).toBe(true);
+    }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// _buildEmailData — surrogate-pair-safe body truncation
+// ---------------------------------------------------------------------------
+
+describe('_buildEmailData() surrogate-pair safety', function () {
+  function makeMsgMock(plainBody, htmlBody) {
+    return {
+      getSubject:     function () { return 'Test'; },
+      getFrom:        function () { return 'sender@example.com'; },
+      getDate:        function () { return new Date('2024-01-15'); },
+      getPlainBody:   function () { return plainBody; },
+      getBody:        function () { return htmlBody || plainBody; },
+      getRawContent:  function () { return ''; },
+      getHeader:      function () { return ''; },
+      getAttachments: function () { return []; }
+    };
+  }
+
+  test('body truncation does not split a surrogate pair', function () {
+    var ctx = createMainContext();
+    var maxLen = ctx.CONFIG.BODY_MAX_LENGTH;
+    // Place an emoji so its high surrogate is at maxLen-1
+    var filler = 'x'.repeat(maxLen - 1);
+    var emoji  = '\uD83D\uDE00';
+    var plainBody = filler + emoji + 'after';
+
+    var data = ctx._buildEmailData(makeMsgMock(plainBody), true);
+
+    // Must back off to maxLen-1, not orphan the high surrogate
+    expect(data.body.length).toBe(maxLen - 1);
+    for (var i = 0; i < data.body.length; i++) {
+      var code = data.body.charCodeAt(i);
+      expect(code < 0xD800 || code > 0xDFFF).toBe(true);
+    }
+  });
+
+  test('bodyForUrgency truncation does not split a surrogate pair', function () {
+    var ctx = createMainContext();
+    var maxLen = ctx.CONFIG.BODY_MAX_LENGTH;
+    var filler = 'x'.repeat(maxLen - 1);
+    var emoji  = '\uD83D\uDE00';
+    // htmlBody with no <img> tags so _plainBodyWithoutAltText passes it through
+    var htmlBody = '<p>' + filler + emoji + 'after</p>';
+
+    var data = ctx._buildEmailData(makeMsgMock('short', htmlBody), true);
+
+    expect(data.bodyForUrgency.length).toBeLessThanOrEqual(maxLen);
+    for (var i = 0; i < data.bodyForUrgency.length; i++) {
+      var code = data.bodyForUrgency.charCodeAt(i);
+      expect(code < 0xD800 || code > 0xDFFF).toBe(true);
+    }
+  });
+
+  test('body is not truncated when truncate is false', function () {
+    var ctx = createMainContext();
+    var maxLen = ctx.CONFIG.BODY_MAX_LENGTH;
+    var filler = 'x'.repeat(maxLen - 1);
+    var emoji  = '\uD83D\uDE00';
+    var plainBody = filler + emoji + 'after';
+
+    var data = ctx._buildEmailData(makeMsgMock(plainBody), false);
+
+    expect(data.body.length).toBe(plainBody.length);
+  });
 });
 
 // ---------------------------------------------------------------------------

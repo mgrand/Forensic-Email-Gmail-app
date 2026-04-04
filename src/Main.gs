@@ -236,9 +236,9 @@ function _buildEmailData(msg, truncate) {
     subject:        msg.getSubject(),
     from:           msg.getFrom(),
     date:           msg.getDate().toDateString(),
-    body:           _normalizeQuoteChars(truncate ? fullBody.substring(0, CONFIG.BODY_MAX_LENGTH) : fullBody),
+    body:           _normalizeQuoteChars(truncate ? _safeSubstring(fullBody, CONFIG.BODY_MAX_LENGTH) : fullBody),
     bodyForUrgency: truncate
-      ? _plainBodyWithoutAltText(htmlBody).substring(0, CONFIG.BODY_MAX_LENGTH)
+      ? _safeSubstring(_plainBodyWithoutAltText(htmlBody), CONFIG.BODY_MAX_LENGTH)
       : _plainBodyWithoutAltText(htmlBody),
     htmlBody:       htmlBody,
     links:          _extractLinks(htmlBody),
@@ -364,7 +364,7 @@ function _extractLinks(html) {
       .replace(/<[^>]+>/g, '')
       .replace(/\s+/g, ' ')
       .trim()
-      .substring(0, CONFIG.ANCHOR_TEXT_MAX_LENGTH);
+    text = _safeSubstring(text, CONFIG.ANCHOR_TEXT_MAX_LENGTH);
     links.push({ href: href, text: text });
   }
   return links;

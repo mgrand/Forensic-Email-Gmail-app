@@ -141,6 +141,20 @@ function _buildSummary(riskRating, indicators, mods) {
 // Internal helpers (shared across modules)
 // ─────────────────────────────────────────────────────────────────────────────
 
+// Surrogate-pair-safe substring: if the limit falls between the two code
+// units of a UTF-16 surrogate pair, back off by one so the pair is not split.
+// This prevents orphaned surrogates (displayed as U+FFFD) when truncating
+// text that contains emoji or characters outside the Basic Multilingual Plane.
+function _safeSubstring(str, maxLen) {
+  if (str.length <= maxLen) return str;
+  // High surrogate range: 0xD800–0xDBFF.  If the character at maxLen-1 is a
+  // high surrogate, its low surrogate partner is at maxLen — cutting here
+  // would split the pair.
+  var code = str.charCodeAt(maxLen - 1);
+  if (code >= 0xD800 && code <= 0xDBFF) maxLen--;
+  return str.substring(0, maxLen);
+}
+
 function _extractDomain(emailOrFrom) {
   if (!emailOrFrom) return '';
   var atIdx = emailOrFrom.lastIndexOf('@');
