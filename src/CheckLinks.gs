@@ -270,7 +270,7 @@ function checkLinks(links) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
-      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination — the true address is hidden until you click.\n' +
+      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination.\n' +
                    rtBlocks.join('\n')
     });
   }

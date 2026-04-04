@@ -4,7 +4,7 @@
   "modules": {
     "links": {
       "indicators": [
-        { "severity": "low", "category": "Redirect Tracking URLs", "description": "6 links" },
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "6 links pass through a third-party tracking service before reaching the final destination." },
         {
           "severity": "low", "category": "Redirect Tracking URLs",
           "description": "/Links to\\n• www\\.destination-one\\.com\\nare routed through click\\.tracker\\.example\\.com(?![\\s\\S]*• www\\.destination-one\\.com)/"
