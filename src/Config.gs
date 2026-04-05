@@ -66,9 +66,10 @@ var CONFIG = {
   EXCESSIVE_SUBDOMAIN_THRESHOLD: 4,
 
   // Word-count threshold for hidden-text classification. Elements with
-  // more words than this are promoted to MEDIUM severity because they are
-  // too long to be a button label, skip-navigation link, or CSS layout
-  // artifact, suggesting intentionally concealed content.
+  // more words than this are classified as definitively suspicious (Hidden Text,
+  // LOW severity) rather than ambiguous (Possible Hidden Text, LOW severity),
+  // because they are too long to be a button label, skip-navigation link, or
+  // CSS layout artifact.
   HIDDEN_TEXT_WORD_THRESHOLD: 10,
 
   // Minimum number of <img> tags required (combined with a low word count)
@@ -189,7 +190,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 458;
+var BUILD_NUMBER = 459;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -574,7 +575,7 @@ var URGENCY_CHECKS = [
     // payment-phishing and tech-support scams to embed fake support numbers that
     // route victims to attacker-controlled call centres.
     label: 'Obfuscated Phone Number',
-    severity: 'medium',
+    severity: 'high',
     strength: 'strong',
     context: 'where digits are replaced with visually similar letters — a technique used to include fake support numbers that bypass automated detection',
     patterns: [

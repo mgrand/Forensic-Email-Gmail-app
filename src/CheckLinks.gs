@@ -220,7 +220,7 @@ function checkLinks(links) {
   }
   if (punycodeLinks.length > 0) {
     indicators.push({
-      module: 'Link Analysis', severity: 'high',
+      module: 'Link Analysis', severity: 'medium',
       category: 'Homograph / Punycode Domains',
       description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' ' + _agree(punycodeLinks.length, 'uses', 'use') + ' domain names with special international characters — a technique that can make a fake site look identical to a real one in your browser\'s address bar.'
     });

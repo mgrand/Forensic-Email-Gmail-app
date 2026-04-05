@@ -11,6 +11,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - [Setup](#setup)
 - [Usage](#usage)
 - [Detection Modules](#detection-modules)
+- [Severity Levels](#severity-levels)
 - [Development workflow](#development-workflow)
 - [Release process](#release-process)
 - [Testing](#testing)
@@ -165,7 +166,7 @@ Analyzes every link extracted from the email HTML for eight issue types:
 |---|---|
 | High | Invisible Unicode in URL |
 | High | IP Address Links |
-| High | Homograph / Punycode Domains |
+| Medium | Homograph / Punycode Domains |
 | High | Anchor Text Mismatch |
 | High | Embedded Public Suffix |
 | Medium | URL Shorteners |
@@ -194,7 +195,7 @@ Scans the email subject line and plain-text body for eight categories of manipul
 | Medium | Urgency Tactics |
 | Medium | Prize / Lottery Scam |
 | Medium | Fear / Security Alert |
-| Medium | Obfuscated Phone Number |
+| High | Obfuscated Phone Number |
 
 ### Credential Harvesting
 Identifies language in the email body that requests sensitive personal or financial information. Checks for requests targeting passwords, Social Security numbers, credit and debit card numbers, one-time codes or OTPs, PINs, and bank account or routing numbers. This module catches both direct requests and softer phrasing (e.g. "please verify your password", "provide your billing information").
@@ -227,6 +228,21 @@ Examines the raw HTML source of the email for three structural deception techniq
 | Low | Hidden Text |
 | Low | Possible Hidden Text |
 | Low | Tracking Pixels |
+
+---
+
+## Severity Levels
+
+Each indicator is assigned one of six severity levels. The level reflects how strongly the detected pattern signals a real threat, and how commonly it appears in legitimate email.
+
+| Level | Meaning |
+|---|---|
+| **Critical** | Near-conclusive evidence of a malicious email. The technique has no legitimate use, or every independent authentication mechanism has failed simultaneously. A single critical indicator immediately raises the overall rating to CRITICAL. |
+| **High** | Strong evidence of active deception or an attack technique. The pattern rarely appears in legitimate email. A single high indicator raises the overall rating to HIGH. |
+| **Medium** | A meaningful signal that warrants attention, but the pattern also occurs in some legitimate email. Confidence increases when multiple medium indicators are present — three or more raise the overall rating to HIGH. |
+| **Low** | A weak or context-dependent signal. Common in legitimate email, but worth noting as a contributing factor alongside other findings. Three or more low indicators raise the overall rating to MEDIUM. |
+| **Info** | A purely informational observation with no inherent risk signal. Does not influence the overall rating under any circumstances. |
+| **Allowlisted** | The user has reviewed this specific finding and decided it is not a real threat. Allowlisted indicators are displayed but excluded from the risk rating entirely. |
 
 ---
 

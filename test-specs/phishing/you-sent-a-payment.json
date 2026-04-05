@@ -19,7 +19,7 @@
     "urgency": {
       "indicators": [
         {
-          "severity": "medium",
+          "severity": "high",
           "category": "Obfuscated Phone Number"
         }
       ]
