@@ -190,7 +190,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 459;
+var BUILD_NUMBER = 460;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -772,7 +772,7 @@ var CREDENTIAL_CHECKS = [
     category: 'Password',
     severity: 'high',
     patterns: [
-      /enter\s+your\s+password/i, /provide\s+your\s+password/i,
+      /(?<!-)enter\s+your\s+password/i, /provide\s+your\s+password/i,
       /confirm\s+your\s+password/i, /verify\s+your\s+password/i,
       /type\s+your\s+password/i, /input\s+your\s+password/i
     ]

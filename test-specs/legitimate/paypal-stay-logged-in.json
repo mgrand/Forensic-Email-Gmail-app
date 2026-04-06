@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/Stay logged in on this trusted device.eml",
+  "_description": "PayPal trusted-device notification — 're-enter your password' in body must not trigger Password indicator",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         {},
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html":          {}
+  }
+}

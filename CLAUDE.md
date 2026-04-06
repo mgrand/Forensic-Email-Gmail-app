@@ -10,6 +10,8 @@ Always use American English (USA) spelling in all code, comments, documentation,
 
 **Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely inside Apps Script — no external API calls, no API key required. It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
 
+**Website:** https://forensic-email.markgrand.com/home — the public-facing Google Sites website for the add-on. Use this as context for user-facing copy, feature descriptions, and marketing language.
+
 ## Dev commands
 
 ```bash
