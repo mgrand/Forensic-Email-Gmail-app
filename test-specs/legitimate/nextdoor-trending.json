@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Trending in your area today 👀_ 🩷A stunning sunrise, enjoy a spectacular day....eml",
+  "_description": "Nextdoor trending digest — app.link URLs must not trigger Embedded Public Suffix",
+  "modules": {
+    "links": {
+      "absentCategories": ["Embedded Public Suffix"]
+    }
+  }
+}
