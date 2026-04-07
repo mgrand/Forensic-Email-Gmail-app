@@ -1,0 +1,18 @@
+{
+  "email": "legitimate/Your new monthly statement is ready for you to review.eml",
+  "_description": "Mr. Cooper mortgage statement — FDCPA disclosure must not trigger Threats & Intimidation",
+  "modules": {
+    "auth":           { "noIndicators": true },
+    "routing":        { "noIndicators": true },
+    "typosquatting":  {},
+    "links":          {},
+    "urgency":        { "noIndicators": true },
+    "credentials":    { "noIndicators": true },
+    "attachments":    { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}

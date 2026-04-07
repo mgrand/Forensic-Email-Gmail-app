@@ -1,0 +1,478 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:a85:b0:50b:438c:414c with SMTP id ku5csp1855473qtb;
+        Mon, 6 Apr 2026 18:52:40 -0700 (PDT)
+X-Received: by 2002:a05:6820:1c83:b0:67e:42ca:bf0 with SMTP id 006d021491bc7-68220d45366mr8154951eaf.39.1775526760189;
+        Mon, 06 Apr 2026 18:52:40 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775526760; cv=none;
+        d=google.com; s=arc-20240605;
+        b=A+WcpjYjqgNhORW+EcqlE5NG7ly7Y9rHpZsGp1h1vvVdk5fyiIouGxeF1rv89NSfVf
+         pbEQBG9/pRCxvzrYKvCjkunkcX05rA9MUVk7xIQXcIa7GzCDVEEN6q7C1LVlUo8FmDSd
+         0j59NFInqMquHcaHwlWoHQ9Y0u0CXQfcbbOypsmP54AmR35U/xS02oz1SVUzpVZHElT4
+         sMYmXIRZcnFA50SMGoZzWeTIi1LSZ+oZB8WNJ1Ejq4y7nvPwZf59ynpRj63uIUOzBA6W
+         xpDJ1ZF0I3twIkkjd0rK8fOJx3pogqf8l15Wr8r2K4Do7RwRLEOqfgkyY8foB+g+xUbu
+         LfDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:reply-to:mime-version:list-help:date:subject:to:from
+         :dkim-signature;
+        bh=Ewe9ZFeM4RqV2quiNDj8QbDdpsQ0hIJWt6txUeYYljY=;
+        fh=f2En5Twst2a7ymbI0dX8cWVUJRGptGiMppClQQqFs6Q=;
+        b=lBGcG4a9loZqfeqxSMancykp6hgZPEQYYl6jQUgrDoYiEaaZ13ilj0/7yJ32Toxa5a
+         YO4LNdP2FKgMw1Iv+Ae22KCibwLCFbiwEc5IQ+q2HgZJWN3J8ld5KMDeS6Mf8k6ntMjB
+         KWzZzphpKmPHauOdJl2axkzUcKahL4dBQwJWs+PlRo95ZXbNyZYmLcfZE+ECuTh7ivSQ
+         yyvD+2sxj03jSP7kjuDeXtJOj64FRnk3MppSttBHdmOQUQX2GSsLXBec5MvzqEuzcwi5
+         qhPgIx2AFKvAqDBsBKQjfvcvDQfXQ0MhAEHMv2p+5KkSJbb7vvlhCj+qc+9Ik3vPNW5l
+         kgYw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.mylakeviewloan.com header.s=200608 header.b="J7/ZqlZn";
+       spf=pass (google.com: domain of bounce-gu3iqz2ydbju3ohudljdsglfza.60260@bounce.email.mylakeviewloan.com designates 199.122.120.181 as permitted sender) smtp.mailfrom=bounce-GU3IQZ2YDBJU3OHUDLJDSGLFZA.60260@bounce.email.mylakeviewloan.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.mylakeviewloan.com
+Return-Path: <bounce-GU3IQZ2YDBJU3OHUDLJDSGLFZA.60260@bounce.email.mylakeviewloan.com>
+Received: from mta.email.nationstarmail.com (mta.email.nationstarmail.com. [199.122.120.181])
+        by mx.google.com with ESMTPS id 586e51a60fabf-422eb263451si13370506fac.171.2026.04.06.18.52.38
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 06 Apr 2026 18:52:40 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-gu3iqz2ydbju3ohudljdsglfza.60260@bounce.email.mylakeviewloan.com designates 199.122.120.181 as permitted sender) client-ip=199.122.120.181;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.mylakeviewloan.com header.s=200608 header.b="J7/ZqlZn";
+       spf=pass (google.com: domain of bounce-gu3iqz2ydbju3ohudljdsglfza.60260@bounce.email.mylakeviewloan.com designates 199.122.120.181 as permitted sender) smtp.mailfrom=bounce-GU3IQZ2YDBJU3OHUDLJDSGLFZA.60260@bounce.email.mylakeviewloan.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.mylakeviewloan.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=email.mylakeviewloan.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:Content-Type;
+ i=donotreply@email.mylakeviewloan.com;
+ bh=Ewe9ZFeM4RqV2quiNDj8QbDdpsQ0hIJWt6txUeYYljY=;
+ b=J7/ZqlZn5p8JhuI5uE0NkSgKLZWW74pkK9QRQXv4M8lAaf+Wkd8nvv5mjhPYtW9Udb7P8VpWkXS3
+   O74lzPF0lIe0NUh0ZrnhIoxWQKrgTZqtT+wJtKURQewFmfjuFTOOI0jjDJ6TeHa2D5g0elLaf+VG
+   nu/Zy2nc0ouRj4ZWvxk=
+Received: by mta.email.nationstarmail.com id hqhhmg2fmd4v for <mgrand@markgrand.com>; Tue, 7 Apr 2026 01:52:38 +0000 (envelope-from <bounce-GU3IQZ2YDBJU3OHUDLJDSGLFZA.60260@bounce.email.mylakeviewloan.com>)
+From: "Mr. Cooper" <donotreply@email.mylakeviewloan.com>
+To: <mgrand@markgrand.com>
+Subject: Your new monthly statement is ready for you to review
+Date: Mon, 06 Apr 2026 19:52:38 -0600
+List-Help: <https://click.email.mylakeviewloan.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MjAwMDE2NTgiLCJzIjoiMzMzNDEzODY4IiwibGlkIjoiNTk1NyIsImoiOiIzNzUwOTA1IiwiamIiOiIxNDkwIiwiZCI6IjYwMjYwIn0.Nij8CFFKi7Tbr-CXT9B8I94wIiCp29fmkgWS3Mb8v-c>
+MIME-Version: 1.0
+Reply-To: "Lakeview" <reply-GTGRIGQNM3LE3PLY3OQ6HE3TOY.60260@email.mylakeviewloan.com>
+X-SFMC-Stack: 6
+x-job: 520001658_3750905
+Message-ID: <90ff8324-7398-4b3f-b908-9dfd8cbf5fbb@ind1s06mta1524.xt.local>
+Content-Type: multipart/alternative;
+	boundary="CJfq8EgS9YBt=_?:"
+
+This is a multi-part message in MIME format.
+
+--CJfq8EgS9YBt=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+ 
+ 
+YOUR STATEMENT IS READY 
+
+ 
+  
+  
+ Here's Your Statement, 
+
+ Paper-Free 
+
+Your new monthly statement is now ready for your review. Just a reminder, you won't be getting this in the mail. If you have any questions, feel free to 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6Ijc2NzFlYTljLTQzMTMtNDVmYy04MGU4LTBlZjQ3ODc4NzAzYyIsImRla1ZlcnNpb24iOjEsIml2IjoiNjE1cE9HcEc1b1pWZ2hMQmwxbUNrQT09IiwiY2lwaGVyVGV4dCI6IjFUbHIyRWNGM1JOT1ErQTJaSHhMck9jazBGbEVGVDdHT1hqdjB0Q0YrY2ZYdHZCUW1Bemp0ejF6S3luZE5ZV0hrd2R6QndTeUxnYStKUWU1eE1Pa2RCNXpTWlNGN3U2VzYxNXBPR3BHNW9aVmdoTEJsMW1Da0E9PSIsImF1dGhUYWciOiJ2aVVIdWNURHBIUWVjMG1VaGU3dWxnPT0ifQ%3D%3D 
+contact us. 
+
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImZhYjJhNmNhLWQ1MTAtNDg3NC1hZWM3LTMxZDg0MzcxMGY4OCIsImRla1ZlcnNpb24iOjEsIml2IjoiK0p4NlYxakdLS0FXd1hnYy9kbnhqdz09IiwiY2lwaGVyVGV4dCI6IkZVbmxOcTBRM1NOZGVqV2tXMHV0RE91R2R1ckVVVmF6QW5FQ3BSZldGTnh6UjlXNktEbjM1SlJabGZSU2dkdElCZXZtRWxDWWhoSk1QSnI3VUFabjBDT2d0NHhTeTRFcCtKeDZWMWpHS0tBV3dYZ2MvZG54anc9PSIsImF1dGhUYWciOiJURHlhKzFBR1o5QWpvTGVNVXN1QktRPT0ifQ%3D%3D 
+View My Statement 
+
+ 
+ 
+
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjFjMTM2NmQ5LTIyZmItNDVmYy05YjI4LWY3MDEwOGM2NmNkNyIsImRla1ZlcnNpb24iOjEsIml2IjoiMll6WitXa3VoaEdnZStGdTBUZVpFQT09IiwiY2lwaGVyVGV4dCI6ImUxUVhMcDFBL3ROY284amRWSldPQmJzR3BDeTJCSVQ5TCtySEYxbkhvQ3F6ZnI2N24xWlpIS3dvRWZDQnovMGlSL1lNNXhKNVowdTBDblpPMHZqT3U5YzllcTFkeEpOeTJZelorV2t1aGhHZ2UrRnUwVGVaRUE9PSIsImF1dGhUYWciOiJ0QXAyVHRMNHpydlhQWHF0WGNTVGNnPT0ifQ%3D%3D 
+Terms of Use  | 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjJiNTE2OTFjLWRjMzYtNDIzNy1hY2VhLTQzMTgwNmYxYWUwYyIsImRla1ZlcnNpb24iOjEsIml2IjoiOCszVXVVWWFRWWgzdDJraXA5SDN0UT09IiwiY2lwaGVyVGV4dCI6InFsWUFjQTFxZVNWcml6NWc2eXhSYUxweGhrZ0lrU0pzKzE2MnRjSmZjejZTMkNWUTFQcWlwR0JpcC9FTm9GdjJLZzFxSU5wOGwxN2IraWtxZjZJS1BPQ0dWSFVBVGdyTjgrM1V1VVlhUVloM3Qya2lwOUgzdFE9PSIsImF1dGhUYWciOiIyL29wS24raUNqemdobFIxQUU0S3pRPT0ifQ%3D%3D 
+Privacy  | 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImQ4YWEzZDVkLTIzN2EtNDJlNy04OGE4LWIwNDUzYTc5ZmU5MiIsImRla1ZlcnNpb24iOjEsIml2IjoiMUx5YWtIZXovK01aN1lqaTE4RUpHUT09IiwiY2lwaGVyVGV4dCI6IkF3SW5DOWIwTGc1RjgvMkNhSEZKTzIzUnNkM0RmZGs1K0lBUDlDdXlhbEhrMkdmVFlLR1NkYU5sdTE5N3lsVzh4ZURBbGNNRnRrbCs4N2NiWXl3UndKTVUvSnRFNDVaUDFMeWFrSGV6LytNWjdZamkxOEVKR1E9PSIsImF1dGhUYWciOiJmdk8zRzJNc0VjQ1RGUHliUk9PV1R3PT0ifQ%3D%3D 
+Licensing Information  | 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImRhNzZmMzQ0LTE1YTYtNDVkNS1hZTJjLTBkNWRlODkxNTgyNCIsImRla1ZlcnNpb24iOjEsIml2IjoiRFZNZFJYb294UisrOW9YdWVKNUV4UT09IiwiY2lwaGVyVGV4dCI6ImpDZ2dtcGhIYlpVWndUQzNIMHI0eWF3cG9pTWhJWUk5czIvSS9zQlFhditFV0MyMFg3S1pLZFdkRXZhU1JjTk9sQnQyUndZYkQwbndwaXZtUWJldjlvOXRMdUJKckhUSERWTWRSWG9veFIrKzlvWHVlSjVFeFE9PSIsImF1dGhUYWciOiI4S1lyNWtHM3IvYVBiUzdnU2F4MHh3PT0ifQ%3D%3D 
+CA, NV, SC & WA Residents 
+
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImVlYTEyN2I3LTM5ZDktNGNlYy1iMzU2LWVhMmUxZmMyNzQ0NyIsImRla1ZlcnNpb24iOjEsIml2IjoiSENRSmdqTTVoRWxuQnZTOXhQdGJ0Zz09IiwiY2lwaGVyVGV4dCI6IlpOUG1IcUhKNzU4cTdEeEtvSVk1TUtObUxxNzhOa1V5MzZYNzNEK0ZacHdCWVZ0eGFpckVwd2VtWkNFWGxwNWhWUCtPbXhNczFXQ0psN0tIdnRDanMrYlJQbFZWUElzakhDUUpnak01aEVsbkJ2Uzl4UHRidGc9PSIsImF1dGhUYWciOiJpWmV5aDc3UW83UG0wVDVWVlR5TEl3PT0ifQ%3D%3D 
+Complaints  | 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjMzYTgzZDJjLWM2OWItNGZiMi1hZjVlLTQyZTA0NWEyZDdkZCIsImRla1ZlcnNpb24iOjEsIml2IjoiM2Rra0dvV09TWlNDWTM5V01VRHBadz09IiwiY2lwaGVyVGV4dCI6Im9mcVRSSGxnV25UZ1ozNVRZTFpycU1BMzlOcVRBc1pMczNQcnVFTFdwZnljc2pSeEhNcURLNkcyUWJhQzBBZ1NHVG5EbytBVGtub1BtK2U0dGVtYU0wTnhXSTBTM1BoMzNka2tHb1dPU1pTQ1kzOVdNVURwWnc9PSIsImF1dGhUYWciOiJENXZudUxYcG1qTkRjVmlORXR6NGR3PT0ifQ%3D%3D 
+Update Profile 
+
+This email is to keep you informed about your Champion Mortgage account, including service
+
+ updates and other information about your account.
+
+Questions? Please don’t respond to this email. Instead, just 
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImIxNzUyOTAxLTUyY2UtNDU4MS05YzhjLTI5YjE2ZDI5YWU2MCIsImRla1ZlcnNpb24iOjEsIml2IjoiL1RsNVhVQ2pDRk5HWWlZbkNiY2R6QT09IiwiY2lwaGVyVGV4dCI6ImhvOG03YlFOS09LeEQ2OGVYczdlcERVbmFjLzQ4RGV1bjZHL3FRb3l6SVY2SXVxc09RaVJTYjZTMFRmMmd3cmZzMDJuT1R4a0dmclZ2OTdXeDY1eUNQZXNxTjdpNFRzQi9UbDVYVUNqQ0ZOR1lpWW5DYmNkekE9PSIsImF1dGhUYWciOiIxYi9lMXNldWNnajNyS2plNHVFN0FRPT0ifQ%3D%3D 
+contact us. 
+
+Champion Mortgage Company (NMLS #3030) 
+
+https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImFjMDVkYjNmLWYzYmQtNGM4YS04MTYyLWIxYTNkNzdhYTI5OCIsImRla1ZlcnNpb24iOjEsIml2IjoicUl4SDFrYWJxWVZESncwa3FVQ1luZz09IiwiY2lwaGVyVGV4dCI6ImIvVGhnVGpzYStXM3ZjRlRnejlaN3cvYlNCQjFOWmU4Y1lmOVc0OUxjbm96cnAzUEVhWk10MDE5WTYvdW9hTnJCYlNCR3U0TThWaUhaSk5IeDArNldDZVhRblE4NWFiY3FJeEgxa2FicVlWREp3MGtxVUNZbmc9PSIsImF1dGhUYWciOiJoMlNUUjhkUHVsZ25sMEowUE9XbTNBPT0ifQ%3D%3D 
+www.nmlsconsumeraccess.org 
+
+Champion Mortgage Company (NMLS #3030) performs servicing duties for your loan account. 
+
+ This email was sent by: Champion Mortgage Company (NMLS #3030) 
+
+ 8950 Cypress Waters Blvd., Coppell, TX 75019 
+
+The following disclosure is made pursuant to the requirements of the Fair Debt Collection Practices Act or other law or regulation; Champion Mortgage Company (NMLS #3030) is servicing your mortgage loan on behalf of Lakeview Loan Servicing, LLC and is considered a debt collector. This document is an attempt to collect a debt, and any information obtained will be used for that purpose. Note: If your obligation has been discharged in bankruptcy, is subject to the automatic stay or is provided for in a confirmed plan, this communication is for regulatory compliance and/or informational purposes only, and does not constitute an attempt to collect a debt or to impose personal liability for such obligation.
+
+
+ If you are a successor in interest (received the property from a relative through death, devise, or divorce, and you are not a borrower on the loan) that has not assumed, or otherwise become obligated on the debt, this communication is for informational purposes only and is not an attempt to collect a debt from you personally.
+
+ 
+  This email was sent by: Nationstar Mortgage LLC d/b/a Mr. Cooper
+
+ 8950 Cypress Waters Blvd., Coppell, TX 75019 
+https://click.email.mylakeviewloan.com/profile_center.aspx?qs=eyJkZWtJZCI6IjY5OTg3MzczLTI1ZDMtNGU5Ny1iZjI0LWMwMzRmZDBiMWVhNCIsImRla1ZlcnNpb24iOjEsIml2IjoiVjkwREgxUmkxR2dwVnZoaUNMK1MxZz09IiwiY2lwaGVyVGV4dCI6IlF4VFpRTkxtV2tVNFllTENqZ3pUL1dZMllaVWRzc0lhejc0WmxCNzNMR2JRNHkxWS9YSDVEdmZ1eXhqZGw0QnpqOWJBNXk3TERvODRQTUlVNi9GOGdSWmNBbERzdWZ6M2xqRTB4dEFsUS9acXFodVpyUzlYM1FNZlZHTFVhQ2xXK0dJSXY1TFciLCJhdXRoVGFnIjoiL1BlV01UVEcwQ1ZEOW1xcUc1bXRMdz09In0%3D 
+Update Profile 
+
+ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 
+
+--CJfq8EgS9YBt=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/>
+<meta name="format-detection" content="telephone=no" />
+<meta http-equiv="pragma" content="no-cache" />
+<meta http-equiv="expires" content="-1" />
+<meta http-equiv="cache-control" content="no-cache" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<!--Stops windows phone from stripping css-->
+<title></title>
+<!--[if mso]> <style type=”text/css”> body, div, p, a, h1, h2, h3, h4, h5, h6, li, table, td, th, span { font-family: Arial, sans-serif !important; font-weight:normal;} </style> <![endif]--> 
+<!-- FOR OUTLOOK DPI SCALING --> 
+<!--[if gte mso 9]> <xml>     <o:OfficeDocumentSettings>     <o:AllowPNG/>     <o:PixelsPerInch>96</o:PixelsPerInch>     </o:OfficeDocumentSettings> </xml> <![endif]-->
+<link href="https://fonts.googleapis.com/css?family=Lato: 300,400,500,600,700,800,900" rel="stylesheet">
+<style class="media" type="text/css">
+#outlook a {
+    padding: 0;
+}
+*[id]#main .ExternalClass {
+    width: 100%;
+}
+*[id]#main .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass th, .ExternalClass div {
+    line-height: 100%;
+}
+*[id]#main table th {
+    border-collapse: collapse;
+}
+*[id]#main * {
+    box-sizing: border-box;
+    -moz-box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+}
+*[id]#main {
+    line-height: 100% !important;
+}
+*[id]#main #preview {
+    display: none;
+}
+div, p, a, li, th {
+    -webkit-text-size-adjust: none;
+}
+
+@media only screen and (max-width: 600px) {
+.wrap {
+    width: 100% !important;
+}
+.wrap95 {
+    width: 90% !important;
+}
+.wrap90 {
+    width: 80% !important;
+}
+.wrap77 {
+    width: 77% !important;
+}
+.slim {
+    width: 200px !important;
+}
+.hide {
+    display: none !important;
+}
+.shift {
+    display: block !important;
+    width: 100% !important;
+}
+}
+</style>
+<style>
+@media only screen and (max-width: 480px) {
+/* Targets Gmail */
+u ~ div .full-wrap {
+    min-width: 100vw;
+}
+u ~ div .full-wrap a {
+    color: inherit;
+    text-decoration: none;
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+}
+/* Targets Gmail on Android */
+div > u ~ div .full-wrap {
+    min-width: 100%;
+}
+div > u ~ div .wrap75 {
+    width: 80% !important;
+}
+}
+</style>
+<style>
+@media only screen and (max-width: 480px) {
+#MessageViewBody {
+    width: 100% !important;
+}
+}
+</style>
+ <!--  --> 
+</head>
+
+<body width="100%" style="font-family: Arial, sans-serif;padding:0;background-color:#efeeee;">
+<div style="background-color:#efeeee; width:100%; height:100%;" class="full-wrap"> 
+  
+  <!-- Insert &zwnj;&nbsp; hack after hidden preview text --> 
+  
+  <!-- Wrapper -->
+  <table width="600" class="wrap"  border="0" cellpadding="0" cellspacing="0" align="center" style="Margin:auto;">
+    <tr>
+      <th width="100%" style="Margin:0;padding:0;background-color:#efeeed;"> <table id="main" width="90%" class="wrap" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+          <!-----header-----> 
+          <tr>
+  <th width="100%" style="Margin:0;padding:0;"> 
+   <table width="100%" class="wrap"  border="0" cellpadding="0" cellspacing="0" align="center" style="Margin:0 auto;background-color:#196c92;" role="presentation">
+    <tr>
+     <th width="100%" height="5" style="Margin:0;padding:0;background-color:#196c92;"> </th>
+   </tr>
+   <tr>
+     <th width="100%" style="Margin:0;padding:0;background-color:#196c92;"> <table width="263" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;width:197.25pt;" role="presentation">
+      <tr>
+     <th width="33" style="Margin:0;padding:0;text-align:center;"> <img src="http://image.email.nationstarmail.com/lib/fe9a12727661067e75/m/2/ffba2d4d-5d76-41e2-97c6-e83db72dd52f.png" style="border:0;border:none;display:inline-block;"> </th>
+     <th width="230"  style="Margin:0;padding:0;background-color:#196c92;text-align:center;font-family:'Lato', sans-serif;color:#ffffff;line-height:1.2;font-weight:normal;font-size:16px;">YOUR STATEMENT IS READY </th>
+      </tr>
+    </table>
+     </th>
+   </tr>
+   <tr>
+     <th width="100%" height="5" style="Margin:0;padding:0;background-color:#196c92;"> </th>
+   </tr>
+    </table>
+  </th>
+</tr> 
+          <!-------endheader-----> 
+          <!-----mrcoopertoletter----------> 
+          <tr>
+  <th width="100%" height="20" style="Margin:0;padding:0;background-color:#efeeed;"> </th>
+</tr>
+<tr>
+  <th width="100%" style="Margin:0;padding:0;background-color:#efeeed;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;text-align:center;"> <img alt="Mr. Cooper" src="http://image.email.nationstarmail.com/lib/fe9a12727661067e75/m/2/464900ee-7660-46e1-9419-f42811086716.png" width="117" style="display:inline-block;border:0;border:none;"> </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="20" style="Margin:0;padding:0;background-color:#efeeed;"> </th>
+</tr>
+<!----bstart------>
+<tr>
+  <th width="100%" height="20" style="Margin:0;padding:0;background-color:#ffffff;"> </th>
+</tr>
+<tr>
+  <th width="100%" style="Margin:0;padding:0;background-color:#ffffff;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;text-align:center;"> <img src="http://image.email.nationstarmail.com/lib/fe9a12727661067e75/m/2/fe64ae74-45f4-4374-8a16-a2918d490682.png"  style="border:0;border:none;display:inline-block;"> </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="20" style="Margin:0;padding:0;background-color:#ffffff;"> </th>
+</tr>
+ 
+          <!-----endMrCoopertoletter------> 
+          <!---body----->
+          <tr>
+            <th width="100%" style="Margin:0;padding:0;background-color:#ffffff;"> <table  width="80%" class="wrap90" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+                <tr>
+                  <th width="100%" style="Margin:0;padding:0;font-family:'Lato', Arial, Helvetica, sans-serif;line-height:1.3;font-size:15pt;color:#044361;font-weight:bold;text-align:center;">Here's Your Statement, <br class="hide">
+                    Paper-Free </th>
+                </tr>
+              </table>
+            </th>
+          </tr>
+          <tr>
+            <th width="100%" height="20" style="Margin:0;padding:0;background-color:#ffffff;"> </th>
+          </tr>
+          <tr>
+            <th width="100%" style="Margin:0;padding:0;background-color:#ffffff;"> <table  width="80%" class="wrap90" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+                <tr>
+                  <th width="100%" style="Margin:0;padding:0;font-family:'Lato', Arial, Helvetica, sans-serif;line-height:1.3;font-size:12pt;color:#044361;font-weight:normal;text-align:center;">Your new monthly statement is now ready for your review. Just a reminder, you won't be getting this in the mail. If you have any questions, feel free to <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjZiNTgwODNkLWYzYmEtNDhhMS04NThjLTVmMWFlOTU3NGFiZSIsImRla1ZlcnNpb24iOjEsIml2IjoianpwUUJuYzU3aDgzTGtFaGJDc2Q0UT09IiwiY2lwaGVyVGV4dCI6Ik11UmxYN3pjR2NpRkVCaXEvcHIxd2trMzdvY0g0RVh6SlpEd01sRThicGlmamMxWG9yYWZILzlxeFg3TXdzTjZoYkt6S2ZYVDJ6UHFYUklYbEFnc1BUaU8vMXQ3a041cGp6cFFCbmM1N2g4M0xrRWhiQ3NkNFE9PSIsImF1dGhUYWciOiI2bDBTRjVRSUxEMDRqdjliZTVEZWFRPT0ifQ%3D%3D" style="text-decoration:underline; color:#044361;"  target="_blank">contact us.</a></th>
+                </tr>
+              </table>
+            </th>
+          </tr>
+          <tr>
+            <th width="100%" height="20" style="Margin:0;padding:0;background-color:#ffffff;"> </th>
+          </tr>
+          <tr>
+            <th width="100%" style="Margin:0;padding:0;background-color:#ffffff;"> <table width="260" class="wrapt" height="41" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;width:195pt;" role="presentation">
+                <tr>
+                  <th width="100%" height="41" style="Margin:0; padding:0; color:#084261; font-family:'Lato', Arial, sans-serif; font-size:14px; font-weight:bold; text-align:center; border-radius:45px; background-color:#196C92;"><a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImE1YTVkNjIxLThiMWYtNDMwMS1iYWRhLWE2ODJkYmQ4MDRkNyIsImRla1ZlcnNpb24iOjEsIml2IjoiZnZPZlNLNnFmYUltbGxFa1NUVFFaQT09IiwiY2lwaGVyVGV4dCI6IkVoeWNzSUJmaHNod0VMbWZZZ01laUZRWEJtZFd0T2swWGhiWTJrZWU5VU9rN3pYMW5xb0lUNVVOWERZQmFqVnRIMDNyZmVjdnZuU1JEdm5rbXFieFNKWVRZUkI3cVpOc2Z2T2ZTSzZxZmFJbWxsRWtTVFRRWkE9PSIsImF1dGhUYWciOiJrUTc1NUpxbThVaVdFMkVRZTZtVGJBPT0ifQ%3D%3D"  width="100%"  style="display:block; color:#ffffff; text-decoration:none; line-height:41px;">View My Statement</a> </th>
+                </tr>
+              </table>
+            </th>
+          </tr>
+          <tr>
+            <th width="100%" height="20" style="Margin:0;padding:0;background-color:#ffffff;"> </th>
+          </tr>
+          <!-------bend--->
+        </table></th>
+    </tr>
+    <!--------------------> 
+    <!------------>
+<table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th width="100%" style="Margin:0;padding:0;background-color:#efeeee;"> <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;"> <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjMzZTAzMjRiLTY4OGEtNDBlMC1iYjU0LWUyNjU5NTE2ODc2ZSIsImRla1ZlcnNpb24iOjEsIml2IjoiS3ZUTE5jdmZVckcyWjE5YndyTmQ3Zz09IiwiY2lwaGVyVGV4dCI6IllDYXZCalFHQWxSYjIvaHY4T3gxZHEwa2ZMSXVsZzcyd0xyakVuUzhzZ0tweUY4MU1sU0xMRVRuNmRDenlNN2d2US9IRGl0Y3l5Ykh4OUNPUFV4TTMrVk5zRW1vQklPWUt2VExOY3ZmVXJHMloxOWJ3ck5kN2c9PSIsImF1dGhUYWciOiJ4OGZRamoxTVROL2xUYkJKcUFTRG1BPT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">Terms of Use</a> | 
+<a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6Ijc3Y2Y4YjU1LWM4NDAtNDUwNy1iMTM3LWM2Y2UwZjExOWQyMSIsImRla1ZlcnNpb24iOjEsIml2IjoiUWhTQmlCTlA1UXZ5TzI4WU9sek1Qdz09IiwiY2lwaGVyVGV4dCI6IkVGZDdZTStuSWszVStnKzJBb284TEp6NFA3OVFGMGd1dVZoYVFxM29WUGJhQk5JL2JjakxsZUQ3ZXBsdlBOYy9acFNpblBGOWxOV3J0Si83bVgrSkFPQjN0c01vaGprN1FoU0JpQk5QNVF2eU8yOFlPbHpNUHc9PSIsImF1dGhUYWciOiJxN1NmKzVsL2lRRGdkN2JES0lZNU93PT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">Privacy</a> | <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6Ijk3YjVjZGIyLTIyNGYtNDQ2MC05YTIzLWFlOGFjZjZkYzU0YyIsImRla1ZlcnNpb24iOjEsIml2IjoiT0JuWmJYUGN4SmFnTCt1bjlIOW1wUT09IiwiY2lwaGVyVGV4dCI6InNGK3ZaUEROZnRrUFovVStheHdsSjZTWWNUNm9SUE9rMWdSWjdwQWk4UTFoN0hlVkt6QmMxWWRod3ZzcGlONjM5MHowY1o3dG50YkpmRnVzaUZxTVVxQWlTVXRHU3p0cU9CblpiWFBjeEphZ0wrdW45SDltcFE9PSIsImF1dGhUYWciOiJ5WHhickloYWpGS2dJa2xMUmtzN2FnPT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">Licensing Information</a> | 
+<a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImRlMTkwZGUzLWE2YTAtNDZlZi04MDYwLTA4NWQwMjg3YjVmMiIsImRla1ZlcnNpb24iOjEsIml2IjoickRPbER3Tnl2czZDQmM0Z3Rmd29nZz09IiwiY2lwaGVyVGV4dCI6IlNpWXBmb1VJMUFwUXBUYmZNNGhPZjlsSFl4SWJKUHNqcS9JcUREajE2a0ZOUFhJc2ZTMmxvbGQ1ZjN6UmVicVRtUFBrcjBWN0lSY0RyVGtiNVpWSUNSSWtWMk1aWFZBL3JET2xEd055dnM2Q0JjNGd0ZndvZ2c9PSIsImF1dGhUYWciOiJBNjA1RytXVlNBa1NKRmRqR1YxUVB3PT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">CA, NV, SC &amp; WA Residents</a> </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="5" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th width="100%" style="Margin:0;padding:0;background-color:#efeeee;"> <table width="100%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;"> <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImYzYjA2ODBmLTRhOWQtNGUxNi04NWEwLTUyZjgxZWE5ODBhYyIsImRla1ZlcnNpb24iOjEsIml2IjoidlJmZ1pmV3ZBcjFpY3hFZENMU3F5UT09IiwiY2lwaGVyVGV4dCI6Imp1bmplQWpSQ3AyMlZzR0NSVWlHUFlkOGlaS1YwOS95Tzk3a05vTVc0OEZ2cmdtVXJQSlRXcGxNMGVKeTZhU2FIVzVCNHp6aUt2MDJyWFgzVUtpQ2loSmZ3ZXFqMnNQQnZSZmdaZld2QXIxaWN4RWRDTFNxeVE9PSIsImF1dGhUYWciOiJOcTExOTFDb2dvb1NYOEhxbzlyRHdRPT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">Complaints</a> | 
+<a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjRhZjhlYmRkLWE4NWUtNDY1MS1iMzgwLWM3MjM0ODY2N2UwNiIsImRla1ZlcnNpb24iOjEsIml2IjoiZGhmcXVIR3lkdndyMTBQOE5qTjhHQT09IiwiY2lwaGVyVGV4dCI6IkYrcGZGbHpIUVZEZ2pSOWhBOHB1MUxuOFdXa01lTmRleHZFME5oUklGaTREWTI0aUlPZDZQN2FXaUkyT3h4cUZROXJvOFgwVE5oS3lEZ2d3OHVpaTd0Tk1kL3ViSTJQcWRoZnF1SEd5ZHZ3cjEwUDhOak44R0E9PSIsImF1dGhUYWciOiJzZzRJTVBMb291N1RUSGY3bXlOajZnPT0ifQ%3D%3D"  target="_blank" style="color:#000000;text-decoration:underline;">Update Profile</a> </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th align="center" valign="top" width="100%" style="Margin:0;padding:0;background-color:#efeeee;"><table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;">This email is to keep you informed about your Champion Mortgage account, including service<br class="hide">
+          updates and other information about your account.</th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="10" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th align="center" valign="top" width="100%" style="Margin:0;padding:0;background-color:#efeeee;"><table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;">Questions? Please don’t respond to this email. Instead, just <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6IjExNTY3ZDE2LTcxYzUtNDVmMy05NjE3LTdiMDkyOTBiMTliMSIsImRla1ZlcnNpb24iOjEsIml2IjoiT1pMREExeXA5T2xDTU0wN3E1L2twdz09IiwiY2lwaGVyVGV4dCI6IlhTRDNkeUZ2SXdVY2o2SnlvMG5ud2ozQkFrY0VCbzZQYVNMaUtZVDdKUVZDQ08rV01BRk9INEFxS2JLclE3MTZMSW9ycXkxeVpDWFpjTCtiTklsYkdPbDRNbEluVzFWRU9aTERBMXlwOU9sQ01NMDdxNS9rcHc9PSIsImF1dGhUYWciOiIyWEMvbXpTSld4anBlREpTSjF0VlJBPT0ifQ%3D%3D" style="color:#000000;">contact us.</a></th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th align="center" valign="top" width="100%" style="Margin:0;padding:0;background-color:#efeeee;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;">Champion Mortgage Company (NMLS #3030) <br>
+          <a href="https://click.email.mylakeviewloan.com/?qs=eyJkZWtJZCI6ImYyYjYzYWRlLTcxZjgtNGQ2MS05NjlkLTAyNWY5NjBlZjk5MSIsImRla1ZlcnNpb24iOjEsIml2IjoiNDRHSWlWdk93S0M5dkNGRVdLYnFiQT09IiwiY2lwaGVyVGV4dCI6ImJWdzJGT210dGlzN0k3bTI3ZWUzaVRzUGtiL001aFBMVEJGT1RSVUZsanljUUhuMXJEWEhqcXJiQnBncXVrbUplM2UzQzdoaVNrbWk4NkkvTklvSlIyRUJNRk9xTGk2cTQ0R0lpVnZPd0tDOXZDRkVXS2JxYkE9PSIsImF1dGhUYWciOiJvdk9pUHpTS0NVZGhBVEJUcWk0dXFnPT0ifQ%3D%3D" style="color:#000000;text-decoration:underline;">www.nmlsconsumeraccess.org</a> </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="20" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th align="center" valign="top" width="100%" style="Margin:0;padding:0;background-color:#efeeee;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center;">Champion Mortgage Company (NMLS #3030) performs servicing duties for your loan account. </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th align="center" valign="top" width="100%" style="Margin:0;padding:0;text-align:center;background-color:#efeeee;"> <img src="https://image.email.nationstarmail.com/lib/fe90127477660c7871/m/1/49ef1ff8-732b-43c4-aaa6-4633ae27cd4e.png" width="54" alt="EQUAL HOUSING OPPORTUNITY" title="EQUAL HOUSING OPPORTUNITY" style="display:inline-block;border:0;border:none;"> </th>
+</tr>
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th width="100%"  style="Margin:0;padding:0;background-color:#efeeee;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center"> This email was sent by: Champion Mortgage Company (NMLS #3030) <br>
+          8950 Cypress Waters Blvd., Coppell, TX 75019 </th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+<tr>
+  <th width="100%"  style="Margin:0;padding:0;background-color:#efeeee;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" style="Margin:auto;" role="presentation">
+      <tr>
+        <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#000000;line-height:1.3;font-size:10px;text-align:center">
+<strong>The following disclosure is made pursuant to the requirements of the Fair Debt Collection Practices Act or other law or regulation; Champion Mortgage Company (NMLS #3030) is servicing your mortgage loan on behalf of Lakeview Loan Servicing, LLC and is considered a debt collector. This document is an attempt to collect a debt, and any information obtained will be used for that purpose. Note: If your obligation has been discharged in bankruptcy, is subject to the automatic stay or is provided for in a confirmed plan, this communication is for regulatory compliance and/or informational purposes only, and does not constitute an attempt to collect a debt or to impose personal liability for such obligation.</strong><br>
+          <br>
+          If you are a successor in interest (received the property from a relative through death, devise, or divorce, and you are not a borrower on the loan) that has not assumed, or otherwise become obligated on the debt, this communication is for informational purposes only and is not an attempt to collect a debt from you personally.</th>
+      </tr>
+    </table>
+  </th>
+</tr>
+<!----extralegal1--------->
+<tr>
+  <th width="100%" height="30" style="Margin:0;padding:0;background-color:#efeeee;"> </th>
+</tr>
+</table>
+<!-------->   
+    <!-------->
+    <tr>
+      <th width="100%"  style="display:none;"> <table width="95%" align="center" border="0" cellpadding="0" cellspacing="0" style="display:none;">
+          <tr>
+            <th width="100%" style="Margin:0;padding:0;font-weight:normal;font-family:Arial, Helvetica, sans-serif;color:#efeeee;line-height:0;font-size:0px;display:none;"> This email was sent by: Nationstar Mortgage LLC d/b/a Mr. Cooper<br>
+              8950 Cypress Waters Blvd., Coppell, TX 75019 <a href="https://click.email.mylakeviewloan.com/profile_center.aspx?qs=eyJkZWtJZCI6IjgyY2JmYzIyLTBmYjYtNDdmMS04ZWI1LTM4MGFlZTYyNmE5NiIsImRla1ZlcnNpb24iOjEsIml2IjoiNVRtMDJteVo5bkgrTGlxK1RvR1BNZz09IiwiY2lwaGVyVGV4dCI6IlphWG9WMGNFcForS3E1VC9OcXhJbXpuSjVjdDJxU3hldFVZc1N4WmRmbnRnY05nLzdiamVob05ESVdGaC91eUxpL0Y4aEtseU9wQytrV0xneVFkaDBjbkhJRHpEYU9SUGY0WWFNeW8xeEtmR2tiRmZYZ1RsT2JUYWJKbjJjZjR1S3I1T2dZOHkiLCJhdXRoVGFnIjoiNUU5L2hob3pLalhFcDhhUnNWOWVCQT09In0%3D"  style="display:none;">Update Profile</a> </th>
+          </tr>
+        </table>
+      </th>
+    </tr>
+  </table>
+  <!-- End Wrapper -->
+  <div style="display:none; white-space:nowrap; font:15px courier; color:#efeeee;"> - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - </div>
+  <img src="https://click.email.mylakeviewloan.com/open.aspx?FYH3PGEGFOFEPB7D4SEZ36JF5A.60260&d=60260&bmt=0" width="1" height="1" alt="">
+</div>
+</body>
+</html>
+
+--CJfq8EgS9YBt=_?:--
+
