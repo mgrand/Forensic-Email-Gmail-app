@@ -52,6 +52,7 @@ var TRUST_SWITCH_DEFS = [
     module: 'Email Routing', category: 'Reply-To Mismatch',
     keyField: 'domainPair', fieldPrefix: 'trust_reply_to_',
     handler: 'onReplyToTrustSwitchChanged', paramKey: 'domainPair',
+    selectedField: 'isDomainTrusted',
     textFn: function(ind) {
       var parts = ind.domainPair.split(' ');
       return 'Trust email from ' + parts[0] + ' with a reply-to of ' + parts[1] + '.';
@@ -61,6 +62,7 @@ var TRUST_SWITCH_DEFS = [
     module: 'Email Routing', category: 'Reply-To Mismatch',
     keyField: 'addressPair', fieldPrefix: 'trust_reply_to_addr_',
     handler: 'onReplyToAddressTrustSwitchChanged', paramKey: 'addressPair',
+    selectedField: 'isAddressTrusted',
     hiddenWhenField: 'isDomainTrusted',
     textFn: function(ind) {
       var parts = ind.addressPair.split(' ');
@@ -551,7 +553,9 @@ function _renderTrustSwitch(ind, addFn) {
     if (!ind[def.keyField]) continue;
     if (def.hiddenWhenField && ind[def.hiddenWhenField]) continue;
 
-    var isTrusted = ind.category !== baseCategory; // has ' (trusted)' suffix
+    var isTrusted = def.selectedField
+        ? !!ind[def.selectedField]
+        : ind.category !== baseCategory; // has ' (trusted)' suffix
     var keyValue  = ind[def.keyField];
     var params    = {};
     params[def.paramKey] = keyValue;

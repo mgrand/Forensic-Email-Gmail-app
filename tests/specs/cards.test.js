@@ -1260,33 +1260,36 @@ describe('buildSettingsCard()', function () {
 
 describe('buildResultCard() — Reply-To Mismatch trust switches', function () {
   var REPLY_TO_IND = {
-    module:          'Email Routing',
-    severity:        'medium',
-    category:        'Reply-To Mismatch',
-    description:     'From legit.com, reply goes to evil.com.',
-    domainPair:      'legit.com evil.com',
-    addressPair:     'info@legit.com billing@evil.com',
-    isDomainTrusted: false
+    module:           'Email Routing',
+    severity:         'medium',
+    category:         'Reply-To Mismatch',
+    description:      'From legit.com, reply goes to evil.com.',
+    domainPair:       'legit.com evil.com',
+    addressPair:      'info@legit.com billing@evil.com',
+    isDomainTrusted:  false,
+    isAddressTrusted: false
   };
 
   var REPLY_TO_DOMAIN_TRUSTED_IND = {
-    module:          'Email Routing',
-    severity:        'allowlisted',
-    category:        'Reply-To Mismatch (trusted)',
-    description:     'From legit.com, reply goes to evil.com.',
-    domainPair:      'legit.com evil.com',
-    addressPair:     'info@legit.com billing@evil.com',
-    isDomainTrusted: true
+    module:           'Email Routing',
+    severity:         'allowlisted',
+    category:         'Reply-To Mismatch (trusted)',
+    description:      'From legit.com, reply goes to evil.com.',
+    domainPair:       'legit.com evil.com',
+    addressPair:      'info@legit.com billing@evil.com',
+    isDomainTrusted:  true,
+    isAddressTrusted: true
   };
 
   var REPLY_TO_ADDR_TRUSTED_IND = {
-    module:          'Email Routing',
-    severity:        'allowlisted',
-    category:        'Reply-To Mismatch (trusted)',
-    description:     'From legit.com, reply goes to evil.com.',
-    domainPair:      'legit.com evil.com',
-    addressPair:     'info@legit.com billing@evil.com',
-    isDomainTrusted: false
+    module:           'Email Routing',
+    severity:         'allowlisted',
+    category:         'Reply-To Mismatch (trusted)',
+    description:      'From legit.com, reply goes to evil.com.',
+    domainPair:       'legit.com evil.com',
+    addressPair:      'info@legit.com billing@evil.com',
+    isDomainTrusted:  false,
+    isAddressTrusted: true
   };
 
   test('untrusted indicator shows both domain and address trust switches', function () {
@@ -1350,9 +1353,9 @@ describe('buildResultCard() — Reply-To Mismatch trust switches', function () {
 
     // Both switches visible (isDomainTrusted is false)
     expect(domainSwitch).toBeDefined();
-    expect(domainSwitch._switchControl._selected).toBe(true);
+    expect(domainSwitch._switchControl._selected).toBe(false); // domain not trusted
     expect(addrSwitch).toBeDefined();
-    expect(addrSwitch._switchControl._selected).toBe(true);
+    expect(addrSwitch._switchControl._selected).toBe(true);    // address is trusted
   });
 });
 
@@ -1374,7 +1377,8 @@ describe('onReplyToTrustSwitchChanged() — cascade', function () {
         description: 'From legit.com, reply goes to evil.com.',
         domainPair: DOMAIN_PAIR,
         addressPair: ADDR_PAIR,
-        isDomainTrusted: false
+        isDomainTrusted: false,
+        isAddressTrusted: false
       }]
     };
   }
@@ -1388,7 +1392,8 @@ describe('onReplyToTrustSwitchChanged() — cascade', function () {
         description: 'From legit.com, reply goes to evil.com.',
         domainPair: DOMAIN_PAIR,
         addressPair: ADDR_PAIR,
-        isDomainTrusted: true
+        isDomainTrusted: true,
+        isAddressTrusted: true
       }]
     };
   }
@@ -1432,7 +1437,7 @@ describe('onReplyToTrustSwitchChanged() — cascade', function () {
     expect(addrStored).toBe('2026-03-08T12:00:00Z');
   });
 
-  test('domain ON sets isDomainTrusted to true in stored result', function () {
+  test('domain ON sets isDomainTrusted and isAddressTrusted to true in stored result', function () {
     var ctx = makeCtx();
     ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
     callDomainTrustOn(ctx);
@@ -1440,6 +1445,7 @@ describe('onReplyToTrustSwitchChanged() — cascade', function () {
     var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
     var ind = JSON.parse(raw).indicators[0];
     expect(ind.isDomainTrusted).toBe(true);
+    expect(ind.isAddressTrusted).toBe(true);
   });
 
   test('domain OFF does not remove address-level trust property', function () {
@@ -1517,7 +1523,8 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
         description: 'From legit.com, reply goes to evil.com.',
         domainPair: DOMAIN_PAIR,
         addressPair: ADDR_PAIR,
-        isDomainTrusted: false
+        isDomainTrusted: false,
+        isAddressTrusted: false
       }]
     };
   }
@@ -1531,7 +1538,8 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
         description: 'From legit.com, reply goes to evil.com.',
         domainPair: DOMAIN_PAIR,
         addressPair: ADDR_PAIR,
-        isDomainTrusted: false
+        isDomainTrusted: false,
+        isAddressTrusted: true
       }]
     };
   }
@@ -1573,6 +1581,17 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
 
     var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
     expect(stored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('toggle ON sets isAddressTrusted to true in stored result', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, ADDR_PAIR);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var ind = JSON.parse(raw).indicators[0];
+    expect(ind.isAddressTrusted).toBe(true);
+    expect(ind.isDomainTrusted).toBe(false);
   });
 
   test('toggle ON does not set domain-level trust property', function () {

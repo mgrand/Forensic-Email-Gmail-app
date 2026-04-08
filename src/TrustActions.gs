@@ -462,14 +462,15 @@ function onReplyToTrustSwitchChanged(e) {
   var props      = PropertiesService.getUserProperties();
 
   if (isTrusted) {
-    // Domain ON → cascade: also set address trust and isDomainTrusted
+    // Domain ON → cascade: also set address trust, isDomainTrusted, isAddressTrusted
     var raw = props.getProperty(PROP_LAST_RESULT);
     if (raw && domainPair) {
       var result = JSON.parse(raw);
       var trustedCat = 'Reply-To Mismatch (trusted)';
       result.indicators.forEach(function(ind) {
         if (ind.category === 'Reply-To Mismatch' || ind.category === trustedCat) {
-          ind.isDomainTrusted = true;
+          ind.isDomainTrusted  = true;
+          ind.isAddressTrusted = true;
           if (ind.addressPair) {
             props.setProperty(TRUST_KEYS.REPLY_TO_ADDR + ind.addressPair, _nowUtcTimestamp());
           }
@@ -538,19 +539,34 @@ function onReplyToAddressTrustSwitchChanged(e) {
   var params      = (e.commonEventObject || {}).parameters || {};
   var addressPair = params.addressPair || '';
   var isTrusted   = ((e.formInput || {})['trust_reply_to_addr_' + addressPair]) === 'true';
+  var props       = PropertiesService.getUserProperties();
+  var raw         = props.getProperty(PROP_LAST_RESULT);
+  var trustedCat  = 'Reply-To Mismatch (trusted)';
 
-  if (!isTrusted && addressPair) {
-    // Address OFF → cascade: also delete domain trust and clear isDomainTrusted
-    var props = PropertiesService.getUserProperties();
-    var raw   = props.getProperty(PROP_LAST_RESULT);
+  if (isTrusted && addressPair) {
+    // Address ON → set isAddressTrusted (no domain effect)
     if (raw) {
       var result = JSON.parse(raw);
       result.indicators.forEach(function(ind) {
-        if (ind.category === 'Reply-To Mismatch' || ind.category === 'Reply-To Mismatch (trusted)') {
+        if (ind.category === 'Reply-To Mismatch' || ind.category === trustedCat) {
+          ind.isAddressTrusted = true;
+        }
+      });
+      try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}
+    }
+  }
+
+  if (!isTrusted && addressPair) {
+    // Address OFF → cascade: also delete domain trust, clear both flags
+    if (raw) {
+      var result = JSON.parse(raw);
+      result.indicators.forEach(function(ind) {
+        if (ind.category === 'Reply-To Mismatch' || ind.category === trustedCat) {
           if (ind.domainPair) {
             props.deleteProperty(TRUST_KEYS.REPLY_TO + ind.domainPair);
           }
-          ind.isDomainTrusted = false;
+          ind.isDomainTrusted  = false;
+          ind.isAddressTrusted = false;
         }
       });
       try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}

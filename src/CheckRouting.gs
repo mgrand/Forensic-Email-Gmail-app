@@ -67,9 +67,10 @@ function checkEmailRouting(headers, from) {
         category:    trustInd.category,
         description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
                      replyToDomain + ' instead — a different organization.',
-        domainPair:      domainPair,
-        addressPair:     addressPair,
-        isDomainTrusted: isDomainTrusted
+        domainPair:       domainPair,
+        addressPair:      addressPair,
+        isDomainTrusted:  isDomainTrusted,
+        isAddressTrusted: isAddressTrusted
       });
     }
   }
