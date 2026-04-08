@@ -191,7 +191,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 467;
+var BUILD_NUMBER = 468;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -426,11 +426,26 @@ var EMBEDDED_SUFFIX_SKIP_SET = (function () {
 // Keys are sorted longest-first so multi-label suffixes (e.g. co.uk) are tried
 // before their component TLDs (e.g. uk), preventing a partial match that would
 // leave the leading label out of the capture group.
+// (?<!@) prevents matching the domain portion of an email address (e.g.
+// "Unsubscribe user@domain.com") — the @ prefix identifies it as an address,
+// not a bare domain the user is expected to navigate to.
 var TEXT_DOMAIN_RE = (function () {
   var suffixes = Object.keys(PUBLIC_SUFFIXES_SET)
     .sort(function (a, b) { return b.length - a.length; })
     .map(function (s) { return s.replace(/\./g, '\\.'); });
-  return new RegExp('\\b((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
+  return new RegExp('(?<!@)\\b((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
+}());
+
+// TEXT_EMAIL_RE — matches the domain of an email address appearing in anchor text
+// (e.g. captures "paypal.com" from "support@paypal.com").  Used by the mailto:
+// anchor-text mismatch check to compare the visible email domain against the
+// mailto: destination domain.  Shares the same TLD list as TEXT_DOMAIN_RE so
+// both stay in sync automatically.
+var TEXT_EMAIL_RE = (function () {
+  var suffixes = Object.keys(PUBLIC_SUFFIXES_SET)
+    .sort(function (a, b) { return b.length - a.length; })
+    .map(function (s) { return s.replace(/\./g, '\\.'); });
+  return new RegExp('@((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
 }());
 
 // ─────────────────────────────────────────────────────────────────────────────

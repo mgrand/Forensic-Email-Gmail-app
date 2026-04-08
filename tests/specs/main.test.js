@@ -132,7 +132,7 @@ describe('_extractLinks()', function () {
     expect(links[0].text).toBe('Click here');
   });
 
-  test('skips mailto: and javascript: links', function () {
+  test('skips javascript: links but passes mailto: links through', function () {
     var ctx = createMainContext();
     var html =
       '<a href="mailto:test@example.com">Email</a>' +
@@ -140,8 +140,10 @@ describe('_extractLinks()', function () {
       '<a href="https://real.com">Real</a>';
     var links = ctx._extractLinks(html);
 
-    expect(links).toHaveLength(1);
-    expect(links[0].href).toBe('https://real.com');
+    expect(links).toHaveLength(2);
+    expect(links.some(function (l) { return l.href === 'mailto:test@example.com'; })).toBe(true);
+    expect(links.some(function (l) { return l.href === 'https://real.com'; })).toBe(true);
+    expect(links.every(function (l) { return l.href.indexOf('javascript:') !== 0; })).toBe(true);
   });
 
   test('skips anchor-only (#) links', function () {

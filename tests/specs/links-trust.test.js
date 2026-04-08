@@ -502,3 +502,87 @@ describe('_buildEmbeddedSuffixIndicators()', function () {
     });
   });
 });
+
+// ---------------------------------------------------------------------------
+// checkLinks() — mailto: Anchor Text Mismatch
+// ---------------------------------------------------------------------------
+
+/**
+ * Creates a mailto: link with the given destination address and anchor text.
+ */
+function mailtoLink(mailtoAddr, textContent) {
+  return { href: 'mailto:' + mailtoAddr, text: textContent };
+}
+
+describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
+
+  test('email address in text, different domain → HIGH Anchor Text Mismatch', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')]);
+
+    var high = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    expect(high).toHaveLength(1);
+    expect(high[0].severity).toBe('high');
+  });
+
+  test('email address in text, same domain → no indicator', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('help@paypal.com', 'Contact support@paypal.com')]);
+
+    var mismatch = indicators.filter(function (i) {
+      return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
+    });
+    expect(mismatch).toHaveLength(0);
+  });
+
+  test('bare domain in text, different domain → HIGH Anchor Text Mismatch', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Visit paypal.com for help')]);
+
+    var high = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    expect(high).toHaveLength(1);
+    expect(high[0].severity).toBe('high');
+  });
+
+  test('mailto: href with no @ → no indicator', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('noreply', 'Contact paypal.com')]);
+
+    var mismatch = indicators.filter(function (i) {
+      return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
+    });
+    expect(mismatch).toHaveLength(0);
+  });
+
+  test('mailto: empty href → no indicator', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('', 'Contact paypal.com')]);
+
+    var mismatch = indicators.filter(function (i) {
+      return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
+    });
+    expect(mismatch).toHaveLength(0);
+  });
+
+  test('no domain or email in anchor text → no indicator', function () {
+    var ctx = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Click here for help')]);
+
+    var mismatch = indicators.filter(function (i) {
+      return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
+    });
+    expect(mismatch).toHaveLength(0);
+  });
+
+  test('trusted mailto: mismatch domain → ALLOWLISTED Anchor Text Mismatch (trusted)', function () {
+    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('evil.com') });
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')]);
+
+    var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
+
+    expect(high).toHaveLength(0);
+    expect(allowlist).toHaveLength(1);
+    expect(allowlist[0].severity).toBe('allowlisted');
+  });
+});

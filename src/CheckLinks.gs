@@ -38,7 +38,36 @@ function checkLinks(links) {
       return; // domain extraction is unreliable on URLs containing these characters
     }
 
-    var urlLower    = url.toLowerCase();
+    var urlLower = url.toLowerCase();
+
+    // mailto: anchor-text mismatch — check whether the email address visible in
+    // the anchor text belongs to a different domain than the mailto: destination.
+    if (urlLower.indexOf('mailto:') === 0) {
+      // Extract the destination domain from mailto:localpart@domain[?params][;...]
+      var mailtoAddress = url.slice('mailto:'.length).split('?')[0].split(';')[0];
+      var atIdx = mailtoAddress.indexOf('@');
+      if (atIdx !== -1) {
+        var mailtoDomain = mailtoAddress.slice(atIdx + 1).toLowerCase();
+        if (mailtoDomain) {
+          // Prefer an email address domain in the anchor text (TEXT_EMAIL_RE);
+          // fall back to a bare domain name (TEXT_DOMAIN_RE) if none.
+          var textMatch = TEXT_EMAIL_RE.exec(text) || TEXT_DOMAIN_RE.exec(text);
+          if (textMatch) {
+            var textDomain    = textMatch[1].toLowerCase();
+            var mailtoRoot    = mailtoDomain.split('.').slice(-2).join('.').replace(/^www\./, '');
+            var textEmailRoot = textDomain.split('.').slice(-2).join('.').replace(/^www\./, '');
+            if (mailtoRoot !== textEmailRoot) {
+              anchorMismatchLinks.push({
+                display: text, actual: url,
+                textDomain: textDomain, urlDomain: mailtoDomain
+              });
+            }
+          }
+        }
+      }
+      return; // mailto: links skip all http/https checks
+    }
+
     var domainMatch = urlLower.match(/^https?:\/\/([^/?#:]+)/);
     if (!domainMatch) return;
 

@@ -1,0 +1,172 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:4f18:0:b0:50b:438c:414c with SMTP id b24csp415982qte;
+        Wed, 8 Apr 2026 06:01:14 -0700 (PDT)
+X-Received: by 2002:a05:7300:dc88:b0:2c5:3b87:2fec with SMTP id 5a478bee46e88-2cbfca5c3c3mr10550189eec.31.1775653274043;
+        Wed, 08 Apr 2026 06:01:14 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775653274; cv=none;
+        d=google.com; s=arc-20240605;
+        b=M8sHT/QCwKA3rcEHvM82NV61B600fbdNN56pS9q+3czok/BYkm03Z/oyzbyXYwDl7P
+         VzREPeJ7seGvLEBVAaP8LEvrZrcWLrfceZpe4sSY0G4w8c1BH994ODEB3x5tiUjNhoW2
+         GEPKqetG/W2j4NLHhFtA0dHnRW9zJButjBL3j7/x3mBZDAs0SefSNUKBK9cCYs9fUVRq
+         fpiSq6ZLBx8S0BBXLxwRjiL+CgWwK+l0NMX7JmO9vMu1fY3eiHotg/bdtQb3vB5UJW4j
+         m6CkscJsMMJ8q6db+yaP5kdPfP3HPyOYYqEjhQt40rQQzGbNVPlAzrXLnnnN5A0+p4sO
+         FSow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:subject:date:to:from:mime-version:verification-code
+         :feedback-id:list-unsubscribe-post:list-unsubscribe:dkim-signature;
+        bh=b2AGl8F1SO8k7cNeN4BnOHACD3+fGoFNRgeDoLjif0A=;
+        fh=0Y7KQZNTw5o9N/PL21xGmVS6f9S3Au703lVG1S5Qo+U=;
+        b=OWT/OxUWvDTuCYB9AgXybZ9+cY4TSs6jpG5i5OFvfCFU5UEiInJcVYU+MI4IuCBp1i
+         vLN5Kttp2t+j5yQz+HGh3K6FmU1krWArD/qE42yM0d/MwJTr0nczth72n4YQ1qnTewpL
+         XuqTPhlU0QgECzGZwMTkyaLfVFRvdIm54OHD8IM7GaTjzS1JPE4pgB+eJUwNu9X0ZRor
+         oGPK/U34bI1/4+hCJtccsdELgc/FGW+b5uEn2x4IPm6NZWc+l7CXsMMWiSQmIkztUFPz
+         rKT8R/HoR9TjZDB87sAp1Cv/1f0bmYGLnGUNApzIDnIEpK4tfNUS9woFHZTvX8BkBbO/
+         +NfA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@clothingpickups.com header.s=45876 header.b=CwSdNeM+;
+       spf=pass (google.com: domain of hope@clothingpickups.com designates 72.32.138.44 as permitted sender) smtp.mailfrom=hope@clothingpickups.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=clothingpickups.com
+Return-Path: <hope@clothingpickups.com>
+Received: from 26589.clothingpickups.com (26589.clothingpickups.com. [72.32.138.44])
+        by mx.google.com with ESMTPS id 5a478bee46e88-2ca79a0fdffsi46767886eec.30.2026.04.08.06.01.13
+        for <MGRAND@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 08 Apr 2026 06:01:13 -0700 (PDT)
+Received-SPF: pass (google.com: domain of hope@clothingpickups.com designates 72.32.138.44 as permitted sender) client-ip=72.32.138.44;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@clothingpickups.com header.s=45876 header.b=CwSdNeM+;
+       spf=pass (google.com: domain of hope@clothingpickups.com designates 72.32.138.44 as permitted sender) smtp.mailfrom=hope@clothingpickups.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=clothingpickups.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+    s=45876; d=clothingpickups.com;
+    h=mime-version:from:to:date:subject:content-type:message-id;
+    bh=b2AGl8F1SO8k7cNeN4BnOHACD3+fGoFNRgeDoLjif0A=;
+    b=CwSdNeM+uTH7+1lbJ+gTLg5pXHGyvp6UgfyPmPDf+M2+FyS8vf5VWFt8lHQNHw
+      vZDOods+c6+ZbVY4SVy74OADbOKRgjODGWZy30gdPH25tDWg0Gc2Npce0QvKQP
+      RTcDeST7ukvRRgTUG+Jh9e0IsFcof15MMXEOo/ervZQ6QJc=
+Received: from CPSGS ([52.173.65.97]) by 26589.clothingpickups.com with Microsoft SMTPSVC(10.0.17763.1697);
+	 Wed, 8 Apr 2026 14:00:57 -0400
+List-Unsubscribe: <mailto:Postmaster@clothingpickupatl.com?subject=unsubscribe&ver=32d67df7-37d1-447d-92d6-a2daf6ae88f6>,<https://donations.clothingpickupatl.com/Remove.aspx?ver=32d67df7-37d1-447d-92d6-a2daf6ae88f6>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-250ok-CID: 412918
+Feedback-ID: CampaignId:412918:SenderId:CPC
+Verification-Code: 32d67df7-37d1-447d-92d6-a2daf6ae88f6
+MIME-Version: 1.0
+From: "Hope House" <hope@clothingpickups.com>
+To: MGRAND@MARKGRAND.COM
+Date: 8 Apr 2026 09:01:13 -0400
+Subject: Reminder email for Hope for Domestic Violence pickup
+Content-Type: multipart/alternative;
+ boundary=--boundary_916_fd270e62-1089-4d03-883f-f5faecd75da5
+Return-Path: hope@clothingpickups.com
+Message-ID: <CPSSMTP26589jbudzxx0002f731@26589.clothingpickups.com>
+X-OriginalArrivalTime: 08 Apr 2026 18:00:57.0677 (UTC) FILETIME=[A6C2DFD0:01DCC781]
+
+
+----boundary_916_fd270e62-1089-4d03-883f-f5faecd75da5
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+DQpUaGFuayB5b3UgZm9yIHN1cHBvcnRpbmcgb3VyIHByb2dyYW0hIFlvdXIgZG9uYXRp
+b25zIHdpbGwgaGVscCBiYXR0ZXJlZCB3b21lbiBhbmQgdGhlaXIgZmFtaWxpZXMgYmVn
+aW4gdGhlIGpvdXJuZXkgdG8gYSBuZXcgYW5kIGhlYWx0aHkgbGlmZSwgYnkgcHJvdmlk
+aW5nIHRoZW0gd2l0aCBmb29kLCBjbG90aGluZyBhbmQgc2hlbHRlciBpbiBHZW9yZ2lh
+Lg0KWW91ciBwaWNrdXAgaGFzIGJlZW4gY29uZmlybWVkIGZvciA0LzkvMjAyNi4gUGxl
+YXNlIHBsYWNlIHlvdXIgaXRlbXMgb3V0IHRoZSBuaWdodCBiZWZvcmUgb24geW91ciBm
+cm9udCBwb3JjaCBvciBkcml2ZXdheSBhbmQgbGFiZWwgeW91ciBpdGVtcyBIT1BFLiBP
+dXIgZHJpdmVycyB3aWxsIGJlIHRoZXJlIGJldHdlZW4gNzowMEFNIGFuZCA3OjAwUE0u
+ICBodHRwczovL2RvbmF0aW9ucy5jbG90aGluZ3BpY2t1cGF0bC5jb20vVGF4UmVjZWlw
+dHMvL0hvcGUgQXRsYW50YS5wZGYgZm9yIHlvdXIgdGF4IHJlY2VpcHQuICBGb3IgQ29u
+ZmlybWF0aW9uIHlvdXIgYWRkcmVzcyBpczoNCg0KMjQ4MCAgQ1JPU1MgU1BSSU5HUyBE
+Ug0KQ1VNTUlORywgR0EgMzAwNDENCg0KTUdSQU5EQE1BUktHUkFORC5DT00NCldlIGFy
+ZSBpbiBkaXJlIG5lZWQgb2YgSG91c2Vob2xkIGl0ZW1zLCBzdWNoIGFzIFBvdHMsIHBh
+bnMsIGRpc2hlcywgZGVjb3JhdGl2ZSBpdGVtcywgeWFyZCBlcXVpcG1lbnQsIHRvb2xz
+LCBwaWN0dXJlcywgc21hbGwgZWxlY3Ryb25pY3MsIHN0cm9sbGVycyBldGMuDQpPdXIg
+bmVlZHMgYXJlOg0KICAgICAgICAgICAgIE1lbidzLCBXb21lbidzIGFuZCBDaGlsZHJl
+bidzIENsb3RoaW5nIGFuZCBTaG9lcy4NCiAgICANCiAgICAgICAgICAgICBCbGFua2V0
+cw0KICAgIA0KICAgICAgICAgICAgIFNoZWV0cw0KICAgIA0KICAgICAgICAgICAgIFBp
+bGxvd3MNCiAgICANCiAgICAgICAgICAgICBQdXJzZXMNCiAgICANCiAgICAgICAgICAg
+ICBIb3VzZWhvbGQgaXRlbXMgKHBpY3R1cmVzLCBmcmFtZXMsIHBvdHMsIHBhbnMsIGtp
+dGNoZW53YXJlLCBrbmljay1rbmFja3MpDQogICAgDQogICAgICAgICAgICAgU21hbGwg
+ZWxlY3Ryb25pYyBpdGVtcyAoY29tcHV0ZXJzLCBzdGVyZW9zLCByYWRpb3MpDQogICAg
+DQogICAgIE5vbnBlcmlzaGFibGUgZm9vZCBpdGVtcw0KICAgIA0KSWYgeW91IHdpc2gg
+dG8gY2FuY2VsIHRoaXMgcGlja3VwIHBsZWFzZSBodHRwczovL2RvbmF0aW9ucy5jbG90
+aGluZ3BpY2t1cGF0bC5jb20vY2FuY2VsLmFzcHg/dmVyPTMyZDY3ZGY3LTM3ZDEtNDQ3
+ZC05MmQ2LWEyZGFmNmFlODhmNiBvciByZXBseSB0byB0aGlzIGVtYWlsIGFuZCBsZXQg
+dXMga25vdy4NCkZvciBtb3JlIGluZm9ybWF0aW9uLCBvciB0byBzY2hlZHVsZSBhZGRp
+dGlvbmFsIHBpY2t1cHMsIHBsZWFzZSBjYWxsIDc3MC04MDctMzkxNSBvciB2aXNpdDog
+aHR0cHM6Ly9jbG90aGluZ3BpY2t1cGF0bC5jb20vDQpIb3BlIEZvciBEb21lc3RpYyBW
+aW9sZW5jZQ0KQ2xvdGhpbmcgUGlja3VwIFNlcnZpY2UgfCAxMzA1IExha2VzIFBrd3ks
+IFN1aXRlIDEyMSwgTGF3cmVuY2V2aWxsZSwgR0EgMzAwNDMNCmh0dHBzOi8vZG9uYXRp
+b25zLmNsb3RoaW5ncGlja3VwYXRsLmNvbS9SZW1vdmUuYXNweD92ZXI9MzJkNjdkZjct
+MzdkMS00NDdkLTkyZDYtYTJkYWY2YWU4OGY2DQpUaGlzIGVtYWlsIGFuZCBhbnkgZmls
+ZXMgdHJhbnNtaXR0ZWQgd2l0aCBpdCBhcmUgY29uZmlkZW50aWFsIGFuZCBpbnRlbmRl
+ZCBzb2xlbHkgZm9yIHRoZSB1c2Ugb2YgdGhlIGluZGl2aWR1YWwgb3IgZW50aXR5IHRv
+IHdob20gdGhleSBhcmUgYWRkcmVzc2VkLg0K
+----boundary_916_fd270e62-1089-4d03-883f-f5faecd75da5
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHk+DQo8cCBzdHlsZT0idGV4dC1hbGlnbjogY2VudGVyOyI+PGltZyBh
+bHQ9IiIgc3JjPSJodHRwczovL2RvbmF0aW9ucy5jbG90aGluZ3BpY2t1cGF0bC5jb20v
+SW1hZ2VzL0Jyb2FkY2FzdC9ob3BlNGR2LnBuZyIgLz48L3A+DQpUaGFuayB5b3UgZm9y
+IHN1cHBvcnRpbmcgb3VyIHByb2dyYW0hIFlvdXIgZG9uYXRpb25zIHdpbGwgaGVscCBi
+YXR0ZXJlZCB3b21lbiBhbmQgdGhlaXIgZmFtaWxpZXMgYmVnaW4gdGhlIGpvdXJuZXkg
+dG8gYSBuZXcgYW5kIGhlYWx0aHkgbGlmZSwgYnkgcHJvdmlkaW5nIHRoZW0gd2l0aCBm
+b29kLCBjbG90aGluZyBhbmQgc2hlbHRlciBpbiBHZW9yZ2lhLg0KPHA+DQpZb3VyIHBp
+Y2t1cCBoYXMgYmVlbiBjb25maXJtZWQgZm9yIDQvOS8yMDI2LiBQbGVhc2UgcGxhY2Ug
+eW91ciBpdGVtcyBvdXQgdGhlIG5pZ2h0IGJlZm9yZSBvbiB5b3VyIGZyb250IHBvcmNo
+IG9yIGRyaXZld2F5IGFuZCBsYWJlbCB5b3VyIGl0ZW1zIEhPUEUuIE91ciBkcml2ZXJz
+IHdpbGwgYmUgdGhlcmUgYmV0d2VlbiA3OjAwQU0gYW5kIDc6MDBQTS4gIDxhIGhyZWY9
+Imh0dHBzOi8vZG9uYXRpb25zLmNsb3RoaW5ncGlja3VwYXRsLmNvbS9UYXhSZWNlaXB0
+cy8vSG9wZSBBdGxhbnRhLnBkZiI+Q2xpY2sgaGVyZTwvYT4gZm9yIHlvdXIgdGF4IHJl
+Y2VpcHQuICBGb3IgQ29uZmlybWF0aW9uIHlvdXIgYWRkcmVzcyBpczoNCjwvcD4NCjxw
+PjxiciAvPg0KPHN0cm9uZz4yNDgwICBDUk9TUyBTUFJJTkdTIERSDQpDVU1NSU5HLCBH
+QSAzMDA0MQ0KPC9zdHJvbmc+PGJyIC8+DQpNR1JBTkRATUFSS0dSQU5ELkNPTTwvcD4N
+CjxkaXYgc3R5bGU9ImJvcmRlci10b3A6MXB0IHNvbGlkICM0NDcyYzQ7IGJvcmRlci1s
+ZWZ0Om5vbmU7IGJvcmRlci1ib3R0b206MXB0IHNvbGlkICM0NDcyYzQ7IGJvcmRlci1y
+aWdodDpub25lOyBwYWRkaW5nOjEwcHQgMGluOyBtYXJnaW4tbGVmdDowLjZpbjsgbWFy
+Z2luLXJpZ2h0OjAuNmluOyI+DQo8cCBzdHlsZT0ibWFyZ2luOjAuMjVpbiAwaW47IHRl
+eHQtYWxpZ246Y2VudGVyOyBsaW5lLWhlaWdodDoxMDclOyBib3JkZXI6bm9uZTsgcGFk
+ZGluZzowaW47IGZvbnQtc2l6ZToxMXB0OyBmb250LWZhbWlseTpDYWxpYnJpLHNhbnMt
+c2VyaWY7IGNvbG9yOiM0NDcyYzQ7IGZvbnQtc3R5bGU6aXRhbGljOyI+DQpXZSBhcmUg
+aW4gZGlyZSBuZWVkIG9mIEhvdXNlaG9sZCBpdGVtcywgc3VjaCBhcyBQb3RzLCBwYW5z
+LCBkaXNoZXMsIGRlY29yYXRpdmUgaXRlbXMsIHlhcmQgZXF1aXBtZW50LCB0b29scywg
+cGljdHVyZXMsIHNtYWxsIGVsZWN0cm9uaWNzLCBzdHJvbGxlcnMgZXRjLiZuYnNwOzwv
+cD4NCjwvZGl2Pg0KT3VyIG5lZWRzIGFyZToNCjx1bD4NCiAgICA8bGk+ICAgICAgICAg
+TWVuJ3MsIFdvbWVuJ3MgYW5kIENoaWxkcmVuJ3MgQ2xvdGhpbmcgYW5kIFNob2VzLg0K
+ICAgIDwvbGk+DQogICAgPGxpPiAgICAgICAgIEJsYW5rZXRzDQogICAgPC9saT4NCiAg
+ICA8bGk+ICAgICAgICAgU2hlZXRzDQogICAgPC9saT4NCiAgICA8bGk+ICAgICAgICAg
+UGlsbG93cw0KICAgIDwvbGk+DQogICAgPGxpPiAgICAgICAgIFB1cnNlcw0KICAgIDwv
+bGk+DQogICAgPGxpPiAgICAgICAgIEhvdXNlaG9sZCBpdGVtcyAocGljdHVyZXMsIGZy
+YW1lcywgcG90cywgcGFucywga2l0Y2hlbndhcmUsIGtuaWNrLWtuYWNrcykNCiAgICA8
+L2xpPg0KICAgIDxsaT4gICAgICAgICBTbWFsbCBlbGVjdHJvbmljIGl0ZW1zIChjb21w
+dXRlcnMsIHN0ZXJlb3MsIHJhZGlvcykNCiAgICA8L2xpPg0KICAgIDxsaT4gTm9ucGVy
+aXNoYWJsZSBmb29kIGl0ZW1zDQogICAgPC9saT4NCjwvdWw+DQo8YnIgLz4NCklmIHlv
+dSB3aXNoIHRvIGNhbmNlbCB0aGlzIHBpY2t1cCBwbGVhc2UgPGEgaHJlZj0iaHR0cHM6
+Ly9kb25hdGlvbnMuY2xvdGhpbmdwaWNrdXBhdGwuY29tL2NhbmNlbC5hc3B4P3Zlcj0z
+MmQ2N2RmNy0zN2QxLTQ0N2QtOTJkNi1hMmRhZjZhZTg4ZjYiPmNsaWNrIGhlcmU8L2E+
+IG9yIHJlcGx5IHRvIHRoaXMgZW1haWwgYW5kIGxldCB1cyBrbm93Lg0KPHA+Rm9yIG1v
+cmUgaW5mb3JtYXRpb24sIG9yIHRvIHNjaGVkdWxlIGFkZGl0aW9uYWwgcGlja3Vwcywg
+cGxlYXNlIGNhbGwgNzcwLTgwNy0zOTE1IG9yIHZpc2l0OiA8c3Ryb25nPjxhIGhyZWY9
+Imh0dHBzOi8vY2xvdGhpbmdwaWNrdXBhdGwuY29tLyI+aHR0cHM6Ly9jbG90aGluZ3Bp
+Y2t1cGF0bC5jb20vPC9hPjwvc3Ryb25nPjwvcD4NCjxwPjxzdHJvbmc+SG9wZSBGb3Ig
+RG9tZXN0aWMgVmlvbGVuY2U8L3N0cm9uZz48L3A+DQo8cD48aW1nIGFsdD0iIiBzcmM9
+Imh0dHBzOi8vZG9uYXRpb25zLmNsb3RoaW5ncGlja3VwYXRsLmNvbS9JbWFnZXMvQnJv
+YWRjYXN0L3RyYW5zLmpwZyIgLz48L3A+DQo8cCBzdHlsZT0idGV4dC1hbGlnbjogY2Vu
+dGVyOyI+Q2xvdGhpbmcgUGlja3VwIFNlcnZpY2UgfCAxMzA1IExha2VzIFBrd3ksIFN1
+aXRlIDEyMSwgTGF3cmVuY2V2aWxsZSwgR0EgMzAwNDM8L3A+DQo8cCBzdHlsZT0idGV4
+dC1hbGlnbjogY2VudGVyOyI+PGEgaHJlZj0iaHR0cHM6Ly9kb25hdGlvbnMuY2xvdGhp
+bmdwaWNrdXBhdGwuY29tL1JlbW92ZS5hc3B4P3Zlcj0zMmQ2N2RmNy0zN2QxLTQ0N2Qt
+OTJkNi1hMmRhZjZhZTg4ZjYiPlVuc3Vic2NyaWJlIE1HUkFOREBNQVJLR1JBTkQuQ09N
+PC9hPjwvcD4NCjxwIHN0eWxlPSJ0ZXh0LWFsaWduOiBjZW50ZXI7Ij5UaGlzIGVtYWls
+IGFuZCBhbnkgZmlsZXMgdHJhbnNtaXR0ZWQgd2l0aCBpdCBhcmUgY29uZmlkZW50aWFs
+IGFuZCBpbnRlbmRlZCBzb2xlbHkgZm9yIHRoZSB1c2Ugb2YgdGhlIGluZGl2aWR1YWwg
+b3IgZW50aXR5IHRvIHdob20gdGhleSBhcmUgYWRkcmVzc2VkLjwvcD4NCjxpbWcgaGVp
+Z2h0PSIxIiB3aWR0aD0iMSIgc3JjPSJodHRwczovL3RyYWNrLmNsb3RoaW5ncGlja3Vw
+YXRsLmNvbS9lb3Blbi5hc2h4P3Zlcj0zMmQ2N2RmNy0zN2QxLTQ0N2QtOTJkNi1hMmRh
+ZjZhZTg4ZjYiLz4NCjwvaHRtbD48L2JvZHk+DQo=
+----boundary_916_fd270e62-1089-4d03-883f-f5faecd75da5--
+
+

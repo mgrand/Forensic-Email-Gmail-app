@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Reminder email for Hope for Domestic Violence pickup.eml",
+  "_description": "Legitimate pickup reminder — unsubscribe link containing recipient email address must not trigger Anchor Text Mismatch",
+  "modules": {
+    "links": {
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}
