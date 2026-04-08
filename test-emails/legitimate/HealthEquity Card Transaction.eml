@@ -1,0 +1,148 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:a85:b0:50b:438c:414c with SMTP id ku5csp2329193qtb;
+        Tue, 7 Apr 2026 11:14:18 -0700 (PDT)
+X-Received: by 2002:a17:90b:5583:b0:35a:329:73d8 with SMTP id 98e67ed59e1d1-35de67a0817mr16267432a91.4.1775585658523;
+        Tue, 07 Apr 2026 11:14:18 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775585658; cv=none;
+        d=google.com; s=arc-20240605;
+        b=VXBGsXVaDBiJ822loH0aSBO83TCo+I7aOfITpDb2HX4jFJiXOirp/WeP2ev9WEfjPT
+         bZtm9/YhdQha/eEl2QTjnxuZSINGVeeDhjldAfIji5ksKw3iS2G4n+TMfJMyLSfJbg/j
+         kDZ5hRlCfUTMG5Wyd8QXRXr5Gcu3Y9ZxQiV9wywG/0fD5SFZkbLz4rZyz+wUl6W85KS1
+         +TkNX6NpZ83o+WfTmoDv+l80NstaHRcTF9FT3hV9RAJsyB3Bmwv5zIZUOqahU3gYjL93
+         WT+2s7EZ68Q5cGHwVcrtygrViiBVYqQXO+LaYUTOZvXkvfqsp115hYeiJMg5Tanx6ZV/
+         m7wA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:mime-version:from:date:dkim-signature;
+        bh=eqJl4FV2LuQ08xXrdr9zbsrLim8zVQa2Kc56R00JDHM=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=Bsu2LktOobxHEqSFvUz4wxeFvNleBvq20/phdNqaXkr5YpA4+jA2bAqxgPHT/2JZKR
+         /nVKY+rbX1viIk6xRd4xbxG1bDR+m7LKWs6IiOVnkjslUsm2nhnPMc7W8r94eT9JEvvd
+         vTwZCS5S8yBs1fYYrvJUKqlHufpQLg80gYRTwhB64pFSlr6r8kAt7K3obwItyTJKeEIp
+         ODY1YCDmOiFKDhmlKCEujZkQinUTXfwKV1PXqTTI8ZQVBlEJC1wZg+V0mUpmodV4YnO2
+         9EFg98xWa6ylKTNVZXxycuNUCOczelL+kG2tJxMaUFh+X1WU1AEGq03OGqVAhCRdONsa
+         GWcA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@healthequity.com header.s=c1 header.b=KEmj2xZN;
+       spf=pass (google.com: domain of bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com designates 149.72.155.31 as permitted sender) smtp.mailfrom="bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com";
+       dmarc=pass (p=REJECT sp=NONE dis=NONE) header.from=healthequity.com
+Return-Path: <bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com>
+Received: from o2.send.healthequity.com (o2.send.healthequity.com. [149.72.155.31])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-c76c66288b6si31640329a12.368.2026.04.07.11.14.18
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 07 Apr 2026 11:14:18 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com designates 149.72.155.31 as permitted sender) client-ip=149.72.155.31;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@healthequity.com header.s=c1 header.b=KEmj2xZN;
+       spf=pass (google.com: domain of bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com designates 149.72.155.31 as permitted sender) smtp.mailfrom="bounces+574603-2673-mgrand=markgrand.com@em89.healthequity.com";
+       dmarc=pass (p=REJECT sp=NONE dis=NONE) header.from=healthequity.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=healthequity.com;
+	h=content-type:date:from:mime-version:subject:to:cc:content-type:date:
+	from:subject:to;
+	s=c1; t=1775585657; bh=eqJl4FV2LuQ08xXrdr9zbsrLim8zVQa2Kc56R00JDHM=;
+	b=KEmj2xZN0U71kyxvymiRzTeKxBSC3WAgkuTgvw6gCw06aQIBpcb8/huNUlqh3h3uPr7W
+	CK74S3NQaiihsxzlpKguEqMhzrOLLhn0dr6g7fRUdiDZIdHuLn3Vxx+no38Mq0gG8GFQnu
+	dIr13w/DrlUssHgH8RDVus5BqYAhZunmDLjiNhgecTRhnxZjoojxu7rKbkZNdqsN9gj9jZ
+	ngAv5pYXBKqANWR2yqZFU09ybl0KMp6chNVqzgnLtkJUsc5r9C6E2JpkIBo/8UUfsgc3hF
+	T9bL3ARG2WGVLsRTLKe/6cC1m+wdyJHHf1QmUAqVecZvPgmG/eGH+SwSKzC/wOxw==
+Received: by recvd-canary-785b5f69b6-trrsj with SMTP id recvd-canary-785b5f69b6-trrsj-1-69D54979-1F
+	2026-04-07 18:14:17.121247867 +0000 UTC m=+681475.858811369
+Received: from NTc0NjAz (unknown)
+	by geopod-ismtpd-13 (SG) with HTTP
+	id hnAGFca4RI2QxKcgwFPF8A
+	Tue, 07 Apr 2026 18:14:17.097 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=d1a989569dc4e093ff2f2a3bf6183b53f8277aca9356dbaae025648cd50c
+Date: Tue, 07 Apr 2026 18:14:17 +0000 (UTC)
+From: no-reply@healthequity.com
+Mime-Version: 1.0
+Message-ID: <hnAGFca4RI2QxKcgwFPF8A@geopod-ismtpd-13>
+Subject: HealthEquity Card Transaction
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EOe6udP5sTliHb4edvvjYpLa=2FomltSpfcJDyqGzUaO3r1IxYiYVXPxv3YW?=
+ =?us-ascii?Q?uEdhZTol3t5MCeRFXEpyuMczmVK5qJWZvTACcHd?=
+ =?us-ascii?Q?BUKXX=2F0Pf1lq7YB4jJ9abyv9iO3xEnFP=2FiqlCUZ?=
+ =?us-ascii?Q?kZL5C7Kt1g3fVNqDitItSzkUkUIXFgRUij=2F46FD?=
+ =?us-ascii?Q?g8FJXSr+ZeqxTQ3iXM+P29kKSPydqKlWIkwv888?=
+ =?us-ascii?Q?QnOHdDwHrCxRrF2tfV1fpI=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BqMsKkg2IKdOWOp1eHIb=2FnVf2o+a1M=2FtMZfP0?=
+ =?us-ascii?Q?nMjKqtVk40Ewjv8+kSGdXzLackqscnwQT=2FOUIiT?=
+ =?us-ascii?Q?jrjNBD+kzv8gp9zrXAcwlMBUgWSeXJob86+cFoO?=
+ =?us-ascii?Q?iO34Ykf6krs6d3hURH2QpJ0qLQumi2gLz8wjtdL?=
+ =?us-ascii?Q?pqE4pYJgp=2FaHO0jm3zS6TRYb3=2FwymnqQfvald24?=
+ =?us-ascii?Q?yjqmDbfBiUHOxA5NbUiTMQm=2FjdyCJPPv100Mma1?= =?us-ascii?Q?fBFH?=
+To: mgrand@markgrand.com
+X-Entity-ID: u001.RE2XUwV1B3jT2Y9oBCiL9g==
+
+--d1a989569dc4e093ff2f2a3bf6183b53f8277aca9356dbaae025648cd50c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Mime-Version: 1.0
+
+Hello Mark G.,             A card transaction was authorized on 04/07/26 fo=
+r account(s) you have at              HealthEquity in the amount of $332. T=
+he following account(s) were debited:                            FSH: $332.=
+00                                         If you made this transaction, no=
+ action is required but you can view your transaction details and available=
+              balance by logging into your  online                  account=
+ .              If you did not initiate this transaction, please contact us=
+ immediately at 844.355.0158. We are available              24/7.          =
+                 Thank you,               Your HealthEquity Team           =
+                      Log into your  HealthEquity account  and visit our He=
+lp                  Center to find helpful articles or to start a chat with=
+ Member Services.                Language Assistance Services,  click here =
+.                To unsubscribe or change your email                  prefe=
+rences,  click here .                Copyright HealthEquity, Inc. All right=
+s                  reserved.  HealthEquity is located at 15 W. Scenic Point=
+e Dr., Draper, UT 84020
+--d1a989569dc4e093ff2f2a3bf6183b53f8277aca9356dbaae025648cd50c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=us-ascii
+Mime-Version: 1.0
+
+<body style=3D"font-family: arial;">      <div class=3D"header"          st=
+yle=3D"Border-Color:Silver;outline-color:Gray;border-bottom-style:inset;bor=
+der-bottom-width:thin;padding-bottom:10px;">          <img src=3D"https://m=
+y.healthequity.com/images/LayoutPrivate_Logo.png" alt=3D"HealthEquity"> </d=
+iv>      <div class=3D"body" style=3D"padding: 10px; width: 100%; backgroun=
+d-color: white;">          <p>Hello Mark G.,</p>          <p> A card transa=
+ction was authorized on 04/07/26 for account(s) you have at              He=
+althEquity in the amount of $332. The following account(s) were debited:   =
+       <ul> <li>              <div>FSH: $332.00</div>              </li> </=
+ul>          </p>          <p> If you made this transaction, no action is r=
+equired but you can view your transaction details and available            =
+  balance by logging into your <a href=3D"https://my.healthequity.com/Membe=
+r/CardTransactions.aspx">online                  account</a>. </p>         =
+ <p> If you did not initiate this transaction, please contact us immediatel=
+y at 844.355.0158. We are available              24/7. </p>          <p></p=
+> <br />          <p>Thank you,</p>          <p style=3D"color:#4F2984"> <b=
+> Your HealthEquity Team </b> </p> <br />      </div>      <div class=3D"fo=
+oter">          <p><span style=3D"position:relative;bottom:0.75em;font-size=
+:0.75em;"> Log into your <a                      href=3D"https://my.healthe=
+quity.com/ClientLogin.aspx">HealthEquity account</a> and visit our Help    =
+              Center to find helpful articles or to start a chat with Membe=
+r Services. </span></p>          <p><span style=3D"position:relative;bottom=
+:0.75em;font-size:0.75em;"> Language Assistance Services, <a               =
+       href=3D"https://www2.healthequity.com/language-assistance">click her=
+e</a>. </span></p>          <p><span style=3D"position:relative;bottom:0.75=
+em;font-size:0.75em;"> To unsubscribe or change your email                 =
+ preferences, <a href=3D"https://my.healthequity.com/Member/EmailSettings">=
+click here</a>. </span></p>          <p><span style=3D"position:relative;bo=
+ttom:0.75em;font-size:0.75em;"> Copyright HealthEquity, Inc. All rights    =
+              reserved.<br> HealthEquity is located at 15 W. Scenic Pointe =
+Dr., Draper, UT 84020 </span></p>      </div>  <p><span style=3D"position:r=
+elative;bottom:0.75em;font-size:0.75em;"></span></p><img src=3D"http://send=
+.healthequity.com/wf/open?upn=3Du001.28-2BoOn43o6Yr-2BBcvW6A2g7JF2sGPdKUqjL=
+5d0WgqNp5-2FxcO5DXRDaWLwlysLgzgrpUoFrAucZcSTi6IogQTOBgRCSWfN48yjTPUaOLF-2Fv=
+VT0I7We7c3zROrvfO9NOntkBMtByudlAecAsEih8Hoyt0Cb2UuVTC-2F5r-2BJuaPhGI1-2FtfS=
+NLX1n0UmJBVoqnAFHjyti5b-2F9eRxiLiPSgMGMBTCUlFIZH7cwS9-2F9HcBI4qEpDvp-2BdtPE=
+C4B0wgSpureJpGCBAOkXu3-2FWFlPz6F4oneccNNbj2XsBl9dagn0asPwVzd-2BL6GNVVOZMgwC=
+KM1uORzKSVYckGR5JygBxknsGId1zy6tVsrlGsP1UEvvZ8PY5djh-2Fqe1VR0AznJu9D9EqdgAH=
+7jkBoIznnQkmNKtS9H3NlpMWgBnIq3XVz8eleLvszCRPrRsd1BNkwVluUHSPrkIhC5s2ptVFPiT=
+k79qtwiw-3D-3D" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"hei=
+ght:1px !important;width:1px !important;border-width:0 !important;margin-to=
+p:0 !important;margin-bottom:0 !important;margin-right:0 !important;margin-=
+left:0 !important;padding-top:0 !important;padding-bottom:0 !important;padd=
+ing-right:0 !important;padding-left:0 !important;"/></body>
+--d1a989569dc4e093ff2f2a3bf6183b53f8277aca9356dbaae025648cd50c--

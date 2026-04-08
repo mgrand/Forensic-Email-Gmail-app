@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/HealthEquity Card Transaction.eml",
+  "_description": "HealthEquity transaction notification — vishing suppressed by conditional 'if' guard",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Vishing Phone Number"]
+    }
+  }
+}

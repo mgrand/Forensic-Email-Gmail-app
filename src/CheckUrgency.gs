@@ -120,13 +120,25 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     VISHING_FRAUD_CONTEXT_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
     var fraudM = VISHING_FRAUD_CONTEXT_RE.exec(phoneWindow);
     if (fraudM) {
-      indicators.push({
-        module: 'Urgency Language', severity: 'high',
-        category: 'Vishing Phone Number',
-        description: 'Found a phone number (' + phoneNum + ') alongside fraud-related ' +
-                     'language ("' + fraudM[0] + '") — a technique used to pressure victims ' +
-                     'into calling an attacker-controlled call center.'
-      });
+      // Suppress when the matched phrase begins with "not " (the
+      // 'not make/place/initiate this' branch) and is preceded within 30
+      // characters by "if". That phrasing — "if you did not initiate this,
+      // contact us at [phone]" — is standard in legitimate bank and fintech
+      // transaction notifications, not an assertive fraud claim.
+      var suppressVishing = false;
+      if (/^not\s/i.test(fraudM[0])) {
+        var preFraud = phoneWindow.slice(Math.max(0, fraudM.index - 30), fraudM.index);
+        suppressVishing = /\bif\b/i.test(preFraud);
+      }
+      if (!suppressVishing) {
+        indicators.push({
+          module: 'Urgency Language', severity: 'high',
+          category: 'Vishing Phone Number',
+          description: 'Found a phone number (' + phoneNum + ') alongside fraud-related ' +
+                       'language ("' + fraudM[0] + '") — a technique used to pressure victims ' +
+                       'into calling an attacker-controlled call center.'
+        });
+      }
     }
 
     // Check C: phone number appearing near a transaction recipient or merchant
