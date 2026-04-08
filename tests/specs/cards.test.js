@@ -1358,10 +1358,13 @@ describe('buildResultCard() — Reply-To Mismatch trust switches', function () {
 
 
 // ---------------------------------------------------------------------------
-// onReplyToAddressTrustSwitchChanged
+// onReplyToTrustSwitchChanged — cascade behavior
 // ---------------------------------------------------------------------------
 
-describe('onReplyToAddressTrustSwitchChanged()', function () {
+describe('onReplyToTrustSwitchChanged() — cascade', function () {
+  var DOMAIN_PAIR = 'legit.com evil.com';
+  var ADDR_PAIR   = 'info@legit.com billing@evil.com';
+
   function makeHighResult() {
     return {
       riskRating: 'MEDIUM', summary: '1 issue.', wasTruncated: false,
@@ -1369,8 +1372,151 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
         module: 'Email Routing', severity: 'medium',
         category: 'Reply-To Mismatch',
         description: 'From legit.com, reply goes to evil.com.',
-        domainPair: 'legit.com evil.com',
-        addressPair: 'info@legit.com billing@evil.com',
+        domainPair: DOMAIN_PAIR,
+        addressPair: ADDR_PAIR,
+        isDomainTrusted: false
+      }]
+    };
+  }
+
+  function makeDomainTrustedResult() {
+    return {
+      riskRating: 'LOW', summary: 'All trusted.', wasTruncated: false,
+      indicators: [{
+        module: 'Email Routing', severity: 'allowlisted',
+        category: 'Reply-To Mismatch (trusted)',
+        description: 'From legit.com, reply goes to evil.com.',
+        domainPair: DOMAIN_PAIR,
+        addressPair: ADDR_PAIR,
+        isDomainTrusted: true
+      }]
+    };
+  }
+
+  function makeCtx() {
+    return createMainContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (tz === 'UTC' && pattern === "yyyy-MM-dd'T'HH:mm:ss") return '2026-03-08T12:00:00';
+          if (pattern === 'yyyy-MM-dd')    return '2026-03-08';
+          if (pattern === 'h:mm a')        return '12:00 PM';
+          if (pattern === 'MMM d, h:mm a') return 'Mar 8, 12:00 PM';
+          return '2026-03-08T12:00:00-0000';
+        }
+      }
+    });
+  }
+
+  function callDomainTrustOn(ctx) {
+    var formInput = {};
+    formInput['trust_reply_to_' + DOMAIN_PAIR] = 'true';
+    return ctx.onReplyToTrustSwitchChanged({
+      commonEventObject: { parameters: { domainPair: DOMAIN_PAIR } },
+      formInput: formInput
+    });
+  }
+
+  function callDomainTrustOff(ctx) {
+    return ctx.onReplyToTrustSwitchChanged({
+      commonEventObject: { parameters: { domainPair: DOMAIN_PAIR } },
+      formInput: {}
+    });
+  }
+
+  test('domain ON cascades: also sets address-level trust property', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callDomainTrustOn(ctx);
+
+    var addrStored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
+    expect(addrStored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('domain ON sets isDomainTrusted to true in stored result', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callDomainTrustOn(ctx);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var ind = JSON.parse(raw).indicators[0];
+    expect(ind.isDomainTrusted).toBe(true);
+  });
+
+  test('domain OFF does not remove address-level trust property', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeDomainTrustedResult()));
+    callDomainTrustOff(ctx);
+
+    var addrStored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
+    expect(addrStored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('domain OFF keeps indicator trusted when address trust is still active', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeDomainTrustedResult()));
+    callDomainTrustOff(ctx);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var ind = JSON.parse(raw).indicators[0];
+    expect(ind.severity).toBe('allowlisted');
+    expect(ind.category).toBe('Reply-To Mismatch (trusted)');
+    expect(ind.isDomainTrusted).toBe(false);
+  });
+
+  test('domain OFF reverts indicator to medium when no address trust exists', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeDomainTrustedResult()));
+    callDomainTrustOff(ctx);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var ind = JSON.parse(raw).indicators[0];
+    expect(ind.severity).toBe('medium');
+    expect(ind.category).toBe('Reply-To Mismatch');
+    expect(ind.isDomainTrusted).toBe(false);
+  });
+
+  test('domain OFF returns an ActionResponse with updateCard navigation', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeDomainTrustedResult()));
+    var response = callDomainTrustOff(ctx);
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+  });
+
+  test('domain OFF returns updateCard response when no stored result exists', function () {
+    var ctx = makeCtx();
+    var response = callDomainTrustOff(ctx);
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+  });
+});
+
+
+// ---------------------------------------------------------------------------
+// onReplyToAddressTrustSwitchChanged
+// ---------------------------------------------------------------------------
+
+describe('onReplyToAddressTrustSwitchChanged()', function () {
+  var DOMAIN_PAIR = 'legit.com evil.com';
+  var ADDR_PAIR   = 'info@legit.com billing@evil.com';
+
+  function makeHighResult() {
+    return {
+      riskRating: 'MEDIUM', summary: '1 issue.', wasTruncated: false,
+      indicators: [{
+        module: 'Email Routing', severity: 'medium',
+        category: 'Reply-To Mismatch',
+        description: 'From legit.com, reply goes to evil.com.',
+        domainPair: DOMAIN_PAIR,
+        addressPair: ADDR_PAIR,
         isDomainTrusted: false
       }]
     };
@@ -1383,8 +1529,8 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
         module: 'Email Routing', severity: 'allowlisted',
         category: 'Reply-To Mismatch (trusted)',
         description: 'From legit.com, reply goes to evil.com.',
-        domainPair: 'legit.com evil.com',
-        addressPair: 'info@legit.com billing@evil.com',
+        domainPair: DOMAIN_PAIR,
+        addressPair: ADDR_PAIR,
         isDomainTrusted: false
       }]
     };
@@ -1420,8 +1566,6 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
     });
   }
 
-  var ADDR_PAIR = 'info@legit.com billing@evil.com';
-
   test('toggle ON stores trustedReplyToAddr property with a UTC timestamp', function () {
     var ctx = makeCtx();
     ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
@@ -1429,6 +1573,15 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
 
     var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
     expect(stored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('toggle ON does not set domain-level trust property', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, ADDR_PAIR);
+
+    var domainStored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyTo.' + DOMAIN_PAIR);
+    expect(domainStored).toBeNull();
   });
 
   test('toggle ON rebuilds stored result with an ALLOWLISTED indicator', function () {
@@ -1464,6 +1617,32 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
 
     var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
     expect(stored).toBeNull();
+  });
+
+  test('toggle OFF cascades: also removes domain-level trust property', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, ADDR_PAIR);
+
+    var domainStored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyTo.' + DOMAIN_PAIR);
+    expect(domainStored).toBeNull();
+  });
+
+  test('toggle OFF sets isDomainTrusted to false in stored result', function () {
+    var ctx = makeCtx();
+    // Start with both domain and address trusted
+    var result = makeTrustedResult();
+    result.indicators[0].isDomainTrusted = true;
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyTo.' + DOMAIN_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(result));
+    callTrustOff(ctx, ADDR_PAIR);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var ind = JSON.parse(raw).indicators[0];
+    expect(ind.isDomainTrusted).toBe(false);
   });
 
   test('toggle OFF rebuilds stored result with a MEDIUM Reply-To Mismatch indicator', function () {

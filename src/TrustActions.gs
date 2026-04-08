@@ -445,26 +445,118 @@ function onEmbeddedSuffixTrustSwitchChanged(e) {
 }
 
 /**
- * Switch onChange handler for the "Trust email from <from> with a reply-to
- * of <replyTo>" toggle on Reply-To Mismatch indicators.  Toggling ON stores
- * a trustedReplyTo property keyed on the domain pair; toggling OFF deletes it.
- * The result card is rebuilt immediately so severity and risk rating update
- * without a page re-open.
+ * Switch onChange handler for the domain-level "Trust email from <fromDomain>
+ * with a reply-to of <replyToDomain>" toggle on Reply-To Mismatch indicators.
+ *
+ * Cascade rules:
+ *   - ON  → also sets the address-level trust property and isDomainTrusted,
+ *           then delegates to _handleFlipTrustSwitch for the domain property.
+ *   - OFF → deletes the domain property, then checks whether address-level
+ *           trust is still active.  If so the indicator stays trusted;
+ *           otherwise it reverts to medium.
  */
 function onReplyToTrustSwitchChanged(e) {
-  return _handleFlipTrustSwitch(e, {
-    propPrefix: TRUST_KEYS.REPLY_TO, paramKey: 'domainPair',
-    formInputPrefix: 'trust_reply_to_', category: 'Reply-To Mismatch',
-    untrustedSeverity: 'medium'
+  var params     = (e.commonEventObject || {}).parameters || {};
+  var domainPair = params.domainPair || '';
+  var isTrusted  = ((e.formInput || {})['trust_reply_to_' + domainPair]) === 'true';
+  var props      = PropertiesService.getUserProperties();
+
+  if (isTrusted) {
+    // Domain ON → cascade: also set address trust and isDomainTrusted
+    var raw = props.getProperty(PROP_LAST_RESULT);
+    if (raw && domainPair) {
+      var result = JSON.parse(raw);
+      var trustedCat = 'Reply-To Mismatch (trusted)';
+      result.indicators.forEach(function(ind) {
+        if (ind.category === 'Reply-To Mismatch' || ind.category === trustedCat) {
+          ind.isDomainTrusted = true;
+          if (ind.addressPair) {
+            props.setProperty(TRUST_KEYS.REPLY_TO_ADDR + ind.addressPair, _nowUtcTimestamp());
+          }
+        }
+      });
+      try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}
+    }
+    return _handleFlipTrustSwitch(e, {
+      propPrefix: TRUST_KEYS.REPLY_TO, paramKey: 'domainPair',
+      formInputPrefix: 'trust_reply_to_', category: 'Reply-To Mismatch',
+      untrustedSeverity: 'medium'
+    });
+  }
+
+  // Domain OFF — handle fully here because the indicator may remain trusted
+  // if address-level trust is still active.
+  if (domainPair) {
+    props.deleteProperty(TRUST_KEYS.REPLY_TO + domainPair);
+  }
+
+  var raw = props.getProperty(PROP_LAST_RESULT);
+  if (!raw) {
+    return CardService.newActionResponseBuilder()
+      .setNavigation(
+        CardService.newNavigation()
+          .updateCard(buildResultCard({ riskRating: 'LOW', indicators: [] }).build())
+      )
+      .build();
+  }
+
+  var result = JSON.parse(raw);
+  result.indicators.forEach(function(ind) {
+    if (ind.category === 'Reply-To Mismatch' || ind.category === 'Reply-To Mismatch (trusted)') {
+      ind.isDomainTrusted = false;
+      var addrStillTrusted = ind.addressPair &&
+                             !!props.getProperty(TRUST_KEYS.REPLY_TO_ADDR + ind.addressPair);
+      ind.severity = addrStillTrusted ? 'allowlisted' : 'medium';
+      ind.category = addrStillTrusted ? 'Reply-To Mismatch (trusted)' : 'Reply-To Mismatch';
+    }
   });
+
+  result.riskRating = _aggregateRisk(result.indicators);
+  var mods = getModuleSettings();
+  result.summary = _buildSummary(result.riskRating, result.indicators, mods);
+
+  try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().updateCard(buildResultCard(result).build())
+    )
+    .build();
 }
 
 /**
  * Switch onChange handler for the address-level "Trust email from <fromAddr>
  * with a reply-to of <replyToAddr>" toggle on Reply-To Mismatch indicators.
- * Works like the domain-level handler but keys on the full address pair.
+ *
+ * Cascade rules:
+ *   - ON  → sets only the address property (no domain effect); delegates to
+ *           _handleFlipTrustSwitch.
+ *   - OFF → also deletes the domain-level trust property and clears
+ *           isDomainTrusted before delegating to _handleFlipTrustSwitch.
  */
 function onReplyToAddressTrustSwitchChanged(e) {
+  var params      = (e.commonEventObject || {}).parameters || {};
+  var addressPair = params.addressPair || '';
+  var isTrusted   = ((e.formInput || {})['trust_reply_to_addr_' + addressPair]) === 'true';
+
+  if (!isTrusted && addressPair) {
+    // Address OFF → cascade: also delete domain trust and clear isDomainTrusted
+    var props = PropertiesService.getUserProperties();
+    var raw   = props.getProperty(PROP_LAST_RESULT);
+    if (raw) {
+      var result = JSON.parse(raw);
+      result.indicators.forEach(function(ind) {
+        if (ind.category === 'Reply-To Mismatch' || ind.category === 'Reply-To Mismatch (trusted)') {
+          if (ind.domainPair) {
+            props.deleteProperty(TRUST_KEYS.REPLY_TO + ind.domainPair);
+          }
+          ind.isDomainTrusted = false;
+        }
+      });
+      try { props.setProperty(PROP_LAST_RESULT, JSON.stringify(result)); } catch (err) {}
+    }
+  }
+
   return _handleFlipTrustSwitch(e, {
     propPrefix: TRUST_KEYS.REPLY_TO_ADDR, paramKey: 'addressPair',
     formInputPrefix: 'trust_reply_to_addr_', category: 'Reply-To Mismatch',
