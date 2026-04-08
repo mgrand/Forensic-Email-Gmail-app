@@ -1,0 +1,18 @@
+{
+  "email": "edge-cases/reply-to-mismatch.eml",
+  "_description": "Reply-To mismatch with address-level trust pre-set",
+  "userProperties": {
+    "trustedReplyToAddr.info@legit-company.com billing@attacker-redirect.com": "true"
+  },
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "allowlisted",
+          "category": "Reply-To Mismatch (trusted)",
+          "description": "/attacker-redirect\\.com/"
+        }
+      ]
+    }
+  }
+}

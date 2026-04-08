@@ -1252,3 +1252,242 @@ describe('buildSettingsCard()', function () {
     expect(texts[0]._text).toBe('<b>Detection Modules</b>');
   });
 });
+
+
+// ---------------------------------------------------------------------------
+// buildResultCard — Reply-To Mismatch trust switches (domain + address)
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — Reply-To Mismatch trust switches', function () {
+  var REPLY_TO_IND = {
+    module:          'Email Routing',
+    severity:        'medium',
+    category:        'Reply-To Mismatch',
+    description:     'From legit.com, reply goes to evil.com.',
+    domainPair:      'legit.com evil.com',
+    addressPair:     'info@legit.com billing@evil.com',
+    isDomainTrusted: false
+  };
+
+  var REPLY_TO_DOMAIN_TRUSTED_IND = {
+    module:          'Email Routing',
+    severity:        'allowlisted',
+    category:        'Reply-To Mismatch (trusted)',
+    description:     'From legit.com, reply goes to evil.com.',
+    domainPair:      'legit.com evil.com',
+    addressPair:     'info@legit.com billing@evil.com',
+    isDomainTrusted: true
+  };
+
+  var REPLY_TO_ADDR_TRUSTED_IND = {
+    module:          'Email Routing',
+    severity:        'allowlisted',
+    category:        'Reply-To Mismatch (trusted)',
+    description:     'From legit.com, reply goes to evil.com.',
+    domainPair:      'legit.com evil.com',
+    addressPair:     'info@legit.com billing@evil.com',
+    isDomainTrusted: false
+  };
+
+  test('untrusted indicator shows both domain and address trust switches', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'MEDIUM', summary: '1 issue.', indicators: [REPLY_TO_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var decorated  = widgetsOfType(indSection, 'DecoratedText');
+
+    var domainSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from legit.com with a reply-to of evil.com') !== -1;
+    });
+    var addrSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from info@legit.com with a reply-to of billing@evil.com') !== -1;
+    });
+
+    expect(domainSwitch).toBeDefined();
+    expect(domainSwitch._switchControl).toBeDefined();
+    expect(domainSwitch._switchControl._selected).toBe(false);
+    expect(domainSwitch._switchControl._onChangeAction._functionName).toBe('onReplyToTrustSwitchChanged');
+
+    expect(addrSwitch).toBeDefined();
+    expect(addrSwitch._switchControl).toBeDefined();
+    expect(addrSwitch._switchControl._selected).toBe(false);
+    expect(addrSwitch._switchControl._onChangeAction._functionName).toBe('onReplyToAddressTrustSwitchChanged');
+    expect(addrSwitch._switchControl._onChangeAction._parameters.addressPair).toBe('info@legit.com billing@evil.com');
+  });
+
+  test('domain-trusted indicator shows only the domain switch, address switch is hidden', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: 'Trusted.', indicators: [REPLY_TO_DOMAIN_TRUSTED_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var decorated  = widgetsOfType(indSection, 'DecoratedText');
+
+    var domainSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from legit.com with a reply-to of evil.com') !== -1;
+    });
+    var addrSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from info@legit.com with a reply-to of billing@evil.com') !== -1;
+    });
+
+    expect(domainSwitch).toBeDefined();
+    expect(domainSwitch._switchControl._selected).toBe(true);
+    expect(addrSwitch).toBeUndefined();
+  });
+
+  test('address-trusted indicator shows both switches, address switch is selected', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: 'Trusted.', indicators: [REPLY_TO_ADDR_TRUSTED_IND] });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var decorated  = widgetsOfType(indSection, 'DecoratedText');
+
+    var domainSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from legit.com with a reply-to of evil.com') !== -1;
+    });
+    var addrSwitch = decorated.find(function (w) {
+      return w._text && w._text.indexOf('Trust email from info@legit.com with a reply-to of billing@evil.com') !== -1;
+    });
+
+    // Both switches visible (isDomainTrusted is false)
+    expect(domainSwitch).toBeDefined();
+    expect(domainSwitch._switchControl._selected).toBe(true);
+    expect(addrSwitch).toBeDefined();
+    expect(addrSwitch._switchControl._selected).toBe(true);
+  });
+});
+
+
+// ---------------------------------------------------------------------------
+// onReplyToAddressTrustSwitchChanged
+// ---------------------------------------------------------------------------
+
+describe('onReplyToAddressTrustSwitchChanged()', function () {
+  function makeHighResult() {
+    return {
+      riskRating: 'MEDIUM', summary: '1 issue.', wasTruncated: false,
+      indicators: [{
+        module: 'Email Routing', severity: 'medium',
+        category: 'Reply-To Mismatch',
+        description: 'From legit.com, reply goes to evil.com.',
+        domainPair: 'legit.com evil.com',
+        addressPair: 'info@legit.com billing@evil.com',
+        isDomainTrusted: false
+      }]
+    };
+  }
+
+  function makeTrustedResult() {
+    return {
+      riskRating: 'LOW', summary: 'All trusted.', wasTruncated: false,
+      indicators: [{
+        module: 'Email Routing', severity: 'allowlisted',
+        category: 'Reply-To Mismatch (trusted)',
+        description: 'From legit.com, reply goes to evil.com.',
+        domainPair: 'legit.com evil.com',
+        addressPair: 'info@legit.com billing@evil.com',
+        isDomainTrusted: false
+      }]
+    };
+  }
+
+  function makeCtx() {
+    return createMainContext({
+      Utilities: {
+        formatDate: function (date, tz, pattern) {
+          if (tz === 'UTC' && pattern === "yyyy-MM-dd'T'HH:mm:ss") return '2026-03-08T12:00:00';
+          if (pattern === 'yyyy-MM-dd')    return '2026-03-08';
+          if (pattern === 'h:mm a')        return '12:00 PM';
+          if (pattern === 'MMM d, h:mm a') return 'Mar 8, 12:00 PM';
+          return '2026-03-08T12:00:00-0000';
+        }
+      }
+    });
+  }
+
+  function callTrustOn(ctx, addressPair) {
+    var formInput = {};
+    formInput['trust_reply_to_addr_' + addressPair] = 'true';
+    return ctx.onReplyToAddressTrustSwitchChanged({
+      commonEventObject: { parameters: { addressPair: addressPair } },
+      formInput: formInput
+    });
+  }
+
+  function callTrustOff(ctx, addressPair) {
+    return ctx.onReplyToAddressTrustSwitchChanged({
+      commonEventObject: { parameters: { addressPair: addressPair } },
+      formInput: {}
+    });
+  }
+
+  var ADDR_PAIR = 'info@legit.com billing@evil.com';
+
+  test('toggle ON stores trustedReplyToAddr property with a UTC timestamp', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, ADDR_PAIR);
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
+    expect(stored).toBe('2026-03-08T12:00:00Z');
+  });
+
+  test('toggle ON rebuilds stored result with an ALLOWLISTED indicator', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    callTrustOn(ctx, ADDR_PAIR);
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    var medInds   = updated.indicators.filter(function (i) { return i.category === 'Reply-To Mismatch'; });
+    var allowInds = updated.indicators.filter(function (i) { return i.category === 'Reply-To Mismatch (trusted)'; });
+
+    expect(medInds).toHaveLength(0);
+    expect(allowInds).toHaveLength(1);
+    expect(allowInds[0].severity).toBe('allowlisted');
+  });
+
+  test('toggle ON returns an ActionResponse with updateCard navigation', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeHighResult()));
+    var response = callTrustOn(ctx, ADDR_PAIR);
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+  });
+
+  test('toggle OFF removes the trustedReplyToAddr property', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, ADDR_PAIR);
+
+    var stored = ctx.PropertiesService.getUserProperties().getProperty('trustedReplyToAddr.' + ADDR_PAIR);
+    expect(stored).toBeNull();
+  });
+
+  test('toggle OFF rebuilds stored result with a MEDIUM Reply-To Mismatch indicator', function () {
+    var ctx = makeCtx();
+    ctx.PropertiesService.getUserProperties().setProperty('trustedReplyToAddr.' + ADDR_PAIR, '2026-03-08T12:00:00Z');
+    ctx.PropertiesService.getUserProperties().setProperty('fe_last_result', JSON.stringify(makeTrustedResult()));
+    callTrustOff(ctx, ADDR_PAIR);
+
+    var raw     = ctx.PropertiesService.getUserProperties().getProperty('fe_last_result');
+    var updated = JSON.parse(raw);
+
+    var medInds   = updated.indicators.filter(function (i) { return i.category === 'Reply-To Mismatch'; });
+    var allowInds = updated.indicators.filter(function (i) { return i.category === 'Reply-To Mismatch (trusted)'; });
+
+    expect(medInds).toHaveLength(1);
+    expect(medInds[0].severity).toBe('medium');
+    expect(allowInds).toHaveLength(0);
+  });
+
+  test('returns an updateCard response when no stored result exists', function () {
+    var ctx      = makeCtx();
+    var response = callTrustOff(ctx, ADDR_PAIR);
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation._card).toBeDefined();
+  });
+});

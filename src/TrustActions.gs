@@ -460,6 +460,19 @@ function onReplyToTrustSwitchChanged(e) {
 }
 
 /**
+ * Switch onChange handler for the address-level "Trust email from <fromAddr>
+ * with a reply-to of <replyToAddr>" toggle on Reply-To Mismatch indicators.
+ * Works like the domain-level handler but keys on the full address pair.
+ */
+function onReplyToAddressTrustSwitchChanged(e) {
+  return _handleFlipTrustSwitch(e, {
+    propPrefix: TRUST_KEYS.REPLY_TO_ADDR, paramKey: 'addressPair',
+    formInputPrefix: 'trust_reply_to_addr_', category: 'Reply-To Mismatch',
+    untrustedSeverity: 'medium'
+  });
+}
+
+/**
  * Switch onChange handler for the "Trust email from <from> submitted via
  * <sender>" toggle on Sender Header Mismatch indicators.  Mirrors
  * onReplyToTrustSwitchChanged.

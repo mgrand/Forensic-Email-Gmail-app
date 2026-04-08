@@ -50,20 +50,26 @@ function checkEmailRouting(headers, from) {
     var replyToDomain = _extractDomain(replyToEmail);
     if (replyToDomain && fromDomain &&
         _registeredDomain(replyToDomain) !== _registeredDomain(fromDomain)) {
-      // Trust is keyed on the sender/reply-to domain pair so that the user can
-      // approve a specific routing relationship (e.g. "a.com → b.com") without
-      // silently trusting all future Reply-To mismatches from either domain.
-      var domainPair = fromDomain + ' ' + replyToDomain;
-      var isTrusted  = !!PropertiesService.getUserProperties()
-                          .getProperty(TRUST_KEYS.REPLY_TO + domainPair);
-      var trustInd   = _trustAwareIndicator('medium', 'Reply-To Mismatch', isTrusted);
+      // Domain-level trust lets the user approve a routing relationship
+      // (e.g. "a.com → b.com") for all addresses on those domains.
+      // Address-level trust is more granular — it approves a specific
+      // sender/reply-to address pair (e.g. "x@a.com → y@b.com").
+      var domainPair  = fromDomain + ' ' + replyToDomain;
+      var addressPair = emailAddress + ' ' + replyToEmail;
+      var props = PropertiesService.getUserProperties();
+      var isDomainTrusted  = !!props.getProperty(TRUST_KEYS.REPLY_TO + domainPair);
+      var isAddressTrusted = !!props.getProperty(TRUST_KEYS.REPLY_TO_ADDR + addressPair);
+      var isTrusted = isDomainTrusted || isAddressTrusted;
+      var trustInd  = _trustAwareIndicator('medium', 'Reply-To Mismatch', isTrusted);
       indicators.push({
         module: 'Email Routing',
         severity:    trustInd.severity,
         category:    trustInd.category,
         description: 'This email is from ' + fromDomain + ', but any reply you send will go to ' +
                      replyToDomain + ' instead — a different organization.',
-        domainPair: domainPair
+        domainPair:      domainPair,
+        addressPair:     addressPair,
+        isDomainTrusted: isDomainTrusted
       });
     }
   }

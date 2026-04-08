@@ -58,6 +58,16 @@ var TRUST_SWITCH_DEFS = [
     }
   },
   {
+    module: 'Email Routing', category: 'Reply-To Mismatch',
+    keyField: 'addressPair', fieldPrefix: 'trust_reply_to_addr_',
+    handler: 'onReplyToAddressTrustSwitchChanged', paramKey: 'addressPair',
+    hiddenWhenField: 'isDomainTrusted',
+    textFn: function(ind) {
+      var parts = ind.addressPair.split(' ');
+      return 'Trust email from ' + parts[0] + ' with a reply-to of ' + parts[1] + '.';
+    }
+  },
+  {
     module: 'Email Routing', category: 'Sender Header Mismatch',
     keyField: 'domainPair', fieldPrefix: 'trust_sender_',
     handler: 'onSenderTrustSwitchChanged', paramKey: 'domainPair',
@@ -534,10 +544,12 @@ function buildSettingsCard(statusMessage) {
  */
 function _renderTrustSwitch(ind, addFn) {
   var baseCategory = ind.category.replace(/ \(trusted\)$/, '');
+  var rendered = false;
   for (var i = 0; i < TRUST_SWITCH_DEFS.length; i++) {
     var def = TRUST_SWITCH_DEFS[i];
     if (ind.module !== def.module || baseCategory !== def.category) continue;
     if (!ind[def.keyField]) continue;
+    if (def.hiddenWhenField && ind[def.hiddenWhenField]) continue;
 
     var isTrusted = ind.category !== baseCategory; // has ' (trusted)' suffix
     var keyValue  = ind[def.keyField];
@@ -564,9 +576,9 @@ function _renderTrustSwitch(ind, addFn) {
     }
 
     addFn(widget);
-    return true;
+    rendered = true;
   }
-  return false;
+  return rendered;
 }
 
 // ---------------------------------------------------------------------------
