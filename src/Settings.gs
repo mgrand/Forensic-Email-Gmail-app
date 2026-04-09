@@ -41,6 +41,9 @@ function saveModuleSettings(e) {
     props.setProperty(mod.key, input[mod.key] === 'true' ? 'true' : 'false');
   });
 
+  // Save timezone preference — does not affect analysis results, no re-run needed.
+  props.setProperty(PROP_USER_TIMEZONE, input[PROP_USER_TIMEZONE] || '');
+
   var newMods = getModuleSettings();
   var settingsChanged = DETECTION_MODULES.some(function(mod) {
     return oldMods[mod.modKey] !== newMods[mod.modKey];

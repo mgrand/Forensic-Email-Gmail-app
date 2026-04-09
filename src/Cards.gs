@@ -426,7 +426,7 @@ function _buildStatisticsSection() {
   }
 
   var stats   = JSON.parse(raw);
-  var tz      = CalendarApp.getDefaultCalendar().getTimeZone();
+  var tz      = _getUserTimezone();
   var today   = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
   var scanDay = stats.lastScanTime ? stats.lastScanTime.slice(0, 10) : null;
   var isToday = scanDay === today;
@@ -517,13 +517,35 @@ function buildSettingsCard(statusMessage) {
 
   section.addWidget(CardService.newButtonSet().addButton(saveButton));
 
+  // --- Timezone section ---
+  var currentTz = PropertiesService.getUserProperties()
+                    .getProperty(PROP_USER_TIMEZONE) || '';
+
+  var tzSelect = CardService.newSelectionInput()
+    .setType(CardService.SelectionInput.Type.DROPDOWN)
+    .setFieldName(PROP_USER_TIMEZONE)
+    .setTitle('Timezone');
+
+  TIMEZONE_OPTIONS.forEach(function(opt) {
+    tzSelect.addItem(opt.label, opt.value, opt.value === currentTz);
+  });
+
+  var tzSection = CardService.newCardSection()
+    .setHeader('Timezone')
+    .addWidget(
+      CardService.newTextParagraph()
+        .setText('Used for the daily scan counter and timestamp display.')
+    )
+    .addWidget(tzSelect);
+
   return CardService.newCardBuilder()
     .setHeader(
       CardService.newCardHeader()
         .setTitle('Settings')
         .setSubtitle('Forensic Email')
     )
-    .addSection(section);
+    .addSection(section)
+    .addSection(tzSection);
 }
 
 // showHiddenElements, showFlaggedLinks, showAllAddressees, trust-switch

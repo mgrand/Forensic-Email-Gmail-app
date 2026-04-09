@@ -120,19 +120,32 @@ function _formatIso8601(date, tz) {
 }
 
 /**
+ * Returns the IANA timezone string to use for statistics timestamps.
+ * Reads the user's stored preference from UserProperties; falls back to
+ * Session.getScriptTimeZone() if no preference has been set.
+ *
+ * @returns {string} IANA timezone identifier (e.g. "America/New_York")
+ */
+function _getUserTimezone() {
+  var stored = PropertiesService.getUserProperties().getProperty(PROP_USER_TIMEZONE);
+  return (stored && stored !== '') ? stored : Session.getScriptTimeZone();
+}
+
+/**
  * Increments scan statistics stored in UserProperties under the key
  * "statistics".  The value is a JSON object with three fields:
  *   - lastScanTime   {string}  ISO 8601 timestamp of the most recent scan
  *   - todayScanCount {number}  scans performed today (resets at local midnight)
  *   - totalScanCount {number}  all-time scan count for this user
  *
- * "Today" is determined by the user's local timezone obtained from their
- * default Google Calendar, so the daily counter resets at their local midnight.
+ * "Today" is determined by the user's configured timezone (or the script
+ * timezone if none has been set), so the daily counter resets at their
+ * chosen local midnight.
  *
  * @returns {{ lastScanTime: string, todayScanCount: number, totalScanCount: number }}
  */
 function recordScanStatistics() {
-  var tz  = CalendarApp.getDefaultCalendar().getTimeZone();
+  var tz  = _getUserTimezone();
   var now = new Date();
   var todayStr = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
 
