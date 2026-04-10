@@ -1,0 +1,510 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:5dd3:0:b0:50b:438c:414c with SMTP id e19csp22729qtx;
+        Thu, 9 Apr 2026 12:27:03 -0700 (PDT)
+X-Received: by 2002:a05:7022:6627:b0:11d:c86c:652e with SMTP id a92af1059eb24-12c34e45328mr219366c88.5.1775762823008;
+        Thu, 09 Apr 2026 12:27:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775762823; cv=none;
+        d=google.com; s=arc-20240605;
+        b=eO+599wRw030DWqJRqRkIkdpq75WSsIOTYQRKauaojVR6b5ohaYIro1lXfriLKmysl
+         iVUZV38dmRB51oUlmlfKd+anGJ1e+HE0Fxw9koM0KqRO5149ExQ1T6TfLPvTlV55Js3E
+         hehhaL2au0reJn8PED5vZvu0TiuPVSG1aCxMG0SkoVr1paR4Y641g1HEj5RDzcs7foWS
+         u3IPXWLrsSw91IrKMDTaiFYWQqjyzEFT38dwTjwv5h0y4LCCv9drJ5D/UCbttLeeiU+k
+         G9qkSLy+fYD/EaIs0QMR6khiAwJwdEm0d2Sk09VFMTGdiuN+OgHzgtq3aB+/SgshyKOJ
+         jErw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=amq-delivery-message-id:pp-correlation-id:subject:to:from
+         :mime-version:message-id:date:content-transfer-encoding
+         :dkim-signature;
+        bh=WE96UxFmarkssY4MWTmTvB+fa5jpfligFVtbNI+Wyi0=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=Tv1ANL3c1RuWRzqXwKnsJImCR3Nx6y6VQK90/zvITXuUlR70hUB6UPpN2lNcbPs8S6
+         XUYBWcyNg8Jhape7eMOxXzKl3GYGIE5UoAn7T5zCQRzewzyDOay1hR0yfRjaobu+Hypd
+         3azjP7Fw1zzRWcEnfY4IM5BB4CjcHiDfCoP3rOgqHj7FR6qhFaxwPkReQEFbD9JAZYAj
+         QqixRkj2s4EOV8ov9x8Lw4FPb5XuITvQsyeqwYqauAs7DRiD+RR5v8IL4KU1kvl5hyIx
+         6C0hzeYYrPiFgZkipsAOjL3tNpajk+uCXfs7xx/95Wg/GGKNcIt14fp80URDGU34ArAW
+         DVsw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@paypal.com header.s=pp-dkim1 header.b=WOekCYhO;
+       spf=pass (google.com: domain of service@paypal.com designates 173.0.84.226 as permitted sender) smtp.mailfrom=service@paypal.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=paypal.com
+Return-Path: <service@paypal.com>
+Received: from mx1.slc.paypal.com (mx1.slc.paypal.com. [173.0.84.226])
+        by mx.google.com with ESMTPS id a92af1059eb24-12c3491c5f7si1534087c88.56.2026.04.09.12.27.02
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 09 Apr 2026 12:27:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of service@paypal.com designates 173.0.84.226 as permitted sender) client-ip=173.0.84.226;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@paypal.com header.s=pp-dkim1 header.b=WOekCYhO;
+       spf=pass (google.com: domain of service@paypal.com designates 173.0.84.226 as permitted sender) smtp.mailfrom=service@paypal.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=paypal.com
+DKIM-Signature: v=1; a=rsa-sha256; d=paypal.com; s=pp-dkim1; c=relaxed/relaxed;
+	q=dns/txt; i=@paypal.com; t=1775762822;
+	h=From:From:Subject:Date:To:MIME-Version:Content-Type;
+	bh=WE96UxFmarkssY4MWTmTvB+fa5jpfligFVtbNI+Wyi0=;
+	b=WOekCYhOo3owuqmNH8oM9IOqCtgmSasSvR4fn4VAtwo/PzFzulDPlSTQkzOkykXf
+	SWo2IIDxbAU8158Ddt6F9EZeDDqcJzjpObpcGZCsxjMbmfMs9mFOKp+njHTT47no
+	5R5fg8ShlShTSPbza3oythD9zhLgDZTCSuM6YxYuHe45+vFGaMWhqOQZIrWdsxZH
+	oo1l8pkPNcA/Rmxaxjt8fLJanP613OEZqDjpVW51WHwPkpsYoG1HmQKp64/hKfjc
+	DfnVrbflyQ8R61pmxHEL1pml6cPgUxKCf13SBUIR1IuClY8LMy4spA4fp3ViU0F0
+	pXzqgWSIXIxjzGHEnUs39w==;
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+Date: Thu, 09 Apr 2026 12:27:02 -0700
+Message-ID: <56.1D.12984.68DF7D96@ccg13mail03>
+MIME-Version: 1.0
+From: "service@paypal.com" <service@paypal.com>
+To: Mark Grand <mgrand@markgrand.com>
+Subject: Your payment to Instacart has been processed
+X-MaxCode-Template: RT000004
+X-PP-Priority: 0-paypal-false
+PP-Correlation-Id: 191baae4aee4d
+X-PP-Email-transmission-Id: 16058215-344a-11f1-8c97-a353dddc375d
+X-PP-REQUESTED-TIME: 1775762817914
+X-Email-Type-Id: RT000004
+AMQ-Delivery-Message-Id: nullval
+X-XPT-XSL-Name: nullval
+
+<html dir=3D"ltr" lang=3D"en">=0A=0A  <head>=0A    <meta http-equiv=3D"Cont=
+ent-Type" content=3D"text/html; charset=3Dutf-8" />=0A    <meta name=3D"vie=
+wport" content=3D"initial-scale=3D1.0,minimum-scale=3D1.0,maximum-scale=3D1=
+.0,width=3Ddevice-width,height=3Ddevice-height,target-densitydpi=3Ddevice-=
+dpi,user-scalable=3Dno" />=0A    <title>Your payment to Instacart has been =
+processed </title>=0A    <style type=3D"text/css">=0A      /**=0A * Supreme=
+LL Fonts=0A */=0A      /* Body text - font-weight:450 */=0A      @font-face=
+ {=0A        font-family: SupremeLLTest;=0A        font-style: normal;=0A  =
+      font-weight: 450;=0A        src: url('https://www.paypalobjects.com/d=
+igitalassets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTes=
+tSubWeb-Book.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A =
+         url('https://www.paypalobjects.com/digitalassets/c/system-triggere=
+d-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Book.woff') format('wo=
+ff');=0A        /* Modern Browsers */=0A        /* Fallback font for - MS O=
+utlook older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=0A=
+      }=0A=0A      /* Subheadline font-weight:500 */=0A      @font-face {=
+=0A        font-family: SupremeLLTest;=0A        font-style: normal;=0A    =
+    font-weight: 500;=0A        src: url('https://www.paypalobjects.com/dig=
+italassets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTestS=
+ubWeb-Medium.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A =
+         url('https://www.paypalobjects.com/digitalassets/c/system-triggere=
+d-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Medium.woff') format('=
+woff');=0A        /* Modern Browsers */=0A        /* Fallback font for - MS=
+ Outlook older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=
+=0A      }=0A=0A      /* Button font-weight:700 */=0A      @font-face {=0A =
+       font-family: SupremeLLTest;=0A        font-style: normal;=0A        =
+font-weight: 700;=0A        src: url('https://www.paypalobjects.com/digital=
+assets/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWe=
+b-Bold.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A       =
+   url('https://www.paypalobjects.com/digitalassets/c/system-triggered-emai=
+l/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Bold.woff') format('woff');=
+=0A        /* Modern Browsers */=0A        /* Fallback font for - MS Outloo=
+k older versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=0A     =
+ }=0A=0A      /* Headline font-weight:900 */=0A      @font-face {=0A       =
+ font-family: SupremeLLTest;=0A        font-style: normal;=0A        font-w=
+eight: 900;=0A        src: url('https://www.paypalobjects.com/digitalassets=
+/c/system-triggered-email/n/layout/fonts/SupremeLL/SupremeLLTestSubWeb-Blac=
+k.woff2') format('woff2'),=0A          /*Moderner Browsers*/=0A          ur=
+l('https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/l=
+ayout/fonts/SupremeLL/SupremeLLTestSubWeb-Black.woff') format('woff');=0A  =
+      /* Modern Browsers */=0A        /* Fallback font for - MS Outlook old=
+er versions (2007,13, 16)*/=0A        mso-font-alt: 'Calibri';=0A      }=0A=
+=0A      /* End - SupremeLL Fonts */=0A=0A      /**=0A   * Import only the =
+styles required for Email templates.=0A   */=0A      @charset "UTF-8";=0A=
+=0A      html {=0A        box-sizing: border-box;=0A        background: #F5=
+F7FA;=0A        color: #000000;=0A        font-size: 14px;=0A        line-h=
+eight: 1.4286;=0A        height: 100%;=0A      }=0A=0A      *,=0A      *:be=
+fore,=0A      *:after {=0A        box-sizing: inherit;=0A      }=0A=0A     =
+ body {=0A        font-size: 14px !important;=0A        font-weight: 450;=
+=0A        line-height: 1.4286;=0A        font-family: SupremeLLTest, 'Avan=
+t Garde', Helvetica, Arial;=0A        -webkit-font-smoothing: antialiased;=
+=0A        -moz-osx-font-smoothing: grayscale;=0A        font-smoothing: an=
+tialiased;=0A        background: #F5F7FA;=0A        color: #000000;=0A     =
+   height: 100%;=0A        margin: 0;=0A        padding: 0;=0A      }=0A=0A=
+      a,=0A      a:visited {=0A        color: #0074DE;=0A        text-decor=
+ation: none;=0A        font-weight: 700;=0A        font-family: SupremeLLTe=
+st, 'Avant Garde', Helvetica, Arial;=0A        ;=0A      }=0A=0A      a:act=
+ive,=0A      a:focus,=0A      a:hover {=0A        color: #003087;=0A       =
+ text-decoration: underline;=0A      }=0A=0A      p,=0A      li,=0A      dd=
+,=0A      dt,=0A      label,=0A      input,=0A      textarea,=0A      pre,=
+=0A      code,=0A      table {=0A        font-size: 14px;=0A        line-he=
+ight: 1.4286;=0A        font-weight: 450;=0A        text-transform: none;=
+=0A        font-family: SupremeLLTest, 'Avant Garde', Helvetica, Arial;=0A =
+       ;=0A        color: #000000;=0A      }=0A=0A      /* prevent iOS font=
+ upsizing */=0A      * {=0A        -webkit-text-size-adjust: none;=0A      =
+}=0A=0A      /* force Outlook.com to honor line-height */=0A      .External=
+Class * {=0A        line-height: 100%;=0A      }=0A=0A      td {=0A        =
+mso-line-height-rule: exactly;=0A      }=0A=0A      div[style*=3D"margin: 1=
+6px 0"] {=0A        margin: 0 !important;=0A      }=0A=0A      .ppsans {=0A=
+        font-family: SupremeLLTest, 'Avant Garde', Helvetica, Arial !import=
+ant;=0A      }=0A    </style>=0A  </head>=0A=0A  <body>=0A    <h4 id=3D"pre=
+Header" style=3D"display:none;color:#F5F7FA;font-size:0px;line-height:0px">=
+Mark Grand, payment has been processed</h4>=0A    <table cellPadding=3D"0" =
+cellSpacing=3D"0" border=3D"0" width=3D"100%" role=3D"presentation">=0A    =
+  <tbody>=0A        <tr>=0A          <td bgcolor=3D"#F5F7FA" style=3D"font-=
+size:0px"></td>=0A          <td bgcolor=3D"#F5F7FA" width=3D"640" align=3D"=
+center" class=3D"mobContent">=0A            <table cellPadding=3D"0" cellSp=
+acing=3D"0" border=3D"0" width=3D"100%" dir=3D"ltr" role=3D"presentation">=
+=0A              <tbody>=0A                <tr>=0A                  <td>=0A=
+                    <table cellPadding=3D"0" cellSpacing=3D"0" border=3D"0"=
+ width=3D"100%" role=3D"presentation">=0A                      <tbody>=0A  =
+                      <tr>=0A                          <td>=0A             =
+               <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" bo=
+rder=3D"0" dir=3D"ltr" style=3D"background:#fff" role=3D"presentation">=0A =
+                             <tbody>=0A                                <tr>=
+=0A                                  <td align=3D"center" style=3D"color:#9=
+29496;font-weight:450;font-size:12px;line-height:9px;padding:10px 0px"><spa=
+n>Hello, Mark Grand</span></td>=0A                                </tr>=0A =
+                             </tbody>=0A                            </table=
+>=0A                          </td>=0A                        </tr>=0A     =
+                   <tr>=0A                          <td>=0A                =
+            <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" borde=
+r=3D"0" dir=3D"ltr" role=3D"presentation">=0A                              =
+<tbody>=0A                                <tr>=0A                          =
+        <td align=3D"center" style=3D"padding:24px 24px 40px 24px"><img src=
+=3D"https://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/=
+layout/images/ppe/pp-logo_x2.png" style=3D"display:block" border=3D"0" widt=
+h=3D"51" height=3D"51" alt=3D"PayPal" title=3D"PayPal" /></td>=0A          =
+                      </tr>=0A                              </tbody>=0A    =
+                        </table>=0A                          </td>=0A      =
+                  </tr>=0A                      </tbody>=0A                =
+    </table>=0A                  </td>=0A                </tr>=0A          =
+    </tbody>=0A            </table>=0A            <table cellPadding=3D"0" =
+cellSpacing=3D"0" border=3D"0" width=3D"100%" class=3D"ppsans" dir=3D"ltr" =
+role=3D"presentation">=0A              <tbody>=0A                <tr>=0A   =
+               <td width=3D"640" valign=3D"top">=0A                    <tab=
+le width=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" role=3D"=
+presentation">=0A                      <tbody>=0A                        <t=
+r>=0A                          <td align=3D"center" style=3D"padding:0px 24=
+px 40px 24px;word-break:break-word">=0A                            <p class=
+=3D"ppsans" style=3D"font-size:42px;line-height:46px;font-weight:900;color:=
+#000;margin:0"><span>Your payment was processed</span></p>=0A              =
+            </td>=0A                        </tr>=0A                      <=
+/tbody>=0A                    </table>=0A                    <table width=
+=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A             =
+         <tbody>=0A                        <tr>=0A                         =
+ <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A             =
+               <p class=3D"ppsans" style=3D"font-size:14px;line-height:20px=
+;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span>You sent a=
+ payment of $61.97=C2=A0USD on April 9, 2026 12:26:26 PM PDT to Instacart (=
+help@instacart.com).</span><br /><span>This email may be one of many notifi=
+cations you receive as your merchant fulfills your order.</span></p>=0A    =
+                      </td>=0A                        </tr>=0A             =
+         </tbody>=0A                    </table>=0A                    <tab=
+le width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A     =
+                 <tbody>=0A                        <tr>=0A                 =
+         <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A     =
+                       <p class=3D"ppsans" style=3D"font-size:14px;line-hei=
+ght:20px;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span><s=
+trong>Note from merchant:</strong></span><br /><span>COSTCO BY INSTACART</s=
+pan></p>=0A                          </td>=0A                        </tr>=
+=0A                      </tbody>=0A                    </table>=0A        =
+            <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" borde=
+r=3D"0">=0A                      <tbody>=0A                        <tr>=0A =
+                         <td class=3D"ppsans" style=3D"padding:0px 24px 24p=
+x 24px">=0A                            <p class=3D"ppsans" style=3D"font-si=
+ze:14px;line-height:20px;color:#000000;margin:0;word-break:break-word" dir=
+=3D"ltr"><span><strong>Payment Details</strong></span></p>=0A              =
+            </td>=0A                        </tr>=0A                      <=
+/tbody>=0A                    </table>=0A                    <table width=
+=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0">=0A             =
+         <tbody>=0A                        <tr>=0A                         =
+ <td style=3D"padding:0px 14px 14px 14px">=0A                            <t=
+able id=3D"cartDetails" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" wi=
+dth=3D"100%" dir=3D"ltr" style=3D"font-size:14px">=0A                      =
+        <tbody>=0A                                <tr>=0A                  =
+                <td style=3D"padding:0px 10px;text-align:left;border-top:0p=
+x;width:50%"><strong>Merchant:</strong></td>=0A                            =
+      <td style=3D"padding:0px 10px;text-align:left;border-top:0px;width:50=
+%"><span>Instacart</span></td>=0A                                </tr>=0A  =
+                              <tr>=0A                                  <td =
+style=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><strong=
+>Date:</strong></td>=0A                                  <td style=3D"paddi=
+ng:0px 10px;text-align:left;border-top:0px;width:50%"><span>April 9, 2026 1=
+2:26:26 PM PDT</span></td>=0A                                </tr>=0A      =
+                          <tr>=0A                                  <td styl=
+e=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><strong>Tra=
+nsaction ID:</strong></td>=0A                                  <td style=3D=
+"padding:0px 10px;text-align:left;border-top:0px;width:50%"><span>0MD418745=
+0821491H</span></td>=0A                                </tr>=0A            =
+                    <tr>=0A                                  <td style=3D"p=
+adding:0px 10px;text-align:left;border-top:0px;width:50%"><strong>Authoriza=
+tion Amount:</strong></td>=0A                                  <td style=3D=
+"padding:0px 10px;text-align:left;border-top:0px;width:50%"><span>$63.08=C2=
+=A0USD</span></td>=0A                                </tr>=0A              =
+                  <tr>=0A                                  <td style=3D"pad=
+ding:0px 10px;text-align:left;border-top:0px;width:50%"><strong>Payment Amo=
+unt:</strong></td>=0A                                  <td style=3D"padding=
+:0px 10px;text-align:left;border-top:0px;width:50%"><span>$61.97=C2=A0USD</=
+span></td>=0A                                </tr>=0A                      =
+          <tr>=0A                                  <td style=3D"padding:0px=
+ 10px;text-align:left;border-top:0px;width:50%"><strong>Payment By:</strong=
+></td>=0A                                  <td style=3D"padding:0px 10px;te=
+xt-align:left;border-top:0px;width:50%"><span>mgrand@markgrand.com</span></=
+td>=0A                                </tr>=0A                             =
+ </tbody>=0A                            </table>=0A                        =
+  </td>=0A                        </tr>=0A                      </tbody>=0A=
+                    </table>=0A                    <table width=3D"100%" ce=
+llPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A                      <tb=
+ody>=0A                        <tr>=0A                          <td class=
+=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A                       =
+     <p class=3D"ppsans" style=3D"font-size:14px;line-height:20px;color:#00=
+0000;margin:0;word-break:break-word" dir=3D"ltr"><span>Charge will appear o=
+n your credit card statement as "INSTACART COSTCO"</span></p>=0A           =
+               </td>=0A                        </tr>=0A                    =
+  </tbody>=0A                    </table>=0A                    <table widt=
+h=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A            =
+          <tbody>=0A                        <tr>=0A                        =
+  <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A            =
+                <p class=3D"ppsans" style=3D"font-size:14px;line-height:20p=
+x;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span>If you ha=
+ve questions regarding this transaction, please contact the merchant.</span=
+></p>=0A                          </td>=0A                        </tr>=0A =
+                     </tbody>=0A                    </table>=0A            =
+        <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D=
+"0">=0A                      <tbody>=0A                        <tr>=0A     =
+                     <td class=3D"ppsans" style=3D"padding:0px 20px 10px 20=
+px">=0A                            <p class=3D"ppsans" style=3D"font-size:1=
+4px;line-height:20px;color:#000000;margin:0;word-break:break-word" dir=3D"l=
+tr"><span><strong>Business information</strong></span></p>=0A              =
+            </td>=0A                        </tr>=0A                      <=
+/tbody>=0A                    </table>=0A                    <table width=
+=3D"100%" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0">=0A             =
+         <tbody>=0A                        <tr>=0A                         =
+ <td style=3D"padding:0px 14px 14px 14px">=0A                            <t=
+able id=3D"cartDetails" cellSpacing=3D"0" cellPadding=3D"0" border=3D"0" wi=
+dth=3D"100%" dir=3D"ltr" style=3D"font-size:14px">=0A                      =
+        <tbody>=0A                                <tr>=0A                  =
+                <td style=3D"padding:0px 10px;text-align:left;border-top:0p=
+x;width:50%"><strong>Business:</strong></td>=0A                            =
+      <td style=3D"padding:0px 10px;text-align:left;border-top:0px;width:50=
+%"><span>Instacart</span></td>=0A                                </tr>=0A  =
+                              <tr>=0A                                  <td =
+style=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><strong=
+>Contact E-Mail:</strong></td>=0A                                  <td styl=
+e=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><span>help@=
+instacart.com</span></td>=0A                                </tr>=0A       =
+                         <tr>=0A                                  <td style=
+=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><strong>Cont=
+act Phone Number:</strong></td>=0A                                  <td sty=
+le=3D"padding:0px 10px;text-align:left;border-top:0px;width:50%"><span>+1 8=
+88-246-7822</span></td>=0A                                </tr>=0A         =
+                     </tbody>=0A                            </table>=0A    =
+                      </td>=0A                        </tr>=0A             =
+         </tbody>=0A                    </table>=0A                    <tab=
+le width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A     =
+                 <tbody>=0A                        <tr>=0A                 =
+         <td class=3D"ppsans" style=3D"padding:0px 24px 24px 24px">=0A     =
+                       <p class=3D"ppsans" style=3D"font-size:14px;line-hei=
+ght:20px;color:#000000;margin:0;word-break:break-word" dir=3D"ltr"><span>Yo=
+ur monthly account statement is available anytime; <a href=3D"https://www.p=
+aypal.com/signin=3Flink_ref=3Dbody-sign_in&v=3D1&utm_source=3Dunp&utm_mediu=
+m=3Demail&utm_campaign=3DRT000004&utm_unptid=3D16058215-344a-11f1-8c97-a353=
+dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DFVC29W34U=
+RWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375d&calc=3D191baae4aee4d&unp=
+_tpcid=3Demail-receipt-authsettle-rt000004&page=3Dmain%3Aemail%3ART000004&p=
+grp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.399.0&=
+tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104038" target=3D"_blank" style=
+=3D"text-decoration:none">just sign in to your account</a>. To correct any =
+errors, please <a href=3D"https://www.paypal.com/us/smarthelp/home=3Fv=3D1&=
+utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unptid=3D16=
+058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%2=
+8en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375=
+d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&page=
+=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&mail=
+=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104=
+038&link_ref=3Dsmarthelp_home" target=3D"_blank" style=3D"text-decoration:n=
+one">visit our Help Center</a>.</span></p>=0A                          </td=
+>=0A                        </tr>=0A                      </tbody>=0A      =
+              </table>=0A                  </td>=0A                </tr>=0A=
+                <tr>=0A                  <td width=3D"640">=0A             =
+       <table width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"=
+0" dir=3D"ltr">=0A                      <tbody>=0A                        <=
+tr>=0A                          <td>=0A                            <table w=
+idth=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A         =
+                     <tbody>=0A                                <tr>=0A     =
+                             <td align=3D"center" valign=3D"top" style=3D"p=
+adding:30px 24px 30px 24px"><img src=3D"https://www.paypalobjects.com/digit=
+alassets/c/system-triggered-email/n/layout/images/ppe/pp-logo_x2.png" width=
+=3D"40" height=3D"40" style=3D"display:block" border=3D"0" alt=3D"PayPal" /=
+>=0A                                    <hr class=3D"footerDivider" style=
+=3D"border-top:1px solid #C6C6C6;margin:30px 0px 0px 0px" />=0A            =
+                      </td>=0A                                </tr>=0A     =
+                         </tbody>=0A                            </table>=0A=
+                          </td>=0A                        </tr>=0A         =
+             </tbody>=0A                    </table>=0A                    =
+<table id=3D"body_footer_links" width=3D"100%" cellPadding=3D"0" cellSpacin=
+g=3D"0" border=3D"0" style=3D"margin-bottom:0px" dir=3D"ltr">=0A           =
+           <tbody>=0A                        <tr>=0A                       =
+   <td align=3D"center" style=3D"font-size:12px;line-height:16px;padding:10=
+px 24px 23px 24px;color:#001435;font-weight:400" class=3D"ppsans"><a href=
+=3D"https://www.paypal.com/us/smarthelp/home=3Fv=3D1&utm_source=3Dunp&utm_m=
+edium=3Demail&utm_campaign=3DRT000004&utm_unptid=3D16058215-344a-11f1-8c97-=
+a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DFVC29=
+W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375d&calc=3D191baae4aee4d=
+&unp_tpcid=3Demail-receipt-authsettle-rt000004&page=3Dmain%3Aemail%3ART0000=
+04&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.39=
+9.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104038&link_ref=3Dsmarthelp=
+_home" target=3D"_blank" class=3D"ppsans" style=3D"color:#0074DE;text-decor=
+ation:none" alt=3D"Help &amp; Contact">Help &amp; Contact</a><span style=3D=
+"padding:0px 5px"> | </span><a href=3D"https://www.paypal.com/us/webapps/mp=
+p/paypal-safety-and-security=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&ut=
+m_campaign=3DRT000004&utm_unptid=3D16058215-344a-11f1-8c97-a353dddc375d&ppi=
+d=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=
+=3D16058215-344a-11f1-8c97-a353dddc375d&calc=3D191baae4aee4d&unp_tpcid=3Dem=
+ail-receipt-authsettle-rt000004&page=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%=
+3Aemail&e=3Dre&mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.399.0&tenant_name=
+=3DPAYPAL&xt=3D145585%2C175544%2C104038&link_ref=3Dmpp_paypal-safety-and-se=
+curity" target=3D"_blank" class=3D"ppsans" style=3D"color:#0074DE;text-deco=
+ration:none" alt=3D"Security">Security</a><span style=3D"padding:0px 5px"> =
+| </span><a href=3D"https://www.paypal.com/us/webapps/mpp/mobile-apps=3Fv=
+=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unptid=
+=3D16058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den=
+_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dd=
+dc375d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&p=
+age=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=3Dci&m=
+ail=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C=
+104038&link_ref=3Dmpp_mobile-apps" target=3D"_blank" class=3D"ppsans" style=
+=3D"color:#0074DE;text-decoration:none" alt=3D"Apps">Apps</a></td>=0A      =
+                  </tr>=0A                        <tr>=0A                  =
+        <td align=3D"center" style=3D"padding-bottom:10px;padding-top:0px;p=
+adding-left:11px;padding-right:20px">=0A                            <table =
+cellPadding=3D"0" cellSpacing=3D"0" border=3D"0" dir=3D"ltr">=0A           =
+                   <tbody>=0A                                <tr>=0A       =
+                           <td align=3D"center" valign=3D"middle" width=3D"=
+55"><a id=3D"twitter" href=3D"https://twitter.com/PayPal=3Fv=3D1%2C0.1&utm_=
+source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unptid=3D160582=
+15-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-=
+US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375d&ca=
+lc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&page=3Dmai=
+n%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=3Dci&mail=3Dsys=
+&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104038&li=
+nk_ref=3Dtwitter.com_paypal" target=3D"_blank"><img border=3D"0" src=3D"htt=
+ps://www.paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/=
+images/quantum_leap/footer-social-icons_x.png" width=3D"32" height=3D"32" s=
+tyle=3D"display:block" alt=3D"Twitter" /></a></td>=0A                      =
+            <td align=3D"center" valign=3D"middle" width=3D"55"><a id=3D"in=
+stagram" href=3D"https://www.instagram.com/paypal/=3Fv=3D1%2C0.1&utm_source=
+=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unptid=3D16058215-344=
+a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-US%29&=
+cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375d&calc=3D1=
+91baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&page=3Dmain%3Aem=
+ail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=3Dci&mail=3Dsys&appVe=
+rsion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104038&link_ref=
+=3Dwww.instagram.com_paypal" target=3D"_blank"><img border=3D"0" src=3D"htt=
+ps://paypalobjects.com/digitalassets/c/system-triggered-email/n/layout/imag=
+es/quantum_leap/footer-social-icons_instagram.png" width=3D"32" height=3D"3=
+2" style=3D"display:block" alt=3D"Instagram" /></a></td>=0A                =
+                  <td align=3D"center" valign=3D"middle" width=3D"55"><a id=
+=3D"facebook" href=3D"https://www.facebook.com/PayPalUSA=3Fv=3D1%2C0.1&utm_=
+source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unptid=3D160582=
+15-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3Den_US%28en-=
+US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353dddc375d&ca=
+lc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&page=3Dmai=
+n%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=3Dci&mail=3Dsys=
+&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2C104038&li=
+nk_ref=3Dwww.facebook.com_paypalusa" target=3D"_blank"><img border=3D"0" sr=
+c=3D"https://paypalobjects.com/digitalassets/c/system-triggered-email/n/lay=
+out/images/quantum_leap/footer-social-icons_facebook.png" width=3D"32" heig=
+ht=3D"32" style=3D"display:block" alt=3D"Facebook" /></a></td>=0A          =
+                        <td align=3D"center" valign=3D"middle" width=3D"55"=
+><a id=3D"linkedin" href=3D"http://www.linkedin.com/company/1482=3Ftrk=3Dty=
+ah&v=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_un=
+ptid=3D16058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=
+=3Den_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a=
+353dddc375d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000=
+004&page=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dre&mchn=3Dem&s=
+=3Dci&mail=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C17=
+5544%2C104038&link_ref=3Dcompany_1482" target=3D"_blank"><img border=3D"0" =
+src=3D"https://paypalobjects.com/digitalassets/c/system-triggered-email/n/l=
+ayout/images/quantum_leap/footer-social-icons_linkedin.png" width=3D"32" he=
+ight=3D"32" style=3D"display:block" alt=3D"LinkedIn" /></a></td>=0A        =
+                        </tr>=0A                              </tbody>=0A  =
+                          </table>=0A                          </td>=0A    =
+                    </tr>=0A                      </tbody>=0A              =
+      </table>=0A                  </td>=0A                </tr>=0A        =
+      </tbody>=0A            </table>=0A            <table cellPadding=3D"0=
+" cellSpacing=3D"0" border=3D"0" width=3D"100%" style=3D"padding:5px 24px 2=
+0px 24px">=0A              <tbody>=0A                <tr>=0A               =
+   <td class=3D"ppsans" width=3D"600">=0A                    <table id=3D"h=
+ideForTextFooter" width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=
+=3D"0">=0A                      <tbody>=0A                        <tr>=0A  =
+                        <td style=3D"font-size:12px;line-height:16px;paddin=
+g:6px 0px">=0A                            <p class=3D"ppsans" style=3D"font=
+-size:12px;margin:0" dir=3D"ltr"><span>PayPal is committed to preventing fr=
+audulent emails. Emails from PayPal will always contain your full name. <a =
+href=3D"https://www.paypal.com/us/webapps/mpp/security/suspicious-activity=
+=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_un=
+ptid=3D16058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=
+=3Den_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a=
+353dddc375d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000=
+004&page=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=
+=3Dci&mail=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C17=
+5544%2C104038&link_ref=3Dsecurity_suspicious-activity" target=3D"_blank" st=
+yle=3D"text-decoration:none">Learn to identify phishing</a></span></p>=0A  =
+                        </td>=0A                        </tr>=0A           =
+           </tbody>=0A                    </table>=0A                    <t=
+able id=3D"hideForTextFooter" width=3D"100%" cellPadding=3D"0" cellSpacing=
+=3D"0" border=3D"0">=0A                      <tbody>=0A                    =
+    <tr>=0A                          <td style=3D"font-size:12px;line-heigh=
+t:16px;padding:6px 0px">=0A                            <p class=3D"ppsans" =
+style=3D"font-size:12px;margin:0" dir=3D"ltr"><span>Please don't reply to t=
+his email. To get in touch with us, click <a href=3D"https://www.paypal.com=
+/selfhelp/home=3Fv=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DR=
+T000004&utm_unptid=3D16058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&c=
+nac=3DUS&rsta=3Den_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344=
+a-11f1-8c97-a353dddc375d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-aut=
+hsettle-rt000004&page=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dcl&=
+mchn=3Dem&s=3Dci&mail=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D=
+145585%2C175544%2C104038&link_ref=3Dselfhelp_home" target=3D"_blank" style=
+=3D"text-decoration:none">Help &amp; Contact</a>.</span></p>=0A            =
+              </td>=0A                        </tr>=0A                     =
+ </tbody>=0A                    </table>=0A                    <table id=3D=
+"" width=3D"100%" cellPadding=3D"0" cellSpacing=3D"0" border=3D"0">=0A     =
+                 <tbody>=0A                        <tr>=0A                 =
+         <td style=3D"font-size:12px;line-height:16px;padding:6px 0px">=0A =
+                           <p class=3D"ppsans" style=3D"font-size:12px;marg=
+in:0" dir=3D"ltr"><span>PayPal Customer Service can be reached at 888-221-1=
+161.</span></p>=0A                          </td>=0A                       =
+ </tr>=0A                      </tbody>=0A                    </table>=0A  =
+                  <table id=3D"" width=3D"100%" cellPadding=3D"0" cellSpaci=
+ng=3D"0" border=3D"0">=0A                      <tbody>=0A                  =
+      <tr>=0A                          <td style=3D"font-size:12px;line-hei=
+ght:16px;padding:6px 0px">=0A                            <p class=3D"ppsans=
+" style=3D"font-size:12px;margin:0" dir=3D"ltr"><span>Not sure why you rece=
+ived this email=3F <a href=3D"https://www.paypal.com/us/smarthelp/article/w=
+hy-am-i-receiving-emails-from-paypal-when-i-dont-have-an-account-faq4172=3F=
+v=3D1&utm_source=3Dunp&utm_medium=3Demail&utm_campaign=3DRT000004&utm_unpti=
+d=3D16058215-344a-11f1-8c97-a353dddc375d&ppid=3DRT000004&cnac=3DUS&rsta=3De=
+n_US%28en-US%29&cust=3DFVC29W34URWXU&unptid=3D16058215-344a-11f1-8c97-a353d=
+ddc375d&calc=3D191baae4aee4d&unp_tpcid=3Demail-receipt-authsettle-rt000004&=
+page=3Dmain%3Aemail%3ART000004&pgrp=3Dmain%3Aemail&e=3Dcl&mchn=3Dem&s=3Dci&=
+mail=3Dsys&appVersion=3D1.399.0&tenant_name=3DPAYPAL&xt=3D145585%2C175544%2=
+C104038&link_ref=3Darticle_why-am-i-receiving-emails-from-paypal-when-i-don=
+t-have-an-account-faq4172" target=3D"_blank" style=3D"text-decoration:none"=
+>Learn more</a></span></p>=0A                          </td>=0A            =
+            </tr>=0A                      </tbody>=0A                    </=
+table>=0A                    <table width=3D"100%" cellPadding=3D"0" cellSp=
+acing=3D"0" border=3D"0">=0A                      <tbody>=0A               =
+         <tr>=0A                          <td style=3D"font-size:12px;line-=
+height:16px;padding:6px 0px">=0A                            <p class=3D"pps=
+ans" style=3D"font-size:12px;margin:0" dir=3D"ltr">=0A                     =
+       <div style=3D"font-size:12px" dir=3D"ltr"><span>Copyright &copy; 199=
+9-2026 PayPal, Inc. All rights reserved. PayPal is located at 2211 N. First=
+ St., San Jose, CA 95131.</span></div>=0A                            <p sty=
+le=3D"font-size:12px" dir=3D"ltr">PayPal RT000004:en_US(en-US):1.1.2:191baa=
+e4aee4d</p><img alt=3D"" height=3D"1" width=3D"1" border=3D"0" src=3D"https=
+://t.paypal.com/ts=3Fv=3D1&amp;utm_source=3Dunp&amp;utm_medium=3Demail&amp;=
+utm_campaign=3DRT000004&amp;utm_unptid=3D16058215-344a-11f1-8c97-a353dddc37=
+5d&amp;ppid=3DRT000004&amp;cnac=3DUS&amp;rsta=3Den_US%28en-US%29&amp;cust=
+=3DFVC29W34URWXU&amp;unptid=3D16058215-344a-11f1-8c97-a353dddc375d&amp;calc=
+=3D191baae4aee4d&amp;unp_tpcid=3Demail-receipt-authsettle-rt000004&amp;page=
+=3Dmain%3Aemail%3ART000004&amp;pgrp=3Dmain%3Aemail&amp;e=3Dop&amp;mchn=3Dem=
+&amp;s=3Dci&amp;mail=3Dsys&amp;appVersion=3D1.399.0&amp;tenant_name=3DPAYPA=
+L&amp;xt=3D145585%2C175544%2C104038&amp;link_ref=3Dt.paypal.com_ts" /></p>=
+=0A                          </td>=0A                        </tr>=0A      =
+                </tbody>=0A                    </table>=0A                 =
+ </td>=0A                </tr>=0A              </tbody>=0A            </tab=
+le>=0A          </td>=0A          <td bgcolor=3D"#F5F7FA" style=3D"font-siz=
+e:0px"></td>=0A        </tr>=0A      </tbody>=0A    </table>=0A  </body>=0A=
+=0A</html>
+

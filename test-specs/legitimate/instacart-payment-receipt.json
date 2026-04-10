@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Your payment to Instacart has been processed.eml",
+  "_description": "PayPal/Instacart payment receipt — phone in footer contact block must not trigger Phone Number in Transaction Details",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Phone Number in Transaction Details"]
+    }
+  }
+}

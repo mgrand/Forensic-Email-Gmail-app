@@ -86,6 +86,14 @@ function create() {
     obj.setSelected     = setter('_selected');
     obj.setOnChangeAction = setter('_onChangeAction');
 
+    // SelectionInput
+    obj.setType = setter('_selectionType');
+    obj.addItem = function (label, value, selected) {
+      if (!obj._items) obj._items = [];
+      obj._items.push({ label: label, value: value, selected: selected });
+      return obj;
+    };
+
     // ActionResponseBuilder / Navigation
     obj.setNavigation = setter('_navigation');
     obj.pushCard      = setter('_card');
@@ -108,11 +116,13 @@ function create() {
     newOpenLink:              function () { return makeMock('OpenLink'); },
     newAction:                function () { return makeMock('Action'); },
     newSwitch:                function () { return makeMock('Switch'); },
+    newSelectionInput:        function () { return makeMock('SelectionInput'); },
     newActionResponseBuilder: function () { return makeMock('ActionResponseBuilder'); },
     newNavigation:            function () { return makeMock('Navigation'); },
     newIconImage:             function () { return makeMock('IconImage'); },
     ImageStyle:      { SQUARE: 'SQUARE', CIRCLE: 'CIRCLE' },
     TextButtonStyle: { FILLED: 'FILLED', TEXT: 'TEXT' },
+    SelectionInput:  { Type: { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX', RADIO_BUTTON: 'RADIO_BUTTON' } },
   };
 }
 

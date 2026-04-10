@@ -45,6 +45,9 @@ function createMainContext(overrides) {
       PropertiesService: propsMock.create(),
       Logger:            loggerMock.create(),
       console:           console,
+      Session: {
+        getScriptTimeZone: function () { return 'America/New_York'; }
+      },
       CalendarApp: {
         getDefaultCalendar: function () {
           return { getTimeZone: function () { return 'America/New_York'; } };

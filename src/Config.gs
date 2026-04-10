@@ -102,6 +102,20 @@ var CONFIG = {
   // suppressed.
   PHONE_SUBJECT_LABEL_WINDOW: 40,
 
+  // Narrow window (in whitespace-normalized characters) used by Check C to
+  // match TRANSACTION_FIELD_RE near a phone number. A genuinely injected phone
+  // sits directly inside a field label; keeping this tight avoids bridging the
+  // phone across unrelated email sections. Consecutive whitespace is collapsed
+  // to one character before measuring, so formatting inflation does not widen
+  // the effective distance.
+  TRANSACTION_PHONE_WINDOW: 100,
+
+  // Wider window (in whitespace-normalized characters) scanned on each side of
+  // a phone number when Check C fires, looking for co-located contact-block
+  // signals. Two or more distinct signals indicate the phone is in a
+  // contact-information section rather than injected into a transaction field.
+  CONTACT_BLOCK_WINDOW: 400,
+
   // Maximum number of distinct registered domains allowed in the To header
   // before the email is flagged as a mass mailing. Emails with more unique
   // recipient domains than this threshold are unlikely to be legitimate
@@ -191,7 +205,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 468;
+var BUILD_NUMBER = 469;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -744,6 +758,24 @@ var VISHING_FRAUD_CONTEXT_RE = /hacked|unauthorized|did not authorize|didn[´']?
 // labels has likely been injected into a merchant or recipient name field by
 // an attacker abusing a legitimate payment platform.
 var TRANSACTION_FIELD_RE = /donation\s+to|payment\s+to|paid\s+to|transferred?\s+to|merchant/i;
+
+// CONTACT_BLOCK_SIGNALS — patterns whose co-occurrence (2 or more within
+// CONFIG.CONTACT_BLOCK_WINDOW normalized characters of a phone) identifies the
+// phone as part of a contact-information block rather than injected into a
+// transaction field. Each pattern targets a type of content that appears
+// almost exclusively in contact or footer sections: mailing address, fax line,
+// contact-section intro phrase, and business-hours line.
+var CONTACT_BLOCK_SIGNALS = [
+  // Physical mailing address: street number + street-type abbreviation, or
+  // US state abbreviation followed by a ZIP code.
+  /\d+\s+\w[\w\s]{1,30}(?:St|Ave|Blvd|Rd|Dr|Way|Ln|Ct|Pl|Suite|Ste)\.?\b|[A-Z]{2}\s+\d{5}/,
+  // Fax label — appears only in contact or footer sections.
+  /\bfax\b/i,
+  // Contact-section intro phrases that introduce help or contact information.
+  /get\s+in\s+touch|contact\s+us|help\s*(?:&|and)\s*contact/i,
+  // Business-hours label.
+  /\bhours?\s*:/i,
+];
 
 // SUPPORT_HOTLINE_RE — labels that present a phone number as a customer
 // support contact. Legitimate transactional emails rarely embed a named

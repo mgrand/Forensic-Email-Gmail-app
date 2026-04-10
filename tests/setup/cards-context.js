@@ -36,6 +36,9 @@ function createCardsContext(overrides) {
       PropertiesService: propsMock.create(),
       Logger:            loggerMock.create(),
       console:           console,
+      // _getUserTimezone is defined in Main.gs, which is not loaded in the cards
+      // context. Provide a stub so Cards.gs can call it from _buildStatisticsSection.
+      _getUserTimezone: function () { return 'America/New_York'; },
       CalendarApp: {
         getDefaultCalendar: function () {
           return { getTimeZone: function () { return 'America/New_York'; } };

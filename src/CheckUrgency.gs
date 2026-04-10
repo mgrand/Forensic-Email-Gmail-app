@@ -104,16 +104,21 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     indicators.push(ind);
   });
 
-  // Checks B and C: scan the body for a phone number and examine its context.
-  // Both checks share a single PHONE_RE pass; the surrounding text window is
-  // searched separately for fraud-language and transaction-field signals.
+  // Checks B, C, and D: scan the body for a phone number and examine its context.
+  // All three checks share a single PHONE_RE pass. The body is first whitespace-
+  // normalized (consecutive whitespace → single space) so that distance-based
+  // proximity windows are not inflated by HTML-extracted formatting gaps between
+  // email sections. Check C uses a separate, narrower window (TRANSACTION_PHONE_WINDOW)
+  // because a genuinely injected phone sits directly inside a field label, whereas
+  // Checks B and D tolerate the wider PHONE_CONTEXT_WINDOW.
+  var normalizedBody = body.replace(/\s+/g, ' ');
   PHONE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
-  var bodyPhoneM = PHONE_RE.exec(body);
+  var bodyPhoneM = PHONE_RE.exec(normalizedBody);
   if (bodyPhoneM) {
     var phoneNum    = bodyPhoneM[0];
     var winStart    = Math.max(0, bodyPhoneM.index - CONFIG.PHONE_CONTEXT_WINDOW);
-    var winEnd      = Math.min(body.length, bodyPhoneM.index + phoneNum.length + CONFIG.PHONE_CONTEXT_WINDOW);
-    var phoneWindow = body.slice(winStart, winEnd);
+    var winEnd      = Math.min(normalizedBody.length, bodyPhoneM.index + phoneNum.length + CONFIG.PHONE_CONTEXT_WINDOW);
+    var phoneWindow = normalizedBody.slice(winStart, winEnd);
 
     // Check B: phone number alongside fraud/unauthorized-activity language —
     // a pattern used to pressure victims into calling a fake support number.
@@ -144,18 +149,39 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     // Check C: phone number appearing near a transaction recipient or merchant
     // field label — a sign that an attacker injected a fake support number into
     // the payee name of a legitimate payment-platform receipt.
+    // Uses a narrow window (TRANSACTION_PHONE_WINDOW) so the match must be
+    // directly adjacent to the phone; this prevents the label from being picked
+    // up across a section boundary in a compact plain-text body.
+    var txWinStart    = Math.max(0, bodyPhoneM.index - CONFIG.TRANSACTION_PHONE_WINDOW);
+    var txWinEnd      = Math.min(normalizedBody.length,
+                                 bodyPhoneM.index + phoneNum.length + CONFIG.TRANSACTION_PHONE_WINDOW);
+    var txPhoneWindow = normalizedBody.slice(txWinStart, txWinEnd);
     TRANSACTION_FIELD_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
-    var txM = TRANSACTION_FIELD_RE.exec(phoneWindow);
+    var txM = TRANSACTION_FIELD_RE.exec(txPhoneWindow);
     if (txM) {
-      indicators.push({
-        module: 'Urgency Language', severity: 'high',
-        category: 'Phone Number in Transaction Details',
-        description: 'A phone number (' + phoneNum + ') appears alongside transaction ' +
-                     'field language ("' + txM[0] + '"). Attackers sometimes abuse ' +
-                     'legitimate payment services by injecting fake support numbers ' +
-                     'into merchant or recipient name fields to pressure victims into ' +
-                     'calling an attacker-controlled call center.'
-      });
+      // Suppress when 2+ independent contact-block signals appear within
+      // CONTACT_BLOCK_WINDOW normalized chars of the phone. Two signals together
+      // indicate the phone is in a contact-information section (mailing address,
+      // fax, help-section header, hours), not injected into a transaction field.
+      var cbWinStart = Math.max(0, bodyPhoneM.index - CONFIG.CONTACT_BLOCK_WINDOW);
+      var cbWinEnd   = Math.min(normalizedBody.length,
+                                bodyPhoneM.index + phoneNum.length + CONFIG.CONTACT_BLOCK_WINDOW);
+      var cbWindow   = normalizedBody.slice(cbWinStart, cbWinEnd);
+      var contactSignalCount = CONTACT_BLOCK_SIGNALS.filter(function(re) {
+        re.lastIndex = 0;
+        return re.test(cbWindow);
+      }).length;
+      if (contactSignalCount < 2) {
+        indicators.push({
+          module: 'Urgency Language', severity: 'high',
+          category: 'Phone Number in Transaction Details',
+          description: 'A phone number (' + phoneNum + ') appears alongside transaction ' +
+                       'field language ("' + txM[0] + '"). Attackers sometimes abuse ' +
+                       'legitimate payment services by injecting fake support numbers ' +
+                       'into merchant or recipient name fields to pressure victims into ' +
+                       'calling an attacker-controlled call center.'
+        });
+      }
     }
 
     // Check D: phone number labeled as a customer support hotline. Legitimate
