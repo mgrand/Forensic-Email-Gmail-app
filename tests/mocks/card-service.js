@@ -122,7 +122,8 @@ function create() {
     newIconImage:             function () { return makeMock('IconImage'); },
     ImageStyle:      { SQUARE: 'SQUARE', CIRCLE: 'CIRCLE' },
     TextButtonStyle: { FILLED: 'FILLED', TEXT: 'TEXT' },
-    SelectionInput:  { Type: { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX', RADIO_BUTTON: 'RADIO_BUTTON' } },
+    SelectionInput:     { Type: { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX', RADIO_BUTTON: 'RADIO_BUTTON' } },
+    SelectionInputType: { DROPDOWN: 'DROPDOWN', CHECK_BOX: 'CHECK_BOX', RADIO_BUTTON: 'RADIO_BUTTON' },
   };
 }
 

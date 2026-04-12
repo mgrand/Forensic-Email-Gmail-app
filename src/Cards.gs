@@ -522,7 +522,7 @@ function buildSettingsCard(statusMessage) {
                     .getProperty(PROP_USER_TIMEZONE) || '';
 
   var tzSelect = CardService.newSelectionInput()
-    .setType(CardService.SelectionInput.Type.DROPDOWN)
+    .setType(CardService.SelectionInputType.DROPDOWN)
     .setFieldName(PROP_USER_TIMEZONE)
     .setTitle('Timezone');
 
