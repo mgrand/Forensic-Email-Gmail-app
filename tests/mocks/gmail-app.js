@@ -15,6 +15,11 @@
 function create() {
   return {
     setCurrentMessageAccessToken: function () {},
+    // Defensive stub — all tests that exercise onGmailMessage() override this
+    // via createMainContext({ GmailApp: { getMessageById: … } }).  This default
+    // is never called during tests; it exists solely so Main.gs can be loaded
+    // into a vm context without a ReferenceError.
+    /* istanbul ignore next */
     getMessageById: function () { return null; },
   };
 }

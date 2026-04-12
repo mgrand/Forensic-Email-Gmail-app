@@ -7,6 +7,9 @@
 # Node / CLASP dependencies
 node_modules/
 
+# Jest coverage output
+tests/coverage/
+
 # Terraform — local state and variable files with sensitive values
 terraform/.terraform/
 terraform/.terraform.lock.hcl

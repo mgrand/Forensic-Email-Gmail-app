@@ -3,6 +3,9 @@
 const vm   = require('vm');
 const fs   = require('fs');
 const path = require('path');
+const { createInstrumenter } = require('istanbul-lib-instrument');
+
+const instrumenter = createInstrumenter({ esModules: false, compact: false });
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
@@ -38,6 +41,8 @@ function createMainContext(overrides) {
   var propsMock  = require('../mocks/properties-service');
   var loggerMock = require('../mocks/logger');
 
+  global.__coverage__ = global.__coverage__ || {};
+
   var context = Object.assign(
     {
       GmailApp:          gmailMock.create(),
@@ -48,11 +53,6 @@ function createMainContext(overrides) {
       Session: {
         getScriptTimeZone: function () { return 'America/New_York'; }
       },
-      CalendarApp: {
-        getDefaultCalendar: function () {
-          return { getTimeZone: function () { return 'America/New_York'; } };
-        }
-      },
       Utilities: {
         formatDate: function (date, tz, pattern) {
           // Return a fixed date/timestamp for tests that don't override Utilities.
@@ -61,6 +61,8 @@ function createMainContext(overrides) {
             : '2026-01-01T00:00:00-0500';
         }
       },
+      // Coverage sink: instrumented .gs files write here via __coverage__[path].
+      __coverage__: global.__coverage__,
     },
     overrides || {}
   );
@@ -68,8 +70,10 @@ function createMainContext(overrides) {
   vm.createContext(context);
 
   ALL_FILES.forEach(function(file) {
-    var src = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
-    vm.runInContext(src, context);
+    var filePath = path.join(SRC_DIR, file);
+    var src      = fs.readFileSync(filePath, 'utf8');
+    var instrumented = instrumenter.instrumentSync(src, filePath);
+    vm.runInContext(instrumented, context);
   });
 
   return context;

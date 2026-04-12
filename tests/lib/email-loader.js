@@ -142,6 +142,7 @@ function _getHeader(parsed, name) {
   var v = val.value;
   if (Array.isArray(v)) v = v[0];
   if (typeof v === 'string') return v;
+  /* istanbul ignore next */
   return String(val);
 }
 

@@ -3,6 +3,9 @@
 const vm   = require('vm');
 const fs   = require('fs');
 const path = require('path');
+const { createInstrumenter } = require('istanbul-lib-instrument');
+
+const instrumenter = createInstrumenter({ esModules: false, compact: false });
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
@@ -30,6 +33,8 @@ function createCardsContext(overrides) {
   var propsMock  = require('../mocks/properties-service');
   var loggerMock = require('../mocks/logger');
 
+  global.__coverage__ = global.__coverage__ || {};
+
   var context = Object.assign(
     {
       CardService:       cardsMock.create(),
@@ -39,11 +44,6 @@ function createCardsContext(overrides) {
       // _getUserTimezone is defined in Main.gs, which is not loaded in the cards
       // context. Provide a stub so Cards.gs can call it from _buildStatisticsSection.
       _getUserTimezone: function () { return 'America/New_York'; },
-      CalendarApp: {
-        getDefaultCalendar: function () {
-          return { getTimeZone: function () { return 'America/New_York'; } };
-        }
-      },
       Utilities: {
         formatDate: function (date, tz, pattern) {
           if (pattern === 'yyyy-MM-dd') return '2026-01-01';
@@ -53,14 +53,16 @@ function createCardsContext(overrides) {
         }
       },
     },
-    overrides || {}
+    Object.assign({ __coverage__: global.__coverage__ }, overrides || {})
   );
 
   vm.createContext(context);
 
   CARDS_FILES.forEach(function(file) {
-    var src = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
-    vm.runInContext(src, context);
+    var filePath = path.join(SRC_DIR, file);
+    var src      = fs.readFileSync(filePath, 'utf8');
+    var instrumented = instrumenter.instrumentSync(src, filePath);
+    vm.runInContext(instrumented, context);
   });
 
   return context;

@@ -349,6 +349,23 @@ describe('buildHomepageCard()', function () {
     expect(statsSection._widgets[0]._text).toBe('<b>Statistics as of 2:23 PM</b>');
   });
 
+  test('Statistics section header uses "MMM d, h:mm a" format for a prior-day scan', function () {
+    // Uses the default Utilities mock from cards-context (formatDate returns
+    // '2026-01-01' for 'yyyy-MM-dd' and 'Jan 1, 12:00 AM' for 'MMM d, h:mm a').
+    // Setting lastScanTime to a prior day makes isToday === false, which
+    // triggers the 'MMM d, h:mm a' format branch.
+    var ctx = createCardsContext();
+    ctx.PropertiesService.getUserProperties().setProperty('statistics', JSON.stringify({
+      lastScanTime:   '2025-12-31T22:00:00-05:00',
+      todayScanCount: 0,
+      totalScanCount: 7
+    }));
+    var card = ctx.buildHomepageCard();
+
+    var statsSection = findSection(card, 'Statistics');
+    expect(statsSection._widgets[0]._text).toBe('<b>Statistics as of Jan 1, 12:00 AM</b>');
+  });
+
   test('Statistics section always has a Refresh Statistics button', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildHomepageCard();

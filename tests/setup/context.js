@@ -3,6 +3,10 @@
 const vm   = require('vm');
 const fs   = require('fs');
 const path = require('path');
+const { createInstrumenter } = require('istanbul-lib-instrument');
+
+// One instrumenter instance shared across all createAnalyzerContext() calls.
+const instrumenter = createInstrumenter({ esModules: false, compact: false });
 
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
@@ -40,6 +44,10 @@ function createAnalyzerContext(overrides) {
   var propsMock  = require('../mocks/properties-service');
   var loggerMock = require('../mocks/logger');
 
+  // Share Jest's coverage object with the vm so that instrumented .gs source
+  // files write their hit-counts into the same store Jest reports on.
+  global.__coverage__ = global.__coverage__ || {};
+
   var context = Object.assign(
     {
       // Google API stubs visible to source files at load time and call time.
@@ -49,6 +57,9 @@ function createAnalyzerContext(overrides) {
 
       // Make console available in case any debug logging uses it directly.
       console: console,
+
+      // Coverage sink: instrumented .gs files write here via __coverage__[path].
+      __coverage__: global.__coverage__,
     },
     overrides || {}
   );
@@ -56,8 +67,10 @@ function createAnalyzerContext(overrides) {
   vm.createContext(context);
 
   ANALYZER_FILES.forEach(function(file) {
-    var src = fs.readFileSync(path.join(SRC_DIR, file), 'utf8');
-    vm.runInContext(src, context);
+    var filePath = path.join(SRC_DIR, file);
+    var src      = fs.readFileSync(filePath, 'utf8');
+    var instrumented = instrumenter.instrumentSync(src, filePath);
+    vm.runInContext(instrumented, context);
   });
 
   return context;
