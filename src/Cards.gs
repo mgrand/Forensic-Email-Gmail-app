@@ -513,7 +513,7 @@ function buildSettingsCard(statusMessage) {
 
   // --- Timezone section ---
   var currentTz = PropertiesService.getUserProperties()
-                    .getProperty(PROP_USER_TIMEZONE) || '';
+                    .getProperty(PROP_USER_TIMEZONE) || 'America/New_York';
 
   var tzSelect = CardService.newSelectionInput()
     .setType(CardService.SelectionInputType.DROPDOWN)

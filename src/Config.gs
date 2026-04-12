@@ -205,7 +205,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 473;
+var BUILD_NUMBER = 474;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -227,10 +227,7 @@ var PROP_USER_TIMEZONE = 'user_timezone';
 // Timezone options shown in the Settings card dropdown.
 // label — display name shown in the UI
 // value — IANA timezone identifier passed to Utilities.formatDate
-// An empty value means "use Session.getScriptTimeZone()".
 var TIMEZONE_OPTIONS = [
-  // Default
-  { label: 'Default (script timezone)',                        value: '' },
   { label: 'UTC',                                              value: 'UTC' },
 
   // Americas — west to east
@@ -240,20 +237,20 @@ var TIMEZONE_OPTIONS = [
   { label: 'Hawaii (Honolulu) UTC−10',                         value: 'Pacific/Honolulu' },
   { label: 'Alaska (Anchorage) UTC−9',                         value: 'America/Anchorage' },
   { label: 'Pitcairn Islands UTC−8',                           value: 'Pacific/Pitcairn' },
-  { label: 'Pacific — US & Canada (Los Angeles) UTC−8',        value: 'America/Los_Angeles' },
+  { label: 'Pacific — US & Canada UTC−8',                      value: 'America/Los_Angeles' },
   { label: 'Arizona — no DST (Phoenix) UTC−7',                 value: 'America/Phoenix' },
-  { label: 'Mountain — US & Canada (Denver) UTC−7',            value: 'America/Denver' },
-  { label: 'Central — US & Canada (Chicago) UTC−6',            value: 'America/Chicago' },
-  { label: 'Saskatchewan — no DST (Regina) UTC−6',             value: 'America/Regina' },
+  { label: 'Mountain — US & Canada UTC−7',                     value: 'America/Denver' },
+  { label: 'Central — US & Canada UTC−6',                      value: 'America/Chicago' },
+  { label: 'Saskatchewan — no DST UTC−6',                      value: 'America/Regina' },
   { label: 'Belize UTC−6',                                     value: 'America/Belize' },
-  { label: 'Eastern — US & Canada (New York) UTC−5',           value: 'America/New_York' },
+  { label: 'Eastern — US & Canada UTC−5',                      value: 'America/New_York' },
   { label: 'Bahamas (Nassau) UTC−5',                           value: 'America/Nassau' },
   { label: 'Jamaica & Cayman Islands UTC−5',                   value: 'America/Jamaica' },
   { label: 'Newfoundland (St. John\'s) UTC−3:30',              value: 'America/St_Johns' },
   { label: 'Atlantic Canada (Halifax) UTC−4',                  value: 'America/Halifax' },
   { label: 'Bermuda UTC−4',                                    value: 'Atlantic/Bermuda' },
-  { label: 'Puerto Rico & US Virgin Islands UTC−4',            value: 'America/Puerto_Rico' },
-  { label: 'Eastern Caribbean (Port of Spain) UTC−4',          value: 'America/Port_of_Spain' },
+  { label: 'Puerto Rico & Virgin Islands UTC−4',               value: 'America/Puerto_Rico' },
+  { label: 'Eastern Caribbean UTC−4',                          value: 'America/Port_of_Spain' },
   { label: 'Barbados UTC−4',                                   value: 'America/Barbados' },
   { label: 'Guyana UTC−4',                                     value: 'America/Guyana' },
   { label: 'Falkland Islands UTC−3',                           value: 'Atlantic/Stanley' },
@@ -270,11 +267,11 @@ var TIMEZONE_OPTIONS = [
   { label: 'Israel (Jerusalem) UTC+2',                         value: 'Asia/Jerusalem' },
 
   // Africa
-  { label: 'West Africa — English-speaking (Accra) UTC+0',     value: 'Africa/Accra' },
+  { label: 'West Africa UTC+0',                                value: 'Africa/Accra' },
   { label: 'Nigeria & Cameroon (Lagos) UTC+1',                 value: 'Africa/Lagos' },
   { label: 'Namibia (Windhoek) UTC+2',                         value: 'Africa/Windhoek' },
-  { label: 'South Africa, Zimbabwe, Zambia & Rwanda (Johannesburg) UTC+2', value: 'Africa/Johannesburg' },
-  { label: 'East Africa — Kenya, Uganda & Tanzania (Nairobi) UTC+3', value: 'Africa/Nairobi' },
+  { label: 'Southern Africa UTC+2',                            value: 'Africa/Johannesburg' },
+  { label: 'East Africa (Nairobi) UTC+3',                      value: 'Africa/Nairobi' },
   { label: 'South Sudan (Juba) UTC+3',                         value: 'Africa/Juba' },
 
   // Indian Ocean & Gulf
@@ -302,11 +299,11 @@ var TIMEZONE_OPTIONS = [
   // Pacific
   { label: 'Palau UTC+9',                                      value: 'Pacific/Palau' },
   { label: 'Guam & N. Mariana Islands UTC+10',                 value: 'Pacific/Guam' },
-  { label: 'Papua New Guinea (Port Moresby) UTC+10',           value: 'Pacific/Port_Moresby' },
+  { label: 'Papua New Guinea UTC+10',                          value: 'Pacific/Port_Moresby' },
   { label: 'Micronesia (Pohnpei) UTC+11',                      value: 'Pacific/Pohnpei' },
   { label: 'Solomon Islands (Honiara) UTC+11',                 value: 'Pacific/Guadalcanal' },
   { label: 'Fiji UTC+12',                                      value: 'Pacific/Fiji' },
-  { label: 'Kiribati — Gilbert Islands (Tarawa) UTC+12',       value: 'Pacific/Tarawa' },
+  { label: 'Kiribati — Gilbert Islands UTC+12',                value: 'Pacific/Tarawa' },
   { label: 'Marshall Islands (Majuro) UTC+12',                 value: 'Pacific/Majuro' },
   { label: 'Nauru UTC+12',                                     value: 'Pacific/Nauru' },
   { label: 'Tuvalu (Funafuti) UTC+12',                         value: 'Pacific/Funafuti' },
@@ -315,7 +312,7 @@ var TIMEZONE_OPTIONS = [
   { label: 'Tonga (Tongatapu) UTC+13',                         value: 'Pacific/Tongatapu' },
   { label: 'Samoa (Apia) UTC+13',                              value: 'Pacific/Apia' },
   { label: 'Tokelau (Fakaofo) UTC+13',                         value: 'Pacific/Fakaofo' },
-  { label: 'Kiribati — Line Islands (Kiritimati) UTC+14',      value: 'Pacific/Kiritimati' }
+  { label: 'Kiribati — Line Islands UTC+14',                   value: 'Pacific/Kiritimati' }
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

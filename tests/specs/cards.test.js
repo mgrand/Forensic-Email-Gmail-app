@@ -1269,13 +1269,23 @@ describe('buildSettingsCard()', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildSettingsCard();
 
-    var tzSection = (card._sections || []).find(function (s) { return s._header === 'Timezone'; });
-    expect(tzSection).toBeDefined();
-
-    var dropdown = (tzSection._widgets || []).find(function (w) { return w._type === 'SelectionInput'; });
+    // The timezone section has no section header — locate it by its SelectionInput widget.
+    var allWidgets = [].concat.apply([], (card._sections || []).map(function (s) { return s._widgets || []; }));
+    var dropdown   = allWidgets.find(function (w) { return w._type === 'SelectionInput'; });
     expect(dropdown).toBeDefined();
     expect(dropdown._onChangeAction).toBeDefined();
     expect(dropdown._onChangeAction._functionName).toBe('onModuleToggleChanged');
+  });
+
+  test('no timezone dropdown label exceeds 40 characters', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildSettingsCard();
+
+    var allWidgets = [].concat.apply([], (card._sections || []).map(function (s) { return s._widgets || []; }));
+    var dropdown   = allWidgets.find(function (w) { return w._type === 'SelectionInput'; });
+    var tooLong    = (dropdown._items || []).filter(function (item) { return item.label.length > 40; });
+
+    expect(tooLong).toEqual([]);
   });
 
   test('does not render a Save Settings button', function () {
