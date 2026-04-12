@@ -1251,6 +1251,44 @@ describe('buildSettingsCard()', function () {
     expect(texts.length).toBe(1);
     expect(texts[0]._text).toBe('<b>Detection Modules</b>');
   });
+
+  test('each module switch is wired to onModuleToggleChanged', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildSettingsCard();
+
+    var section  = findSection(card, 'Detection Modules');
+    var switches = widgetsOfType(section, 'DecoratedText');
+
+    switches.forEach(function (s) {
+      expect(s._switchControl._onChangeAction).toBeDefined();
+      expect(s._switchControl._onChangeAction._functionName).toBe('onModuleToggleChanged');
+    });
+  });
+
+  test('timezone dropdown is wired to onModuleToggleChanged', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildSettingsCard();
+
+    var tzSection = (card._sections || []).find(function (s) { return s._header === 'Timezone'; });
+    expect(tzSection).toBeDefined();
+
+    var dropdown = (tzSection._widgets || []).find(function (w) { return w._type === 'SelectionInput'; });
+    expect(dropdown).toBeDefined();
+    expect(dropdown._onChangeAction).toBeDefined();
+    expect(dropdown._onChangeAction._functionName).toBe('onModuleToggleChanged');
+  });
+
+  test('does not render a Save Settings button', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildSettingsCard();
+
+    var section    = findSection(card, 'Detection Modules');
+    var buttonSets = widgetsOfType(section, 'ButtonSet');
+    var hasSave    = buttonSets.some(function (bs) {
+      return (bs._buttons || []).some(function (b) { return b._text === 'Save Settings'; });
+    });
+    expect(hasSave).toBe(false);
+  });
 });
 
 
@@ -1687,5 +1725,82 @@ describe('onReplyToAddressTrustSwitchChanged()', function () {
 
     expect(response._type).toBe('ActionResponseBuilder');
     expect(response._navigation._card).toBeDefined();
+  });
+});
+
+
+// ---------------------------------------------------------------------------
+// onModuleToggleChanged
+// ---------------------------------------------------------------------------
+
+describe('onModuleToggleChanged()', function () {
+  var ALL_MODULE_KEYS = [
+    'mod_auth', 'mod_routing', 'mod_typosquatting', 'mod_links',
+    'mod_urgency', 'mod_credentials', 'mod_attachments', 'mod_html'
+  ];
+
+  function makeFormInput(overrides) {
+    var input = {};
+    ALL_MODULE_KEYS.forEach(function (k) { input[k] = 'true'; });
+    input['user_timezone'] = 'America/New_York';
+    return Object.assign(input, overrides || {});
+  }
+
+  test('saves all enabled modules as true in UserProperties', function () {
+    var ctx = createCardsContext();
+    ctx.onModuleToggleChanged({ formInput: makeFormInput() });
+
+    var props = ctx.PropertiesService.getUserProperties();
+    ALL_MODULE_KEYS.forEach(function (k) {
+      expect(props.getProperty(k)).toBe('true');
+    });
+  });
+
+  test('saves disabled modules as false when absent from formInput', function () {
+    var ctx = createCardsContext();
+    // Only mod_auth is ON; all others are absent (switch OFF sends no value)
+    ctx.onModuleToggleChanged({ formInput: { mod_auth: 'true', user_timezone: '' } });
+
+    var props = ctx.PropertiesService.getUserProperties();
+    expect(props.getProperty('mod_auth')).toBe('true');
+    ['mod_routing', 'mod_typosquatting', 'mod_links',
+     'mod_urgency', 'mod_credentials', 'mod_attachments', 'mod_html'].forEach(function (k) {
+      expect(props.getProperty(k)).toBe('false');
+    });
+  });
+
+  test('saves timezone to UserProperties', function () {
+    var ctx = createCardsContext();
+    ctx.onModuleToggleChanged({ formInput: makeFormInput({ user_timezone: 'America/Chicago' }) });
+
+    expect(ctx.PropertiesService.getUserProperties().getProperty('user_timezone'))
+      .toBe('America/Chicago');
+  });
+
+  test('saves empty string when timezone is absent from formInput', function () {
+    var ctx   = createCardsContext();
+    var input = makeFormInput();
+    delete input['user_timezone'];
+    ctx.onModuleToggleChanged({ formInput: input });
+
+    expect(ctx.PropertiesService.getUserProperties().getProperty('user_timezone')).toBe('');
+  });
+
+  test('returns an ActionResponse with updateCard navigation', function () {
+    var ctx      = createCardsContext();
+    var response = ctx.onModuleToggleChanged({ formInput: makeFormInput() });
+
+    expect(response._type).toBe('ActionResponseBuilder');
+    expect(response._navigation).toBeDefined();
+    expect(response._navigation._card).toBeDefined();
+    // updateCard is used — settings card stays open, not dismissed
+    expect(response._navigation._popCard).toBeUndefined();
+  });
+
+  test('updated card is the settings card', function () {
+    var ctx      = createCardsContext();
+    var response = ctx.onModuleToggleChanged({ formInput: makeFormInput() });
+
+    expect(response._navigation._card._header._title).toBe('Settings');
   });
 });

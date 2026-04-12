@@ -483,8 +483,8 @@ function refreshHomepage(e) {
 // buildSettingsCard — module toggle switches, shown via ⚙ Settings
 // ---------------------------------------------------------------------------
 function buildSettingsCard(statusMessage) {
-  var mods       = getModuleSettings();
-  var saveAction = CardService.newAction().setFunctionName('saveModuleSettings');
+  var mods           = getModuleSettings();
+  var onChangeAction = CardService.newAction().setFunctionName('onModuleToggleChanged');
 
   var section = CardService.newCardSection()
     .addWidget(CardService.newTextParagraph().setText('<b>Detection Modules</b>'));
@@ -499,7 +499,8 @@ function buildSettingsCard(statusMessage) {
     var sw = CardService.newSwitch()
       .setFieldName(mod.key)
       .setValue('true')
-      .setSelected(mods[mod.modKey]);
+      .setSelected(mods[mod.modKey])
+      .setOnChangeAction(onChangeAction);
 
     section.addWidget(
       CardService.newDecoratedText()
@@ -510,13 +511,6 @@ function buildSettingsCard(statusMessage) {
     );
   });
 
-  var saveButton = CardService.newTextButton()
-    .setText('Save Settings')
-    .setOnClickAction(saveAction)
-    .setTextButtonStyle(CardService.TextButtonStyle.FILLED);
-
-  section.addWidget(CardService.newButtonSet().addButton(saveButton));
-
   // --- Timezone section ---
   var currentTz = PropertiesService.getUserProperties()
                     .getProperty(PROP_USER_TIMEZONE) || '';
@@ -524,7 +518,8 @@ function buildSettingsCard(statusMessage) {
   var tzSelect = CardService.newSelectionInput()
     .setType(CardService.SelectionInputType.DROPDOWN)
     .setFieldName(PROP_USER_TIMEZONE)
-    .setTitle('Timezone');
+    .setTitle('Timezone')
+    .setOnChangeAction(onChangeAction);
 
   TIMEZONE_OPTIONS.forEach(function(opt) {
     tzSelect.addItem(opt.label, opt.value, opt.value === currentTz);
