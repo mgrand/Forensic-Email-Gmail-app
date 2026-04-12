@@ -190,10 +190,10 @@ var DETECTION_MODULES = [
   { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address', summaryLabel: 'email routing' },
   { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks',     summaryLabel: 'typosquatting' },
   { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch',                summaryLabel: 'link analysis' },
-  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams',                     summaryLabel: 'urgency language' },
   { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers',                 summaryLabel: 'credential harvesting' },
   { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks',               summaryLabel: 'attachments' },
-  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails',            summaryLabel: 'HTML manipulation' }
+  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails',            summaryLabel: 'HTML manipulation' },
+  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams',                    summaryLabel: 'urgency language' }
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -205,7 +205,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 472;
+var BUILD_NUMBER = 473;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
