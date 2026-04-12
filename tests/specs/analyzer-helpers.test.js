@@ -155,3 +155,29 @@ describe('checkHtmlManipulation() surrogate-pair safety', function () {
     }
   });
 });
+
+// ---------------------------------------------------------------------------
+// checkTyposquatting — hyphen brand trick (lines 45-53 of CheckTyposquatting.gs)
+// ---------------------------------------------------------------------------
+
+describe('checkTyposquatting() — hyphen brand trick', function () {
+  var ctx;
+
+  beforeEach(function () {
+    ctx = createAnalyzerContext();
+  });
+
+  test('flags "paypal-security.com" as Lookalike Domain via hyphen prefix', function () {
+    var indicators = ctx.checkTyposquatting('sender@paypal-security.com', 'paypal-security.com');
+    var found = indicators.find(function (i) { return i.category === 'Lookalike Domain'; });
+    expect(found).toBeDefined();
+    expect(found.severity).toBe('high');
+  });
+
+  test('flags "secure-microsoft.com" as Lookalike Domain via hyphen suffix', function () {
+    var indicators = ctx.checkTyposquatting('sender@secure-microsoft.com', 'secure-microsoft.com');
+    var found = indicators.find(function (i) { return i.category === 'Lookalike Domain'; });
+    expect(found).toBeDefined();
+    expect(found.severity).toBe('high');
+  });
+});

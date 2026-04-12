@@ -1831,3 +1831,263 @@ describe('onModuleToggleChanged()', function () {
     expect(response._navigation._card._header._title).toBe('Settings');
   });
 });
+
+// ---------------------------------------------------------------------------
+// buildResultCard — wasTruncated flag
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — wasTruncated', function () {
+  test('shows "Analyze full email" button when wasTruncated is true', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating:   'LOW',
+      summary:      '',
+      indicators:   [],
+      wasTruncated: true
+    });
+
+    var riskSection = findSection(card, 'Risk Assessment');
+    var buttonSets  = widgetsOfType(riskSection, 'ButtonSet');
+    var hasBtn = buttonSets.some(function (bs) {
+      return (bs._buttons || []).some(function (b) { return b._text === 'Analyze full email'; });
+    });
+    expect(hasBtn).toBe(true);
+  });
+
+  test('does not show "Analyze full email" button when wasTruncated is false', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'LOW', summary: '', indicators: [] });
+
+    var riskSection = findSection(card, 'Risk Assessment');
+    var buttonSets  = widgetsOfType(riskSection, 'ButtonSet');
+    var hasBtn = buttonSets.some(function (bs) {
+      return (bs._buttons || []).some(function (b) { return b._text === 'Analyze full email'; });
+    });
+    expect(hasBtn).toBe(false);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// buildResultCard — Module Error indicator with errorDetail
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — Module Error', function () {
+  test('shows "Report this error" button when errorDetail is present', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW',
+      summary:    '',
+      indicators: [{
+        module:      'Link Analysis',
+        severity:    'low',
+        category:    'Module Error',
+        description: 'Something went wrong',
+        errorDetail: 'Error: stack trace here'
+      }]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    var hasBtn = buttonSets.some(function (bs) {
+      return (bs._buttons || []).some(function (b) { return b._text === 'Report this error'; });
+    });
+    expect(hasBtn).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// buildResultCard — trust switch textFn coverage for all TRUST_SWITCH_DEFS
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — trust switch label text', function () {
+  test('Sender Header Mismatch trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW', summary: '', indicators: [{
+        module: 'Email Routing', severity: 'low',
+        category: 'Sender Header Mismatch', description: 'mismatch',
+        domainPair: 'legit.com mail.com'
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('Trust email from legit.com submitted via mail.com') !== -1;
+    })).toBe(true);
+  });
+
+  test('Return-Path Mismatch trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW', summary: '', indicators: [{
+        module: 'Email Routing', severity: 'info',
+        category: 'Return-Path Mismatch', description: 'bounce mismatch',
+        domainPair: 'legit.com bounce.com'
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('Trust email from legit.com with bounces going to bounce.com') !== -1;
+    })).toBe(true);
+  });
+
+  test('Mass Multi-Domain Recipient List trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'MEDIUM', summary: '', indicators: [{
+        module: 'Email Routing', severity: 'medium',
+        category: 'Mass Multi-Domain Recipient List', description: 'mass send',
+        fromAddress: 'news@bulk.com'
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('Trust mass-recipient emails from news@bulk.com') !== -1;
+    })).toBe(true);
+  });
+
+  test('Image-Heavy Email trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'MEDIUM', summary: '', indicators: [{
+        module: 'HTML Manipulation', severity: 'medium',
+        category: 'Image-Heavy Email', description: 'lots of images',
+        fromAddress: 'news@newsletter.com'
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('Trust image-heavy emails from news@newsletter.com') !== -1;
+    })).toBe(true);
+  });
+
+  test('Threats & Intimidation trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'HIGH', summary: '', indicators: [{
+        module: 'Urgency Language', severity: 'high',
+        category: 'Threats & Intimidation', description: 'threat language',
+        senderDomain: 'threatful.com'
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('Trust threat-language emails from threatful.com') !== -1;
+    })).toBe(true);
+  });
+
+  test('Recipient Address Mismatch trust switch shows correct label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'MEDIUM', summary: '', indicators: [{
+        module: 'Email Routing', severity: 'medium',
+        category: 'Recipient Address Mismatch', description: 'forwarding',
+        toAddress: 'me@work.com', deliveredToAddress: 'me@alias.com',
+        originalSeverity: 'medium',
+        toAddresses: ['me@work.com'], ccAddresses: []
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var switches   = widgetsOfType(indSection, 'DecoratedText')
+      .filter(function (w) { return w._switchControl; });
+    expect(switches.some(function (w) {
+      return w._text.indexOf('me@work.com is expected to forward emails to me@alias.com') !== -1;
+    })).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// buildResultCard — "View all addressees" button
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — View all addressees button', function () {
+  test('shows "View all addressees" button when To+Cc has more than one recipient', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'MEDIUM', summary: '', indicators: [{
+        module: 'Email Routing', severity: 'medium',
+        category: 'Recipient Address Mismatch', description: 'forwarding',
+        toAddress: 'me@work.com', deliveredToAddress: 'me@alias.com',
+        originalSeverity: 'medium',
+        toAddresses: ['alice@example.com', 'bob@example.com'],
+        ccAddresses: []
+      }]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    var hasBtn = buttonSets.some(function (bs) {
+      return (bs._buttons || []).some(function (b) { return b._text === 'View all addressees'; });
+    });
+    expect(hasBtn).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// _formatRiskRating — CRITICAL and default branches
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — risk rating color variants', function () {
+  test('CRITICAL risk uses dark red with siren emoji', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'CRITICAL', summary: '', indicators: [
+        { module: 'Auth', severity: 'critical', category: 'SPF Fail', description: 'fail' }
+      ]
+    });
+    var riskSection = findSection(card, 'Risk Assessment');
+    var texts       = widgetsOfType(riskSection, 'TextParagraph');
+    expect(texts[1]._text).toContain('#8B0000');
+    expect(texts[1]._text).toContain('CRITICAL');
+  });
+
+  test('unknown risk rating falls back to raw string', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({ riskRating: 'WEIRD', summary: '', indicators: [] });
+    var riskSection = findSection(card, 'Risk Assessment');
+    var texts       = widgetsOfType(riskSection, 'TextParagraph');
+    expect(texts[1]._text).toContain('WEIRD');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// _formatSeverityBadge — info and default branches
+// ---------------------------------------------------------------------------
+
+describe('buildResultCard() — severity badge variants', function () {
+  test('info severity shows blue INFO badge', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW', summary: '', indicators: [
+        { module: 'Email Routing', severity: 'info', category: 'Forwarded Email', description: 'info only' }
+      ]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var decorated  = widgetsOfType(indSection, 'DecoratedText');
+    expect(decorated.some(function (w) {
+      return w._text && w._text.indexOf('[INFO]') !== -1;
+    })).toBe(true);
+  });
+
+  test('unknown severity falls back to uppercase bracket label', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW', summary: '', indicators: [
+        { module: 'Auth', severity: 'weird', category: 'Unknown', description: 'test' }
+      ]
+    });
+    var indSection = findSection(card, 'Threat Indicators');
+    var decorated  = widgetsOfType(indSection, 'DecoratedText');
+    expect(decorated.some(function (w) {
+      return w._text && w._text.indexOf('[WEIRD]') !== -1;
+    })).toBe(true);
+  });
+});

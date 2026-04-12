@@ -402,6 +402,41 @@ describe('onGmailMessage()', function () {
 });
 
 // ---------------------------------------------------------------------------
+// onAnalyzeFullEmail
+// ---------------------------------------------------------------------------
+
+describe('onAnalyzeFullEmail()', function () {
+  test('calls getMessageById, analyzes the email, and returns a built card', function () {
+    var msgMock = {
+      getSubject:    function () { return 'Re-analysis'; },
+      getFrom:       function () { return 'sender@example.com'; },
+      getDate:       function () { return new Date('2024-06-01'); },
+      getPlainBody:  function () { return 'Full email body for analysis.'; },
+      getBody:       function () { return '<html><body>Full</body></html>'; },
+      getRawContent: function () { return ''; },
+      getHeader:     function () { return ''; },
+      getAttachments: function () { return []; }
+    };
+
+    var messageIdUsed = null;
+    var ctx = createMainContext({
+      GmailApp: {
+        setCurrentMessageAccessToken: function () {},
+        getMessageById: function (id) { messageIdUsed = id; return msgMock; }
+      }
+    });
+
+    var event = { gmail: { messageId: 'msg-456', accessToken: 'tok-xyz' } };
+    var result = ctx.onAnalyzeFullEmail(event);
+
+    expect(messageIdUsed).toBe('msg-456');
+    // onAnalyzeFullEmail wraps the card in an ActionResponseBuilder with updateCard navigation.
+    expect(result._type).toBe('ActionResponseBuilder');
+    expect(result._navigation._card._type).toBe('CardBuilder');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // onHomepage
 // ---------------------------------------------------------------------------
 
