@@ -526,7 +526,7 @@ function buildSettingsCard(statusMessage) {
   });
 
   var tzSection = CardService.newCardSection()
-    .setHeader('Timezone')
+    .addWidget(CardService.newTextParagraph().setText('<b>Timezone</b>'))
     .addWidget(
       CardService.newTextParagraph()
         .setText('Used for the daily scan counter and timestamp display.')
@@ -539,8 +539,8 @@ function buildSettingsCard(statusMessage) {
         .setTitle('Settings')
         .setSubtitle('Forensic Email')
     )
-    .addSection(section)
-    .addSection(tzSection);
+    .addSection(tzSection)
+    .addSection(section);
 }
 
 // showHiddenElements, showFlaggedLinks, showAllAddressees, trust-switch
