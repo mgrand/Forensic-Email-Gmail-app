@@ -152,7 +152,7 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](msgMock);
                 break;
               case 'html':
-                result = ctx[fnName](emailData.htmlBody, emailData.from);
+                result = ctx[fnName](emailData.htmlBody, emailData.from, emailData.body);
                 break;
               default:
                 result = ctx[fnName](emailData);

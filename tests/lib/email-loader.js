@@ -230,7 +230,7 @@ function _extractLinks(html) {
   var m;
   while ((m = re.exec(html)) !== null && links.length < 30) {
     var href = m[1];
-    if (href.indexOf('mailto:') === 0 || href.indexOf('javascript:') === 0) continue;
+    if (href.indexOf('javascript:') === 0) continue;
     var text = m[2]
       .replace(/<\/?(div|p|li|br|tr|td|th|h[1-6]|ol|ul|table|blockquote|hr|dt|dd|dl|pre|section|article|header|footer|nav|aside|figcaption|figure|main|details|summary)\b[^>]*\/?>/gi, ' ')
       .replace(/<[^>]+>/g, '')

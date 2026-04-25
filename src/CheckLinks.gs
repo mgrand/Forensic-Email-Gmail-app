@@ -13,6 +13,7 @@ function checkLinks(links) {
   }
 
   var zeroWidthLinks          = [];
+  var deceptiveMailtoLinks    = [];
   var percentEncodedLinks     = [];
   var ipLinks              = [];
   var shortenerLinks       = [];
@@ -48,6 +49,15 @@ function checkLinks(links) {
       var atIdx = mailtoAddress.indexOf('@');
       if (atIdx !== -1) {
         var mailtoDomain = mailtoAddress.slice(atIdx + 1).toLowerCase();
+
+        // Deceptive local part: the text before @ mimics a URL or domain name
+        // (e.g. "www.paypal.com@attacker.com").  The real destination is the
+        // domain after @; the local part is crafted to deceive the reader.
+        var localPart = mailtoAddress.slice(0, atIdx).toLowerCase();
+        if (/(?:^|\.)(?:www\.|[a-z0-9-]+\.(?:com|org|net|edu|gov|io|co|live|info|biz|me|us|uk|de|fr|ru|cn|app|dev|xyz))/.test(localPart)) {
+          deceptiveMailtoLinks.push({ url: url, text: text, localPart: localPart, domain: mailtoDomain });
+        }
+
         if (mailtoDomain) {
           // Prefer an email address domain in the anchor text (TEXT_EMAIL_RE);
           // fall back to a bare domain name (TEXT_DOMAIN_RE) if none.
@@ -195,6 +205,7 @@ function checkLinks(links) {
   // analysis; non-fatal if storage fails.
   try {
     var linkData = {};
+    if (deceptiveMailtoLinks.length > 0) linkData['Deceptive Mailto Link']        = deceptiveMailtoLinks;
     if (zeroWidthLinks.length > 0)      linkData['Invisible Unicode in URL']     = zeroWidthLinks;
     if (percentEncodedLinks.length > 0) linkData['Percent-Encoded Hostname']     = percentEncodedLinks;
     if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
@@ -221,6 +232,20 @@ function checkLinks(links) {
         ' invisible Unicode characters (zero-width spaces or soft hyphens) inside the URL' +
         ' \u2014 a technique that makes \u201cpay\u200bpal.com\u201d look identical to' +
         ' \u201cpaypal.com\u201d while pointing to a completely different address.'
+    });
+  }
+  if (deceptiveMailtoLinks.length > 0) {
+    indicators.push({
+      module: 'Link Analysis', severity: 'high',
+      category: 'Deceptive Mailto Link',
+      description: deceptiveMailtoLinks.length + ' mailto: ' +
+        _plural(deceptiveMailtoLinks.length, 'link') + ' ' +
+        _agree(deceptiveMailtoLinks.length, 'has', 'have') +
+        ' a local part that looks like a domain name: "' +
+        _safeSubstring(deceptiveMailtoLinks[0].localPart + '@' + deceptiveMailtoLinks[0].domain, 80) +
+        '". The apparent URL "' + _safeSubstring(deceptiveMailtoLinks[0].localPart, 40) +
+        '" is not the real destination \u2014 email would actually be sent to "' +
+        deceptiveMailtoLinks[0].domain + '".'
     });
   }
   if (percentEncodedLinks.length > 0) {
