@@ -255,11 +255,23 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
   // [F] Pixel detection uses the tokenizer rather than the old /<img[^>]*>/
   // regex so that '>' inside quoted attribute values cannot corrupt the match.
   //
+  // Three false-positive filters narrow the candidate set before counting:
+  //   [F1] CSS dimension override: inline style sets width or height > 1
+  //        (or any % value), meaning the image renders at a non-trivial size.
+  //   [F2] Meaningful alt text: real descriptive words indicate a visible,
+  //        described image. Genuine tracking pixels use empty or absent alt.
+  //   [F3] Innocuous filename: well-known layout spacer names (spacer.gif,
+  //        blank.gif, clear.gif, transparent.gif, etc.) used by legitimate
+  //        email templates for table-based layout, not open-tracking.
+  //
   // [D] Alt-text words are extracted from each <img> token and added to the
   // visible word count. Alt text represents real content (screen readers read
   // it; it often describes the image) and should count against the
   // "image-only" heuristic to avoid false positives on emails that have good
   // image descriptions but little body text.
+  var SPACER_FILENAME_RE =
+    /^(?:spacer|blank|clear|transparent|empty|placeholder|dot)\.[a-z]{2,4}$/;
+
   var pixelCount = 0;
   var imgCount   = 0;
   var altWords   = 0;
@@ -269,16 +281,40 @@ function checkHtmlManipulation(htmlBody, fromHeader) {
     imgCount++;
     var imgAttrs = _parseTagAttrs(tok.attrsStr);
 
-    // [F] Tracking pixel: both width and height HTML attributes equal 1
-    var w = (imgAttrs['width']  || '').trim();
-    var h = (imgAttrs['height'] || '').trim();
-    if (/^0*1$/.test(w) && /^0*1$/.test(h)) pixelCount++;
-
     // [D] Decode alt-text entities, then count words with length > 2
     var alt = (imgAttrs['alt'] || '').replace(ENTITY_RE, ' ').trim();
     if (alt) {
       altWords += alt.split(/\s+/).filter(function(w) { return w.length > 2; }).length;
     }
+
+    // [F] Tracking pixel: both width and height HTML attributes equal 1
+    var w = (imgAttrs['width']  || '').trim();
+    var h = (imgAttrs['height'] || '').trim();
+    if (!(/^0*1$/.test(w) && /^0*1$/.test(h))) return;
+
+    // [F1] CSS dimension override: if inline style specifies a width or height
+    // greater than 1 (or a percentage), the image renders at a non-trivial
+    // size and is a layout element, not a tracking pixel.
+    var styleVal  = (imgAttrs['style'] || '');
+    var cssWMatch = styleVal.match(/\bwidth\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
+    var cssHMatch = styleVal.match(/\bheight\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
+    if (cssWMatch && (cssWMatch[2] === '%' || parseFloat(cssWMatch[1]) > 1)) return;
+    if (cssHMatch && (cssHMatch[2] === '%' || parseFloat(cssHMatch[1]) > 1)) return;
+
+    // [F2] Meaningful alt text: any real words indicate a described, visible
+    // image. Real tracking pixels have empty or absent alt attributes.
+    var altText = (imgAttrs['alt'] || '').replace(ENTITY_RE, ' ').trim();
+    if (altText && altText.split(/\s+/).some(function(word) { return word.length > 1; })) return;
+
+    // [F3] Innocuous filename: well-known spacer image names used in
+    // table-based email layout. Skip data URIs (no filename to check).
+    var src = (imgAttrs['src'] || '').toLowerCase().trim();
+    if (src && src.indexOf('data:') !== 0) {
+      var srcFilename = src.replace(/[?#].*$/, '').replace(/^.*[/\\]/, '');
+      if (SPACER_FILENAME_RE.test(srcFilename)) return;
+    }
+
+    pixelCount++;
   });
 
   if (pixelCount > 0) {
