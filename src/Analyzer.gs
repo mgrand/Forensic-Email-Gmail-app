@@ -21,14 +21,20 @@ function analyzeEmailLocally(emailData, message, mods) {
   var indicators = [];
   var fromDomain = _extractDomain(emailData.from);
 
+  // Normalize body text so that Unicode confusable characters (small capitals,
+  // Cyrillic lookalikes, etc.) are mapped to their ASCII equivalents before
+  // pattern matching in the urgency and credential modules.
+  var normalizedBody           = _normalizeForHomoglyph(emailData.body || '');
+  var normalizedBodyForUrgency = _normalizeForHomoglyph(emailData.bodyForUrgency || emailData.body || '');
+
   if (mods.auth)          _runModule('Authentication',       function() { return checkAuthentication(emailData.headers, emailData.from); },                                              indicators);
   if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from); },                                               indicators);
   if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
   if (mods.links)         _runModule('Links',                function() { return checkLinks(emailData.links); },                                                                       indicators);
-  if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(emailData.bodyForUrgency || emailData.body, emailData.subject, fromDomain); },   indicators);
-  if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(emailData.body); },                                                         indicators);
+  if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain); },                     indicators);
+  if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(normalizedBody); },                                                         indicators);
   if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);
-  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from); },                                           indicators);
+  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from, emailData.body); },                           indicators);
 
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);
