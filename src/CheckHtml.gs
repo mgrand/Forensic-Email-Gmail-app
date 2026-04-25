@@ -1,8 +1,48 @@
 // CheckHtml.gs — Module 8: HTML Manipulation
 
-function checkHtmlManipulation(htmlBody, fromHeader) {
+function checkHtmlManipulation(htmlBody, fromHeader, body) {
   var indicators = [];
   if (!htmlBody) return indicators;
+
+  // 0. Unicode text obfuscation — detects body text written predominantly in
+  //    Unicode confusable characters (small capitals, Cyrillic lookalikes, etc.)
+  //    to evade regex-based content filters.  Legitimate emails never use these
+  //    characters for body text.
+  // For HTML-only emails (no text/plain part) body is empty; fall back to
+  // text extracted from the HTML body so the check still runs.
+  var bodyToScan = body;
+  if (!bodyToScan && htmlBody) {
+    bodyToScan = htmlBody
+      .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+      .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ').trim();
+  }
+  if (bodyToScan) {
+    var confusableCount = 0;
+    var alphaCount = 0;
+    for (var ci = 0; ci < bodyToScan.length; ci++) {
+      var ch = bodyToScan[ci];
+      if (UNICODE_CONFUSABLES[ch]) {
+        confusableCount++;
+        alphaCount++;
+      } else if (ch >= 'A' && ch <= 'Z' || ch >= 'a' && ch <= 'z') {
+        alphaCount++;
+      }
+    }
+    if (confusableCount >= CONFIG.UNICODE_OBFUSCATION_MIN_CHARS &&
+        alphaCount > 0 &&
+        (confusableCount / alphaCount) > CONFIG.UNICODE_OBFUSCATION_RATIO) {
+      indicators.push({
+        module: 'HTML Manipulation', severity: 'high',
+        category: 'Unicode Text Obfuscation',
+        description: 'This email\'s body text contains ' + confusableCount +
+          ' Unicode look-alike characters (e.g. small capitals, Cyrillic letters)' +
+          ' that visually resemble normal text but evade content-based security' +
+          ' filters. Legitimate emails do not use this technique.'
+      });
+    }
+  }
 
   // 1. Hidden text — accessibility-aware detection
   //

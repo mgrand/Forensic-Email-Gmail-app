@@ -130,6 +130,18 @@ var CONFIG = {
   // characters is long enough to be unambiguously auto-generated.
   MIN_GENERATED_HEX_TOKEN_LENGTH: 16,
 
+  // Minimum number of Unicode confusable characters (characters mapped in
+  // UNICODE_CONFUSABLES) that must appear in the email body before Unicode
+  // Text Obfuscation is flagged. The floor prevents single-word false
+  // positives (e.g. a name in IPA phonetic notation).
+  UNICODE_OBFUSCATION_MIN_CHARS: 10,
+
+  // Minimum fraction of alphabetic characters in the email body that must be
+  // Unicode confusables for the obfuscation indicator to fire. A ratio of
+  // 0.3 means at least 30% of all letters are look-alike characters —
+  // legitimate emails are essentially 0%.
+  UNICODE_OBFUSCATION_RATIO: 0.3,
+
   // Email address to which module error reports are sent when a user clicks
   // the "Report this error" button on a Module Error indicator. Pre-filled
   // into the mailto: link constructed by the card builder.
@@ -205,7 +217,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 477;
+var BUILD_NUMBER = 478;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -819,6 +831,7 @@ var UNICODE_CONFUSABLES = {
   // ── IPA Extensions (U+0250–U+02AF) ────────────────────────────────────────
   '\u0251': 'a',  // ɑ  LATIN SMALL LETTER ALPHA
   '\u0261': 'g',  // ɡ  LATIN SMALL LETTER SCRIPT G
+  '\u0262': 'g',  // ɢ  LATIN LETTER SMALL CAPITAL G
   '\u026A': 'i',  // ɪ  LATIN LETTER SMALL CAPITAL I
   '\u0274': 'n',  // ɴ  LATIN LETTER SMALL CAPITAL N
   '\u0280': 'r',  // ʀ  LATIN LETTER SMALL CAPITAL R
@@ -841,6 +854,9 @@ var UNICODE_CONFUSABLES = {
   '\u1D20': 'v',  // ᴠ  LATIN LETTER SMALL CAPITAL V
   '\u1D21': 'w',  // ᴡ  LATIN LETTER SMALL CAPITAL W
   '\u1D22': 'z',  // ᴢ  LATIN LETTER SMALL CAPITAL Z
+  // ── Latin Extended-D (U+A720–U+A7FF) ──────────��───────────────────────────
+  '\uA730': 'f',  // ꜰ  LATIN LETTER SMALL CAPITAL F
+  '\uA731': 's',  // ꜱ  LATIN LETTER SMALL CAPITAL S
   // ── Letterlike Symbols (U+2100–U+214F) ────────────────────────────────────
   '\u2113': 'l',  // ℓ  SCRIPT SMALL L
   '\u2134': 'o',  // ℴ  SCRIPT SMALL O

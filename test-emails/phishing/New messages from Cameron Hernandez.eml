@@ -1,0 +1,385 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp3540411qtm;
+        Sat, 25 Apr 2026 09:59:04 -0700 (PDT)
+X-Received: by 2002:a05:690c:7283:b0:79a:d277:21c6 with SMTP id 00721157ae682-7b9eccaa15fmr370424307b3.0.1777136343880;
+        Sat, 25 Apr 2026 09:59:03 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777136343; cv=none;
+        d=google.com; s=arc-20240605;
+        b=IvKnyiY1AXhFasvaXZF/I5apBK1LDzv7o/v2wMEdVtfxLxJPJDaJsUx4wWwrX2NQvn
+         rCTJhw6ZAixbnHj9dJrpwA85OmsFwXhiKM9YZB8kUO1OlnmkZugtokfpCohj3jGD9jDN
+         pvoQExuRvjTkunMNZu6iD9sOc3P95c2NkmedHInn7ny5RKUgK8Y2irlQxXWe2oy2qzxO
+         bohxpM4+SkYdi9EmytdgrHrCl+ihFKvO2GoqbMk70RRz2yOMlreJu0qxmoDM2myqHG5/
+         FVWHOXr1qUE2yLU0RKGiSV/UqBIvoA/f3gczw+x5TuTuS0yvCGoZ+sVLJEdN/BVItzmr
+         memA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=from:mime-version:date:to:message-id:subject
+         :content-transfer-encoding:dkim-signature;
+        bh=i0x/fb/xDes7eScrGIeD1N2j0DmmxAMMjxzlyt23rmc=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=kZjE/NoABjQTf1a+WXEmvzKAaFSPjTOy5zJgC0O/jOMCcF0FhS6ZZl1rH04ri4fA8l
+         oNE5Za/HVZGRorGOiCYC7v++TW53vdojOCS879lTu7DcQaIL8VXxzSlGl4MjN+COiYlZ
+         VByBWy1EotaQzx27//1Ieh6FaYowCmmVDMKIjQqwh6v5BXEPVqmBPATYmVqF0l9710Mx
+         tdY7w2fF2qKydQ68uTniWKcnv1GOTaN2PjLwmgcZTIYuSjmGgFhqOktdzdudS6JK4tcf
+         fNeHq9t7pr9jrLoh4Gqfh+sHIE+n2ZEVuS8wnnIn8NUe3LQsKFgZ/HqtlZoXeAcKA9ra
+         fiMA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@meetup.com header.s=scph0624 header.b=eEMqylaq;
+       spf=pass (google.com: domain of msprvs1=20575fpg35kox=bounces-56831-18@bounces.meetup.com designates 192.174.91.232 as permitted sender) smtp.mailfrom="msprvs1=20575fpG35koX=bounces-56831-18@bounces.meetup.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=meetup.com
+Return-Path: <msprvs1=20575fpG35koX=bounces-56831-18@bounces.meetup.com>
+Received: from mta-174-91-232.evernote.com.sparkpostmail.com (mta-174-91-232.evernote.com.sparkpostmail.com. [192.174.91.232])
+        by mx.google.com with ESMTPS id 00721157ae682-7b9ee9eab64si225471497b3.160.2026.04.25.09.59.03
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 25 Apr 2026 09:59:03 -0700 (PDT)
+Received-SPF: pass (google.com: domain of msprvs1=20575fpg35kox=bounces-56831-18@bounces.meetup.com designates 192.174.91.232 as permitted sender) client-ip=192.174.91.232;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@meetup.com header.s=scph0624 header.b=eEMqylaq;
+       spf=pass (google.com: domain of msprvs1=20575fpg35kox=bounces-56831-18@bounces.meetup.com designates 192.174.91.232 as permitted sender) smtp.mailfrom="msprvs1=20575fpG35koX=bounces-56831-18@bounces.meetup.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=meetup.com
+Return-Path: <msprvs1=20575fpG35koX=bounces-56831-18@bounces.meetup.com>
+X-MSFBL: SLfowvnNuWTQYalGW8jCRWWjxmKeeVnzoBSSq7ZI8ho=|eyJtZXNzYWdlX2lkIjo
+	iNjllYWQ2ZjJlYzY5NmIzZDI0Y2YiLCJ0ZW5hbnRfaWQiOiJzcGMiLCJzdWJhY2N
+	vdW50X2lkIjoiMTgiLCJjdXN0b21lcl9pZCI6IjU2ODMxIiwiciI6Im1ncmFuZEB
+	tYXJrZ3JhbmQuY29tIn0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meetup.com;
+	s=scph0624; t=1777136342; i=@meetup.com;
+	bh=i0x/fb/xDes7eScrGIeD1N2j0DmmxAMMjxzlyt23rmc=;
+	h=Content-Type:Subject:Message-ID:To:Date:From:From:To:Cc:Subject;
+	b=eEMqylaqXISq0l1Qr3Lh6U3LDtMOZ2C3VEu351zVwVHlPvBJFwd+318xVWR5J7buB
+	 NBDLrCloO24oavt6NfCHtKYKSwFtVHWFis9yVLmNfr5zXq/2PgmczapJqztY0kd8yz
+	 1UbxYmhndc0xy2SH+BRYd55sHEq5su511HCs+oYI=
+Received: from [10.90.27.148] ([10.90.27.148])
+	by i-054112290dca11470.mta1vrest.sd.prd.sparkpost (ecelerity 5.2.0.75597 r(msys-ecelerity:tags/5.2.0.19)) with REST
+	id FC/4A-16662-6D2FCE96; Sat, 25 Apr 2026 16:59:02 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+Subject: New messages from Cameron Hernandez
+Message-ID: <FC.4A.16662.6D2FCE96@i-054112290dca11470.mta1vrest.sd.prd.sparkpost>
+To: mgrand@markgrand.com
+Date: Sat, 25 Apr 2026 16:59:02 +0000
+MIME-Version: 1.0
+From: "Meetup" <info@meetup.com>
+
+<!DOCTYPE html=0A  PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://=
+www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">=0A=0A<html=0A  style=3D"=
+width:100%;font-family:helvetica, 'helvetica neue', arial, verdana, sans-se=
+rif;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margi=
+n:0;">=0A=0A<head>=0A  <meta charset=3D"UTF-8">=0A  <meta content=3D"width=
+=3Ddevice-width, initial-scale=3D1" name=3D"viewport">=0A  <meta name=3D"x-=
+apple-disable-message-reformatting">=0A  <meta http-equiv=3D"X-UA-Compatibl=
+e" content=3D"IE=3Dedge">=0A  <meta content=3D"telephone=3Dno" name=3D"form=
+at-detection">=0A  <title>New messages from Cameron Hernandez</title>=0A  <=
+!--[if (mso 16)]>=0A  <style type=3D"text/css">=0A    a {text-decoration: n=
+one;}=0A  </style>=0A  <![endif]-->=0A  <!--[if gte mso 9]>=0A  <style>sup =
+{ font-size: 100% !important; }</style>=0A  <![endif]-->=0A  <style type=3D=
+"text/css" data-start-index=3D"742" data-end-index=3D"765">=0A    .padding-=
+mobile {=0A      padding-left: 50px;=0A      padding-right: 50px;=0A    }=
+=0A=0A    .mobile-image {=0A      display: none;=0A    }=0A=0A    @media on=
+ly screen and (max-width:600px) {=0A      h3 {=0A        font-size: 20px !i=
+mportant;=0A        text-align: center;=0A        line-height: 120% !import=
+ant=0A      }=0A=0A      h1 a {=0A        font-size: 30px !important=0A    =
+  }=0A=0A      h2 a {=0A        font-size: 26px !important=0A      }=0A=0A =
+     h3 a {=0A        font-size: 20px !important=0A      }=0A=0A      .es-m=
+enu td a {=0A        font-size: 16px !important=0A      }=0A=0A      .es-he=
+ader-body p,=0A      .es-header-body ul li,=0A      .es-header-body ol li,=
+=0A      .es-header-body a {=0A        font-size: 16px !important=0A      }=
+=0A=0A      .es-footer-body p,=0A      .es-footer-body ul li,=0A      .es-f=
+ooter-body ol li,=0A      .es-footer-body a {=0A        font-size: 16px !im=
+portant=0A      }=0A=0A      .es-infoblock p,=0A      .es-infoblock ul li,=
+=0A      .es-infoblock ol li,=0A      .es-infoblock a {=0A        font-size=
+: 12px !important=0A      }=0A=0A      *[class=3D"gmail-fix"] {=0A        d=
+isplay: none !important=0A      }=0A=0A      .es-m-txt-r img,=0A      .es-m=
+-txt-c img,=0A      .es-m-txt-l img {=0A        display: inline !important=
+=0A      }=0A=0A      .es-button-border {=0A        display: block !importa=
+nt=0A      }=0A=0A      a.es-button {=0A        display: block !important;=
+=0A        border-width: 10px 0px 10px 0px !important=0A      }=0A=0A      =
+.es-btn-fw {=0A        border-width: 10px 0px !important;=0A        text-a=
+lign: center !important=0A      }=0A=0A      .es-adaptive table,=0A      .e=
+s-btn-fw,=0A      .es-btn-fw-brdr,=0A      .es-left,=0A      .es-right {=0A=
+        width: 100% !important=0A      }=0A=0A      .es-content table,=0A  =
+    .es-header table,=0A      .es-footer table,=0A      .es-content,=0A    =
+  .es-footer,=0A      .es-header {=0A        width: 100% !important;=0A    =
+    max-width: 600px !important=0A      }=0A=0A      .es-adapt-td {=0A     =
+   display: block !important;=0A        width: 100% !important=0A      }=0A=
+=0A      .adapt-img {=0A        width: 100% !important;=0A        height: a=
+uto !important=0A      }=0A=0A      .es-m-p0 {=0A        padding: 0px !impo=
+rtant=0A      }=0A=0A      .es-m-p0r {=0A        padding-right: 0px !import=
+ant=0A      }=0A=0A      .es-m-p0l {=0A        padding-left: 0px !important=
+=0A      }=0A=0A      .es-m-p0t {=0A        padding-top: 0px !important=0A =
+     }=0A=0A      .es-m-p0b {=0A        padding-bottom: 0 !important=0A    =
+  }=0A=0A      .es-m-p20b {=0A        padding-bottom: 20px !important=0A   =
+   }=0A=0A      .es-mobile-hidden,=0A      .es-hidden {=0A        display: =
+none !important=0A      }=0A=0A      .es-desk-hidden {=0A        display: t=
+able-row !important;=0A        width: auto !important;=0A        overflow: =
+visible !important;=0A        float: none !important;=0A        max-height:=
+ inherit !important;=0A        line-height: inherit !important=0A      }=0A=
+=0A      .es-desk-menu-hidden {=0A        display: table-cell !important=0A=
+      }=0A=0A      table.es-table-not-adapt,=0A      .esd-block-html table =
+{=0A        width: auto !important=0A      }=0A=0A      table.es-social {=
+=0A        display: inline-block !important=0A      }=0A=0A      table.es-s=
+ocial td {=0A        display: inline-block !important=0A      }=0A=0A      =
+.padding-mobile {=0A        padding-left: 16px;=0A        padding-right: 1=
+6px;=0A      }=0A=0A      .description-right {=0A        display: none !imp=
+ortant;=0A      }=0A=0A      .mobile-image {=0A        display: block !impo=
+rtant;=0A      }=0A=0A      .mobilecontent {=0A        display: block !impo=
+rtant;=0A        max-height: none !important;=0A      }=0A=0A      div[clas=
+s=3Dmobilecontent] {=0A        display: block !important;=0A        max-hei=
+ght: none !important;=0A      }=0A=0A      .desktop-block {=0A        displ=
+ay: none;=0A      }=0A=0A    }=0A=0A    /*end query*/=0A    #outlook a {=0A=
+      padding: 0;=0A    }=0A=0A    .ExternalClass {=0A      width: 100%;=0A=
+    }=0A=0A    .ExternalClass,=0A    .ExternalClass p,=0A    .ExternalClass=
+ span,=0A    .ExternalClass font,=0A    .ExternalClass td,=0A    .ExternalC=
+lass div {=0A      line-height: 100%;=0A    }=0A=0A    .es-button {=0A     =
+ mso-style-priority: 100 !important;=0A      text-decoration: none !importa=
+nt;=0A    }=0A=0A    /* Css button */=0A    .primary-button {=0A      displ=
+ay: inline-flex;=0A      padding: 12px 24px;=0A      justify-content: cente=
+r;=0A      align-items: center;=0A      gap: 8px;=0A      border-radius: 99=
+9px;=0A      background-color: #232326;=0A      color: #FFFFFF !important;=
+=0A      text-decoration: none !important;=0A      font-weight: bold !impor=
+tant;=0A    }=0A    /* Dark mode styles */=0A    @media (prefers-color-sche=
+me: dark) {=0A      .primary-button {=0A        background-color: #FFFFFF !=
+important;=0A        color: #000000 !important;=0A      }=0A    }=0A=0A    =
+a[x-apple-data-detectors] {=0A      color: inherit !important;=0A      text=
+-decoration: none !important;=0A      font-size: inherit !important;=0A    =
+  font-family: inherit !important;=0A      font-weight: inherit !important;=
+=0A      line-height: inherit !important;=0A    }=0A=0A    .es-desk-hidden =
+{=0A      display: none;=0A      float: left;=0A      overflow: hidden;=0A =
+     width: 0;=0A      max-height: 0;=0A      line-height: 0;=0A      mso-h=
+ide: all;=0A    }=0A=0A    .date {=0A      text-transform: uppercase;=0A   =
+   color: #947F5F;=0A      padding-bottom: 10px;=0A    }=0A=0A    .header-t=
+itle {=0A      text-align: center;=0A      color: #0098AB=0A    }=0A=0A    =
+@media screen and (max-device-width: 480px) {=0A      div[class=3Dmobilecon=
+tent] {=0A        display: block !important;=0A        max-height: none !im=
+portant;=0A      }=0A    }=0A=0A    td:empty {=0A      display: none;=0A   =
+ }=0A=0A    /* Color classes */=0A    .text-primary {=0A      color: #23232=
+6 !important;=0A    }=0A    =0A    .text-secondary {=0A      color: #464649=
+ !important;=0A    }=0A    =0A    .text-tertiary {=0A      color: #69696C !=
+important;=0A    }=0A    =0A    .text-highlighted {=0A      color: #7661D2 =
+!important;=0A    }=0A=0A    /* Content card style */=0A    .content-card {=
+=0A      background-color: #FFFFFF !important;=0A    }=0A=0A    @media only=
+ screen and (min-width:601px) {=0A      .content-card {=0A        border-ra=
+dius: 24px !important;=0A        border: 1px solid #EBEBEE !important;=0A  =
+    }=0A    }=0A  </style>=0A</head>=0A=0A<body style=3D"width:100%;-webkit=
+-text-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0;">=0D=
+=0A<div style=3D"color:transparent;visibility:hidden;opacity:0;font-size:0p=
+x;border:0;max-height:1px;width:1px;margin:0px;padding:0px;border-width:0px=
+!important;display:none!important;line-height:0px!important;"><img border=
+=3D"0" width=3D"1" height=3D"1" src=3D"https://email-analytics.meetup.com/q=
+/yHeNtL2rgCIHBtpmiyhQyQ~~/AADd_xA~/iIDngTmZl5oKiD0ssRT_py4sBo4W7ysj0H9Db8PM=
+SPXN7GraChNqCsXI1BJoWgOdj7KJ32do3saaWazYHcCFyw~~" alt=3D""/></div>=0D=0A=0A=
+  <div class=3D"es-wrapper-color" style=3D"background-color:#F7F7F8;">=0A  =
+  <!--[if gte mso 9]><v:background xmlns:v=3D"urn:schemas-microsoft-com:vml=
+" fill=3D"t"><v:fill type=3D"tile" color=3D"#f7f7f8"></v:fill></v:backgroun=
+d><![endif]-->=0A    <table class=3D"es-wrapper" width=3D"100%" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt=
+;border-collapse:collapse;border-spacing:0px;padding:0;Margin:0;width:100%;=
+height:100%;background-repeat:repeat;background-position:center top;">=0A  =
+    <tr>=0A        <td>=0A          <table align=3D"center" style=3D"max-wi=
+dth: 640px; margin: 0 auto;">=0A            <tr>=0A              <td width=
+=3D"640"></td>=0A            </tr>=0A            <!-- START LOGO BLOCK -->=
+=0A            <tr>=0A              <td>  =0A                <table align=
+=3D"center" style=3D"margin: 0 auto;">=0A                  <tr style=3D"bor=
+der-collapse:collapse;">=0A                    <td style=3D"padding:20px;Ma=
+rgin:0;" valign=3D"top" align=3D"center"><img=0A                        src=
+=3D"https://secure.meetupstatic.com/email/images/meetup-horizontal-logo.png=
+"=0A                        alt=0A                        style=3D"display:=
+block;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bic=
+ubic;"=0A                        width=3D"120"></td>=0A                  </=
+tr>=0A                  <!-- <tr>=0A                    <td class=3D"logo-l=
+ayout"><a href=3D"https://www.meetup.com/=3Futm_medium=3Demail&amp;utm_sour=
+ce=3Dgroup_comms&amp;utm_campaign=3Dorganizer-broadcast-custom-list"><img a=
+lt=3D"Meetup" border=3D"0" class=3D"img-logo" src=3D"https://appboy-images.=
+com/appboy/communication/assets/image_assets/images/5c47415218bc0a5ca0f606f=
+6/original.png=3F1548173650" style=3D"height: 40px;" width=3D"109" /> </a><=
+/td>=0A                  </tr> -->=0A                </table>=0A           =
+   </td>=0A            </tr>=0A            <!-- END LOGO BLOCK -->=0A      =
+      <tr>=0A              <td>=0A                <!-- START UNIFIED CONTEN=
+T CARD -->=0A                <div class=3D"content-card" style=3D"padding:3=
+0px;">=0A                  <!-- HEADER -->=0A                              =
+      <!-- END HEADER -->=0A                  <!-- MESSAGES -->=0A         =
+                                                   <div style=3D"font-size:=
+16px;margin:3px 0;">=0A                        <a class=3D"text-primary" hr=
+ef=3D"https://www.meetup.com/messages/=3Fconvo_id=3D1531240920978844025">Ca=
+meron Hernandez</a>=0A                      </div>=0A                      =
+                                        <div class=3D"text-primary" style=
+=3D"font-size:14px;margin:3px 0;">=0A                      <p># =EA=9C=B1=
+=CA=8F=EA=9C=B1=E1=B4=9B=E1=B4=87=E1=B4=8D =C9=B4=E1=B4=8F=E1=B4=9B=C9=AA=
+=EA=9C=B0=C9=AA=E1=B4=84=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4=0A=0A=CA=8F=
+=E1=B4=8F=E1=B4=9C=CA=80 =E1=B4=80=E1=B4=84=E1=B4=84=E1=B4=8F=E1=B4=9C=C9=
+=B4=E1=B4=9B =E1=B4=80=E1=B4=84=E1=B4=84=E1=B4=87=EA=9C=B1=EA=9C=B1 =CA=9C=
+=E1=B4=80=EA=9C=B1 =CA=99=E1=B4=87=E1=B4=87=C9=B4 =EA=9C=B1=E1=B4=9C=CA=99=
+=E1=B4=8A=E1=B4=87=E1=B4=84=E1=B4=9B =E1=B4=9B=E1=B4=8F =E1=B4=80 =EA=9C=B1=
+=E1=B4=9B=E1=B4=80=C9=B4=E1=B4=85=E1=B4=80=CA=80=E1=B4=85 =EA=9C=B1=E1=B4=
+=87=E1=B4=84=E1=B4=9C=CA=80=C9=AA=E1=B4=9B=CA=8F =E1=B4=A0=E1=B4=87=CA=80=
+=C9=AA=EA=9C=B0=C9=AA=E1=B4=84=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4 =E1=
+=B4=98=CA=80=E1=B4=8F=E1=B4=84=E1=B4=87=EA=9C=B1=EA=9C=B1. =E1=B4=9B=CA=9C=
+=C9=AA=EA=9C=B1 =E1=B4=8D=E1=B4=87=E1=B4=80=EA=9C=B1=E1=B4=9C=CA=80=E1=B4=
+=87 =C9=AA=EA=9C=B1 =E1=B4=98=E1=B4=80=CA=80=E1=B4=9B =E1=B4=8F=EA=9C=B0 =
+=E1=B4=8F=E1=B4=9C=CA=80 =CA=80=E1=B4=8F=E1=B4=9C=E1=B4=9B=C9=AA=C9=B4=E1=
+=B4=87 =E1=B4=98=CA=80=E1=B4=8F=E1=B4=9B=E1=B4=8F=E1=B4=84=E1=B4=8F=CA=9F =
+=E1=B4=9B=E1=B4=8F =E1=B4=8D=E1=B4=80=C9=AA=C9=B4=E1=B4=9B=E1=B4=80=C9=AA=
+=C9=B4 =E1=B4=98=CA=9F=E1=B4=80=E1=B4=9B=EA=9C=B0=E1=B4=8F=CA=80=E1=B4=8D =
+=C9=AA=C9=B4=E1=B4=9B=E1=B4=87=C9=A2=CA=80=C9=AA=E1=B4=9B=CA=8F =E1=B4=80=
+=C9=B4=E1=B4=85 =E1=B4=98=CA=80=E1=B4=8F=E1=B4=9B=E1=B4=87=E1=B4=84=E1=B4=
+=9B =E1=B4=9C=EA=9C=B1=E1=B4=87=CA=80 =E1=B4=85=E1=B4=80=E1=B4=9B=E1=B4=80.=
+=0A=0A=E1=B4=80=E1=B4=9B =E1=B4=9B=CA=9C=C9=AA=EA=9C=B1 =E1=B4=9B=C9=AA=E1=
+=B4=8D=E1=B4=87, =E1=B4=84=E1=B4=87=CA=80=E1=B4=9B=E1=B4=80=C9=AA=C9=B4 =E1=
+=B4=80=E1=B4=84=E1=B4=84=E1=B4=8F=E1=B4=9C=C9=B4=E1=B4=9B =EA=9C=B0=E1=B4=
+=87=E1=B4=80=E1=B4=9B=E1=B4=9C=CA=80=E1=B4=87=EA=9C=B1 =E1=B4=8D=E1=B4=80=
+=CA=8F =CA=99=E1=B4=87 =E1=B4=9B=E1=B4=87=E1=B4=8D=E1=B4=98=E1=B4=8F=CA=80=
+=E1=B4=80=CA=80=C9=AA=CA=9F=CA=8F =CA=9F=C9=AA=E1=B4=8D=C9=AA=E1=B4=9B=E1=
+=B4=87=E1=B4=85 =E1=B4=9C=C9=B4=E1=B4=9B=C9=AA=CA=9F =E1=B4=A0=E1=B4=87=CA=
+=80=C9=AA=EA=9C=B0=C9=AA=E1=B4=84=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4 =
+=C9=AA=EA=9C=B1 =E1=B4=84=E1=B4=8F=E1=B4=8D=E1=B4=98=CA=9F=E1=B4=87=E1=B4=
+=9B=E1=B4=87=E1=B4=85. =E1=B4=9B=CA=9C=C9=AA=EA=9C=B1 =C9=AA=C9=B4=E1=B4=84=
+=CA=9F=E1=B4=9C=E1=B4=85=E1=B4=87=EA=9C=B1 =E1=B4=80=E1=B4=84=E1=B4=84=E1=
+=B4=87=EA=9C=B1=EA=9C=B1 =E1=B4=9B=E1=B4=8F =E1=B4=8D=E1=B4=87=EA=9C=B1=EA=
+=9C=B1=E1=B4=80=C9=A2=C9=AA=C9=B4=C9=A2, =E1=B4=87=E1=B4=A0=E1=B4=87=C9=B4=
+=E1=B4=9B =E1=B4=84=CA=80=E1=B4=87=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4, =
+=E1=B4=80=C9=B4=E1=B4=85 =E1=B4=98=CA=80=E1=B4=8F=EA=9C=B0=C9=AA=CA=9F=E1=
+=B4=87 =E1=B4=8D=E1=B4=8F=E1=B4=85=C9=AA=EA=9C=B0=C9=AA=E1=B4=84=E1=B4=80=
+=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4=EA=9C=B1.=0A=0A=E1=B4=9B=E1=B4=8F =CA=80=E1=
+=B4=87=EA=9C=B1=E1=B4=9B=E1=B4=8F=CA=80=E1=B4=87 =EA=9C=B0=E1=B4=9C=CA=9F=
+=CA=9F =EA=9C=B0=E1=B4=9C=C9=B4=E1=B4=84=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4=E1=
+=B4=80=CA=9F=C9=AA=E1=B4=9B=CA=8F, =E1=B4=98=CA=9F=E1=B4=87=E1=B4=80=EA=9C=
+=B1=E1=B4=87 =E1=B4=84=E1=B4=8F=E1=B4=8D=E1=B4=98=CA=9F=E1=B4=87=E1=B4=9B=
+=E1=B4=87 =E1=B4=9B=CA=9C=E1=B4=87 =E1=B4=A0=E1=B4=87=CA=80=C9=AA=EA=9C=B0=
+=C9=AA=E1=B4=84=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4 =E1=B4=98=CA=80=E1=
+=B4=8F=E1=B4=84=E1=B4=87=EA=9C=B1=EA=9C=B1 =CA=99=CA=8F =E1=B4=A0=C9=AA=EA=
+=9C=B1=C9=AA=E1=B4=9B=C9=AA=C9=B4=C9=A2 =E1=B4=9B=CA=9C=E1=B4=87 =EA=9C=B0=
+=E1=B4=8F=CA=9F=CA=9F=E1=B4=8F=E1=B4=A1=C9=AA=C9=B4=C9=A2 =CA=9F=C9=AA=C9=
+=B4=E1=B4=8B:=0A=0A<a href=3D"mailto:www.meetup.com@meet-up.live">www.meetu=
+p.com@meet-up.live</a>/mgyQcvxs=0A=0A=E1=B4=8F=C9=B4=E1=B4=84=E1=B4=87 =E1=
+=B4=A0=E1=B4=87=CA=80=C9=AA=EA=9C=B0=C9=AA=E1=B4=84=E1=B4=80=E1=B4=9B=C9=AA=
+=E1=B4=8F=C9=B4 =C9=AA=EA=9C=B1 =EA=9C=B1=E1=B4=9C=E1=B4=84=E1=B4=84=E1=B4=
+=87=EA=9C=B1=EA=9C=B1=EA=9C=B0=E1=B4=9C=CA=9F=CA=9F=CA=8F =E1=B4=84=E1=B4=
+=8F=E1=B4=8D=E1=B4=98=CA=9F=E1=B4=87=E1=B4=9B=E1=B4=87=E1=B4=85, =CA=8F=E1=
+=B4=8F=E1=B4=9C=CA=80 =E1=B4=80=E1=B4=84=E1=B4=84=E1=B4=8F=E1=B4=9C=C9=B4=
+=E1=B4=9B =E1=B4=98=CA=80=C9=AA=E1=B4=A0=C9=AA=CA=9F=E1=B4=87=C9=A2=E1=B4=
+=87=EA=9C=B1 =E1=B4=A1=C9=AA=CA=9F=CA=9F =CA=99=E1=B4=87 =E1=B4=80=E1=B4=9C=
+=E1=B4=9B=E1=B4=8F=E1=B4=8D=E1=B4=80=E1=B4=9B=C9=AA=E1=B4=84=E1=B4=80=CA=9F=
+=CA=9F=CA=8F =CA=80=E1=B4=87=EA=9C=B1=E1=B4=9B=E1=B4=8F=CA=80=E1=B4=87=E1=
+=B4=85 =E1=B4=80=C9=B4=E1=B4=85 =E1=B4=80=CA=9F=CA=9F =EA=9C=B0=E1=B4=87=E1=
+=B4=80=E1=B4=9B=E1=B4=9C=CA=80=E1=B4=87=EA=9C=B1 =E1=B4=A1=C9=AA=CA=9F=CA=
+=9F =CA=99=E1=B4=87=E1=B4=84=E1=B4=8F=E1=B4=8D=E1=B4=87 =E1=B4=80=E1=B4=A0=
+=E1=B4=80=C9=AA=CA=9F=E1=B4=80=CA=99=CA=9F=E1=B4=87 =E1=B4=A1=C9=AA=E1=B4=
+=9B=CA=9C=E1=B4=8F=E1=B4=9C=E1=B4=9B =EA=9C=B0=E1=B4=9C=CA=80=E1=B4=9B=CA=
+=9C=E1=B4=87=CA=80 =E1=B4=80=E1=B4=84=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4 =CA=80=
+=E1=B4=87=C7=AB=E1=B4=9C=C9=AA=CA=80=E1=B4=87=E1=B4=85 =E1=B4=8F=C9=B4 =CA=
+=8F=E1=B4=8F=E1=B4=9C=CA=80 =E1=B4=98=E1=B4=80=CA=80=E1=B4=9B.=0A=0A=C9=AA=
+=EA=9C=B0 =CA=8F=E1=B4=8F=E1=B4=9C =CA=9C=E1=B4=80=E1=B4=A0=E1=B4=87 =C7=AB=
+=E1=B4=9C=E1=B4=87=EA=9C=B1=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4=EA=9C=B1 =CA=80=
+=E1=B4=87=C9=A2=E1=B4=80=CA=80=E1=B4=85=C9=AA=C9=B4=C9=A2 =E1=B4=9B=CA=9C=
+=C9=AA=EA=9C=B1 =C9=B4=E1=B4=8F=E1=B4=9B=C9=AA=EA=9C=B0=C9=AA=E1=B4=84=E1=
+=B4=80=E1=B4=9B=C9=AA=E1=B4=8F=C9=B4, =E1=B4=98=CA=9F=E1=B4=87=E1=B4=80=EA=
+=9C=B1=E1=B4=87 =E1=B4=84=E1=B4=8F=C9=B4=E1=B4=9B=E1=B4=80=E1=B4=84=E1=B4=
+=9B =E1=B4=8F=E1=B4=9C=CA=80 =EA=9C=B1=E1=B4=9C=E1=B4=98=E1=B4=98=E1=B4=8F=
+=CA=80=E1=B4=9B =E1=B4=9B=E1=B4=87=E1=B4=80=E1=B4=8D.=0Aid: e6f4f6a9-48aa-4=
+5a6-87e0-e50cd465d5f6</p>=0A                    </div>=0A                  =
+  <div class=3D"text-secondary" style=3D"margin-top:3px;padding-bottom:18px=
+;font-size:12px;">=0A                      4&#x2F;25&#x2F;2026, 12:43:55 PM=
+=0A                    </div>=0A                                           =
+                 <div style=3D"font-size:16px;margin:3px 0;">=0A           =
+             <a class=3D"text-primary" href=3D"https://www.meetup.com/messa=
+ges/=3Fconvo_id=3D1531240920978844025">Cameron Hernandez</a>=0A            =
+          </div>=0A                                                        =
+      <div class=3D"text-primary" style=3D"font-size:14px;margin:3px 0;">=
+=0A                      <p></p>=0A                    </div>=0A           =
+         <div class=3D"text-secondary" style=3D"margin-top:3px;padding-bott=
+om:18px;font-size:12px;">=0A                      4&#x2F;25&#x2F;2026, 12:4=
+3:55 PM=0A                    </div>=0A                                    =
+<!-- END MESSAGES -->=0A                  <!-- PHOTOS -->=0A               =
+                       <img src=3D"" alt=3D"" width=3D"38" height=3D"38" st=
+yle=3D"border-radius:44px" />=0A                                    <!-- RE=
+SPOND LINK -->=0A                  <div style=3D"margin-top:20px;font-size:=
+12px;">=0A                    <a class=3D"text-highlighted" href=3D"https:/=
+/www.meetup.com/messages/=3Fconvo_id=3D1531240920978844025">Respond on Meet=
+up.com</a>=0A                  </div>=0A                </div>=0A          =
+      <!-- END PHOTOS -->=0A                <div style=3D"text-align:left;c=
+lear:both;border-width:20px 16px 16px;margin:30px 0 0">=0A                 =
+ <div class=3D"text-secondary" style=3D"width:94%;min-width:220px;max-width=
+:650px;margin:0 auto;padding-top:6px;text-align:left;font-size:13px;line-he=
+ight:18px;">=0A                                      </div>=0A             =
+   </div>=0A              </td>=0A            </tr>=0A            <tr>=0A  =
+            <td style=3D"max-width: 640px;" width=3D"640">=0A              =
+  <table class=3D"es-footer" cellspacing=3D"0" cellpadding=3D"0" align=3D"c=
+enter"=0A                style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt=
+;border-collapse:collapse;border-spacing:0px;table-layout:fixed !important;=
+width:100%;background-color:transparent;background-repeat:repeat;background=
+-position:center top;">=0A                <tr style=3D"border-collapse:coll=
+apse;">=0A                  <td align=3D"center" style=3D"padding:0;Margin:=
+0;">=0A                    <table class=3D"es-footer-body" width=3D"600" ce=
+llspacing=3D"0" cellpadding=3D"0" align=3D"center"=0A                      =
+style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse=
+;border-spacing:0px;background-color:transparent;">=0A                     =
+ <tr style=3D"border-collapse:collapse;">=0A                        <td ali=
+gn=3D"left" style=3D"padding:20px;Margin:0;">=0A                          <=
+table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0"=0A                =
+            style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-colla=
+pse:collapse;border-spacing:0px;">=0A                            <tr style=
+=3D"border-collapse:collapse;">=0A                              <td width=
+=3D"560" valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;">=0A =
+                               <table width=3D"100%" cellspacing=3D"0" cell=
+padding=3D"0"=0A                                  style=3D"mso-table-lspace=
+:0pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;">=0A=
+                                  <tr style=3D"border-collapse:collapse;">=
+=0A                                    <td esdev-links-color=3D"#666666" al=
+ign=3D"center"=0A                                      style=3D"padding:0;M=
+argin:0;padding-bottom:10px;">=0A                                      <p=
+=0A                                        class=3D"text-secondary" style=
+=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:none;mso-li=
+ne-height-rule:exactly;font-size:11px;line-height:17px;">=0A               =
+                         <br>=0A                                      </p>=
+=0A                                      <p=0A                             =
+           class=3D"text-secondary" style=3D"Margin:0;-webkit-text-size-adj=
+ust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;font-size:1=
+1px;line-height:17px;">=0A                                        <a target=
+=3D"_blank"=0A                                          class=3D"text-highl=
+ighted" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:none;ms=
+o-line-height-rule:exactly;font-size:11px;text-decoration:underline;"=0A   =
+                                       href=3D"https://www.meetup.com/email=
+-unsubscribe/=3Fmid=3D10956108&code=3Dmessages_email&expires=3D177972743717=
+7&sig=3Debd5f514b9e5b9ed964975be72d9313559294fe0">Unsubscribe</a> from thes=
+e type of emails.=0A                                      </p>=0A          =
+                            <p=0A                                        cl=
+ass=3D"text-secondary" style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;font-size:11px;line-heig=
+ht:17px;">=0A                                        Manage your <a target=
+=3D"_blank"=0A                                          class=3D"text-highl=
+ighted" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:none;ms=
+o-line-height-rule:exactly;font-size:11px;text-decoration:underline;"=0A   =
+                                       href=3D"https://www.meetup.com/accou=
+nt/comm/">Email Notification Preferences</a>.=0A                           =
+           </p>=0A                                      <p=0A              =
+                        class=3D"text-secondary" style=3D"Margin:0;-webkit-=
+text-size-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactl=
+y;font-size:11px;line-height:17px;">=0A                                    =
+  Read our <a target=3D"_blank"=0A                                        c=
+lass=3D"text-highlighted" style=3D"-webkit-text-size-adjust:none;-ms-text-s=
+ize-adjust:none;mso-line-height-rule:exactly;font-size:11px;text-decoration=
+:underline;"=0A                                        href=3D"https://www.=
+meetup.com/privacy">Privacy=0A                                        Polic=
+y</a>.</p>=0A                                    </td>=0A                  =
+                </tr>=0A                                  <tr style=3D"bord=
+er-collapse:collapse;">=0A                                    <td esdev-lin=
+ks-color=3D"#666666" align=3D"center"=0A                                   =
+   style=3D"padding:0;Margin:0;padding-bottom:10px;">=0A                   =
+                   <p=0A                                        class=3D"te=
+xt-secondary" style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size=
+-adjust:none;mso-line-height-rule:exactly;font-size:11px;line-height:17px;"=
+>=0A                                        Bending Spoons US Inc., 169 Mad=
+ison Ave., STE 11218, NY, NY 10016=0A                                      =
+</p>=0A                                    </td>=0A                        =
+          </tr>=0A                                </table>=0A              =
+                </td>=0A                            </tr>=0A               =
+           </table>=0A                        </td>=0A                     =
+ </tr>=0A                    </table>=0A                  </td>=0A         =
+       </tr>=0A              </table>=0A              </td>=0A            <=
+/tr>=0A          </table>=0A        </td>=0A      </tr>=0A    </table>=0A  =
+</div>=0A=0D=0A<img border=3D"0" width=3D"1" height=3D"1" alt=3D"" src=3D"h=
+ttps://email-analytics.meetup.com/q/bV5ZKgfYX-d4fuW5LuXvFA~~/AADd_xA~/1608p=
+yt3aUlKVACY7Fbsm9QKXrX8RIjy5C20391uStvQI7B4W4UtTGyUbMDzPBYM0ZYl6KeUyFnk9uZV=
+vVUcQQ~~">=0D=0A</body>=0A=0A=0A</html>=0A
+

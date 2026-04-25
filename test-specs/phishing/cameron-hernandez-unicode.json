@@ -1,0 +1,22 @@
+{
+  "email": "phishing/New messages from Cameron Hernandez.eml",
+  "_description": "Unicode small-caps body text + deceptive mailto:www.meetup.com@meet-up.live link",
+  "modules": {
+    "html": {
+      "indicators": [
+        { "severity": "high", "category": "Unicode Text Obfuscation" }
+      ]
+    },
+    "links": {
+      "indicators": [
+        { "severity": "high", "category": "Deceptive Mailto Link" }
+      ]
+    },
+    "auth":          { "noIndicators": true },
+    "routing":       {},
+    "typosquatting": { "noIndicators": true },
+    "urgency":       {},
+    "credentials":   {},
+    "attachments":   { "noIndicators": true }
+  }
+}
