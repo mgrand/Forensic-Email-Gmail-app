@@ -113,7 +113,7 @@ describe('showTrackingPixels()', function () {
     expect(texts.some(function (t) { return t.indexOf('No image data') !== -1; })).toBe(true);
   });
 
-  test('renders the full IMG tag as the widget text', function () {
+  test('renders the full IMG tag HTML-escaped so it displays as literal text', function () {
     var imgTag = '<img src="https://track.example.com/px.gif" width="1" height="1" alt="">';
     var ctx = makeCtxWithProps({
       fe_pixel_imgs: JSON.stringify([{ html: imgTag }])
@@ -123,7 +123,7 @@ describe('showTrackingPixels()', function () {
     var decorated = widgets.filter(function (w) { return w._topLabel; });
     expect(decorated.length).toBe(1);
     expect(decorated[0]._topLabel).toBe('Image 1');
-    expect(decorated[0]._text).toBe(imgTag);
+    expect(decorated[0]._text).toBe('&lt;img src="https://track.example.com/px.gif" width="1" height="1" alt=""&gt;');
   });
 
   test('all pixels are in a single section (not collapsible per image)', function () {

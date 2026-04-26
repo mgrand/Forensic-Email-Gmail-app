@@ -144,10 +144,14 @@ function showTrackingPixels(e) {
       if (idx > 0) {
         section.addWidget(CardService.newDivider());
       }
+      var escaped = (px.html || '(unavailable)')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
       section.addWidget(
         CardService.newDecoratedText()
           .setTopLabel('Image ' + (idx + 1))
-          .setText(px.html || '(unavailable)')
+          .setText(escaped)
           .setWrapText(true)
       );
     });
