@@ -157,6 +157,38 @@ describe('checkHtmlManipulation() surrogate-pair safety', function () {
 });
 
 // ---------------------------------------------------------------------------
+// checkHtmlManipulation — fe_pixel_imgs UserProperties persistence
+// ---------------------------------------------------------------------------
+
+describe('checkHtmlManipulation() tracking-pixel UserProperties persistence', function () {
+  test('fe_pixel_imgs is populated after detecting a tracking pixel', function () {
+    var ctx = createAnalyzerContext();
+    var pixelSrc = 'https://track.example.com/open?id=abc123';
+    var html = '<img src="' + pixelSrc + '" width="1" height="1" alt="">';
+
+    ctx.checkHtmlManipulation(html);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_pixel_imgs');
+    expect(raw).not.toBeNull();
+    var pixels = JSON.parse(raw);
+    expect(pixels.length).toBe(1);
+    expect(pixels[0].src).toBe(pixelSrc);
+  });
+
+  test('fe_pixel_imgs is empty array when no tracking pixels are present', function () {
+    var ctx = createAnalyzerContext();
+    var html = '<img src="https://example.com/banner.png" width="600" height="200" alt="Banner">';
+
+    ctx.checkHtmlManipulation(html);
+
+    var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_pixel_imgs');
+    expect(raw).not.toBeNull();
+    var pixels = JSON.parse(raw);
+    expect(pixels.length).toBe(0);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // checkTyposquatting — hyphen brand trick (lines 45-53 of CheckTyposquatting.gs)
 // ---------------------------------------------------------------------------
 

@@ -268,7 +268,6 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
       JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; })));
     props.setProperty('fe_hidden_snippets_ambiguous',
       JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; })));
-    props.setProperty('fe_pixel_imgs', JSON.stringify(pixelImgs));
   } catch (err) {
     // Non-fatal — the detail card will show a "no data" message if read fails
   }
@@ -362,6 +361,12 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
       style: (imgAttrs['style'] || '').trim()
     });
   });
+
+  try {
+    PropertiesService.getUserProperties().setProperty('fe_pixel_imgs', JSON.stringify(pixelImgs));
+  } catch (err) {
+    // Non-fatal — the detail card will show a "no data" message if read fails
+  }
 
   if (pixelCount > 0) {
     indicators.push({
