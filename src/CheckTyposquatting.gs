@@ -19,6 +19,11 @@ function checkTyposquatting(from, fromDomain) {
   // be flagged as a lookalike of "ups.com".
   if (PHISHING_TARGET_DOMAINS.indexOf(registered) !== -1) return indicators;
 
+  // Free email providers are real, known services — not impersonators.
+  // Regional variants (e.g. yahoo.co.kr) share a base label with their
+  // parent brand (yahoo.com), which would otherwise trigger Trick 4.
+  if (FREE_EMAIL_PROVIDERS.indexOf(fromDomain) !== -1) return indicators;
+
   var senderBase = registered.replace(/\.[^.]+(?:\.[^.]+)?$/, '');
 
   for (var i = 0; i < PHISHING_TARGET_DOMAINS.length; i++) {

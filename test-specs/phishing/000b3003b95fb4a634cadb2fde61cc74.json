@@ -1,0 +1,19 @@
+{
+  "email": "phishing/000b3003b95fb4a634cadb2fde61cc74.eml",
+  "_description": "Malformed From header with two addresses; yahoo.co.kr sender; no typosquatting false positive",
+  "modules": {
+    "auth": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Multiple From Addresses",
+          "description": "kckrisa@apex2000.net"
+        }
+      ]
+    },
+    "typosquatting": {
+      "noIndicators": true
+    },
+    "routing": {}
+  }
+}

@@ -37,6 +37,30 @@ function checkAuthentication(headers, from) {
     });
   }
 
+  // Multiple email addresses in a single From header — RFC 2822 §3.6.2
+  // requires exactly one mailbox. Use a direct token scan rather than
+  // _extractAddresses() because that helper skips the comma-split fallback
+  // whenever it finds at least one angle-bracket address, so it would miss
+  // the non-standard [addr] form used in malformed headers.
+  var rawFrom = (headers.fromValues && headers.fromValues[0]) || '';
+  var _mfRe = /[^\s,<>[\]"']+@[^\s,<>[\]"']+/g;
+  var _mfAddrs = [];
+  var _mfM;
+  while ((_mfM = _mfRe.exec(rawFrom)) !== null) {
+    var _mfCleaned = _mfM[0].replace(/[>\].,;]+$/, '').toLowerCase();
+    if (_mfAddrs.indexOf(_mfCleaned) === -1) _mfAddrs.push(_mfCleaned);
+  }
+  if (_mfAddrs.length > 1) {
+    indicators.push({
+      module: 'Authentication', severity: 'high',
+      category: 'Multiple From Addresses',
+      description: 'The From header contains ' + _mfAddrs.length +
+                   ' email addresses: ' + _mfAddrs.join(' and ') +
+                   '. A legitimate From header contains exactly one sender address' +
+                   ' — multiple addresses indicate header manipulation or injection.'
+    });
+  }
+
   var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
 
   if (!headers.authResults && !headers.arcAuthResults) {

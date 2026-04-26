@@ -236,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 486;
+var BUILD_NUMBER = 487;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -362,6 +362,12 @@ var FREE_EMAIL_PROVIDERS = [
   'gmail.com', 'googlemail.com',
   // Yahoo
   'yahoo.com', 'myyahoo.com', 'ymail.com', 'rocketmail.com',
+  'yahoo.co.jp', 'yahoo.co.uk', 'yahoo.co.kr', 'yahoo.co.in',
+  'yahoo.co.id', 'yahoo.co.nz', 'yahoo.co.za',
+  'yahoo.fr', 'yahoo.de', 'yahoo.it', 'yahoo.es', 'yahoo.gr',
+  'yahoo.pl', 'yahoo.ro', 'yahoo.dk', 'yahoo.se', 'yahoo.no', 'yahoo.fi',
+  'yahoo.com.au', 'yahoo.com.br', 'yahoo.com.mx', 'yahoo.com.ar',
+  'yahoo.com.sg', 'yahoo.com.hk', 'yahoo.com.ph',
   // Microsoft — Hotmail regional variants + Outlook / Live / MSN
   'hotmail.com', 'hotmail.co.uk', 'hotmail.fr', 'hotmail.de',
   'hotmail.it', 'hotmail.es', 'hotmail.com.br', 'hotmail.ca',
