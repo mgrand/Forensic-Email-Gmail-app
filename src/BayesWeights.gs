@@ -142,6 +142,44 @@ var BAYES_FEAR_ALERT_WEIGHTS = {
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Fake Order / Transaction Bait (strong category — fires independently)
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// Targets emails that fake an order confirmation in the subject to trick the
+// recipient into clicking a link.  Scored against subject + body combined so
+// that the subject phrase accumulates with corroborating body signals.
+//
+// Weight calibration: no single token exceeds 1.5, so subject-line tokens alone
+// cannot reach the 3.0 strong threshold — body language is required.  Suppressors
+// for real order confirmations (shipping, tracking, delivery) prevent false
+// positives on legitimate transactional email.
+
+var BAYES_FAKE_ORDER_WEIGHTS = {
+  // Pharmacy-specific subject phrases
+  'your_pharmacy_order':   1.5,  // trigram from "your Pharmacy order" in subject
+  'pharmacy_order':        0.8,  // bigram backup
+
+  // Generic fake-order subject phrases (accumulate with body signals)
+  'for_your_order':        0.5,
+  'thanks_for_your':       0.3,
+
+  // Commercial pharmacy body language
+  'online_pharmacy':       1.0,
+  'pharmacy_store':        1.0,
+  'huge_discounts':        1.0,
+  'discounts_everyday':    1.0,
+  'lowest':                0.5,  // "lowest $X.XX" price-list pattern
+
+  // Suppressors for legitimate pharmacy / e-commerce order confirmations
+  'track_your_order':     -2.0,
+  'has_been_shipped':     -2.0,
+  'your_order_has':       -1.5,
+  'expected_delivery':    -2.0,
+  'order_shipped':        -1.5,
+  'shipping_confirmation':-1.5,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Credential Harvesting — one weight table per credential category
 // ─────────────────────────────────────────────────────────────────────────────
 //

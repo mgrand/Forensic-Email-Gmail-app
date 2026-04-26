@@ -1,6 +1,6 @@
 // CheckRouting.gs — Module 2: Email Routing
 
-function checkEmailRouting(headers, from) {
+function checkEmailRouting(headers, from, plainBody) {
   var indicators = [];
 
   // Parse "Display Name <email@domain.com>" or bare "email@domain.com"
@@ -433,5 +433,51 @@ function checkEmailRouting(headers, from) {
     });
   }
 
+  // Check 13: Signature name in the plain-text body doesn't match the implied
+  // sender name.  Role/service addresses (noreply, info, support, etc.) are
+  // excluded because they legitimately sign emails with a different person's name.
+  var GENERIC_SENDER_RE = /^(noreply|no[-.]?reply|donotreply|do[-.]?not[-.]?reply|info|contact|support|help|admin|administrator|notifications?|alerts?|updates?|news|newsletter|bounce|mail|email|postmaster|mailer-daemon|automated?|service|team|care|office|hello|accounts?|billing|sales|marketing|legal|compliance|ops|operations|helpdesk|feedback|careers?|jobs?|hr|press|media)$/i;
+  var senderLocalPart = emailAddress.split('@')[0] || '';
+  if (plainBody && !GENERIC_SENDER_RE.test(senderLocalPart)) {
+    var signatureName = _extractSignatureName(plainBody);
+    if (signatureName) {
+      var senderText   = displayName || senderLocalPart;
+      var senderTokens = senderText.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
+      var sigTokens    = signatureName.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
+      var hasOverlap   = sigTokens.some(function(sigTok) {
+        return senderTokens.some(function(sendTok) {
+          return sendTok.indexOf(sigTok) !== -1 || sigTok.indexOf(sendTok) !== -1;
+        });
+      });
+      if (!hasOverlap && sigTokens.length > 0 && senderTokens.length > 0) {
+        indicators.push({
+          module:      'Email Routing',
+          severity:    'medium',
+          category:    'Signature Name Mismatch',
+          description: 'The email is signed by "' + signatureName + '" but was sent from ' +
+                       emailAddress + ' — the names do not match.',
+        });
+      }
+    }
+  }
+
   return indicators;
+}
+
+// Returns the first name-line following a closing salutation in the last 20
+// lines of the plain-text body, or null when no recognisable signature is found.
+function _extractSignatureName(body) {
+  if (!body) return null;
+  var lines  = body.split(/\r?\n/);
+  var last20 = lines.slice(Math.max(0, lines.length - 20));
+  var salutationRe = /^\s*(sincerely|regards|best\s+regards|warm\s+regards|kind\s+regards|best\s+wishes|with\s+best\s+regards|yours(\s+(truly|sincerely|faithfully))?|cordially|faithfully|respectfully|all\s+the\s+best|many\s+thanks|thank\s+you|thanks\s+and\s+regards|best|thanks|cheers|take\s+care)\b/i;
+  for (var i = 0; i < last20.length; i++) {
+    if (salutationRe.test(last20[i])) {
+      for (var j = i + 1; j < last20.length; j++) {
+        var candidate = last20[j].trim().replace(/[,.\s]+$/, '').trim();
+        if (candidate) return candidate;
+      }
+    }
+  }
+  return null;
 }

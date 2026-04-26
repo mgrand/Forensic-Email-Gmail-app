@@ -134,7 +134,7 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](emailData.headers, emailData.from);
                 break;
               case 'routing':
-                result = ctx[fnName](emailData.headers, emailData.from);
+                result = ctx[fnName](emailData.headers, emailData.from, emailData.body);
                 break;
               case 'typosquatting':
                 result = ctx[fnName](emailData.from, _fromDomain);

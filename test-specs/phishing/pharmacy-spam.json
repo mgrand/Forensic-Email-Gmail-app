@@ -1,0 +1,40 @@
+{
+  "_description": "Pharmacy spam: obfuscated drug names, signature name mismatch, fake order subject",
+  "email": "phishing/000b5f5306061dc84eafe74ffb70d972.eml",
+  "modules": {
+    "auth": {},
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Signature Name Mismatch",
+          "description": "/Hannah Armstrong/i"
+        }
+      ]
+    },
+    "typosquatting": {},
+    "links": {
+      "indicators": [
+        {
+          "severity": "low",
+          "category": "Unencrypted HTTP Links"
+        }
+      ]
+    },
+    "urgency": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Pharmaceutical Spam"
+        },
+        {
+          "severity": "low",
+          "category": "Fake Order Bait"
+        }
+      ]
+    },
+    "credentials": {},
+    "attachments": {},
+    "html": {}
+  }
+}

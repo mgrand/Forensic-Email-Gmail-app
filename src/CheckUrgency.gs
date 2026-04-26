@@ -69,7 +69,9 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   var informational = URGENCY_INFORMATIONAL_RE.test(body);
   var multiplier    = informational ? 0.5 : 1.0;
 
-  // Strong categories — fire independently when score ≥ STRONG threshold
+  // Strong categories — fire independently when score ≥ STRONG threshold.
+  // Categories with a `scoreText` field tokenize that string instead of body,
+  // allowing subject text to be included for categories whose signals span both.
   var strongCategories = [
     {
       weights:  BAYES_URGENCY_TACTICS_WEIGHTS,
@@ -83,10 +85,18 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
       severity: 'medium',
       context:  'typical of prize or lottery scams',
     },
+    {
+      weights:   BAYES_FAKE_ORDER_WEIGHTS,
+      label:     'Fake Order Bait',
+      severity:  'low',
+      context:   'typical of fake order or transaction confirmation scams designed to prompt a click',
+      scoreText: (subject || '') + ' ' + body,
+    },
   ];
 
   strongCategories.forEach(function(cat) {
-    var score = _nbScore(features, cat.weights) * multiplier;
+    var catFeatures = cat.scoreText ? _nbTokenize(cat.scoreText) : features;
+    var score = _nbScore(catFeatures, cat.weights) * multiplier;
     if (score >= CONFIG.URGENCY_NB_STRONG_THRESHOLD) {
       indicators.push({
         module:      'Urgency Language',
@@ -256,6 +266,27 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
                      'call center to extract personal information or payment.'
       });
     }
+  }
+
+  // ── Pharmaceutical Spam: regex (structural character obfuscation) ───────────
+  // Drug names with deliberately inserted extra vowels evade content filters by
+  // altering the exact spelling.  This is a structural technique (like obfuscated
+  // phone numbers) and requires regex rather than NB.
+  var pharmaMatched = [];
+  PHARMA_SPAM_PATTERNS.forEach(function(pattern) {
+    pattern.lastIndex = 0;
+    var m = pattern.exec(body);
+    if (m && pharmaMatched.indexOf(m[0]) === -1) pharmaMatched.push(m[0]);
+  });
+  if (pharmaMatched.length > 0) {
+    indicators.push({
+      module:      'Urgency Language',
+      severity:    'medium',
+      category:    'Pharmaceutical Spam',
+      description: 'Body contains deliberately obfuscated drug names that use extra inserted ' +
+                   'characters to evade content filters: "' +
+                   pharmaMatched.slice(0, 3).join('", "') + '"',
+    });
   }
 
   return indicators;

@@ -236,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 485;
+var BUILD_NUMBER = 486;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -607,10 +607,11 @@ var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // Wording-based urgency categories (Urgency Tactics, Weak Urgency Signals,
-// Prize / Lottery Scam, Fear / Security Alert) are detected by the Naive Bayes
-// scorer using weight tables in BayesWeights.gs.  Only the two categories below
-// require regex matching because they depend on second-person proximity context
-// or structural character patterns that a bag-of-words scorer cannot capture.
+// Prize / Lottery Scam, Fear / Security Alert, Fake Order Bait) are detected by
+// the Naive Bayes scorer using weight tables in BayesWeights.gs.  The three
+// categories below require regex matching because they depend on second-person
+// proximity context or structural character patterns that a bag-of-words scorer
+// cannot capture.
 
 // THREATS_PATTERNS — regex patterns for the Threats & Intimidation category.
 // Each pattern requires second-person targeting or a coercive construction so
@@ -655,6 +656,21 @@ var OBFUSCATED_PHONE_PATTERNS = [
   /\b[Il][\s(.]?[\dOo]{3}[\s).\-]\s*[\dOo]{3}[\s.\-]\s*[\dOo]{4}\b/,
   // O used in place of 0 in a toll-free 1-8OO number (e.g. 1-8OO-xxx-xxxx).
   /\b1[\s\-.]?8[Oo]{2}[\s\-.][\dOo]{3}[\s\-.][\dOo]{4}\b/,
+];
+
+// PHARMA_SPAM_PATTERNS — detects deliberately obfuscated pharmaceutical drug
+// names used by spam campaigns to evade content filters.  The technique is to
+// insert extra vowels into the spelling (e.g. "Viiagra" for "Viagra"), making
+// the word unrecognisable to exact-string filters while still readable by humans.
+// Regex is required because the obfuscation is structural (character repetition),
+// not lexical — NB cannot reliably distinguish "viiagra" from "viagra".
+var PHARMA_SPAM_PATTERNS = [
+  /vi{2,}agra/i,     // Viiagra, Viiiagra (Viagra)
+  /ci{2,}alis/i,     // Ciialis (Cialis)
+  /amb[iy]{2,}en/i,  // Ambiien (Ambien)
+  /val[iy]{2,}um/i,  // Valiium (Valium)
+  /xana[x]+/i,       // Xanaax (Xanax)
+  /levitr[a]{2,}/i,  // Levitraa (Levitra)
 ];
 
 // PHONE_RE — matches phone numbers in two formats:
