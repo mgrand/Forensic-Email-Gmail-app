@@ -217,6 +217,21 @@ function buildResultCard(result) {
         );
       }
 
+      // Tracking Pixels indicators get a "View IMG Elements" button.
+      if (ind.module === 'HTML Manipulation' && ind.category === 'Tracking Pixels') {
+        _addIndicatorWidget(
+          CardService.newButtonSet()
+            .addButton(
+              CardService.newTextButton()
+                .setText('View IMG Elements')
+                .setOnClickAction(
+                  CardService.newAction()
+                    .setFunctionName('showTrackingPixels')
+                )
+            )
+        );
+      }
+
       // Module Error indicators get a "Report this error" button that opens the
       // user's mail client with the error details pre-filled in the body.
       if (ind.category === 'Module Error' && ind.errorDetail) {

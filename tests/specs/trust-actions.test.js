@@ -81,6 +81,79 @@ describe('showHiddenElements()', function () {
 });
 
 // ---------------------------------------------------------------------------
+// showTrackingPixels
+// ---------------------------------------------------------------------------
+
+describe('showTrackingPixels()', function () {
+  test('returns an ActionResponse pushing a card', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { src: 'https://track.example.com/open?id=123', style: '' }
+      ])
+    });
+    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    expect(result._type).toBe('ActionResponseBuilder');
+    expect(result._navigation._card).toBeDefined();
+  });
+
+  test('card title is "Tracking Pixel Images"', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { src: 'https://track.example.com/open?id=123', style: '' }
+      ])
+    });
+    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    expect(result._navigation._card._header._title).toBe('Tracking Pixel Images');
+  });
+
+  test('shows fallback message when no pixel data is stored', function () {
+    var ctx    = createMainContext();
+    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var texts  = result._navigation._card._sections[0]._widgets.map(function (w) { return w._text; });
+    expect(texts.some(function (t) { return t.indexOf('No image data') !== -1; })).toBe(true);
+  });
+
+  test('renders src widget for each pixel', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { src: 'https://track.example.com/px.gif', style: '' }
+      ])
+    });
+    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var labels = result._navigation._card._sections[0]._widgets
+      .filter(function (w) { return w._topLabel; })
+      .map(function (w) { return w._topLabel; });
+    expect(labels).toContain('src');
+  });
+
+  test('renders style widget only when style is non-empty', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { src: 'https://track.example.com/px.gif', style: 'display:none' }
+      ])
+    });
+    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var labels = result._navigation._card._sections[0]._widgets
+      .filter(function (w) { return w._topLabel; })
+      .map(function (w) { return w._topLabel; });
+    expect(labels).toContain('style');
+  });
+
+  test('first section is not collapsible; subsequent sections are', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { src: 'https://track.example.com/a.gif', style: '' },
+        { src: 'https://track.example.com/b.gif', style: '' }
+      ])
+    });
+    var result   = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var sections = result._navigation._card._sections;
+    expect(sections[0]._collapsible).toBe(false);
+    expect(sections[1]._collapsible).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
 // showFlaggedLinks
 // ---------------------------------------------------------------------------
 

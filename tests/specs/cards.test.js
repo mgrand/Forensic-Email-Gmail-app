@@ -144,6 +144,28 @@ describe('buildResultCard()', function () {
     expect(button._onClickAction._parameters.type).toBe('suspicious');
   });
 
+  test('shows "View IMG Elements" button for Tracking Pixels indicator', function () {
+    var ctx  = createCardsContext();
+    var card = ctx.buildResultCard({
+      riskRating: 'LOW',
+      summary:    '1 issue found.',
+      indicators: [{
+        module:      'HTML Manipulation',
+        severity:    'low',
+        category:    'Tracking Pixels',
+        description: '1 1×1 pixel image found.'
+      }]
+    });
+
+    var indSection = findSection(card, 'Threat Indicators');
+    var buttonSets = widgetsOfType(indSection, 'ButtonSet');
+    expect(buttonSets.length).toBeGreaterThanOrEqual(1);
+
+    var button = buttonSets[0]._buttons[0];
+    expect(button._text).toBe('View IMG Elements');
+    expect(button._onClickAction._functionName).toBe('showTrackingPixels');
+  });
+
   test('displays indicators sorted by severity (critical → high → medium → low → info → allowlisted)', function () {
     var ctx  = createCardsContext();
     var card = ctx.buildResultCard({

@@ -268,6 +268,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
       JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; })));
     props.setProperty('fe_hidden_snippets_ambiguous',
       JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; })));
+    props.setProperty('fe_pixel_imgs', JSON.stringify(pixelImgs));
   } catch (err) {
     // Non-fatal — the detail card will show a "no data" message if read fails
   }
@@ -313,6 +314,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
     /^(?:spacer|blank|clear|transparent|empty|placeholder|dot)\.[a-z]{2,4}$/;
 
   var pixelCount = 0;
+  var pixelImgs  = [];
   var imgCount   = 0;
   var altWords   = 0;
 
@@ -355,6 +357,10 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
     }
 
     pixelCount++;
+    pixelImgs.push({
+      src:   (imgAttrs['src']   || '').trim(),
+      style: (imgAttrs['style'] || '').trim()
+    });
   });
 
   if (pixelCount > 0) {

@@ -106,6 +106,76 @@ function showHiddenElements(e) {
 }
 
 // ---------------------------------------------------------------------------
+// showTrackingPixels — detail card pushed by the "View IMG Elements" button
+// ---------------------------------------------------------------------------
+
+/**
+ * Button action handler. Reads the tracking-pixel image data stored during
+ * the most recent analysis and pushes a card listing the src and style of
+ * each detected 1×1 pixel image.
+ */
+function showTrackingPixels(e) {
+  var cardBuilder = CardService.newCardBuilder()
+    .setHeader(
+      CardService.newCardHeader()
+        .setTitle('Tracking Pixel Images')
+        .setSubtitle('Detected during last analysis')
+    );
+
+  var raw;
+  try {
+    raw = PropertiesService.getUserProperties().getProperty('fe_pixel_imgs');
+  } catch (err) { raw = null; }
+
+  var pixels = raw ? JSON.parse(raw) : [];
+
+  if (pixels.length === 0) {
+    cardBuilder.addSection(
+      CardService.newCardSection()
+        .addWidget(
+          CardService.newTextParagraph()
+            .setText('No image data available. Re-open the email to refresh the analysis.')
+        )
+    );
+  } else {
+    pixels.forEach(function(px, idx) {
+      var section = CardService.newCardSection()
+        .setCollapsible(idx > 0)
+        .setNumUncollapsibleWidgets(0);
+
+      section.addWidget(
+        CardService.newTextParagraph()
+          .setText('<b>Image ' + (idx + 1) + '</b>')
+      );
+
+      section.addWidget(
+        CardService.newDecoratedText()
+          .setTopLabel('src')
+          .setText(px.src || '(none)')
+          .setWrapText(true)
+      );
+
+      if (px.style) {
+        section.addWidget(
+          CardService.newDecoratedText()
+            .setTopLabel('style')
+            .setText(px.style)
+            .setWrapText(true)
+        );
+      }
+
+      cardBuilder.addSection(section);
+    });
+  }
+
+  return CardService.newActionResponseBuilder()
+    .setNavigation(
+      CardService.newNavigation().pushCard(cardBuilder.build())
+    )
+    .build();
+}
+
+// ---------------------------------------------------------------------------
 // showFlaggedLinks — detail card pushed by the "View Links" button
 // ---------------------------------------------------------------------------
 
