@@ -160,14 +160,28 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 - Apps Script execution limit is 6 minutes; local analysis of a typical email completes in well under one second.
 - **Returning to the result card after a confirmation flow:** when a handler pops a pushed card (e.g. a trust-confirmation card) and the result card beneath it must reflect updated data, chain `.popCard().updateCard(buildResultCard(result).build())` in a single `newNavigation()`. A bare `.popCard()` reveals the old card unchanged; `.updateCard()` alone replaces the current card without popping first. The chain is required to both dismiss the top card and refresh the one below it.
 
+#### Naive Bayes detection (`BayesWeights.gs`)
+
+`_nbTokenize()` and `_nbScore()` in `Analyzer.gs` implement a log-likelihood ratio scorer used by `CheckUrgency.gs` and `CheckCredentials.gs`. Apostrophes (`'`, `´`, `'`, `` ` ``) are stripped before tokenizing so contractions normalize consistently. Features are unigrams, bigrams, and trigrams joined by `_`.
+
+**`CheckUrgency.gs`** — four NB categories:
+- `BAYES_URGENCY_TACTICS_WEIGHTS` → "Urgency Tactics" (strong — fires independently when score ≥ `URGENCY_NB_STRONG_THRESHOLD`)
+- `BAYES_PRIZE_SCAM_WEIGHTS` → "Prize / Lottery Scam" (strong — fires independently)
+- `BAYES_WEAK_URGENCY_WEIGHTS` → "Weak Urgency Signals" (weak — fires only when combined weak score ≥ `URGENCY_NB_WEAK_THRESHOLD`)
+- `BAYES_FEAR_ALERT_WEIGHTS` → "Fear / Security Alert" (weak — fires only when combined weak score ≥ `URGENCY_NB_WEAK_THRESHOLD`)
+
+All urgency NB scores are halved when `URGENCY_INFORMATIONAL_RE` matches the body (passive/notification framing).
+
+**`CheckCredentials.gs`** — six NB sub-tables inside `BAYES_CREDENTIAL_WEIGHTS`, one per category: `password`, `ssn`, `creditCard`, `otp`, `pin`, `bankAccount`. Each fires independently when its score ≥ `CREDENTIAL_NB_THRESHOLD`. After NB fires, the corresponding `CREDENTIAL_CHECKS` regex entry is tried to extract a matched example phrase for the description.
+
+**Still regex-based (not converted to NB):**
+- Threats & Intimidation — requires second-person proximity that bag-of-words cannot capture
+- Obfuscated Phone Number — detects structural character-substitution patterns
+- All phone-number structural checks (A–D in `checkUrgencyLanguage`) — structural, not wording-based
+
 #### `checkCredentialHarvesting()` — false-positive reduction
 
-Two defenses prevent protective or informational text from triggering credential indicators:
-
-1. **Verb-anchored patterns** — most `CREDENTIAL_CHECKS` patterns require an explicit request verb (`enter`, `provide`, `send`, `share`, `submit`, `confirm`, `verify`, `input`, `give`, `supply`, `update`, `type`) in the same clause as the credential term. Bare noun mentions ("your SSN is protected") do not match.
-2. **Negation guard** — after every pattern match, `_isNegatedInContext(body, matchIndex, CONFIG.NEGATION_WINDOW)` checks the characters immediately before the match for a negation signal (`_NEGATION_RE`: `never`, `not`, `don't`, `won't`, etc.). A match preceded by negation is treated as a warning phrase ("We will never ask for your SSN") and suppressed.
-
-`checkCredentialHarvesting()` uses `pattern.exec(body)` (not `body.match()`) to obtain `m.index` for the negation window.
+Negation suppression is built into the NB weight tables: bigrams such as `will_never` (−3.0) and `never_ask` (−3.0) carry large negative weights that dominate when protective language surrounds a credential term ("We will never ask for your password"), keeping the score below threshold without a separate negation guard pass. Verb-anchored trigrams (`enter_your_password` 4.0, `provide_your_ssn` 4.0, etc.) are the primary detection signal; bare bigrams like `your_password` are intentionally absent to avoid false positives on security notifications that discuss passwords without requesting them.
 
 #### `checkHtmlManipulation()` — false-positive suppression
 

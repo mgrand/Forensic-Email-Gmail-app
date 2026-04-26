@@ -11,9 +11,11 @@ const instrumenter = createInstrumenter({ esModules: false, compact: false });
 const SRC_DIR = path.resolve(__dirname, '../../src');
 
 // Source files loaded in dependency order: Config first (constants), then
-// Analyzer (shared helpers), then all Check* modules.
+// BayesWeights (NB lookup tables), then Analyzer (shared helpers), then all
+// Check* modules.
 var ANALYZER_FILES = [
   'Config.gs',
+  'BayesWeights.gs',
   'Analyzer.gs',
   'CheckAuth.gs',
   'CheckRouting.gs',

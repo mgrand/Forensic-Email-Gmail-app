@@ -9,8 +9,7 @@
     },
     "urgency": {
       "indicators": [
-        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to frighten you into acting quickly" },
-        { "severity": "medium", "category": "Urgency Tactics", "description": "phrase intended to rush you" }
+        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to frighten you into acting quickly" }
       ]
     },
     "credentials": {

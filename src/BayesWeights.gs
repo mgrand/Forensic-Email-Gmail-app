@@ -1,0 +1,294 @@
+// BayesWeights.gs — Naive Bayes log-likelihood ratio tables for urgency and
+// credential detection.
+//
+// Each entry maps a token (unigram, bigram, or trigram) to a log-likelihood
+// ratio: positive values are more common in phishing email, negative values
+// are more common in legitimate email.  At runtime, _nbTokenize() produces
+// the feature list and _nbScore() sums matched weights.
+//
+// These initial weights are hand-curated from known phishing vocabulary and
+// informational suppression patterns.  Run tools/train_bayes.py against a
+// growing labeled corpus of .eml files to replace them with statistically
+// derived values.
+//
+// Token format
+// ─────────────────────────────────────────────────────────────────────────────
+//   Unigram:  single lowercase word            e.g. 'suspended'
+//   Bigram:   two adjacent words joined by _   e.g. 'account_suspended'
+//   Trigram:  three adjacent words joined by _ e.g. 'enter_your_password'
+//
+// Apostrophes (', ´, ', `) are stripped before tokenization so that
+// "don't" and "don´t" both produce the token "dont", and the bigram
+// "dont_delay" matches both spelling variants.
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Urgency Tactics (strong category — fires independently)
+// ─────────────────────────────────────────────────────────────────────────────
+
+var BAYES_URGENCY_TACTICS_WEIGHTS = {
+  // Diagnostic bigrams / trigrams — each can reach the strong threshold alone
+  'account_suspended':         3.5,
+  'verify_immediately':        3.5,
+  'within_24_hours':           3.5,
+  'respond_immediately':       3.0,
+  'urgent_notice':             3.0,
+  'immediate_action_required': 4.0,
+  'will_be_suspended':         3.0,
+  'be_suspended':              2.0,
+  'account_terminated':        3.5,
+  'access_revoked':            3.0,
+  'account_disabled':          3.0,
+  'account_deactivated':       3.0,
+
+  // Supporting unigrams — accumulate to reach threshold
+  'suspended':      1.5,
+  'immediately':    1.0,
+  'reactivate':     1.5,
+  'deactivated':    2.0,
+  'reactivation':   2.0,
+
+  // Legitimate-email negative signals
+  'unsubscribe':  -1.5,
+  'newsletter':   -1.2,
+  'receipt':      -0.8,
+  'sincerely':    -0.5,
+  'regards':      -0.3,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Weak Urgency Signals (weak category — fires only when total weak score
+// across all weak categories meets CONFIG.URGENCY_NB_WEAK_THRESHOLD)
+// ─────────────────────────────────────────────────────────────────────────────
+
+var BAYES_WEAK_URGENCY_WEIGHTS = {
+  'act_now':           1.5,
+  'expires_today':     1.5,
+  'action_required':   1.5,
+  'limited_time_offer':1.5,  // trigram
+  'limited_time':      1.0,  // bigram fallback
+  'act_fast':          1.5,
+  'dont_delay':        1.5,
+  'last_chance':       1.5,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Prize / Lottery Scam (strong category — fires independently)
+// ─────────────────────────────────────────────────────────────────────────────
+
+var BAYES_PRIZE_SCAM_WEIGHTS = {
+  // Diagnostic trigrams
+  'you_have_won':       3.5,
+  'claim_your_prize':   4.0,
+  'selected_as_winner': 4.0,
+  'youve_been_selected':3.5,  // matches both "you've" and "you´ve"
+
+  // Diagnostic bigrams
+  'youve_won':          3.5,
+  'lottery_winner':     3.5,
+  'sweepstakes_winner': 3.5,
+  'prize_draw':         2.5,
+  'grand_prize':        2.5,
+  'prize_winner':       3.0,
+  'inheritance_fund':   4.0,
+  'unclaimed_prize':    3.5,
+  'unclaimed_reward':   3.5,
+  'unclaimed_funds':    3.5,
+  'million_prize':      2.5,
+  'million_jackpot':    2.5,
+  'prize_money':        2.0,
+  // "have won" without "you" is too ambiguous ("would have won", "could have won")
+  'have_won':           1.0,
+
+  // Supporting unigrams — accumulate to reach threshold
+  'prize':          2.0,
+  'jackpot':        2.5,
+  'lottery':        2.5,
+  'sweepstakes':    2.5,
+  'winner':         1.5,
+  'inheritance':    2.0,
+  'beneficiary':    2.0,
+  'winnings':       2.5,
+  'congratulations':1.0,
+  'selected':       1.0,
+  'reward':         1.0,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Fear / Security Alert (weak category — fires only with co-occurrence)
+// ─────────────────────────────────────────────────────────────────────────────
+
+var BAYES_FEAR_ALERT_WEIGHTS = {
+  // Diagnostic bigrams
+  'unauthorized_access': 1.5,
+  'suspicious_activity': 1.5,
+  'account_compromised': 1.5,
+  'security_alert':      1.5,
+  'unusual_signin':      1.5,
+  'unusual_login':       1.5,
+  'unusual_activity':    1.5,
+  'account_hacked':      1.5,
+  'data_breach':         1.5,
+  'intrusion_detected':  1.5,
+
+  // Supporting unigrams (smaller weight — prevent single-word false positives)
+  'activity_detected': 0.5,
+  'access_detected':   0.5,
+
+  // Legal / journalistic context suppressors — "data breach lawsuit" refers to
+  // class-action litigation reporting, not a threat against the recipient.
+  'breach_lawsuit':  -2.0,
+  'breach_lawsuits': -2.0,
+  'class_action':    -1.5,
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Credential Harvesting — one weight table per credential category
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// Each category also carries negation bigrams/trigrams with large negative
+// weights ("will_never", "never_ask", "not_ask", "will_not").  These fire
+// when a phishing-adjacent word appears in a protective statement ("We will
+// never ask for your password"), suppressing the indicator without a
+// separate negation guard pass.
+//
+// CREDENTIAL_CHECKS regex patterns are preserved in Config.gs and used as a
+// secondary pass after NB fires: the first matching regex provides the
+// "Matched: '...'" example text in the indicator description.
+
+var BAYES_CREDENTIAL_WEIGHTS = {
+
+  password: {
+    // Verb-anchored trigrams
+    'enter_your_password':   4.0,
+    'provide_your_password': 4.0,
+    'confirm_your_password': 3.5,
+    'verify_your_password':  3.5,
+    'type_your_password':    3.5,
+    'input_your_password':   3.5,
+    'share_your_password':   4.0,
+    'send_your_password':    4.0,
+    'submit_your_password':  4.0,
+    'supply_your_password':  4.0,
+    // Novel phrasing
+    'login_credentials':    3.0,
+    'account_credentials':  2.5,
+    'your_credentials':     2.0,
+    // Re-entry flows are security confirmations, not credential harvesting
+    're_enter_your':       -5.0,
+    // Negation suppressors
+    'will_never':          -3.0,
+    'never_ask':           -3.0,
+    'will_not_ask':        -3.0,  // trigram
+    'not_ask_you':         -2.5,  // trigram
+    'do_not_ask':          -2.5,
+    'not_ask':             -2.0,
+    'will_not':            -1.5,
+  },
+
+  ssn: {
+    // Diagnostic trigrams — fire alone at threshold
+    'social_security_number': 4.0,
+    'national_id_number':     4.0,
+    // Verb-anchored trigrams
+    'enter_your_ssn':         4.0,
+    'provide_your_ssn':       4.0,
+    'share_your_ssn':         4.0,
+    'verify_your_ssn':        3.5,
+    'enter_your_national':    3.5,
+    'provide_your_national':  3.5,
+    // Supporting bigrams (reduced — bare term mentions appear in protective warnings)
+    'social_security':        1.5,
+    'national_id':            1.0,
+    'your_ssn':               2.0,
+    // Negation suppressors
+    'will_never':            -3.0,
+    'never_ask':             -3.0,
+    'will_not_ask':          -3.0,
+    'not_ask_you':           -2.5,
+    'do_not_ask':            -2.5,
+    'not_ask':               -2.0,
+    'will_not':              -1.5,
+  },
+
+  creditCard: {
+    // Diagnostic trigrams
+    'credit_card_number':  4.0,
+    'debit_card_number':   4.0,
+    'payment_card_number': 4.0,
+    // Diagnostic bigrams
+    'card_details':        3.5,
+    'card_information':    3.0,
+    'card_verification':   3.5,
+    'credit_card':         2.0,
+    'debit_card':          2.0,
+    'payment_card':        2.0,
+    // Unigrams
+    'cvv':                 4.0,
+    // Negation suppressors
+    'will_never':         -3.0,
+    'never_ask':          -3.0,
+    'do_not_ask':         -2.5,
+    'not_ask':            -2.0,
+    'will_not':           -1.5,
+  },
+
+  otp: {
+    // Diagnostic trigrams
+    'one_time_code':      4.0,
+    'one_time_password':  4.0,
+    'one_time_passcode':  4.0,
+    'enter_your_otp':     4.0,
+    'provide_your_otp':   4.0,
+    'share_your_otp':     4.0,
+    // Diagnostic bigrams
+    'verification_code':  3.0,
+    'authentication_code':3.5,
+    'one_time':           1.5,
+    // Unigrams
+    'otp':                4.0,
+    '2fa_code':           4.0,
+    // Negation suppressors
+    'will_never':        -3.0,
+    'never_ask':         -3.0,
+    'do_not_ask':        -2.5,
+    'not_ask':           -2.0,
+  },
+
+  pin: {
+    // Diagnostic trigrams
+    'enter_your_pin':    4.0,
+    'provide_your_pin':  4.0,
+    'type_your_pin':     4.0,
+    'share_your_pin':    4.0,
+    'send_your_pin':     4.0,
+    // Diagnostic bigrams
+    'atm_pin':           4.0,
+    'your_pin':          3.5,
+    'digit_pin':         3.5,
+    // Negation suppressors
+    'will_never':       -3.0,
+    'never_ask':        -3.0,
+    'do_not_ask':       -2.5,
+    'not_ask':          -2.0,
+    'will_not':         -1.5,
+  },
+
+  bankAccount: {
+    // Diagnostic trigrams
+    'bank_account_number':   4.0,
+    'provide_your_bank':     3.0,
+    'supply_your_routing':   3.5,
+    'account_and_routing':   4.0,
+    'wire_transfer_details': 4.0,
+    // Diagnostic bigrams
+    'routing_number':        4.0,
+    'wire_transfer':         3.0,
+    'bank_account':          2.5,
+    // Negation suppressors
+    'will_never':           -3.0,
+    'never_ask':            -3.0,
+    'do_not_ask':           -2.5,
+    'not_ask':              -2.0,
+    'will_not':             -1.5,
+  },
+};

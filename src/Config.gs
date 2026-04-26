@@ -142,6 +142,25 @@ var CONFIG = {
   // legitimate emails are essentially 0%.
   UNICODE_OBFUSCATION_RATIO: 0.3,
 
+  // Naive Bayes score threshold for strong urgency categories (Urgency Tactics,
+  // Prize / Lottery Scam).  A single email must accumulate at least this score
+  // before an indicator is emitted.  A score of 3.0 requires at least one
+  // highly diagnostic bigram or a combination of moderate unigrams.
+  URGENCY_NB_STRONG_THRESHOLD: 3.0,
+
+  // Minimum total Naive Bayes score across all weak urgency categories (Weak
+  // Urgency Signals + Fear / Security Alert) before any weak-category indicator
+  // is emitted.  Individual weak-category scores below this combined total are
+  // suppressed — a single "security alert" phrase in an otherwise clean email
+  // does not fire alone, but two fear phrases or a fear phrase co-occurring with
+  // weak urgency signals together meet the threshold.
+  URGENCY_NB_WEAK_THRESHOLD: 2.5,
+
+  // Naive Bayes score threshold for credential-harvesting categories.  Matches
+  // the strong urgency threshold; a single highly diagnostic trigram (e.g.
+  // "enter_your_password" at weight 4.0) easily clears this bar.
+  CREDENTIAL_NB_THRESHOLD: 3.0,
+
   // Email address to which module error reports are sent when a user clicks
   // the "Report this error" button on a Module Error indicator. Pre-filled
   // into the mailto: link constructed by the card builder.
@@ -217,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 480;
+var BUILD_NUMBER = 481;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -584,146 +603,58 @@ var MACRO_EXTENSIONS = ['.xlsm', '.docm', '.pptm', '.xlam', '.dotm', '.potm', '.
 var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Urgency and credential pattern groups
+// Urgency: regex-based pattern groups (threats and structural detection)
 // ─────────────────────────────────────────────────────────────────────────────
+//
+// Wording-based urgency categories (Urgency Tactics, Weak Urgency Signals,
+// Prize / Lottery Scam, Fear / Security Alert) are detected by the Naive Bayes
+// scorer using weight tables in BayesWeights.gs.  Only the two categories below
+// require regex matching because they depend on second-person proximity context
+// or structural character patterns that a bag-of-words scorer cannot capture.
 
-// Each entry carries a strength field:
-//   'strong' — fires on a single match; patterns unambiguously indicate
-//              coercive intent even in isolation.
-//   'weak'   — fires only when the total count of unsuppressed weak matches
-//              across all weak groups in the email reaches
-//              CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD.  Patterns in weak
-//              groups are too common in legitimate transactional or marketing
-//              email to flag on a single occurrence.
-var URGENCY_CHECKS = [
-  {
-    label: 'Urgency Tactics',
-    severity: 'medium',
-    strength: 'strong',
-    context: 'intended to rush you',
-    patterns: [
-      /immediate\s+action\s+required/i, /within\s+24\s+hours?/i,
-      /account\s+(has\s+been\s+)?suspended/i, /verify\s+immediately/i,
-      /respond\s+immediately/i, /urgent\s+notice/i
-    ]
-  },
-  {
-    // Broad phrases too common in legitimate email to flag alone; require
-    // co-occurrence with another weak signal before raising an indicator.
-    label: 'Weak Urgency Signals',
-    severity: 'low',
-    strength: 'weak',
-    context: 'associated with high-pressure sales or social engineering',
-    patterns: [
-      /act\s+now\b/i, /expires?\s+today/i, /\baction\s+required\b/i,
-      /limited\s+time\s+offer/i, /act\s+fast/i, /don[´']?t\s+delay/i,
-      /\blast\s+chance\b/i
-    ]
-  },
-  {
-    label: 'Threats & Intimidation',
-    severity: 'high',
-    strength: 'strong',
-    context: 'meant to frighten you into acting quickly',
-    patterns: [
-      // Bare "legal action" appears in class-action newsletters, legal journalism,
-      // and informational settlement updates.  Require the threat construction:
-      // a coercive verb ("take/pursue/file/initiate/bring legal action"), the
-      // phrase "face legal action", or explicit targeting ("legal action against
-      // you/your") — the forms used in phishing but not in legitimate email.
-      /(?:(?:take|pursue|file|initiate|bring)\s+legal\s+action|face\s+legal\s+action|legal\s+action\s+against\s+(?:you|your))/i,
-      // Bare "law enforcement" is too common in news and security-awareness text
-      // to flag unconditionally.  Require second-person proximity: the phrase must
-      // appear within 80 characters of "you" or "your", which is how phishing
-      // threats are phrased ("report you to law enforcement", "law enforcement
-      // will be contacting you") but not how journalism uses the term.
-      /(?:you|your)\b.{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b.{0,80}\b(?:you|your)\b/i,
-      // "will be permanently deleted" and "has/have been permanently deleted" are
-      // the threat forms used in phishing.  The generic "are permanently deleted"
-      // (describing a system process with a recovery path) is intentionally excluded
-      // so that legitimate service notifications (e.g. GCP project-deletion warnings)
-      // are not flagged.  Option B's recovery-framing suppression in
-      // URGENCY_INFORMATIONAL_RE provides a second layer of protection.
-      /will\s+be\s+permanently\s+deleted/i,
-      /(?:has|have)\s+been\s+permanently\s+deleted/i,
-      /account\s+terminated/i,
-      // Bare "will be prosecuted" appears verbatim in email footers and Terms &
-      // Conditions ("Violators will be prosecuted to the full extent of the law").
-      // Require second-person targeting so that generic passive-voice legal
-      // disclaimers do not fire.
-      /(?:you|your)\b.{0,80}\bwill\s+be\s+prosecuted|\bwill\s+be\s+prosecuted.{0,80}\b(?:you|your)\b/i,
-      // Bare "criminal charges" appears in news digests and class-action newsletters
-      // ("criminal charges were filed against the defendant").  Require second-person
-      // proximity to distinguish threats directed at the reader from third-party
-      // reporting.
-      /(?:you|your)\b.{0,80}\bcriminal\s+charges|\bcriminal\s+charges.{0,80}\b(?:you|your)\b/i,
-      /your\s+account\s+will\s+be\s+closed/i,
-      /face\s+penalties/i,
-      // Bare "arrest warrant" appears in legal news and settlement newsletters
-      // ("an arrest warrant was issued for the suspect").  Require second-person
-      // proximity to distinguish threats directed at the reader from third-party
-      // reporting.
-      /(?:you|your)\b.{0,80}\barrest\s+warrant|\barrest\s+warrant.{0,80}\b(?:you|your)\b/i,
-      // Bare "debt collect" appears in investigative journalism, class-action
-      // newsletters, and consumer-protection content.  Require "you" or "your"
-      // to appear within 80 characters BEFORE "debt collect" — the natural
-      // threat construction ("your account will be referred to debt collection")
-      // — rather than after it, which catches unrelated clauses like "Debt
-      // Collection Investigation ... After You Said 'STOP'?".
-      /(?:you|your)\b.{0,80}\bdebt\s+collect/i,
-      /report\s+you\s+to\b/i
-    ]
-  },
-  {
-    label: 'Prize / Lottery Scam',
-    severity: 'medium',
-    strength: 'strong',
-    context: 'typical of prize or lottery scams',
-    patterns: [
-      /you(?:[´']ve|\s+have)\s+won\b/i, /selected\s+as\s+(a\s+)?winner/i, /claim\s+your\s+prize/i,
-      /(?:lottery|sweepstakes)\s+winner/i, /congratulations.{0,40}prize/i,
-      /you([´']ve| have)\s+been\s+selected/i, /unclaimed\s+(prize|reward|funds)/i,
-      /inheritance\s+fund/i,
-      // Require prize/lottery context within 60 chars of "million" so that
-      // innocent mentions of large amounts (fundraisers, news stories) don't
-      // trigger. Pattern fires in both directions: "jackpot of $1 million" and
-      // "million dollar prize".
-      /(?:won|win|prize|jackpot|lottery|sweepstakes).{0,60}million/i,
-      /million.{0,60}(?:prize|jackpot|lottery|sweepstakes)/i
-    ]
-  },
-  {
-    // Legitimate security-notification services commonly use these phrases;
-    // require co-occurrence and apply informational-context suppression.
-    label: 'Fear / Security Alert',
-    severity: 'medium',
-    strength: 'weak',
-    context: 'used to create fear of a security failure',
-    patterns: [
-      /unauthorized\s+access\s+detected/i, /suspicious\s+activity\s+detected/i,
-      /account.{0,25}compromised/i, /security\s+alert\b/i,
-      /unusual\s+(sign.?in|login|activity)/i, /your\s+account\s+has\s+been\s+hacked/i,
-      /data\s+breach/i, /intrusion\s+detected/i
-    ]
-  },
-  {
-    // Detects phone numbers where digit positions have been replaced with
-    // visually similar letters (I/l → 1, O → 0) to evade automated phone-number
-    // detectors while remaining readable to humans.  This technique is used in
-    // payment-phishing and tech-support scams to embed fake support numbers that
-    // route victims to attacker-controlled call centres.
-    label: 'Obfuscated Phone Number',
-    severity: 'high',
-    strength: 'strong',
-    context: 'where digits are replaced with visually similar letters — a technique used to include fake support numbers that bypass automated detection',
-    patterns: [
-      // Letter I or l in place of digit 1 at the start of a US phone number;
-      // O optionally used in place of 0 within the remaining digit groups.
-      /\b[Il][\s(.]?[\dOo]{3}[\s).\-]\s*[\dOo]{3}[\s.\-]\s*[\dOo]{4}\b/,
-      // O used in place of 0 in a toll-free 1-8OO number (e.g. 1-8OO-xxx-xxxx).
-      /\b1[\s\-.]?8[Oo]{2}[\s\-.][\dOo]{3}[\s\-.][\dOo]{4}\b/
-    ]
-  }
+// THREATS_PATTERNS — regex patterns for the Threats & Intimidation category.
+// Each pattern requires second-person targeting or a coercive construction so
+// that generic passive-voice legal language (footers, news digests) does not
+// fire.  Applied with _isInformationalContext() suppression per match.
+var THREATS_PATTERNS = [
+  // Bare "legal action" appears in class-action newsletters and legal journalism.
+  // Require a coercive verb ("take/pursue/file/initiate/bring legal action"), the
+  // phrase "face legal action", or explicit targeting ("legal action against
+  // you/your") — the forms used in phishing but not in legitimate email.
+  /(?:(?:take|pursue|file|initiate|bring)\s+legal\s+action|face\s+legal\s+action|legal\s+action\s+against\s+(?:you|your))/i,
+  // Bare "law enforcement" is too common in news text.  Require second-person
+  // proximity within 80 characters.
+  /(?:you|your)\b.{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b.{0,80}\b(?:you|your)\b/i,
+  // "will be permanently deleted" and "has/have been permanently deleted" are the
+  // threat forms.  "are permanently deleted" (system process) is intentionally
+  // excluded; URGENCY_INFORMATIONAL_RE provides a second suppression layer.
+  /will\s+be\s+permanently\s+deleted/i,
+  /(?:has|have)\s+been\s+permanently\s+deleted/i,
+  /account\s+terminated/i,
+  // Bare "will be prosecuted" appears in T&C footers.  Require second-person targeting.
+  /(?:you|your)\b.{0,80}\bwill\s+be\s+prosecuted|\bwill\s+be\s+prosecuted.{0,80}\b(?:you|your)\b/i,
+  // Bare "criminal charges" appears in news.  Require second-person proximity.
+  /(?:you|your)\b.{0,80}\bcriminal\s+charges|\bcriminal\s+charges.{0,80}\b(?:you|your)\b/i,
+  /your\s+account\s+will\s+be\s+closed/i,
+  /face\s+penalties/i,
+  // Bare "arrest warrant" appears in legal news.  Require second-person proximity.
+  /(?:you|your)\b.{0,80}\barrest\s+warrant|\barrest\s+warrant.{0,80}\b(?:you|your)\b/i,
+  // "you/your" must appear BEFORE "debt collect" — the threat construction.
+  /(?:you|your)\b.{0,80}\bdebt\s+collect/i,
+  /report\s+you\s+to\b/i,
+];
+
+// Context string used in the Threats & Intimidation indicator description.
+var THREATS_CONTEXT = 'meant to frighten you into acting quickly';
+
+// OBFUSCATED_PHONE_PATTERNS — detects phone numbers where digit positions have
+// been replaced with visually similar letters (I/l → 1, O → 0) to evade
+// automated phone-number detectors while remaining human-readable.
+var OBFUSCATED_PHONE_PATTERNS = [
+  // Letter I or l in place of digit 1 at the start of a US phone number.
+  /\b[Il][\s(.]?[\dOo]{3}[\s).\-]\s*[\dOo]{3}[\s.\-]\s*[\dOo]{4}\b/,
+  // O used in place of 0 in a toll-free 1-8OO number (e.g. 1-8OO-xxx-xxxx).
+  /\b1[\s\-.]?8[Oo]{2}[\s\-.][\dOo]{3}[\s\-.][\dOo]{4}\b/,
 ];
 
 // PHONE_RE — matches phone numbers in two formats:

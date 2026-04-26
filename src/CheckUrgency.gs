@@ -1,44 +1,51 @@
 // CheckUrgency.gs — Module 5: Urgency & Threat Language
 //
-// False-positive reduction strategies applied here:
+// Detection strategy
+// ─────────────────────────────────────────────────────────────────────────────
 //
-//   1. Co-occurrence threshold — check groups with strength: 'weak' only raise
-//      an indicator when the total count of unsuppressed weak pattern matches
-//      across all weak groups in the email reaches
-//      CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD (default 2).  Strong groups
-//      fire on a single match.
+// Wording-based categories (Urgency Tactics, Weak Urgency Signals, Prize /
+// Lottery Scam, Fear / Security Alert) use the Naive Bayes scorer:
+//   _nbTokenize() produces unigrams, bigrams, and trigrams from the body text.
+//   _nbScore() sums the log-likelihood weights from BayesWeights.gs.
 //
-//   2. Informational-context suppression — each match is tested with
-//      _isInformationalContext(); matches preceded or followed by passive-
-//      notification framing ("we detected", "we're notifying you", etc.) are
-//      excluded because they describe an event rather than coerce the reader.
+// Strong categories fire independently when their NB score meets
+// CONFIG.URGENCY_NB_STRONG_THRESHOLD.
 //
-//   3. Severity downgrade — broad phrases common in legitimate marketing or
-//      transactional email ("action required", "limited time offer", etc.) are
-//      placed in the 'Weak Urgency Signals' group at low severity rather than
-//      medium, so they only contribute to the risk rating when co-occurring
-//      with another signal.
+// Weak categories (Weak Urgency Signals, Fear / Security Alert) fire only when
+// the total score across all weak categories meets CONFIG.URGENCY_NB_WEAK_THRESHOLD,
+// preventing isolated low-signal phrases from raising indicators.
+//
+// Informational context suppression: if URGENCY_INFORMATIONAL_RE matches
+// anywhere in the body, all NB scores are halved before thresholding.  This
+// catches passive-notification framing ("We have detected suspicious activity")
+// without requiring per-match position lookups.
+//
+// Regex-based categories (Threats & Intimidation, Obfuscated Phone Number)
+// are kept because they require second-person proximity or structural character
+// patterns that a bag-of-words scorer cannot capture precisely.
+//
+// Structural checks (phone number in subject, vishing, transaction injection,
+// fake support hotline) are unchanged — they test non-wording signals.
 
 function checkUrgencyLanguage(body, subject, fromDomain) {
   var indicators = [];
   if (!body) return indicators;
 
-  // Check A: phone number embedded in the subject line. Legitimate transactional
-  // emails rarely put a support number in the subject; doing so is a vishing
-  // technique used to prompt victims into calling an attacker-controlled number.
+  // ── Check A: phone number in subject line ──────────────────────────────────
+  // Legitimate transactional emails rarely put a support number in the subject;
+  // doing so is a vishing technique used to prompt victims into calling an
+  // attacker-controlled number.
   //
-  // Suppression: if the number is immediately preceded (within
-  // CONFIG.PHONE_SUBJECT_LABEL_WINDOW characters) by a word that labels it as
-  // a non-phone identifier (e.g. "account", "order", "ref"), the indicator is
-  // suppressed — the sender has explicitly named the number as something other
-  // than a contact number.
+  // Suppressed when the number is immediately preceded (within
+  // CONFIG.PHONE_SUBJECT_LABEL_WINDOW characters) by a non-phone identifier
+  // label (e.g. "account", "order", "ref").
   if (subject) {
-    PHONE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+    PHONE_RE.lastIndex = 0;
     var subjectPhoneM = PHONE_RE.exec(subject);
     if (subjectPhoneM) {
       var lookbackStart   = Math.max(0, subjectPhoneM.index - CONFIG.PHONE_SUBJECT_LABEL_WINDOW);
       var subjectLookback = subject.slice(lookbackStart, subjectPhoneM.index);
-      NON_PHONE_LABEL_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+      NON_PHONE_LABEL_RE.lastIndex = 0;
       if (!NON_PHONE_LABEL_RE.test(subjectLookback)) {
         indicators.push({
           module: 'Urgency Language', severity: 'high',
@@ -52,84 +59,145 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
     }
   }
 
-  // Pass 1 — collect unsuppressed matches per check group and count total
-  // weak matches across all weak groups.
-  var groupResults = [];
-  var totalWeakMatches = 0;
+  // ── Naive Bayes wording detection ─────────────────────────────────────────
 
-  URGENCY_CHECKS.forEach(function(check) {
-    var matched = [];
-    check.patterns.forEach(function(pattern) {
-      pattern.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
-      var m = pattern.exec(body);
-      if (m && matched.indexOf(m[0]) === -1) {
-        if (!_isInformationalContext(body, m.index, m[0].length, CONFIG.NEGATION_WINDOW)) {
-          matched.push(m[0]);
-        }
-      }
-    });
-    groupResults.push({ check: check, matched: matched });
-    if (check.strength === 'weak') {
-      totalWeakMatches += matched.length;
+  var features = _nbTokenize(body);
+
+  // Halve all NB scores when the body contains informational or passive-
+  // notification framing.  A single security-alert phrase in an otherwise
+  // routine security notification should not fire.
+  var informational = URGENCY_INFORMATIONAL_RE.test(body);
+  var multiplier    = informational ? 0.5 : 1.0;
+
+  // Strong categories — fire independently when score ≥ STRONG threshold
+  var strongCategories = [
+    {
+      weights:  BAYES_URGENCY_TACTICS_WEIGHTS,
+      label:    'Urgency Tactics',
+      severity: 'medium',
+      context:  'intended to rush you',
+    },
+    {
+      weights:  BAYES_PRIZE_SCAM_WEIGHTS,
+      label:    'Prize / Lottery Scam',
+      severity: 'medium',
+      context:  'typical of prize or lottery scams',
+    },
+  ];
+
+  strongCategories.forEach(function(cat) {
+    var score = _nbScore(features, cat.weights) * multiplier;
+    if (score >= CONFIG.URGENCY_NB_STRONG_THRESHOLD) {
+      indicators.push({
+        module:      'Urgency Language',
+        severity:    cat.severity,
+        category:    cat.label,
+        description: 'Detected language ' + cat.context,
+      });
     }
   });
 
-  // Pass 2 — emit indicators, gating weak groups on the co-occurrence threshold.
-  // For the Threats & Intimidation group, apply sender-domain trust: if the
-  // user has previously marked this sender as trusted, the indicator is emitted
-  // at 'allowlisted' severity so it no longer contributes to the risk rating.
+  // ── Threats & Intimidation: regex (second-person proximity required) ───────
+
   var threatsTrusted = fromDomain
     ? !!PropertiesService.getUserProperties().getProperty(TRUST_KEYS.THREATS + fromDomain)
     : false;
 
-  groupResults.forEach(function(gr) {
-    if (gr.matched.length === 0) return;
-    if (gr.check.strength === 'weak' &&
-        totalWeakMatches < CONFIG.URGENCY_WEAK_COOCCURRENCE_THRESHOLD) return;
+  var threatsMatched = [];
+  THREATS_PATTERNS.forEach(function(pattern) {
+    pattern.lastIndex = 0;
+    var m = pattern.exec(body);
+    if (m && threatsMatched.indexOf(m[0]) === -1) {
+      if (!_isInformationalContext(body, m.index, m[0].length, CONFIG.NEGATION_WINDOW)) {
+        threatsMatched.push(m[0]);
+      }
+    }
+  });
 
-    var isThreats = gr.check.label === 'Threats & Intimidation';
-    var trustInd  = isThreats
-      ? _trustAwareIndicator(gr.check.severity, gr.check.label, threatsTrusted)
-      : { severity: gr.check.severity, category: gr.check.label };
-
+  if (threatsMatched.length > 0) {
+    var trustInd = _trustAwareIndicator('high', 'Threats & Intimidation', threatsTrusted);
     var ind = {
       module:      'Urgency Language',
       severity:    trustInd.severity,
       category:    trustInd.category,
-      description: 'Found ' + gr.matched.length +
-                   (gr.matched.length === 1 ? ' phrase ' : ' phrases ') +
-                   gr.check.context + ': "' + gr.matched.slice(0, 3).join('", "') + '"'
+      description: 'Found ' + threatsMatched.length +
+                   (threatsMatched.length === 1 ? ' phrase ' : ' phrases ') +
+                   THREATS_CONTEXT + ': "' + threatsMatched.slice(0, 3).join('", "') + '"',
     };
-    if (isThreats && fromDomain) ind.senderDomain = fromDomain;
+    if (fromDomain) ind.senderDomain = fromDomain;
     indicators.push(ind);
+  }
+
+  // ── Obfuscated Phone Number: regex (structural character pattern) ──────────
+
+  var obfuscatedMatched = [];
+  OBFUSCATED_PHONE_PATTERNS.forEach(function(pattern) {
+    pattern.lastIndex = 0;
+    var m = pattern.exec(body);
+    if (m && obfuscatedMatched.indexOf(m[0]) === -1) {
+      obfuscatedMatched.push(m[0]);
+    }
   });
 
-  // Checks B, C, and D: scan the body for a phone number and examine its context.
-  // All three checks share a single PHONE_RE pass. The body is first whitespace-
-  // normalized (consecutive whitespace → single space) so that distance-based
-  // proximity windows are not inflated by HTML-extracted formatting gaps between
-  // email sections. Check C uses a separate, narrower window (TRANSACTION_PHONE_WINDOW)
-  // because a genuinely injected phone sits directly inside a field label, whereas
-  // Checks B and D tolerate the wider PHONE_CONTEXT_WINDOW.
+  if (obfuscatedMatched.length > 0) {
+    indicators.push({
+      module:      'Urgency Language',
+      severity:    'high',
+      category:    'Obfuscated Phone Number',
+      description: 'Found ' + obfuscatedMatched.length +
+                   (obfuscatedMatched.length === 1 ? ' number ' : ' numbers ') +
+                   'where digits are replaced with visually similar letters — a technique ' +
+                   'used to include fake support numbers that bypass automated detection: "' +
+                   obfuscatedMatched.slice(0, 3).join('", "') + '"',
+    });
+  }
+
+  // ── Weak categories — fire only when total weak score ≥ threshold ─────────
+
+  var weakUrgencyScore = _nbScore(features, BAYES_WEAK_URGENCY_WEIGHTS) * multiplier;
+  var fearAlertScore   = _nbScore(features, BAYES_FEAR_ALERT_WEIGHTS)   * multiplier;
+
+  // Clamp each category's contribution to total at 0 so that one category
+  // with negative score does not suppress a valid indicator in another.
+  var totalWeak = Math.max(0, weakUrgencyScore) + Math.max(0, fearAlertScore);
+
+  if (totalWeak >= CONFIG.URGENCY_NB_WEAK_THRESHOLD) {
+    if (weakUrgencyScore > 0) {
+      indicators.push({
+        module:      'Urgency Language',
+        severity:    'low',
+        category:    'Weak Urgency Signals',
+        description: 'Detected language associated with high-pressure sales or social engineering',
+      });
+    }
+    if (fearAlertScore > 0) {
+      indicators.push({
+        module:      'Urgency Language',
+        severity:    'medium',
+        category:    'Fear / Security Alert',
+        description: 'Detected language used to create fear of a security failure',
+      });
+    }
+  }
+
+  // ── Checks B, C, D: body phone number structural checks ───────────────────
+  // All three checks share a single PHONE_RE pass over the whitespace-normalized
+  // body.  Whitespace normalization prevents HTML-extracted formatting gaps from
+  // inflating the proximity windows.
   var normalizedBody = body.replace(/\s+/g, ' ');
-  PHONE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+  PHONE_RE.lastIndex = 0;
   var bodyPhoneM = PHONE_RE.exec(normalizedBody);
   if (bodyPhoneM) {
-    var phoneNum    = bodyPhoneM[0];
-    var winStart    = Math.max(0, bodyPhoneM.index - CONFIG.PHONE_CONTEXT_WINDOW);
-    var winEnd      = Math.min(normalizedBody.length, bodyPhoneM.index + phoneNum.length + CONFIG.PHONE_CONTEXT_WINDOW);
+    var phoneNum = bodyPhoneM[0];
+    var winStart = Math.max(0, bodyPhoneM.index - CONFIG.PHONE_CONTEXT_WINDOW);
+    var winEnd   = Math.min(normalizedBody.length,
+                            bodyPhoneM.index + phoneNum.length + CONFIG.PHONE_CONTEXT_WINDOW);
     var phoneWindow = normalizedBody.slice(winStart, winEnd);
 
-    // Check B: phone number alongside fraud/unauthorized-activity language —
-    // a pattern used to pressure victims into calling a fake support number.
-    VISHING_FRAUD_CONTEXT_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+    // Check B: phone number alongside fraud/unauthorized-activity language.
+    VISHING_FRAUD_CONTEXT_RE.lastIndex = 0;
     var fraudM = VISHING_FRAUD_CONTEXT_RE.exec(phoneWindow);
     if (fraudM) {
-      // Suppress when the matched phrase begins with "not " (the
-      // 'not make/place/initiate this' branch) and is preceded within 30
-      // characters by "if". That phrasing — "if you did not initiate this,
-      // contact us at [phone]" — is standard in legitimate bank and fintech
-      // transaction notifications, not an assertive fraud claim.
       var suppressVishing = false;
       if (/^not\s/i.test(fraudM[0])) {
         var preFraud = phoneWindow.slice(Math.max(0, fraudM.index - 30), fraudM.index);
@@ -146,23 +214,14 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
       }
     }
 
-    // Check C: phone number appearing near a transaction recipient or merchant
-    // field label — a sign that an attacker injected a fake support number into
-    // the payee name of a legitimate payment-platform receipt.
-    // Uses a narrow window (TRANSACTION_PHONE_WINDOW) so the match must be
-    // directly adjacent to the phone; this prevents the label from being picked
-    // up across a section boundary in a compact plain-text body.
+    // Check C: phone number near a transaction recipient or merchant field label.
     var txWinStart    = Math.max(0, bodyPhoneM.index - CONFIG.TRANSACTION_PHONE_WINDOW);
     var txWinEnd      = Math.min(normalizedBody.length,
                                  bodyPhoneM.index + phoneNum.length + CONFIG.TRANSACTION_PHONE_WINDOW);
     var txPhoneWindow = normalizedBody.slice(txWinStart, txWinEnd);
-    TRANSACTION_FIELD_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+    TRANSACTION_FIELD_RE.lastIndex = 0;
     var txM = TRANSACTION_FIELD_RE.exec(txPhoneWindow);
     if (txM) {
-      // Suppress when 2+ independent contact-block signals appear within
-      // CONTACT_BLOCK_WINDOW normalized chars of the phone. Two signals together
-      // indicate the phone is in a contact-information section (mailing address,
-      // fax, help-section header, hours), not injected into a transaction field.
       var cbWinStart = Math.max(0, bodyPhoneM.index - CONFIG.CONTACT_BLOCK_WINDOW);
       var cbWinEnd   = Math.min(normalizedBody.length,
                                 bodyPhoneM.index + phoneNum.length + CONFIG.CONTACT_BLOCK_WINDOW);
@@ -184,11 +243,8 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
       }
     }
 
-    // Check D: phone number labeled as a customer support hotline. Legitimate
-    // transactional emails rarely embed a named support line directly in the
-    // body — presenting a phone number this way is a vishing technique used
-    // to route victims to an attacker-controlled call center.
-    SUPPORT_HOTLINE_RE.lastIndex = 0; // defensive reset: module-level regex, lastIndex leaks if g flag is ever added
+    // Check D: phone number labeled as a customer support hotline.
+    SUPPORT_HOTLINE_RE.lastIndex = 0;
     var hotlineM = SUPPORT_HOTLINE_RE.exec(phoneWindow);
     if (hotlineM) {
       indicators.push({

@@ -415,6 +415,61 @@ function _hasEmbeddedPublicSuffix(prefixLabels) {
   return false;
 }
 
+// ─────────────────────────────────────────────────────────────────────────────
+// Naive Bayes helpers
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Tokenizes text into unigrams, bigrams, and trigrams for Naive Bayes scoring.
+ *
+ * Processing steps:
+ *   1. Apostrophes (', ´, ', `) are stripped so "don't" → "dont" and
+ *      "you've" → "youve", matching both ASCII and acute-accent variants.
+ *   2. All remaining non-alphanumeric characters are replaced with spaces.
+ *   3. Text is lowercased and split on whitespace.
+ *   4. Tokens shorter than 2 characters are discarded.
+ *   5. Bigrams (adjacent pairs) and trigrams (adjacent triples) are appended,
+ *      joined by underscores: "account_suspended", "enter_your_password".
+ *
+ * @param {string} text
+ * @returns {Array<string>} Feature list containing unigrams, bigrams, trigrams.
+ */
+function _nbTokenize(text) {
+  if (!text) return [];
+  // Remove apostrophes (joining surrounding letters) before stripping other
+  // punctuation, so "don't" → "dont" rather than "don t" → separate tokens.
+  var normalized = text.replace(/[´''`]/g, '').toLowerCase();
+  var stripped   = normalized.replace(/[^a-z0-9\s]/g, ' ');
+  var tokens     = stripped.split(/\s+/).filter(function(t) { return t.length >= 2; });
+  var features   = tokens.slice();  // unigrams
+  for (var i = 0; i < tokens.length - 1; i++) {
+    features.push(tokens[i] + '_' + tokens[i + 1]);
+  }
+  for (var i = 0; i < tokens.length - 2; i++) {
+    features.push(tokens[i] + '_' + tokens[i + 1] + '_' + tokens[i + 2]);
+  }
+  return features;
+}
+
+/**
+ * Sums the log-likelihood weights for all features present in the weight table.
+ * Tokens not in the table contribute 0.  Repeated tokens (from the same feature
+ * appearing multiple times in the text) accumulate their weight each occurrence,
+ * matching standard Naive Bayes behavior.
+ *
+ * @param {Array<string>} features  Output of _nbTokenize().
+ * @param {Object}        weights   Token → weight map (e.g. BAYES_URGENCY_TACTICS_WEIGHTS).
+ * @returns {number} Summed log-likelihood ratio score.
+ */
+function _nbScore(features, weights) {
+  var score = 0;
+  for (var i = 0; i < features.length; i++) {
+    var w = weights[features[i]];
+    if (w !== undefined) score += w;
+  }
+  return score;
+}
+
 /**
  * Returns the registered domain (eTLD+1) for a given hostname, stripping any
  * subdomains. Handles both single-part TLDs (.com, .org) and common two-part
