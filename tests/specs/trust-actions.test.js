@@ -88,7 +88,7 @@ describe('showTrackingPixels()', function () {
   test('returns an ActionResponse pushing a card', function () {
     var ctx = makeCtxWithProps({
       fe_pixel_imgs: JSON.stringify([
-        { src: 'https://track.example.com/open?id=123', style: '' }
+        { html: '<img src="https://track.example.com/open?id=123" width="1" height="1">' }
       ])
     });
     var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
@@ -99,7 +99,7 @@ describe('showTrackingPixels()', function () {
   test('card title is "Tracking Pixel Images"', function () {
     var ctx = makeCtxWithProps({
       fe_pixel_imgs: JSON.stringify([
-        { src: 'https://track.example.com/open?id=123', style: '' }
+        { html: '<img src="https://track.example.com/open?id=123" width="1" height="1">' }
       ])
     });
     var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
@@ -113,43 +113,44 @@ describe('showTrackingPixels()', function () {
     expect(texts.some(function (t) { return t.indexOf('No image data') !== -1; })).toBe(true);
   });
 
-  test('renders src widget for each pixel', function () {
+  test('renders the full IMG tag as the widget text', function () {
+    var imgTag = '<img src="https://track.example.com/px.gif" width="1" height="1" alt="">';
     var ctx = makeCtxWithProps({
-      fe_pixel_imgs: JSON.stringify([
-        { src: 'https://track.example.com/px.gif', style: '' }
-      ])
+      fe_pixel_imgs: JSON.stringify([{ html: imgTag }])
     });
-    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
-    var labels = result._navigation._card._sections[0]._widgets
-      .filter(function (w) { return w._topLabel; })
-      .map(function (w) { return w._topLabel; });
-    expect(labels).toContain('src');
+    var result  = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var widgets = result._navigation._card._sections[0]._widgets;
+    var decorated = widgets.filter(function (w) { return w._topLabel; });
+    expect(decorated.length).toBe(1);
+    expect(decorated[0]._topLabel).toBe('Image 1');
+    expect(decorated[0]._text).toBe(imgTag);
   });
 
-  test('renders style widget only when style is non-empty', function () {
+  test('all pixels are in a single section (not collapsible per image)', function () {
     var ctx = makeCtxWithProps({
       fe_pixel_imgs: JSON.stringify([
-        { src: 'https://track.example.com/px.gif', style: 'display:none' }
-      ])
-    });
-    var result = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
-    var labels = result._navigation._card._sections[0]._widgets
-      .filter(function (w) { return w._topLabel; })
-      .map(function (w) { return w._topLabel; });
-    expect(labels).toContain('style');
-  });
-
-  test('first section is not collapsible; subsequent sections are', function () {
-    var ctx = makeCtxWithProps({
-      fe_pixel_imgs: JSON.stringify([
-        { src: 'https://track.example.com/a.gif', style: '' },
-        { src: 'https://track.example.com/b.gif', style: '' }
+        { html: '<img src="https://track.example.com/a.gif" width="1" height="1">' },
+        { html: '<img src="https://track.example.com/b.gif" width="1" height="1">' }
       ])
     });
     var result   = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
     var sections = result._navigation._card._sections;
-    expect(sections[0]._collapsible).toBe(false);
-    expect(sections[1]._collapsible).toBe(true);
+    expect(sections.length).toBe(1);
+  });
+
+  test('multiple pixels are separated by dividers within the single section', function () {
+    var ctx = makeCtxWithProps({
+      fe_pixel_imgs: JSON.stringify([
+        { html: '<img src="https://track.example.com/a.gif" width="1" height="1">' },
+        { html: '<img src="https://track.example.com/b.gif" width="1" height="1">' }
+      ])
+    });
+    var result  = ctx.showTrackingPixels({ commonEventObject: { parameters: {} } });
+    var widgets = result._navigation._card._sections[0]._widgets;
+    var dividers = widgets.filter(function (w) { return w._type === 'Divider'; });
+    expect(dividers.length).toBe(1);
+    var labels = widgets.filter(function (w) { return w._topLabel; }).map(function (w) { return w._topLabel; });
+    expect(labels).toEqual(['Image 1', 'Image 2']);
   });
 });
 

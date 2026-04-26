@@ -356,10 +356,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
     }
 
     pixelCount++;
-    pixelImgs.push({
-      src:   (imgAttrs['src']   || '').trim(),
-      style: (imgAttrs['style'] || '').trim()
-    });
+    pixelImgs.push({ html: tok.raw });
   });
 
   try {

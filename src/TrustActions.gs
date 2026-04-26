@@ -111,8 +111,9 @@ function showHiddenElements(e) {
 
 /**
  * Button action handler. Reads the tracking-pixel image data stored during
- * the most recent analysis and pushes a card listing the src and style of
- * each detected 1×1 pixel image.
+ * the most recent analysis and pushes a card listing the full IMG tag for
+ * each detected 1×1 pixel image. All images are shown expanded — no
+ * collapsible sections.
  */
 function showTrackingPixels(e) {
   var cardBuilder = CardService.newCardBuilder()
@@ -138,34 +139,19 @@ function showTrackingPixels(e) {
         )
     );
   } else {
+    var section = CardService.newCardSection();
     pixels.forEach(function(px, idx) {
-      var section = CardService.newCardSection()
-        .setCollapsible(idx > 0)
-        .setNumUncollapsibleWidgets(0);
-
-      section.addWidget(
-        CardService.newTextParagraph()
-          .setText('<b>Image ' + (idx + 1) + '</b>')
-      );
-
+      if (idx > 0) {
+        section.addWidget(CardService.newDivider());
+      }
       section.addWidget(
         CardService.newDecoratedText()
-          .setTopLabel('src')
-          .setText(px.src || '(none)')
+          .setTopLabel('Image ' + (idx + 1))
+          .setText(px.html || '(unavailable)')
           .setWrapText(true)
       );
-
-      if (px.style) {
-        section.addWidget(
-          CardService.newDecoratedText()
-            .setTopLabel('style')
-            .setText(px.style)
-            .setWrapText(true)
-        );
-      }
-
-      cardBuilder.addSection(section);
     });
+    cardBuilder.addSection(section);
   }
 
   return CardService.newActionResponseBuilder()

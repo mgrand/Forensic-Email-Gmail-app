@@ -163,16 +163,15 @@ describe('checkHtmlManipulation() surrogate-pair safety', function () {
 describe('checkHtmlManipulation() tracking-pixel UserProperties persistence', function () {
   test('fe_pixel_imgs is populated after detecting a tracking pixel', function () {
     var ctx = createAnalyzerContext();
-    var pixelSrc = 'https://track.example.com/open?id=abc123';
-    var html = '<img src="' + pixelSrc + '" width="1" height="1" alt="">';
+    var imgTag = '<img src="https://track.example.com/open?id=abc123" width="1" height="1" alt="">';
 
-    ctx.checkHtmlManipulation(html);
+    ctx.checkHtmlManipulation(imgTag);
 
     var raw = ctx.PropertiesService.getUserProperties().getProperty('fe_pixel_imgs');
     expect(raw).not.toBeNull();
     var pixels = JSON.parse(raw);
     expect(pixels.length).toBe(1);
-    expect(pixels[0].src).toBe(pixelSrc);
+    expect(pixels[0].html).toBe(imgTag);
   });
 
   test('fe_pixel_imgs is empty array when no tracking pixels are present', function () {
