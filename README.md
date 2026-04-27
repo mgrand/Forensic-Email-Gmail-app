@@ -261,7 +261,7 @@ After `clasp push`, refresh Gmail to pick up changes (no re-deployment needed fo
 
 ## Release process
 
-Each commit automatically increments the `BUILD_NUMBER` constant in `src/Config.gs` via a pre-commit git hook. The hook must be installed once per clone:
+Each commit automatically increments the `BUILD_NUMBER` constant in `src/core/Config.gs` via a pre-commit git hook. The hook must be installed once per clone:
 
 ```bash
 bash install-hooks.sh
@@ -348,6 +348,7 @@ The add-on runs entirely server-side on Google's infrastructure — no local ser
 User opens an email
   → onGmailMessage() runs in Apps Script (server-side)
   → GmailApp reads subject, from, body, HTML, headers, links, attachments
+  → loadTrustState()           — reads trust allowlists from UserProperties
   → analyzeEmailLocally() runs all enabled detection modules
       → checkAuthentication()       — SPF / DKIM / DMARC headers
       → checkEmailRouting()         — display name, Reply-To, recipient mismatch, and relay tricks
@@ -359,6 +360,7 @@ User opens an email
       → checkHtmlManipulation()     — hidden text and tracking pixels
   → aggregateRisk() → riskRating (LOW / MEDIUM / HIGH / CRITICAL)
                       (ALLOWLISTED indicators are excluded from risk roll-up)
+  → persistDetailData()        — saves link/HTML detail data to UserProperties for card drill-downs
   → buildResultCard() → Gmail sidebar updated
 ```
 
@@ -393,21 +395,31 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 
 ```
 appsscript.json      Apps Script manifest — scopes, triggers, add-on config
-.clasp.json          CLASP config — scriptId and rootDir
+.clasp.json          CLASP config — scriptId and rootDir → ./src
 src/
-  Config.gs          Shared constants, domain lists, pattern groups, and CONFIG thresholds
-  Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
-  Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
-  CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-  CheckRouting.gs    Module 2 — Email Routing
-  CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-  CheckLinks.gs      Module 4 — Suspicious Links
-  CheckUrgency.gs    Module 5 — Urgency & Threat Language
-  CheckCredentials.gs  Module 6 — Credential Harvesting
-  CheckAttachments.gs  Module 7 — Dangerous Attachments
-  CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
-  Cards.gs           All CardService card/widget builders
-  Settings.gs        Module toggle storage via PropertiesService.getUserProperties()
+  core/              Pure analysis engine — zero Apps Script API references
+    Config.gs          Shared constants, domain lists, pattern groups, and CONFIG thresholds
+    BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
+    Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
+    CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+    CheckRouting.gs    Module 2 — Email Routing
+    CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
+    CheckLinks.gs      Module 4 — Suspicious Links
+    CheckUrgency.gs    Module 5 — Urgency & Threat Language
+    CheckCredentials.gs  Module 6 — Credential Harvesting
+    CheckAttachments.gs  Module 7 — Dangerous Attachments
+    CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
+  gmail-addon/       Apps Script add-on — triggers, cards, settings, trust state I/O
+    Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
+    Cards.gs           All CardService card/widget builders
+    Settings.gs        Module toggle storage via PropertiesService.getUserProperties()
+    TrustActions.gs    Trust allowlist management (add/remove/expire)
+    TrustState.gs      loadTrustState() — reads trust allowlists from UserProperties
+                       persistDetailData() — saves link/HTML detail data for card drill-downs
+apps/
+  cli/               Command-line analysis tool (Node.js, not pushed to Apps Script)
+    forensic-email-cli.js  Analyzes a .eml file and prints a formatted threat report
+    package.json
 icons/               Add-on icons (16×16, 48×48, 128×128)
 test-emails/         .eml fixture files used by the test suite (not pushed to Apps Script)
   phishing/          Known phishing and malicious email samples
@@ -417,7 +429,9 @@ test-specs/          JSON spec files — one per test scenario (auto-discovered 
 tests/               Jest test runner and supporting libraries
   specs/             all-specs.test.js, cards.test.js, main.test.js, disclaimer.test.js
   lib/               email-loader.js, spec-loader.js, matcher.js
-  setup/             context.js, cards-context.js, main-context.js
+  setup/             context.js — loads core/ files for module tests
+                     cards-context.js — loads core/ + gmail-addon/Cards.gs + Settings.gs
+                     main-context.js  — loads all src/ files for end-to-end trigger tests
   mocks/             card-service.js, gmail-app.js, properties-service.js, logger.js
 ```
 

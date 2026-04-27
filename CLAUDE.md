@@ -50,26 +50,34 @@ Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. T
 appsscript.json      Manifest — OAuth scopes, contextual trigger, universal action, homepage trigger
 .clasp.json          CLASP config — scriptId placeholder + rootDir → ./src
 src/
-  Config.gs          Shared constants, domain/pattern lists, and CONFIG thresholds object
-  Main.gs            Trigger entry points (see below)
-  Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
-  CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-  CheckRouting.gs    Module 2 — Email Routing
-  CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-  CheckLinks.gs      Module 4 — Suspicious Links
-  CheckUrgency.gs    Module 5 — Urgency & Threat Language
-  CheckCredentials.gs  Module 6 — Credential Harvesting
-  CheckAttachments.gs  Module 7 — Dangerous Attachments
-  CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
-  Cards.gs           All CardService card/widget builders
-  Settings.gs        getModuleSettings() / saveModuleSettings() via PropertiesService
+  core/              Pure analysis engine — zero Apps Script API references
+    Config.gs          Shared constants, domain/pattern lists, and CONFIG thresholds object
+    BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
+    Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
+    CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+    CheckRouting.gs    Module 2 — Email Routing
+    CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
+    CheckLinks.gs      Module 4 — Suspicious Links
+    CheckUrgency.gs    Module 5 — Urgency & Threat Language
+    CheckCredentials.gs  Module 6 — Credential Harvesting
+    CheckAttachments.gs  Module 7 — Dangerous Attachments
+    CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
+  gmail-addon/       Apps Script-specific triggers and UI — references CardService, GmailApp, PropertiesService
+    Main.gs            Trigger entry points (see below)
+    Cards.gs           All CardService card/widget builders
+    Settings.gs        getModuleSettings() / saveModuleSettings() via PropertiesService
+    TrustActions.gs    Trust-toggle action handlers
+    TrustState.gs      loadTrustState() / persistDetailData() — bridges UserProperties and the core
+apps/
+  cli/               Command-line analyzer (Node.js, no Apps Script dependency)
+    forensic-email-cli.js
 icons/               128×128 icon referenced in appsscript.json logoUrl
 test-emails/         .eml fixture files (excluded from clasp push by .claspignore)
 test-specs/          JSON spec files — one per test scenario, auto-discovered by Jest
 tests/               Jest test runner and supporting libraries
 ```
 
-Apps Script loads all `.gs` files in `src/` into a single global namespace — no import/export needed. The split is purely for navigability; load order does not matter at runtime. For tests, `context.js` loads files in dependency order: `Config.gs` → `Analyzer.gs` → `Check*.gs`.
+Apps Script loads all `.gs` files in `src/` into a single global namespace — no import/export needed. The split is purely for navigability; load order does not matter at runtime. `src/core/` files contain **zero** Apps Script API references — they are pure JavaScript that runs identically in Node.js and Apps Script. For tests, `context.js` loads files in dependency order: `core/Config.gs` → `core/Analyzer.gs` → `core/Check*.gs`.
 
 ### Trigger functions (Main.gs)
 
@@ -89,7 +97,8 @@ User opens email → onGmailMessage(e)
   → GmailApp.getMessageById(e.gmail.messageId)
   → reads subject, from, date, plainBody, htmlBody, links, headers
   → getModuleSettings()      [reads mod_* keys from UserProperties]
-  → analyzeEmailLocally(emailData, msg, mods)
+  → loadTrustState()         [reads trust-related UserProperties → structured trustState object]
+  → analyzeEmailLocally(emailData, msg, mods, trustState)
       → checkAuthentication()       — SPF / DKIM / DMARC headers
       → checkEmailRouting()         — display name, Reply-To, and recipient address checks
       → checkTyposquatting()        — lookalike sender domain
@@ -99,6 +108,7 @@ User opens email → onGmailMessage(e)
       → checkAttachments()          — dangerous file types
       → checkHtmlManipulation()     — hidden text and tracking pixels
   → aggregateRisk(indicators) → riskRating
+  → persistDetailData(result.detailData)  [writes fe_* keys to UserProperties for detail cards]
   → buildResultCard(result) → Gmail sidebar updated
 
 User clicks ⚙ Settings → onSettings(e)
@@ -118,7 +128,13 @@ User clicks ⚙ Settings → onSettings(e)
       "category":    "Human-readable label",
       "description": "Specific finding details"
     }
-  ]
+  ],
+  "detailData": {
+    "linkIndicators":           {},
+    "hiddenSnippetsSuspicious": [],
+    "hiddenSnippetsAmbiguous":  [],
+    "pixelImgs":                []
+  }
 }
 ```
 
@@ -132,6 +148,8 @@ Risk roll-up logic in `aggregateRisk()`:
 ### Module toggle system
 
 `PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_routing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
+
+Trust state (allowlisted domains, senders, etc.) is also stored in `UserProperties` under the `TRUST_KEYS.*` prefixes defined in `Config.gs`. `gmail-addon/TrustState.gs` reads all trust keys at analysis time (via `loadTrustState()`) and converts them to the structured `trustState` object that the `src/core/` Check modules accept as a parameter. The `src/core/` files contain **no** `PropertiesService` references — trust decisions flow in as plain JavaScript objects.
 
 ### CONFIG thresholds (Config.gs)
 
@@ -224,9 +242,9 @@ tests/
     spec-loader.js       Recursively finds all .json files under test-specs/
     matcher.js           matchIndicators() — compares expected vs actual with regex support
   setup/
-    context.js           createAnalyzerContext() — loads Config.gs + Analyzer.gs + Check*.gs
-    cards-context.js     createCardsContext() — loads Settings.gs + Cards.gs
-    main-context.js      createMainContext() — loads all src/*.gs for end-to-end trigger tests
+    context.js           createAnalyzerContext() — loads core/*.gs; no PropertiesService/GmailApp mock needed
+    cards-context.js     createCardsContext() — loads core/Config.gs + core/Analyzer.gs + gmail-addon/{Settings,Cards,TrustActions}.gs
+    main-context.js      createMainContext() — loads all src/**/*.gs for end-to-end trigger tests
   mocks/
     card-service.js      Recording CardService mock — fluent builders store data for inspection
     gmail-app.js         GmailApp stub

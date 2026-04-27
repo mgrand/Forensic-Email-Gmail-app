@@ -44,9 +44,15 @@ changes to test code are needed when adding new spec files.
 ```
 tests/
   setup/
-    context.js          Builds a Node.js vm context with Google API mocks
-                        and Analyzer.gs loaded into it.  Provides a fresh
-                        isolated context for each module run.
+    context.js          createAnalyzerContext() — loads src/core/*.gs into a
+                        Node.js vm context.  No PropertiesService or GmailApp
+                        mock needed; trust state is passed directly to check
+                        functions.  Provides a fresh isolated context per run.
+    cards-context.js    createCardsContext() — loads src/core/*.gs plus
+                        src/gmail-addon/Cards.gs and Settings.gs.
+    main-context.js     createMainContext() — loads all src/ files (core/ and
+                        gmail-addon/) with full mocks for end-to-end trigger
+                        tests.
 
   mocks/
     gmail-app.js        GmailApp stub (setCurrentMessageAccessToken, getMessageById)
@@ -65,6 +71,11 @@ tests/
     all-specs.test.js   Single Jest entry point.  Calls spec-loader, then
                         generates one describe/test block per module entry
                         in each discovered spec file.
+    cards.test.js       Tests for buildResultCard, buildHomepageCard,
+                        buildSettingsCard.
+    main.test.js        End-to-end tests for onGmailMessage, onHomepage,
+                        onSettings, and _extractLinks.
+    disclaimer.test.js  Verifies disclaimer section presence and text variants.
 ```
 
 ---
