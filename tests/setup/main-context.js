@@ -12,20 +12,21 @@ const SRC_DIR = path.resolve(__dirname, '../../src');
 // All source files in dependency order — Config and Settings first, then
 // Analyzer + Check modules, then Cards, and finally Main.
 var ALL_FILES = [
-  'Config.gs',
-  'Settings.gs',
-  'Analyzer.gs',
-  'CheckAuth.gs',
-  'CheckRouting.gs',
-  'CheckTyposquatting.gs',
-  'CheckLinks.gs',
-  'CheckUrgency.gs',
-  'CheckCredentials.gs',
-  'CheckAttachments.gs',
-  'CheckHtml.gs',
-  'Cards.gs',
-  'TrustActions.gs',
-  'Main.gs'
+  'core/Config.gs',
+  'core/BayesWeights.gs',
+  'core/Analyzer.gs',
+  'core/CheckAuth.gs',
+  'core/CheckRouting.gs',
+  'core/CheckTyposquatting.gs',
+  'core/CheckLinks.gs',
+  'core/CheckUrgency.gs',
+  'core/CheckCredentials.gs',
+  'core/CheckAttachments.gs',
+  'core/CheckHtml.gs',
+  'gmail-addon/Settings.gs',
+  'gmail-addon/Cards.gs',
+  'gmail-addon/TrustActions.gs',
+  'gmail-addon/Main.gs',
 ];
 
 /**

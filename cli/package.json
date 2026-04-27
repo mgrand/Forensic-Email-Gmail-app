@@ -1,0 +1,15 @@
+{
+  "name": "forensic-email-cli",
+  "version": "1.0.0",
+  "description": "CLI runner for the Forensic Email analysis engine",
+  "private": true,
+  "bin": {
+    "forensic-email": "./forensic-email-cli.js"
+  },
+  "dependencies": {
+    "mailparser": "^3.7.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

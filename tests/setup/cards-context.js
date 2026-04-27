@@ -14,7 +14,13 @@ const SRC_DIR = path.resolve(__dirname, '../../src');
 // (buildResultCard, _formatSeverityBadge) and Analyzer.gs helpers
 // (_aggregateRisk, _buildSummary).  Load order: Config → Analyzer → Settings
 // → Cards → TrustActions.
-var CARDS_FILES = ['Config.gs', 'Analyzer.gs', 'Settings.gs', 'Cards.gs', 'TrustActions.gs'];
+var CARDS_FILES = [
+  'core/Config.gs',
+  'core/Analyzer.gs',
+  'gmail-addon/Settings.gs',
+  'gmail-addon/Cards.gs',
+  'gmail-addon/TrustActions.gs',
+];
 
 /**
  * Builds a fresh Node.js vm context that contains Google API mocks and has

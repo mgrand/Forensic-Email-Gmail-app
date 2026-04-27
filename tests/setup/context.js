@@ -14,17 +14,17 @@ const SRC_DIR = path.resolve(__dirname, '../../src');
 // BayesWeights (NB lookup tables), then Analyzer (shared helpers), then all
 // Check* modules.
 var ANALYZER_FILES = [
-  'Config.gs',
-  'BayesWeights.gs',
-  'Analyzer.gs',
-  'CheckAuth.gs',
-  'CheckRouting.gs',
-  'CheckTyposquatting.gs',
-  'CheckLinks.gs',
-  'CheckUrgency.gs',
-  'CheckCredentials.gs',
-  'CheckAttachments.gs',
-  'CheckHtml.gs'
+  'core/Config.gs',
+  'core/BayesWeights.gs',
+  'core/Analyzer.gs',
+  'core/CheckAuth.gs',
+  'core/CheckRouting.gs',
+  'core/CheckTyposquatting.gs',
+  'core/CheckLinks.gs',
+  'core/CheckUrgency.gs',
+  'core/CheckCredentials.gs',
+  'core/CheckAttachments.gs',
+  'core/CheckHtml.gs'
 ];
 
 /**
