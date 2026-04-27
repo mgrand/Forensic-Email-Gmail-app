@@ -49,33 +49,8 @@ var ANALYZER_FILES = [
 ];
 
 function buildContext() {
-  var store = Object.create(null);
-  var props = {
-    getProperty:    function (k)   { return Object.prototype.hasOwnProperty.call(store, k) ? store[k] : null; },
-    setProperty:    function (k,v) { store[k] = v; },
-    deleteProperty: function (k)   { delete store[k]; },
-    getProperties:  function ()    { return Object.assign(Object.create(null), store); },
-  };
-  var scriptStore = Object.create(null);
-  var scriptProps = {
-    getProperty:    function (k)   { return Object.prototype.hasOwnProperty.call(scriptStore, k) ? scriptStore[k] : null; },
-    setProperty:    function (k,v) { scriptStore[k] = v; },
-    deleteProperty: function (k)   { delete scriptStore[k]; },
-    getProperties:  function ()    { return Object.assign(Object.create(null), scriptStore); },
-  };
-
   var context = {
-    GmailApp: {
-      setCurrentMessageAccessToken: function () {},
-      getMessageById: function () { return null; },
-    },
-    PropertiesService: {
-      getUserProperties:   function () { return props; },
-      getScriptProperties: function () { return scriptProps; },
-    },
-    Logger: {
-      log: function () {},
-    },
+    Logger:  { log: function () {} },
     console: console,
   };
 
@@ -94,7 +69,7 @@ function runAnalysis(emailData, msgMock) {
   var ctx  = buildContext();
   var mods = { auth: true, routing: true, typosquatting: true, links: true,
                urgency: true, credentials: true, attachments: true, html: true };
-  return ctx.analyzeEmailLocally(emailData, msgMock, mods);
+  return ctx.analyzeEmailLocally(emailData, msgMock, mods, {});
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
