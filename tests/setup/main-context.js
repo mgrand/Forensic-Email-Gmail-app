@@ -26,6 +26,7 @@ var ALL_FILES = [
   'gmail-addon/Settings.gs',
   'gmail-addon/Cards.gs',
   'gmail-addon/TrustActions.gs',
+  'gmail-addon/TrustState.gs',
   'gmail-addon/Main.gs',
 ];
 

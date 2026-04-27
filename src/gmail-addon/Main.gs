@@ -30,12 +30,13 @@ function onGmailMessage(e) {
   GmailApp.setCurrentMessageAccessToken(accessToken);
   var msg = GmailApp.getMessageById(messageId);
 
-  var emailData = _buildEmailData(msg, true);
-
-  var mods   = getModuleSettings();
-  var result = analyzeEmailLocally(emailData, msg, mods);
+  var emailData  = _buildEmailData(msg, true);
+  var mods       = getModuleSettings();
+  var trustState = loadTrustState();
+  var result     = analyzeEmailLocally(emailData, msg, mods, trustState);
 
   recordScanStatistics();
+  persistDetailData(result.detailData);
 
   try {
     PropertiesService.getUserProperties()
@@ -87,10 +88,12 @@ function onAnalyzeFullEmail(e) {
   GmailApp.setCurrentMessageAccessToken(accessToken);
   var msg = GmailApp.getMessageById(messageId);
 
-  var emailData = _buildEmailData(msg, false);
+  var emailData  = _buildEmailData(msg, false);
+  var mods       = getModuleSettings();
+  var trustState = loadTrustState();
+  var result     = analyzeEmailLocally(emailData, msg, mods, trustState);
 
-  var mods   = getModuleSettings();
-  var result = analyzeEmailLocally(emailData, msg, mods);
+  persistDetailData(result.detailData);
 
   try {
     PropertiesService.getUserProperties()
