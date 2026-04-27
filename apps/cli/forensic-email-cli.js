@@ -32,7 +32,7 @@ async function main() {
 // Analysis — runs app source files in a vm sandbox (same technique as tests)
 // ─────────────────────────────────────────────────────────────────────────────
 
-var SRC_DIR = path.resolve(__dirname, '../src');
+var SRC_DIR = path.resolve(__dirname, '../../src');
 
 var ANALYZER_FILES = [
   'core/Config.gs',

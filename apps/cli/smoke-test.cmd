@@ -8,7 +8,7 @@ setlocal enabledelayedexpansion
 :: Uses && / || instead of subroutines to avoid cmd goto :eof quirks.
 
 set "CLI=%~dp0forensic-email-cli.js"
-set "EMAIL_DIR=%~dp0..\test-emails"
+set "EMAIL_DIR=%~dp0..\..\test-emails"
 set /a PASS=0
 set /a FAIL=0
 
