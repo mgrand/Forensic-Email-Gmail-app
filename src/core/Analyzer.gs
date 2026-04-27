@@ -15,9 +15,13 @@
  * @param {{ subject, from, date, body, bodyForUrgency, htmlBody, links, headers }} emailData
  * @param {GmailMessage} message - Raw GmailMessage (needed for attachments)
  * @param {{ auth, routing, typosquatting, links, urgency, credentials, attachments, html }} mods
- * @returns {{ riskRating: string, summary: string, indicators: Array }}
+ * @param {{ mismatch, embeddedSuffix, replyTo, replyToAddr, sender, returnPath,
+ *           recipientMismatch, massRecipient, threats, imageHeavy }} [trustState]
+ *   Pre-loaded trust decisions keyed by suffix. Omit or pass {} for no trusted items.
+ * @returns {{ riskRating: string, summary: string, indicators: Array, detailData: Object }}
  */
-function analyzeEmailLocally(emailData, message, mods) {
+function analyzeEmailLocally(emailData, message, mods, trustState) {
+  trustState = trustState || {};
   var indicators = [];
   var fromDomain = _extractDomain(emailData.from);
 
