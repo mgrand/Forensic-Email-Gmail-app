@@ -3,7 +3,7 @@
 function checkLinks(links, trustState) {
   trustState = trustState || {};
   var indicators = [];
-  if (!links || links.length === 0) return indicators;
+  if (!links || links.length === 0) return { indicators: indicators, detailData: { linkIndicators: {} } };
 
   var zeroWidthLinks          = [];
   var deceptiveMailtoLinks    = [];
@@ -193,27 +193,22 @@ function checkLinks(links, trustState) {
   var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, trustState);
   var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedAllUnique, trustState);
 
-  // Persist all flagged link arrays so the "View Links" button can display them.
-  // Stored as a single JSON object keyed by category name. Overwritten on every
-  // analysis; non-fatal if storage fails.
-  try {
-    var linkData = {};
-    if (deceptiveMailtoLinks.length > 0) linkData['Deceptive Mailto Link']        = deceptiveMailtoLinks;
-    if (zeroWidthLinks.length > 0)      linkData['Invisible Unicode in URL']     = zeroWidthLinks;
-    if (percentEncodedLinks.length > 0) linkData['Percent-Encoded Hostname']     = percentEncodedLinks;
-    if (ipLinks.length > 0)             linkData['IP Address Links']             = ipLinks;
-    if (shortenerLinks.length > 0)      linkData['URL Shorteners']               = shortenerLinks;
-    if (punycodeLinks.length > 0)       linkData['Homograph / Punycode Domains'] = punycodeLinks;
-    if (anchorMismatchResult.untrustedLinks.length > 0) linkData['Anchor Text Mismatch']           = anchorMismatchResult.untrustedLinks;
-    if (anchorMismatchResult.trustedLinks.length > 0)   linkData['Anchor Text Mismatch (trusted)'] = anchorMismatchResult.trustedLinks;
-    if (embeddedSuffixResult.untrustedLinks.length > 0) linkData['Embedded Public Suffix']           = embeddedSuffixResult.untrustedLinks;
-    if (embeddedSuffixResult.trustedLinks.length > 0)   linkData['Embedded Public Suffix (trusted)'] = embeddedSuffixResult.trustedLinks;
-    if (excessiveSubdomainLinks.length > 0) linkData['Excessive Subdomains']   = excessiveSubdomainLinks;
-    if (redirectTrackingLinks.length > 0) linkData['Redirect Tracking URLs']       = redirectTrackingLinks;
-    if (httpLinks.length > 0)           linkData['Unencrypted HTTP Links']        = httpLinks;
-    PropertiesService.getUserProperties()
-      .setProperty('fe_link_indicators', JSON.stringify(linkData));
-  } catch (err) { /* non-fatal — detail card shows a "no data" message on read failure */ }
+  // Build the link-indicator detail map for the "View Links" button.
+  // Returned in detailData so the calling app can persist or display it.
+  var linkIndicators = {};
+  if (deceptiveMailtoLinks.length > 0) linkIndicators['Deceptive Mailto Link']        = deceptiveMailtoLinks;
+  if (zeroWidthLinks.length > 0)      linkIndicators['Invisible Unicode in URL']     = zeroWidthLinks;
+  if (percentEncodedLinks.length > 0) linkIndicators['Percent-Encoded Hostname']     = percentEncodedLinks;
+  if (ipLinks.length > 0)             linkIndicators['IP Address Links']             = ipLinks;
+  if (shortenerLinks.length > 0)      linkIndicators['URL Shorteners']               = shortenerLinks;
+  if (punycodeLinks.length > 0)       linkIndicators['Homograph / Punycode Domains'] = punycodeLinks;
+  if (anchorMismatchResult.untrustedLinks.length > 0) linkIndicators['Anchor Text Mismatch']           = anchorMismatchResult.untrustedLinks;
+  if (anchorMismatchResult.trustedLinks.length > 0)   linkIndicators['Anchor Text Mismatch (trusted)'] = anchorMismatchResult.trustedLinks;
+  if (embeddedSuffixResult.untrustedLinks.length > 0) linkIndicators['Embedded Public Suffix']           = embeddedSuffixResult.untrustedLinks;
+  if (embeddedSuffixResult.trustedLinks.length > 0)   linkIndicators['Embedded Public Suffix (trusted)'] = embeddedSuffixResult.trustedLinks;
+  if (excessiveSubdomainLinks.length > 0) linkIndicators['Excessive Subdomains']   = excessiveSubdomainLinks;
+  if (redirectTrackingLinks.length > 0) linkIndicators['Redirect Tracking URLs']       = redirectTrackingLinks;
+  if (httpLinks.length > 0)           linkIndicators['Unencrypted HTTP Links']        = httpLinks;
 
   // Build indicators — one per issue type.
   if (zeroWidthLinks.length > 0) {
@@ -316,7 +311,7 @@ function checkLinks(links, trustState) {
     });
   }
 
-  return indicators;
+  return { indicators: indicators, detailData: { linkIndicators: linkIndicators } };
 }
 
 /**

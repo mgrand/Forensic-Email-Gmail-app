@@ -3,7 +3,7 @@
 function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   trustState = trustState || {};
   var indicators = [];
-  if (!htmlBody) return indicators;
+  if (!htmlBody) return { indicators: indicators, detailData: { hiddenSnippetsSuspicious: [], hiddenSnippetsAmbiguous: [], pixelImgs: [] } };
 
   // 0. Unicode text obfuscation — detects body text written predominantly in
   //    Unicode confusable characters (small capitals, Cyrillic lookalikes, etc.)
@@ -260,18 +260,10 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     // words.length === 0 → empty element or purely nested markup; skip
   }
 
-  // Persist snippets so the "View Elements" button can display them later.
-  // Stored in two separate keys so each button only shows its own elements.
-  // Overwritten on every analysis.
-  try {
-    var props = PropertiesService.getUserProperties();
-    props.setProperty('fe_hidden_snippets_suspicious',
-      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; })));
-    props.setProperty('fe_hidden_snippets_ambiguous',
-      JSON.stringify(hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; })));
-  } catch (err) {
-    // Non-fatal — the detail card will show a "no data" message if read fails
-  }
+  // Collect hidden snippets for the "View Elements" detail card.
+  // Returned in detailData so the calling app can persist or display them.
+  var hiddenSnippetsSuspicious = hiddenSnippets.filter(function(s) { return s.type === 'suspicious'; });
+  var hiddenSnippetsAmbiguous  = hiddenSnippets.filter(function(s) { return s.type === 'ambiguous'; });
 
   if (suspiciousHidden > 0) {
     indicators.push({
@@ -360,12 +352,6 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     pixelImgs.push({ html: tok.raw });
   });
 
-  try {
-    PropertiesService.getUserProperties().setProperty('fe_pixel_imgs', JSON.stringify(pixelImgs));
-  } catch (err) {
-    // Non-fatal — the detail card will show a "no data" message if read fails
-  }
-
   if (pixelCount > 0) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
@@ -401,7 +387,14 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     });
   }
 
-  return indicators;
+  return {
+    indicators: indicators,
+    detailData: {
+      hiddenSnippetsSuspicious: hiddenSnippetsSuspicious,
+      hiddenSnippetsAmbiguous:  hiddenSnippetsAmbiguous,
+      pixelImgs:                pixelImgs
+    }
+  };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

@@ -199,7 +199,9 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](emailData);
             }
 
-            indicators = Array.isArray(result) ? result : [];
+            indicators = Array.isArray(result) ? result
+                       : (result && Array.isArray(result.indicators)) ? result.indicators
+                       : [];
           });
 
           // ── noIndicators ─────────────────────────────────────────────────

@@ -23,6 +23,7 @@
 function analyzeEmailLocally(emailData, message, mods, trustState) {
   trustState = trustState || {};
   var indicators = [];
+  var detailData = {};
   var fromDomain = _extractDomain(emailData.from);
 
   // Normalize body text so that Unicode confusable characters (small capitals,
@@ -34,16 +35,16 @@ function analyzeEmailLocally(emailData, message, mods, trustState) {
   if (mods.auth)          _runModule('Authentication',       function() { return checkAuthentication(emailData.headers, emailData.from); },                                              indicators);
   if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from, emailData.body, trustState); },             indicators);
   if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
-  if (mods.links)         _runModule('Links',                function() { return checkLinks(emailData.links, trustState); },                                                        indicators);
+  if (mods.links)         _runModuleWithDetail('Links',      function() { return checkLinks(emailData.links, trustState); },                                                        indicators, detailData);
   if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain, trustState); },     indicators);
   if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(normalizedBody); },                                                         indicators);
   if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);
-  if (mods.html)          _runModule('HTML',                 function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from, emailData.body, trustState); },             indicators);
+  if (mods.html)          _runModuleWithDetail('HTML',        function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from, emailData.body, trustState); },             indicators, detailData);
 
   var riskRating = _aggregateRisk(indicators);
   var summary    = _buildSummary(riskRating, indicators, mods);
 
-  return { riskRating: riskRating, summary: summary, indicators: indicators, wasTruncated: !!emailData.wasTruncated };
+  return { riskRating: riskRating, summary: summary, indicators: indicators, detailData: detailData, wasTruncated: !!emailData.wasTruncated };
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -347,6 +348,29 @@ function _concat(target, source) {
 function _runModule(name, fn, indicators) {
   try {
     _concat(indicators, fn());
+  } catch (e) {
+    indicators.push({
+      module:      name,
+      severity:    'medium',
+      category:    'Module Error',
+      description: 'The ' + name + ' check failed unexpectedly. Some results may be missing.',
+      errorDetail: name + ' threw: ' + e.toString()
+    });
+  }
+}
+
+// Like _runModule but for check functions that return { indicators, detailData }.
+// Merges the returned detailData keys into the shared detailData accumulator.
+function _runModuleWithDetail(name, fn, indicators, detailData) {
+  try {
+    var result = fn();
+    _concat(indicators, result.indicators);
+    if (result.detailData) {
+      var keys = Object.keys(result.detailData);
+      for (var i = 0; i < keys.length; i++) {
+        detailData[keys[i]] = result.detailData[keys[i]];
+      }
+    }
   } catch (e) {
     indicators.push({
       module:      name,

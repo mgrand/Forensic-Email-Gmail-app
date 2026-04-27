@@ -27,7 +27,7 @@ describe('checkLinks() — Invisible Unicode in URL', function () {
     test(entry.name + ' in href triggers high-severity indicator', function () {
       var ctx       = createAnalyzerContext();
       var url       = 'https://pay' + entry.char + 'pal.com/login';
-      var result    = ctx.checkLinks([{ href: url, text: 'PayPal' }]);
+      var result    = ctx.checkLinks([{ href: url, text: 'PayPal' }]).indicators;
       var indicator = result.find(function (i) {
         return i.category === 'Invisible Unicode in URL';
       });
@@ -39,7 +39,7 @@ describe('checkLinks() — Invisible Unicode in URL', function () {
 
   test('clean URL produces no Invisible Unicode indicator', function () {
     var ctx    = createAnalyzerContext();
-    var result = ctx.checkLinks([{ href: 'https://paypal.com/login', text: 'PayPal' }]);
+    var result = ctx.checkLinks([{ href: 'https://paypal.com/login', text: 'PayPal' }]).indicators;
     var found  = result.find(function (i) {
       return i.category === 'Invisible Unicode in URL';
     });

@@ -47,8 +47,8 @@ function mismatchTrustState(domain) {
 describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
 
   test('untrusted mismatch → one HIGH indicator, no ALLOWLISTED indicator', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -60,7 +60,7 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
 
   test('trusted mismatch → one ALLOWLISTED indicator, no HIGH indicator', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com'));
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com')).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -76,7 +76,7 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
       mismatchLink('evil.com',   'google.com'),   // untrusted
       mismatchLink('tracker.net', 'amazon.com')   // trusted
     ];
-    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net'));
+    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net')).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -88,8 +88,8 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('HIGH indicator carries trustDomain pointing to the untrusted destination domain', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]).indicators;
 
     var high = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch'; });
     expect(high).toBeDefined();
@@ -98,7 +98,7 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
 
   test('ALLOWLISTED indicator carries trustDomain pointing to the trusted destination domain', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com'));
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com')).indicators;
 
     var allowlist = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
     expect(allowlist).toBeDefined();
@@ -111,7 +111,7 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net'));
+    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net')).indicators;
 
     var high      = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -121,10 +121,10 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('link whose anchor domain matches href domain → no anchor mismatch indicators', function () {
-    var ctx = createAnalyzerContext();
+    var ctx        = createAnalyzerContext();
     // text contains "google.com" and href goes to google.com — no mismatch
-    var links = [{ href: 'https://google.com/page', text: 'Visit google.com today' }];
-    var indicators = ctx.checkLinks(links);
+    var links      = [{ href: 'https://google.com/page', text: 'Visit google.com today' }];
+    var indicators = ctx.checkLinks(links).indicators;
 
     var mismatch = indicators.filter(function (i) {
       return i.category === 'Anchor Text Mismatch' ||
@@ -133,32 +133,26 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
     expect(mismatch).toHaveLength(0);
   });
 
-  test('fe_link_indicators stores untrusted links under "Anchor Text Mismatch"', function () {
+  test('detailData.linkIndicators stores untrusted links under "Anchor Text Mismatch"', function () {
     var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    ctx.checkLinks(links, mismatchTrustState('tracker.net'));
-
-    var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
-    var linkData = JSON.parse(raw);
+    var linkData = ctx.checkLinks(links, mismatchTrustState('tracker.net')).detailData.linkIndicators;
 
     expect(linkData['Anchor Text Mismatch']).toBeDefined();
     expect(linkData['Anchor Text Mismatch']).toHaveLength(1);
     expect(linkData['Anchor Text Mismatch'][0].urlDomain).toBe('evil.com');
   });
 
-  test('fe_link_indicators stores trusted links under "Anchor Text Mismatch (trusted)"', function () {
+  test('detailData.linkIndicators stores trusted links under "Anchor Text Mismatch (trusted)"', function () {
     var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    ctx.checkLinks(links, mismatchTrustState('tracker.net'));
-
-    var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
-    var linkData = JSON.parse(raw);
+    var linkData = ctx.checkLinks(links, mismatchTrustState('tracker.net')).detailData.linkIndicators;
 
     expect(linkData['Anchor Text Mismatch (trusted)']).toBeDefined();
     expect(linkData['Anchor Text Mismatch (trusted)']).toHaveLength(1);
@@ -275,7 +269,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
   test('untrusted embedded suffix → one HIGH indicator, no ALLOWLISTED indicator', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -287,7 +281,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
   test('trusted embedded suffix → one ALLOWLISTED indicator, no HIGH indicator', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net'));
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net')).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -303,7 +297,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
       embeddedSuffixLink('evil.net'),    // untrusted
       embeddedSuffixLink('trusted.net')  // trusted
     ];
-    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
+    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net')).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -316,7 +310,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
   test('HIGH indicator carries trustDomain equal to the full untrusted hostname', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]).indicators;
 
     var high = indicators.find(function (i) { return i.category === 'Embedded Public Suffix'; });
     expect(high).toBeDefined();
@@ -325,7 +319,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
 
   test('ALLOWLISTED indicator carries trustDomain equal to the full trusted hostname', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net'));
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net')).indicators;
 
     var allowlist = indicators.find(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
     expect(allowlist).toBeDefined();
@@ -338,7 +332,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
+    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net')).indicators;
 
     var high      = indicators.find(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.find(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -347,32 +341,26 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
     expect(allowlist.allEmbeddedSuffixLinks).toHaveLength(2);
   });
 
-  test('fe_link_indicators stores untrusted links under "Embedded Public Suffix"', function () {
+  test('detailData.linkIndicators stores untrusted links under "Embedded Public Suffix"', function () {
     var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
-
-    var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
-    var linkData = JSON.parse(raw);
+    var linkData = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net')).detailData.linkIndicators;
 
     expect(linkData['Embedded Public Suffix']).toBeDefined();
     expect(linkData['Embedded Public Suffix']).toHaveLength(1);
     expect(linkData['Embedded Public Suffix'][0].embeddedDomain).toBe('amazon.com.evil.net');
   });
 
-  test('fe_link_indicators stores trusted links under "Embedded Public Suffix (trusted)"', function () {
+  test('detailData.linkIndicators stores trusted links under "Embedded Public Suffix (trusted)"', function () {
     var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
-
-    var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
-    var linkData = JSON.parse(raw);
+    var linkData = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net')).detailData.linkIndicators;
 
     expect(linkData['Embedded Public Suffix (trusted)']).toBeDefined();
     expect(linkData['Embedded Public Suffix (trusted)']).toHaveLength(1);
@@ -386,7 +374,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
       { href: 'https://amazon.com.evil.net/page',  text: 'Link A' },
       { href: 'https://amazon.com.evil.net/other', text: 'Link B' }
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links).indicators;
 
     var high = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     expect(high).toHaveLength(1);
@@ -399,7 +387,7 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('attacker.org')
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links).indicators;
 
     var high = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     expect(high).toHaveLength(2);
@@ -501,8 +489,8 @@ function mailtoLink(mailtoAddr, textContent) {
 describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
 
   test('email address in text, different domain → HIGH Anchor Text Mismatch', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')]).indicators;
 
     var high = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     expect(high).toHaveLength(1);
@@ -510,8 +498,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('email address in text, same domain → no indicator', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('help@paypal.com', 'Contact support@paypal.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('help@paypal.com', 'Contact support@paypal.com')]).indicators;
 
     var mismatch = indicators.filter(function (i) {
       return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
@@ -520,8 +508,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('bare domain in text, different domain → HIGH Anchor Text Mismatch', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Visit paypal.com for help')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Visit paypal.com for help')]).indicators;
 
     var high = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     expect(high).toHaveLength(1);
@@ -529,8 +517,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('mailto: href with no @ → no indicator', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('noreply', 'Contact paypal.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('noreply', 'Contact paypal.com')]).indicators;
 
     var mismatch = indicators.filter(function (i) {
       return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
@@ -539,8 +527,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('mailto: empty href → no indicator', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('', 'Contact paypal.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('', 'Contact paypal.com')]).indicators;
 
     var mismatch = indicators.filter(function (i) {
       return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
@@ -549,8 +537,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('no domain or email in anchor text → no indicator', function () {
-    var ctx = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Click here for help')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Click here for help')]).indicators;
 
     var mismatch = indicators.filter(function (i) {
       return i.category === 'Anchor Text Mismatch' || i.category === 'Anchor Text Mismatch (trusted)';
@@ -560,7 +548,7 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
 
   test('trusted mailto: mismatch domain → ALLOWLISTED Anchor Text Mismatch (trusted)', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')], mismatchTrustState('evil.com'));
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')], mismatchTrustState('evil.com')).indicators;
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
