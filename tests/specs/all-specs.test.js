@@ -146,22 +146,10 @@ if (allSpecs.length === 0) {
           beforeAll(function () {
             var ctx = createAnalyzerContext();
 
-            // Build structured trustState from spec.userProperties. Converted
-            // Check modules receive trust decisions via this object directly.
-            // Unconverted modules still read from PropertiesService below until
-            // they are migrated in a subsequent step.
+            // Build structured trustState from spec.userProperties. All Check
+            // modules now accept trustState directly — no PropertiesService
+            // pre-population needed.
             var trustState = buildTrustState(spec.userProperties);
-
-            // Pre-populate UserProperties from spec.userProperties for modules
-            // not yet converted to accept trustState directly (CheckLinks,
-            // CheckHtml, CheckUrgency). Remove each module's entry here as it
-            // is converted.
-            if (spec.userProperties) {
-              var userStore = ctx.PropertiesService.getUserProperties();
-              Object.keys(spec.userProperties).forEach(function (key) {
-                userStore.setProperty(key, spec.userProperties[key]);
-              });
-            }
 
             // Each check*() function in Analyzer.gs has its own signature.
             // Extract the sender domain once for modules that need it.

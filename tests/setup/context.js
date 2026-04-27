@@ -28,22 +28,20 @@ var ANALYZER_FILES = [
 ];
 
 /**
- * Builds a fresh Node.js vm context that contains Google API mocks and has
- * all analyzer source files executed inside it, making all check*() functions
- * available as properties of the returned context object.
+ * Builds a fresh Node.js vm context with all analyzer source files loaded,
+ * making all check*() and analyzeEmailLocally() functions available as
+ * properties of the returned context object.
  *
  * A new context is created for every call so that module-level state
- * (e.g. constants defined with `var`) and the PropertiesService in-memory
- * store are fully isolated between module runs.
+ * (e.g. constants defined with `var`) is fully isolated between tests.
+ * src/core/ no longer references PropertiesService or GmailApp, so neither
+ * mock is injected here.  Pass trustState directly to check functions.
  *
- * @param {Object} [overrides] Optional additional globals to inject into the
- *   context, e.g. a custom PropertiesService with pre-populated properties.
- * @returns {Object} The vm context — call ctx.checkAuthentication(emailData)
+ * @param {Object} [overrides] Optional additional globals to inject.
+ * @returns {Object} The vm context — call ctx.checkAuthentication(headers, from)
  *   etc. to invoke individual module functions.
  */
 function createAnalyzerContext(overrides) {
-  var gmailMock  = require('../mocks/gmail-app');
-  var propsMock  = require('../mocks/properties-service');
   var loggerMock = require('../mocks/logger');
 
   // Share Jest's coverage object with the vm so that instrumented .gs source
@@ -52,15 +50,8 @@ function createAnalyzerContext(overrides) {
 
   var context = Object.assign(
     {
-      // Google API stubs visible to source files at load time and call time.
-      GmailApp:          gmailMock.create(),
-      PropertiesService: propsMock.create(),
-      Logger:            loggerMock.create(),
-
-      // Make console available in case any debug logging uses it directly.
+      Logger:  loggerMock.create(),
       console: console,
-
-      // Coverage sink: instrumented .gs files write here via __coverage__[path].
       __coverage__: global.__coverage__,
     },
     overrides || {}
