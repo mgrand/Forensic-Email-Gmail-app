@@ -27,7 +27,8 @@
 // Structural checks (phone number in subject, vishing, transaction injection,
 // fake support hotline) are unchanged — they test non-wording signals.
 
-function checkUrgencyLanguage(body, subject, fromDomain) {
+function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
+  trustState = trustState || {};
   var indicators = [];
   if (!body) return indicators;
 
@@ -110,7 +111,7 @@ function checkUrgencyLanguage(body, subject, fromDomain) {
   // ── Threats & Intimidation: regex (second-person proximity required) ───────
 
   var threatsTrusted = fromDomain
-    ? !!PropertiesService.getUserProperties().getProperty(TRUST_KEYS.THREATS + fromDomain)
+    ? !!(trustState.threats || {})[fromDomain]
     : false;
 
   var threatsMatched = [];

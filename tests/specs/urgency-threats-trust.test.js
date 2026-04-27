@@ -13,7 +13,6 @@
  */
 
 const { createAnalyzerContext } = require('../setup/context');
-const propsMock = require('../mocks/properties-service');
 
 // Body text that reliably triggers Threats & Intimidation (second-person threat
 // phrasings from the urgency-threats-fire.eml fixture).
@@ -23,14 +22,8 @@ var THREAT_BODY =
 
 var SENDER_DOMAIN = 'debt-recovery-example.com';
 
-/**
- * Returns a PropertiesService mock with the given sender domain pre-trusted
- * for Threats & Intimidation.
- */
-function propsWithThreatsTrust(domain) {
-  var props = propsMock.create();
-  props.getUserProperties().setProperty('trustedThreatsFrom.' + domain, '2026-03-27T12:00:00Z');
-  return props;
+function threatsTrustState(domain) {
+  return { threats: { [domain]: '2026-03-27T12:00:00Z' } };
 }
 
 // ---------------------------------------------------------------------------
@@ -41,7 +34,7 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
 
   test('untrusted sender → HIGH indicator with category "Threats & Intimidation"', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN);
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN, {});
 
     var threats = indicators.filter(function (i) {
       return i.category === 'Threats & Intimidation';
@@ -51,10 +44,8 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
   });
 
   test('trusted sender → ALLOWLISTED indicator with category "Threats & Intimidation (trusted)"', function () {
-    var ctx = createAnalyzerContext({
-      PropertiesService: propsWithThreatsTrust(SENDER_DOMAIN)
-    });
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN, threatsTrustState(SENDER_DOMAIN));
 
     var trusted = indicators.filter(function (i) {
       return i.category === 'Threats & Intimidation (trusted)';
@@ -69,7 +60,7 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
 
   test('untrusted indicator carries senderDomain for the trust switch', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN);
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN, {});
 
     var threat = indicators.find(function (i) {
       return i.category === 'Threats & Intimidation';
@@ -79,10 +70,8 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
   });
 
   test('trusted indicator carries senderDomain for the trust switch', function () {
-    var ctx = createAnalyzerContext({
-      PropertiesService: propsWithThreatsTrust(SENDER_DOMAIN)
-    });
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN, threatsTrustState(SENDER_DOMAIN));
 
     var trusted = indicators.find(function (i) {
       return i.category === 'Threats & Intimidation (trusted)';
@@ -93,7 +82,7 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
 
   test('no fromDomain → indicator has no senderDomain property', function () {
     var ctx        = createAnalyzerContext();
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', '');
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', '', {});
 
     var threat = indicators.find(function (i) {
       return i.category === 'Threats & Intimidation';
@@ -103,10 +92,8 @@ describe('checkUrgencyLanguage() — Threats & Intimidation trust awareness', fu
   });
 
   test('different domain trusted → sender with different domain still produces HIGH', function () {
-    var ctx = createAnalyzerContext({
-      PropertiesService: propsWithThreatsTrust('other-domain.com')
-    });
-    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkUrgencyLanguage(THREAT_BODY, '', SENDER_DOMAIN, threatsTrustState('other-domain.com'));
 
     var threats = indicators.filter(function (i) {
       return i.category === 'Threats & Intimidation';

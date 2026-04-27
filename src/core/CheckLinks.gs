@@ -1,16 +1,9 @@
 // CheckLinks.gs — Module 4: Suspicious Links
 
-function checkLinks(links) {
+function checkLinks(links, trustState) {
+  trustState = trustState || {};
   var indicators = [];
   if (!links || links.length === 0) return indicators;
-
-  // Read all user properties once for trust-status lookups below.
-  var userProps;
-  try {
-    userProps = PropertiesService.getUserProperties().getProperties();
-  } catch (err) {
-    userProps = {};
-  }
 
   var zeroWidthLinks          = [];
   var deceptiveMailtoLinks    = [];
@@ -197,8 +190,8 @@ function checkLinks(links) {
     return l.embeddedDomain;
   });
 
-  var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, userProps);
-  var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedAllUnique, userProps);
+  var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, trustState);
+  var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedAllUnique, trustState);
 
   // Persist all flagged link arrays so the "View Links" button can display them.
   // Stored as a single JSON object keyed by category name. Overwritten on every
@@ -336,14 +329,15 @@ function checkLinks(links) {
  * revokeTrustDomain() so that the indicator descriptions are always consistent.
  *
  * @param {{textDomain: string, urlDomain: string}[]} allPairs - deduplicated pairs
- * @param {Object} userProps - flat properties object from getProperties()
+ * @param {Object} trustState - structured trust object (trustState.mismatch keyed by domain)
  * @returns {{ indicators: Object[], untrustedLinks: Object[], trustedLinks: Object[] }}
  */
-function _buildAnchorMismatchIndicators(allPairs, userProps) {
+function _buildAnchorMismatchIndicators(allPairs, trustState) {
+  var mismatchTrust = (trustState && trustState.mismatch) || {};
   var untrusted = [];
   var trusted   = [];
   allPairs.forEach(function(pair) {
-    if (userProps[TRUST_KEYS.MISMATCH + pair.urlDomain]) {
+    if (mismatchTrust[pair.urlDomain]) {
       trusted.push(pair);
     } else {
       untrusted.push(pair);
@@ -405,14 +399,15 @@ function _buildAnchorMismatchIndicators(allPairs, userProps) {
  * revokeEmbeddedSuffixTrust() so that the indicator descriptions are always consistent.
  *
  * @param {{url: string, text: string, embeddedDomain: string}[]} allLinks - all flagged links
- * @param {Object} userProps - flat properties object from getProperties()
+ * @param {Object} trustState - structured trust object (trustState.embeddedSuffix keyed by domain)
  * @returns {{ indicators: Object[], untrustedLinks: Object[], trustedLinks: Object[] }}
  */
-function _buildEmbeddedSuffixIndicators(allLinks, userProps) {
+function _buildEmbeddedSuffixIndicators(allLinks, trustState) {
+  var embeddedTrust = (trustState && trustState.embeddedSuffix) || {};
   var untrusted = [];
   var trusted   = [];
   allLinks.forEach(function(link) {
-    if (userProps[TRUST_KEYS.EMBEDDED_SUFFIX + link.embeddedDomain]) {
+    if (embeddedTrust[link.embeddedDomain]) {
       trusted.push(link);
     } else {
       untrusted.push(link);

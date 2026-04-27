@@ -377,10 +377,23 @@ function _handleRebuildTrustSwitch(e, opts) {
     return ind.category !== opts.category && ind.category !== trustedCat;
   });
 
-  // Rebuild indicators based on current trust state.
+  // Rebuild indicators based on current trust state. Convert flat props to a
+  // trustState object so _buildAnchorMismatchIndicators and
+  // _buildEmbeddedSuffixIndicators (which now accept trustState) work correctly.
   if (allData) {
     var currentProps = props.getProperties();
-    var rebuilt = opts.rebuildFn(allData, currentProps);
+    var rebuildTrust = {};
+    Object.keys(currentProps).forEach(function(k) {
+      if (k.indexOf(TRUST_KEYS.MISMATCH) === 0) {
+        rebuildTrust.mismatch = rebuildTrust.mismatch || {};
+        rebuildTrust.mismatch[k.slice(TRUST_KEYS.MISMATCH.length)] = currentProps[k];
+      }
+      if (k.indexOf(TRUST_KEYS.EMBEDDED_SUFFIX) === 0) {
+        rebuildTrust.embeddedSuffix = rebuildTrust.embeddedSuffix || {};
+        rebuildTrust.embeddedSuffix[k.slice(TRUST_KEYS.EMBEDDED_SUFFIX.length)] = currentProps[k];
+      }
+    });
+    var rebuilt = opts.rebuildFn(allData, rebuildTrust);
     rebuilt.indicators.forEach(function(ind) { result.indicators.push(ind); });
 
     // Update the stored link data so "View Links" reflects the new split.

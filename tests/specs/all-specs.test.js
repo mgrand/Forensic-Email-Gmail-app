@@ -31,6 +31,41 @@ const { createAnalyzerContext } = require('../setup/context');
 const { matchIndicators, assertAbsentCategories } = require('../lib/matcher');
 
 // ---------------------------------------------------------------------------
+// Convert spec.userProperties flat map to structured trustState object.
+// Maps each TRUST_KEYS prefix to the corresponding trustState field name so
+// specs that previously tested trust via PropertiesService injection work
+// unchanged after Check modules are converted to accept trustState directly.
+// ---------------------------------------------------------------------------
+
+var PROP_PREFIX_TO_TRUST_KEY = {
+  'trustedMismatch.':           'mismatch',
+  'trustedEmbeddedSuffix.':     'embeddedSuffix',
+  'trustedReplyTo.':            'replyTo',
+  'trustedReplyToAddr.':        'replyToAddr',
+  'trustedSender.':             'sender',
+  'trustedReturnPath.':         'returnPath',
+  'trustedMassRecipientFrom.':  'massRecipient',
+  'trustedThreatsFrom.':        'threats',
+  'trustedImageHeavyFrom.':     'imageHeavy',
+  'trustedRecipientMismatch.':  'recipientMismatch',
+};
+
+function buildTrustState(userProperties) {
+  var ts = {};
+  Object.keys(userProperties || {}).forEach(function (propKey) {
+    Object.keys(PROP_PREFIX_TO_TRUST_KEY).forEach(function (prefix) {
+      if (propKey.indexOf(prefix) === 0) {
+        var tsKey  = PROP_PREFIX_TO_TRUST_KEY[prefix];
+        var suffix = propKey.slice(prefix.length);
+        if (!ts[tsKey]) ts[tsKey] = {};
+        ts[tsKey][suffix] = userProperties[propKey];
+      }
+    });
+  });
+  return ts;
+}
+
+// ---------------------------------------------------------------------------
 // Module key → Analyzer.gs function name mapping
 // ---------------------------------------------------------------------------
 
@@ -111,10 +146,16 @@ if (allSpecs.length === 0) {
           beforeAll(function () {
             var ctx = createAnalyzerContext();
 
-            // Pre-populate UserProperties from spec.userProperties if present.
-            // This lets specs simulate trust state (e.g. trustedReplyTo.*,
-            // trustedThreatsFrom.*, trustedImageHeavy.*) so that allowlisted
-            // indicator variants can be tested without a live UI interaction.
+            // Build structured trustState from spec.userProperties. Converted
+            // Check modules receive trust decisions via this object directly.
+            // Unconverted modules still read from PropertiesService below until
+            // they are migrated in a subsequent step.
+            var trustState = buildTrustState(spec.userProperties);
+
+            // Pre-populate UserProperties from spec.userProperties for modules
+            // not yet converted to accept trustState directly (CheckLinks,
+            // CheckHtml, CheckUrgency). Remove each module's entry here as it
+            // is converted.
             if (spec.userProperties) {
               var userStore = ctx.PropertiesService.getUserProperties();
               Object.keys(spec.userProperties).forEach(function (key) {
@@ -134,16 +175,16 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](emailData.headers, emailData.from);
                 break;
               case 'routing':
-                result = ctx[fnName](emailData.headers, emailData.from, emailData.body);
+                result = ctx[fnName](emailData.headers, emailData.from, emailData.body, trustState);
                 break;
               case 'typosquatting':
                 result = ctx[fnName](emailData.from, _fromDomain);
                 break;
               case 'links':
-                result = ctx[fnName](emailData.links);
+                result = ctx[fnName](emailData.links, trustState);
                 break;
               case 'urgency':
-                result = ctx[fnName](emailData.bodyForUrgency || emailData.body, emailData.subject, _fromDomain);
+                result = ctx[fnName](emailData.bodyForUrgency || emailData.body, emailData.subject, _fromDomain, trustState);
                 break;
               case 'credentials':
                 result = ctx[fnName](emailData.body);
@@ -152,7 +193,7 @@ if (allSpecs.length === 0) {
                 result = ctx[fnName](msgMock);
                 break;
               case 'html':
-                result = ctx[fnName](emailData.htmlBody, emailData.from, emailData.body);
+                result = ctx[fnName](emailData.htmlBody, emailData.from, emailData.body, trustState);
                 break;
               default:
                 result = ctx[fnName](emailData);

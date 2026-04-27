@@ -1,6 +1,7 @@
 // CheckRouting.gs — Module 2: Email Routing
 
-function checkEmailRouting(headers, from, plainBody) {
+function checkEmailRouting(headers, from, plainBody, trustState) {
+  trustState = trustState || {};
   var indicators = [];
 
   // Parse "Display Name <email@domain.com>" or bare "email@domain.com"
@@ -56,9 +57,8 @@ function checkEmailRouting(headers, from, plainBody) {
       // sender/reply-to address pair (e.g. "x@a.com → y@b.com").
       var domainPair  = fromDomain + ' ' + replyToDomain;
       var addressPair = emailAddress + ' ' + replyToEmail;
-      var props = PropertiesService.getUserProperties();
-      var isDomainTrusted  = !!props.getProperty(TRUST_KEYS.REPLY_TO + domainPair);
-      var isAddressTrusted = !!props.getProperty(TRUST_KEYS.REPLY_TO_ADDR + addressPair);
+      var isDomainTrusted  = !!(trustState.replyTo    || {})[domainPair];
+      var isAddressTrusted = !!(trustState.replyToAddr || {})[addressPair];
       var isTrusted = isDomainTrusted || isAddressTrusted;
       var trustInd  = _trustAwareIndicator('medium', 'Reply-To Mismatch', isTrusted);
       indicators.push({
@@ -165,8 +165,7 @@ function checkEmailRouting(headers, from, plainBody) {
         // addresses are present there is no single unambiguous forwarding source.
         var toAddress    = toAddresses.length === 1 ? toAddresses[0] : null;
         var isTrustedRAM = toAddress
-          ? !!PropertiesService.getUserProperties()
-                .getProperty(TRUST_KEYS.RECIPIENT_MISMATCH + toAddress)
+          ? !!(trustState.recipientMismatch || {})[toAddress]
           : false;
         var ramInd = _trustAwareIndicator(recipientSeverity, 'Recipient Address Mismatch', isTrustedRAM);
         indicators.push({
@@ -291,8 +290,7 @@ function checkEmailRouting(headers, from, plainBody) {
         if (!marketingEspDomain) marketingEspDomain = senderDomain;
       } else {
         var senderPair    = fromDomain + ' ' + senderDomain;
-        var senderTrusted = !!PropertiesService.getUserProperties()
-                              .getProperty(TRUST_KEYS.SENDER + senderPair);
+        var senderTrusted = !!(trustState.sender || {})[senderPair];
         var senderInd     = _trustAwareIndicator('low', 'Sender Header Mismatch', senderTrusted);
         indicators.push({
           module: 'Email Routing',
@@ -322,8 +320,7 @@ function checkEmailRouting(headers, from, plainBody) {
         if (!marketingEspDomain) marketingEspDomain = rpDomain;
       } else {
         var rpPair    = fromDomain + ' ' + rpDomain;
-        var rpTrusted = !!PropertiesService.getUserProperties()
-                          .getProperty(TRUST_KEYS.RETURN_PATH + rpPair);
+        var rpTrusted = !!(trustState.returnPath || {})[rpPair];
         var rpInd     = _trustAwareIndicator('info', 'Return-Path Mismatch', rpTrusted);
         indicators.push({
           module: 'Email Routing',
@@ -367,8 +364,7 @@ function checkEmailRouting(headers, from, plainBody) {
   });
   if (recipientDomains.length > CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD) {
     var massRecipientTrusted = emailAddress
-      ? !!PropertiesService.getUserProperties()
-            .getProperty(TRUST_KEYS.MASS_RECIPIENT + emailAddress)
+      ? !!(trustState.massRecipient || {})[emailAddress]
       : false;
     var massInd = _trustAwareIndicator('medium', 'Mass Multi-Domain Recipient List', massRecipientTrusted);
     indicators.push({

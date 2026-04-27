@@ -5,19 +5,18 @@
  *
  * Tests for the Anchor Text Mismatch trust feature:
  *   - checkLinks() produces HIGH / ALLOWLISTED indicators based on
- *     trustedMismatch.* UserProperties entries.
+ *     trustState.mismatch entries.
  *   - _buildAnchorMismatchIndicators() splits pairs correctly and returns
  *     the right indicator objects and link arrays.
  *
  * Also tests the parallel Embedded Public Suffix trust feature:
  *   - checkLinks() produces HIGH / ALLOWLISTED indicators based on
- *     trustedEmbeddedSuffix.* UserProperties entries.
+ *     trustState.embeddedSuffix entries.
  *   - _buildEmbeddedSuffixIndicators() splits links correctly and returns
  *     the right indicator objects and link arrays.
  */
 
 const { createAnalyzerContext } = require('../setup/context');
-const propsMock = require('../mocks/properties-service');
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -35,12 +34,10 @@ function mismatchLink(urlDomain, textDomain) {
 }
 
 /**
- * Returns a PropertiesService mock with the given domain pre-trusted.
+ * Returns a trustState with the given domain pre-trusted for anchor mismatch.
  */
-function propsWithTrust(domain) {
-  var props = propsMock.create();
-  props.getUserProperties().setProperty('trustedMismatch.' + domain, '2026-03-08T12:00:00Z');
-  return props;
+function mismatchTrustState(domain) {
+  return { mismatch: { [domain]: '2026-03-08T12:00:00Z' } };
 }
 
 // ---------------------------------------------------------------------------
@@ -62,8 +59,8 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('trusted mismatch → one ALLOWLISTED indicator, no HIGH indicator', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('evil.com') });
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com'));
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -74,12 +71,12 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('mixed mismatches (one trusted, one not) → both HIGH and ALLOWLISTED indicators', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('tracker.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',   'google.com'),   // untrusted
       mismatchLink('tracker.net', 'amazon.com')   // trusted
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net'));
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -100,8 +97,8 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('ALLOWLISTED indicator carries trustDomain pointing to the trusted destination domain', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('evil.com') });
-    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mismatchLink('evil.com', 'google.com')], mismatchTrustState('evil.com'));
 
     var allowlist = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
     expect(allowlist).toBeDefined();
@@ -109,12 +106,12 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('both indicator types carry allAnchorMismatches listing all pairs', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('tracker.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links, mismatchTrustState('tracker.net'));
 
     var high      = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.find(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
@@ -137,12 +134,12 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('fe_link_indicators stores untrusted links under "Anchor Text Mismatch"', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('tracker.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    ctx.checkLinks(links);
+    ctx.checkLinks(links, mismatchTrustState('tracker.net'));
 
     var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
     var linkData = JSON.parse(raw);
@@ -153,12 +150,12 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
   });
 
   test('fe_link_indicators stores trusted links under "Anchor Text Mismatch (trusted)"', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('tracker.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       mismatchLink('evil.com',    'google.com'),
       mismatchLink('tracker.net', 'amazon.com')
     ];
-    ctx.checkLinks(links);
+    ctx.checkLinks(links, mismatchTrustState('tracker.net'));
 
     var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
     var linkData = JSON.parse(raw);
@@ -199,8 +196,7 @@ describe('_buildAnchorMismatchIndicators()', function () {
 
   test('all trusted → one ALLOWLISTED indicator, no HIGH, empty untrustedLinks', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedMismatch.evil.com': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildAnchorMismatchIndicators([PAIR_A], props);
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_A], { mismatch: { 'evil.com': '2026-03-08T12:00:00Z' } });
 
     expect(result.indicators).toHaveLength(1);
     expect(result.indicators[0].severity).toBe('allowlisted');
@@ -211,8 +207,7 @@ describe('_buildAnchorMismatchIndicators()', function () {
 
   test('mixed pairs → two indicators, correct split of link arrays', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedMismatch.tracker.net': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], props);
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], { mismatch: { 'tracker.net': '2026-03-08T12:00:00Z' } });
 
     expect(result.indicators).toHaveLength(2);
     expect(result.untrustedLinks).toHaveLength(1);
@@ -230,12 +225,10 @@ describe('_buildAnchorMismatchIndicators()', function () {
   });
 
   test('ALLOWLISTED indicator trustDomain is the first trusted urlDomain', function () {
-    var ctx   = createAnalyzerContext();
-    var props = {
-      'trustedMismatch.evil.com':    '2026-03-08T12:00:00Z',
-      'trustedMismatch.tracker.net': '2026-03-08T12:00:00Z'
-    };
-    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], props);
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], {
+      mismatch: { 'evil.com': '2026-03-08T12:00:00Z', 'tracker.net': '2026-03-08T12:00:00Z' }
+    });
 
     var allowlist = result.indicators.find(function (i) { return i.severity === 'allowlisted'; });
     expect(allowlist.trustDomain).toBe('evil.com');
@@ -243,8 +236,7 @@ describe('_buildAnchorMismatchIndicators()', function () {
 
   test('indicators carry allAnchorMismatches with the full input pair list', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedMismatch.tracker.net': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], props);
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_A, PAIR_B], { mismatch: { 'tracker.net': '2026-03-08T12:00:00Z' } });
 
     result.indicators.forEach(function (ind) {
       expect(ind.allAnchorMismatches).toHaveLength(2);
@@ -272,14 +264,11 @@ function embeddedSuffixLink(registeredDomain) {
 }
 
 /**
- * Returns a PropertiesService mock with the full hostname produced by
- * embeddedSuffixLink(registeredDomain) pre-trusted for Embedded Public Suffix.
- * e.g. propsWithEmbeddedSuffixTrust('evil.net') trusts 'amazon.com.evil.net'.
+ * Returns a trustState with the full hostname pre-trusted for Embedded Public Suffix.
+ * e.g. embeddedSuffixTrustState('evil.net') trusts 'amazon.com.evil.net'.
  */
-function propsWithEmbeddedSuffixTrust(registeredDomain) {
-  var props = propsMock.create();
-  props.getUserProperties().setProperty('trustedEmbeddedSuffix.amazon.com.' + registeredDomain, '2026-03-08T12:00:00Z');
-  return props;
+function embeddedSuffixTrustState(registeredDomain) {
+  return { embeddedSuffix: { ['amazon.com.' + registeredDomain]: '2026-03-08T12:00:00Z' } };
 }
 
 describe('checkLinks() — Embedded Public Suffix trust awareness', function () {
@@ -297,8 +286,8 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('trusted embedded suffix → one ALLOWLISTED indicator, no HIGH indicator', function () {
-    var ctx        = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('evil.net') });
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net'));
 
     var high      = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -309,12 +298,12 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('mixed links (one trusted domain, one not) → both HIGH and ALLOWLISTED indicators', function () {
-    var ctx   = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('trusted.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),    // untrusted
       embeddedSuffixLink('trusted.net')  // trusted
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
 
     var high      = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -335,8 +324,8 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('ALLOWLISTED indicator carries trustDomain equal to the full trusted hostname', function () {
-    var ctx        = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('evil.net') });
-    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([embeddedSuffixLink('evil.net')], embeddedSuffixTrustState('evil.net'));
 
     var allowlist = indicators.find(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
     expect(allowlist).toBeDefined();
@@ -344,12 +333,12 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('both indicator types carry allEmbeddedSuffixLinks listing all flagged links', function () {
-    var ctx   = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('trusted.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    var indicators = ctx.checkLinks(links);
+    var indicators = ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
 
     var high      = indicators.find(function (i) { return i.category === 'Embedded Public Suffix'; });
     var allowlist = indicators.find(function (i) { return i.category === 'Embedded Public Suffix (trusted)'; });
@@ -359,12 +348,12 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('fe_link_indicators stores untrusted links under "Embedded Public Suffix"', function () {
-    var ctx   = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('trusted.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    ctx.checkLinks(links);
+    ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
 
     var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
     var linkData = JSON.parse(raw);
@@ -375,12 +364,12 @@ describe('checkLinks() — Embedded Public Suffix trust awareness', function () 
   });
 
   test('fe_link_indicators stores trusted links under "Embedded Public Suffix (trusted)"', function () {
-    var ctx   = createAnalyzerContext({ PropertiesService: propsWithEmbeddedSuffixTrust('trusted.net') });
+    var ctx   = createAnalyzerContext();
     var links = [
       embeddedSuffixLink('evil.net'),
       embeddedSuffixLink('trusted.net')
     ];
-    ctx.checkLinks(links);
+    ctx.checkLinks(links, embeddedSuffixTrustState('trusted.net'));
 
     var raw      = ctx.PropertiesService.getUserProperties().getProperty('fe_link_indicators');
     var linkData = JSON.parse(raw);
@@ -450,8 +439,7 @@ describe('_buildEmbeddedSuffixIndicators()', function () {
 
   test('all trusted → one ALLOWLISTED indicator, no HIGH, empty untrustedLinks', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedEmbeddedSuffix.evil.net': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A], props);
+    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A], { embeddedSuffix: { 'evil.net': '2026-03-08T12:00:00Z' } });
 
     expect(result.indicators).toHaveLength(1);
     expect(result.indicators[0].severity).toBe('allowlisted');
@@ -462,8 +450,7 @@ describe('_buildEmbeddedSuffixIndicators()', function () {
 
   test('mixed links → two indicators, correct split of link arrays', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedEmbeddedSuffix.attacker.org': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], props);
+    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], { embeddedSuffix: { 'attacker.org': '2026-03-08T12:00:00Z' } });
 
     expect(result.indicators).toHaveLength(2);
     expect(result.untrustedLinks).toHaveLength(1);
@@ -481,12 +468,10 @@ describe('_buildEmbeddedSuffixIndicators()', function () {
   });
 
   test('ALLOWLISTED indicator trustDomain is the first trusted embeddedDomain', function () {
-    var ctx   = createAnalyzerContext();
-    var props = {
-      'trustedEmbeddedSuffix.evil.net':    '2026-03-08T12:00:00Z',
-      'trustedEmbeddedSuffix.attacker.org': '2026-03-08T12:00:00Z'
-    };
-    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], props);
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], {
+      embeddedSuffix: { 'evil.net': '2026-03-08T12:00:00Z', 'attacker.org': '2026-03-08T12:00:00Z' }
+    });
 
     var allowlist = result.indicators.find(function (i) { return i.severity === 'allowlisted'; });
     expect(allowlist.trustDomain).toBe('evil.net');
@@ -494,8 +479,7 @@ describe('_buildEmbeddedSuffixIndicators()', function () {
 
   test('indicators carry allEmbeddedSuffixLinks with the full input link list', function () {
     var ctx    = createAnalyzerContext();
-    var props  = { 'trustedEmbeddedSuffix.attacker.org': '2026-03-08T12:00:00Z' };
-    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], props);
+    var result = ctx._buildEmbeddedSuffixIndicators([LINK_A, LINK_B], { embeddedSuffix: { 'attacker.org': '2026-03-08T12:00:00Z' } });
 
     result.indicators.forEach(function (ind) {
       expect(ind.allEmbeddedSuffixLinks).toHaveLength(2);
@@ -575,8 +559,8 @@ describe('checkLinks() — mailto: Anchor Text Mismatch', function () {
   });
 
   test('trusted mailto: mismatch domain → ALLOWLISTED Anchor Text Mismatch (trusted)', function () {
-    var ctx = createAnalyzerContext({ PropertiesService: propsWithTrust('evil.com') });
-    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')]);
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks([mailtoLink('phisher@evil.com', 'Contact support@paypal.com')], mismatchTrustState('evil.com'));
 
     var high      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
     var allowlist = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });

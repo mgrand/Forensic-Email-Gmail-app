@@ -1,6 +1,7 @@
 // CheckHtml.gs — Module 8: HTML Manipulation
 
-function checkHtmlManipulation(htmlBody, fromHeader, body) {
+function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
+  trustState = trustState || {};
   var indicators = [];
   if (!htmlBody) return indicators;
 
@@ -386,7 +387,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body) {
   if (imgCount >= CONFIG.IMAGE_ONLY_MIN_IMAGES && wordCount < CONFIG.IMAGE_ONLY_MAX_WORDS) {
     var fromAddress = _extractAddresses(fromHeader)[0] || null;
     var imgHeavyTrusted = fromAddress
-      ? !!PropertiesService.getUserProperties().getProperty(TRUST_KEYS.IMAGE_HEAVY + fromAddress)
+      ? !!(trustState.imageHeavy || {})[fromAddress]
       : false;
     var imgInd = _trustAwareIndicator('medium', 'Image-Heavy Email', imgHeavyTrusted);
     indicators.push({
