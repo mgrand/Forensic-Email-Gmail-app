@@ -1,0 +1,21 @@
+{
+  "email": "legitimate/You've been selected for a paid survey!.eml",
+  "_description": "Legitimate paid survey invitation — Mass Marketing, Excessive Subdomains, Redirect Tracking URLs, and Unencrypted HTTP Links should fire; Prize / Lottery Scam must not fire",
+  "modules": {
+    "routing": {
+      "indicators": [
+        { "severity": "low", "category": "Mass Marketing" }
+      ]
+    },
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Excessive Subdomains" },
+        { "severity": "low", "category": "Redirect Tracking URLs" },
+        { "severity": "low", "category": "Unencrypted HTTP Links" }
+      ]
+    },
+    "urgency": {
+      "absentCategories": ["Prize / Lottery Scam"]
+    }
+  }
+}

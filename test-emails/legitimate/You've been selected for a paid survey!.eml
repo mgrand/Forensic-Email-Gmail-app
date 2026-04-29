@@ -1,0 +1,564 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:5dd3:0:b0:50b:438c:414c with SMTP id e19csp2366249qtx;
+        Mon, 13 Apr 2026 16:00:47 -0700 (PDT)
+X-Received: by 2002:a05:620a:44cf:b0:8cf:dc6a:18c6 with SMTP id af79cd13be357-8ddcf6b5c80mr2299360485a.50.1776121245388;
+        Mon, 13 Apr 2026 16:00:45 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1776121245; cv=none;
+        d=google.com; s=arc-20240605;
+        b=NHYK5bs1/HZrC1Oys81vOG/tqkalrzk13HAi42yhSSA4XqrFdKAsvEmTkGaMjDDyfp
+         RdPjMk/4+vSYPggy8piC2WsHJM/L5Suh6SywnZiOYssyjmaQ00YWZpM5pHoAjUIhR3z6
+         jPqbjHGWIUHHoDlsozIC8nAt+5EQKQaPg+tD9X9sIzCvo5mRW3lQR2eL1N3uC6L++NCX
+         v+7MdH8zm5sp5h/+Us7gGbjAunpuJnf3SOyRVyZiN1sNLeiB7GN154N6fnT/rASMNf//
+         V6Td1hLd5WQ1gFpyYk8ru9HjbR4Srs2l8xFFiyL4IJq0SVik+QUtAsKMCmCVImHuTDtK
+         lWCg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:mime-version:subject:message-id:to:from:date
+         :dkim-signature:dkim-signature;
+        bh=659wdUUy+X9I7Eu0Jz635TkcW8yO3IWrn8mPWMjLUGc=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=hnq4VzCN/OsSXwImptd1RqRZf4CbtUC09QQzFpGe7zOLl49xKXZjA11bXVi9pW0PAg
+         22u727IFopMRzE0xS3+zxYxvTJv2OeKbtPLKuh9or9aVDTjMJHGvPxBDleCRmGEH419j
+         d7rVQTRUywGLorJ9n3ohTg84U5EQhHJXfk852z1Aeyqk8aLPU/cWkK9C2AtE/dK+b3pV
+         +GmJOpFkWFU0pco7orYq/tzz+hgW7oay+wasWfe8gChtGAmtpAEqLdLvK1eHxLltJYDl
+         VWbPLpy6aC88m1De3hoDTnT+pWR1yqJgIV0uNQTWpo5c4IIJcKQ5IftV9YoD9P3wDy1S
+         UeSw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@uriux.com header.s=twr3rptbr6h5pzpbedoke72agbzrnbd7 header.b=WnQGNIIQ;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="lmpt/rfv";
+       spf=pass (google.com: domain of 0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com designates 54.240.8.30 as permitted sender) smtp.mailfrom=0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=uriux.com
+Return-Path: <0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com>
+Received: from a8-30.smtp-out.amazonses.com (a8-30.smtp-out.amazonses.com. [54.240.8.30])
+        by mx.google.com with ESMTPS id af79cd13be357-8ddb9738d6esi1220632585a.180.2026.04.13.16.00.44
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 13 Apr 2026 16:00:44 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com designates 54.240.8.30 as permitted sender) client-ip=54.240.8.30;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@uriux.com header.s=twr3rptbr6h5pzpbedoke72agbzrnbd7 header.b=WnQGNIIQ;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b="lmpt/rfv";
+       spf=pass (google.com: domain of 0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com designates 54.240.8.30 as permitted sender) smtp.mailfrom=0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@amazonses.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=uriux.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=twr3rptbr6h5pzpbedoke72agbzrnbd7; d=uriux.com; t=1776121244;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type;
+	bh=NqfyhF4+0Ac5nTyz0HDuOqOEcd420ZypFYJqgxX+MeY=;
+	b=WnQGNIIQfGPX41eq/qgWQ3dyRJrEPRnEaW+yYNnA9f3uOHGsVHqanUztsAua+rNM
+	FxPSJ2bZN0s5Tv/atlACFXincuRUyo2Gh9MFo0xZpuDSCrrVoycOvjavRhMe+qy/kRt
+	3yWhSIoJ9xRKgdvdv5kxQMcegCPr6xEYyFOqjzHrpxJIQ1AJs1jJ2K+FuUFj0d7cRm8
+	CN1VDgl2njKOTKMGEoL5hprPtsKw0lGIddUE3AflQIq+X+AAfNMqyzQ1fW+ksHLGOzP
+	/sj/CFW3mIFx3sFCaGYK5zBhOQfxklZr7Woi9Leo4O0GXZFUf9A0muBB+XGd/A81EYc
+	xNcFLlhaHw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1776121244;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:Feedback-ID;
+	bh=NqfyhF4+0Ac5nTyz0HDuOqOEcd420ZypFYJqgxX+MeY=;
+	b=lmpt/rfvFnycEkJA6hj17+lPD/rkpeNrelaQngDxVI+IG7BD8Ial6U4vKVVn/0ye
+	2Bo4xrNCp05hlufyHxHssk46GPSeWnJapImE5h1OOFSUYkjX4SyqnCqjYE/oTinIhCM
+	9vJd7Tfje4PFjKM4nDGDqXw6HFh/XlGAdUEEzZFk=
+Date: Mon, 13 Apr 2026 23:00:43 +0000
+From: =?utf-8?B?UGFuZWwgUHJv?= <panelpro@uriux.com>
+To: mgrand@markgrand.com
+Message-ID: <0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000@email.amazonses.com>
+Subject: =?utf-8?B?WW91J3ZlIGJlZW4gc2VsZWN0ZWQgZm9yIGEgcGFpZCBzdXJ2ZXkh?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary=ljdiqg0g2va
+Feedback-ID: ::1.us-east-1.2aFhJpJXiFSxKYkh+Vt8JlvsehI/jh4tnsf4z2+TKKM=:AmazonSES
+X-SES-Outgoing: 2026.04.13-54.240.8.30
+
+--ljdiqg0g2va
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+Panel Pro
+by User Research International
+
+You've been selected for a paid survey
+Congrats! You are qualified for a paid survey. Your feedback is valuable to us,
+and your balance will be credited upon completion of the survey.
+ 
+Payments vary based on the length and nature of the survey.
+ 
+Use the button below before Apr 14 @ 1:00 am (EDT) to complete the survey and
+claim your reward. To redeem your reward after completing this survey, you'll
+need to have completed all onboarding steps in the Panelist Portal
+[https://participate.panelpro.io] (details below).
+
+Begin Now [https://survey.panelpro.io/survey/9XJBK8MWYBL92RVPCD9MNGFBP83SDA]
+
+To unlock reward redemption, please complete the following steps in the Panelist
+Portal [https://participate.panelpro.io]:
+ * Complete your profile
+ * Verify your phone number
+ * Verify your identity (quick ID verification)
+
+Please note that this survey is invite-only. Your survey link is a one-time use,
+private link. Do not forward this email or send anyone a link to this survey.
+ 
+Panel Pro is a platform by User Research International. To learn more, visit our
+Panel Pro FAQ [https://www.uriux.com/panel-pro-faq].
+ 
+We look forward to your participation!
+Not interested in being a panelist any longer? Unsubscribe
+[https://communication-api.panelpro.io/email-actions/48PNZ95FAVBQRT93YQX7QQK46YV59YW7/unsubscribe]
+from this email to opt-out of our panel.
+
+Please do not reply to this email, it is not monitored.
+
+Panel Pro is a UX Research platform where teams can effortlessly connect with
+precisely profiled panelists to collaboratively drive innovation. With Panel
+Pro, your entire team can make informed, data-driven decisions to power your
+business.
+Panel Pro
+[https://uriux-public-assets.s3.amazonaws.com/email/linkedin-logo.png]https://www.linkedin.com/company/2440429
+[https://uriux-public-assets.s3.amazonaws.com/email/facebook-logo.png]http://www.facebook.com/UserResearchInternational
+USER RESEARCH INTERNATIONAL
+4020 Lake Washington Blvd NE, Suite 202
+Kirkland, WA 98033
+United States
+www.uriux.com [https://www.uriux.com]
+
+Confidentiality Notice: This e-mail message is intended to be received only by
+persons entitled to receive the confidential information it may contain. This
+email message may contain information that is confidential and legally
+privileged. Please do not read, copy, forward, or store this message unless you
+are an intended recipient of it. If you have received this message in error,
+please forward it to the sender and delete it completely from your computer
+system.
+
+For information regarding how User Research International handles your personal
+information please refer to our Privacy Policy [https://www.uriux.com/privacy]
+and Terms of Service [https://www.uriux.com/tos].
+
+© 2025 User Research International, LLC. All rights reserved.
+
+--ljdiqg0g2va
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<!doctype html>
+<html lang="und" dir="auto" xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+  <head>
+    <title></title>
+    <!--[if !mso]><!-->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <!--<![endif]-->
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type="text/css">
+      #outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }
+    </style>
+    <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if lte mso 11]>
+    <style type="text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+    
+      <!--[if !mso]><!-->
+        <link href="https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700" rel="stylesheet" type="text/css">
+        <style type="text/css">
+          @import url(https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700);
+        </style>
+      <!--<![endif]-->
+
+    
+    
+    <style type="text/css">
+      @media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+      }
+    </style>
+    <style media="screen and (min-width:480px)">
+      .moz-text-html .mj-column-per-100 { width:100% !important; max-width: 100%; }
+    </style>
+    
+    
+  
+    
+    
+    
+  </head>
+  <body style="word-spacing:normal;background-color:#ffffff;">
+    
+    
+      <div
+         aria-roledescription="email" style="background-color:#ffffff;" role="article" lang="und" dir="auto"
+      >
+        
+      
+      <!--[if mso | IE]><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:850px;" width="850" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    
+      
+      <div  style="margin:0px auto;max-width:850px;">
+        
+        <table
+           align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;"
+        >
+          <tbody>
+            <tr>
+              <td
+                 style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;"
+              >
+                <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:850px;" ><![endif]-->
+            
+      <div
+         class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"
+      >
+        
+      <table
+         border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%"
+      >
+        <tbody>
+          
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:150%;text-align:left;color:#000000;"
+      ><div style="font-size: 18px; font-weight: bold">Panel Pro</div>
+        <div style="font-size: 14px; color: #737373;">by User Research International</div></div>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </div>
+    
+      
+      <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:850px;" width="850" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    
+      
+      <div  style="margin:0px auto;max-width:850px;">
+        
+        <table
+           align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;"
+        >
+          <tbody>
+            <tr>
+              <td
+                 style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;"
+              >
+                <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:850px;" ><![endif]-->
+            
+      <div
+         class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"
+      >
+        
+      <table
+         border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%"
+      >
+        <tbody>
+          
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:24px;font-weight:bold;line-height:1;text-align:left;color:#1d2839;"
+      >You've been selected for a paid survey</div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:150%;text-align:left;color:#000000;"
+      >Congrats! You are qualified for a paid survey. Your feedback is valuable to us, and your balance will be credited upon
+                    completion of the survey.
+                    <br />&nbsp; <br />Payments vary based on the length and nature of the survey.
+                    <br />&nbsp; <br />Use the button
+                    below before Apr 14 @ 1:00 am (EDT) to complete the survey and claim your reward. To
+                    redeem your reward after completing this survey, you'll need to have completed all onboarding steps in the
+                    <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fparticipate.panelpro.io/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/olpkC2qTT0i8MTTFMBUygpMCGVA=473" target="_blank">Panelist Portal</a> (details below).</div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <table
+         border="0" cellpadding="0" cellspacing="0" role="presentation" style="border-collapse:separate;line-height:100%;"
+      >
+        <tbody>
+          <tr>
+            <td
+               align="center" bgcolor="#1d2839" role="presentation" style="border:none;border-radius:3px;cursor:auto;mso-padding-alt:10px 25px;background:#1d2839;" valign="middle"
+            >
+              <a
+                 href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fsurvey.panelpro.io%2Fsurvey%2F9XJBK8MWYBL92RVPCD9MNGFBP83SDA/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/RxGRRD8L_csAgOv7eeShbXPhCks=473" style="display:inline-block;background:#1d2839;color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;font-weight:normal;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:10px 25px;mso-padding-alt:0px;border-radius:3px;" target="_blank"
+              >
+                Begin Now
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:150%;text-align:left;color:#000000;"
+      >To unlock reward redemption, please complete the following steps in the
+                    <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fparticipate.panelpro.io/2/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/SlUdKPuGaYE9A854GVwyvuJXW8U=473" target="_blank">Panelist Portal</a>:
+                    <ul style="margin: 8px 0 0 0; padding-left: 20px">
+                        <li>Complete your profile</li>
+                        <li>Verify your phone number</li>
+                        <li>Verify your identity (quick ID verification)</li>
+                    </ul></div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:150%;text-align:left;color:#000000;"
+      ><i
+                        >Please note that this survey is invite-only. Your survey link is a one-time use, private link. Do not forward this
+                        email or send anyone a link to this survey.</i
+                    >
+                    <br />&nbsp; <br />Panel Pro is a platform by User Research International. To learn more, visit our
+                    <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.uriux.com%2Fpanel-pro-faq/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/O08VeQqZPOxlGARXA00twHCawQ8=473" target="_blank" alt="Panel Pro FAQ">Panel Pro FAQ</a>. <br />&nbsp;
+                    <br />We look forward to your participation!</div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#1d2839;"
+      >Not interested in being a panelist any longer? <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fcommunication-api.panelpro.io%2Femail-actions%2F48PNZ95FAVBQRT93YQX7QQK46YV59YW7%2Funsubscribe/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/2Cn-moR4qW8BRL_ly4EBXcDE7dI=473">Unsubscribe</a> from this email
+                    to opt-out of our panel.</div>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </div>
+    
+      
+      <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:850px;" width="850" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    
+      
+      <div  style="margin:0px auto;max-width:850px;">
+        
+        <table
+           align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="width:100%;"
+        >
+          <tbody>
+            <tr>
+              <td
+                 style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;"
+              >
+                <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:850px;" ><![endif]-->
+            
+      <div
+         class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"
+      >
+        
+      <table
+         border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%"
+      >
+        <tbody>
+          
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:12px;line-height:150%;text-align:left;color:#737373;"
+      ><b>Please do not reply to this email, it is not monitored.</b></div>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </div>
+    
+      
+      <!--[if mso | IE]></td></tr></table><table align="center" border="0" cellpadding="0" cellspacing="0" class="" role="presentation" style="width:850px;" width="850" bgcolor="#f7f8f8" ><tr><td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]-->
+    
+      
+      <div  style="background:#f7f8f8;background-color:#f7f8f8;margin:0px auto;max-width:850px;">
+        
+        <table
+           align="center" border="0" cellpadding="0" cellspacing="0" role="presentation" style="background:#f7f8f8;background-color:#f7f8f8;width:100%;"
+        >
+          <tbody>
+            <tr>
+              <td
+                 style="direction:ltr;font-size:0px;padding:20px 0;text-align:center;"
+              >
+                <!--[if mso | IE]><table role="presentation" border="0" cellpadding="0" cellspacing="0"><tr><td class="" style="vertical-align:top;width:850px;" ><![endif]-->
+            
+      <div
+         class="mj-column-per-100 mj-outlook-group-fix" style="font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"
+      >
+        
+      <table
+         border="0" cellpadding="0" cellspacing="0" role="presentation" style="vertical-align:top;" width="100%"
+      >
+        <tbody>
+          
+              <tr>
+                <td
+                   align="center" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:14px;font-weight:200;line-height:20px;text-align:center;color:grey;"
+      >Panel Pro is a UX Research platform where teams can effortlessly connect with precisely profiled panelists to collaboratively
+            drive innovation. With Panel Pro, your entire team can make informed, data-driven decisions to power your business.</div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:18px;font-weight:bold;line-height:1;text-align:left;color:#000000;"
+      >Panel Pro</div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:#000000;"
+      ><a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.linkedin.com%2Fcompany%2F2440429/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/S6mTkf1gxVsfyegF3zDG_aXFwYM=473"
+                ><img src="https://uriux-public-assets.s3.amazonaws.com/email/linkedin-logo.png" width="25px"
+            /></a>
+            <a href="http://w1gyk8xs.r.us-east-1.awstrack.me/L0/http:%2F%2Fwww.facebook.com%2FUserResearchInternational/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/mStMDe-8jTXkWvk7yvjJ3DBT4Sw=473"
+                ><img src="https://uriux-public-assets.s3.amazonaws.com/email/facebook-logo.png" width="25px"
+            /></a></div>
+    
+                </td>
+              </tr>
+            
+              <tr>
+                <td
+                   align="left" style="font-size:0px;padding:10px 25px;word-break:break-word;"
+                >
+                  
+      <div
+         style="font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:13px;line-height:1;text-align:left;color:grey;"
+      ><b>USER RESEARCH INTERNATIONAL</b>
+            <br />4020 Lake Washington Blvd NE, Suite 202 <br />Kirkland, WA 98033 <br />United States <br /><a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.uriux.com/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/arL3Hmms2E8KbsNtLY62rThNLSo=473"
+                >www.uriux.com</a
+            >
+            <p>
+                Confidentiality Notice: This e-mail message is intended to be received only by persons entitled to receive the confidential
+                information it may contain. This email message may contain information that is confidential and legally privileged. Please
+                do not read, copy, forward, or store this message unless you are an intended recipient of it. If you have received this
+                message in error, please forward it to the sender and delete it completely from your computer system.
+            </p>
+            <p>
+                For information regarding how User Research International handles your personal information please refer to our
+                <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.uriux.com%2Fprivacy/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/NkOXXaOzrsNi2j0i_69OxCNyi-E=473">Privacy Policy</a> and <a href="https://w1gyk8xs.r.us-east-1.awstrack.me/L0/https:%2F%2Fwww.uriux.com%2Ftos/1/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/VjlAegU9I9KG3u6B5eY7SBIKuHg=473">Terms of Service</a>.
+            </p>
+            <p>© 2025 User Research International, LLC. All rights reserved.</p></div>
+    
+                </td>
+              </tr>
+            
+        </tbody>
+      </table>
+    
+      </div>
+    
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+      </div>
+    
+      
+      <!--[if mso | IE]></td></tr></table><![endif]-->
+    
+    
+      </div>
+    
+  <img alt="" src="https://w1gyk8xs.r.us-east-1.awstrack.me/I0/0100019d89136905-b87a2ec7-c2b8-4218-aa5a-d41e00d78a20-000000/rYhDof8FsjYAIPNo0V_sWxw9y_s=473" style="display: none; width: 1px; height: 1px;">
+</body>
+</html>
+  
+
+--ljdiqg0g2va--

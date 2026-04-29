@@ -111,6 +111,9 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
   'congratulations':1.0,
   'selected':       1.0,
   'reward':         1.0,
+
+  // Legitimate-email negative signals
+  'paid_survey':    -3.0,  // survey-invitation language — not prize/lottery scam
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
