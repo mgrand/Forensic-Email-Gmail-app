@@ -258,14 +258,21 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
     SUPPORT_HOTLINE_RE.lastIndex = 0;
     var hotlineM = SUPPORT_HOTLINE_RE.exec(phoneWindow);
     if (hotlineM) {
-      indicators.push({
-        module: 'Urgency Language', severity: 'high',
-        category: 'Fake Customer Support Hotline',
-        description: 'A phone number (' + phoneNum + ') appears alongside a customer ' +
-                     'support label ("' + hotlineM[0] + '"). Fake support hotline numbers ' +
-                     'are a vishing technique — callers are routed to an attacker-controlled ' +
-                     'call center to extract personal information or payment.'
-      });
+      // Suppress when the hotline label is preceded (within 80 chars) by a passive
+      // referral phrase — the sender is providing their own support info, not baiting
+      // the reader with a fake call center.
+      var hotlineLookback = phoneWindow.slice(Math.max(0, hotlineM.index - 80), hotlineM.index);
+      HOTLINE_PASSIVE_RE.lastIndex = 0;
+      if (!HOTLINE_PASSIVE_RE.test(hotlineLookback)) {
+        indicators.push({
+          module: 'Urgency Language', severity: 'high',
+          category: 'Fake Customer Support Hotline',
+          description: 'A phone number (' + phoneNum + ') appears alongside a customer ' +
+                       'support label ("' + hotlineM[0] + '"). Fake support hotline numbers ' +
+                       'are a vishing technique — callers are routed to an attacker-controlled ' +
+                       'call center to extract personal information or payment.'
+        });
+      }
     }
   }
 

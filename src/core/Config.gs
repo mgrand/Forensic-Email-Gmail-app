@@ -236,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 498;
+var BUILD_NUMBER = 499;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -801,6 +801,12 @@ var CONTACT_BLOCK_SIGNALS = [
 // The "call" alternative requires "us" or "now" as a qualifier so that
 // "give me a call at" (a personal callback request) does not match.
 var SUPPORT_HOTLINE_RE = /customer\s+(?:support|service|care)\s+(?:hotline|line|number|desk)|help\s*line|support\s+line|call\s+(?:us\s+)?now\s+at|toll[.\-\s]?free\s+(?:number|line|at)|helpdesk/i;
+
+// HOTLINE_PASSIVE_RE — phrases that, when found within ~80 characters before a
+// SUPPORT_HOTLINE_RE match, indicate the email is passively directing the reader
+// to the sender's own support resource rather than baiting them with a fake
+// hotline.  When this matches the lookbehind window, Check D is suppressed.
+var HOTLINE_PASSIVE_RE = /\bdirected\s+to\b|\bfor\s+(?:your\s+)?(?:questions?|assistance)\b|\bquestions?\s+can\s+be\b|\breach\s+(?:us|our)\b/i;
 
 // UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
 // phishing attacks to their visually equivalent ASCII characters.  Used by
