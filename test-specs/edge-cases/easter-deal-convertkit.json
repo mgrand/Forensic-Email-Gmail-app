@@ -1,0 +1,12 @@
+{
+  "email": "edge-cases/🔴 The BEST Easter Deal This Year Is Wrapping Up!.eml",
+  "_description": "ConvertKit tracking links: no anchor mismatch, but opaque redirect tracking URL fires",
+  "modules": {
+    "links": {
+      "absentCategories": ["Anchor Text Mismatch"],
+      "indicators": [
+        { "severity": "low", "category": "Opaque Redirect Tracking URL" }
+      ]
+    }
+  }
+}

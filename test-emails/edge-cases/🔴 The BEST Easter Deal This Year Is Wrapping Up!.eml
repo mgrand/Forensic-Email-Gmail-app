@@ -1,0 +1,519 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:a85:b0:50b:438c:414c with SMTP id ku5csp1590634qtb;
+        Mon, 6 Apr 2026 08:33:56 -0700 (PDT)
+X-Received: by 2002:a05:620a:29c1:b0:8d3:d63c:a582 with SMTP id af79cd13be357-8d41c7a5f72mr1959391185a.25.1775489636380;
+        Mon, 06 Apr 2026 08:33:56 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1775489636; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Rs/G/H1sWffPsKUWEr8cE1YThNbpzRmzBB8oECipUlT/1NDTfjTHNfJtG3z4KhMNGc
+         ETbQTUAuPbVZP94KieqT7HLOGtxDn2IKJDW0NUYxyhUAUUZI7Db+YjMpemlWTdPzU9PF
+         PbA7uJY7/mhALRHHIxfi5cd2s75eCkcjFEy4dtBskczWhW4kY5QAHG5jM1GCP8rR7eB8
+         BNwigV519OUcMjxgT9SvDKnfR1lYE8i0Auyj57S3sVZU20dMGDVzJoUS/HaaA7W39TRS
+         CLFwxTYFvGGzxghpT5O5BI1puosQSssIDJmmNQToc9M4d7weWnMxYf+fie2+kEraUvDm
+         Ytkw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:precedence:list-unsubscribe-post:list-unsubscribe:feedback-id
+         :subject:message-id:mime-version:from:date:dkim-signature;
+        bh=nRInBmJNYq6SpbYXctJCZMpzQPmsdmExEfGkDNFWEyU=;
+        fh=MWq4BMuBqCRE5o1UBUeVntI/8hSdGpUSu97HScKD5FQ=;
+        b=dl8k6AQhlhEw2v5nr8fz3yO3RiAa3dSZLlj6sip97ftqEnCTSW/IOnAVRErrDb6z+F
+         0sRF8IO6rBRulEuEmW1GOnTJbJP2zUuWfM1jbK3NcPyF05auaAXvN040rGjroOiRb/Jr
+         o80OuBPv8lQMAG79Kx6p1m9gw5RB1oIF3YW0DTE7j0YLliaKCbRMGe1Pu79yzuLqthDf
+         /3FluEhUmwRIonzJNotG6O6WifAYaOcehC0TeiVsmtFqhuu+qkOWOkTNL5xKW91U9L3t
+         lGSHkwBI5lGfhJ69MiUJU/lXCUbghO5HDS3wJEpwQbEkVtOjGa2v2lXqAuFAJnps4d1c
+         hjvw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@blastersuite.com header.s=cka header.b=jvCairmp;
+       spf=pass (google.com: domain of bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com designates 167.89.31.253 as permitted sender) smtp.mailfrom="bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=blastersuite.com
+Return-Path: <bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com>
+Received: from o17.ck.n.convertkit.com (o17.ck.n.convertkit.com. [167.89.31.253])
+        by mx.google.com with ESMTPS id af79cd13be357-8d2aa3b8344si1437439685a.563.2026.04.06.08.33.56
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 06 Apr 2026 08:33:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com designates 167.89.31.253 as permitted sender) client-ip=167.89.31.253;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@blastersuite.com header.s=cka header.b=jvCairmp;
+       spf=pass (google.com: domain of bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com designates 167.89.31.253 as permitted sender) smtp.mailfrom="bounces+8744001-cfa6-mgrand=markgrand.com@ckespa.blastersuite.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=blastersuite.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=blastersuite.com;
+	h=content-type:date:from:mime-version:subject:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:from:subject:to;
+	s=cka; t=1775489635; bh=nRInBmJNYq6SpbYXctJCZMpzQPmsdmExEfGkDNFWEyU=;
+	b=jvCairmpV7iBTBeGaSc43XBchvlIMv481eh8dmR+bJacWz232yFnHZXTIrfgAw/PVfcl
+	AYfnETlN6jSsE7AjJolCH0+wZ8xB00ef7UsQgIfwYAxZ0cy6p33so7LPJNSLT01ve0SKQZ
+	j/cJmx/siKdD68LNk2nx+5mjdvyw3SBkE=
+Received: by recvd-6c549ccfb8-h7qjk with SMTP id recvd-6c549ccfb8-h7qjk-1-69D3D263-40
+	2026-04-06 15:33:55.466645281 +0000 UTC m=+585447.797413518
+Received: from ODc0NDAwMQ (unknown)
+	by geopod-ismtpd-94 (SG) with HTTP
+	id 1UcTKdoLRBGd3d5Sv1wZyg
+	Mon, 06 Apr 2026 15:33:55.423 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=93830a62a5e82064086062371c792f33a17b1bb48a0da3a27ea4f33d792e
+Date: Mon, 06 Apr 2026 15:33:55 +0000 (UTC)
+From: Speechelo Blaster <support@blastersuite.com>
+Mime-Version: 1.0
+Message-ID: <r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de4@convertkit-mail.com>
+Subject: =?UTF-8?B?8J+UtA==?= The BEST Easter Deal This Year Is Wrapping Up!
+Feedback-ID: 21290083:48914:broadcast:CK
+List-Unsubscribe: 
+ <mailto:unsub+r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de4@convertkit-mail.com>,
+ =?us-ascii?Q?=3Chttps=3A=2F=2F35856571=2Eunsubscribe=2Econvertkit-mail=2Ecom=2Fr8u7ne9m29ao?=
+ =?us-ascii?Q?h3zv2pga2hdn9g0n5u7h3de4=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Precedence: bulk
+X-Report-Abuse: <abuse@kit.com>
+X-Report-Spam: <abuse@kit.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EEsC5YAXKCWBDJbE3jqSG5qAV88th5wIVVase5=2FW5KiqYybJIxxi5WHELh?=
+ =?us-ascii?Q?3CJTc8lC+pVG=2FGCPgGwpeKUUYHaPoOMt=2F+r8X+s?=
+ =?us-ascii?Q?KTcBOzdw7JPR3H8=2FVrfUa=2FHwIuZUjYzhsvK4JR4?=
+ =?us-ascii?Q?Xzk5hP55cQXfpQ6GHICJX2PpdNtsgUnFAHN47rE?=
+ =?us-ascii?Q?c7+l94ZT7usjZmI2XpDNovq73YlEbU3P022do7P?=
+ =?us-ascii?Q?w5Rit7=2FGLP9EiAcWlnW3SErVmxOQqqxyDh75Ido?= =?us-ascii?Q?JMs7?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprBTLquV1ImzFIrgT?=
+ =?us-ascii?Q?SaJ3+RZ8sh+MmY9PfCQN2HymrEeCuQcUe3ngD99?=
+ =?us-ascii?Q?K6BGhXrYTQfwykV6ncbN3t+xLFpmORnSsmTauqL?=
+ =?us-ascii?Q?OgrWk12POC2IMWje0QXQgqcMD63fXkZbQVmgfSI?=
+ =?us-ascii?Q?odebLvXzJskaQrz2RTMSXwVTNmKSCvRBXeei00P?=
+ =?us-ascii?Q?SnQHI8HDj2jfPB=2F3OF5fhLts0VBd=2FHGMWCxWJ++?=
+ =?us-ascii?Q?IprnR3d7ircrV+QP48J44pF2ApIoczNFr3Y8Ggd?=
+ =?us-ascii?Q?xzTS3=2F1yc9HFknaS0Ns98Ws392PwtacLb=2FCyX4F?=
+ =?us-ascii?Q?tIo2s=2FzYT2LlyJHqQiA2F=2F6CWFWLoFBOe8tFyJQ?=
+ =?us-ascii?Q?XtC1F2XjQrCdVEImIiujM21qjksroSosqOoLq7+?=
+ =?us-ascii?Q?rm12=2FCU2eICVhdb8rL4=3D?=
+To: MARK <mgrand@markgrand.com>
+X-Entity-ID: u001.9JD2NljYZUYdKQ4Cm9PEsA==
+
+--93830a62a5e82064086062371c792f33a17b1bb48a0da3a27ea4f33d792e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+=E2=80=8BHey MARK!
+
+You know that one Easter egg nobody finds?
+
+The one hidden in plain sight =E2=80=94 right there, sitting under the
+bush =E2=80=94 while everyone runs past it chasing the obvious ones.
+
+That egg has the REAL prize inside.
+
+=E2=80=8BThis ToonBee Easter deal (
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D
+)is that egg. =F0=9F=A5=9A
+
+Most people scrolled past it. Didn't open the email. Told
+themselves they'd come back to it later.
+
+Later is almost gone.
+
+=E2=80=8B
+=F0=9F=91=89 Grab the deal before it expires:
+https://toonbee.ai/easter-special (
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D
+)=E2=80=8B
+
+=F0=9F=A4=AF These Are Just SOME Of The Videos ToonBee Can Create.
+-------------------------------------------------------
+
+THIS is what ToonBee produces.
+
+A FULL cinematic animated cartoon video =E2=80=94 characters, storyline,
+scenes, voiceover, background music =E2=80=94 in MINUTES.
+
+Not a clip. Not a slideshow. A real studio-quality animated
+video.
+
+And the best part? You didn't need to hire a single person to
+make it.
+
+------------------------------------
+=E2=80=8B=F0=9F=8E=AC Here's Everything You're Getting:
+------------------------------------
+
+=F0=9F=8E=AC Full Length Animated Videos - up to 5 minutes, not 5-seconds=
+=F0=9F=8E=A8
+10+ Styles - 3D, Comic Book, Classic Cartoon, Modern & more=F0=9F=A7=8D
+Consistent Characters - same look, same feel, every single
+scene=F0=9F=8E=99=EF=B8=8F AI Voice Studio - pick the tone, style, even the
+language=F0=9F=8C=8D 55+ Languages - script, voiceover & captions, all
+localized=F0=9F=8E=B5 AI Music Composer - original, mood-based, zero
+licensing issues=F0=9F=8E=9E=EF=B8=8F Cinematic Transitions & Effects - loo=
+ks like
+it came out of a studio=F0=9F=8E=AC Full Editor Included =E2=80=94 total co=
+ntrol,
+without the overwhelm=F0=9F=96=BC=EF=B8=8F Bring Your Own Images - turn ANY=
+THING
+into animation
+
+Business explainers. Product promos. Ads. Client videos. Kids
+stories. Whatever you create =E2=80=94 ToonBee makes it look like a
+STUDIO made it.
+
+=F0=9F=91=89 See ToonBee In Action =E2=86=92 (
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D
+)=E2=80=8B
+
+-------------------------------------
+=E2=80=8B=F0=9F=A5=9A You Found The Egg. Now Pick It Up.
+-------------------------------------
+
+Not everyone got this far in the email. Most didn't even open it.
+
+But YOU did.
+
+And that means the egg is right there in front of you =E2=80=94 $47
+one-time, discount already applied at checkout, 500 free credits
+the moment you join.
+
+You don't even have to do anything. It's sitting right there in
+plain sight. You just have to pick it up.
+
+=E2=8F=B3 The egg disappears tomorrow at midnight.
+
+=F0=9F=91=89 Get ToonBee Now =E2=80=94 Discount Already Applied (
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D
+)!
+
+=E2=80=8B
+
+=E2=80=8B
+
+Cheers,
+
+P.S. Even the Easter Bunny made sure the discount was already
+applied for you. All the hard work is done. All that's left is
+one click.
+
+=F0=9F=90=B0 Grab ToonBee before he hops away. (
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D
+)=E2=80=8B
+
+=E2=80=8B
+
+Unsubscribe (
+https://35856571.unsubscribe.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g=
+0n5u7h3de4
+) |
+Update your profile (
+https://preferences.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de=
+4
+) | Mesteacanului , Dumbravita, Timis 300012
+--93830a62a5e82064086062371c792f33a17b1bb48a0da3a27ea4f33d792e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html style=3D"font-family:Helvetica, Arial, sans-serif">
+<head style=3D"font-family:Helvetica, Arial, sans-serif">
+<!--[if mso]>
+  <center>
+  <table><tr><td width=3D"580">
+<![endif]-->
+<style style=3D"font-family:Helvetica, Arial, sans-serif">.ck-link { text-d=
+ecoration: underline; }</style>
+<style style=3D"font-family:Helvetica, Arial, sans-serif">@media only scree=
+n { .email * { word-break: break-word; } }
+@media screen and (max-width: 384px) { .mail-message-content { width: 414px=
+ !important; } }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }
+@media only screen and (max-width:600px) { .ck-mobile-font-size { font-size=
+:50px !important; }  }</style>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8" st=
+yle=3D"font-family:Helvetica, Arial, sans-serif">
+<style>a:hover{color:#1b8ede;border-bottom-color:#1b8ede}
+.button:hover{color:#fff;background:#666}</style>
+</head>
+<body style=3D"font-family:Helvetica, Arial, sans-serif">
+<div class=3D"message-content" style=3D"font-size:18px;line-height:1.5em;co=
+lor:#333333;max-width:600px;margin:30px auto;font-family:Helvetica, Arial, =
+sans-serif">
+  <table cellpadding=3D"0" cellspacing=3D"0" style=3D"font-family:Helvetica=
+, Arial, sans-serif;width:100%;margin:0 auto"><tbody style=3D"font-family:H=
+elvetica, Arial, sans-serif"><tr style=3D"font-family:Helvetica, Arial, san=
+s-serif"><td style=3D"font-family:Helvetica, Arial, sans-serif">
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=E2=80=8B<br style=
+=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inhe=
+rit;font-size:inherit">Hey MARK! </p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">You know that one Ea=
+ster egg nobody finds?</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">The one hidden in pl=
+ain sight =E2=80=94 right there, sitting under the bush =E2=80=94 while eve=
+ryone runs past it chasing the obvious ones.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">That egg has the REA=
+L prize inside.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=E2=80=8B<a href=3D"=
+https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h=
+3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zc=
+GVlY2hlbG8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener noreferr=
+er" style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-fa=
+mily:inherit;font-size:inherit;text-decoration:none;border-bottom:1px dotte=
+d #0875c1;color:#0875c1" url-id=3D"1845410609"><strong style=3D"font-family=
+:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:i=
+nherit">This ToonBee Easter deal </strong></a><strong style=3D"font-family:=
+Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:in=
+herit">is that egg.</strong> =F0=9F=A5=9A</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">Most people scrolled=
+ past it. Didn't open the email. Told themselves they'd come back to it lat=
+er.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em"><strong style=3D"fon=
+t-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;fon=
+t-size:inherit">Later is almost gone.</strong></p>
+<div rel=3D"noopener noreferrer" style=3D"font-size:18px;line-height:1.5em;=
+font-family:Helvetica, Arial, sans-serif;color:#333333;padding-bottom:10px;=
+display:block">
+<img src=3D"https://functions-js.kit.com/countdown-timer?slug=3DssjijofFFL3=
+WON7RDaOLwQ&amp;version=3D8" alt=3D"Count down to 2026-04-08T03:59:00.000Z"=
+ width=3D"800" height=3D"150" style=3D"font-family:Helvetica, Arial, sans-s=
+erif;max-width:100%;height:auto;margin:0 auto;display:block;width:100%;heig=
+ht:auto">=E2=80=8B</div>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em"><strong style=3D"fon=
+t-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;fon=
+t-size:inherit">=F0=9F=91=89 Grab the deal before it expires: </strong><a h=
+ref=3D"https://35856571.click.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9=
+g0n5u7h3de4/48hvhehmldnnxetx/aHR0cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3=
+JlZj1zcGVlY2hlbG8=3D" target=3D"_blank" class=3D"ck-link" rel=3D"noopener n=
+oreferrer" style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;=
+font-family:inherit;font-size:inherit;text-decoration:none;border-bottom:1p=
+x dotted #0875c1;color:#0875c1" url-id=3D"1845410609"><strong style=3D"font=
+-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;font=
+-size:inherit">https://toonbee.ai/easter-special</strong></a>=E2=80=8B</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"font-family:Helvetica, Arial, sans-serif;text-align:center;table-layou=
+t:fixed;float:none" class=3D"email-image"><tbody style=3D"font-family:Helve=
+tica, Arial, sans-serif"><tr style=3D"font-family:Helvetica, Arial, sans-se=
+rif"><td align=3D"center" style=3D"font-family:Helvetica, Arial, sans-serif=
+"><figure style=3D"font-family:Helvetica, Arial, sans-serif;margin-top:12px=
+;margin-bottom:12px;margin-left:0;margin-right:0;max-width:800px;width:100%=
+"><div style=3D"font-size:18px;line-height:1.5em;font-family:Helvetica, Ari=
+al, sans-serif;color:#333333;padding-bottom:10px;display:block"><img src=3D=
+"https://embed.filekitcdn.com/e/nv744BCEfQtM4AsLVi8izr/b6tMNQR3679xSfu7abZY=
+kc/email?fm=3Djpg" width=3D"800" height=3D"auto" style=3D"font-family:Helve=
+tica, Arial, sans-serif;max-width:100%;height:auto;margin:0 auto;border-rad=
+ius:4px 4px 4px 4px;width:800px;height:auto;object-fit:contain"></div></fig=
+ure></td></tr></tbody></table>
+<h3 class=3D"" style=3D"font-family:Helvetica, Arial, sans-serif;color:#333=
+;font-size:18px">=F0=9F=A4=AF These Are Just SOME Of The Videos ToonBee Can=
+ Create.</h3>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">THIS is what ToonBee=
+ produces.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">A <strong style=3D"f=
+ont-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;f=
+ont-size:inherit">FULL cinematic animated cartoon video</strong> =E2=80=94 =
+characters, storyline, scenes, voiceover, background music =E2=80=94 in MIN=
+UTES.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">Not a clip. Not a sl=
+ideshow. <strong style=3D"font-family:Helvetica, Arial, sans-serif;color:in=
+herit;font-family:inherit;font-size:inherit">A real studio-quality animated=
+ video.</strong></p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">And the best part? <=
+br style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-fam=
+ily:inherit;font-size:inherit">You didn't need to hire a single person to m=
+ake it.</p>
+<h2 class=3D"" style=3D"font-family:Helvetica, Arial, sans-serif;color:#333=
+;font-size:24px">=E2=80=8B<br style=3D"font-family:Helvetica, Arial, sans-s=
+erif">=F0=9F=8E=AC Here's Everything You're Getting:</h2>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=F0=9F=8E=AC <strong=
+ style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-famil=
+y:inherit;font-size:inherit">Full Length Animated Videos</strong> - up to 5=
+ minutes, not 5-seconds<br style=3D"font-family:Helvetica, Arial, sans-seri=
+f;color:inherit;font-family:inherit;font-size:inherit">=F0=9F=8E=A8 <strong=
+ style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-famil=
+y:inherit;font-size:inherit">10+ Styles</strong> - 3D, Comic Book, Classic =
+Cartoon, Modern &amp; more<br style=3D"font-family:Helvetica, Arial, sans-s=
+erif;color:inherit;font-family:inherit;font-size:inherit">=F0=9F=A7=8D <str=
+ong style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-fa=
+mily:inherit;font-size:inherit">Consistent Characters</strong> - same look,=
+ same feel, every single scene<br style=3D"font-family:Helvetica, Arial, sa=
+ns-serif;color:inherit;font-family:inherit;font-size:inherit">=F0=9F=8E=99=
+=EF=B8=8F <strong style=3D"font-family:Helvetica, Arial, sans-serif;color:i=
+nherit;font-family:inherit;font-size:inherit">AI Voice Studio</strong> - pi=
+ck the tone, style, even the language<br style=3D"font-family:Helvetica, Ar=
+ial, sans-serif;color:inherit;font-family:inherit;font-size:inherit">=F0=9F=
+=8C=8D <strong style=3D"font-family:Helvetica, Arial, sans-serif;color:inhe=
+rit;font-family:inherit;font-size:inherit">55+ Languages</strong> - script,=
+ voiceover &amp; captions, all localized<br style=3D"font-family:Helvetica,=
+ Arial, sans-serif;color:inherit;font-family:inherit;font-size:inherit">=F0=
+=9F=8E=B5 <strong style=3D"font-family:Helvetica, Arial, sans-serif;color:i=
+nherit;font-family:inherit;font-size:inherit">AI Music Composer</strong> - =
+original, mood-based, zero licensing issues<br style=3D"font-family:Helveti=
+ca, Arial, sans-serif;color:inherit;font-family:inherit;font-size:inherit">=
+=F0=9F=8E=9E=EF=B8=8F <strong style=3D"font-family:Helvetica, Arial, sans-s=
+erif;color:inherit;font-family:inherit;font-size:inherit">Cinematic Transit=
+ions &amp; Effects </strong>- looks like it came out of a studio<br style=
+=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inhe=
+rit;font-size:inherit">=F0=9F=8E=AC <strong style=3D"font-family:Helvetica,=
+ Arial, sans-serif;color:inherit;font-family:inherit;font-size:inherit">Ful=
+l Editor Included</strong> =E2=80=94 total control, without the overwhelm<b=
+r style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-fami=
+ly:inherit;font-size:inherit">=F0=9F=96=BC=EF=B8=8F <strong style=3D"font-f=
+amily:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-s=
+ize:inherit">Bring Your Own Images</strong> - turn ANYTHING into animation<=
+/p>
+<div style=3D"font-size:18px;line-height:1.5em;font-family:Helvetica, Arial=
+, sans-serif;color:#333333;padding-bottom:10px;padding:10px 20px;margin:0 0=
+ 20px;border-left-style:solid;border-left-width:5px;border-left-color:#e1e1=
+e1" class=3D"blockquotes"><div class=3D"blockquotes-line" style=3D"font-siz=
+e:18px;line-height:1.5em;font-family:Helvetica, Arial, sans-serif;color:#33=
+3333;padding-bottom:10px">
+<em style=3D"font-family:Helvetica, Arial, sans-serif">Business explainers.=
+ Product promos. Ads. Client videos. Kids stories. </em><strong style=3D"fo=
+nt-family:Helvetica, Arial, sans-serif"><em style=3D"font-family:Helvetica,=
+ Arial, sans-serif">Whatever you create =E2=80=94 ToonBee makes it look lik=
+e a STUDIO made it.</em></strong>
+</div></div>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em"><strong style=3D"fon=
+t-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;fon=
+t-size:inherit">=F0=9F=91=89 </strong><a href=3D"https://35856571.click.con=
+vertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de4/48hvhehmldnnxetx/aHR0=
+cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zcGVlY2hlbG8=3D" target=3D"_=
+blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"font-family:H=
+elvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:inh=
+erit;text-decoration:none;border-bottom:1px dotted #0875c1;color:#0875c1" u=
+rl-id=3D"1845410609"><strong style=3D"font-family:Helvetica, Arial, sans-se=
+rif;color:inherit;font-family:inherit;font-size:inherit">See ToonBee In Act=
+ion =E2=86=92</strong></a>=E2=80=8B</p>
+<h2 class=3D"" style=3D"font-family:Helvetica, Arial, sans-serif;color:#333=
+;font-size:24px">=E2=80=8B<br style=3D"font-family:Helvetica, Arial, sans-s=
+erif">=F0=9F=A5=9A You Found The Egg. Now Pick It Up.</h2>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">Not everyone got thi=
+s far in the email. Most didn't even open it.</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">But YOU did. </p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">And that means the e=
+gg is right there in front of you =E2=80=94 <strong style=3D"font-family:He=
+lvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:inhe=
+rit">$47 one-time, discount already applied at checkout, 500 free credits t=
+he moment you join.</strong></p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">You don't even have =
+to do anything. It's sitting right there in plain sight. <strong style=3D"f=
+ont-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;f=
+ont-size:inherit">You just have to pick it up.</strong></p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=E2=8F=B3 <strong st=
+yle=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-family:i=
+nherit;font-size:inherit">The egg disappears tomorrow at midnight.</strong>=
+</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em"><strong style=3D"fon=
+t-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;fon=
+t-size:inherit">=F0=9F=91=89 </strong><a href=3D"https://35856571.click.con=
+vertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de4/48hvhehmldnnxetx/aHR0=
+cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zcGVlY2hlbG8=3D" target=3D"_=
+blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"font-family:H=
+elvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:inh=
+erit;text-decoration:none;border-bottom:1px dotted #0875c1;color:#0875c1" u=
+rl-id=3D"1845410609"><strong style=3D"font-family:Helvetica, Arial, sans-se=
+rif;color:inherit;font-family:inherit;font-size:inherit">Get ToonBee Now =
+=E2=80=94 Discount Already Applied</strong></a><strong style=3D"font-family=
+:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:i=
+nherit">!</strong></p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=E2=80=8B</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=E2=80=8B</p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">Cheers,</p>
+<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" styl=
+e=3D"font-family:Helvetica, Arial, sans-serif;text-align:left;table-layout:=
+fixed;float:none" class=3D"email-image"><tbody style=3D"font-family:Helveti=
+ca, Arial, sans-serif"><tr style=3D"font-family:Helvetica, Arial, sans-seri=
+f"><td align=3D"left" style=3D"font-family:Helvetica, Arial, sans-serif"><f=
+igure style=3D"font-family:Helvetica, Arial, sans-serif;margin-top:12px;mar=
+gin-bottom:12px;margin-left:0;margin-right:0;max-width:476px;width:100%"><d=
+iv style=3D"font-size:18px;line-height:1.5em;font-family:Helvetica, Arial, =
+sans-serif;color:#333333;padding-bottom:10px;display:block"><img src=3D"htt=
+ps://embed.filekitcdn.com/e/nv744BCEfQtM4AsLVi8izr/wAVcKW2eMGKwXuwWgfaKsY" =
+width=3D"476" height=3D"auto" style=3D"font-family:Helvetica, Arial, sans-s=
+erif;max-width:100%;height:auto;margin:0 auto;border-radius:4px 4px 4px 4px=
+;width:476px;height:auto;object-fit:contain"></div></figure></td></tr></tbo=
+dy></table>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em"><strong style=3D"fon=
+t-family:Helvetica, Arial, sans-serif;color:inherit;font-family:inherit;fon=
+t-size:inherit">P.S.</strong> Even the Easter Bunny made sure the discount =
+was already applied for you. All the hard work is done. All that's left is =
+one click. </p>
+<p class=3D"" style=3D"font-size:18px;line-height:1.5em;font-family:Helveti=
+ca, Arial, sans-serif;color:#333333;margin-bottom:1em">=F0=9F=90=B0<strong =
+style=3D"font-family:Helvetica, Arial, sans-serif;color:inherit;font-family=
+:inherit;font-size:inherit"> </strong><a href=3D"https://35856571.click.con=
+vertkit-mail.com/r8u7ne9m29aoh3zv2pga2hdn9g0n5u7h3de4/48hvhehmldnnxetx/aHR0=
+cHM6Ly90b29uYmVlLmFpL2Vhc3Rlci1zcGVjaWFsP3JlZj1zcGVlY2hlbG8=3D" target=3D"_=
+blank" class=3D"ck-link" rel=3D"noopener noreferrer" style=3D"font-family:H=
+elvetica, Arial, sans-serif;color:inherit;font-family:inherit;font-size:inh=
+erit;text-decoration:none;border-bottom:1px dotted #0875c1;color:#0875c1" u=
+rl-id=3D"1845410609"><strong style=3D"font-family:Helvetica, Arial, sans-se=
+rif;color:inherit;font-family:inherit;font-size:inherit">Grab ToonBee befor=
+e he hops away.</strong></a>=E2=80=8B</p>
+<div rel=3D"noopener noreferrer" style=3D"font-size:18px;line-height:1.5em;=
+font-family:Helvetica, Arial, sans-serif;color:#333333;padding-bottom:10px;=
+display:block">
+<img src=3D"https://functions-js.kit.com/countdown-timer?slug=3DssjijofFFL3=
+WON7RDaOLwQ&amp;version=3D8" alt=3D"Count down to 2026-04-08T03:59:00.000Z"=
+ width=3D"800" height=3D"150" style=3D"font-family:Helvetica, Arial, sans-s=
+erif;max-width:100%;height:auto;margin:0 auto;display:block;width:100%;heig=
+ht:auto">=E2=80=8B</div>
+</td></tr></tbody></table>
+
+  <div class=3D"footer" style=3D"font-size:18px;line-height:1.5em;color:#33=
+3333;border-top:1px dotted #888;padding:20px 0px;font-family:Helvetica, Ari=
+al, sans-serif;color:#aaa;font-size:12px;clear:both;padding-bottom:10px">
+    <a href=3D"https://35856571.unsubscribe.convertkit-mail.com/r8u7ne9m29a=
+oh3zv2pga2hdn9g0n5u7h3de4" style=3D"font-family:Helvetica, Arial, sans-seri=
+f;text-decoration:none;border-bottom:1px dotted #0875c1;color:#0875c1">Unsu=
+bscribe</a> |
+    <a href=3D"https://preferences.convertkit-mail.com/r8u7ne9m29aoh3zv2pga=
+2hdn9g0n5u7h3de4" style=3D"font-family:Helvetica, Arial, sans-serif;text-de=
+coration:none;border-bottom:1px dotted #0875c1;color:#0875c1">Update your p=
+rofile</a> | Mesteacanului , Dumbravita, Timis 300012
+  </div>
+</div>
+<!--[if mso]>
+  </td></tr></table>
+  </center>
+<![endif]-->
+
+<!-- -->
+<img src=3D"https://35856571.open.convertkit-mail.com/r8u7ne9m29aoh3zv2pga2=
+hdn9g0n5u7h3de4" alt=3D"" style=3D"font-family:Helvetica, Arial, sans-serif=
+">
+</body>
+</html>
+
+--93830a62a5e82064086062371c792f33a17b1bb48a0da3a27ea4f33d792e--

@@ -16,6 +16,7 @@ function checkLinks(links, trustState) {
   var embeddedSuffixLinks    = [];
   var excessiveSubdomainLinks = [];
   var redirectTrackingLinks   = [];
+  var espTrackingLinks        = [];
 
   links.forEach(function(link) {
     // Strip trailing punctuation that can be inadvertently included in href
@@ -123,19 +124,26 @@ function checkLinks(links, trustState) {
       var normLinkRoot = linkRoot.replace(/^www\./, '');
       var normTextRoot = textRoot.replace(/^www\./, '');
       if (normLinkRoot !== normTextRoot) {
-        // Suppress false positives from redirect tracking URLs where the anchor
-        // text names the final destination, not the tracker.  For example,
-        // google.com/url?q=https://pizzaathens.com displayed as "pizzaathens.com"
-        // is accurate — the mismatch is intentional and already flagged by step 7.
-        var afterHostForAnchor = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
-        var embeddedForAnchor  = afterHostForAnchor.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
-        var isRedirectToTextDomain = false;
-        if (embeddedForAnchor) {
-          var embeddedRoot = embeddedForAnchor[1].toLowerCase().split('.').slice(-2).join('.').replace(/^www\./, '');
-          isRedirectToTextDomain = (embeddedRoot === normTextRoot);
-        }
-        if (!isRedirectToTextDomain) {
-          anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
+        if (EMAIL_CLICK_TRACKING_DOMAINS_SET[_registeredDomain(linkDomain)]) {
+          // Known ESP click-tracking domain: anchor text mismatch is expected
+          // (anchor shows final destination; href routes through tracker).
+          // Flag as Opaque Redirect Tracking URL instead of Anchor Text Mismatch.
+          espTrackingLinks.push({ url: url, text: text, tracker: linkDomain });
+        } else {
+          // Suppress false positives from redirect tracking URLs where the anchor
+          // text names the final destination, not the tracker.  For example,
+          // google.com/url?q=https://pizzaathens.com displayed as "pizzaathens.com"
+          // is accurate — the mismatch is intentional and already flagged by step 7.
+          var afterHostForAnchor = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
+          var embeddedForAnchor  = afterHostForAnchor.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
+          var isRedirectToTextDomain = false;
+          if (embeddedForAnchor) {
+            var embeddedRoot = embeddedForAnchor[1].toLowerCase().split('.').slice(-2).join('.').replace(/^www\./, '');
+            isRedirectToTextDomain = (embeddedRoot === normTextRoot);
+          }
+          if (!isRedirectToTextDomain) {
+            anchorMismatchLinks.push({ display: text, actual: url, textDomain: textDomain, urlDomain: linkDomain });
+          }
         }
       }
     }
@@ -207,8 +215,9 @@ function checkLinks(links, trustState) {
   if (embeddedSuffixResult.untrustedLinks.length > 0) linkIndicators['Embedded Public Suffix']           = embeddedSuffixResult.untrustedLinks;
   if (embeddedSuffixResult.trustedLinks.length > 0)   linkIndicators['Embedded Public Suffix (trusted)'] = embeddedSuffixResult.trustedLinks;
   if (excessiveSubdomainLinks.length > 0) linkIndicators['Excessive Subdomains']   = excessiveSubdomainLinks;
-  if (redirectTrackingLinks.length > 0) linkIndicators['Redirect Tracking URLs']       = redirectTrackingLinks;
-  if (httpLinks.length > 0)           linkIndicators['Unencrypted HTTP Links']        = httpLinks;
+  if (redirectTrackingLinks.length > 0) linkIndicators['Redirect Tracking URLs']         = redirectTrackingLinks;
+  if (espTrackingLinks.length > 0)      linkIndicators['Opaque Redirect Tracking URL']  = espTrackingLinks;
+  if (httpLinks.length > 0)           linkIndicators['Unencrypted HTTP Links']          = httpLinks;
 
   // Build indicators — one per issue type.
   if (zeroWidthLinks.length > 0) {
@@ -301,6 +310,21 @@ function checkLinks(links, trustState) {
       category: 'Redirect Tracking URLs',
       description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination.\n' +
                    rtBlocks.join('\n')
+    });
+  }
+  if (espTrackingLinks.length > 0) {
+    var espUnique = _deduplicateByKey(espTrackingLinks, function(el) { return el.tracker; });
+    var espTrackers = espUnique.map(function(el) { return el.tracker; });
+    indicators.push({
+      module: 'Link Analysis', severity: 'low',
+      category: 'Opaque Redirect Tracking URL',
+      description: espTrackingLinks.length + ' ' + _plural(espTrackingLinks.length, 'link') + ' ' +
+        _agree(espTrackingLinks.length, 'routes', 'route') + ' through ' +
+        _agree(espTrackingLinks.length, 'a', '') + ' known email marketing click-tracker' +
+        (espTrackers.length === 1 ? ' (' + espTrackers[0] + ')' : ': ' + espTrackers.join(', ')) +
+        '. When you click, your action is recorded in a database before' +
+        ' you are forwarded to the destination. The redirect path is opaque — the exact final' +
+        ' address is not visible in the URL.'
     });
   }
   if (httpLinks.length > 0) {

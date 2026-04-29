@@ -236,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 496;
+var BUILD_NUMBER = 497;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -457,6 +457,61 @@ var MARKETING_ESPS_SET = (function () {
     'amazonses.com',
     // Hatch
     'usehatchapp.com'
+  ];
+  var set = {};
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
+
+// EMAIL_CLICK_TRACKING_DOMAINS_SET — O(1) lookup set of registered domains
+// used by commercial email service providers as dedicated click-tracking /
+// redirect hosts.  Links from these domains that display a different domain in
+// their anchor text are normal ESP behavior (the anchor text shows the final
+// destination while the href routes through the tracker first) and must not be
+// flagged as Anchor Text Mismatch.  Instead they receive the lower-severity
+// "Opaque Redirect Tracking URL" indicator because the click is recorded in the
+// sender's database and the redirect path is not visible in the URL.
+//
+// Keys are registered domains (eTLD+1).  The check uses _registeredDomain()
+// before lookup, so all subdomains are matched automatically.
+var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
+  var s = [
+    // ConvertKit / Kit
+    'convertkit-mail.com', 'convertkit-mail2.com',
+    // Mailchimp (Intuit Mailchimp)
+    'list-manage.com',
+    // ActiveCampaign
+    'activecampaign.com',
+    // Klaviyo
+    'klaviyoemail.com',
+    // Twilio SendGrid
+    'sendgrid.net',
+    // HubSpot
+    'hs-email.com', 'hubspotemail.net',
+    // Brevo (formerly Sendinblue)
+    'brevo.com', 'sendinblue.com',
+    // GetResponse
+    'getresponse.com',
+    // Drip
+    'drip.com',
+    // MailerLite
+    'mailerlite.com',
+    // Omnisend
+    'omnisend.com',
+    // Iterable
+    'iterable.com',
+    // Campaign Monitor / Marigold
+    'createsend.com',
+    // Constant Contact
+    'ctct.net',
+    // AWeber
+    'aweber.com',
+    // Salesforce Marketing Cloud (ExactTarget)
+    'exacttarget.com',
+    // Marketo (Adobe Marketo Engage)
+    'mktomail.com',
+    // Amazon Simple Email Service
+    'amazonses.com'
   ];
   var set = {};
   s.forEach(function (v) { set[v] = true; });
