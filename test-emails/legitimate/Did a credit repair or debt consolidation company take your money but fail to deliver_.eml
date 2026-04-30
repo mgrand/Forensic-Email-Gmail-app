@@ -1,0 +1,867 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp4358134qtm;
+        Mon, 27 Apr 2026 04:15:24 -0700 (PDT)
+X-Received: by 2002:ac8:5d90:0:b0:50f:9c33:af18 with SMTP id d75a77b69052e-50f9c33b626mr450265571cf.51.1777288523574;
+        Mon, 27 Apr 2026 04:15:23 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777288523; cv=none;
+        d=google.com; s=arc-20240605;
+        b=eQp7HfHUtGai6f7EgIoyX0kwlUfCG1ZTW7mppqwSnXbn4DRBG4ldEIOvl94SbslY2y
+         XtJqczc/bKmHojIZJ0RAaZSs/p+Q4SBQtlgP9ULVhQvkw3MozzgbpPxdLytfby7zk2ll
+         31Ueh97gauixfkRg145q3/leqXcQR6yG3zl9MSYwput86X8y48B4zjO7uuHSljr4+9r4
+         Nv0Aa7Y/YNfr77jA1+wCM0A50RS3RhrL8McsDGQonRlI17hkbJq3+X0o7I83PSMxdDFf
+         veJy9HgQxdVD5ZR/HyF2F2Huv1i1C8A32WqYnq8WXnsOFELq5fhSK5yVJGPH/eMg6kbz
+         wluQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe:list-unsubscribe-post:mime-version
+         :subject:message-id:to:from:date:cfbl-address:dkim-signature
+         :dkim-signature;
+        bh=bZX6r61psUolkbVAkCXLsMMMsXMuI1Rwxw0Td1HWAIs=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=fNLUHcqVfIoNxT1ZqhUilaN3pnlmwEUfqbffCO5gsnhhfIoiL1IyMUb6c++hy1YTwV
+         2sS0e7Q6A+fGenhe64Uup6fpkRYUv4V5rfdgyiaopsCsYlPmA0uqqZjYT3NCGwCKxV1Y
+         PogxXTNFcyLl964ilKHoQv0Y7oPJx+l7EadBDgRljI30apsu7VLQs/fJ/GKS7XXLiibS
+         c2H0xnsqJKMMWgcLckIue++LfwCL5Zz4eAl5sOqgb74eaKXsqN6kOlq6gGYcADTHcum6
+         TwBoU4TK8bD8O8KIqlZGIhMpLsR5ZGzgSZjtMdEQIKd9dMqhD7MJKqWHYSFRMrAnbd3s
+         Txbg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@topclassactions.com header.s=acdkim1 header.b=mFb52hJd;
+       dkim=pass header.i=@acems2.com header.s=acdkim1 header.b="An/2P8ID";
+       spf=pass (google.com: domain of bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com designates 52.128.42.108 as permitted sender) smtp.mailfrom="bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=topclassactions.com
+Return-Path: <bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com>
+Received: from d34c.emsend3.com (d34c.emsend3.com. [52.128.42.108])
+        by mx.google.com with ESMTPS id d75a77b69052e-50fad83b44fsi302260001cf.135.2026.04.27.04.15.23
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 27 Apr 2026 04:15:23 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com designates 52.128.42.108 as permitted sender) client-ip=52.128.42.108;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@topclassactions.com header.s=acdkim1 header.b=mFb52hJd;
+       dkim=pass header.i=@acems2.com header.s=acdkim1 header.b="An/2P8ID";
+       spf=pass (google.com: domain of bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com designates 52.128.42.108 as permitted sender) smtp.mailfrom="bounce-1431861-3498-129648-mgrand=markgrand.com@em-1431861.topclassactions.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=topclassactions.com
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoibWdyYW5kQG1hcmtncmFuZC5jb20ifQ==
+DKIM-Signature: v=1; a=rsa-sha256; d=topclassactions.com; s=acdkim1; c=relaxed/relaxed;
+	bh=bZX6r61psUolkbVAkCXLsMMMsXMuI1Rwxw0Td1HWAIs=;
+	h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id:
+		list-unsubscribe:list-unsubscribe-post; t=1777288523; x=1777893323;
+	b=mFb52hJdviOXV8df10Bk6kww8z0AKsKTmkioEO9FcvdF8Ct/68Ap6Q2ZHLkCsaSvivf7YeNJD
+	k0ATPNpTha2Xe6md3iv9Tg/LCrYRJoemqho7Hocsq7DHnam+CWJSO+33FSidUzAM/uDc9ttnl+1
+	ll/v6esk+zYRR2FJd5eSvKy55tbJAX4Utann6Im2syz44I59L8CV39GnmNu9nSZCi8vpyOLuCLc
+	Tvf8hHjw+UPKIqKRCwZ2CRpKMr49hzCammto+rfJKH4pNC8H2+GiqsRGt8KFDpOZHfqRZ8bD07x
+	qi1i68IBu3TWvC0sdwRximHrIEOWhQe++ZM0bljNfnag==;
+DKIM-Signature: v=1; a=rsa-sha256; d=acems2.com; s=acdkim1; c=relaxed/relaxed;
+	bh=bZX6r61psUolkbVAkCXLsMMMsXMuI1Rwxw0Td1HWAIs=;
+	h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id:
+		list-unsubscribe:list-unsubscribe-post; t=1777288523; x=1777893323;
+	b=An/2P8ID8n3KhfdbmFGjFyTiMmAAY4LDypZIG+x/ll9LPjj9LpikNXZxqIi+IzAgUgLl42vS+
+	4L8EMISKh5BG7ZD3CDbY5wvP7NhUBgn/zEm3FAbfDj5+6d7/RA4qPjFW1/IclL7r0tSSz72yMEV
+	ntxB2LDLa0eHqBge9Bu+GEbv3w9R9DoiDQ6QRk4sM1uesWeyITZWnCDougyo5Iip9iuq9dczVim
+	Pxe2u9h6Zt2OPjPikRVvAEYs09Dzk21PkqRR+F1uI5c61A48IcQgJZPwM6VPvwMurBt2C7bMIY9
+	m6f5/SsUq7MhanVxzSGAHozPK8WRDt7tEFTK+JVM7kUA==;
+CFBL-Address: fbl-report@acems1.com; report=arf
+X-Mailer: ActiveCampaign Mailer
+Received: from cell-2-5d87667f7f-dt626 (10.65.77.165)
+  by acems1.com (KumoMTA 10.13.181.225) 
+  with ESMTPS (TLSv1_3:TLS13_AES_256_GCM_SHA384)  id 62791abd422a11f19b710efcbaa19d09 for <mgrand@markgrand.com>;
+  Mon, 27 Apr 2026 11:15:23 +0000
+Date: Mon, 27 Apr 2026 11:15:23 +0000 (GMT)
+From: Top Class Actions <topclassactionsstaff@topclassactions.com>
+To: mgrand@markgrand.com
+Message-ID: <142171642.5908795.1777288523281@cell-2-5d87667f7f-dt626>
+Subject: Did a credit repair or debt consolidation company take your money
+ but fail to deliver?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_5908794_128676387.1777288523281"
+X-DKIM-Options: s=acdkim1
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Virtual-Mta: d33c.emsend3.com
+X-250ok-CID: 1431861-3498
+List-Unsubscribe: <https://topclassactions.activehosted.com/box.php?nl=26&c=3498&m=3924&s=a6fb600224b7e42db3763467acb10e6f&funcml=unsub2&luha=1>,<mailto:unsubscribe-29e11237bd04f57459f65d8f7a1ca075-3498-a6fb600224b7e42db3763467acb10e6f@d33c.emsend3.com>
+Feedback-ID: 1431861:activecampaign
+X-Sending-Engine: Hedwig PCS
+X-Report-Abuse: Please report abuse to abuse@activecampaign.com
+X-lid: bWdyYW5kQG1hcmtncmFuZC5jb20gLCBjMzQ5OCAsIG0zOTI0ICwgczg5MTg3NyAsIGwyNg==
+X-mid: bWdyYW5kQG1hcmtncmFuZC5jb20gLCBjMzQ5OCAsIG0zOTI0ICwgczg5MTg3Nw==
+
+------=_Part_5908794_128676387.1777288523281
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Check now =E2=80=94 you may qualify for compensationhttps://topclassactions=
+.com/?platform=3Dactivecampaign&utm_source=3Demail&utm_medium=3Dactivecampa=
+ign&utm_campaign=3Dprivate_campaign=20
+
+**April 27, 2026=C2=A0**
+
+https://topclassactions.com/lawsuit-settlements/investigations/credit-repai=
+r-organizations-act-lawsuit-investigation/?utm_source=3Dprivate-email&utm_m=
+edium=3Demail&utm_campaign=3Dcredit_repair_organization_act=20
+
+Hi Mark,
+
+**Paid for help fixing your credit=E2=80=A6 but saw no real results?**
+
+**You=E2=80=99re not alone.**
+
+https://topclassactions.com/lawsuit-settlements/investigations/credit-repai=
+r-organizations-act-lawsuit-investigation/?utm_source=3Dprivate-email&utm_m=
+edium=3Demail&utm_campaign=3Dcredit_repair_organization_act=20
+
+https://topclassactions.com/lawsuit-settlements/investigations/credit-repai=
+r-organizations-act-lawsuit-investigation/?utm_source=3Dprivate-email&utm_m=
+edium=3Demail&utm_campaign=3Dcredit_repair_organization_act=20
+
+These practices may violate federal law =E2=80=94 and you could have the ri=
+ght to take legal action.
+
+**Checking your eligibility is fast and simple. Just submit a quick form to=
+ get started.**
+
+See If You Qualify https://topclassactions.com/lawsuit-settlements/investig=
+ations/credit-repair-organizations-act-lawsuit-investigation/?utm_source=3D=
+private-email&utm_medium=3Demail&utm_campaign=3Dcredit_repair_organization_=
+act
+
+As always, our mission at Top Class Actions is=20
+
+**Helping Right Consumer Wrongs**, so please let us know if you have any qu=
+estions by emailing us at questions@topclassactions.com.
+
+Warm Regards,
+
+=E2=80=94 Your Friends at Top Class Actions
+
+https://www.facebook.com/topclassactions/?platform=3Dactivecampaign&utm_sou=
+rce=3Demail&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_arb_round04_ema=
+il01=20
+
+https://twitter.com/TopClassActions?platform=3Dactivecampaign&utm_source=3D=
+email&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_arb_round04_email01=
+=20
+
+https://www.linkedin.com/company/topclassactions/?platform=3Dactivecampaign=
+&utm_source=3Demail&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_arb_rou=
+nd04_email01=20
+
+https://www.instagram.com/topclassactions/?platform=3Dactivecampaign&utm_so=
+urce=3Demail&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_arb_round04_em=
+ail01=20
+
+https://www.tiktok.com/@topclassactions?platform=3Dactivecampaign&utm_sourc=
+e=3Demail&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_arb_round04_email=
+01=20
+
+https://www.youtube.com/channel/UCsGEglOjK70_mAW_qHN2WsA?platform=3Dactivec=
+ampaign&utm_source=3Demail&utm_medium=3Dactivecampaign&utm_campaign=3Dmass_=
+arb_round04_email01=20
+
+You are receiving this email because you receive communications from Top Cl=
+ass Actions. You can change your preferences https://topclassactions.active=
+hosted.com/f/13, or you can unsubscribe http://topclassactions.activehosted=
+.com/proc.php?c=3D3498&m=3D3924&s=3Da6fb600224b7e42db3763467acb10e6f&d=3D89=
+1877&v=3D2&nl=3D26&act=3Dunsub.
+
+Disclaimer:
+This email may contain attorney advertising. It is intended for information=
+al purposes only and does not constitute legal advice or establish an attor=
+ney-client relationship. Past results do not guarantee future outcomes. Ple=
+ase see Top Class Actions'Legal Notice https://topclassactions.com/top-clas=
+s-actions-legal-notice/, which applies to the content of this email.
+
+Sent to: mgrand@markgrand.com
+
+TCA AZ, 2942 N 24th Street, Ste 115 PMB 21226, Phoenix, Arizona 85016, Unit=
+ed States
+------=_Part_5908794_128676387.1777288523281
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, minimal-ui, initia=
+l-scale=3D1.0, maximum-scale=3D1.0, user-scalable=3D0;">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, email=
+=3Dno, address=3Dno">
+<meta name=3D"x-apple-disable-message-reformatting">
+<title></title><!--[if (mso 16)]><style type=3D"text/css"> a { text-decorat=
+ion: none; } </style><![endif]--><!--[if gte mso 9]><style> sup { font-size=
+: 100% !important; } </style><![endif]--><!--[if gte mso 9]><noscript>
+<xml>
+<o:OfficeDocumentSettings>
+<o:AllowPNG></o:AllowPNG>
+<o:PixelsPerInch>96</o:PixelsPerInch>
+</o:OfficeDocumentSettings>
+</xml>
+</noscript><![endif]--><!--[if gte mso 9]><style>sup { font-size: 100% !imp=
+ortant; }</style><![endif]--><!--[if mso]><xml>
+<w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+<w:DontUseAdvancedTypographyReadingMail/>
+</w:WordDocument>
+</xml>
+<![endif]--><!--[if !mso]><!-- -->
+<link href=3D"https://fonts.googleapis.com/css2?family=3DMontserrat:ital,wg=
+ht@0,400;0,700;1,400;1,700&amp;display=3Dswap" rel=3D"stylesheet">
+<link href=3D"https://fonts.googleapis.com/css2?family=3DPoppins:ital,wght@=
+0,400;0,700;1,400;1,700&amp;display=3Dswap" rel=3D"stylesheet">
+<link href=3D"https://fonts.googleapis.com/css2?family=3DRaleway:ital,wght@=
+0,400;0,700;1,400;1,700&amp;display=3Dswap" rel=3D"stylesheet"><!--<![endif=
+]-->
+<style type=3D"text/css">#outlook a { padding:0;}.es-button { mso-style-pri=
+ority:100!important; text-decoration:none!important;}a[x-apple-data-detecto=
+rs] { color:inherit!important; text-decoration:none!important; font-size:in=
+herit!important; font-family:inherit!important; font-weight:inherit!importa=
+nt; line-height:inherit!important;}.es-desk-hidden { display:none; float:le=
+ft; overflow:hidden; width:0; max-height:0; line-height:0; mso-hide:all;}
+@media only screen and (max-width:600px) {p, ul li, ol li, a { line-height:=
+150%!important } h1, h2, h3, h1 a, h2 a, h3 a { line-height:120%!important =
+} h1 { font-size:36px!important; text-align:center } h2 { font-size:24px!im=
+portant; text-align:center } h3 { font-size:18px!important; text-align:cent=
+er } .es-header-body h1 a, .es-content-body h1 a, .es-footer-body h1 a { fo=
+nt-size:36px!important; text-align:center } .es-header-body h2 a, .es-conte=
+nt-body h2 a, .es-footer-body h2 a { font-size:24px!important; text-align:c=
+enter } .es-header-body h3 a, .es-content-body h3 a, .es-footer-body h3 a {=
+ font-size:18px!important; text-align:center } .es-menu td a { font-size:13=
+px!important } .es-header-body p, .es-header-body ul li, .es-header-body ol=
+ li, .es-header-body a { font-size:24px!important } .es-content-body p, .es=
+-content-body ul li, .es-content-body ol li, .es-content-body a { font-size=
+:16px!important }
+.es-footer-body p, .es-footer-body ul li, .es-footer-body ol li, .es-footer=
+-body a { font-size:14px!important } .es-infoblock p, .es-infoblock ul li, =
+.es-infoblock ol li, .es-infoblock a { font-size:12px!important } *[class=
+=3D"gmail-fix"] { display:none!important } .es-m-txt-c, .es-m-txt-c h1, .es=
+-m-txt-c h2, .es-m-txt-c h3 { text-align:center!important } .es-m-txt-r, .e=
+s-m-txt-r h1, .es-m-txt-r h2, .es-m-txt-r h3 { text-align:right!important }=
+ .es-m-txt-l, .es-m-txt-l h1, .es-m-txt-l h2, .es-m-txt-l h3 { text-align:l=
+eft!important } .es-m-txt-r img, .es-m-txt-c img, .es-m-txt-l img { display=
+:inline!important } .es-button-border { display:block!important } a.es-butt=
+on, button.es-button { font-size:16px!important } .es-button, a.es-button {=
+ font-size:16px!important; display:block!important; border-left-width:0px!i=
+mportant; border-right-width:0px!important } .es-adaptive table, .es-left, =
+.es-right { width:100%!important }
+.ac-footer, .es-content table, .es-header table, .es-footer table, .es-cont=
+ent, .es-footer, .es-header { width:100%!important; max-width:600px!importa=
+nt } .ac-footer td, .ac-footer p, .es-adapt-td { display:block!important; w=
+idth:100%!important } .adapt-img { width:100%!important; height:auto!import=
+ant } .es-m-p0 { padding:0!important } .es-m-p0r { padding-right:0!importan=
+t } .es-m-p0l { padding-left:0!important } .es-m-p0t { padding-top:0!import=
+ant } .es-m-p0b { padding-bottom:0!important } .es-m-p20b { padding-bottom:=
+20px!important } .es-mobile-hidden, .es-hidden { display:none!important } t=
+r.es-desk-hidden, td.es-desk-hidden, table.es-desk-hidden { width:auto!impo=
+rtant; overflow:visible!important; float:none!important; max-height:inherit=
+!important; line-height:inherit!important } tr.es-desk-hidden { display:tab=
+le-row!important } table.es-desk-hidden { display:table!important } td.es-d=
+esk-menu-hidden { display:table-cell!important }
+.es-menu td { width:1%!important } .es-adapt-td { display:block!important; =
+width:100%!important } table.es-table-not-adapt, .esd-block-html table { wi=
+dth:auto!important } table.es-social { display:inline-block!important } tab=
+le.es-social td { display:inline-block!important } .es-m-p5 { padding:5px!i=
+mportant } .es-m-p5t { padding-top:5px!important } .es-m-p5b { padding-bott=
+om:5px!important } .es-m-p5r { padding-right:5px!important } .es-m-p5l { pa=
+dding-left:5px!important } .es-m-p10 { padding:10px!important } .es-m-p10t =
+{ padding-top:10px!important } .es-m-p10b { padding-bottom:10px!important }=
+ .es-m-p10r { padding-right:10px!important } .es-m-p10l { padding-left:10px=
+!important } .es-m-p15 { padding:15px!important } .es-m-p15t { padding-top:=
+15px!important } .es-m-p15b { padding-bottom:15px!important } .es-m-p15r { =
+padding-right:15px!important } .es-m-p15l { padding-left:15px!important } .=
+es-m-p20 { padding:20px!important }
+.es-m-p20t { padding-top:20px!important } .es-m-p20r { padding-right:20px!i=
+mportant } .es-m-p20l { padding-left:20px!important } .es-m-p25 { padding:2=
+5px!important } .es-m-p25t { padding-top:25px!important } .es-m-p25b { padd=
+ing-bottom:25px!important } .es-m-p25r { padding-right:25px!important } .es=
+-m-p25l { padding-left:25px!important } .es-m-p30 { padding:30px!important =
+} .es-m-p30t { padding-top:30px!important } .es-m-p30b { padding-bottom:30p=
+x!important } .es-m-p30r { padding-right:30px!important } .es-m-p30l { padd=
+ing-left:30px!important } .es-m-p35 { padding:35px!important } .es-m-p35t {=
+ padding-top:35px!important } .es-m-p35b { padding-bottom:35px!important } =
+.es-m-p35r { padding-right:35px!important } .es-m-p35l { padding-left:35px!=
+important } .es-m-p40 { padding:40px!important } .es-m-p40t { padding-top:4=
+0px!important } .es-m-p40b { padding-bottom:40px!important } .es-m-p40r { p=
+adding-right:40px!important }
+.es-m-p40l { padding-left:40px!important } .es-desk-hidden { display:table-=
+row!important; width:auto!important; overflow:visible!important; max-height=
+:inherit!important } }@media screen and (max-width:384px) {.mail-message-co=
+ntent { width:414px!important } }</style>
+</head>
+<body class=3D"es-wrapper-color" data-new-gr-c-s-loaded=3D"14.1094.0" lang=
+=3D"und" style=3D"font-family:Montserrat, sans-serif;width:100%;-webkit-tex=
+t-size-adjust:100%;-ms-text-size-adjust:100%;padding:0;Margin:0;background-=
+color:#FFFFFF">
+<div style=3D"display: none !important; padding: 0; height: 1px; font-size:=
+ 1px; background-color: inherit !important; opacity: 0; color: transparent;=
+ mso-line-height-rule: exactly; line-height:1px; mso-hide:all;">
+Check now =E2=80=94 you may qualify for compensation=20
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C
+</div>
+</div>
+<table class=3D"es-wrapper" width=3D"100%" cellspacing=3D"0" cellpadding=3D=
+"0" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border=
+-collapse:collapse;border-spacing:0px;padding:0;Margin:0;width:100%;backgro=
+und-repeat:repeat;background-position:center top;height:100%;background-col=
+or:#F4F7FA">
+<tr>
+<td valign=3D"top" style=3D"padding:0;Margin:0">
+<table class=3D"es-header" cellspacing=3D"0" cellpadding=3D"0" align=3D"cen=
+ter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:=
+100%;background-color:#F4F7FA;background-repeat:repeat;background-position:=
+center top">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;background-color:#f4f7fa" =
+bgcolor=3D"#F4F7FA">
+<table class=3D"es-header-body" cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"center" bgcolor=3D"#00000000" role=3D"none" style=3D"mso-table-lspace:0=
+pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgro=
+und-color:transparent;width:650px">
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;width:650px=
+">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" bgcolor=3D"#fffff=
+f" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:colla=
+pse;border-spacing:0px;background-color:#ffffff" role=3D"presentation">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;font-size:0px"><a target=
+=3D"_blank" href=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4lZy~GE2=
+J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-=
+YUea-3X-pj_D" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:n=
+one;mso-line-height-rule:exactly;text-decoration:none;color:#000000;font-si=
+ze:16px"><img src=3D"https://content.app-us1.com/cdn-cgi/image/dpr=3D2,fit=
+=3Dscale-down,format=3Dauto,onerror=3Dredirect,width=3D650/39JxV/2026/04/01=
+/dfeea189-48ea-44af-8568-cf9cdbc0eb99.png" alt=3D"" style=3D"display:block;=
+border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic" =
+width=3D"500" data-cf-ir-is-resized=3D"true" class=3D"adapt-img"></a></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table class=3D"es-header" cellspacing=3D"0" cellpadding=3D"0" align=3D"cen=
+ter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:=
+100%;background-color:#F4F7FA;background-repeat:repeat;background-position:=
+center top">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;background-color:#f4f7fa" =
+bgcolor=3D"#F4F7FA">
+<table class=3D"es-header-body" cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"center" bgcolor=3D"#00000000" role=3D"none" style=3D"mso-table-lspace:0=
+pt;mso-table-rspace:0pt;border-collapse:collapse;border-spacing:0px;backgro=
+und-color:transparent;width:650px">
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td valign=3D"top" align=3D"center" style=3D"padding:0;Margin:0;width:650px=
+">
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" bgcolor=3D"#2b71d=
+3" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:colla=
+pse;border-spacing:0px;background-color:#2b71d3" role=3D"presentation">
+<tr>
+<td class=3D"es-m-p20r es-m-p20l" align=3D"center" bgcolor=3D"#2170d4" styl=
+e=3D"Margin:0;padding-top:10px;padding-bottom:10px;padding-left:35px;paddin=
+g-right:35px">
+<h3 style=3D"Margin:0;line-height:28.8px;mso-line-height-rule:exactly;font-=
+family:montserrat, sans-serif;font-size:24px;font-style:normal;font-weight:=
+bold;color:#ffffff" source sans pro>April 27, 2026&nbsp;</h3></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:transparent;width:650px" ro=
+le=3D"none">
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:650px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;font-size:0px"><a target=
+=3D"_blank" href=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4lZy~GE2=
+J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-=
+YUea-3XAmk_b" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:n=
+one;mso-line-height-rule:exactly;text-decoration:none;color:#2170D4;font-si=
+ze:18px"><img class=3D"adapt-img" src=3D"https://content.app-us1.com/cdn-cg=
+i/image/dpr=3D2,fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,width=3D6=
+50/39JxV/2026/04/07/aef7e417-3030-4fa3-91cf-9a6c2bd918cf.jpeg" alt=3D"" sty=
+le=3D"display:block;border:0;outline:none;text-decoration:none;-ms-interpol=
+ation-mode:bicubic" data-cf-ir-is-resized=3D"true" width=3D"650"></a></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:transparent;width:650px" ro=
+le=3D"none">
+<tr>
+<td align=3D"left" bgcolor=3D"#ffffff" style=3D"padding:0;Margin:0;backgrou=
+nd-color:#ffffff">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:650px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" class=3D"es-m-txt-c es-m-p15r es-m-p15l" style=3D"Marg=
+in:0;padding-bottom:5px;padding-top:10px;padding-left:25px;padding-right:25=
+px">
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px">Hi Mark,</p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px;display:none"><br></p></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:transparent;width:650px" ro=
+le=3D"none">
+<tr>
+<td class=3D"es-m-p10r es-m-p10l" align=3D"left" bgcolor=3D"#ffffff" style=
+=3D"padding:0;Margin:0;padding-left:30px;padding-right:30px;background-colo=
+r:#ffffff">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:590px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-top:10px;padding-b=
+ottom:10px">
+<h3 style=3D"Margin:0;line-height:30px;mso-line-height-rule:exactly;font-fa=
+mily:Poppins, sans-serif;font-size:20px;font-style:normal;font-weight:bold;=
+color:#000000">Paid for help fixing your credit=E2=80=A6 but saw no real re=
+sults?</h3>
+<h1 style=3D"Margin:0;line-height:42px;mso-line-height-rule:exactly;font-fa=
+mily:Poppins, sans-serif;font-size:28px;font-style:normal;font-weight:bold;=
+color:#000000">You=E2=80=99re not alone.</h1></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:transparent;width:650px" ro=
+le=3D"none">
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:650px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;font-size:0px"><a target=
+=3D"_blank" href=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4lZy~GE2=
+J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-=
+YUea-3XAmk_b" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:n=
+one;mso-line-height-rule:exactly;text-decoration:none;color:#2170D4;font-si=
+ze:18px"><img class=3D"adapt-img" src=3D"https://content.app-us1.com/cdn-cg=
+i/image/dpr=3D2,fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,width=3D6=
+50/39JxV/2026/04/24/0f327a12-5bfc-46b6-b506-bfea47f3e370.png" alt=3D"" styl=
+e=3D"display:block;border:0;outline:none;text-decoration:none;-ms-interpola=
+tion-mode:bicubic" data-cf-ir-is-resized=3D"true" width=3D"650"></a></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#ffffff;width:650px" bgcolo=
+r=3D"#ffffff" role=3D"none">
+<tr>
+<td align=3D"left" style=3D"padding:0;Margin:0">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:650px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-top:25px;font-size=
+:0px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/lt.p=
+hp?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueg=
+lPLGJXmh95_Ayd-YUea-3XAmk_b" style=3D"-webkit-text-size-adjust:none;-ms-tex=
+t-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;color:=
+#2170D4;font-size:18px"><img src=3D"https://content.app-us1.com/cdn-cgi/ima=
+ge/dpr=3D2,fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,width=3D650/39=
+JxV/2026/04/02/7547dea6-5f76-42dc-89c3-9826b4acbb54.png" alt=3D"" width=3D"=
+22%" style=3D"display:block;border:0;outline:none;text-decoration:none;-ms-=
+interpolation-mode:bicubic" data-cf-ir-is-resized=3D"true"></a></td>
+</tr>
+<tr>
+<td align=3D"center" style=3D"Margin:0;padding-bottom:10px;padding-top:15px=
+;padding-left:40px;padding-right:40px">
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:28.5px;color:#000000;font-size:19px">These practices may violate federal=
+ law =E2=80=94 and you could have the right to take legal action.</p></td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"es-m-txt-c" style=3D"padding:0;Margin:0;paddi=
+ng-bottom:5px;padding-left:40px;padding-right:40px">
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:26.4px;color:#2170d4;font-size:22px"><strong>Checking your eligibility i=
+s fast and simple. Just submit a quick form to get started.</strong></p></t=
+d>
+</tr>
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-top:10px;padding-b=
+ottom:40px"><!--[if mso]><a href=3D"https://topclassactions.acemlnb.com/lt.=
+php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ue=
+glPLGJXmh95_Ayd-YUea-3XAmk_b" target=3D"_blank" hidden>
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:schem=
+as-microsoft-com:office:word" esdevVmlButton href=3D"https://topclassaction=
+s.acemlnb.com/lt.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__k=
+y7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-YUea-3XAmk_b"=20
+style=3D"height:54px; v-text-anchor:middle; width:247px" arcsize=3D"50%" st=
+roke=3D"f"  fillcolor=3D"#faa830">
+<w:anchorlock></w:anchorlock>
+<center style=3D'color:#000000; font-family:Montserrat, sans-serif; font-si=
+ze:20px; font-weight:700; line-height:20px;  mso-text-raise:1px'>See If You=
+ Qualify</center>
+</v:roundrect></a>
+<![endif]--><!--[if !mso]><!-- --><span class=3D"msohide es-button-border" =
+style=3D"border-style:solid;border-color:transparent;background:#FAA830;bor=
+der-width:0px;display:inline-block;border-radius:33px;width:auto;mso-hide:a=
+ll"><a href=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4lZy~GE2J6bL6=
+Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-YUea-=
+3XAmk_b" class=3D"es-button es-button-1742838016696" target=3D"_blank" styl=
+e=3D"mso-style-priority:100 !important;text-decoration:none;-webkit-text-si=
+ze-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;color=
+:#000000;font-size:20px;display:inline-block;background:#FAA830;border-radi=
+us:33px;font-family:Montserrat, sans-serif;font-weight:bold;font-style:norm=
+al;line-height:24px;width:auto;text-align:center;padding:15px 30px;mso-padd=
+ing-alt:0;mso-border-alt:10px solid #FAA830">See If You Qualify</a> </span>=
+<!--<![endif]--></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-content" align=3D"ce=
+nter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;bord=
+er-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width=
+:100%">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-content-body" align=3D"center" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collap=
+se:collapse;border-spacing:0px;background-color:#cee2ff;width:650px" bgcolo=
+r=3D"#cee2ff" role=3D"none">
+<tr>
+<td class=3D"es-m-p10b" align=3D"left" bgcolor=3D"#cee2ff" style=3D"Margin:=
+0;padding-bottom:5px;padding-top:20px;padding-left:20px;padding-right:20px;=
+background-color:#cee2ff">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:610px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentat=
+ion" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:col=
+lapse;border-spacing:0px">
+<tr>
+<td align=3D"center" style=3D"padding:0;Margin:0;padding-bottom:20px">
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px">As always, our mission at Top Class A=
+ctions is <i>Helping Right Consumer Wrongs</i>, so please let us know if yo=
+u have any questions by emailing us at questions@topclassactions.com.</p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px"><br></p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px">Warm Regards,</p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px"><br></p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:Montserrat, sans-serif;line-heig=
+ht:27px;color:#000000;font-size:18px">=E2=80=94 Your Friends at Top Class A=
+ctions</p></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-footer" align=3D"cen=
+ter" role=3D"none" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;borde=
+r-collapse:collapse;border-spacing:0px;table-layout:fixed !important;width:=
+100%;background-color:#F4F7FA;background-repeat:repeat;background-position:=
+center top">
+<tr>
+<td align=3D"center" bgcolor=3D"#F4F7FA" style=3D"padding:0;Margin:0;backgr=
+ound-color:#f4f7fa">
+<table class=3D"es-footer-body" align=3D"center" cellpadding=3D"0" cellspac=
+ing=3D"0" bgcolor=3D"#ffffff" style=3D"mso-table-lspace:0pt;mso-table-rspac=
+e:0pt;border-collapse:collapse;border-spacing:0px;background-color:#ffffff;=
+width:650px" role=3D"none">
+<tr>
+<td class=3D"es-m-p0r es-m-p0l" align=3D"left" bgcolor=3D"#053a66" style=3D=
+"padding:0;Margin:0;padding-bottom:20px;padding-left:40px;padding-right:40p=
+x;background-color:#053a66">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"none" sty=
+le=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:collapse;bo=
+rder-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;width:570px=
+">
+<table cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" bgcolor=3D"#053a6=
+6" style=3D"mso-table-lspace:0pt;mso-table-rspace:0pt;border-collapse:colla=
+pse;border-spacing:0px;background-color:#053a66" role=3D"presentation">
+<tr>
+<td align=3D"center" class=3D"es-m-p10r es-m-p10l" style=3D"Margin:0;paddin=
+g-top:20px;padding-bottom:20px;padding-left:30px;padding-right:30px;font-si=
+ze:0px;background-color:#053a66" bgcolor=3D"#053a66">
+<table cellpadding=3D"0" cellspacing=3D"0" class=3D"es-table-not-adapt es-s=
+ocial" role=3D"presentation" style=3D"mso-table-lspace:0pt;mso-table-rspace=
+:0pt;border-collapse:collapse;border-spacing:0px">
+<tr>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-rig=
+ht:10px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/l=
+t.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_=
+ueglPLGJXmh95_Ayd-YUea-3X-pj_P" style=3D"-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;col=
+or:#FFFFFF;font-size:12px"><img title=3D"Facebook" src=3D"https://stripo.cl=
+uster.app-us1.com/static/assets/img/social-icons/circle-white/facebook-circ=
+le-white.png" alt=3D"Facebook" height=3D"32" style=3D"display:block;border:=
+0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic"></a></t=
+d>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-rig=
+ht:10px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/l=
+t.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_=
+ueglPLGJXmh95_Ayd-YUea-3X-pj_T" style=3D"-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;col=
+or:#FFFFFF;font-size:12px"><img title=3D"Twitter" src=3D"https://content.ap=
+p-us1.com/cdn-cgi/image/dpr=3D2,fit=3Dscale-down,format=3Dauto,onerror=3Dre=
+direct,width=3D650/39JxV/2025/05/16/401e4f0a-ec5a-4bfc-bbbb-973ed5b8fd93.pn=
+g" alt=3D"Twitter" height=3D"32" data-cf-ir-is-resized=3D"true" width=3D"32=
+" style=3D"display:block;border:0;outline:none;text-decoration:none;-ms-int=
+erpolation-mode:bicubic"></a></td>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-rig=
+ht:10px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/l=
+t.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_=
+ueglPLGJXmh95_Ayd-YUea-3X-pj_X" style=3D"-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;col=
+or:#FFFFFF;font-size:12px"><img title=3D"Linkedin" src=3D"https://stripo.cl=
+uster.app-us1.com/static/assets/img/social-icons/circle-white/linkedin-circ=
+le-white.png" alt=3D"Linkedin" height=3D"32" style=3D"display:block;border:=
+0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic"></a></t=
+d>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-rig=
+ht:10px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/l=
+t.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_=
+ueglPLGJXmh95_Ayd-YUea-3X-pj_b" style=3D"-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;col=
+or:#FFFFFF;font-size:12px"><img title=3D"Instagram" src=3D"https://stripo.c=
+luster.app-us1.com/static/assets/img/social-icons/circle-white/instagram-ci=
+rcle-white.png" alt=3D"Instagram" height=3D"32" style=3D"display:block;bord=
+er:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic"></a>=
+</td>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0;padding-rig=
+ht:10px"><a target=3D"_blank" href=3D"https://topclassactions.acemlnb.com/l=
+t.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_=
+ueglPLGJXmh95_Ayd-YUea-3X-pj_f" style=3D"-webkit-text-size-adjust:none;-ms-=
+text-size-adjust:none;mso-line-height-rule:exactly;text-decoration:none;col=
+or:#FFFFFF;font-size:12px"><img title=3D"TikTok" src=3D"https://stripo.app-=
+us1.com/static/assets/img/social-icons/circle-white/tiktok-circle-white.png=
+" alt=3D"Tt" height=3D"32" style=3D"display:block;border:0;outline:none;tex=
+t-decoration:none;-ms-interpolation-mode:bicubic"></a></td>
+<td align=3D"center" valign=3D"top" style=3D"padding:0;Margin:0"><a target=
+=3D"_blank" href=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4lZy~GE2=
+J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF__ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-=
+YUea-3X-pjN9" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:n=
+one;mso-line-height-rule:exactly;text-decoration:none;color:#FFFFFF;font-si=
+ze:12px"><img title=3D"Youtube" src=3D"https://stripo.app-us1.com/static/as=
+sets/img/social-icons/circle-white/youtube-circle-white.png" alt=3D"Yt" hei=
+ght=3D"32" style=3D"display:block;border:0;outline:none;text-decoration:non=
+e;-ms-interpolation-mode:bicubic"></a></td>
+</tr>
+</table></td>
+</tr>
+<tr>
+<td align=3D"center" bgcolor=3D"#053a66" style=3D"padding:0;Margin:0;paddin=
+g-left:5px;padding-right:5px">
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:montserrat, sans-serif;line-heig=
+ht:16.8px;color:#ffffff;font-size:14px">You are receiving this email becaus=
+e you receive communications from Top Class Actions. You can <strong><a tar=
+get=3D"_blank" style=3D"-webkit-text-size-adjust:none;-ms-text-size-adjust:=
+none;mso-line-height-rule:exactly;text-decoration:underline;color:#ffffff;f=
+ont-size:12px;font-family:Raleway, sans-serif" href=3D"https://topclassacti=
+ons.acemlnb.com/lt.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF_=
+_ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-YUea-3X-pjN~">change your preferences</a=
+>, o</strong>r you can <strong><a target=3D"_blank" style=3D"-webkit-text-s=
+ize-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text=
+-decoration:underline;color:#ffffff;font-size:14px;font-family:Montserrat, =
+sans-serif" href=3D"http://topclassactions.activehosted.com/proc.php?c=3D34=
+98&m=3D3924&s=3Da6fb600224b7e42db3763467acb10e6f&d=3D891877&v=3D2&nl=3D26&a=
+ct=3Dunsub">unsubscribe</a></strong>.<br><br>
+Disclaimer:<br>
+This email may contain attorney advertising. It is intended for information=
+al purposes only and does not constitute legal advice or establish an attor=
+ney-client relationship. Past results do not guarantee future outcomes. Ple=
+ase see Top Class Actions'<a target=3D"_blank" href=3D"https://topclassacti=
+ons.acemlnb.com/lt.php?x=3D4lZy~GE2J6bL6Hz5yd1Jgeeg2H7UudH1k-gzYXg2UIKa5sF_=
+_ky7xeh01XQnj0A0_ueglPLGJXmh95_Ayd-YUea-3X-pjND" style=3D"-webkit-text-size=
+-adjust:none;-ms-text-size-adjust:none;mso-line-height-rule:exactly;text-de=
+coration:underline;color:#ffffff;font-size:14px;font-family:Montserrat, san=
+s-serif"> Legal Notice</a>, which applies to the content of this email.<br>=
+<br>
+Sent to: mgrand@markgrand.com</p>
+<p style=3D"Margin:0;-webkit-text-size-adjust:none;-ms-text-size-adjust:non=
+e;mso-line-height-rule:exactly;font-family:montserrat, sans-serif;line-heig=
+ht:16.8px;color:#ffffff;font-size:14px"><br>
+TCA AZ, 2942 N 24th Street, Ste 115 PMB 21226, Phoenix, Arizona 85016, Unit=
+ed States</p></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table></td>
+</tr>
+</table>
+<br>
+<img src=3D"https://topclassactions.acemlnb.com/lt.php?x=3D4TZi05PHKnkKHhVp=
+-NE9geZr1H6ijAD1wukxk8LGJFac6pJ.-Q65UOCg2qKRvET2luY3Ynh2Z-GbT8jt~xu8jlGoQH-=
+pidNgy~EhXXb" border=3D"0" width=3D"1" height=3D"1" style=3D"display:block;=
+width:1px!important;min-width:1px!important;max-width:1px!important;height:=
+1px!important;border:0;overflow:hidden;"/>
+</body>
+</html>
+------=_Part_5908794_128676387.1777288523281--

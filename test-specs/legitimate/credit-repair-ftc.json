@@ -1,0 +1,29 @@
+{
+  "email": "legitimate/Did a credit repair or debt consolidation company take your money but fail to deliver_.eml",
+  "_description": "FTC credit-repair/debt-consolidation alert raises Threats & Intimidation, Unencrypted HTTP Links, and Tracking Pixels — nothing else",
+  "modules": {
+    "auth": { "noIndicators": true },
+    "routing": { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Unencrypted HTTP Links" }
+      ],
+      "absentCategories": ["URL Shorteners", "IP Address Links", "Link Text Mismatch", "Excessive Subdomains", "Zero-Width Characters in URL"]
+    },
+    "urgency": {
+      "indicators": [
+        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to coerce you into acting quickly" }
+      ],
+      "absentCategories": ["Urgency Tactics", "Prize / Lottery Scam", "Weak Urgency Signals", "Fear / Security Alert"]
+    },
+    "credentials": { "noIndicators": true },
+    "attachments": { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels" }
+      ],
+      "absentCategories": ["Hidden Text", "Possible Hidden Text", "Image-Only Email"]
+    }
+  }
+}

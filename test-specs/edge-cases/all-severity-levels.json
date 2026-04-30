@@ -9,7 +9,7 @@
     },
     "urgency": {
       "indicators": [
-        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to frighten you into acting quickly" }
+        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to coerce you into acting quickly" }
       ]
     },
     "credentials": {

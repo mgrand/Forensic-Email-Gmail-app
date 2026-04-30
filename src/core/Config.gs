@@ -236,7 +236,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 500;
+var BUILD_NUMBER = 501;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -707,7 +707,7 @@ var THREATS_PATTERNS = [
 ];
 
 // Context string used in the Threats & Intimidation indicator description.
-var THREATS_CONTEXT = 'meant to frighten you into acting quickly';
+var THREATS_CONTEXT = 'meant to coerce you into acting quickly';
 
 // OBFUSCATED_PHONE_PATTERNS — detects phone numbers where digit positions have
 // been replaced with visually similar letters (I/l → 1, O → 0) to evade
