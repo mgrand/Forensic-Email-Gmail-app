@@ -1,0 +1,132 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp4301975qtm;
+        Mon, 27 Apr 2026 01:55:12 -0700 (PDT)
+X-Received: by 2002:a05:6214:311d:b0:8ac:b738:45dd with SMTP id 6a1803df08f44-8b0281c71f3mr670746606d6.34.1777280112591;
+        Mon, 27 Apr 2026 01:55:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777280112; cv=none;
+        d=google.com; s=arc-20240605;
+        b=fQZe2Rfz4ZGl7gAwfP0lJs44QklM3qD+2QjZ7u5jtUBELgsamzxC1AJVL/cqQzQBQO
+         ww/epLDB9/9GLhg9AYmwAuOP2WYlwdLByWwZvSRvzW/rCFBUsUvGeIco4lp1WnhsqEMg
+         FdTkKFNmBMyinYIZ9TytItx92bTSRd413d47Ingz/Jsxejan4UHWyd6JrzpIBsMMLNnS
+         f9zJOJ09q1/qLY2m62XiXYaYrS0aZRo58E2ZzvIapFPRj9cWh9QknRbSOgkkpcyagAyx
+         cx2eS1y4cKyD0DCVgdYuPAKlcRo9/lco/C3AFpB241wZRKWJaOvfIGBLKJtZ2yBsfwAh
+         Srqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:reply-to:message-id:content-transfer-encoding:subject:date:from
+         :mime-version:dkim-signature;
+        bh=f/a7zV8JfhY+LsTM7ReTk7WjnJv579qIGpgVsPHo1yc=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=W2AN2kvp7Dl2VdZ5EW6GQbUV1HNGmAXSOVwOfKhIWBkKe7PETBItf/wnv7qGIpG3ut
+         tlKoqWGl5Fbfab074rb0wxeCQnAxsvHI+F24LQLpEXGkAVo8NGsXN7U2jsofhuBh+0jd
+         C+teEJtoCEsowibvTD0gRlUNR2KUqyDOXInJILPy0HGo91LCWjFsgFF4+6gxPxN7IhiN
+         NKapnS3SSpMiiSDvB9ZhI/EWvPVesZJeQhdkUF/qq5PTdN9Zcizyan7BlvhJzFQ66HRY
+         WRC4VeliCg0yIKJgx8D4yufXt1eA6fY3Qut5OQGoFa1dQbZp9GmLyOQLb4NPKUJv4MEb
+         vNmQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@donorperfect-mail.com header.s=dp header.b=VR8aS+od;
+       spf=pass (google.com: domain of bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com designates 159.183.22.173 as permitted sender) smtp.mailfrom="bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=donorperfect-mail.com
+Return-Path: <bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com>
+Received: from o1.ptr8066.donorperfect-mail.com (o1.ptr8066.donorperfect-mail.com. [159.183.22.173])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b02aeb04f8si360019496d6.346.2026.04.27.01.55.12
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 27 Apr 2026 01:55:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com designates 159.183.22.173 as permitted sender) client-ip=159.183.22.173;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@donorperfect-mail.com header.s=dp header.b=VR8aS+od;
+       spf=pass (google.com: domain of bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com designates 159.183.22.173 as permitted sender) smtp.mailfrom="bounces+47633135-75eb-mgrand=markgrand.com@em4114.donorperfect-mail.com";
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=donorperfect-mail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=donorperfect-mail.com;
+	h=mime-version:from:date:subject:content-type:content-transfer-encoding:
+	reply-to:to:cc:content-type:date:from:subject:to;
+	s=dp; t=1777280111; bh=f/a7zV8JfhY+LsTM7ReTk7WjnJv579qIGpgVsPHo1yc=;
+	b=VR8aS+odxbWAOTqVPATt9aF0Ur9oa+Bc2snbZVm3YrCc7cS2nwlhoG3FfaXhhw6Pnym0
+	2UwtD0gSf4aepkeYAAhUbsdLFOFhhTSXNcrgJ8xa1l8zZGE1C623w3H4fTHrr9jjbJ4tO7
+	9HcxZbxf/YCXDrLXENlshNYeUBTWdLvuYaSXu4Az5Y2bHRyPvViXpEtNtJUaSHyrhGp9yV
+	PgE5AwvNRVhyci+ma3k2CXrw7f63jVowOtXp8FpDJTsUAQavueNdjplwBQPtATzd9Kf2Zv
+	PqcZO2lzI5H/zXB7uyYvVZQd8x5KlFM61ITLSatykoU+xT1II5T8baHY4u6hofpQ==
+Received: by recvd-889df9978-h56mv with SMTP id recvd-889df9978-h56mv-1-69EF246F-31
+	2026-04-27 08:55:11.840166221 +0000 UTC m=+471956.462983464
+Received: from ip-10-101-3-252.ec2.internal (unknown)
+	by geopod-ismtpd-51 (SG) with ESMTP
+	id yq7bH0XRQUaSq8tgUG1yig
+	Mon, 27 Apr 2026 08:55:11.807 +0000 (UTC)
+MIME-Version: 1.0
+From: thank-you@donorperfect-mail.com
+Date: Mon, 27 Apr 2026 08:55:11 +0000 (UTC)
+Subject: Your Gift Means so Much!!
+Content-Type: text/html; charset=us-ascii
+Content-Transfer-Encoding: base64
+Message-ID: <yq7bH0XRQUaSq8tgUG1yig@geopod-ismtpd-51>
+Reply-To: "Rebecca@gamountainfoodbank.org" <Rebecca@gamountainfoodbank.org>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EXZZBxbvvrm96YMUvXt1Va9DK3nzByrjIHubGAs52MWO2uhJWQhi49kA4m?=
+ =?us-ascii?Q?Rb+MPl2masQGoCBOlkVq48eC1TTG1KcB6uid138?=
+ =?us-ascii?Q?LsvPooJKC0SVR5LnnsUFYg0V2EyoX=2FBQgHrO1Pr?=
+ =?us-ascii?Q?4J5UL+HXt4LlcrXFXOS7a2SoDoIYISLR+jmf=2FxM?=
+ =?us-ascii?Q?ciD9VuFgsUAkq7CPZ7oHYmpdeNt0aBiPH=2FVqxyL?=
+ =?us-ascii?Q?Uy9Zt6cN5ZEFTNg6vQWTK0=3D?=
+To: mgrand@markgrand.com
+X-Entity-ID: u001.+WAWDXz+MAV4qecCXKOhZw==
+
+PHAgc3R5bGU9IiI+PGltZyBzcmM9Imh0dHBzOi8vY2RuLmRvbm9ycGVyZmVjdC5uZXQvYXNzZXRz
+L0ltYWdlX1JlcG9zaXRvcnkvRW1haWxUZW1wbGF0ZXMvR2VvcmdpYU1vdW50YWluRm9vZF85Zjc3
+NjYyMC0zMGJiLTQ2MzAtOWMzYy1jYThhMDg5ZjRjMGQucG5nIiBkYXRhLXVybD0iaHR0cHM6Ly9j
+ZG4uZG9ub3JwZXJmZWN0Lm5ldC9hc3NldHMvSW1hZ2VfUmVwb3NpdG9yeS9FbWFpbFRlbXBsYXRl
+cy9HZW9yZ2lhTW91bnRhaW5Gb29kXzlmNzc2NjIwLTMwYmItNDYzMC05YzNjLWNhOGEwODlmNGMw
+ZC5wbmciIHN0eWxlPSJ3aWR0aDogMzAwcHg7IGRpc3BsYXk6IGJsb2NrOyB2ZXJ0aWNhbC1hbGln
+bjogdG9wOyBtYXJnaW46IDVweCAwcHggNXB4IGF1dG87IHRleHQtYWxpZ246IHJpZ2h0OyIgd2lk
+dGg9IjMwMCIgaGVpZ2h0PSIxNjEiPjwvcD48cCBzdHlsZT0iIj4wNC8yNy8yMDI2PC9wPjxwIHN0
+eWxlPSIiPjxiciBzdHlsZT0iIj48L3A+PHAgc3R5bGU9IiI+TXIuIE1hcmsgR3JhbmQ8L3A+PHAg
+c3R5bGU9IiI+MjQ4MCBDcm9zcyBTcHJpbmdzIERyLiA8L3A+PHAgc3R5bGU9IiI+Q3VtbWluZywg
+R0EgJm5ic3A7MzAwNDEtNzgyNzwvcD48cCBzdHlsZT0iIj48YnIgc3R5bGU9IiI+PC9wPjxwIHN0
+eWxlPSIiPkRlYXIgTXIuIEdyYW5kPC9wPjxwIHN0eWxlPSIiPjxiciBzdHlsZT0iIj48L3A+PHAg
+c3R5bGU9IiI+VGhhbmsgeW91IGZvciB5b3VyIHJlY2VudCBnaWZ0IG9mPHN0cm9uZyBzdHlsZT0i
+Ij4mbmJzcDskMzAuMDA8L3N0cm9uZz4gdG8gdGhlIEdlb3JnaWEgTW91bnRhaW4gRm9vZCBCYW5r
+IG9uPHN0cm9uZyBzdHlsZT0iIj4mbmJzcDswNC8yNy8yMDI2PC9zdHJvbmc+LiBUaHJvdWdoIHlv
+dXIgZG9uYXRpb24sIHlvdSZyc3F1bztyZSBoZWxwaW5nIHRvIHByb3ZpZGUgbnV0cml0aW91cyBm
+b29kICZuZGFzaDsgYW5kIGhvcGUgJm5kYXNoOyB0byBpbmRpdmlkdWFscyBpbiBOb3J0aCBHZW9y
+Z2lhIHN0cnVnZ2xpbmcgd2l0aCBodW5nZXIuJm5ic3A7PC9wPjxwIHN0eWxlPSIiPldoZW4geW91
+IGRvbmF0ZSB0byB0aGUgR2VvcmdpYSBNb3VudGFpbiBGb29kIEJhbmssIHlvdXIgY29udHJpYnV0
+aW9uIGJyaW5ncyBtb3JlIHRoYW4ganVzdCBmb29kIHRvIHRoZSB0YWJsZSwgeW91IGFyZSBzdXBw
+b3J0aW5nIG91ciBtaXNzaW9uIHRvIGxlYWQgYSBuZXR3b3JrIG9mIG92ZXIgc2l4dHkgYWdlbmN5
+IHBhcnRuZXJzIHRvIGhlbHAgZWxpbWluYXRlIGh1bmdlciBhbmQgcHJvbW90ZSBiZXR0ZXIgbnV0
+cml0aW9uIGluIG91ciByZWdpb24uIFlvdXIgZ2VuZXJvdXMgZ2lmdCB3aWxsIGVuYWJsZSB1cyB0
+byBzdHJlbmd0aGVuIG91ciBwcm9ncmFtcyBhbmQgZW5zdXJlIHRoYXQgbm9uZSBvZiBvdXIgbmVp
+Z2hib3JzIGdvIGh1bmdyeSB0aGlzIHllYXIuICZuYnNwOzwvcD48cCBzdHlsZT0iIj5Zb3VyIGlt
+cGFjdCwgdGh1cywgYWxsb3dzIHVzIHRvIGNhcmUgZm9yIGFuZCBmZWVkIGFsbCB3aG8gY29ubmVj
+dCB3aXRoIG91ciBwYXJ0bmVyIGFnZW5jaWVzLiZuYnNwOzwvcD48cCBzdHlsZT0iIj5UaGUgaG9w
+ZSB5b3VyIGRvbmF0aW9uIGJyaW5ncyBpcyBwb3dlcmZ1bCBhbmQgZ3JlYXRseSBiZW5lZml0cyB0
+aGUgbGl2ZXMgb2YgdGhvc2Ugd2Ugc2VydmUuICZuYnNwO0kgc2luY2VyZWx5IGFwcHJlY2lhdGUg
+eW91ciB0aW1lIGFuZCBjb25zaWRlcmF0aW9uLiZuYnNwOzwvcD48cCBzdHlsZT0iIj4mbmJzcDs8
+L3A+PHAgc3R5bGU9IiI+TWFueSB0aGFua3MgZm9yIHlvdXIgc3VwcG9ydCBvZiBHZW9yZ2lhIE1v
+dW50YWluIEZvb2QgQmFuayw8L3A+PHAgc3R5bGU9IiI+Jm5ic3A7PGltZyBkYXRhLWZyLWltYWdl
+LXBhc3RlZD0idHJ1ZSIgc3JjPSJodHRwczovL2Nkbi5kb25vcnBlcmZlY3QubmV0L2Fzc2V0cy9J
+bWFnZV9SZXBvc2l0b3J5L0VtYWlsVGVtcGxhdGVzL0dlb3JnaWFNb3VudGFpbkZvb2RfZDg2MzZk
+M2UtMjA0Mi00NTA2LTg3MzUtZjYxM2U1NmQ0NzU0LnBuZyIgd2lkdGg9IjE5NiIgc3R5bGU9Indp
+ZHRoOiAxOTZweDsgaGVpZ2h0OiA4NS4xNTAzcHg7IiBoZWlnaHQ9Ijg1LjE1MDMiPjwvcD48cCBz
+dHlsZT0iIj5SZWJlY2NhIFRodXJtYW48L3A+PHAgc3R5bGU9IiI+RXhlY3V0aXZlIERpcmVjdG9y
+PC9wPjxwIHN0eWxlPSIiPjxiciBzdHlsZT0iIj48L3A+PHAgc3R5bGU9InRleHQtYWxpZ246IGNl
+bnRlcjsiPjxlbSBzdHlsZT0iIj5UaGUgR2VvcmdpYSBNb3VudGFpbiBGb29kIEJhbmsgaXMgYSA1
+MDEoYykzIG5vbnByb2ZpdCBvcmdhbml6YXRpb24sIEZlZGVyYWwgVGF4IElEIyAyNi0yNzg3NjEw
+LjwvZW0+PC9wPjxwIHN0eWxlPSJ0ZXh0LWFsaWduOiBjZW50ZXI7Ij48ZW0gc3R5bGU9IiI+Tm8g
+Z29vZHMgb3Igc2VydmljZXMgd2VyZSByZWNlaXZlZCBpbiBjb25zaWRlcmF0aW9uIG9mIHRoaXMg
+Z2lmdC48L2VtPjwvcD48cCBzdHlsZT0iIj48aW1nIHNyYz0iaHR0cHM6Ly9jZG4uZG9ub3JwZXJm
+ZWN0Lm5ldC9hc3NldHMvSW1hZ2VfUmVwb3NpdG9yeS9FbWFpbFRlbXBsYXRlcy9HZW9yZ2lhTW91
+bnRhaW5Gb29kXzE0OGExMDg0LTcyZGItNGQ4MC1hYTI0LTgxYmEzMDA0MDc0Yi5KUEciIHN0eWxl
+PSJ3aWR0aDogNjg4cHg7IGRpc3BsYXk6IGJsb2NrOyB2ZXJ0aWNhbC1hbGlnbjogdG9wOyBtYXJn
+aW46IDVweCBhdXRvOyB0ZXh0LWFsaWduOiBjZW50ZXI7IGhlaWdodDogMTA5LjY2OXB4OyIgd2lk
+dGg9IjY4OCIgaGVpZ2h0PSIxMDkuNjY5Ij48L3A+PHAgc3R5bGU9IiI+PGJyIHN0eWxlPSIiPjwv
+cD48aW1nIHNyYz0iaHR0cDovL3VybDE5NTcuZG9ub3JwZXJmZWN0LW1haWwuY29tL3dmL29wZW4/
+dXBuPXUwMDEuMjgtMkJvT240M282WXItMkJCY3ZXNkEyZzdKRjJzR1BkS1Vxakw1ZDBXZ3FOcDU4
+WnBsLTJCSFVacDl4ejVjUTlSWmozclpMNlJscFpQRFdCeG9VTlN0dlNyaXU3Tkp2UHl6dDN0c3hX
+elRRSUhkT3BEVUJ3bWs5YTBFNlA0Y2sxTFJ5ekludEhZUkpHRGNmemVrYzdFUUxZNzU0UldyZGtR
+dm1yWHBTVWIzLTJGU093NUpmUWVvVndCMjNiUk9Ua2FQLTJCRVFKbVRXdjBIN2Z2UzF3TnIxRkNU
+NVlWWGctM0QtM0QiIGFsdD0iIiB3aWR0aD0iMSIgaGVpZ2h0PSIxIiBib3JkZXI9IjAiIHN0eWxl
+PSJoZWlnaHQ6MXB4ICFpbXBvcnRhbnQ7d2lkdGg6MXB4ICFpbXBvcnRhbnQ7Ym9yZGVyLXdpZHRo
+OjAgIWltcG9ydGFudDttYXJnaW4tdG9wOjAgIWltcG9ydGFudDttYXJnaW4tYm90dG9tOjAgIWlt
+cG9ydGFudDttYXJnaW4tcmlnaHQ6MCAhaW1wb3J0YW50O21hcmdpbi1sZWZ0OjAgIWltcG9ydGFu
+dDtwYWRkaW5nLXRvcDowICFpbXBvcnRhbnQ7cGFkZGluZy1ib3R0b206MCAhaW1wb3J0YW50O3Bh
+ZGRpbmctcmlnaHQ6MCAhaW1wb3J0YW50O3BhZGRpbmctbGVmdDowICFpbXBvcnRhbnQ7Ii8+

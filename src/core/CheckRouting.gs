@@ -430,29 +430,33 @@ function checkEmailRouting(headers, from, plainBody, trustState) {
   }
 
   // Check 13: Signature name in the plain-text body doesn't match the implied
-  // sender name.  Role/service addresses (noreply, info, support, etc.) are
-  // excluded because they legitimately sign emails with a different person's name.
+  // sender name.  Skipped when: (a) the local part matches the generic-sender
+  // list (noreply, info, support, etc.), or (b) there is no display name and
+  // the local part does not look like a person's name (e.g. "thank-you",
+  // "opt-in") — in that case there is no identity claim to contradict.
   var GENERIC_SENDER_RE = /^(noreply|no[-.]?reply|donotreply|do[-.]?not[-.]?reply|info|contact|support|help|admin|administrator|notifications?|alerts?|updates?|news|newsletter|bounce|mail|email|postmaster|mailer-daemon|automated?|service|team|care|office|hello|accounts?|billing|sales|marketing|legal|compliance|ops|operations|helpdesk|feedback|careers?|jobs?|hr|press|media)$/i;
   var senderLocalPart = emailAddress.split('@')[0] || '';
   if (plainBody && !GENERIC_SENDER_RE.test(senderLocalPart)) {
     var signatureName = _extractSignatureName(plainBody);
     if (signatureName) {
-      var senderText   = displayName || senderLocalPart;
-      var senderTokens = senderText.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
-      var sigTokens    = signatureName.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
-      var hasOverlap   = sigTokens.some(function(sigTok) {
-        return senderTokens.some(function(sendTok) {
-          return sendTok.indexOf(sigTok) !== -1 || sigTok.indexOf(sendTok) !== -1;
+      var senderText = displayName || (_looksLikePersonNameLocalPart(senderLocalPart) ? senderLocalPart : null);
+      if (senderText) {
+        var senderTokens = senderText.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
+        var sigTokens    = signatureName.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
+        var hasOverlap   = sigTokens.some(function(sigTok) {
+          return senderTokens.some(function(sendTok) {
+            return sendTok.indexOf(sigTok) !== -1 || sigTok.indexOf(sendTok) !== -1;
+          });
         });
-      });
-      if (!hasOverlap && sigTokens.length > 0 && senderTokens.length > 0) {
-        indicators.push({
-          module:      'Email Routing',
-          severity:    'medium',
-          category:    'Signature Name Mismatch',
-          description: 'The email is signed by "' + signatureName + '" but was sent from ' +
-                       emailAddress + ' — the names do not match.',
-        });
+        if (!hasOverlap && sigTokens.length > 0 && senderTokens.length > 0) {
+          indicators.push({
+            module:      'Email Routing',
+            severity:    'medium',
+            category:    'Signature Name Mismatch',
+            description: 'The email is signed by "' + signatureName + '" but was sent from ' +
+                         emailAddress + ' — the names do not match.',
+          });
+        }
       }
     }
   }
@@ -476,4 +480,22 @@ function _extractSignatureName(body) {
     }
   }
   return null;
+}
+
+// Returns true when an email local-part plausibly represents a person's name
+// (e.g. "john.doe", "jsmith") rather than a functional service address
+// (e.g. "thank-you", "opt-in", "welcome").
+//
+// Two signals are used:
+//   - Hyphens: person-name addresses overwhelmingly use dots or underscores
+//     (john.doe, j_smith). Hyphens are characteristic of functional addresses
+//     (thank-you, do-not-reply, opt-in) and are treated as a hard disqualifier.
+//   - Non-name word stop list: common English words that appear in functional
+//     local parts but never in person names, complementing GENERIC_SENDER_RE.
+function _looksLikePersonNameLocalPart(localPart) {
+  if (localPart.indexOf('-') !== -1) return false;
+  var tokens = localPart.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
+  if (tokens.length === 0 || tokens.length > 4) return false;
+  var NON_NAME_WORDS_RE = /^(thank|thanks|reply|respond|confirm|confirmation|verify|verification|invoice|receipt|order|welcome|notify|greet|greetings|subscribe|unsubscribe|optout|optin|shipping|delivery|tracking|track|bounce|re|fwd|fw|via|by|for)$/;
+  return !tokens.some(function(t) { return NON_NAME_WORDS_RE.test(t); });
 }

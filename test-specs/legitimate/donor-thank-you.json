@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Your Gift Means so Much!!.eml",
+  "_description": "Donor thank-you from DonorPerfect — functional From address (thank-you@...) should not trigger Signature Name Mismatch",
+  "modules": {
+    "routing": {
+      "absentCategories": ["Signature Name Mismatch"]
+    }
+  }
+}
