@@ -433,12 +433,22 @@ function _getTrueSuffix(labels) {
 // in the hostname to impersonate a trusted namespace.  The loop starts at i = 1
 // so that a public suffix at position 0 (the beginning of the hostname) is not
 // flagged — only suffixes with at least one label on each side are embedded.
+//
+// Two-letter labels (country codes) are handled specially: a bare country-code
+// label is NOT flagged on its own because organisations legitimately use country
+// codes as geographic subdomains (e.g. www.uk.diplo.de, de.company.com).
+// However, when the preceding label and a two-letter label together form a known
+// ccSLD (e.g. "co" + "uk" → "co.uk"), that pair IS flagged because it signals
+// deliberate impersonation of a ccSLD namespace.
 function _hasEmbeddedPublicSuffix(prefixLabels) {
   for (var i = 1; i < prefixLabels.length; i++) {
-    if (PUBLIC_SUFFIXES_SET[prefixLabels[i]] &&
-        !EMBEDDED_SUFFIX_SKIP_SET[prefixLabels[i]]) return true;
+    var label = prefixLabels[i];
+    if (PUBLIC_SUFFIXES_SET[label] && !EMBEDDED_SUFFIX_SKIP_SET[label]) {
+      if (label.length > 2) return true;
+      if (PUBLIC_SUFFIXES_SET[prefixLabels[i - 1] + '.' + label]) return true;
+    }
     if (i + 1 < prefixLabels.length &&
-        PUBLIC_SUFFIXES_SET[prefixLabels[i] + '.' + prefixLabels[i + 1]]) return true;
+        PUBLIC_SUFFIXES_SET[label + '.' + prefixLabels[i + 1]]) return true;
   }
   return false;
 }

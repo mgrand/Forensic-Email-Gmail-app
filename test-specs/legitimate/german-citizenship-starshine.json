@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/German citizenship - RK 512 SK 23_12 A_F Starshine.eml",
+  "_description": "German Embassy forwarded email — www.uk.diplo.de must not trigger Embedded Public Suffix (country-code subdomain)",
+  "modules": {
+    "links": {
+      "absentCategories": ["Embedded Public Suffix"]
+    }
+  }
+}

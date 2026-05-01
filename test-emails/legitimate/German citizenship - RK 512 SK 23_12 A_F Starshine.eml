@@ -1,0 +1,403 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp4500465qtm;
+        Mon, 27 Apr 2026 08:25:39 -0700 (PDT)
+X-Received: by 2002:a05:6512:3e05:b0:5a3:fcb2:c6aa with SMTP id 2adb3069b0e04-5a4172bfee7mr13418371e87.13.1777303539505;
+        Mon, 27 Apr 2026 08:25:39 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1777303539; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=SgAZeczLaU6UZVhy1VUHkQBywx01mZM34P4FhmM6jcDrlzzSBmfC511EV9HGjdqG6d
+         alVyOrFLXyz1yRNubR4YuDN3X8vawy6uNXjI5nmEZOKV9sKIhLNwbHz3Oo1tSPJgvRg/
+         kRnsbmlQzWoXHfY5El921rrU473aDF3FOBypaBRk4v92sTcEiysYGtIz2Q864lwNoGOe
+         2KYVeY5362HFsKPwWwAyxAPWGZMlGFpjP78AHOi/+MaIo6S7iHlGq/1sUpzd4nnNi+yd
+         mxEe75DZ3nYnlEmwTAMUpJDeaNjHR+jmti2LWd1CQzpszyQ6HqQ5H2On0qXJ+6VEKbCo
+         59OA==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=lmdCJ2MnOnP83H9xiy4QCqaHNBmJRENeU28oWdRO9q8=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=dHqpO+Wk5oxm0kS17oPBuk2qcvynXuaX11g+C3oJXTMQxTvsJJ5bv39WhvSz8nU+ft
+         DzhHULlGPriO3yKZW/R1uZpe3tJxhBSPx8asi9o4Pukz+fPKKKlLQdLNQJz1KsVs0vFB
+         bDm9dh5e+X5AIVpZUbIAUKGLxi0w5OBJUwNF/D302vzflMuC5BOA3N71S0fDVIcjfJCq
+         gMsDDxXGsXlLURZvdWfpniWNid+8Oinp7p62YSi0tbP1cD77dK/gWE9kuqpCcVwA6zi7
+         l6IrV6sG0tAP+3iC0Bszmjyd/yAmD6GcbKi93wIZqctbubRJ3VyZMbVlnLlC1VhwVxUB
+         0CXw==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=C8KRJ3AA;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of sstarshine@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=sstarshine@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=neutral header.i=@markgrand.com
+Return-Path: <sstarshine@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 2adb3069b0e04-5a4187f61b6sor4146441e87.17.2026.04.27.08.25.39
+        for <mgrand@markgrand.com>
+        (Google Transport Security);
+        Mon, 27 Apr 2026 08:25:39 -0700 (PDT)
+Received-SPF: pass (google.com: domain of sstarshine@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@gmail.com header.s=20251104 header.b=C8KRJ3AA;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of sstarshine@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=sstarshine@gmail.com;
+       dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com;
+       dara=neutral header.i=@markgrand.com
+ARC-Seal: i=1; a=rsa-sha256; t=1777303538; cv=none;
+        d=google.com; s=arc-20240605;
+        b=UT9pOFaH/ggC8aEzD8kNSkAPjKHulOD+2ZXs9I6hTCNZiFBrd73dn4GqGS+rWAITrH
+         Pr2HioZbOpw9t+9CUFO4sA9z3b7WKncQs8MxpiWDQy0nayWqpkuO5x8j+xt0XMRUYmfT
+         7U0oazAozdNodgqdmTcL2k172ecs0vlq9RuDIDzjaWEx7Y6PCGYfuGNKnqeRdZWBaT2o
+         7vAFeJULReMU/imggauw3KvjLXNtIrpg6kdoYHi/2ChQDjQDs6w0kBQX2jEUqxNyXfEn
+         rIi+kDl88b9Ij2GpMUnYR8MnGHbKp+4su5NAbiHVIYrNSSymVbMoqqQ8XylLv07jHyYL
+         POxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :dkim-signature;
+        bh=lmdCJ2MnOnP83H9xiy4QCqaHNBmJRENeU28oWdRO9q8=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=kIFsbfBib0t3zw9Vlc7eyVwLP5prb2J2lD+uLjReXFBdQRhe8vgILjuDiV5F+ukKqt
+         93QTElZIGtLT/p4n9tXWZZH+bvuc2D597ci0yhIGV94pf3zUNiGpDGsV37PQZ43autgR
+         bDtoQOAt6lHkaJz3DDsGzcUk+qmfq7A2zI5uQVL5uJ51/0hoBFJMObTeIAW75S9+6x5o
+         XEpGArPE4bU1R2hCJ/qsGs77ZMJ4sp7yNZ38oj0sNgZWGEblbR8MdtA9MObz1TOrylN5
+         6j/mC8BPVryANFF5mibsPCfVqPJk4DqFASz+JonzIrnqTdlrGM92WXLrx5sBP8QOcrSK
+         tYHg==;
+        darn=markgrand.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20251104; t=1777303538; x=1777908338; darn=markgrand.com;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=lmdCJ2MnOnP83H9xiy4QCqaHNBmJRENeU28oWdRO9q8=;
+        b=C8KRJ3AAI6OFAIl25vY8qfCJN0sEHXcYH+OdnRmGudaha3cTLtgEKHTNtGLE1HT0/t
+         U5PMVpPm8JMYC7VTyiky+4b2TSDU6YtsJ3fSp/l7127mSFg9fyVgph9ne9hdb5FBFfYx
+         dHAeeF545c5Fq4saZ5IQN9vsSzzq/WPEJ/xXq0ULbV9o86WvhnNr/wUpHwpHrMDW9ocw
+         GLLZbdyeTDYcZJIR71+a9k3+vx1k3UO+K5rXH9O0TEx1pBAbUOA3tGi/e4PYY7kwP/pF
+         TmO1kDGjDGIbBIS4LBcy81uMUKH4O44VdZP+jpTcPR7v6zN3014VJHN5wHi46TdJUOR2
+         RtAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777303538; x=1777908338;
+        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=lmdCJ2MnOnP83H9xiy4QCqaHNBmJRENeU28oWdRO9q8=;
+        b=BCFkGCWt/dybEWByFnTaklKiFJbNus7+zAGJpY9SenwvrqRR3lzbEq7KRRE3tw3mo7
+         +NbxYBIGzsthb5u48IMYyqzedRWCPSPFdRYRHtjs1ub8SD5IFs2HfopxNyzK4WRPz8iM
+         S7ow7x1EjR7NDBf2fIX/mKeVWMouKPIlFSwDaFg0Dah5PokF6bIG2ShBsstM2nkox/xr
+         50gURFOVj12Nxh+DQzmWimOPWzf7ZTUDArE3Z8kmo+UznWhx+7fhGBjqD+OTVNVWw1d0
+         dnlBk9w1ptgmPfnJu0+73Nmrp3QXJ2s7Sp61wRxxtfE949rImOTsUTUT0znGzQFGOBPL
+         Z22Q==
+X-Gm-Message-State: AOJu0YyoA/sOXs/rkTVUlDGple7RbBEGqEMrvcj2ujsnZsYDjIiHf4x8
+	rEkQIoqFAkzOXxL4+jJVXbm8sHsCwmVfVxTnE3yuEMmpepyFU2dw0pSCDz5rBjsKuKg/Oq+aqKE
+	0iOxbuuNI6J5MR5i8a+IrnKXxvvCesughy1La
+X-Gm-Gg: AeBDievQwNaSUP3m3NgnL5klJ1VcRHqALfrEC+YeCXG9/C0nPmK8TlFvaw80uwDZ9UX
+	tuyVwAjhzSx5FvUM9VMYbbF7H2qfTTOpknC9Y//joXV+XWxWqaZnK7HZ6NconyPOSRgyBZ+OZYQ
+	FlZKO53mzpUHrXW/IpUKK/gxjHx21DdsANm0XM1lHa15/KVAG57hHBirIrcq0UkFN5nL4rFFiDe
+	4k60Fl8PxTK13eMXS62sgct8bGuaNr0W5rsvTKc4/ehaGx79GJTNxI3WmD0d842zB8p+9VOMFgg
+	cWuuFpjZC0NA+MAwfZMK
+X-Received: by 2002:a05:6512:138e:b0:5a3:d3bf:d3e7 with SMTP id
+ 2adb3069b0e04-5a4172da9f2mr12640977e87.21.1777303538004; Mon, 27 Apr 2026
+ 08:25:38 -0700 (PDT)
+MIME-Version: 1.0
+References: <1054196403.212.1776425009428@cae-live-b-6b997d787b-85dxc> <c9b796ab760f4ddf8a5121e1e2d3abf6@lond.auswaertiges-amt.de>
+In-Reply-To: <c9b796ab760f4ddf8a5121e1e2d3abf6@lond.auswaertiges-amt.de>
+From: Sossa Starshine <sstarshine@gmail.com>
+Date: Mon, 27 Apr 2026 16:25:26 +0100
+X-Gm-Features: AVHnY4I57NHLjXPucySRDZKjusou20CEX66xZ_wgXzuxf9QeTJgFgMLMYHHJrlk
+Message-ID: <CAJk91bGSsf5QbBvJBioJQmG6j5eu-6GAGOms9iUcw_H2roU+0g@mail.gmail.com>
+Subject: Fwd: German citizenship - RK 512 SK 23/12 A/F Starshine
+To: Mark Grand <mgrand@markgrand.com>
+Content-Type: multipart/alternative; boundary="0000000000000a77d0065072bad7"
+
+--0000000000000a77d0065072bad7
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Small move towards an update!
+
+---------- Forwarded message ---------
+From: .LOND *STAATSANGEHOERIGKEIT <sta@lond.auswaertiges-amt.de>
+Date: Mon, Apr 27, 2026, 4:16=E2=80=AFPM
+Subject: German citizenship - RK 512 SK 23/12 A/F Starshine
+To: Sstarshine@gmail.com <Sstarshine@gmail.com>
+
+
+Dear Sossa,
+
+
+
+thank you for your email.
+
+I have asked the BVA for an update on your applications and will be in
+touch once I receive a reply.
+
+
+
+Kind regards,
+
+Franziska
+
+Franziska Planckensteiner  =E2=97=8F=E2=97=8F=E2=97=8F  *Legal and Consular=
+ Section *|
+*German Embassy London* | +44 (0)207 8241300| www.uk.diplo.de |
+@GermanEmbassy <https://twitter.com/GermanEmbassy>
+
+ Listen to our podcast *#StayingConnected*:
+https://linktr.ee/stayingconnected
+
+How we store and use your data: uk.diplo.de/data
+<https://uk.diplo.de/uk-en/data-protection/2102760>
+
+
+
+
+
+
+
+*Von:* noreply@info.auswaertiges-amt.de <noreply@info.auswaertiges-amt.de>
+*Gesendet:* Freitag, 17. April 2026 12:23
+*An:* .LOND *STAATSANGEHOERIGKEIT <sta@lond.auswaertiges-amt.de>
+*Betreff:* Embassy London: Citizenship enquiries
+
+
+
+A request for information has been sent:
+
+Your message (max. 2000 characters) : My father and I had been in touch
+with the German Embassy regarding German National status, as when my father
+was born, my paternal grandfather was a German citizen. We were told that
+this means we are already German and that some colleagues were going to be
+in touch to let us kniw what tye next steps were, but we never heard
+anything else. Please see the partial email chain oasted below. Tue, Nov
+26, 2024 at 12:20=E2=80=AFAM Schmitz, Michaela (TS II 2) wrote: Sehr geehrt=
+er Herr
+Grand, Sie bzw. die Antragsteller m=C3=BCssen hierzu nichts weiter veranlas=
+sen.
+Die zust=C3=A4ndigen Kollegen werden sich bei Ihnen mit entsprechenden weit=
+eren
+Informationen melden. Bitte haben Sie bis dahin etwas Geduld. Mit
+freundlichen Gr=C3=BC=C3=9Fen im Auftrag Michaela Schmitz Bundesverwaltungs=
+amt, K=C3=B6ln
+Referat TS II 2 - Einb=C3=BCrgerung in den deutschen Staatsverband -
+Besucheradresse: Eupener Str. 125, 50933 K=C3=B6ln
+<https://www.google.com/maps/search/Eupener%0D%0A+Str.+125,+50933+K%C3%B6ln=
+?entry=3Dgmail&source=3Dg>
+Postadresse: Bundesverwaltungsamt, 50728 K=C3=B6ln Email:
+michaela.schmitz@bva.bund.de Internet: www.bundesverwaltungsamt.de
+-----Urspr=C3=BCngliche Nachricht----- Von: Mark Grand Gesendet: Dienstag, =
+26.
+November 2024 00:41 An: Schmitz, Michaela (TS II 2) Cc: Sossa Starshine ;
+rk-13@lond.diplo.de Betreff: [EXTERN] Fwd: Antr=C3=A4ge auf Wiedereinb=C3=
+=BCrgerung
+gem. Art. 116 II GG Sehr geehrte Frau Schmitz, Entschuldigen Sie bitte mein
+schlechtes Deutsch. Ich bin Mark David Grand. Ich stimme zu den Verfahren.
+Gibt es ein Formular, das ich ausf=C3=BCllen muss? Wie kann ich die 51 Euro
+bezahlen?
+
+
+
+Surname : Starshine
+
+Name : Sossa
+
+Date of birth (only required for passport and visa enquiries regarding a
+current or previous application) :
+
+Nationality (only required for visa enquiries, please indicate nationality
+of the visa applicant) :
+
+
+
+E-mail : Sstarshine@gmail.com
+
+
+
+City/ Town : Bristol
+
+Telephone : 07706 274965
+
+
+
+Mail-Id : 6970549
+
+--0000000000000a77d0065072bad7
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto">Small move towards an update!=C2=A0</div><br><div class=
+=3D"gmail_quote gmail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr=
+">---------- Forwarded message ---------<br>From: <strong class=3D"gmail_se=
+ndername" dir=3D"auto">.LOND *STAATSANGEHOERIGKEIT</strong> <span dir=3D"au=
+to">&lt;<a href=3D"mailto:sta@lond.auswaertiges-amt.de">sta@lond.auswaertig=
+es-amt.de</a>&gt;</span><br>Date: Mon, Apr 27, 2026, 4:16=E2=80=AFPM<br>Sub=
+ject: German citizenship - RK 512 SK 23/12 A/F Starshine<br>To: <a href=3D"=
+mailto:Sstarshine@gmail.com">Sstarshine@gmail.com</a> &lt;<a href=3D"mailto=
+:Sstarshine@gmail.com">Sstarshine@gmail.com</a>&gt;<br></div><br><br>
+
+
+
+
+
+<div lang=3D"DE" link=3D"#467886" vlink=3D"#96607D" style=3D"word-wrap:brea=
+k-word">
+<div class=3D"m_6162137948892751205WordSection1">
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ap=
+tos&quot;,serif">Dear Sossa,<u></u><u></u></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ap=
+tos&quot;,serif"><u></u>=C2=A0<u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif">thank you for your email.<u></u><u></u></sp=
+an></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif">I have asked the BVA for an update on your =
+applications and will be in touch once I receive a reply.<u></u><u></u></sp=
+an></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif"><u></u>=C2=A0<u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif">Kind regards,<u></u><u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif">Franziska<u></u><u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-GB" style=3D"font-size:10.0pt;font-=
+family:&quot;Aptos&quot;,serif;color:black">Franziska Planckensteiner=C2=A0=
+ =E2=97=8F</span><span lang=3D"EN-GB" style=3D"font-size:10.0pt;font-family=
+:&quot;Aptos&quot;,serif;color:#c00000">=E2=97=8F</span><span lang=3D"EN-GB=
+" style=3D"font-size:10.0pt;font-family:&quot;Aptos&quot;,serif;color:#ffc0=
+00">=E2=97=8F</span><span lang=3D"EN-GB" style=3D"font-size:11.0pt;font-fam=
+ily:&quot;Aptos&quot;,serif">
+</span><span lang=3D"EN-GB" style=3D"font-size:10.0pt;font-family:&quot;Apt=
+os&quot;,serif;color:black">=C2=A0</span><b><span lang=3D"EN-US" style=3D"f=
+ont-size:10.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black">Leg=
+al and Consular Section
+</span></b><span lang=3D"EN-GB" style=3D"font-size:10.0pt;font-family:&quot=
+;Aptos&quot;,serif;color:black">|<b>German=C2=A0Embassy=C2=A0London</b> | +=
+44=C2=A0(0)207=C2=A08241300|
+</span><span style=3D"font-size:11.0pt;font-family:&quot;Aptos&quot;,serif"=
+><a href=3D"http://www.uk.diplo.de/" target=3D"_blank" rel=3D"noreferrer"><=
+span lang=3D"EN-GB" style=3D"font-size:10.0pt;color:#0070c0">www.uk.diplo.d=
+e</span></a></span><span style=3D"font-size:11.0pt;font-family:&quot;Aptos&=
+quot;,serif">
+</span><span lang=3D"EN-GB" style=3D"font-size:10.0pt;font-family:&quot;Apt=
+os&quot;,serif;color:black">|</span><span lang=3D"EN-GB" style=3D"font-size=
+:11.0pt;font-family:&quot;Aptos&quot;,serif">
+</span><span style=3D"font-size:11.0pt;font-family:&quot;Aptos&quot;,serif"=
+><a href=3D"https://twitter.com/GermanEmbassy" target=3D"_blank" rel=3D"nor=
+eferrer"><span lang=3D"EN-GB" style=3D"font-size:10.0pt;color:#0070c0">@Ger=
+manEmbassy</span></a></span><span lang=3D"EN-GB" style=3D"font-size:11.0pt;=
+font-family:&quot;Aptos&quot;,serif"><u></u><u></u></span></p>
+<p class=3D"MsoNormal" style=3D"line-height:105%">
+<span lang=3D"EN-GB" style=3D"font-size:5.0pt;line-height:105%;font-family:=
+&quot;Aptos&quot;,serif;color:black">=C2=A0</span><span lang=3D"EN-GB" styl=
+e=3D"font-size:9.0pt;line-height:105%;font-family:&quot;Aptos&quot;,serif;c=
+olor:black">Listen to our podcast
+<b>#StayingConnected</b>: </span><span style=3D"font-size:11.0pt;line-heigh=
+t:105%;font-family:&quot;Aptos&quot;,serif"><a href=3D"https://linktr.ee/st=
+ayingconnected" target=3D"_blank" rel=3D"noreferrer"><span lang=3D"EN-GB" s=
+tyle=3D"font-size:9.0pt;line-height:105%;color:#0563c1">https://linktr.ee/s=
+tayingconnected</span></a></span><span lang=3D"EN-GB" style=3D"font-size:11=
+.0pt;line-height:105%;font-family:&quot;Aptos&quot;,serif"><u></u><u></u></=
+span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-GB" style=3D"font-size:8.0pt;font-f=
+amily:&quot;Aptos&quot;,serif;color:black">How we store and use your data:
+</span><span style=3D"font-size:11.0pt;font-family:&quot;Aptos&quot;,serif"=
+><a href=3D"https://uk.diplo.de/uk-en/data-protection/2102760" target=3D"_b=
+lank" rel=3D"noreferrer"><span lang=3D"EN-GB" style=3D"font-size:8.0pt;colo=
+r:#0070c0">uk.diplo.de/data</span></a></span><span lang=3D"EN-GB" style=3D"=
+font-size:11.0pt;font-family:&quot;Aptos&quot;,serif"><u></u><u></u></span>=
+</p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif"><u></u>=C2=A0<u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Aptos&quot;,serif"><u></u>=C2=A0<u></u></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><u></u>=C2=A0<u></u></span></p>
+<div>
+<div style=3D"border:none;border-top:solid #e1e1e1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif">Von:</span></b><span style=3D"font-size:11.0pt;f=
+ont-family:&quot;Calibri&quot;,sans-serif"> <a href=3D"mailto:noreply@info.=
+auswaertiges-amt.de" target=3D"_blank" rel=3D"noreferrer">noreply@info.ausw=
+aertiges-amt.de</a> &lt;<a href=3D"mailto:noreply@info.auswaertiges-amt.de"=
+ target=3D"_blank" rel=3D"noreferrer">noreply@info.auswaertiges-amt.de</a>&=
+gt;
+<br>
+<b>Gesendet:</b> Freitag, 17. </span><span lang=3D"EN-US" style=3D"font-siz=
+e:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">April 2026 12:23<br>
+<b>An:</b> .LOND *STAATSANGEHOERIGKEIT &lt;<a href=3D"mailto:sta@lond.auswa=
+ertiges-amt.de" target=3D"_blank" rel=3D"noreferrer">sta@lond.auswaertiges-=
+amt.de</a>&gt;<br>
+<b>Betreff:</b> Embassy London: Citizenship enquiries<u></u><u></u></span><=
+/p>
+</div>
+</div>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><u></u>=C2=A0<u></u></span></p>
+<div>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">A reque=
+st for information has been sent:
+<u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">Your me=
+ssage (max. 2000 characters) : My father and I had been in touch with the G=
+erman Embassy regarding German National status, as when my father was born,=
+ my paternal grandfather was a German citizen. We were told
+ that this means we are already German and that some colleagues were going =
+to be in touch to let us kniw what tye next steps were, but we never heard =
+anything else.
+</span>Please see the partial email chain oasted below. Tue, Nov 26, 2024 a=
+t 12:20=E2=80=AFAM Schmitz, Michaela (TS II 2) wrote: Sehr geehrter Herr Gr=
+and, Sie bzw. die Antragsteller m=C3=BCssen hierzu nichts weiter veranlasse=
+n. Die zust=C3=A4ndigen Kollegen werden sich bei Ihnen
+ mit entsprechenden weiteren Informationen melden. Bitte haben Sie bis dahi=
+n etwas Geduld. Mit freundlichen Gr=C3=BC=C3=9Fen im Auftrag Michaela Schmi=
+tz Bundesverwaltungsamt, K=C3=B6ln Referat TS II 2 - Einb=C3=BCrgerung in d=
+en deutschen Staatsverband - Besucheradresse: <a href=3D"https://www.google=
+.com/maps/search/Eupener%0D%0A+Str.+125,+50933+K%C3%B6ln?entry=3Dgmail&amp;=
+source=3Dg">Eupener
+ Str. 125, 50933 K=C3=B6ln</a> Postadresse: Bundesverwaltungsamt, 50728 K=
+=C3=B6ln Email: <a href=3D"mailto:michaela.schmitz@bva.bund.de" target=3D"_=
+blank" rel=3D"noreferrer">
+michaela.schmitz@bva.bund.de</a> Internet: <a href=3D"http://www.bundesverw=
+altungsamt.de" target=3D"_blank" rel=3D"noreferrer">
+www.bundesverwaltungsamt.de</a> -----Urspr=C3=BCngliche Nachricht----- Von:=
+ Mark Grand Gesendet: Dienstag, 26. November 2024 00:41 An: Schmitz, Michae=
+la (TS II 2) Cc: Sossa Starshine ;
+<a href=3D"mailto:rk-13@lond.diplo.de" target=3D"_blank" rel=3D"noreferrer"=
+>rk-13@lond.diplo.de</a> Betreff: [EXTERN] Fwd: Antr=C3=A4ge auf Wiedereinb=
+=C3=BCrgerung gem. Art. 116 II GG Sehr geehrte Frau Schmitz, Entschuldigen =
+Sie bitte mein schlechtes Deutsch. Ich bin Mark David Grand. Ich stimme zu =
+den Verfahren.
+ Gibt es ein Formular, das ich ausf=C3=BCllen muss? Wie kann ich die 51 Eur=
+o bezahlen?
+<u></u><u></u></p>
+<p class=3D"m_6162137948892751205rteparagraph"><u></u>=C2=A0<u></u></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">Surname=
+ : Starshine <u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">Name : =
+Sossa <u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">Date of=
+ birth (only required for passport and visa enquiries regarding a current o=
+r previous application) :
+<u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">Nationa=
+lity (only required for visa enquiries, please indicate nationality of the =
+visa applicant) :
+<u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US"><u></u>=
+=C2=A0<u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">E-mail =
+: </span><a href=3D"mailto:Sstarshine@gmail.com" target=3D"_blank" rel=3D"n=
+oreferrer"><span lang=3D"EN-US">Sstarshine@gmail.com</span></a>
+<span lang=3D"EN-US"><u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US"><u></u>=
+=C2=A0<u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph"><span lang=3D"EN-US">City/ T=
+own : Bristol <u></u><u></u></span></p>
+<p class=3D"m_6162137948892751205rteparagraph">Telephone : 07706 274965 <u>=
+</u><u></u></p>
+<p class=3D"m_6162137948892751205rteparagraph"><u></u>=C2=A0<u></u></p>
+</div>
+<p class=3D"MsoNormal">Mail-Id : 6970549 <u></u><u></u></p>
+</div>
+</div>
+
+</div>
+
+--0000000000000a77d0065072bad7--
