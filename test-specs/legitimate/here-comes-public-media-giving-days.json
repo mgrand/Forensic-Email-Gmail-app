@@ -1,0 +1,18 @@
+{
+  "email": "legitimate/Here Comes Public Media Giving Days.eml",
+  "_description": "WABE giving-days fundraising email — no routing false positive; only tracking-pixel HTML indicator expected",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links":         { "noIndicators": true },
+    "urgency":       { "noIndicators": true },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "category": "Tracking Pixels" }
+      ]
+    }
+  }
+}

@@ -161,6 +161,12 @@ var CONFIG = {
   // "enter_your_password" at weight 4.0) easily clears this bar.
   CREDENTIAL_NB_THRESHOLD: 3.0,
 
+  // Maximum inline font-size (in CSS pixels) for an HTML element to be
+  // treated as bottom boilerplate when detecting the signature search
+  // boundary. Commercial footers typically use 9–13 px; body copy is
+  // 14–18 px.
+  BOILERPLATE_FONT_MAX_PX: 13,
+
   // Email address to which module error reports are sent when a user clicks
   // the "Report this error" button on a Module Error indicator. Pre-filled
   // into the mailto: link constructed by the card builder.
@@ -236,7 +242,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 503;
+var BUILD_NUMBER = 504;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

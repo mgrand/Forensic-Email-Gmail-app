@@ -1,11 +1,12 @@
 // CheckRouting.gs — Module 2: Email Routing
 
-function checkEmailRouting(headers, from, plainBody, trustState) {
+function checkEmailRouting(headers, from, plainBody, htmlBody, trustState) {
   trustState = trustState || {};
   var indicators = [];
 
   // Parse "Display Name <email@domain.com>" or bare "email@domain.com"
   var displayNameMatch = from.match(/^"?([^"<]+?)"?\s*<([^>]+)>/);
+  var rawDisplayName = displayNameMatch ? displayNameMatch[1].trim() : '';
   var displayName  = displayNameMatch ? displayNameMatch[1].trim().toLowerCase() : '';
   var emailAddress = displayNameMatch ? displayNameMatch[2].trim().toLowerCase() : from.toLowerCase();
   var fromDomain   = _extractDomain(emailAddress);
@@ -434,12 +435,13 @@ function checkEmailRouting(headers, from, plainBody, trustState) {
   // list (noreply, info, support, etc.), or (b) there is no display name and
   // the local part does not look like a person's name (e.g. "thank-you",
   // "opt-in") — in that case there is no identity claim to contradict.
-  var GENERIC_SENDER_RE = /^(noreply|no[-.]?reply|donotreply|do[-.]?not[-.]?reply|info|contact|support|help|admin|administrator|notifications?|alerts?|updates?|news|newsletter|bounce|mail|email|postmaster|mailer-daemon|automated?|service|team|care|office|hello|accounts?|billing|sales|marketing|legal|compliance|ops|operations|helpdesk|feedback|careers?|jobs?|hr|press|media)$/i;
+  var GENERIC_SENDER_RE = /^(noreply|no[-.]?reply|donotreply|do[-.]?not[-.]?reply|info|contact|support|help|admin|administrator|notifications?|alerts?|updates?|news|newsletter|bounce|mail|email|postmaster|mailer-daemon|automated?|\w*services?|team|care|office|hello|accounts?|billing|sales|marketing|legal|compliance|ops|operations|helpdesk|feedback|careers?|jobs?|hr|press|media)$/i;
   var senderLocalPart = emailAddress.split('@')[0] || '';
   if (plainBody && !GENERIC_SENDER_RE.test(senderLocalPart)) {
-    var signatureName = _extractSignatureName(plainBody);
+    var signatureName = _extractSignatureName(plainBody, htmlBody);
     if (signatureName) {
-      var senderText = displayName || (_looksLikePersonNameLocalPart(senderLocalPart) ? senderLocalPart : null);
+      var senderText = (_looksLikePersonNameDisplayName(rawDisplayName) ? displayName : null)
+          || (_looksLikePersonNameLocalPart(senderLocalPart) ? senderLocalPart : null);
       if (senderText) {
         var senderTokens = senderText.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
         var sigTokens    = signatureName.toLowerCase().split(/[^a-z]+/).filter(function(t) { return t.length >= 2; });
@@ -465,21 +467,103 @@ function checkEmailRouting(headers, from, plainBody, trustState) {
 }
 
 // Returns the first name-line following a closing salutation in the last 20
-// lines of the plain-text body, or null when no recognisable signature is found.
-function _extractSignatureName(body) {
-  if (!body) return null;
-  var lines  = body.split(/\r?\n/);
-  var last20 = lines.slice(Math.max(0, lines.length - 20));
-  var salutationRe = /^\s*(sincerely|regards|best\s+regards|warm\s+regards|kind\s+regards|best\s+wishes|with\s+best\s+regards|yours(\s+(truly|sincerely|faithfully))?|cordially|faithfully|respectfully|all\s+the\s+best|many\s+thanks|thank\s+you|thanks\s+and\s+regards|best|thanks|cheers|take\s+care)\b/i;
+// lines of the plain-text body above any detected bottom boilerplate, or null
+// when no recognizable signature is found.
+//
+// Bottom boilerplate (unsubscribe notices, legal disclaimers, CAN-SPAM text,
+// etc.) is detected using two signals: small font-size in the HTML body and
+// common boilerplate-marker phrases in the plain text. The signature search
+// is restricted to the body above that boilerplate boundary so that footer
+// "Thank you" phrases cannot be mistaken for closing salutations.
+function _extractSignatureName(plainBody, htmlBody) {
+  if (!plainBody) return null;
+  var lines       = plainBody.split(/\r?\n/);
+  var cutoff      = _findBoilerplateStart(lines, htmlBody);
+  var searchLines = lines.slice(0, cutoff);
+  var last20      = searchLines.slice(Math.max(0, searchLines.length - 20));
+  var salutationRe = /^\s*(sincerely|regards|best\s+regards|warm\s+regards|kind\s+regards|best\s+wishes|with\s+best\s+regards|yours(\s+(truly|sincerely|faithfully))?|cordially|faithfully|respectfully|all\s+the\s+best|many\s+thanks|with\s+(?:our|my)(?:\s+\w+)*\s+thanks|thank\s+you|thanks\s+and\s+regards|best|thanks|cheers|take\s+care)\b/i;
   for (var i = 0; i < last20.length; i++) {
     if (salutationRe.test(last20[i])) {
       for (var j = i + 1; j < last20.length; j++) {
         var candidate = last20[j].trim().replace(/[,.\s]+$/, '').trim();
-        if (candidate) return candidate;
+        if (candidate && _looksLikeSignatureName(candidate)) return candidate;
       }
     }
   }
   return null;
+}
+
+// Returns the line index in `lines` where bottom boilerplate begins, or
+// lines.length when no boilerplate is detected.
+//
+// Detection uses two signals:
+//   1. HTML elements with font-size ≤ CONFIG.BOILERPLATE_FONT_MAX_PX —
+//      their visible text is located in the plain-text body to find where
+//      the footer section begins.
+//   2. Plain-text boilerplate-marker lines (unsubscribe notices, CAN-SPAM
+//      statements, email-subscription headers, etc.) in the lower half of
+//      the body.
+function _findBoilerplateStart(lines, htmlBody) {
+  var result = lines.length;
+
+  // ── HTML path ──────────────────────────────────────────────────────────
+  // Only scan the second half of the HTML to avoid mid-email fine print.
+  if (htmlBody) {
+    var htmlStart  = Math.floor(htmlBody.length / 2);
+    var fontSizeRe = /font-size:\s*(\d+)(?:\.\d+)?px/gi;
+    fontSizeRe.lastIndex = htmlStart;
+    var m;
+    while ((m = fontSizeRe.exec(htmlBody)) !== null) {
+      if (parseInt(m[1], 10) > CONFIG.BOILERPLATE_FONT_MAX_PX) continue;
+      var tagEnd = htmlBody.indexOf('>', m.index);
+      if (tagEnd === -1) continue;
+      var raw     = htmlBody.slice(tagEnd + 1, tagEnd + 200);
+      var snippet = raw.replace(/<[^>]+>/g, ' ')
+                       .replace(/&[a-z]+;|&#\d+;/gi, ' ')
+                       .replace(/\s+/g, ' ')
+                       .trim()
+                       .slice(0, 50);
+      if (snippet.length < 10) continue;
+      var snippetNorm = snippet.toLowerCase().replace(/\s+/g, ' ');
+      for (var li = 0; li < lines.length; li++) {
+        if (lines[li].toLowerCase().replace(/\s+/g, ' ').indexOf(snippetNorm) !== -1) {
+          result = Math.min(result, li);
+          break;
+        }
+      }
+    }
+  }
+
+  // ── Plain-text path ────────────────────────────────────────────────────
+  // Only scan the lower half of the body to avoid false positives in the
+  // main email content.
+  var BOILERPLATE_MARKER_RE = /\bunsubscribe\b|\byou are receiving this (?:email|message)\b|\bemail subscription\b|\bmanage your email\b|\bprivacy policy\b|\btax[- ]deductible\b|\bto remove yourself\b|\bthis email was sent to\b|©|\bcopyright\s+\d{4}\b/i;
+  var halfIdx = Math.floor(lines.length / 2);
+  for (var i = halfIdx; i < lines.length; i++) {
+    if (BOILERPLATE_MARKER_RE.test(lines[i])) {
+      result = Math.min(result, i);
+      break;
+    }
+  }
+
+  return result;
+}
+
+// Returns true when a candidate line looks like a person's name rather than
+// prose or boilerplate: at most 5 space-separated words and starts with an
+// uppercase letter.
+function _looksLikeSignatureName(candidate) {
+  return candidate.split(/\s+/).length <= 5 && /^[A-Z]/.test(candidate);
+}
+
+// Returns true when a display name plausibly represents a person's name.
+// A single all-uppercase word (e.g. "WABE", "NPR") is an org acronym and
+// does not qualify as a personal identifier; two or more words, or a single
+// mixed-case word, may be a person's name.
+function _looksLikePersonNameDisplayName(raw) {
+  if (!raw) return false;
+  var words = raw.split(/\s+/);
+  return words.length >= 2 || !/^[A-Z]+$/.test(words[0]);
 }
 
 // Returns true when an email local-part plausibly represents a person's name
