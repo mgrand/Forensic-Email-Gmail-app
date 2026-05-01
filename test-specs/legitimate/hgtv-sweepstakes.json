@@ -1,0 +1,20 @@
+{
+  "email": "legitimate/Enter Daily for a Chance to Win a $1.3M Home and Cash.eml",
+  "_description": "HGTV Smart Home Sweepstakes — legitimate contest with FTC disclosures should not trigger Prize/Lottery Scam",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing": {
+      "indicators": [
+        { "severity": "medium", "category": "Reply-To Mismatch", "description": "news.hgtv.com" }
+      ]
+    },
+    "typosquatting": { "noIndicators": true },
+    "links":         {},
+    "urgency": {
+      "absentCategories": ["Prize / Lottery Scam"]
+    },
+    "credentials":   { "noIndicators": true },
+    "attachments":   { "noIndicators": true },
+    "html":          {}
+  }
+}

@@ -1,0 +1,978 @@
+Delivered-To: mgrand+travel@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp4416261qtm;
+        Mon, 27 Apr 2026 06:21:33 -0700 (PDT)
+X-Received: by 2002:a17:90b:6cd:b0:35d:ac4d:3cb6 with SMTP id 98e67ed59e1d1-361403b790dmr43408911a91.5.1777296092803;
+        Mon, 27 Apr 2026 06:21:32 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777296092; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lw5fgnEEGcufjDQ+gRs9BO+PyFK2QQhkB4JOet6X7nfGwBz2mKD3PLzNn3rMO2t15h
+         GEXW9/fg3G7q9WCOdPj1+wkndbkrksPwSjjMpSdv/4xXIsjWNkzVlMQdauOoumrgnhqN
+         JWC7E6U83AXtfpZLlIogVuyvQrpSDyosceRuNjSFkTF9L6v11ERuOF0pmOFp9zMk/rzd
+         TEJZxb0YN/Znc/RiSJNpddwmnDh4t8PtZ97QQ/Ks6C4JOhnGTnRrbRcDOawpq3QVL1/G
+         FDgs2mBHYVsM9iZ2B2m+wBlOfOJkLLDnsvUwm2Ya/uxyrMn08zx0DchXR8iISGG2vm0N
+         peWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=reply-to:mime-version:date:to:list-unsubscribe-post:subject
+         :list-unsubscribe:message-id:from:dkim-signature;
+        bh=RTOJxOWjqYYcMrlcgLDdK30xQIltQLGIN63NnpSXsLI=;
+        fh=c5jlkS7HGXlFrOtYtlmBk6vmHy6bYF1xNUYmQ0CBkqw=;
+        b=MSz6/ZGe3Tc8PjHcVIaCX4kC8qTevDZkxXMQALsqtgY7/7mZn/QBUujJCfKPdLPsXg
+         ODrEItFMN/ZL53YAK3OnA6flj7uTGXZlew2LFTFeaEtsBvJfVmOGQjJFRp6ER1v410kk
+         PXT50kzg2cYpS0zApN5bTzy/SISbQChTtq797euXjls+9qZqiLxG0f1gUQbJcOW8CxzD
+         QtLSpbLOEyjE0SraAIBduWW46iJKzyiD2ucRoo4M3fa7H3kA17Lqduqcwh9IVVKH/dpZ
+         d4HSvtRwt/IcWbYFxe7abBHvVfLZo12z2Vkg5e0m35MF+CQnZuMuI6O8iPiWNczSb2Mp
+         +agg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@news.hgtv.com header.s=scph0223 header.b=rFW41bjC;
+       spf=pass (google.com: domain of msprvs1=20577ypin-0e8=bounces-266693-793@news.hgtv.com designates 137.22.228.240 as permitted sender) smtp.mailfrom="msprvs1=20577YPin-0e8=bounces-266693-793@news.hgtv.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=hgtv.com
+Return-Path: <msprvs1=20577YPin-0e8=bounces-266693-793@news.hgtv.com>
+Received: from w2pmhie2.news.hgtv.com (w2pmhie2.news.hgtv.com. [137.22.228.240])
+        by mx.google.com with ESMTPS id d9443c01a7336-2b5fab45fdfsi585042105ad.83.2026.04.27.06.21.32
+        for <mgrand+travel@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 27 Apr 2026 06:21:32 -0700 (PDT)
+Received-SPF: pass (google.com: domain of msprvs1=20577ypin-0e8=bounces-266693-793@news.hgtv.com designates 137.22.228.240 as permitted sender) client-ip=137.22.228.240;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@news.hgtv.com header.s=scph0223 header.b=rFW41bjC;
+       spf=pass (google.com: domain of msprvs1=20577ypin-0e8=bounces-266693-793@news.hgtv.com designates 137.22.228.240 as permitted sender) smtp.mailfrom="msprvs1=20577YPin-0e8=bounces-266693-793@news.hgtv.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=hgtv.com
+Return-Path: <msprvs1=20577YPin-0e8=bounces-266693-793@news.hgtv.com>
+X-MSFBL: sprsKfQ1kiEWRab5B6j8+OgXO9+mAFJT/aZWyxW24p0=|eyJyIjoibWdyYW5kK3R
+	yYXZlbEBtYXJrZ3JhbmQuY29tIiwibWVzc2FnZV9pZCI6IjY5ZWFkYzYyZWY2OTc
+	xZWMxMTIzIiwidGVuYW50X2lkIjoic3BjIiwiY3VzdG9tZXJfaWQiOiIyNjY2OTM
+	iLCJzdWJhY2NvdW50X2lkIjoiNzkzIn0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=news.hgtv.com;
+	s=scph0223; t=1777296092; i=@news.hgtv.com;
+	bh=RTOJxOWjqYYcMrlcgLDdK30xQIltQLGIN63NnpSXsLI=;
+	h=From:Message-ID:List-Unsubscribe:Subject:List-Unsubscribe-Post:To:
+	 Date:Content-Type:From:To:Cc:Subject;
+	b=rFW41bjC0Z0sRgI1vyVS5I2S6BRwAL2tSY9tl+IkwuoUAXx2U+wqJ2aJGiF7GxASR
+	 3y/XBt0E4AKZomu+QhrGudncguXY16Mq1KGptzwbddvAzsZDEuCldEsa8eLsin2Ijh
+	 6XPG3XvFR8tcDHLlhcQdhH8dd//5govYoAeNn65c=
+Received: from [10.90.32.61] ([10.90.32.61])
+	by i-03749db479745b370.mta1vrest.sd.prd.sparkpost (ecelerity 5.2.0.75597 r(msys-ecelerity:tags/5.2.0.19)) with REST
+	id 32/11-53761-CD26FE96; Mon, 27 Apr 2026 13:21:32 +0000
+From: "HGTV Smart Home Sweepstakes Reminder" <reminder@news.hgtv.com>
+Message-ID: <32.11.53761.CD26FE96@i-03749db479745b370.mta1vrest.sd.prd.sparkpost>
+List-Unsubscribe: <https://05.emailinboundprocessing.com/enc_user/list_unsubscribe?d=%241%24ymVkBtAKCW9EhkHwv2j50A%3D%3D%24kcQFWN7xEtPNRVHpjqSFLJx%2FZCCWVoc6H%2BDQ6w7V5MOwbGfhim%2BVXAfaQqYw%0AAP%2Bvqc80bez%2BBJKCOwmbFr%2B%2BpMJ19e8ejKgwn3ZbGNrnFrljTsBq7f86h2VA%0AezvvNqSJrR5eW74wDjtJlUikQW%2BtIEya%2F8mQ0%2B0a0irYfKdCvI%2BD2w8%2BD2Bv%0AaW5Am8QFYW2nvIGxXh67YBrYfb4vAyCo4zvrs%2BcoORFkTL4rV8iUHPlPKuX7%0Ab%2BjZpwyyUT2VkEaXYI2evyEE%2BcjCNT1QRb7Y8pg7i3vnOT8xKvB%2FzrfPDnBj%0AtpWWmSvPvbmmDNOFX1%2Bk45QrBwv0Cfqvi16AicJYQw%3D%3D&1=1>,<mailto:4_ow6sj6o0s1l59wmgg9615fpdy2snm488jct3xbcbrui1q9r6w7v4qc@unsubscribe-05.emailinboundprocessing.com?subject=Unsubscribe%20pnrcgsq6zv8nciv0vqdo1l71fb30km6lw50u54yz0xdz8gqr1nwovcfd&body=DO_NOT_DELETE-6502gb1ekpffqqqp7a9mq4nx1oncv6or7j46s3ckl7tyta44ww32m248tng1q28aiqd5wgroef9s8mly76r0htleb2fr467h-DO_NOT_DELETE>
+Subject:  Enter Daily for a Chance to Win a $1.3M Home and Cash
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+To: mgrand+travel@markgrand.com
+Date: Mon, 27 Apr 2026 13:21:32 +0000
+Content-Type: multipart/alternative; boundary="_----wIlMWv3HcON9vaRFJyjMEw===_7F/01-53761-CD26FE96"
+MIME-Version: 1.0
+Reply-To: newsletterreply@discovery.com
+
+--_----wIlMWv3HcON9vaRFJyjMEw===_7F/01-53761-CD26FE96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+
+Enter daily through June 19 for your chance to win a=0Acustom home and $100=
+,000 cash: a grand prize worth over $1.3M!=0A=0A       HGTV Smart Home 2026=
+ =0A( https://clicks.hgtv.com/f/a/2qfbCF4igs57m2OYk2refA~~/AAQRxRA~/FCyiGm_=
+FS9tlcu7ABSi3XokuM1qkVqMpQG3JbF8EyQGQEObSw-fiQBpIuaFZyv3x0pJ9pR6ZbLAXg4U4G8=
+5ldqzqgI1xEQY9Djg-2Tl2APDTJWXdaU7yW8grhF0JOB4vfeNawlvLoJGXIU_07AGpGFBI3Nzjh=
+lbsENU1btyr8vLaVNET21iIKavni4jX6kCH-wKouGAJd5uxeAdZLQ7ERA~~ )=0A          Y=
+ou could win this bold and breezy charmer and=0A$100,000 cash.=0AEnter twic=
+e a day for your chance to win!              Enter at=0AHGTV.com =0A( https=
+://clicks.hgtv.com/f/a/zT9aTHTBBzb9G1EdxZc9BA~~/AAQRxRA~/FCyiGm_FS9tlcu7ABS=
+i3XokuM1qkVqMpQG3JbF8EyQGQEObSw-fiQBpIuaFZyv3x0pJ9pR6ZbLAXg4U4G85ldqzqgI1xE=
+QY9Djg-2Tl2APDTJWXdaU7yW8grhF0JOB4vEClKzUZK_K46zUkAPtt6K3IiqAInoZ7LYXaoHBhj=
+aFWfR9AObPLidGypxumGgXALebQyug_MCTJsgFIKwimVng~~ )=0A             Enter at =
+FoodNetwork.com =0A( https://clicks.hgtv.com/f/a/77KIybvp1I-wQiFZCon4qw~~/A=
+AQRxRA~/uNMNtUr4bsrymQTV6BzRA4576IviRKG-5hEU4pNREAR2tPXp-2h84vHbg6IITe9f-OT=
+ITPO9tSfCuDDIIB_I0Oa5huqSiQZbhuiYFm3TPpSaIfdCOvsKujMakVNDY25fAidjXMr9LFBOo3=
+J6yMEIoBaZg5PLHU33bOU8lfPSRJUm2UNEEF7bj13xZR0PzUs2bgyBScyW9XYbwgAqC84Ev7VaC=
+Qyqq5lw4X8UPAPn3TrMrwQ3JdQDu72cKvai8DQj )=0A=0ATrouble entering=3F Click he=
+re for the FAQ page. =0A( https://clicks.hgtv.com/f/a/w4DQQsBsDRI_nblQHfQuV=
+A~~/AAQRxRA~/k4DJgqBzvofCfF2DbuyvAiM3xunUUMDu1lyPKENFcX0QrPtxXBajTXhGH_DcAE=
+HDIHTabrA4yjS3ne2_hkoqijiXJKil2hepwn47sOuuVDmbUoBXXQGcLt4QIrsfj9lD_3VxndlCL=
+DiT8Pv_guoEGOWbo1aZCozOFpjrx51JXYGpozUyrLx1QkWZdk9mB0xMrxixPdSPDderf0J13-fW=
+yQ~~ )=0A=0ATour HGTV Smart Home 2026 =0A( https://clicks.hgtv.com/f/a/dk6L=
+5ini5jY3CDM3vVdOQw~~/AAQRxRA~/7pQXJemWwBuM8Z06fzCLfbOBIUmMcYdcfdb99YtSs1Fc9=
+KvrjV1xIaU9ngI7XJfrPgcapABLF4kR1jn-zg7aVqEqs1G5ib05R9u5PkgVPqLWOxuQabwzuhWM=
+ENtLdjOIG4D-Bq6q01fnBgadTyVFnHpownzrrGQYRJmSTQHhLqI3YLyThYB2b5Qf46qRgnSu_v9=
+zFYWiAkTxu4np_o0oOhKMEXeVGgHxFNsihuayKgrlxA1R-8FKq8PNQNU4aLHl )=0A        L=
+iving Room =0A( https://clicks.hgtv.com/f/a/dk6L5ini5jY3CDM3vVdOQw~~/AAQRxR=
+A~/7pQXJemWwBuM8Z06fzCLfbOBIUmMcYdcfdb99YtSs1Fc9KvrjV1xIaU9ngI7XJfrPgcapABL=
+F4kR1jn-zg7aVqEqs1G5ib05R9u5PkgVPqLWOxuQabwzuhWMENtLdjOIG4D-Bq6q01fnBgadTyV=
+FnHpownzrrGQYRJmSTQHhLqI3YLyThYB2b5Qf46qRgnSu_v9zFYWiAkTxu4np_o0oOhKMEXeVGg=
+HxFNsihuayKgrlxA1R-8FKq8PNQNU4aLHl )=0A    Warm textures, timeless details,=
+ and a brick fireplace make=0Athe living room an inviting gathering space.=
+=0ATour HGTV Smart Home 2026 =0A( https://clicks.hgtv.com/f/a/wesiM2h-1QuDX=
+ytksEQoHw~~/AAQRxRA~/pRAjAofjKhKq8TG1hH6warnE5p5kJ3Ef2wvOkEWiMw_xAPj15mMAnT=
+N_k50XRzBDn8UmjSeTB9mvOal5Ap_6z2EktxQqRx2ajMeaKKG1hivGvDA2pPXYAm2XQkHvCPpF_=
+j-PJ7BATZasb-ogGOYRDVXzFp5MbD4lUC0Chw0pWp6Gs4Z8F5NPkKTafOKfZh_gNOgdsq0MGf_O=
+mL_RNUTdlHyCSDNklFOK2vcO1iGqJSBHLMrFxCBPJHNuYTuwjBFuCMzBRQtYxDRQieei33FFnw~=
+~ )=0A        Kitchen =0A( https://clicks.hgtv.com/f/a/wesiM2h-1QuDXytksEQo=
+Hw~~/AAQRxRA~/pRAjAofjKhKq8TG1hH6warnE5p5kJ3Ef2wvOkEWiMw_xAPj15mMAnTN_k50XR=
+zBDn8UmjSeTB9mvOal5Ap_6z2EktxQqRx2ajMeaKKG1hivGvDA2pPXYAm2XQkHvCPpF_j-PJ7BA=
+TZasb-ogGOYRDVXzFp5MbD4lUC0Chw0pWp6Gs4Z8F5NPkKTafOKfZh_gNOgdsq0MGf_OmL_RNUT=
+dlHyCSDNklFOK2vcO1iGqJSBHLMrFxCBPJHNuYTuwjBFuCMzBRQtYxDRQieei33FFnw~~ )=0A =
+   Soft tones, warm woods, and layered lighting create a=0Akitchen that fee=
+ls both welcoming and refined.=0ATour HGTV Smart Home 2026 =0A( https://cli=
+cks.hgtv.com/f/a/Wv0zBSwe0SYhEP1zrvvG3A~~/AAQRxRA~/BGgdoqDRuOQn0EtxRJ6D517y=
+FlV1rshqIQ66BMvqdupZigXHtaGTKFsxoSOhhBRdkzogzUt_8DkrOoAdpqLcB9iUq_ZOVKHFzDa=
+LMgg9PS6QElTEM5sYv7XB9yKpDqh8Y15iQAOkdmVBYaaSjUrUi-5L3fj4vfNew70MOEIdOsKLqX=
+z4j-cqWDeJD7HGwhLCERezTzNjvw7o0Iuam5zzE1QPnTXYEQ33svkusAiuP4MmmEFWLihS4UGhz=
+IxMBoAj )=0A        Take the Full Tour =0A( https://clicks.hgtv.com/f/a/Wv0=
+zBSwe0SYhEP1zrvvG3A~~/AAQRxRA~/BGgdoqDRuOQn0EtxRJ6D517yFlV1rshqIQ66BMvqdupZ=
+igXHtaGTKFsxoSOhhBRdkzogzUt_8DkrOoAdpqLcB9iUq_ZOVKHFzDaLMgg9PS6QElTEM5sYv7X=
+B9yKpDqh8Y15iQAOkdmVBYaaSjUrUi-5L3fj4vfNew70MOEIdOsKLqXz4j-cqWDeJD7HGwhLCER=
+ezTzNjvw7o0Iuam5zzE1QPnTXYEQ33svkusAiuP4MmmEFWLihS4UGhzIxMBoAj )=0A    See =
+every space of the resort=E2=80=91inspired retreat in Orlando,=0AFlorida.  =
+                  =0AHGTV $10k to Holiday Giveaway =0A( https://clicks.hgtv=
+.com/f/a/JaxS2qm9cbYg-oP6XtDuMA~~/AAQRxRA~/CMmlszvXpvJWT0J4YyjZ2f9FbthDFuR=
+tBrusGtRSKnhydlRrLOSm56cHAamLSjEMT14dTB9Vsk05FfswC50qb6Oi1jcmMDF2lQfL2xYvj7=
+st9raDHtCfJfCUA6cEYbRr6PpKJ-Gnm_LtjYIZrtvI8XlhKvNDtAtq935_HwpTAc9bHGmNk-YKG=
+z8xAyjIhrDSnWNOoO4Zy3j7UP2q4CIrpA~~ )=0A   -->       HGTV ( https://clicks.=
+hgtv.com/f/a/ez2K3AkeKCkS4XhEAg15zg~~/AAQRxRA~/s3w-o4071dOtcGDgVGnmjbEDl6vS=
+Nb3pZFyGdoPg9afHUtZz7othi3GmiT7Cx8PG0UfuHALMNIrwhWsuEaPP7iK68OtylYCJhavDw1D=
+hjEcRR2ECfTAEs51R4aZtB32N )   on =0A( https://clicks.hgtv.com/f/a/ez2K3AkeK=
+CkS4XhEAg15zg~~/AAQRxRA~/s3w-o4071dOtcGDgVGnmjbEDl6vSNb3pZFyGdoPg9afHUtZz7o=
+thi3GmiT7Cx8PG0UfuHALMNIrwhWsuEaPP7iK68OtylYCJhavDw1DhjEcRR2ECfTAEs51R4aZtB=
+32N )   Instagram =0A( https://clicks.hgtv.com/f/a/ez2K3AkeKCkS4XhEAg15zg~~=
+/AAQRxRA~/s3w-o4071dOtcGDgVGnmjbEDl6vSNb3pZFyGdoPg9afHUtZz7othi3GmiT7Cx8PG0=
+UfuHALMNIrwhWsuEaPP7iK68OtylYCJhavDw1DhjEcRR2ECfTAEs51R4aZtB32N )    -->   =
+             =0A( https://clicks.hgtv.com/f/a/CvHUOyPWFM73_lsIOQyCEQ~~/AAQR=
+xRA~/hlmBZYhhFJ_nTifIdrEZO65pd98x5mSpZgmFIMjm_cHC-JS40neqY7seB5pUq4gJzqqAcg=
+ZZWRItstN7CeW8Lik7hqzStomQazIU1WXAE0gI3XZCxX-DXCuicbk6rKiZVnxSTAmZLO3wR4Oyk=
+VXuFZc-NLStmVf_nxb-omS3UW7iRGzdSdt9UBuLSMDTGyKLfy13mHQsbZmSAq_mhBsVVuWQ_XYV=
+tNmbE2G-QhyfwzJfEyvvuWrFlj6Wc-9gDBzzUSsOX6RgcZu_KGKoC9QOig~~ )=0A    =0A( h=
+ttps://clicks.hgtv.com/f/a/XzUeBvVENB812Iu7PWzM9w~~/AAQRxRA~/rHhlXg7fehrQrP=
+IBw8fqG7-Se9_ySSNv-_8o13KadKh3I1A_SCm-_aTvffiXEZ21cLbU07rfpCAJVhsrBXJXUk5M9=
+AUHSuzsDhqcJzYUe5XXgo2q2_PAqUvd6QuR9bGoCeLHTtD5SQJ4h2VsCKcLFN3Y2qDXXK6n6wVd=
+ap73RqAEz-o-TwVMQpYOMc1mwiOiZR_nPOMYReufjHG0UYps9J0987MzbyOhvobZHsxzSsPsqyD=
+hisTany2oOTpUXnbVG16YKevmyrjRYn2O0YZuIA~~ )=0A  =0A( https://clicks.hgtv.co=
+m/f/a/rDscf_IHvyGeYvS2iuP2Hg~~/AAQRxRA~/rHhlXg7fehrQrPIBw8fqG7-Se9_ySSNv-_8=
+o13KadKhHaunKs88S5Wr6N9ufGF79Vm4_nVaP-Dab35IZkYaH4kw4jIq0F-WVEWcJxk4LfVE5V9=
+WRD4Tur5-akbVQtsPXFKtJoIs6VuZdIFiwNe7vEmK6IslwjKQxnzzfklX9MayIIfyYrP9SQlh16=
+BXu4BQmNTBKGWCS6yR4lbtQwRoehV67vf-3Ctm6VU5Lrww9Wx3G-UWs-j_O3WlNEq3MhbUzuqOR=
+qdw6I_qB9Yw7ktC24g~~ )=0A              =0A( https://clicks.hgtv.com/f/a/8fn=
+Sok33_hPg6_NXFVMT2g~~/AAQRxRA~/hlmBZYhhFJ_nTifIdrEZO65pd98x5mSpZgmFIMjm_cHn=
+ohf0enoje-XpBab8gU-1eJloybKrXp_RVThhO8YOhCX2esxnXHZIhTfTRXRDYMMA8MAgzxEIxfD=
+eTTwAyhw5paDwVK4Kolf54VtSu3KRtunYO8WftP1byN8JDNfppa4PkBKE7M5xFAFl04pA7DbewP=
+P3comqZlbrq-ImfYJP_gPSNSG5jGFAa0O4C3FzUWn8D9Z1lQDe23IzRaydOhyF24AlIIXwGf0O7=
+OFbt5vm6w~~ )=0A    =0A( https://clicks.hgtv.com/f/a/URCWrATKZmQFSkjmaQ1nPA=
+~~/AAQRxRA~/rHhlXg7fehrQrPIBw8fqG7-Se9_ySSNv-_8o13KadKj5i2iwsSnZ6jjS90gjKAT=
+F96tbkfO5TKfGm3eNRKkpHRgkEtTFLrL6fv2-1cxAlfi213A_p7dLWIQlEgTr9Bfoo7jPYhTD7v=
+YErUztIiYxZPTV0f6dLvaP2jO0nZAavghTc1TmEI7qSdnmXUXgm1y4wtKvtT-Ny6vV_Xj6MeVer=
+g-YHJJNDHFI_O2s8FrZwSepVOFR985CApaS0Dsvca2rn79ZnGxKAoWRn_g_FYRWbg~~ )=0A  =
+=0A( https://clicks.hgtv.com/f/a/GP-33ulIlNinl68Ct6NJZw~~/AAQRxRA~/rHhlXg7f=
+ehrQrPIBw8fqG7-Se9_ySSNv-_8o13KadKgO6xyU68wjCRFet0Fltj0p2VUzlX6DEtZNsVAeIht=
+BTm8ROFQs_8BhSwKcqDnEIaaV3YFjKfdBdkXizD6q9dQ_tJZX3EdPFuOhdMnQNWTtXj93ZV7el4=
+P5FihpFILk0R_K6gfZyeXpv-xvXrA0YKUV8vUa6gzRxiuHbI7fNd9RFj5zeluFDok-8l50Xf0U4=
+iASVt3oIrm6TsEPN-k0Mm7VQdyL_sfUz3eeM_Q7cEQ2xQ~~ )=0A               =0A( htt=
+ps://clicks.hgtv.com/f/a/03NJIIqU4pVMnKTmnUYAPg~~/AAQRxRA~/hlmBZYhhFJ_nTifI=
+drEZO65pd98x5mSpZgmFIMjm_cHHXYTVPhL_nTiU5xCr_50qKmveXUxV_RgTa0QsbUx98MwDUNr=
+4otKXJ25hLOlwErenQlPYIB4xXrzqurgom6zmzuxyARtS4z6bXYlElhsBRPzT7WNfazgb-uWu9C=
+l8Ksm-1RGgBCMPqYt7xHvmOGRQndocCXWY3_RqaStEL_LUJ0N68Tc9-8gnKY5UQmDS_5H2Klcc7=
+TQZIy6WiQUG3FP3KhJNcVM12r8ahT5w0ziNcA~~ )=0A    =0A( https://clicks.hgtv.co=
+m/f/a/FR5qycdp_ofkWg0C6dXdlA~~/AAQRxRA~/rHhlXg7fehrQrPIBw8fqG7-Se9_ySSNv-_8=
+o13KadKgNCHF1qusw1s4QaCMSRuxCoI6zjH-v21xEDMSN8jwCA-WmkLouDQyaOrJa4Nn_WwMBdL=
+jiGgWVeGwpb4e_weVk0qtfwzj0PZrbGixd5K1JFNKX5HwmVFMdtejVi2iLShZzVfbPcIemFJZJ3=
+repiJWYH0UKJdSC9brJVC__DWOgDWzERWvDQKKO5ZHRDec09_bmgMPy6MFmUuUKD9iUWQGrO9MC=
+2t5w73wpscLWDFNLHA~~ )=0A  =0A( https://clicks.hgtv.com/f/a/APf6MFf_JzcqyOn=
+PV9PgNA~~/AAQRxRA~/rHhlXg7fehrQrPIBw8fqG7-Se9_ySSNv-_8o13KadKjbcKkeYWdQKZ4a=
+2wgX6-Tjx2cgzuK3QlWj9HTtwVacnAsVdjLKToftldVVGBryK9GYG6msUypBQVXjomLmqaf8dLs=
+fMudw5gtDz7Hw3u9aOgt7gTa53YrekQd4rUJB2yotMbB1PUxWkUAQAYl_vYY4-4mFM_m3ZyhGl8=
+PumCl2RXLdDR6CYjXodeTJk8N7GzL2ceCfNQjWBGOJpSIhGeMHq18p-8Fz74QJAxIwzx5CqA~~ =
+)=0A                                   Follow Us Everywhere=0ANO PURCHASE N=
+ECESSARY TO ENTER OR WIN. Open to legal=0Aresidents of the 50 United States=
+ and D.C., including=0Aterritories, possessions, and commonwealths, age 21 =
+or older as=0Aof Promotion start date. Void where prohibited. Odds of winni=
+ng=0Adepend on number of eligible Entries received. Promotion ends at=0A5:0=
+0 p.m. ET on June 19, 2026. For full Official Rules, prize=0Adisclosures, a=
+nd to enter, visit=0Ahttps://clicks.hgtv.com/f/a/Ta8Dj4lvEOmx1Q6emnXtPw~~/A=
+AQRxRA~/AzBGTV4VNZ__VJEz3P54GivTQQfkcNHA7CMUbnKMfEQgRCOJJ0B33EDYZ313K0FHm5p=
+jwOV4wwUPJrCwNEVDzrIp48q8yDUKvr8iA0Hif-miczG1jdz3a62bkAAafxlsXTsTnUtSR6-HbH=
+me4NvHmXEK6JFE7ffVBALZSH00pm0~ or=0Ahttps://clicks.hgtv.com/f/a/vr0kavPIPDr=
+6MkxQ7hFHMw~~/AAQRxRA~/wnWOBHchkyJytsrNDYNUovwJUM7FJo-A1CRaovWUkU4lTTDbbhbp=
+C37dcmU_kFfwCRQY72VVAR4p5P0UIQywccihhGFu1nvq_sBSkkuXkWPFvI1ksB2JKY-32FLGg4_=
+VgxIgixdTHi7VI5252BQbdarS9KkbO2ZyxTvcJGdLLG7j7ejaBB8abSToWONjm0OO.=0ASponso=
+red by Discovery Communications, LLC, 230 Park Avenue=0ASouth, New York, Ne=
+w York 10003.     Unsubscribe (=0Ahttps://clicks.hgtv.com/f/a/SnlxB007qVycg=
+63kDNcJkA~~/AAQRxRA~/TzhJzmC_RRe65Td8QrXZMCfouf2LeBfulybbRtg8ILGQ-aqbb5jtf2=
+DPFJavEaH9j_DHHnY8hXVpSjp_JF4QHBd3wE3khJ5JXuA0sO_AhDhceSvHkPIfQlbyOlluwfsie=
+1Rh5W-bL97f_EfaNIQG02ODt5z2jxyLeU9tbQngSfvWiZMtq_p-YpHPlAwasipi3PxnEAC-ffkp=
+5OnanMe5nLW3La6UqhyFNjD5Lk5Vg2EowMFg0MABrkCGCfDVfNKiCUmRVbN98Gv8VduafeXCMy8=
+COqQ-HbwLXH1vCL5du7o4TpdL2T0x5DfvRerOhslzmPces_ao1Hh_69ylCGWICpZuuW4kmo415f=
+utfBIOBmwlOMD4JPOYdp9PfN_KHSkSXooWLnyUlXRm5EHJ543Z8qNhduScray1xeke6H0vCMfFg=
+xqfO_Jp18yPIFoWqa0lkB1hYyiVlTkFKW1hVsqfn9x6F0i40s-hya1V7hP6DIVrnsYcGOS0LdgG=
+5F7nO7pbvplepC7mW2BFMPYyNceZREsoJoUzEe29mWhXkhspu19J6nfdGiAC5n3qFxQHqSHswxo=
+PUajuzHIQAbdESg3c4TC4f-Jq-GWynoJGr5jEHRMpVPVLP4tuonfmV5BGBA-2wGmvB9Y99utQcp=
+6gsFQKOkGQ3nbv8Z5RKyOLaYx9bh5IWiMD3ShjYP1ixYgMqWxbNsBJmB2aBZ5oJ-YERk0XkLF7K=
+bW9TMzJJQvDF5TMIq6NGiIT_4oKjKBUhrGYwxFBTKT21kPmw9niasvlFtPM42dGq1LWoweOXrPe=
+3Eevjc6wu9rN1Q5adn7LCIx8zmfbBP28GXku112Puv5km21wL5FBFEn2ptGH-hXkAt8fOHhAhuY=
+efbXdcqHJ5zvuk105BpyK4mB8qLtADS4iYU1LfY9iduwd3aC0QFnTAD0hk6TF7d7yEChtWu8m1p=
+ceh0Lu-1uD0etCEfVdHrPvr7rrSJ7iLb_R6maXBsNYMw_SKTec-1WbB4OUzI5lgOTbR4mLr-uQl=
+HZ9R0OhMKPWAtvjUq-zS4-l1ecg4FfPxpGEf-b4nTrer-CzzTTbJsZKR2lwz4_GFQ8WCQ3dKOob=
+qIwWFDPqIsIJD8hy-fkV48tDd0g~ ) | Privacy Policy =0A( https://clicks.hgtv.co=
+m/f/a/XCabB5VlP_pQlUaSoBT80Q~~/AAQRxRA~/4d_BxCrpcFL9RkCTb4FzLjgtQSecIFP1De2=
+lI37HBo5X4Cic8KwnUdXdxEKqr5TZ9TV1ztIa3HEMTDp29mHt-LN5IbgaWLeAV71UVqbQc2ATpD=
+2XtJMvfqVQCmWRV4EsKtm5zAAQ46a-hMlxZVc_I5GFpA-Y6mQekro6DQYsfrg~ )=0A | Visit=
+or Agreement =0A( https://clicks.hgtv.com/f/a/-Uw12VtCclnxmSEMFNAl6g~~/AAQR=
+xRA~/bfkJVfwcrk1tzgNe4S2mUIgG9onOViXexdTN5beQXCMmf5IvvsUk1krzDfwOntNEBFEnmQ=
+iJYdfkaj3m8JEJG-mJlzOgRBSLCxjf0aLXdpmEy7bA5WwrhT2TMvjorj4yxyXz6ZA4f0iGRIPFB=
+cqzhVqxjxieohh6MlE6QcOSxmK_vvFPqu3cZDnsRd29WiYe )=0A | HGTV Smart Home 2026=
+ =0A( https://clicks.hgtv.com/f/a/IEEJJRrUpUjtjEilTUQhSA~~/AAQRxRA~/_E0l8gC=
+jJwCyMrg8thzEmYpwtvmx58g6PhZEbmpn-Zcm560FSqMyse954ZU8QhrAo1afMQaUd9lnoK0Kfy=
+a7FoUlop3OJHRKACOWuYdTOMzZvDCZL4-OvUR6SX9_h6OU-5fB2qv_vbRoSPMaXwdnghudsIIXu=
+7vY0-vH-x6QSP4caE8FQrLqW21XOfh-5Ho2C-n3GMymx5g5KQpuLnM2Qz1IBRBGwkXWmWM0Mqif=
+bXw~ )=0A=0A=0AThis email was sent to mgrand+travel@markgrand.com.=0A=0A=C2=
+=A92026 Discovery Communications, LLC=0A230 Park Avenue South, New York, Ne=
+w York 10003. |=0AAll Rights Reserved
+--_----wIlMWv3HcON9vaRFJyjMEw===_7F/01-53761-CD26FE96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">=0D=0A<html lang=3D"en-US">=
+=0D=0A=09<head>=0D=0A=09=09<meta http-equiv=3D"content-type" content=3D"tex=
+t/html; charset=3DUTF-8">=0D=0A=09=09<meta name=3D"viewport" content=3D"wid=
+th=3Ddevice-width, initial-scale=3D1">=0D=0A=09=09<meta name=3D"x-apple-dis=
+able-message-reformatting">=0D=0A=09=09<style type=3D"text/css">=0D=0A=0D=
+=0A=09=09=09@import url('https://fonts.googleapis.com/css=3Ffamily=3DOpen+S=
+ans:400,700');=0D=0A=0D=0A=09=09=09body {=0D=0A=09=09=09=09margin: 0 auto !=
+important;=0D=0A=09=09=09=09-webkit-text-size-adjust: 100% !important;=0D=
+=0A=09=09=09=09-ms-text-size-adjust: 100% !important;=0D=0A=09=09=09=09-web=
+kit-font-smoothing: antialiased !important;=0D=0A=09=09=09}=0D=0A=09=09=09a=
+[x-apple-data-detectors] {=0D=0A=09=09=09=09color: inherit !important;=0D=
+=0A=09=09=09=09text-decoration: none !important;=0D=0A=09=09=09=09font-size=
+: inherit !important;=0D=0A=09=09=09=09font-family: inherit !important;=0D=
+=0A=09=09=09=09font-weight: inherit !important;=0D=0A=09=09=09=09line-heigh=
+t: inherit !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mobile-hide {=0D=0A=
+=09=09=09=09display: none;=0D=0A=09=09=09}=0D=0A=0D=0A=0D=0A=09=09=09@media=
+ screen and (max-width: 620px) {=0D=0A=09=09=09=09.mobile-width-30 {=0D=0A=
+=09=09=09=09width: 30% !important;=0D=0A=09=09=09=09}=0D=0A=09=09=09=09.mob=
+ile-width-70 {=0D=0A=09=09=09=09=09width: 70% !important;=0D=0A=09=09=09=09=
+}=0D=0A=09=09=09}=0D=0A=0D=0A=09=09=09@media screen and (min-width: 620px) =
+{=0D=0A=09=09=09=09.desktop-hide {=0D=0A=09=09=09=09    display: none;=0D=
+=0A=09=09=09=09=09visibility: collapse;=0D=0A=09=09=09=09}=0D=0A=09=09=09=
+=09.desktop-block {=0D=0A=09=09=09=09    display: block !important;=0D=0A=
+=09=09=09=09    visibility: visible !important;=0D=0A=09=09=09=09}=0D=0A=09=
+=09=09=09.desktop-width-auto {=0D=0A=09                width: auto !importa=
+nt;=0D=0A                }=0D=0A=09=09=09=09.desktop-width-620 {=0D=0A=09  =
+              width: 620px !important;=0D=0A                }=0D=0A        =
+        .desktop-width-430 {=0D=0A=09                width: 430px !importan=
+t;=0D=0A                }=0D=0A                .desktop-width-412 {=0D=0A=
+=09                width: 412px !important;=0D=0A                }=0D=0A   =
+             .desktop-width-330 {=0D=0A=09                width: 330px !imp=
+ortant;=0D=0A                }=0D=0A                .desktop-width-300 {=0D=
+=0A=09                width: 300px !important;=0D=0A                }=0D=0A=
+                .desktop-width-290 {=0D=0A=09                width: 290px !=
+important;=0D=0A                }=0D=0A                .desktop-width-260 {=
+=0D=0A=09                width: 260px !important;=0D=0A                }=0D=
+=0A                .desktop-width-204 {=0D=0A=09                width: 204p=
+x !important;=0D=0A                }=0D=0A                .desktop-width-18=
+0 {=0D=0A=09                width: 180px !important;=0D=0A                }=
+=0D=0A                .desktop-height-123 {=0D=0A=09            =09height: =
+123px !important;=0D=0A=09        =09}=0D=0A                .desktop-top-40=
+ {=0D=0A=09                padding-top: 40px !important;=0D=0A             =
+   }=0D=0A                .desktop-right-40 {=0D=0A=09                paddi=
+ng-right: 40px !important;=0D=0A                }=0D=0A                .des=
+ktop-bottom-40 {=0D=0A=09                padding-bottom: 40px !important;=
+=0D=0A                }=0D=0A                .desktop-left-40 {=0D=0A=09   =
+             padding-left: 40px !important;=0D=0A                }=0D=0A   =
+             .desktop-top-30 {=0D=0A=09                padding-top: 30px !i=
+mportant;=0D=0A                }=0D=0A                .desktop-top-20 {=0D=
+=0A=09                padding-top: 20px !important;=0D=0A                }=
+=0D=0A                .desktop-right-20 {=0D=0A=09                padding-r=
+ight: 20px !important;=0D=0A                }=0D=0A                .desktop=
+-bottom-20 {=0D=0A=09                padding-bottom: 20px !important;=0D=0A=
+                }=0D=0A                .desktop-left-20 {=0D=0A=09         =
+       padding-left: 20px !important;=0D=0A                }=0D=0A         =
+       .desktop-top-0 {=0D=0A=09                padding-top: 0 !important;=
+=0D=0A                }=0D=0A                .desktop-right-0 {=0D=0A=09   =
+             padding-right: 0 !important;=0D=0A                }=0D=0A     =
+           .desktop-bottom-0 {=0D=0A=09                padding-bottom: 0 !i=
+mportant;=0D=0A                }=0D=0A                .desktop-left-0 {=0D=
+=0A=09                padding-left: 0 !important;=0D=0A                }=0D=
+=0A                .desktop-font-32 {=0D=0A=09                font-size: 32=
+px !important;=0D=0A                }=0D=0A=09        }=0D=0A=0D=0A=09=09=
+=09/* IOS GMAIL APP WIDTH FIX */=0D=0A=09=09=09@media screen and (max-width=
+: 480px) {=0D=0A=09=09=09=09u + .gmail-body .gmail-wrap {=0D=0A=09=09=09=09=
+=09width: 100% !important;=0D=0A=09=09=09=09=09width: 100vw !important;=0D=
+=0A=09=09=09=09}=0D=0A=09=09=09}=0D=0A=09=09</style>=0D=0A=0D=0A=09=09<!-- =
+OUTLOOK -->=0D=0A=09=09<!--[if mso]>=0D=0A=09=09<style>=0D=0A=09=09=09body,=
+table tr,table td,a,span,table.MsoNormalTable {=0D=0A=09=09=09=09font-famil=
+y: Arial, Helvetica, sans-serif !important;=0D=0A=09=09=09=09mso-line-heigh=
+t-rule: exactly !important;=0D=0A=09=09=09=09line-height: 100% !important;=
+=0D=0A=09=09=09=09border-spacing: 0;=0D=0A=09=09=09=09border-collapse: coll=
+apse !important;=0D=0A=09=09=09=09mso-table-lspace: 0;=0D=0A=09=09=09=09mso=
+-table-rspace: 0;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-block {=0D=0A=09=09=09=
+    display: block !important;=0D=0A=09=09=09    visibility: visible !impor=
+tant;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-line-plus-40 {=0D=0A=09=09=09=09ms=
+o-line-height-rule: exactly !important;=0D=0A=09=09=09=09line-height: 120% =
+!important;=0D=0A=09=09=09=09padding-right: 40px !important;=0D=0A=09=09=09=
+=09padding-left: 40px !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-line-p=
+lus-40-32 {=0D=0A=09=09=09=09mso-line-height-rule: exactly !important;=0D=
+=0A=09=09=09=09line-height: 120% !important;=0D=0A=09=09=09=09padding-right=
+: 40px !important;=0D=0A=09=09=09=09padding-left: 40px !important;=0D=0A=09=
+=09=09=09font-size: 32px !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-cta=
+-pad {=0D=0A=09=09=09=09padding: 15px 40px 15px 40px !important;=0D=0A=09=
+=09=09}=0D=0A=09=09=09.mso-cta-pad-2 {=0D=0A=09=09=09=09padding: 15px 15px =
+15px 15px !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-side-40 {=0D=0A=09=
+=09=09=09padding-right: 40px !important;=0D=0A=09=09=09=09padding-left: 40p=
+x !important;=0D=0A=09=09=09=09padding-top: 0 !important;=0D=0A=09=09=09}=
+=0D=0A=09=09=09.mso-side-0 {=0D=0A=09=09=09=09padding-right: 0 !important;=
+=0D=0A=09=09=09=09padding-left: 0 !important;=0D=0A=09=09=09}=0D=0A=09=09=
+=09.mso-side-0-0 {=0D=0A=09=09=09=09padding-right: 0 !important;=0D=0A=09=
+=09=09=09padding-left: 0 !important;=0D=0A=09=09=09=09padding-top: 0 !impor=
+tant;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-bottom-0 {=0D=0A=09=09=09    paddi=
+ng-bottom: 0 !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-bottom-20 {=0D=
+=0A=09=09=09    padding-bottom: 20px !important;=0D=0A=09=09=09}=0D=0A=09=
+=09=09.mso-top-20 {=0D=0A=09=09=09=09padding-top: 20px !important;=0D=0A=09=
+=09=09=09padding-right: 0 !important;=0D=0A=09=09=09=09padding-left: 0 !imp=
+ortant;=0D=0A=09=09=09}=0D=0A            .mso-height-123 {=0D=0A=09        =
+    mso-line-height-rule: exactly !important;=0D=0A=09=09=09=09line-height:=
+ 120% !important;=0D=0A=09            height: 123px !important;=0D=0A=09   =
+     }=0D=0A=09        .mso-font-32 {=0D=0A=09=09        font-size: 32px !i=
+mportant;=0D=0A=09=09    }=0D=0A=09=09    .mso-left-0 {=0D=0A=09=09=09    p=
+adding-left: 0 !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-top-0 {=0D=0A=
+=09=09=09    padding-top: 0 !important;=0D=0A=09=09=09}=0D=0A=09=09=09.mso-=
+width-204 {=0D=0A=09            width: 204px !important;=0D=0A            }=
+=0D=0A=09=09</style>=0D=0A=09=09<![endif]-->=0D=0A=0D=0A=09</head>=0D=0A=09=
+<body bgcolor=3D"#ffffff" style=3D"padding: 0; margin: 0;" class=3D"gmail-b=
+ody">=0D=0A<div style=3D"color:transparent;visibility:hidden;opacity:0;font=
+-size:0px;border:0;max-height:1px;width:1px;margin:0px;padding:0px;border-w=
+idth:0px!important;display:none!important;line-height:0px!important;"><img =
+border=3D"0" width=3D"1" height=3D"1" src=3D"https://clicks.hgtv.com/q/vbri=
+tfjBi8fE0be32cw46A~~/AAQRxRA~/6ZZE3admNsU6WZLuQa6JCH97IaZsqhPtSUG35KZw_JYWc=
+FcmCkolMeRbTMKk4tTF6IJfOWYSTupahixM2s3fWA~~" alt=3D""/></div>=0D=0A=0D=0A=
+=09=09<center>=0D=0A=0D=0A=09=09=09<!-- OUTER WRAPPER -->=0D=0A=09=09=09<ta=
+ble width=3D"100%" align=3D"center" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" class=3D"gmail-wrap">=0D=0A=09=09=09=09<tr>=0D=0A=09=09=09=09=09<=
+td align=3D"center" bgcolor=3D"#ffffff" style=3D"padding: 0 0 0 0;">=0D=0A=
+=0D=0A=09=09=09=09=09=09<!-- INNER CONTAINER -->=0D=0A=09=09=09=09=09=09<!-=
+-[if gte mso]><table width=3D"620" align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0"><tr><td align=3D"center" style=3D"padding: 0 0 0 =
+0;"><![endif]-->=0D=0A=09=09=09=09=09=09<table width=3D"100%" align=3D"cent=
+er" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"desktop-width=
+-620">=0D=0A=0D=0A=09=09=09=09=09=09=09<!-- HEADER -->=0D=0A=09=09         =
+           <tr>=0D=0A=09=09                        <td align=3D"center" sty=
+le=3D"font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-size: 12=
+px; line-height: 1.4; color: #000000; font-weight: 400; padding: 20px 20px =
+20px 20px;">=0D=0A=09=09=09=09=09=09=09=09Enter daily through June 19 for y=
+our chance to win a custom home and $100,000 cash: a <span style=3D"font-we=
+ight: 700; white-space: nowrap;">grand prize worth over $1.3M!</span><br />=
+=0D=0A=0D=0A=09=09=09=09=09=09=09=09</td>=0D=0A=09=09                    </=
+tr>=0D=0A=0D=0A=09=09=09=09=09=09=09<!-- CONTENT -->=0D=0A=09=09=09=09=09=
+=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09<td align=3D"center" bgcolor=3D"#ff=
+ffff" style=3D"padding: 0 0 0 0;">=0D=0A=09=09=09=09=09=09=09=09=09<table w=
+idth=3D"100%" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"max-width: 620px;">=0D=0A=0D=0A=0D=0A=0D=0A<tr>=0D=0A=09<td=
+ align=3D"center" style=3D"padding: 0 0 0 0;">=0D=0A=09=09<table width=3D"1=
+00%" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" styl=
+e=3D"max-width: 620px;">=0D=0A=0D=0A=09=09=09<!-- HERO -->=0D=0A=09=09=09<t=
+r>=0D=0A=09=09=09    <td align=3D"center" style=3D"padding: 0 0 4px 0;">=0D=
+=0A=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/2qfbCF4igs57m2OYk2=
+refA~~/AAQRxRA~/FCyiGm_FS9tlcu7ABSi3XokuM1qkVqMpQG3JbF8EyQGQEObSw-fiQBpIuaF=
+Zyv3x0pJ9pR6ZbLAXg4U4G85ldqzqgI1xEQY9Djg-2Tl2APDTJWXdaU7yW8grhF0JOB4vfeNawl=
+vLoJGXIU_07AGpGFBI3NzjhlbsENU1btyr8vLaVNET21iIKavni4jX6kCH-wKouGAJd5uxeAdZL=
+Q7ERA~~" target=3D"_blank">=0D=0A=09=09=09=09=09=09<img src=3D"https://news=
+letter-images.sndimg.com/hgtv/sweepstakes/SH2026/SH26-R3-Val_Bikes.jpg" wid=
+th=3D"620" border=3D"0" alt=3D"HGTV Smart Home 2026" style=3D"display: bloc=
+k; max-width: 620px; width: 100%; height: auto; outline: none;">=0D=0A=09=
+=09=09=09=09</a>=0D=0A=09=09=09    </td>=0D=0A=09=09=09</tr>=0D=0A=0D=0A=09=
+=09=09<!-- TEXT + CTAx2 -->=0D=0A=09=09=09<tr>=0D=0A=09=09=09=09<td align=
+=3D"center" bgcolor=3D"#FFFFFF" style=3D"background-color: #FFFFFF; padding=
+: 0 0 0 0;">=0D=0A=09=09=09=09=09<table width=3D"100%" align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"padding: 0 0 0 0;">=
+=0D=0A=0D=0A=09                    <!-- TEXT -->=0D=0A=09=09=09=09=09=09<tr=
+>=0D=0A=09=09=09=09=09=09=09<td align=3D"center" style=3D"font-family: 'Ope=
+n Sans', Arial, Helvetica, sans-serif; font-size: 18px; line-height: 1.4; c=
+olor: #000000; font-weight: 400; padding: 25px 20px 25px 20px;" class=3D"ms=
+o-line-plus-40 desktop-top-30 desktop-right-40 desktop-left-40">=0D=0A=09=
+=09=09=09=09=09=09=09You could win this bold and breezy charmer and $100,00=
+0 cash. <br>=0D=0A=09=09=09=09=09=09=09=09<span style=3D"font-weight: 700;"=
+> Enter twice a day for your chance to win!</span>=0D=0A=09=09=09=09=09=09 =
+ </td>=0D=0A=09=09=09=09=09=09</tr>=0D=0A=0D=0A=09=09=09=09=09=09<!-- CTAS =
+-->=0D=0A=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09<td align=3D"cent=
+er" style=3D"padding: 0 20px 30px 20px;" class=3D"mso-side-40 desktop-right=
+-40 desktop-bottom-40 desktop-left-40">=0D=0A=0D=0A=09=09=09=09=09=09=09=09=
+<!-- HGTV CTA -->=0D=0A=09=09=09=09=09=09=09=09<!--[if gte mso]><table widt=
+h=3D"260" align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><=
+tr><td align=3D"center" style=3D"padding: 0 0 0 0;"><![endif]-->=0D=0A=09=
+=09=09=09=09=09=09=09<table width=3D"100%" align=3D"left" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" style=3D"float: left;" class=3D"desktop-wid=
+th-260">=0D=0A=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09<td align=3D"center" style=3D"padding: 0 0 20px 0;" class=3D"mso-bott=
+om-0 desktop-bottom-0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09<table width=
+=3D"100%" align=3D"left" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" >=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<td align=3D"center" bgcolor=3D"#72829b" style=3D"border:=
+ 0 solid #c84e2a; border-radius: 4px; -webkit-border-radius: 4px; -moz-bord=
+er-radius: 4px;" class=3D"mso-cta-pad-2">=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/zT9aTHTBBzb9G1EdxZc9B=
+A~~/AAQRxRA~/FCyiGm_FS9tlcu7ABSi3XokuM1qkVqMpQG3JbF8EyQGQEObSw-fiQBpIuaFZyv=
+3x0pJ9pR6ZbLAXg4U4G85ldqzqgI1xEQY9Djg-2Tl2APDTJWXdaU7yW8grhF0JOB4vEClKzUZK_=
+K46zUkAPtt6K3IiqAInoZ7LYXaoHBhjaFWfR9AObPLidGypxumGgXALebQyug_MCTJsgFIKwimV=
+ng~~" target=3D"_blank" style=3D"font-family: 'Open Sans', Arial, Helvetica=
+, sans-serif; font-size: 16px; line-height: 1.0; color: #ffffff; font-weigh=
+t: 700; text-decoration: none; display: block; border-radius: 4px; -webkit-=
+border-radius: 4px; -moz-border-radius: 4px; padding: 15px 15px 15px 15px;"=
+>Enter at HGTV.com</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09</table>=0D=0A=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=
+=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=
+=09=09=09=09=09=09<!--[if gte mso]></td></tr></table><![endif]-->=0D=0A=0D=
+=0A=09=09=09=09=09=09=09=09<!-- FOOD CTA -->=0D=0A=09=09=09=09=09=09=09=09<=
+!--[if gte mso]><table width=3D"260" align=3D"right" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tr><td align=3D"center" style=3D"padding: 0 0 0=
+ 0;"><![endif]-->=0D=0A=09=09=09=09=09=09=09=09<table width=3D"100%" align=
+=3D"right" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"float:=
+ right;" class=3D"desktop-width-260">=0D=0A=09=09=09=09=09=09=09=09=09<tr>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09<td align=3D"center" bgcolor=3D"#72829b=
+" style=3D"border: 0 solid #c84e2a; border-radius: 4px; -webkit-border-radi=
+us: 4px; -moz-border-radius: 4px;" class=3D"mso-cta-pad-2">=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/77KIybvp1I-w=
+QiFZCon4qw~~/AAQRxRA~/uNMNtUr4bsrymQTV6BzRA4576IviRKG-5hEU4pNREAR2tPXp-2h84=
+vHbg6IITe9f-OTITPO9tSfCuDDIIB_I0Oa5huqSiQZbhuiYFm3TPpSaIfdCOvsKujMakVNDY25f=
+AidjXMr9LFBOo3J6yMEIoBaZg5PLHU33bOU8lfPSRJUm2UNEEF7bj13xZR0PzUs2bgyBScyW9XY=
+bwgAqC84Ev7VaCQyqq5lw4X8UPAPn3TrMrwQ3JdQDu72cKvai8DQj" target=3D"_blank" st=
+yle=3D"font-family: 'Open Sans', Arial, Helvetica, sans-serif; font-size: 1=
+6px; line-height: 1.0; color: #ffffff; font-weight: 700; text-decoration: n=
+one; display: block; border-radius: 4px; -webkit-border-radius: 4px; -moz-b=
+order-radius: 4px; padding: 15px 15px 15px 15px;">Enter at FoodNetwork.com<=
+/a>=0D=0A=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=
+=09</tr>=0D=0A=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=09=09=09=09=09=
+=09<!--[if gte mso]></td></tr></table><![endif]-->=0D=0A=09=09=09=09=09=09=
+=09</td>=0D=0A=0D=0A=09=09=09=09=09=09</tr><!-- TEXT -->=0D=0A=09=09=09=09=
+=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09<td align=3D"c=
+enter" style=3D"font-family: 'Open Sans', Arial, Helvetica, sans-serif; fon=
+t-size: 14px; line-height: 1.4; color: #202429; font-weight: 400; padding: =
+0 20px 30px 20px;" class=3D"mso-line-plus-40 desktop-right-40 desktop-left-=
+40">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09Trouble entering=3F <a href=
+=3D"https://clicks.hgtv.com/f/a/w4DQQsBsDRI_nblQHfQuVA~~/AAQRxRA~/k4DJgqBzv=
+ofCfF2DbuyvAiM3xunUUMDu1lyPKENFcX0QrPtxXBajTXhGH_DcAEHDIHTabrA4yjS3ne2_hkoq=
+ijiXJKil2hepwn47sOuuVDmbUoBXXQGcLt4QIrsfj9lD_3VxndlCLDiT8Pv_guoEGOWbo1aZCoz=
+OFpjrx51JXYGpozUyrLx1QkWZdk9mB0xMrxixPdSPDderf0J13-fWyQ~~" target=3D"_blank=
+"  <br>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09Click here for the FAQ pag=
+e.=0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=
+=09=09=09</tr>=0D=0A=09=09=09=09=09</table>=0D=0A=09=09=09=09</td>=0D=0A=09=
+=09=09</tr>=0D=0A=0D=0A=09=09=09<!-- 3 COL STACK -->=0D=0A=09=09=09<tr>=0D=
+=0A=09=09=09=09<td align=3D"center" style=3D"padding: 15px 20px 0 20px; bor=
+der-top: 4px #ffffff solid;" class=3D"mso-side-0-0 desktop-top-0 desktop-ri=
+ght-0 desktop-left-0">=0D=0A=09=09=09=09=09<table width=3D"100%" align=3D"c=
+enter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"max-width:=
+ 620px;">=0D=0A=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09<td align=
+=3D"center" style=3D"padding: 0 0 0 0;">=0D=0A=0D=0A=09=09=09=09=09=09=09=
+=09<!--[if gte mso]><table width=3D"203" align=3D"left" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0"><tr><td align=3D"center" style=3D"padding: 0 =
+0 0 0;"><![endif]-->=0D=0A=09=09=09=09=09=09=09=09<table width=3D"100%" ali=
+gn=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"float=
+: left;" class=3D"desktop-width-204">=0D=0A=09=09=09=09=09=09=09=09=09<tr>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09<td align=3D"left" style=3D"padding: 0 =
+0 15px 0;" class=3D"mso-bottom-0 desktop-bottom-0">=0D=0A=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09<!-- LEFT IMAGE -->=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09<table width=3D"204" align=3D"left" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"float: left;" class=3D"mobile-width-30">=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09=09=09<td align=3D"center" style=3D"padding: 5px 0 5px 0;" class=3D"mso-=
+top-0 desktop-top-0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a hre=
+f=3D"https://clicks.hgtv.com/f/a/dk6L5ini5jY3CDM3vVdOQw~~/AAQRxRA~/7pQXJemW=
+wBuM8Z06fzCLfbOBIUmMcYdcfdb99YtSs1Fc9KvrjV1xIaU9ngI7XJfrPgcapABLF4kR1jn-zg7=
+aVqEqs1G5ib05R9u5PkgVPqLWOxuQabwzuhWMENtLdjOIG4D-Bq6q01fnBgadTyVFnHpownzrrG=
+QYRJmSTQHhLqI3YLyThYB2b5Qf46qRgnSu_v9zFYWiAkTxu4np_o0oOhKMEXeVGgHxFNsihuayK=
+grlxA1R-8FKq8PNQNU4aLHl" target=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09<img src=3D"https://hgtvhome.sndimg.com/conte=
+nt/dam/images/hgtv/fullset/2026/2/27/5/SH26_LG_22396_R.jpg.rend.hgtvcom.616=
+.462.85.suffix/1772549471232.jpg" width=3D"203" border=3D"0" alt=3D"Tour H=
+GTV Smart Home 2026" style=3D"display: block; max-width: 204px; width: 100%=
+; height: auto; outline: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</=
+td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09</table>=0D=0A=0D=0A=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09<!-- CENTER TEXT -->=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09<table width=3D"204" align=3D"right" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" style=3D"float: right;" class=3D"mobile-width-70"=
+>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left" style=3D"font-family=
+: 'Open Sans', Arial, Helvetica, sans-serif; font-size: 16px; line-height: =
+1.4; color: #0fadc4; font-weight: 700; padding: 0 15px 3px 15px;" class=3D"=
+mso-left-0 desktop-left-0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/dk6L5ini5jY3CDM3vVdOQw~~/AA=
+QRxRA~/7pQXJemWwBuM8Z06fzCLfbOBIUmMcYdcfdb99YtSs1Fc9KvrjV1xIaU9ngI7XJfrPgca=
+pABLF4kR1jn-zg7aVqEqs1G5ib05R9u5PkgVPqLWOxuQabwzuhWMENtLdjOIG4D-Bq6q01fnBga=
+dTyVFnHpownzrrGQYRJmSTQHhLqI3YLyThYB2b5Qf46qRgnSu_v9zFYWiAkTxu4np_o0oOhKMEX=
+eVGgHxFNsihuayKgrlxA1R-8FKq8PNQNU4aLHl" target=3D"_blank" style=3D"color: #=
+3c709f; text-decoration: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09Living Room=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<td align=3D"left" style=3D"font-family: 'Open Sans', Ari=
+al, Helvetica, sans-serif; font-size: 12px; line-height: 1.5; color: #00000=
+0; font-weight: 400; padding: 0 15px 0 15px;" class=3D"mso-left-0 desktop-l=
+eft-0">Warm textures, timeless details, and a brick fireplace make the livi=
+ng room an inviting gathering space. =0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=
+=09=09</table>=0D=0A=09=09=09=09=09=09=09=09<!--[if gte mso]></td></tr></ta=
+ble><![endif]-->=0D=0A=0D=0A=09=09=09=09=09=09=09=09<!--[if gte mso]><table=
+ width=3D"412" align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0"><tr><td align=3D"center" style=3D"padding: 0 0 0 0;"><![endif]-->=0D=
+=0A=09=09=09=09=09=09=09=09<table width=3D"100%" align=3D"right" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" style=3D"float: right;" class=3D"des=
+ktop-width-412">=0D=0A=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09<td align=3D"center" style=3D"padding: 0 0 0 0;">=0D=0A=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09<!--[if gte mso]><table width=3D"204" a=
+lign=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td alig=
+n=3D"center" style=3D"padding: 0 0 0 0;"><![endif]-->=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09<table width=3D"100%" align=3D"left" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"float: left;" class=3D"desktop-width-=
+204">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09=09=09<td align=3D"center" style=3D"padding: 0 0 15px 0;" cl=
+ass=3D"mso-bottom-0 desktop-bottom-0">=0D=0A=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<!-- CENTER IMAGE -->=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09<table width=3D"204" align=3D"left" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" style=3D"float: left;" class=3D"mobile-width-30">=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"padding: 5px=
+ 0 5px 0;" class=3D"mso-top-0 desktop-top-0">=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/wesiM2h-1=
+QuDXytksEQoHw~~/AAQRxRA~/pRAjAofjKhKq8TG1hH6warnE5p5kJ3Ef2wvOkEWiMw_xAPj15m=
+MAnTN_k50XRzBDn8UmjSeTB9mvOal5Ap_6z2EktxQqRx2ajMeaKKG1hivGvDA2pPXYAm2XQkHvC=
+PpF_j-PJ7BATZasb-ogGOYRDVXzFp5MbD4lUC0Chw0pWp6Gs4Z8F5NPkKTafOKfZh_gNOgdsq0M=
+Gf_OmL_RNUTdlHyCSDNklFOK2vcO1iGqJSBHLMrFxCBPJHNuYTuwjBFuCMzBRQtYxDRQieei33F=
+Fnw~~" target=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09<img src=3D"https://hgtvhome.sndimg.com/content/dam/images/hgtv=
+/fullset/2026/2/27/5/SH26_LG_0320%202_R.jpg.rend.hgtvcom.616.462.85.suffix/=
+1772549461455.jpg" width=3D"203" border=3D"0" alt=3D"Tour HGTV Smart Home 2=
+026" style=3D"display: block; max-width: 204px; width: 100%; height: auto; =
+outline: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</=
+a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</table>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<!-- CENTER TEXT -->=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<=
+table width=3D"204" align=3D"right" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" style=3D"float: right;" class=3D"mobile-width-70">=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09<td align=3D"left" style=3D"font-family: 'Open Sans', =
+Arial, Helvetica, sans-serif; font-size: 16px; line-height: 1.4; color: #0f=
+adc4; font-weight: 700; padding: 0 15px 3px 15px;" class=3D"mso-left-0 desk=
+top-left-0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a hre=
+f=3D"https://clicks.hgtv.com/f/a/wesiM2h-1QuDXytksEQoHw~~/AAQRxRA~/pRAjAofj=
+KhKq8TG1hH6warnE5p5kJ3Ef2wvOkEWiMw_xAPj15mMAnTN_k50XRzBDn8UmjSeTB9mvOal5Ap_=
+6z2EktxQqRx2ajMeaKKG1hivGvDA2pPXYAm2XQkHvCPpF_j-PJ7BATZasb-ogGOYRDVXzFp5MbD=
+4lUC0Chw0pWp6Gs4Z8F5NPkKTafOKfZh_gNOgdsq0MGf_OmL_RNUTdlHyCSDNklFOK2vcO1iGqJ=
+SBHLMrFxCBPJHNuYTuwjBFuCMzBRQtYxDRQieei33FFnw~~" target=3D"_blank" style=3D=
+"color: #3c709f; text-decoration: none;">=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09Kitchen=0D=0A=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<td align=3D"left" style=3D"font-family: 'Open S=
+ans', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.5; colo=
+r: #000000; font-weight: 400; padding: 0 15px 0 15px;" class=3D"mso-left-0 =
+desktop-left-0">Soft tones, warm woods, and layered lighting create a kitch=
+en that feels both welcoming and refined.=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</table>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=
+=09=09=09=09=09=09=09=09=09<!--[if gte mso]></td></tr></table><![endif]-->=
+=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09=09<!--[if gte mso]><table width=
+=3D"204" align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><=
+tr><td align=3D"center" style=3D"padding: 0 0 0 0;"><![endif]-->=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09<table width=3D"100%" align=3D"left" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"float: right;" class=3D=
+"desktop-width-204">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"padding: =
+0 0 15px 0;" class=3D"mso-bottom-0 desktop-bottom-0">=0D=0A=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09<!-- RIGHT IMAGE -->=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<table width=3D"204" align=3D"left" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"float: left;" class=3D"mobile=
+-width-30">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"=
+padding: 5px 0 5px 0;" class=3D"mso-top-0 desktop-top-0">=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f=
+/a/Wv0zBSwe0SYhEP1zrvvG3A~~/AAQRxRA~/BGgdoqDRuOQn0EtxRJ6D517yFlV1rshqIQ66BM=
+vqdupZigXHtaGTKFsxoSOhhBRdkzogzUt_8DkrOoAdpqLcB9iUq_ZOVKHFzDaLMgg9PS6QElTEM=
+5sYv7XB9yKpDqh8Y15iQAOkdmVBYaaSjUrUi-5L3fj4vfNew70MOEIdOsKLqXz4j-cqWDeJD7HG=
+whLCERezTzNjvw7o0Iuam5zzE1QPnTXYEQ33svkusAiuP4MmmEFWLihS4UGhzIxMBoAj" targe=
+t=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<i=
+mg src=3D"https://hgtvhome.sndimg.com/content/dam/images/hgtv/fullset/2026/=
+2/27/2/SH26_JP_1576_R.jpg.rend.hgtvcom.616.462.85.suffix/1772396599395.jpg"=
+ width=3D"203" border=3D"0" alt=3D"Tour HGTV Smart Home 2026" style=3D"disp=
+lay: block; max-width: 204px; width: 100%; height: auto; outline: none;">=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09</table>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<!-- RIGHT=
+ TEXT -->=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<table width=3D"20=
+4" align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"float: right;" class=3D"mobile-width-70">=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<td align=3D"left" style=3D"font-family: 'Open Sans', Arial, Helvetic=
+a, sans-serif; font-size: 16px; line-height: 1.4; color: #0fadc4; font-weig=
+ht: 700; padding: 0 15px 3px 15px;" class=3D"mso-left-0 desktop-left-0">=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://cl=
+icks.hgtv.com/f/a/Wv0zBSwe0SYhEP1zrvvG3A~~/AAQRxRA~/BGgdoqDRuOQn0EtxRJ6D517=
+yFlV1rshqIQ66BMvqdupZigXHtaGTKFsxoSOhhBRdkzogzUt_8DkrOoAdpqLcB9iUq_ZOVKHFzD=
+aLMgg9PS6QElTEM5sYv7XB9yKpDqh8Y15iQAOkdmVBYaaSjUrUi-5L3fj4vfNew70MOEIdOsKLq=
+Xz4j-cqWDeJD7HGwhLCERezTzNjvw7o0Iuam5zzE1QPnTXYEQ33svkusAiuP4MmmEFWLihS4UGh=
+zIxMBoAj" target=3D"_blank" style=3D"color: #3c709f; text-decoration: none;=
+">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09Take the Full=
+ Tour=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td alig=
+n=3D"left" style=3D"font-family: 'Open Sans', Arial, Helvetica, sans-serif;=
+ font-size: 12px; line-height: 1.5; color: #000000; font-weight: 400; paddi=
+ng: 0 15px 0 15px;" class=3D"mso-left-0 desktop-left-0">See every space of =
+the resort=E2=80=91inspired retreat in Orlando, Florida.=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</ta=
+ble>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</table>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09<!--[if gte mso]></td></tr></table><=
+![endif]-->=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=
+=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=
+=09=09=09=09=09=09<!--[if gte mso]></td></tr></table><![endif]-->=0D=0A=09=
+=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09</=
+table>=0D=0A=09=09=09=09</td>=0D=0A=09=09=09</tr>=0D=0A=09=09</table>=0D=0A=
+=09</td>=0D=0A</tr>=0D=0A=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09=0D=0A=
+=0D=0A=09=09=09=09=09=09=09=09=09=09<!-- SWEEPS BANNER =0D=0A=09=09=09=09=
+=09=09=09=09=09<tr>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09    <td align=
+=3D"center" style=3D"padding: 10px 20px 5px 20px;" class=3D"mso-side-0 desk=
+top-top-30 desktop-right-0 desktop-left-0">=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09<a href=3D"https://www.hgtv.com/sweepstakes/10k-to-holiday=3Fnl=
+=3DR-HGTV:UO2024_2026-04-27_sweepsbanner" target=3D"_blank">=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09=09=09<img src=3D"https://newsletter-images.sndimg.=
+com/foodnetwork/Sweeps/10K-To-Holiday-2023-624x130_Enter_4.jpg" width=3D"62=
+0" border=3D"0" alt=3D"HGTV $10k to Holiday Giveaway" style=3D"display: blo=
+ck; max-width: 620px; width: 100%; height: auto; outline: none;">=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09  =
+  </td>=0D=0A=09=09=09=09=09=09=09=09=09=09</tr> -->=0D=0A=0D=0A=09=09=09=
+=09=09=09=09=09=09=09<!-- INSTAGRAM TITLE -->=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09     <!--   <tr>=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09<td bgcolor=3D"#ffffff" align=3D"left" style=3D"padding: 25p=
+x 20px 10px 20px;" class=3D"mso-side-0 desktop-right-0 desktop-left-0">=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09<table align=3D"left" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"left=
+" valign=3D"middle" style=3D"padding: 0 0 0 0;">=0D=0A=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09<a href=3D"https://instagram.com/hgtv" target=3D"_b=
+lank">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img src=3D"htt=
+ps://newsletter-images.sndimg.com/hgtv/sweepstakes/UO2023/logo-hgtv-white.j=
+pg" width=3D"30" border=3D"0" alt=3D"HGTV" style=3D"display: block; outline=
+: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<td align=3D"left" valign=3D"middle" style=3D"font-family=
+: Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.0; color: #=
+202429; font-weight: bold; padding: 0 5px 0 5px;">=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<a href=3D"https://instagram.com/hgtv" target=3D=
+"_blank" style=3D"color: #202429; text-decoration: none;">on</a>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<td align=3D"left" valign=3D"middle" style=3D"padding: 0 =
+0 0 0;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https=
+://instagram.com/hgtv" target=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09<img src=3D"https://newsletter-images.sndimg.com/hgtv/=
+sweepstakes/UO2023/social-instagram-liveclicker-white.jpg" width=3D"28" bor=
+der=3D"0" alt=3D"Instagram" style=3D"display: block; outline: none;">=0D=0A=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09<=
+/tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09</td>-->=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"font-f=
+amily: 'Franklin-Gothic-Book', Arial, Helvetica, sans-serif; font-size: 24p=
+x; line-height: 1.2; color: #666666; font-weight: lighter; padding: 20px 20=
+px 10px 20px;" class=3D"mso-side-40 desktop-font-32 desktop-top-40 desktop-=
+right-40 desktop-left-40">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09</tr=
+>=0D=0A=0D=0A=09=09=09=09=09            =0D=0A=09=09=09=09=09              =
+      </tr><!-- LIVEINTENT BOX ADS -->=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09<table width=3D"100%" bgcolor=3D"=
+#ffffff" border=3D"0" cellpadding=3D"0" cellspacing=3D"0">=0A=09<tr> =0A=09=
+=09<td bgcolor=3D"#ffffff" align=3D"center" style=3D"padding: 0 20px 20px 2=
+0px;" class=3D"mso-side-0 desktop-right-0 desktop-left-0">=0A=09=09=09=0A=
+=09=09=09<!--[if gte mso]><table width=3D"300" align=3D"left" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"left" style=3D"padding=
+: 0 0 0 0;"><![endif]-->=0A=09=09=09<table width=3D"100%" align=3D"left" ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"float: left;" class=
+=3D"desktop-width-300">=0A=09=09=09=09<tr>=0A=09=09=09=09=09<td align=3D"ce=
+nter" style=3D"padding: 0 0 20px 0;" class=3D"mso-bottom-0 desktop-bottom-0=
+">=0A=09=09=09=09=09=09<table width=3D"300" align=3D"center" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; max-width: 300px; =
+height: auto;">=0A=09=09=09=09=09=09=09<tr>=0A=09=09=09=09=09=09=09=09<td c=
+olspan=3D"2"><a href=3D"https://clicks.hgtv.com/f/a/bnrdmtwv44Wa32xSIIKkJw~=
+~/AAQRxRA~/QrcVqCvavmg0imQR1-7Kpe-o9liGSblYnriA29jXC4SZMQOrmVdINZ-e8VEW_Xet=
+1J7hIgIrIfewi56ykvPRQHFw6BqQU4Q_OoRFIfq2sx7oXI8a67grZ0xIwkIC9pcyYUCmGwoPgLy=
+oumg_eSib60qDwTiGOsMJP74Mordiwsxevh6YaQJ5uYoxp-4MHUFhnoexgjyoiVrSpk3DEA7dFG=
+i5LMSE_pCd-ZIL0HnTT17bxPz5TqpSJ3iimpja_JwcSGP_EJGCDKkrJQILoEVO5Dda8ZvrWXhSc=
+paU_vZcz00~" rel=3D"nofollow"><img src=3D"https://sli.hgtv.com/imp=3Fs=3D27=
+6843&li=3D17&sh=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Swe=
+eps_Reminder&stpe=3Ddefault" border=3D"0" width=3D"300" style=3D"width: 100=
+%; max-width: 300px !important;"/></a></td>=0A=09=09=09=09=09=09=09</tr>=0A=
+=09=09=09=09=09=09=09<tr>=0A=09=09=09=09=09=09=09=09<td align=3D"left"><a s=
+tyle=3D"display: block; max-width: 116px;  max-height: 15px;" href=3D"https=
+://clicks.hgtv.com/f/a/G7RnlQmLu_RlI8NzXcqamg~~/AAQRxRA~/xuqN7hm3DGup8gg1CO=
+SaGdjQxw1yWCBM3OcHRBcTF7FnLH8hSIVDcXxLxVI5oUCNjmkvqatSj0-5fOmm_I_yNjkRw50oT=
+LCv_rscll5eJ91n-RYgbdpcfGPcg9zZ1a7Vd-d_4oV999bGVNc9xP07vTHGXZW649TkYYqchcVT=
+TC3o56MyIKJUywGGOo6_V2CvJqUul7iXvylF0hMtJAxt4RL_cTtniqnS_Al92ItZ7GjJUYcM3Lx=
+PFheijWyJles9Q1iNM8spAdN1kgOsiUFliOLxpj-tYbeP8KCX-nEeRR8~" rel=3D"nofollow"=
+><img width=3D"116" src=3D"https://sli.hgtv.com/imp=3Fs=3D415532&li=3D17&sh=
+=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&st=
+pe=3Dstatic" border=3D"0"/></a></td>=0A=09=09=09=09=09=09=09=09<td align=3D=
+"right"><a style=3D"display: block; max-width: 19px;  max-height: 15px;" hr=
+ef=3D"https://clicks.hgtv.com/f/a/Fnfyer6OU23AiYUJ6KOdRQ~~/AAQRxRA~/xuqN7hm=
+3DGup8gg1COSaGdjQxw1yWCBM3OcHRBcTF7FXuFEh1PIbGFPbJ5Bs3cvMbsh1erlt14IoDbdqEo=
+CvZudoGsS-wfgy9LsrljWdiIBaUCMMLBh4Hlg6K6caP2VGMAAJIKsGCypYAx-RcZ5tdFxMAZ0i7=
+EEi_IIJc5lrC-wLJdWN76eMOAQLV1xKXlOhR9mNENleKMd495at1wTpZFB-22PN16xZy7kcNZ7W=
+xi2dPmr11ZU7mo4JRNYL7P5tR5jWd8bk7WC-5L6uP7esR9cCprh61HMIL2CGW89nx7U~" rel=
+=3D"nofollow"><img width=3D"19" src=3D"https://sli.hgtv.com/imp=3Fs=3D54660=
+2&li=3D17&sh=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps=
+_Reminder&stpe=3Dstatic" border=3D"0"/></a></td>=0A=09=09=09=09=09=09=09</t=
+r>=0A=09=09=09=09=09=09</table>=0A=09=09=09=09=09</td>=0A=09=09=09=09</tr>=
+=0A=09=09=09</table>=0A=09=09=09<!--[if gte mso]></td></tr></table><![endif=
+]-->=0A=09=09=09=0A=09=09=09<!--[if gte mso]><table width=3D"300" align=3D"=
+right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"ri=
+ght" style=3D"padding: 0 0 0 0;"><![endif]-->=0A=09=09=09<table width=3D"10=
+0%" align=3D"right" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"style=
+=3D"float: right;" class=3D"desktop-width-300">=0A=09=09=09=09<tr>=0A=09=09=
+=09=09=09<td align=3D"center" style=3D"padding: 0 0 0 0;">=0A=09=09=09=09=
+=09=09<table width=3D"300" align=3D"center" cellpadding=3D"0" cellspacing=
+=3D"0" border=3D"0" style=3D"width: 100%; max-width: 300px; height: auto;">=
+=0A=09=09=09=09=09=09=09<tr>=0A=09=09=09=09=09=09=09=09<td colspan=3D"2"><a=
+ href=3D"https://clicks.hgtv.com/f/a/1odKzwzBjw5gz9lVi7d42Q~~/AAQRxRA~/QrcV=
+qCvavmg0imQR1-7Kpe-o9liGSblYnriA29jXC4Ri2ZljRVTweepzF-OOG50GlQYsbDhh44Cvc8K=
+WrQuEZqtZ-xg2jFiqT_4YsVdMkwxolROgX6dm5iYJZPA4bev0UlefMsrlsrl7rLZYWt6yMdWUA5=
+a-qF2wr-9kdmdytas15e1trWewMDQKZXOtU0nBksEoIk4bVwwK94jVnLyAeHnpyoKdw7lM8HXbw=
+HXxsP5DOPgLo4DbpqsChWqO6SfwagkYD93NBQxB2ci6c2qQ0OhOc9y__apQzwntuTteW1w~" re=
+l=3D"nofollow"><img src=3D"https://sli.hgtv.com/imp=3Fs=3D276846&li=3D17&sh=
+=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&st=
+pe=3Ddefault" border=3D"0" width=3D"300" style=3D"width: 100%; max-width: 3=
+00px !important;"/></a></td>=0A=09=09=09=09=09=09=09</tr>=0A=09=09=09=09=09=
+=09=09<tr>=0A=09=09=09=09=09=09=09=09<td align=3D"left"><a style=3D"display=
+: block; max-width: 116px;  max-height: 15px;" href=3D"https://clicks.hgtv.=
+com/f/a/FP2o-htgX4IPUvqh0Yv4ow~~/AAQRxRA~/xuqN7hm3DGup8gg1COSaGdjQxw1yWCBM3=
+OcHRBcTF7FHOFR_VGIVZPOthfERI0-M2l7p0FIzTQhm4ftbmXnX1AhgmGM3OU4rj21RyAZFiFlQ=
+cHOath46-e3ZyaS8CeCFKpDmcQCJBbTqsjj9U9DEapP6KqgLovxTl-t24K0eiMW17EJLq0Kyu6L=
+tuXolMxQsv2weIWNba4bPgm2j1Ki-gJKlh1Y6xpaCRphpKB5iM-LENU8jAwG437ji2vAag5BRn2=
+7s4lOuakyKj8UNUChnsKYKsbk6B0lS82dx8Q-Geuc~" rel=3D"nofollow"><img width=3D"=
+116" src=3D"https://sli.hgtv.com/imp=3Fs=3D415531&li=3D17&sh=3D3fb72ccab069=
+284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Dstatic" bo=
+rder=3D"0"/></a></td>=0A=09=09=09=09=09=09=09=09<td align=3D"right"><a styl=
+e=3D"display: block; max-width: 19px;  max-height: 15px;" href=3D"https://c=
+licks.hgtv.com/f/a/M6HrBYnD71pjM97KIM6z6w~~/AAQRxRA~/xuqN7hm3DGup8gg1COSaGd=
+jQxw1yWCBM3OcHRBcTF7EJqBpz6IsaIZadtqYIrG7B_TBSbuEmhNd2aMv2FsIgU76awNcLX-juz=
+XCHU-Xmdq94rrAhQPbCL89AP_aHDp-ct-2rUuf3smKRVWbCm6O-v1l5pEf4y4agm_gMAnepAcFs=
+XHBvlX4_IF343vIw_3O0Z7zj8JUeqpr9dgz5bDj-t-eo7rQ_4Vf0uREW8RgH56fR9Klya3aQeM3=
+z0AijxoIEYbB6snzs8_V_wGBvxCBQb9QaJR3Pnv6nvlfPNkYO0Gw~" rel=3D"nofollow"><im=
+g width=3D"19" src=3D"https://sli.hgtv.com/imp=3Fs=3D546601&li=3D17&sh=3D3f=
+b72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3D=
+static" border=3D"0"/></a></td>=0A=09=09=09=09=09=09=09</tr>=0A=09=09=09=09=
+=09=09</table>=0A=09=09=09=09=09</td>=0A=09=09=09=09</tr>=0A=09=09=09</tabl=
+e>=0A=09=09=09<!--[if gte mso]></td></tr></table><![endif]-->=0A=09=09</td>=
+=0A=09</tr>=0A=09=0A=09<!-- LIVEINTENT MARQUEE -->=0A=09<tr>=0A=09=09<td bg=
+color=3D"#ffffff" align=3D"center" style=3D"padding: 0 20px 0 20px;" class=
+=3D"mso-side-0 desktop-right-0 desktop-left-0">=0A=09=09=09<table align=3D"=
+center" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">=0A=09=09=09=09<tr=
+>=0A=09=09=09=09=09<td colspan=3D"2"><a href=3D"https://clicks.hgtv.com/f/a=
+/XidKXFQK5uEusUr9AyCbmw~~/AAQRxRA~/QrcVqCvavmg0imQR1-7Kpe-o9liGSblYnriA29jX=
+C4Ta1BUmqXvd5V7B38HPk9PUoUM774VAdXFDoQugfUmGq8jQBUG0jGi_BrgkJi3tmFYCAx9cHqB=
+V0OtCpD69RoSkYAJ-6go0evj15uRlLr1s1mrTyu60lwGVPQnTnpQTaVygeJ-hZHW12FaUuj77d8=
+TBBjXS5bejHaju-zw2YBWk3mjnQecejG8VyYVGbts4qFgIlpRTryUZtUpD39KiU8UAoAMgUDQv1=
+KyjUZ4m0eXohjC0E1s5bFqD6INso1zkP-0~" rel=3D"nofollow"><img src=3D"https://s=
+li.hgtv.com/imp=3Fs=3D276849&li=3D17&sh=3D3fb72ccab069284e1154871fe68fb09a3=
+7094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Ddefault" border=3D"0" width=3D"=
+620" style=3D"width: 100%; max-width: 620px !important;"/></a></td>=0A=09=
+=09=09=09</tr>=0A=09=09=09=09<tr>=0A=09=09=09=09=09<td align=3D"left"><a st=
+yle=3D"display: block; max-width: 116px;  max-height: 15px;" href=3D"https:=
+//clicks.hgtv.com/f/a/WXNYCMS_dEpj2xw15EU2tQ~~/AAQRxRA~/xuqN7hm3DGup8gg1COS=
+aGdjQxw1yWCBM3OcHRBcTF7E8QVFu3x3Cs3LNB314lQ27L4PxympZv4albg02WJmiXB522a1L5h=
+-haEGvYsE0IxJeqgnKZ-YNrsRQzhlIqR4eCUA7PlCMERO1VgQZ-ZXWPS6JGmeh0eS9LpX3q4-c4=
+XFT4f5Sr9lSQsqNrzKxtnN_ezNWUgWR4dJ-G1P0a20akpQHcZvUIzqfDGq8oQ5q6EWnB7BULrlp=
+cJEAxFi2bbBFRYXcj7bjDL6Xhyk5oeidRojrs-VFB9QWmnrEq64i7kE~" rel=3D"nofollow">=
+<img src=3D"https://sli.hgtv.com/imp=3Fs=3D276852&li=3D17&sh=3D3fb72ccab069=
+284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Dstatic" bo=
+rder=3D"0"/></a></td>=0A=09=09=09=09=09<td align=3D"right"><a style=3D"disp=
+lay: block; max-width: 19px;  max-height: 15px;" href=3D"https://clicks.hgt=
+v.com/f/a/ovbfWwl-sfr6sokhv-Allg~~/AAQRxRA~/xuqN7hm3DGup8gg1COSaGdjQxw1yWCB=
+M3OcHRBcTF7FeQ9SsCyhK3dsIjHvN9eazGFzwQjHkCAPV4UIkjvOnt2yPlqcquKTn0KQDkukWyh=
+tU_iBRGx6qDJoaoRu7eV9vbga61XN02sofM92Aculx1ByT3bs1FlgFNn2uuOyN8OVbfhGHVlECS=
+GkXgAIpnM0WYXooGbUuJr1nBCUYS0CSGmGiyUJFW5djhNY3jh7jUDyB1hR0ykmOP3xTIYwpRw2L=
+DFLrWpiau5cGLmVNB_15YaK0hGNhKaXyIROLJa5KXXA~" rel=3D"nofollow"><img src=3D"=
+https://sli.hgtv.com/imp=3Fs=3D624337&li=3D17&sh=3D3fb72ccab069284e1154871f=
+e68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Dstatic" border=3D"0"/>=
+</a></td>=0A=09=09=09=09</tr>=0A=09=09=09</table>=0A=09=09</td>=0A=09</tr>=
+=0A=09=0A=09<!-- LIVEINTENT TRACKERS -->=0A=09<tr>=0A=09=09<td align=3D"cen=
+ter" style=3D"padding: 0 0 0 0;">=0A=09=09=09<table align=3D"center" cellpa=
+dding=3D"0" cellspacing=3D"0" border=3D"0">=0A=09=09=09=09<tr>=0A=09=09=09=
+=09=09<td>=0A=09=09=09=09=09=09<img src=3D"https://sli.hgtv.com/imp=3Fs=3D1=
+25000000&li=3D17&sh=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26=
+_Sweeps_Reminder&stpe=3Dpixel" width=3D"2" height=3D"6" border=3D"0" />=0A=
+=09=09=09=09=09</td>=0A=09=09=09=09=09<td>=0A=09=09=09=09=09=09<img src=3D"=
+https://sli.hgtv.com/imp=3Fs=3D125000001&li=3D17&sh=3D3fb72ccab069284e11548=
+71fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Dpixel" width=3D"2" =
+height=3D"6" border=3D"0" />=0A=09=09=09=09=09</td>=0A=09=09=09=09=09<td>=
+=0A=09=09=09=09=09=09<img src=3D"https://sli.hgtv.com/imp=3Fs=3D125000002&l=
+i=3D17&sh=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Re=
+minder&stpe=3Dpixel" width=3D"2" height=3D"6" border=3D"0" />=0A=09=09=09=
+=09=09</td>=0A=09=09=09=09=09<td>=0A=09=09=09=09=09=09<img src=3D"https://s=
+li.hgtv.com/imp=3Fs=3D125000003&li=3D17&sh=3D3fb72ccab069284e1154871fe68fb0=
+9a37094d29&p=3D04_27_26_Sweeps_Reminder&stpe=3Dpixel" width=3D"2" height=3D=
+"6" border=3D"0" />=0A=09=09=09=09=09</td>=0A=09=09=09=09=09<td>=0A=09=09=
+=09=09=09=09<img src=3D"https://sli.hgtv.com/imp=3Fs=3D125000004&li=3D17&sh=
+=3D3fb72ccab069284e1154871fe68fb09a37094d29&p=3D04_27_26_Sweeps_Reminder&st=
+pe=3Dpixel" width=3D"2" height=3D"6" border=3D"0" />=0A=09=09=09=09=09</td>=
+=0A=09=09=09=09</tr>=0A=09=09=09</table>=0A=09=09</td>=0A=09</tr>=0A</table=
+>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09</tr>=0D=0A=0D=0A=09=09=09=09=09                    <!-- FOLLOW -->=
+=0D=0A=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09<td align=3D"center" style=3D"font-family: 'Franklin-Gothic-Book', Ar=
+ial, Helvetica, sans-serif; font-size: 24px; line-height: 1.2; color: #6666=
+66; font-weight: lighter; padding: 20px 20px 10px 20px;" class=3D"mso-side-=
+40 desktop-font-32 desktop-top-40 desktop-right-40 desktop-left-40"> Follow=
+ Us Everywhere=0D=0A=09=09=09=09=09=09=09=09=09=09=09=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=0D=
+=0A=09=09=09=09=09=09=09=09=09=09<!-- SOCIAL -->=0D=0A=09=09=09=09=09=09=09=
+=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" st=
+yle=3D"padding: 0 20px 25px 20px;" class=3D"mso-side-40 desktop-right-40 de=
+sktop-left-40">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09<table align=3D"ce=
+nter" cellpadding=3D"0" cellspacing=3D"0" border=3D"0">=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<td align=3D"center" style=3D"padding: 0 10px 0 10px;">=0D=0A=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f=
+/a/roqUShUPooo6vObt4t1bww~~/AAQRxRA~/qqQJb1BmBQYJ1q4K0RJas5qgmcvhKMOUcc03C3=
+TMaQ4xsu6LzU4PW0zRTiyhEC8akHpKodfLP5_YXzMBPwSuSKEPjtnD3qUW-NyRciC_ThzzTztGp=
+kGBxkI1a2Oi0_-l0RV8Q0-odf0an1JTQr-7iJ8Ve7VxP764VfltvE6RZoE~" target=3D"_bla=
+nk">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img src=3D"https=
+://newsletter-images.sndimg.com/foodnetwork/ROTD/social-facebook.png" width=
+=3D"13" border=3D"0" alt=3D"" style=3D"display: block; width: 100%; max-wid=
+th: 13px; height: auto; outline: none;">=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=
+=3D"padding: 0 10px 0 10px;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<a href=3D"https://clicks.hgtv.com/f/a/sJQSAJRDGpEQqOpD-0hyMA~~/AAQRx=
+RA~/BC-yVnmAbCy9OzPx3YTPEWjJkrhQ8VopbQwAFw28gSKK9Th1GvOcljcY28Tgvhd26uHwcu2=
+1qtaBA186mkFC85RREVp2JXvX0zThj0a0lKawSUgVe4xbuXpNAizxWYDWP0LzM6xJRe8RKE9RH9=
+typg~~" target=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09<img src=3D"https://newsletter-images.sndimg.com/foodnetwork/ROTD/soc=
+ial-twitter.png" width=3D"24" border=3D"0" alt=3D"" style=3D"display: block=
+; width: 100%; max-width: 24px; height: auto; outline: none;">=0D=0A=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td =
+align=3D"center" style=3D"padding: 0 10px 0 10px;">=0D=0A=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/ZnfMCMFq_=
+TlRad-wQ53G2g~~/AAQRxRA~/xTnzz_7fdOeoBbJOmwEBS89ToJWdsdKvYeBqu45tV_6rWFVwx-=
+fppdBpIfZiFkKFDNHjuohgaMvn_81zNX837nD2myKqlnI7GJDYSYVf5bWUKjWY8eOhx_KTp5zWH=
+ia2m8nJbhROgHbqphoodldhNY3-c83hdRbbtKYxfvvfU88~" target=3D"_blank">=0D=0A=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img src=3D"https://newslet=
+ter-images.sndimg.com/foodnetwork/ROTD/social-pinterest.png" width=3D"19" b=
+order=3D"0" alt=3D"" style=3D"display: block; width: 100%; max-width: 19px;=
+ height: auto; outline: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"paddin=
+g: 0 10px 0 10px;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a hr=
+ef=3D"https://clicks.hgtv.com/f/a/3Z2XJMAsqGcNWpD4LeReJQ~~/AAQRxRA~/w0ozRhA=
+jKhwfi_ua5AFwmKx9beOE1zY9sVyNYXYJliJ-cGmXdLJfOXCH7ucUqMU5OV8qh45157wNHMqCa2=
+QuwbF8OvnSAUeSEfNYiAzHML7IZr5V5RTAWjTynf5CISGtGp-ALgqZC6TKPJ1czrxw3Q~~" tar=
+get=3D"_blank">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img s=
+rc=3D"https://newsletter-images.sndimg.com/foodnetwork/ROTD/social-instagra=
+m.png" width=3D"24" border=3D"0" alt=3D"" style=3D"display: block; width: 1=
+00%; max-width: 24px; height: auto; outline: none;">=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09</a>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"=
+center" style=3D"padding: 0 10px 0 10px;">=0D=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f/a/a9f8rYSeZ1hiLKy0zK=
+sVyA~~/AAQRxRA~/UQGYu-BRwKf1YtpnSl8fCpzHHQPoILNr5SIkBaNFIEiDMJS_1ldUO--9KMC=
+KjlklnM5fZPg3Ku23unwqveoH6E-FhWAMRzAL1DNr3lyxbRZ7ctWo2sVLxpjdpV1Bpcw-6o1BNU=
+-p3Uvzek8lkk4Kr74jI2gBZL3elSICK9tk4TA~" target=3D"_blank">=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09<img src=3D"https://newsletter-image=
+s.sndimg.com/foodnetwork/ROTD/social-youtube.png" width=3D"24" border=3D"0"=
+ alt=3D"" style=3D"display: block; width: 100%; max-width: 24px; height: au=
+to; outline: none;">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09</a>=
+=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09</ta=
+ble>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=09=09=
+=09=09=09</tr>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09<!-- DIVIDER -->=0D=
+=0A=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09<td align=3D"center" style=3D"padding: 0 20px 0 20px;" class=3D"mso-side=
+-0 desktop-right-0 desktop-left-0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=
+=09<table width=3D"100%" align=3D"center" cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0">=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"font-s=
+ize: 0; line-height: 0; padding: 0 0 0 0; border-bottom: 1px #cccccc solid;=
+">&nbsp;=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=
+=09=09=09=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09</table>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=
+=09=09=09=09=09=09=09=09=09</tr>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=09=09<=
+!-- CAN-SPAM -->=0D=0A=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=09=
+=09=09=09=09=09=09=09<td align=3D"center" style=3D"font-family: 'Franklin-G=
+othic-Book', Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.=
+4; color: #666666; font-weight: lighter; padding: 25px 20px 20px 20px;" cla=
+ss=3D"mso-line-plus-0 desktop-right-0 desktop-left-0">NO PURCHASE NECESSARY=
+ TO ENTER OR WIN. Open to legal residents of the 50 United States and D.C.,=
+ including territories, possessions, and commonwealths, age 21 or older as =
+of Promotion start date. Void where prohibited. Odds of winning depend on n=
+umber of eligible Entries received. Promotion ends at 5:00 p.m. ET on June =
+19, 2026. For full Official Rules, prize disclosures, and to enter, visit h=
+ttps://www.hgtv.com/sweepstakes/hgtv-smart-home/sweepstakes or https://www.=
+foodnetwork.com/sponsored/sweepstakes/hgtv-smart-home-sweepstakes. Sponsore=
+d by Discovery Communications, LLC, 230 Park Avenue South, New York, New Yo=
+rk 10003. =0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=0A=09=09=09=09=09=
+=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09=09=09=09=09<tr>=0D=0A=09=09=09=
+=09=09=09=09=09=09=09=09<td align=3D"center" style=3D"font-family: 'Frankli=
+n-Gothic-Book', Arial, Helvetica, sans-serif; font-size: 12px; line-height:=
+ 1.4; color: #666666; font-weight: lighter; padding: 0 20px 20px 20px;" cla=
+ss=3D"mso-line-plus-0 desktop-right-0 desktop-bottom-40 desktop-left-0">=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09<a href=3D"https://clicks.hgtv.com/f=
+/a/SnlxB007qVycg63kDNcJkA~~/AAQRxRA~/TzhJzmC_RRe65Td8QrXZMCfouf2LeBfulybbRt=
+g8ILGQ-aqbb5jtf2DPFJavEaH9j_DHHnY8hXVpSjp_JF4QHBd3wE3khJ5JXuA0sO_AhDhceSvHk=
+PIfQlbyOlluwfsie1Rh5W-bL97f_EfaNIQG02ODt5z2jxyLeU9tbQngSfvWiZMtq_p-YpHPlAwa=
+sipi3PxnEAC-ffkp5OnanMe5nLW3La6UqhyFNjD5Lk5Vg2EowMFg0MABrkCGCfDVfNKiCUmRVbN=
+98Gv8VduafeXCMy8COqQ-HbwLXH1vCL5du7o4TpdL2T0x5DfvRerOhslzmPces_ao1Hh_69ylCG=
+WICpZuuW4kmo415futfBIOBmwlOMD4JPOYdp9PfN_KHSkSXooWLnyUlXRm5EHJ543Z8qNhduScr=
+ay1xeke6H0vCMfFgxqfO_Jp18yPIFoWqa0lkB1hYyiVlTkFKW1hVsqfn9x6F0i40s-hya1V7hP6=
+DIVrnsYcGOS0LdgG5F7nO7pbvplepC7mW2BFMPYyNceZREsoJoUzEe29mWhXkhspu19J6nfdGiA=
+C5n3qFxQHqSHswxoPUajuzHIQAbdESg3c4TC4f-Jq-GWynoJGr5jEHRMpVPVLP4tuonfmV5BGBA=
+-2wGmvB9Y99utQcp6gsFQKOkGQ3nbv8Z5RKyOLaYx9bh5IWiMD3ShjYP1ixYgMqWxbNsBJmB2aB=
+Z5oJ-YERk0XkLF7KbW9TMzJJQvDF5TMIq6NGiIT_4oKjKBUhrGYwxFBTKT21kPmw9niasvlFtPM=
+42dGq1LWoweOXrPe3Eevjc6wu9rN1Q5adn7LCIx8zmfbBP28GXku112Puv5km21wL5FBFEn2ptG=
+H-hXkAt8fOHhAhuYefbXdcqHJ5zvuk105BpyK4mB8qLtADS4iYU1LfY9iduwd3aC0QFnTAD0hk6=
+TF7d7yEChtWu8m1pceh0Lu-1uD0etCEfVdHrPvr7rrSJ7iLb_R6maXBsNYMw_SKTec-1WbB4OUz=
+I5lgOTbR4mLr-uQlHZ9R0OhMKPWAtvjUq-zS4-l1ecg4FfPxpGEf-b4nTrer-CzzTTbJsZKR2lw=
+z4_GFQ8WCQ3dKOobqIwWFDPqIsIJD8hy-fkV48tDd0g~" target=3D"_blank" style=3D"co=
+lor: #666666; text-decoration: none;">Unsubscribe</a> | <a href=3D"https://=
+clicks.hgtv.com/f/a/Jp2mTemAH_gbzJUKjnibhQ~~/AAQRxRA~/EANDwIV4p1PIpTOnwatSr=
+LECsU5U_1vtD9BBJ3NZMqWCaqQiyzOvGybfybrog-CJH_usNE-d93-beF_dTZDAIuu3_jbjq6dM=
+2gnJSYUxzMz4301ACaw-iRv1t8R4IaoPC-AD6V94Ijuj6j2zD0qGIk_XZCASd6vnN_EcdEhBHEk=
+D2ZGAaWJXuXpaQHhrscgB" target=3D"_blank" style=3D"color: #666666; text-deco=
+ration: none;">Privacy&nbsp;Policy</a> | <a href=3D"https://clicks.hgtv.com=
+/f/a/5NtMpm5FD7gzjKZhR6WzYQ~~/AAQRxRA~/xsfUtNFdAnxduVkzf04mwDeGy7w3H5BJoBtm=
+7KiE6khGufTjvvmgO4a52HJINKFrNqSrWJJzyE05yL9nGuLcwxTI1AOYMiA--T-9tlN0K6P1JWu=
+dc5Bj8OdoE44i4OZY-Q9dKX-iXRBAsZWpWNi7miKxwNaeURce4ix4Xz1aR76cxWZJx-hZTd8z4A=
+qAo6-z" target=3D"_blank" style=3D"color: #666666; text-decoration: none;">=
+Visitor&nbsp;Agreement</a>&nbsp;|&nbsp;<a href=3D"https://clicks.hgtv.com/f=
+/a/Brv6872ECIPlwWVDi_5gUw~~/AAQRxRA~/CagCCVGS4kINDVdPZvyY5_8ESesl8ZYjzfribj=
+_0x9g2m1TL0-VDUGDJOqFtkXvP27XFA0tj2qGdd7P52Y_RXrS2pXEq-D60-wKOsGBv7trMEUosQ=
+ejFgrjOpBSH0zL0CkEnRUpLvCAPDxGlLwfCN4LMfPgtbg6yFHULH4z0n2ioqt4KAGVqgOwABNWo=
+sY6aofjc5u0uMx-AlrSRjQHAtdLgJUQQz7j-fJdGGW6ZZzI~" target=3D"_blank" style=
+=3D"color: #666666; text-decoration: none;">HGTV Smart Home 2026</a><br>=0D=
+=0A=09=09=09=09=09=09=09=09=09=09=09=09<br>=0D=0A=09=09=09=09=09=09=09=09=
+=09=09=09=09This email was sent to <a href=3D"mailto:mgrand+travel@markgran=
+d.com" target=3D"_blank" style=3D"color: #666666; text-decoration: none;">m=
+grand+travel@markgrand.com</a>.<br><br>=0D=0A=09=09=09=09=09=09=09=09=09=09=
+=09=09<span style=3D"font-weight: 600;">&copy;2026&nbsp;Discovery&nbsp;Comm=
+unications,&nbsp;LLC</span><br>=0D=0A=09=09=09=09=09=09=09=09=09=09=09=0923=
+0 Park Avenue South, New&nbsp;York, New&nbsp;York&nbsp;10003.&nbsp;| All&nb=
+sp;Rights&nbsp;Reserved<br>=0D=0A=09=09=09=09=09=09=09=09=09=09=09</td>=0D=
+=0A=09=09=09=09=09=09=09=09=09=09</tr>=0D=0A=0D=0A=09=09=09=09=09=09=09=09=
+=09=09<!-- DEMDEX -->=0D=0A=09=09=09=09=09=09=09=09=09=09<div id=3D"_t"></d=
+iv>=0D=0A=09=09=09=09=09=09=09=09=09=09<div id=3D"_d"><img border=3D"0" hsp=
+ace=3D"0" vspace=3D"0" width=3D"1" height=3D"1" src=3D"http://scripps.demde=
+x.net/event=3Fd_cid=3D468%013fb72ccab069284e1154871fe68fb09a37094d29&birthy=
+ear=3D&gender=3Dmale&c_channel=3Dhgtv_sweeps_reminders" /></div>=0D=0A=09=
+=09=09=09=09=09=09=09=09</table>=0D=0A=09=09=09=09=09=09=09=09</td>=0D=0A=
+=09=09=09=09=09=09=09</tr>=0D=0A=09=09=09=09=09=09</table>=0D=0A=09=09=09=
+=09=09=09<!--[if gte mso]></td></tr></table><![endif]-->=0D=0A=09=09=09=09=
+=09</td>=0D=0A=09=09=09=09</tr>=0D=0A=0D=0A=09=09=09</table>=0D=0A=09=09</c=
+enter>=0D=0A=09</body>=0D=0A</html>
+--_----wIlMWv3HcON9vaRFJyjMEw===_7F/01-53761-CD26FE96--
+

@@ -114,6 +114,16 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
 
   // Legitimate-email negative signals
   'paid_survey':    -3.0,  // survey-invitation language — not prize/lottery scam
+
+  // Legitimate-sweepstakes regulatory disclosures (FTC-required) — scammers
+  // omit these because they undermine the "you've already won" deception
+  'no_purchase_necessary': -4.0,  // legally required for all US sweepstakes
+  'purchase_necessary_to': -3.5,  // covers "no purchase necessary to enter or win"
+  'void_where_prohibited': -3.0,  // standard legal disclaimer in legitimate contests
+  'odds_of_winning':       -3.0,  // legally required odds disclosure
+  'chance_to_win':         -2.0,  // invitation framing vs scam's "you have won" framing
+  'enter_daily':           -2.0,  // invitation to enter, not to claim an already-won prize
+  'official_rules':        -2.0,  // legitimate sweepstakes cite their official rules
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
