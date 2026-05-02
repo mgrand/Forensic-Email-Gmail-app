@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Did you miss these big stories in April_.eml",
+  "_description": "News digest email mentioning 'company credit card' in a crime story headline — should not trigger Credit / Debit Card credential harvesting",
+  "modules": {
+    "credentials": {
+      "absentCategories": ["Credit / Debit Card"]
+    }
+  }
+}

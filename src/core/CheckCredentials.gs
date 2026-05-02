@@ -39,7 +39,7 @@ function checkCredentialHarvesting(body) {
   var categories = [
     { key: 'password',   weights: BAYES_CREDENTIAL_WEIGHTS.password,   severity: 'high',   label: 'Password',              checkIndex: 0 },
     { key: 'ssn',        weights: BAYES_CREDENTIAL_WEIGHTS.ssn,        severity: 'high',   label: 'SSN',                   checkIndex: 1, dedup: true },
-    { key: 'creditCard', weights: BAYES_CREDENTIAL_WEIGHTS.creditCard, severity: 'high',   label: 'Credit / Debit Card',   checkIndex: 2 },
+    { key: 'creditCard', weights: BAYES_CREDENTIAL_WEIGHTS.creditCard, severity: 'high',   label: 'Credit / Debit Card',   checkIndex: 2, dedup: true },
     { key: 'otp',        weights: BAYES_CREDENTIAL_WEIGHTS.otp,        severity: 'medium', label: 'OTP / Verification Code', checkIndex: 3 },
     { key: 'pin',        weights: BAYES_CREDENTIAL_WEIGHTS.pin,        severity: 'medium', label: 'PIN',                   checkIndex: 4 },
     { key: 'bankAccount',weights: BAYES_CREDENTIAL_WEIGHTS.bankAccount,severity: 'high',   label: 'Bank Account',          checkIndex: 5 },

@@ -1,0 +1,1843 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp223698qtb;
+        Fri, 1 May 2026 09:01:41 -0700 (PDT)
+X-Received: by 2002:a05:6214:d66:b0:8ac:8337:ca08 with SMTP id 6a1803df08f44-8b669dad3f0mr683076d6.51.1777651251165;
+        Fri, 01 May 2026 09:00:51 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777651251; cv=none;
+        d=google.com; s=arc-20240605;
+        b=gqKtcIKwmJlaczbYUznTN6giV1GcMRyipnBf90BicqtGnvADOPcIiWJv5DjhBMeYQH
+         51HXYcCrPs/CvtaIyqc6wa8y2Mtg8jgUI93fnyMoXrxEch1awRU30HjGoMNX943s/1lD
+         Oo//nDtbIAfGTU7Nu3FiMpoI0p3csbr8uUd0OkQ7Z8wObizBMWPYNU+exvpp9puRXNiD
+         KheNqau7w2tqT9t0fcbIfzmLyyt3THbLDGdjOZNijVqLfYVxyjRl7nwnH50Q7JzC27OQ
+         B9NNV+GUv3mGQNI/jWeeHIILz8DEeR/lpYFeyjcX98HGV+miu7t5HO9MuSLMsdCi5j+t
+         o3Tg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:subject:date:message-id:to:from:reply-to
+         :list-unsubscribe-post:list-unsubscribe:precedence:dkim-signature
+         :dkim-signature:domainkey-signature;
+        bh=K4/XIVxFWuHj2Dfx11TyK76t3kb5fhl+0QmeF2zPrtM=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=HVza2WvJTIexinDBGjnxHWOuUUhqtZ4e9Ng3vRO3MgkjHorD+TYIIMzBJcymfGBr+m
+         Fp8njs4BVuD11OIA+xPwA76+85wCZUIe+1U+mafyNiLNoWmgrHcuDJZGu/c5FFPq3bRY
+         2ZfJKGqGJhUv31fNdw42DNjRFDl/nF7j8XR9ZXpETxuLLIGI/r5swkJYw0dRjvHiGZIH
+         wsgsgQbQNh3yBKQQNsqcxN+W51Uiyvc5E3yGnEvDu+Kcjjexd9Tfhk4xAz23Kq/Ipt0l
+         MgCHtltGpHR1hNF5PVvFZ6EP8GmhCjcFFxfA6/Yhue/6LQ13z0qxHy42bQxkftzxI3dF
+         czOQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=neutral (invalid public key) header.i=@forsythnews.com header.s=ssm header.b="GI//PQrt";
+       dkim=pass header.i=@secondstreetmail.com header.s=ssm header.b=bjg8hAvA;
+       spf=pass (google.com: domain of swoody@ssbounces.forsythnews.com designates 168.245.151.211 as permitted sender) smtp.mailfrom=Swoody@ssbounces.forsythnews.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=forsythnews.com
+Return-Path: <Swoody@ssbounces.forsythnews.com>
+Received: from mail211.secondstreetmail.com (mail211.secondstreetmail.com. [168.245.151.211])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b53bcfe21bsi36687306d6.217.2026.05.01.09.00.50
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 01 May 2026 09:00:50 -0700 (PDT)
+Received-SPF: pass (google.com: domain of swoody@ssbounces.forsythnews.com designates 168.245.151.211 as permitted sender) client-ip=168.245.151.211;
+Authentication-Results: mx.google.com;
+       dkim=neutral (invalid public key) header.i=@forsythnews.com header.s=ssm header.b="GI//PQrt";
+       dkim=pass header.i=@secondstreetmail.com header.s=ssm header.b=bjg8hAvA;
+       spf=pass (google.com: domain of swoody@ssbounces.forsythnews.com designates 168.245.151.211 as permitted sender) smtp.mailfrom=Swoody@ssbounces.forsythnews.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=forsythnews.com
+domainkey-signature: a=rsa-sha1; c=nofws; s=ssm; d=forsythnews.com; q=dns; 
+	h=reply-to:from:to:message-id:date:subject:mime-version:content-type; 
+	b=d+Ux/emYOzcGzSs6o5lE/Mllwx6iYf44x5Ev5RrnsbDMvt/lgC1zcZmU4IDw/SIAtf2nSZy5fYfk3FV9fv5ZMGb2mAqPSLcPpk2rRjpBv/qzTsRBVe9x33kpQQJGqN7h0Z51Ix0WBsDUyI0s7FJeq8h26lAWZGN4Ux8FCZX2+Tc=;
+DKIM-Signature: v=1; a=rsa-sha256; d=forsythnews.com;s=ssm;
+	c=relaxed/relaxed; q=dns/txt; t=1777651250;
+	h=content-type:mime-version:subject:date:message-id:to:from:reply-to:x-feedback-id:list-unsubscribe-post:list-unsubscribe;
+	bh=K4/XIVxFWuHj2Dfx11TyK76t3kb5fhl+0QmeF2zPrtM=;
+	b=GI//PQrtw02FfzeLCU3YXDxcoAIWaoUZrRoAdg5B7lKdN9SoHV61wPRKfw/NsuTqB7Ed7EjcHLNlazk6hAbZxvmBLPJXZ5BZV9pAGlPO3U9t9v/JKW+885ymDZx66JN/ja1UFGI6d/fxmjDpXAG8vKq3K0jGhOGaHHd5afJrY4o=
+DKIM-Signature: v=1; a=rsa-sha256; d=secondstreetmail.com;i=@secondstreetmail.com;s=ssm;
+	c=relaxed/relaxed; q=dns/txt; t=1777651250;
+	h=content-type:mime-version:subject:date:message-id:to:from:reply-to:x-feedback-id:list-unsubscribe-post:list-unsubscribe;
+	bh=K4/XIVxFWuHj2Dfx11TyK76t3kb5fhl+0QmeF2zPrtM=;
+	b=bjg8hAvAA3J0Hy5KkgBkfBG0sJkuf2T7kKpyB7473fDP/UqN2xQYFh2nTd0AU+90QB2EscaCCV1WSBPn4TOSNfKz7PjTPDe1h2XyAXsJi/9bC6tJiBtthxYnyk9TIaIkds71lBhe51iQ1geNQVuZPblQaAXI52/xmWsxFtdhdNVvTBHOv+65DPqcRBjE3s4VI9QtMP8jUdgfO7x5NjzQ6Qy4PoWWxsi2/dPpt3BLiiJUIsB0Wt56gITnXGRi0xapw5ELm6jqUlMedM0qVX/IE8pUKqlvfW/SIwQkBLpSFn8gE/2M4fN4J6YE44gdmYbv8aR7Ex1P5KAiuplrdygLlw==
+Precedence: bulk
+List-Unsubscribe: <mailto:swoody+BP355mo.4qdu1v@ssbounces.forsythnews.com?subject=unsubscribe>,<https://forsythnews.secondstreetapp.com/m/unsubscribe/0ee1612c-f0f1-465e-9be2-3c1a3362cf79?mvh=5279424>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Mailer: Second Street Mail (https://secondstreet.com)
+X-Feedback-ID: 5101103:M155653:batch:2ndStreetMail
+Reply-To: websupport@forsythnews.com
+From: "Forsyth County News" <marketing@forsythnews.com>
+To: mgrand@markgrand.com
+Message-ID: <SSM-V3-B-23174527899-5101103-5279424-286180195@EBlastEngine.com>
+Date: Fri, 01 May 2026 11:00:48 -0500
+Subject: Did you miss these big stories in April?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----2C157844AA9D4996BA14FCAFD8D7B266"
+
+------2C157844AA9D4996BA14FCAFD8D7B266
+Content-type: text/plain; charset=utf-8
+
+Teens killed in crash, spectacular house fire caught on camera and
+suspect flees inside Home Depot - We've got Forsyth covered 	
+Email not displaying correctly? View the web version
+<https://api.secondstreetapp.com/m_c_t/64367527/286180195>  	
+Subscribe today for as low as $7 a month!
+<https://api.secondstreetapp.com/m_c_t/64367526/286180195> 
+
+
+Forsyth County News
+<https://api.secondstreetapp.com/m_c_t/64367525/286180195> 	
+
+
+RECOMMENDED READS 
+
+
+Here are some of the most popular and important news stories from the
+Forsyth County News that you might have missed. Sign up for our FREE
+newsletters to keep in touch with the news & events in your local
+community. <https://api.secondstreetapp.com/m_c_t/64367524/286180195> 
+
+  	
+Authorities release names of Forsyth County teens killed, injured in
+Florida crash
+<https://api.secondstreetapp.com/m_c_t/64367523/286180195> 	
+Authorities release names of Forsyth County teens killed, injured in
+Florida crash
+<https://api.secondstreetapp.com/m_c_t/64367522/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367521/286180195>
+Get access to all the local news.
+Subscribe <https://api.secondstreetapp.com/m_c_t/64367502/286180195>  	
+
+WATCH: Fire destroys north Forsyth County home but family Bible
+survives the flames
+<https://api.secondstreetapp.com/m_c_t/64367520/286180195> 	
+WATCH: Fire destroys north Forsyth County home but family Bible
+survives the flames
+<https://api.secondstreetapp.com/m_c_t/64367519/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367518/286180195>
+Suspect arrested for murder of woman found in woods near downtown
+Cumming <https://api.secondstreetapp.com/m_c_t/64367517/286180195> 	
+Suspect arrested for murder of woman found in woods near downtown
+Cumming <https://api.secondstreetapp.com/m_c_t/64367516/286180195>
+Read More <https://api.secondstreetapp.com/m_c_t/64367515/286180195>
+Attorney from Forsyth County arrested for failure to register as sex
+offender, authorities say
+<https://api.secondstreetapp.com/m_c_t/64367514/286180195> 	
+Attorney from Forsyth County arrested for failure to register as sex
+offender, authorities say
+<https://api.secondstreetapp.com/m_c_t/64367513/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367512/286180195>
+Get access to all the local news.
+Subscribe <https://api.secondstreetapp.com/m_c_t/64367502/286180195>  	
+
+Driver who fled traffic stop into Forsyth County Home Depot store
+arrested on drug and weapons charges, authorities say
+<https://api.secondstreetapp.com/m_c_t/64367511/286180195> 	
+Driver who fled traffic stop into Forsyth County Home Depot store
+arrested on drug and weapons charges, authorities say
+<https://api.secondstreetapp.com/m_c_t/64367510/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367509/286180195>
+Cumming man accused of stealing more than $30K from business using
+company credit card
+<https://api.secondstreetapp.com/m_c_t/64367508/286180195> 	
+Cumming man accused of stealing more than $30K from business using
+company credit card
+<https://api.secondstreetapp.com/m_c_t/64367507/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367506/286180195>
+Forsyth County man linked to Lake Lanier boat crash that killed two
+brothers arrested again on DUI charges
+<https://api.secondstreetapp.com/m_c_t/64367505/286180195> 	
+Forsyth County man linked to Lake Lanier boat crash that killed two
+brothers arrested again on DUI charges
+<https://api.secondstreetapp.com/m_c_t/64367504/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367503/286180195>
+Get access to all the local news.
+Subscribe <https://api.secondstreetapp.com/m_c_t/64367502/286180195>  	
+
+Why thousands of Northside Hospital Forsyth workers are being told to
+park off-site
+<https://api.secondstreetapp.com/m_c_t/64367501/286180195> 	
+Why thousands of Northside Hospital Forsyth workers are being told to
+park off-site
+<https://api.secondstreetapp.com/m_c_t/64367500/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367499/286180195>
+Forsyth County commissioners approve $44.6M Polo Fields Park master
+plan <https://api.secondstreetapp.com/m_c_t/64367498/286180195> 	
+Forsyth County commissioners approve $44.6M Polo Fields Park master
+plan <https://api.secondstreetapp.com/m_c_t/64367497/286180195>
+Read More <https://api.secondstreetapp.com/m_c_t/64367496/286180195>
+Local couple to open The Bagel Hole location in north Forsyth County
+<https://api.secondstreetapp.com/m_c_t/64367495/286180195> 	
+Local couple to open The Bagel Hole location in north Forsyth County
+<https://api.secondstreetapp.com/m_c_t/64367494/286180195> 	 
+Read More <https://api.secondstreetapp.com/m_c_t/64367493/286180195>
+Follow Us on Social Media 	
+Facebook <https://api.secondstreetapp.com/m_c_t/64367492/286180195>
+Twitter <https://api.secondstreetapp.com/m_c_t/64367491/286180195>
+Instagram <https://api.secondstreetapp.com/m_c_t/64367490/286180195> 	
+Click here to unsubscribe and manage your email subscriptions.
+<https://forsythnews.secondstreetapp.com/m/getmcp/0ee1612c-f0f1-465e-9be
+2-3c1a3362cf79?mvh=5279424>  	
+Forsyth County News 327 Dahlonega St, Ste 903A, Cumming, GA 30040 	
+ <http://api.secondstreetapp.com/m_r_t/5279424/286180195/end.gif> 
+
+------2C157844AA9D4996BA14FCAFD8D7B266
+Content-type: text/html; charset=utf-8
+
+
+    <!doctype html>
+    <html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+      <head>
+        <title>
+          
+        </title>
+        <!--[if !mso]><!-- -->
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <!--<![endif]-->
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <style type="text/css">
+          #outlook a { padding:0; }
+          .ReadMsgBody { width:100%; }
+          .ExternalClass { width:100%; }
+          .ExternalClass * { line-height:100%; }
+          body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%; }
+          table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt; }
+          img { border:0;height:auto;line-height:100%; outline:none;text-decoration:none;-ms-interpolation-mode:bicubic; }
+          p { display:block;margin:13px 0; }
+          .preheaderHidden p { mso-hide:all; }
+          a { color: #000000; }
+          u + .body a { color: #000000; } /* Gmail link style */
+          
+  p {
+    margin: 0 !important;
+  }
+  p + p {
+    margin: 14px 0 0 0 !important;
+  }
+</style>
+        <!--[if !mso]><!-->
+        <style type="text/css">
+          @media only screen and (max-width:480px) {
+            @-ms-viewport { width:320px; }
+            @viewport { width:320px; }
+          }
+          
+  p {
+    margin: 0 !important;
+  }
+  p + p {
+    margin: 14px 0 0 0 !important;
+  }
+</style>
+        <!--<![endif]-->
+        <!--[if mso]>
+        <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+        </xml>
+        <![endif]-->
+        <!--[if lte mso 11]>
+        <style type="text/css">
+          .outlook-group-fix { width:100% !important; }
+          
+  p {
+    margin: 0 !important;
+  }
+  p + p {
+    margin: 14px 0 0 0 !important;
+  }
+</style>
+        <![endif]-->
+        
+      <!--[if !mso]><!-->
+        <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet" type="text/css">
+        <style type="text/css">
+          @import url(https://fonts.googleapis.com/css?family=Roboto:300,400,500,700);
+          
+  p {
+    margin: 0 !important;
+  }
+  p + p {
+    margin: 14px 0 0 0 !important;
+  }
+</style>
+      <!--<![endif]-->
+
+    
+        
+        <style type="text/css">
+        
+        
+
+    .responsive-column {
+      box-sizing: border-box;
+      font-weight: normal;
+    }
+    @media only screen and (max-width:599px) {
+      .responsive-column {
+        display: block !important;
+        width: 100% !important;
+        padding-right: 0 !important;
+        padding-left: 0 !important;
+      }
+    }
+  
+
+    @media only screen and (max-width:480px) {
+      .center-for-mobile {
+        text-align: center !important;
+      }
+    }
+  
+          
+  p {
+    margin: 0 !important;
+  }
+  p + p {
+    margin: 14px 0 0 0 !important;
+  }
+</style>
+        
+        
+      </head>
+      <body class="body">
+        
+        
+      <div style="">
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+          <tr>
+            <td align="left" style="font-size:0px;padding:0;vertical-align:top;word-break:break-word;" data-token="preheaderText">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td class="preheaderHidden" align="left" style="font-family:Roboto,Arial,sans-serif;font-size:12px;text-align:left;word-break:break-word;line-height:1.4;color:#444444;display:none;">
+            Teens killed in crash, spectacular house fire caught on camera and suspect flees inside Home Depot - We've got Forsyth covered 
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+      </table>
+    
+      </th>
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td align="center" style="font-size:0px;padding:15px 5px;vertical-align:top;word-break:break-word;">
+          
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="center" style="font-family:Helvetica,sans-serif;font-size:10px;text-align:center;word-break:break-word;line-height:1.4;color:#a7a9ac;">
+            Email not displaying correctly?
+            <a href="https://api.secondstreetapp.com/m_c_t/64367527/286180195" target="_blank">View the web version</a>
+          </td>
+        </tr>
+      </table>
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+          <tr>
+            <td align="right" style="font-size:0px;padding:0 5px;vertical-align:top;word-break:break-word;" data-token="callToAction">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="right" style="font-family:Roboto,Arial,sans-serif;font-size:14px;text-align:right;word-break:break-word;line-height:1.4;color:#000000;">
+            <div style="text-align: right;"><a href="https://api.secondstreetapp.com/m_c_t/64367526/286180195" target="_blank"><span style="color: inherit; background-color: inherit;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(0, 0, 255);">Subscribe today for as low as $7 a month!</span></span></span></a><br />
+</div>
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:3px 0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+          <tr>
+            <td align="center" style="font-size:0px;padding:10px 0;vertical-align:top;word-break:break-word;" data-token="headerImage">
+              
+          <a href="https://api.secondstreetapp.com/m_c_t/64367525/286180195" target="_blank">
+          <img src="https://media.secondstreetapp.com/2424965" alt="Forsyth County News" width="600" height="auto" style="border:none;display:block;height:auto;outline:none;width:100%;box-sizing:border-box;text-decoration:none;">
+        </a>
+      
+            </td>
+          </tr>
+      
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+          <tr>
+            <td align="left" style="font-size:0px;padding:10px 5px;vertical-align:top;word-break:break-word;" data-token="introText">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="left" style="font-family:PT Serif,Georgia,sans-serif;font-size:16px;text-align:left;word-break:break-word;line-height:1.4;color:#000000;">
+            <p><span style="background-color: inherit; color: #000000;"></span></p>
+<h2 style="text-align: center;">RECOMMENDED READS </h2>
+<p><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="color: inherit; background-color: inherit; font-size: 18px;">Here are some of the most popular and important news stories from the Forsyth County News that you might have missed. </span></span><strong><span style="background-color: inherit; color: #cc0000;"><span style="background-color: inherit; color: #000000;"><a href="https://api.secondstreetapp.com/m_c_t/64367524/286180195" target="_blank" style="color: inherit;"><span style="background-color: inherit; color: #0000ff;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="color: inherit; background-color: inherit; font-size: 18px;">Sign up for our FREE newsletters to keep in touch with the news
+ &amp; events in your local community.</span></span></span></a></span></span></strong></span></p>
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+      <tr>
+        <td height="5" style="height:5px;font-size:5px;line-height:1;vertical-align:top;">
+          &nbsp;
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+          
+    
+          
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:7px 0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td style="font-size:0px;padding:0;vertical-align:top;word-break:break-word;">
+          
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="0" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:0px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367523/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/07/images/0407_FATAL_UPDATE_2.max-540x540.jpg" width="584" border="0" alt="Authorities release names of Forsyth County teens killed, injured in Florida crash" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+    
+      
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367522/286180195" style="text-decoration:none;color:#000000;">Authorities release names of Forsyth County teens killed, injured in Florida crash</a></td>
+        </tr>
+      </table>
+    
+    
+        
+    
+        
+    
+        
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:3px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367521/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+      
+          </td>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+    
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+          <tr>
+            <td align="left" style="font-size:0px;padding:5px;vertical-align:top;word-break:break-word;" data-token="newsletterSignUpPrompt">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="left" style="font-family:Roboto,Arial,sans-serif;font-size:12px;text-align:left;word-break:break-word;line-height:1.4;color:#000000;">
+            <span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span>
+<div style="text-align: center;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span><span style="color: inherit; background-color: inherit;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span
+ style="background-color: inherit; color: rgb(204, 0, 0);"><strong><span style="color: inherit; background-color: inherit; font-family: Arial;"><span style="color: inherit; background-color: inherit; font-family: &quot;Times New Roman&quot;;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="color: inherit; background-color: inherit; font-size: 24px;"><span style="color: inherit; background-color: inherit; font-size: 20px;">Get access to all the local news.</span></span></span></span></span></span></strong></span></span></span></span></span></div><strong><span style="color: inherit; background-color: inherit;"></span></strong>
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+          <tr>
+            <td align="center" style="font-size:0px;padding:10px 0;vertical-align:top;word-break:break-word;" data-token="secondaryButton">
+              
+        <table border="0" cellspacing="0" cellpadding="0" role="presentation" style="border-collapse:separate;line-height:1;">
+          <tr>
+            <td align="center" bgcolor="#d90f23" role="presentation" style="background-color:#d90f23;border-radius:3px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:10px 15px;">
+                <a href="https://api.secondstreetapp.com/m_c_t/64367502/286180195" target="_blank" style="font-family:Roboto,Arial,sans-serif;font-size:20px;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Subscribe</a>
+            </td>
+          </tr>
+        </table>
+      
+            </td>
+          </tr>
+      
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:14px 0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td style="font-size:0px;padding:0;vertical-align:top;word-break:break-word;">
+          
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="1" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367520/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/22/images/WatsonRoadFire2.max-540x540.jpg" width="216" border="0" alt="WATCH: Fire destroys north Forsyth County home but family Bible survives the flames" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367519/286180195" style="text-decoration:none;color:#000000;">WATCH: Fire destroys north Forsyth County home but family Bible survives the flames</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367518/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#ffffff" data-token="item" data-token-iteration="2" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367517/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/03/images/Image_2.max-540x540.jpg" width="216" border="0" alt="Suspect arrested for murder of woman found in woods near downtown Cumming" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367516/286180195" style="text-decoration:none;color:#000000;">Suspect arrested for murder of woman found in woods near downtown Cumming</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367515/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="3" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367514/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/15/images/0415_ATTORNEY_ARREST-_RICHARD_LINWOOD_PARSON.max-540x540.jpg" width="216" border="0" alt="Attorney from Forsyth County arrested for failure to register as sex offender, authorities say" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367513/286180195" style="text-decoration:none;color:#000000;">Attorney from Forsyth County arrested for failure to register as sex offender, authorities say</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367512/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+        
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+        
+      <th class="responsive-column" align="center" valign="top" width="100%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+          <tr>
+            <td align="left" style="font-size:0px;padding:5px;vertical-align:top;word-break:break-word;" data-token="newsletterSignUpPrompt">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="left" style="font-family:Roboto,Arial,sans-serif;font-size:12px;text-align:left;word-break:break-word;line-height:1.4;color:#000000;">
+            <span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span>
+<div style="text-align: center;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span><span style="color: inherit; background-color: inherit;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span
+ style="background-color: inherit; color: rgb(204, 0, 0);"><strong><span style="color: inherit; background-color: inherit; font-family: Arial;"><span style="color: inherit; background-color: inherit; font-family: &quot;Times New Roman&quot;;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="color: inherit; background-color: inherit; font-size: 24px;"><span style="color: inherit; background-color: inherit; font-size: 20px;">Get access to all the local news.</span></span></span></span></span></span></strong></span></span></span></span></span></div><strong><span style="color: inherit; background-color: inherit;"></span></strong>
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+          <tr>
+            <td align="center" style="font-size:0px;padding:10px 0;vertical-align:top;word-break:break-word;" data-token="secondaryButton">
+              
+        <table border="0" cellspacing="0" cellpadding="0" role="presentation" style="border-collapse:separate;line-height:1;">
+          <tr>
+            <td align="center" bgcolor="#d90f23" role="presentation" style="background-color:#d90f23;border-radius:3px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:10px 15px;">
+                <a href="https://api.secondstreetapp.com/m_c_t/64367502/286180195" target="_blank" style="font-family:Roboto,Arial,sans-serif;font-size:20px;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Subscribe</a>
+            </td>
+          </tr>
+        </table>
+      
+            </td>
+          </tr>
+      
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="font-size:0px;padding:0;vertical-align:top;word-break:break-word;">
+          
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="4" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367511/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/21/images/HomeDepotSuspect2.max-540x540.jpg" width="216" border="0" alt="Driver who fled traffic stop into Forsyth County Home Depot store arrested on drug and weapons charges, authorities say" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367510/286180195" style="text-decoration:none;color:#000000;">Driver who fled traffic stop into Forsyth County Home Depot store arrested on drug and weapons charges, authorities say</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367509/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#ffffff" data-token="item" data-token-iteration="5" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367508/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/20/images/MICHAEL_CHAD_EVANS.original.max-540x540.jpg" width="216" border="0" alt="Cumming man accused of stealing more than $30K from business using company credit card" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367507/286180195" style="text-decoration:none;color:#000000;">Cumming man accused of stealing more than $30K from business using company credit card</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367506/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="6" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367505/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/23/images/FUGITIVE_ARREST_1.max-540x540.jpg" width="216" border="0" alt="Forsyth County man linked to Lake Lanier boat crash that killed two brothers arrested again on DUI charges" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367504/286180195" style="text-decoration:none;color:#000000;">Forsyth County man linked to Lake Lanier boat crash that killed two brothers arrested again on DUI charges</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367503/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+    
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+          <tr>
+            <td align="left" style="font-size:0px;padding:5px;vertical-align:top;word-break:break-word;" data-token="newsletterSignUpPrompt">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="left" style="font-family:Roboto,Arial,sans-serif;font-size:12px;text-align:left;word-break:break-word;line-height:1.4;color:#000000;">
+            <span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span>
+<div style="text-align: center;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 14px;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="background-color: inherit; color: rgb(204, 0, 0);"></span></span></span></span></span></span></span><span style="color: inherit; background-color: inherit;"><span style="color: inherit; background-color: inherit; font-size: 16px;"><span style="background-color: inherit; color: rgb(255, 0, 0);"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span
+ style="background-color: inherit; color: rgb(204, 0, 0);"><strong><span style="color: inherit; background-color: inherit; font-family: Arial;"><span style="color: inherit; background-color: inherit; font-family: &quot;Times New Roman&quot;;"><span style="color: inherit; background-color: inherit; font-size: 18px;"><span style="color: inherit; background-color: inherit; font-size: 20px;"><span style="color: inherit; background-color: inherit; font-size: 24px;"><span style="color: inherit; background-color: inherit; font-size: 20px;">Get access to all the local news.</span></span></span></span></span></span></strong></span></span></span></span></span></div><strong><span style="color: inherit; background-color: inherit;"></span></strong>
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+          <tr>
+            <td align="center" style="font-size:0px;padding:10px 0;vertical-align:top;word-break:break-word;" data-token="secondaryButton">
+              
+        <table border="0" cellspacing="0" cellpadding="0" role="presentation" style="border-collapse:separate;line-height:1;">
+          <tr>
+            <td align="center" bgcolor="#d90f23" role="presentation" style="background-color:#d90f23;border-radius:3px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:10px 15px;">
+                <a href="https://api.secondstreetapp.com/m_c_t/64367502/286180195" target="_blank" style="font-family:Roboto,Arial,sans-serif;font-size:20px;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Subscribe</a>
+            </td>
+          </tr>
+        </table>
+      
+            </td>
+          </tr>
+      
+      <tr>
+        <td style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+          
+      <p style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:100%;">
+      </p>
+      
+      <!--[if mso | IE]>
+        <table align="center" border="0" cellpadding="0" cellspacing="0" style="border-top:solid 2px #000000;font-size:1;margin:0px auto;width:600px;" role="presentation" width="600px">
+          <tr>
+            <td style="height:0;line-height:0;">
+              &nbsp;
+            </td>
+          </tr>
+        </table>
+      <![endif]-->
+    
+    
+        </td>
+      </tr>
+    
+      <tr>
+        <td style="font-size:0px;padding:0;vertical-align:top;word-break:break-word;">
+          
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="7" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367501/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/03/31/images/033026_scr_NorthsideParking_72.max-540x540.jpg" width="216" border="0" alt="Why thousands of Northside Hospital Forsyth workers are being told to park off-site" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367500/286180195" style="text-decoration:none;color:#000000;">Why thousands of Northside Hospital Forsyth workers are being told to park off-site</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367499/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="#ffffff" data-token="item" data-token-iteration="8" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367498/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/02/images/040126_scr_PoloFields_17.max-540x540.jpg" width="216" border="0" alt="Forsyth County commissioners approve $44.6M Polo Fields Park master plan" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367497/286180195" style="text-decoration:none;color:#000000;">Forsyth County commissioners approve $44.6M Polo Fields Park master plan</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367496/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" bgcolor="" data-token="item" data-token-iteration="9" data-section-iteration="0">
+        <tr>
+          <td style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+            
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <th class="responsive-column" align="center" valign="top" width="40%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+        <a href="https://api.secondstreetapp.com/m_c_t/64367495/286180195" target="_blank">
+      <img src="https://forsythnews.cdn-anvilcms.net/media/images/2026/04/16/images/041526_scr_BagelHole_16.max-540x540.jpg" width="216" border="0" alt="Local couple to open The Bagel Hole location in north Forsyth County" style="border-radius:0px;box-sizing:border-box;border:none;display:block;width:100%;">
+        </a>
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+          <th class="responsive-column" align="center" valign="top" width="60%">
+            
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-size:0px;padding:0 8px 8px;vertical-align:top;word-break:break-word;">
+            
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="font-family:PT Serif,Georgia,sans-serif;font-size:22px;line-height:1.2;text-align:left;color:#000000;padding-bottom:16px;"><a href="https://api.secondstreetapp.com/m_c_t/64367494/286180195" style="text-decoration:none;color:#000000;">Local couple to open The Bagel Hole location in north Forsyth County</a></td>
+        </tr>
+      </table>
+    
+    
+      
+    
+      
+    
+      
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        <tr>
+          <td style="padding-bottom:16px;">
+            <table border="0" cellspacing="0" cellpadding="0" role="presentation" align="left" style="border-collapse:separate;line-height:1;">
+              <tr>
+                <td style="background-color:#0672ed;border-radius:0px;box-shadow:0 2px 4px -1px rgba(0,0,0,0.2),0 4px 5px 0 rgba(0,0,0,0.14),0 1px 10px 0 rgba(0,0,0,0.12);text-align:center;border:none;cursor:auto;padding:6px 12px;"><a href="https://api.secondstreetapp.com/m_c_t/64367493/286180195" target="_blank" style="font-family:PT Serif,Georgia,sans-serif;font-size:18px;font-weight:bold;line-height:1.2;text-decoration:none;color:#ffffff;Margin:0;">Read More</a></td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+          </th>
+        </tr>
+      </table>
+    
+    
+          </td>
+        </tr>
+      </table>
+    
+    
+        </td>
+      </tr>
+    
+      <tr>
+        <td height="20" style="height:20px;font-size:20px;line-height:1;vertical-align:top;">
+          &nbsp;
+        </td>
+      </tr>
+    
+          <tr>
+            <td align="center" style="font-size:0px;padding:5px;vertical-align:top;word-break:break-word;" data-token="socialHeaderText">
+              
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td align="center" style="font-family:Roboto,Arial,sans-serif;font-size:14px;font-weight:bold;text-align:center;word-break:break-word;line-height:1.4;color:#000000;">
+            Follow Us on Social Media
+          </td>
+        </tr>
+      </table>
+    
+            </td>
+          </tr>
+      
+          <tr>
+            <td align="center" style="font-size:0px;padding:7px 0;vertical-align:top;word-break:break-word;">
+              
+        <a data-token="facebookPageUrl" href="https://api.secondstreetapp.com/m_c_t/64367492/286180195" target="_blank" style="color:#444444;display:inline-block;margin:2.5px;text-decoration:none;">
+          
+      <img alt="Facebook" src="https://media.secondstreetapp.com/2038077?width=100&height=100" width="30" height="30" border="0" style="border-radius:15px;font-family:Roboto,Arial,sans-serif;font-size:12px;color:#444444;">
+    
+        </a>
+    
+
+        <a data-token="twitterProfileUrl" href="https://api.secondstreetapp.com/m_c_t/64367491/286180195" target="_blank" style="color:#444444;display:inline-block;margin:2.5px;text-decoration:none;">
+          
+      <img alt="Twitter" src="https://media.secondstreetapp.com/5854187?width=100&height=100" width="30" height="30" border="0" style="border-radius:15px;font-family:Roboto,Arial,sans-serif;font-size:12px;color:#444444;">
+    
+        </a>
+    
+
+        <a data-token="instagramProfileUrl" href="https://api.secondstreetapp.com/m_c_t/64367490/286180195" target="_blank" style="color:#444444;display:inline-block;margin:2.5px;text-decoration:none;">
+          
+      <img alt="Instagram" src="https://media.secondstreetapp.com/2030997?width=100&height=100" width="30" height="30" border="0" style="border-radius:15px;font-family:Roboto,Arial,sans-serif;font-size:12px;color:#444444;">
+    
+        </a>
+    
+            </td>
+          </tr>
+      
+      </table>
+    
+      </th>
+    
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+    
+          
+    
+    
+    
+      
+      <!--[if mso | IE]>
+      <table align="center" border="0" cellpadding="0" cellspacing="0" style="width:600px;" width="600">
+        <tr>
+          <td style="line-height:0px;font-size:0px;mso-line-height-rule:exactly;">
+      <![endif]-->
+    
+      
+      <div style="background:#ebe9e7;background-color:#ebe9e7;Margin:0px auto;max-width:600px;">
+        <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" align="center" style="background:#ebe9e7;background-color:#ebe9e7;width:100%;">
+          <tbody>
+            <tr>
+              <td style="border:none;font-size:0px;padding:0;">
+                <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+                  <tr>
+                    
+      <th class="responsive-column" align="center" valign="top" width="50%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td align="left" style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+          
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td class="center-for-mobile" align="left" style="font-family:Roboto,Arial,sans-serif;font-size:9px;text-align:left;word-break:break-word;line-height:1.4;color:#199cd0;">
+            <a style="color: #199cd0" href="https://forsythnews.secondstreetapp.com/m/getmcp/0ee1612c-f0f1-465e-9be2-3c1a3362cf79?mvh=5279424">Click here to unsubscribe and manage your email subscriptions.</a>
+          </td>
+        </tr>
+      </table>
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+      <th class="responsive-column" align="center" valign="top" width="50%" style="vertical-align:top;">
+        
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation">
+        
+      <tr>
+        <td align="right" style="font-size:0px;padding:10px;vertical-align:top;word-break:break-word;">
+          
+      <table width="100%" border="0" cellspacing="0" cellpadding="0" role="presentation" style="width:100%;">
+        <tr>
+          <td class="center-for-mobile" align="right" style="font-family:Roboto,Arial,sans-serif;font-size:9px;text-align:right;word-break:break-word;line-height:1.4;color:#a7a9ac;">
+            Forsyth County News 327 Dahlonega St,  Ste 903A, Cumming, GA 30040
+          </td>
+        </tr>
+      </table>
+    
+        </td>
+      </tr>
+    
+      </table>
+    
+      </th>
+    
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    
+      
+      <!--[if mso | IE]>
+          </td>
+        </tr>
+      </table>
+      <![endif]-->
+    
+    
+      </div>
+    
+      </body>
+    
+<img src="http://api.secondstreetapp.com/m_r_t/5279424/286180195/end.gif" width=1 height=1 border=0 alt=""></html>
+  
+------2C157844AA9D4996BA14FCAFD8D7B266--
+
