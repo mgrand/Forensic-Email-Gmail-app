@@ -491,15 +491,20 @@ function _nbTokenize(text) {
 
 /**
  * Sums the log-likelihood weights for all features present in the weight table.
- * Tokens not in the table contribute 0.  Repeated tokens (from the same feature
- * appearing multiple times in the text) accumulate their weight each occurrence,
- * matching standard Naive Bayes behavior.
+ * Tokens not in the table contribute 0.  Repeated tokens accumulate their weight
+ * each occurrence unless `dedup` is true, in which case each unique token is
+ * counted at most once regardless of how many times it appears in the text.
  *
  * @param {Array<string>} features  Output of _nbTokenize().
  * @param {Object}        weights   Token → weight map (e.g. BAYES_URGENCY_TACTICS_WEIGHTS).
+ * @param {boolean=}      dedup     When true, deduplicate features before scoring.
  * @returns {number} Summed log-likelihood ratio score.
  */
-function _nbScore(features, weights) {
+function _nbScore(features, weights, dedup) {
+  if (dedup) {
+    var seen = Object.create(null);
+    features = features.filter(function(t) { return seen[t] ? false : (seen[t] = true); });
+  }
   var score = 0;
   for (var i = 0; i < features.length; i++) {
     var w = weights[features[i]];

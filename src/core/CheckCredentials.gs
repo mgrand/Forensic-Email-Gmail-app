@@ -38,7 +38,7 @@ function checkCredentialHarvesting(body) {
   // corresponding entry in CREDENTIAL_CHECKS (for example text extraction).
   var categories = [
     { key: 'password',   weights: BAYES_CREDENTIAL_WEIGHTS.password,   severity: 'high',   label: 'Password',              checkIndex: 0 },
-    { key: 'ssn',        weights: BAYES_CREDENTIAL_WEIGHTS.ssn,        severity: 'high',   label: 'SSN',                   checkIndex: 1 },
+    { key: 'ssn',        weights: BAYES_CREDENTIAL_WEIGHTS.ssn,        severity: 'high',   label: 'SSN',                   checkIndex: 1, dedup: true },
     { key: 'creditCard', weights: BAYES_CREDENTIAL_WEIGHTS.creditCard, severity: 'high',   label: 'Credit / Debit Card',   checkIndex: 2 },
     { key: 'otp',        weights: BAYES_CREDENTIAL_WEIGHTS.otp,        severity: 'medium', label: 'OTP / Verification Code', checkIndex: 3 },
     { key: 'pin',        weights: BAYES_CREDENTIAL_WEIGHTS.pin,        severity: 'medium', label: 'PIN',                   checkIndex: 4 },
@@ -46,7 +46,7 @@ function checkCredentialHarvesting(body) {
   ];
 
   categories.forEach(function(cat) {
-    var score = _nbScore(features, cat.weights);
+    var score = _nbScore(features, cat.weights, cat.dedup);
     if (score < CONFIG.CREDENTIAL_NB_THRESHOLD) return;
 
     // Secondary pass: try regex patterns from CREDENTIAL_CHECKS for example text.

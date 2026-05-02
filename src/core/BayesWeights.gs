@@ -236,19 +236,31 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'will_not':            -1.5,
   },
 
+  // SSN scoring uses dedup=true in CheckCredentials.gs so each unique token counts
+  // at most once, regardless of how many times the phrase appears in the email.
   ssn: {
-    // Diagnostic trigrams — fire alone at threshold
-    'social_security_number': 4.0,
-    'national_id_number':     4.0,
-    // Verb-anchored trigrams
+    // Verb-anchored trigrams using SSN abbreviation
     'enter_your_ssn':         4.0,
     'provide_your_ssn':       4.0,
     'share_your_ssn':         4.0,
     'verify_your_ssn':        3.5,
+    'confirm_your_ssn':       3.5,
+    'submit_your_ssn':        3.5,
+    // Verb-anchored trigrams using full form — "your Social Security number"
+    'enter_your_social':      4.0,
+    'provide_your_social':    4.0,
+    'share_your_social':      4.0,
+    'verify_your_social':     3.5,
     'enter_your_national':    3.5,
     'provide_your_national':  3.5,
-    // Supporting bigrams (reduced — bare term mentions appear in protective warnings)
-    'social_security':        1.5,
+    // Possessive bigram — fires when "your" immediately precedes "Social Security"
+    // e.g. "your Social Security number is required", "we need your Social Security number"
+    'your_social_security':   3.5,
+    // Supporting bigrams/trigrams — bare term mentions (news, legal, protective notices)
+    // must not fire alone; they need a verb-anchored token to cross the threshold.
+    'social_security_number': 1.5,
+    'national_id_number':     1.5,
+    'social_security':        1.0,
     'national_id':            1.0,
     'your_ssn':               2.0,
     // Negation suppressors

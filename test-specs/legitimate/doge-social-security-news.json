@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/NEWS_ Republicans Will Cancel Election to Eliminate Black-Majority Districts, DOGE Shares Information With Electio….eml",
+  "_description": "News email mentioning Social Security systems and numbers should not trigger SSN credential indicator",
+  "modules": {
+    "credentials": {
+      "absentCategories": ["SSN"]
+    }
+  }
+}
