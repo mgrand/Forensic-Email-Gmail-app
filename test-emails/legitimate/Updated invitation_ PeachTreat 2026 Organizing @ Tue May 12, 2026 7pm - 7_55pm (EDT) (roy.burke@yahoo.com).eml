@@ -1,0 +1,609 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5096:b0:50f:aea5:c785 with SMTP id fp22csp210228qtb;
+        Mon, 27 Apr 2026 19:18:33 -0700 (PDT)
+X-Received: by 2002:a05:620a:45a2:b0:8ea:ed9a:21fb with SMTP id af79cd13be357-8f7d9902043mr160826185a.45.1777342713231;
+        Mon, 27 Apr 2026 19:18:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777342713; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Td5QfoI2qnPyLGjKey3gVBL3JXZT26dMLf4gGcqlpTz5+aENLreMzlTEzFyoIZ2VII
+         UGG736xgIexR2b8DeRC07ttwIdz7sQ35ILy0NTOoNFFK/Qkj+Tsm5w7Wa15ccSRZmyrw
+         3tf+LbRc9pUKhEDr9vkpLAx8yrgp0xZ/UX2q3u07RgMDSE9idEqnaqDNmAtiKSgamKig
+         6B/GQx3cTZwsboQwaNN5xzGxhMproNEb9l2nVOO/GuNcu2CfX/IzTfBz5KAHGcNma3QC
+         Hu8tGETEtjYiDNJEH5CCAOF6hgV8xkxFVntNBD6+md/UyHMlPWs6id2xSugyNxYV7vT5
+         /23g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:subject:references:in-reply-to:message-id:to:from:date
+         :dkim-signature;
+        bh=j84uqMjIcOZpJoGLiNfrxBRWk32ptFWguDZOApDLzVs=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=iI2kDz2Q0mv5G4NxQjV/3eQZET58JO9gyz4unDyjeD1nKUGbzhRWySglWURd4/AxMr
+         9Nj9RSAX4bSwSQd0iwOdKMBd6JGXaYeKptzj39NGI1piIlBTDpo5P6v9Blu3IK/mRNJH
+         DW/NAgXvxqZlYTon4GKl0qoUI28wdrHqpz7rUtynsQiDc1XxTDxW4Nj89TBBHYELBCGJ
+         97RDMZpMwfTzhV4GFpLg3pPOCCRrLn4gphQsFnU0u3LbIfJWPU2B2nkY0sPojxztM/Ku
+         yDm1PgfxEK/Z2E472Ebw16DRO+WZUyLkcfxFmkYbOvf0f9PIxaPV9msKI2DVQnFnepUG
+         UhKw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=n1h0P6nd;
+       spf=pass (google.com: domain of roy.burke@yahoo.com designates 66.163.189.32 as permitted sender) smtp.mailfrom=roy.burke@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+Return-Path: <roy.burke@yahoo.com>
+Received: from sonic322-9.consmr.mail.ne1.yahoo.com (sonic322-9.consmr.mail.ne1.yahoo.com. [66.163.189.32])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b3e27e2ffdsi19412006d6.11.2026.04.27.19.18.32
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 27 Apr 2026 19:18:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of roy.burke@yahoo.com designates 66.163.189.32 as permitted sender) client-ip=66.163.189.32;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=n1h0P6nd;
+       spf=pass (google.com: domain of roy.burke@yahoo.com designates 66.163.189.32 as permitted sender) smtp.mailfrom=roy.burke@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1777342712; bh=j84uqMjIcOZpJoGLiNfrxBRWk32ptFWguDZOApDLzVs=; h=Date:From:To:In-Reply-To:References:Subject:From:Subject:Reply-To; b=n1h0P6ndp+/FETtVcItCopfwW8Sps8szG86BB8JvGUNNkiSZvIJ+ZahxFcQNHg/TKBQbP3XfHeFwADVa2e+vjRc53wLRbU8lTZCDFbgHsaq//fiHhCs7iOqJnkMmkEpb/ssJYjwgMpySZ/nfE0LLkQMfpDawQ+naj4KckECQoorI+VfVQYnXcz9r18fYpbKFxDG64H1tAjjp11wPJJ4+lsIYJIJfqA4e+0juZJeYVf79z7ApB9SjzTB/nUcjK9OiliHe1P1U7fEsga4f7cHMtq4wEsiDBGVLNwilsi/Uumwhgdz+FinnVktPaQOElOj9ofl3Be+7hVR+Imu/xynJDA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1777342712; bh=TuO+Tx2BBRLUPvSiEgsa/xA8u2r6Enk/ViQXC/6Npss=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=Y/q8Zi/8qvsMEKTiYL/cM+Xw9PTCHLmbZ7WCDept/fw6LG96XOB3ajodqX9q5psOybMuphLKA99MHydkOqVRsLCYwa2BLrSjiSogRkTKYdQytKqsxZP2Z0Zr6Q3zAftb4ygo/iZlLvL1QURE72Ueo9VcBn0A1yYiueh1dMkoP/Q7KsOkJUKRRB8Y3Ni3ZkS6f7hesDtEzJXmmR0zb1lpI8IK3npmT0WFV5TYS0u4i7bhmDCl7WKn8u925LagHy4P4FFjXXp2RC5fH8HoSP9E/5Utw0ZxlsExLVydYlbRHVjsQcCl7TJmhWEQtIpA0sWPVlNMdGkuOIIT0zJiTUj4HA==
+X-YMail-OSG: gMHnYDEVM1mtaqR06jez8eihKmXxzdxuDapVZe2CCBWCQf1CrCRYnqK8yuvsfO2
+ Toq6ZaJdirZ7ibsuvXg3_DuJCml6PGohvqBjcEOXHXrYmCtdKm7xnw7S9aEtXu8.2eYHOGUD_fEZ
+ amMX4cEej.ciDR1mld04wos2iApeZHvIWLOobIjO1mBXb1IdIFPmCv1FRDOw1oztv5hzhQQ9ZDcD
+ aTQS3jXZhIZNb8ZPSEnJxt73kba.Kh6Z.YOUK6kwny8vP5pJmQ9RgBL9u3aT3ZfgWCSWyL2aDlYU
+ D2d_grwki9FkujHIgl6zJZA5Gfz__hvedwbupLxIC9F.Q1wkuJKWvATn8eI5dM4P2NrOZzjorwRF
+ xZL1V10Qbj33v54oggY47R3eyJPNBuPfmhW36MwEWssO_KWqiq6OAXdPXasmElbLTXsGMySEUWLf
+ 8MNWXMLgyQCPEbdZIyNWBU.12ZLhcW2QBD6VFZWRqzNb38NHh9D9pZCdoxQNT4X39MvDgKr2XQ6E
+ n1uTPt0kYUb2RnP.MsSOb3qFmTJvlQ4wAsE..ysYy9dwnMID6WOH_ZdYrpKieTARGf3My5g_BLgA
+ PiCGZ9Dc3lkCPE8BK.kFUa_L6gu9dTQSmf3WzbPdtOGk02ubVebne7YDWhLWM7EOINQgr3YEI6zC
+ V0pcXohRRQAHmWyrpCBWuVyGLxnTZAmyQUOwACqqIaDnx2hvMy8ecwFJkVqfJD9vcTr513KQ_gm7
+ hguB5IVE8rnOn.MvHtij0UB2r5oj78CHIDMOT1wTysX2Eu8woTmt_dCfoYSDonmGDQujX2OTMYIN
+ whzvrxSEw58nOlw8uPxG7gwOKPDiutMIe2xEAe.PaWvLvDZ5jr5dRSISa5UR6R37buyulHVaMfiv
+ 9CY6w83h4kp9Zx8dxFKWmQOFwlPyaYsnO.9bBuAe5QEoyZpIZ3QIeYi4idZ.6bPxV1AoK.wrZgTU
+ uEBd2dH3COZPRUS.rrTOVBwXOeZIAVUxCaer7hHh6Gbrwk34s4YQRJt.GWAjvzBLJQZjWWIxc4WK
+ B1jkxgiYc5rPQEX6M6p8PmU5yJoYCXfGkGGab6_bo5fYQsfFJe8Q.SdeTQ_LEHqniw2BRsov6yUz
+ mQsdp89UDcPzix7UbpqXKjX4tPlLF.Hr8FInUwwZHQjkcmAR3JRYhu7I3b2iaaIF6x3JahHQzyZ4
+ ONTVo7JUVcnPYZcZeBy8c4HkJP5PDXmRlEugEFymusZP0b4mmpt6Y6n6xjS5bSABKbGYczRiVZOt
+ UHgmqye2KGsOqTm9.BNhSJIarUx1rw_81RwzqsF2j89fqpAy2QAOXHaMwBD3WIMWnVhtYJ.BPYW0
+ WWLewm9epyD3LG9xKhcNBK3dHGBciJT91dA6jJ5AcCtMNcNk3_qhAqCJsUbhYYCQZbgksrdBkGRp
+ LQ0kk19kgPBO7a0_u13PyDK53cyABgdmaQ_lnJ5.uG.v3OrLfmVlvzTEBTYTDV6_V5PC2M8SS2q0
+ UoSYi97K.DgGtYzSwlJtrx2lLjIwwlb3E3r2effrMBkYJZKJaD.TAwRQhrig2sxpuJQMO0ghe9xY
+ X1KqouWWDg_M1zJfItXLqtAclkNE3LCFAhQWSh9DlpA_POLrTs9H77bKWZYJ_FkEU6DPSktFJeMt
+ TNuu8jxyPSt5WE5.CQ7PW1LS3IYkwlytynet6Gve30EcAkUkObb6TksnDVBvaeqOZ0hzE4Ej3BRA
+ KD3s0Wrzbe3sVMZ4OBlYXVmcLXskvF4xk8ae.GIQW9PyCe4GCn7kCK_rISJZC.IpWUaeYYJd0z9Z
+ 2qFJCJmkOTFXWsDEAIRFKB6WBu.1tXEYVI.3Y_dfdQyb8slAEWbf9MSt8YBq27tQJGJuI1aFXkX.
+ pV5WzvPTOecOMhH3mTM1bDkOPgRmehhtvxIGG7XPGpoc9GVQQJw386BaKFetAnMFkMSnQIT1FlRp
+ wUjz_FFIdesKrHBp0xN3kapF6jLSmpJq6BnaSOBUFf_2Pw_iPX4HjBnzJdalsZph06xgegAOh89i
+ .1GKP7aUIMBEg0PClLYO55fUjV8uzeU66OEqK2coZQVK4dNVuHDjIr..7gW9C.OC2Zo5X0_GGqS_
+ kF5jdVg7TUJv_4nVw5cVv8lNVRwdV.xigUDrwGtqefshJ9XVv1lA3QKp40CHvgd1yoD50Ng3ZTwk
+ S7WwSTV52Xcg2AftG0koO1w.gdMZAf6L4jadXliGyUVfgOwzpMF2ri092SL47M_X15yIuvNyAdxQ
+ oExP9N5Zp3w_QsUKsSGEgWVf_CSPi2xy67VmPA2eA4n6JKGw-
+X-Sonic-MF: <roy.burke@yahoo.com>
+X-Sonic-ID: ee7aad41-4b33-4483-a692-9a8390c735f4
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic322.consmr.mail.ne1.yahoo.com with HTTP; Tue, 28 Apr 2026 02:18:32 +0000
+Date: Tue, 28 Apr 2026 02:18:28 +0000 (UTC)
+From: "roy.burke@yahoo.com" <roy.burke@yahoo.com>
+To: Mark Grand <mgrand@markgrand.com>
+Message-ID: <392374380.3767219.1777342708478@mail.yahoo.com>
+In-Reply-To: <calendar-7c6758eb-2524-4aec-8563-3a027d9eab9b@google.com>
+References: <calendar-7c6758eb-2524-4aec-8563-3a027d9eab9b@google.com>
+Subject: Re: Updated invitation: PeachTreat 2026 Organizing @ Tue May 12,
+ 2026 7pm - 7:55pm (EDT) (roy.burke@yahoo.com)
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_3767218_568647563.1777342708474"
+X-Mailer: WebService/1.1.25559 YMailNorrin
+Content-Length: 30411
+
+------=_Part_3767218_568647563.1777342708474
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+ Hello Mark,I'm glad we were able to quickly figure out the PayPal issue th=
+is evening.I regret I will be unable to attend these PeachTreat meetings as=
+ I have a regular commitment on 2nd and 4th Tuesday evenings.Happy to help =
+where I can outside of this time frame.If you or the committee need any upd=
+ates from the financial side, please let me know.Thanks,Roy
+    On Monday, April 27, 2026 at 09:54:10 PM EDT, Mark Grand <mgrand@markgr=
+and.com> wrote: =20
+=20
+  PeachTreat 2026 OrganizingJoin with Google Meet =E2=80=93 Agenda:Registra=
+tion=C2=A0No meal optionAdvertisingProgramBreakfast coupons
+|  =C2=A0=20
+| This event has been updated
+Changed: description |
+
+ =C2=A0=20
+|=20
+|=20
+|=20
+| Join with Google Meet |
+
+ |
+|=20
+|=20
+Meeting link
+ |
+
+meet.google.com/vfq-kxxe-psc |
+|=20
+|=20
+Join by phone
+ |
+
+(US) +1 424-625-5686=20
+PIN: 332772499
+
+More phone numbers
+ |
+
+ |
+
+
+|=20
+|=20
+|=20
+Description
+ |  | CHANGED |
+
+Agenda:
+  =20
+   - Registration=C2=A0
+   - No meal option
+   - Advertising
+   - Program
+   - Breakfast coupons
+ |
+|=20
+|=20
+When
+ |
+
+Tuesday May 12, 2026 =E2=8B=85 7pm =E2=80=93 7:55pm (Eastern Time - New Yor=
+k) |
+|=20
+|=20
+Guests
+ |
+
+Mark Grand - organizernobarkingpoodles@gmail.commary_georgia@bellsouth.netl=
+mschreiber@mindspring.commark-collins@comcast.netpeachtreat-organizing-comm=
+itteeglpollock@hotmail.comjfredrickson@bellsouth.netpeachtreatrg@gmail.comC=
+indy Smithmasterspieces@gmail.comjolieae@yahoo.comrchouhan.network@gmail.co=
+mroy.burke@yahoo.comView all guest info |
+| Reply for roy.burke@yahoo.com |
+|=20
+|=20
+|=20
+| Yes |
+
+ |=20
+| No |
+
+ |=20
+| Maybe |
+
+ |
+
+
+| More options |
+
+ |
+
+ |
+
+ |
+
+ |
+
+
+|=20
+Invitation from Google Calendar
+
+You are receiving this email because you are an attendee on the event.
+
+Forwarding this invitation could allow any recipient to send a response to =
+the organizer, be added to the guest list, invite others regardless of thei=
+r own invitation status, or modify your RSVP. Learn more
+ |
+
+ |
+
+ =20
+------=_Part_3767218_568647563.1777342708474
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><div class=3D"ydp6c30c1dfyahoo-style-wrap" style=
+=3D"font-family:Helvetica Neue, Helvetica, Arial, sans-serif;font-size:16px=
+;"><div></div>
+        <div dir=3D"ltr" data-setdir=3D"false">Hello Mark,</div><div dir=3D=
+"ltr" data-setdir=3D"false">I'm glad we were able to quickly figure out the=
+ PayPal issue this evening.</div><div dir=3D"ltr" data-setdir=3D"false">I r=
+egret I will be unable to attend these PeachTreat meetings as I have a regu=
+lar commitment on 2nd and 4th Tuesday evenings.</div><div dir=3D"ltr" data-=
+setdir=3D"false">Happy to help where I can outside of this time frame.</div=
+><div dir=3D"ltr" data-setdir=3D"false">If you or the committee need any up=
+dates from the financial side, please let me know.</div><div dir=3D"ltr" da=
+ta-setdir=3D"false">Thanks,</div><div dir=3D"ltr" data-setdir=3D"false">Roy=
+</div><div><br></div>
+       =20
+        </div><div id=3D"ydp8c9b3a21yahoo_quoted_8219037339" class=3D"ydp8c=
+9b3a21yahoo_quoted">
+            <div style=3D"font-family:'Helvetica Neue', Helvetica, Arial, s=
+ans-serif;font-size:13px;color:#26282a;">
+               =20
+                <div>
+                        On Monday, April 27, 2026 at 09:54:10 PM EDT, Mark =
+Grand &lt;mgrand@markgrand.com&gt; wrote:
+                    </div>
+                    <div><br></div>
+                    <div><br></div>
+               =20
+               =20
+                <div><div id=3D"ydp8c9b3a21yiv2171930378">
+   =20
+   =20
+   =20
+   =20
+   =20
+   =20
+
+   =20
+ =20
+     =20
+ =20
+     =20
+ =20
+   =20
+ =20
+   =20
+ =20
+   =20
+   =20
+   =20
+   =20
+   =20
+   =20
+
+   =20
+  <div><span itemtype=3D"http://schema.org/InformAction"><span itemprop=3D"=
+object" itemtype=3D"http://schema.org/Event"><span itemprop=3D"publisher" i=
+temtype=3D"http://schema.org/Organization"></span><span style=3D"display: n=
+one; font-size: 1px; color: rgb(255, 255, 255); line-height: 1px; min-heigh=
+t: 0px; width: 0px; max-width: 0px;" itemprop=3D"name">PeachTreat 2026 Orga=
+nizing</span><span></span><div style=3D"display: none; font-size: 1px; colo=
+r: rgb(255, 255, 255); line-height: 1px; min-height: 0px; width: 0px; max-w=
+idth: 0px;">Join with Google Meet =E2=80=93 Agenda:Registration&nbsp;No mea=
+l optionAdvertisingProgramBreakfast coupons</div><table border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" align=3D"center" style=3D"width: 100%; paddin=
+g-left: 16px; padding-right: 16px;" class=3D"ydp8c9b3a21yiv2171930378body-c=
+ontainer"><tbody><tr><td align=3D"left" class=3D"ydp8c9b3a21yiv2171930378">=
+<div style=3D"min-height:16px;"> &nbsp; </div><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" align=3D"center" style=3D"width:100%;" class=3D"=
+ydp8c9b3a21yiv2171930378"><tbody><tr><td style=3D"background-color: rgb(230=
+, 244, 234); color: rgb(13, 83, 39); padding: 12px 16px !important; border-=
+radius: 8px; font-family: Roboto, sans-serif; font-size: 14px; line-height:=
+ 20px; text-align: left;" class=3D"ydp8c9b3a21yiv2171930378info-bar-inner">=
+<span style=3D"font-weight:700;">This event has been updated</span><br><spa=
+n style=3D"display:none;" itemprop=3D"about" itemtype=3D"http://schema.org/=
+Thing/Paragraph"></span><div><span style=3D"font-weight:700;">Changed:</spa=
+n> description</div></td></tr></tbody></table><div style=3D"min-height:12px=
+;"> &nbsp; </div><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" al=
+ign=3D"center" style=3D"width:100%;" class=3D"ydp8c9b3a21yiv2171930378"><tb=
+ody><tr><td style=3D"border: 1px solid rgb(218, 220, 224); border-radius: 8=
+px; direction: rtl; font-size: 0px; padding: 12px 16px !important; text-ali=
+gn: left; vertical-align: top;" class=3D"ydp8c9b3a21yiv2171930378main-conta=
+iner-inner"><div style=3D"font-size: 13px; text-align: left; direction: ltr=
+; display: inline-block; vertical-align: top; width: 100%;" class=3D"ydp8c9=
+b3a21yiv2171930378column-per-37 ydp8c9b3a21yiv2171930378outlook-group-fix">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"><tbo=
+dy><tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" width=3D"100%"><tbody><tr><td style=3D"font=
+-size:0;padding:0;text-align:left;padding-bottom:28px;"><a href=3D"https://=
+meet.google.com/vfq-kxxe-psc?hs=3D224" style=3D"display: inline-block; font=
+-size: 14px; letter-spacing: 0.25px; line-height: 20px; text-decoration: no=
+ne; text-transform: none; font-weight: 700; color: rgb(255, 255, 255) !impo=
+rtant;" class=3D"ydp8c9b3a21yiv2171930378primary-button-text" rel=3D"nofoll=
+ow" target=3D"_blank"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" style=3D"display:inline-block;"><tbody><tr><td align=3D"center" valign=
+=3D"middle" style=3D"background-color: rgb(26, 115, 232) !important; cursor=
+: auto; padding: 10px 25px; border-width: medium; border-style: none; borde=
+r-color: currentcolor; border-image: initial; border-radius: 4px; margin: 0=
+px;" class=3D"ydp8c9b3a21yiv2171930378primary-button"><span style=3D"font-s=
+ize: 14px; letter-spacing: 0.25px; line-height: 20px; text-decoration: none=
+; text-transform: none; font-weight: 700; color: rgb(255, 255, 255) !import=
+ant;" class=3D"ydp8c9b3a21yiv2171930378primary-button-text">Join with Googl=
+e Meet</span></td></tr></tbody></table></a></td></tr><tr><td style=3D"font-=
+size:0;padding:0;text-align:left;padding-bottom:24px;"><div style=3D"font-f=
+amily:Roboto, sans-serif;font-size:14px;line-height:20px;text-align:left;">=
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"padding-bo=
+ttom:4px;"><tbody><tr><td><h2 style=3D"font-size: 14px; color: rgb(60, 64, =
+67) !important; text-decoration: none; font-weight: 700; margin: 0px; paddi=
+ng: 0px;" class=3D"ydp8c9b3a21yiv2171930378primary-text">Meeting link</h2><=
+/td></tr></tbody></table><div><a style=3D"display: inline-block; color: rgb=
+(112, 117, 122) !important; text-decoration: none;" href=3D"https://meet.go=
+ogle.com/vfq-kxxe-psc?hs=3D224" class=3D"ydp8c9b3a21yiv2171930378secondary-=
+text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" target=3D=
+"_blank">meet.google.com/vfq-kxxe-psc</a></div></div></td></tr><tr><td styl=
+e=3D"font-size:0;padding:0;text-align:left;padding-bottom:24px;"><div style=
+=3D"font-family:Roboto, sans-serif;font-size:14px;line-height:20px;text-ali=
+gn:left;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+padding-bottom:4px;"><tbody><tr><td><h2 style=3D"font-size: 14px; color: rg=
+b(60, 64, 67) !important; text-decoration: none; font-weight: 700; margin: =
+0px; padding: 0px;" class=3D"ydp8c9b3a21yiv2171930378primary-text">Join by =
+phone</h2></td></tr></tbody></table><span style=3D"color: rgb(112, 117, 122=
+) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378seco=
+ndary-text">(US) </span><a style=3D"display: inline-block; color: rgb(26, 1=
+15, 232) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930=
+378accent-text ydp8c9b3a21yiv2171930378underline-on-hover">+1 424-625-5686<=
+/a> <br><span style=3D"color: rgb(112, 117, 122) !important; text-decoratio=
+n: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-text">PIN: 332772499</=
+span><br><br><a href=3D"https://tel.meet/vfq-kxxe-psc?pin=3D4588881095492&a=
+mp;hs=3D0" style=3D"display: inline-block; color: rgb(26, 115, 232) !import=
+ant; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378accent-text y=
+dp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" target=3D"_blan=
+k">More phone numbers</a><br></div></td></tr></tbody></table></td></tr></tb=
+ody></table></div><div style=3D"font-size: 13px; text-align: left; directio=
+n: ltr; display: inline-block; vertical-align: top; width: 100%;" class=3D"=
+ydp8c9b3a21yiv2171930378column-per-63 ydp8c9b3a21yiv2171930378outlook-group=
+-fix"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+" style=3D"padding-right: 0px !important; padding-left: 0px; table-layout: =
+fixed;" class=3D"ydp8c9b3a21yiv2171930378main-column-table-ltr"><tbody><tr>=
+<td style=3D"padding:0;vertical-align:top;" class=3D"ydp8c9b3a21yiv21719303=
+78main-column-td"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%" style=3D"table-layout:fixed;"><tbody><tr><td style=3D"font-si=
+ze:0;padding:0;text-align:left;padding-bottom:24px;"><div style=3D"font-fam=
+ily: Roboto, sans-serif; font-style: normal; font-weight: 400; font-size: 1=
+4px; line-height: 20px; letter-spacing: 0.2px; color: rgb(60, 64, 67) !impo=
+rtant; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378primary-tex=
+t"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"padding=
+-bottom:4px;"><tbody><tr><td><h2 style=3D"font-size: 14px; color: rgb(60, 6=
+4, 67) !important; text-decoration: none; font-weight: 700; margin: 0px; pa=
+dding: 0px;" class=3D"ydp8c9b3a21yiv2171930378primary-text">Description</h2=
+></td><td style=3D"width:8px;"></td><td style=3D"padding-top:2px;padding-bo=
+ttom:3px;"><div style=3D"background-color:#1e8e3e;border-radius:10px;paddin=
+g:1px 5px;line-height:13px;"><span style=3D"color:white;font-size:11px;font=
+-weight:700;letter-spacing:0.8px;text-transform:uppercase;vertical-align:to=
+p;">CHANGED</span></div></td></tr></tbody></table><span>Agenda:<br><ul><li>=
+Registration&nbsp;</li><li>No meal option</li><li>Advertising</li><li>Progr=
+am</li><li>Breakfast coupons</li></ul></span></div></td></tr><tr><td style=
+=3D"font-size:0;padding:0;text-align:left;padding-bottom:24px;"><div style=
+=3D"font-family: Roboto, sans-serif; font-style: normal; font-weight: 400; =
+font-size: 14px; line-height: 20px; letter-spacing: 0.2px; color: rgb(60, 6=
+4, 67) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv217193037=
+8primary-text"><span></span><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"padding-bottom:4px;"><tbody><tr><td><h2 style=3D"font-siz=
+e: 14px; color: rgb(60, 64, 67) !important; text-decoration: none; font-wei=
+ght: 700; margin: 0px; padding: 0px;" class=3D"ydp8c9b3a21yiv2171930378prim=
+ary-text">When</h2></td></tr></tbody></table><span>Tuesday May 12, 2026 =E2=
+=8B=85 7pm =E2=80=93 7:55pm (Eastern Time - New York)</span></div></td></tr=
+><tr><td style=3D"font-size:0;padding:0;text-align:left;padding-bottom:24px=
+;"><div style=3D"font-family: Roboto, sans-serif; font-style: normal; font-=
+weight: 400; font-size: 14px; line-height: 20px; letter-spacing: 0.2px; col=
+or: rgb(60, 64, 67) !important; text-decoration: none;" class=3D"ydp8c9b3a2=
+1yiv2171930378primary-text"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"padding-bottom:4px;"><tbody><tr><td><h2 style=3D"font-siz=
+e: 14px; color: rgb(60, 64, 67) !important; text-decoration: none; font-wei=
+ght: 700; margin: 0px; padding: 0px;" class=3D"ydp8c9b3a21yiv2171930378prim=
+ary-text">Guests</h2></td></tr></tbody></table><div style=3D"padding-bottom=
+:4px;text-align:left;color:#3c4042;"><div><span itemprop=3D"attendee" itemt=
+ype=3D"http://schema.org/Person"><span itemprop=3D"name" class=3D"ydp8c9b3a=
+21yiv2171930378notranslate"><a style=3D"display: inline-block; color: rgb(6=
+0, 64, 67) !important; text-decoration: none;" href=3D"mailto:mgrand@markgr=
+and.com" class=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yiv217193=
+0378underline-on-hover" rel=3D"nofollow" target=3D"_blank">Mark Grand</a></=
+span></span><span itemprop=3D"organizer" itemtype=3D"http://schema.org/Pers=
+on"></span><span style=3D"color: rgb(112, 117, 122) !important; text-decora=
+tion: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-text"> - organizer<=
+/span></div><div><span itemprop=3D"attendee" itemtype=3D"http://schema.org/=
+Person"><span itemprop=3D"name" class=3D"ydp8c9b3a21yiv2171930378notranslat=
+e"><a style=3D"display: inline-block; color: rgb(60, 64, 67) !important; te=
+xt-decoration: none;" href=3D"mailto:nobarkingpoodles@gmail.com" class=3D"y=
+dp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yiv2171930378underline-on-ho=
+ver" rel=3D"nofollow" target=3D"_blank">nobarkingpoodles@gmail.com</a></spa=
+n></span><span style=3D"color: rgb(112, 117, 122) !important; text-decorati=
+on: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-text"></span></div><d=
+iv><span itemprop=3D"attendee" itemtype=3D"http://schema.org/Person"><span =
+itemprop=3D"name" class=3D"ydp8c9b3a21yiv2171930378notranslate"><a style=3D=
+"display: inline-block; color: rgb(60, 64, 67) !important; text-decoration:=
+ none;" href=3D"mailto:mary_georgia@bellsouth.net" class=3D"ydp8c9b3a21yiv2=
+171930378primary-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"no=
+follow" target=3D"_blank">mary_georgia@bellsouth.net</a></span></span><span=
+ style=3D"color: rgb(112, 117, 122) !important; text-decoration: none;" cla=
+ss=3D"ydp8c9b3a21yiv2171930378secondary-text"></span></div><div><span itemp=
+rop=3D"attendee" itemtype=3D"http://schema.org/Person"><span itemprop=3D"na=
+me" class=3D"ydp8c9b3a21yiv2171930378notranslate"><a style=3D"display: inli=
+ne-block; color: rgb(60, 64, 67) !important; text-decoration: none;" href=
+=3D"mailto:lmschreiber@mindspring.com" class=3D"ydp8c9b3a21yiv2171930378pri=
+mary-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" targ=
+et=3D"_blank">lmschreiber@mindspring.com</a></span></span><span style=3D"co=
+lor: rgb(112, 117, 122) !important; text-decoration: none;" class=3D"ydp8c9=
+b3a21yiv2171930378secondary-text"></span></div><div><span itemprop=3D"atten=
+dee" itemtype=3D"http://schema.org/Person"><span itemprop=3D"name" class=3D=
+"ydp8c9b3a21yiv2171930378notranslate"><a style=3D"display: inline-block; co=
+lor: rgb(60, 64, 67) !important; text-decoration: none;" href=3D"mailto:mar=
+k-collins@comcast.net" class=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9=
+b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" target=3D"_blank">ma=
+rk-collins@comcast.net</a></span></span><span style=3D"color: rgb(112, 117,=
+ 122) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378=
+secondary-text"></span></div><div><span itemprop=3D"attendee" itemtype=3D"h=
+ttp://schema.org/Person"><span itemprop=3D"name" class=3D"ydp8c9b3a21yiv217=
+1930378notranslate"><a style=3D"display: inline-block; color: rgb(60, 64, 6=
+7) !important; text-decoration: none;" href=3D"mailto:peachtreat-organizing=
+-committee@googlegroups.com" class=3D"ydp8c9b3a21yiv2171930378primary-text =
+ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" target=3D"_bla=
+nk">peachtreat-organizing-committee</a></span></span><span style=3D"color: =
+rgb(112, 117, 122) !important; text-decoration: none;" class=3D"ydp8c9b3a21=
+yiv2171930378secondary-text"></span></div><div><span itemprop=3D"attendee" =
+itemtype=3D"http://schema.org/Person"><span itemprop=3D"name" class=3D"ydp8=
+c9b3a21yiv2171930378notranslate"><a style=3D"display: inline-block; color: =
+rgb(60, 64, 67) !important; text-decoration: none;" href=3D"mailto:glpolloc=
+k@hotmail.com" class=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yiv=
+2171930378underline-on-hover" rel=3D"nofollow" target=3D"_blank">glpollock@=
+hotmail.com</a></span></span><span style=3D"color: rgb(112, 117, 122) !impo=
+rtant; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-t=
+ext"></span></div><div><span itemprop=3D"attendee" itemtype=3D"http://schem=
+a.org/Person"><span itemprop=3D"name" class=3D"ydp8c9b3a21yiv2171930378notr=
+anslate"><a style=3D"display: inline-block; color: rgb(60, 64, 67) !importa=
+nt; text-decoration: none;" href=3D"mailto:jfredrickson@bellsouth.net" clas=
+s=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yiv2171930378underline=
+-on-hover" rel=3D"nofollow" target=3D"_blank">jfredrickson@bellsouth.net</a=
+></span></span><span style=3D"color: rgb(112, 117, 122) !important; text-de=
+coration: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-text"></span></=
+div><div><span itemprop=3D"attendee" itemtype=3D"http://schema.org/Person">=
+<span itemprop=3D"name" class=3D"ydp8c9b3a21yiv2171930378notranslate"><a st=
+yle=3D"display: inline-block; color: rgb(60, 64, 67) !important; text-decor=
+ation: none;" href=3D"mailto:peachtreatrg@gmail.com" class=3D"ydp8c9b3a21yi=
+v2171930378primary-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"=
+nofollow" target=3D"_blank">peachtreatrg@gmail.com</a></span></span><span s=
+tyle=3D"color: rgb(112, 117, 122) !important; text-decoration: none;" class=
+=3D"ydp8c9b3a21yiv2171930378secondary-text"></span></div><div><span itempro=
+p=3D"attendee" itemtype=3D"http://schema.org/Person"><span itemprop=3D"name=
+" class=3D"ydp8c9b3a21yiv2171930378notranslate"><a style=3D"display: inline=
+-block; color: rgb(60, 64, 67) !important; text-decoration: none;" href=3D"=
+mailto:spawnofajewishcarpenter@gmail.com" class=3D"ydp8c9b3a21yiv2171930378=
+primary-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" t=
+arget=3D"_blank">Cindy Smith</a></span></span><span style=3D"color: rgb(112=
+, 117, 122) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171=
+930378secondary-text"></span></div><div><span itemprop=3D"attendee" itemtyp=
+e=3D"http://schema.org/Person"><span itemprop=3D"name" class=3D"ydp8c9b3a21=
+yiv2171930378notranslate"><a style=3D"display: inline-block; color: rgb(60,=
+ 64, 67) !important; text-decoration: none;" href=3D"mailto:masterspieces@g=
+mail.com" class=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yiv21719=
+30378underline-on-hover" rel=3D"nofollow" target=3D"_blank">masterspieces@g=
+mail.com</a></span></span><span style=3D"color: rgb(112, 117, 122) !importa=
+nt; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-text=
+"></span></div><div><span itemprop=3D"attendee" itemtype=3D"http://schema.o=
+rg/Person"><span itemprop=3D"name" class=3D"ydp8c9b3a21yiv2171930378notrans=
+late"><a style=3D"display: inline-block; color: rgb(60, 64, 67) !important;=
+ text-decoration: none;" href=3D"mailto:jolieae@yahoo.com" class=3D"ydp8c9b=
+3a21yiv2171930378primary-text ydp8c9b3a21yiv2171930378underline-on-hover" r=
+el=3D"nofollow" target=3D"_blank">jolieae@yahoo.com</a></span></span><span =
+style=3D"color: rgb(112, 117, 122) !important; text-decoration: none;" clas=
+s=3D"ydp8c9b3a21yiv2171930378secondary-text"></span></div><div><span itempr=
+op=3D"attendee" itemtype=3D"http://schema.org/Person"><span itemprop=3D"nam=
+e" class=3D"ydp8c9b3a21yiv2171930378notranslate"><a style=3D"display: inlin=
+e-block; color: rgb(60, 64, 67) !important; text-decoration: none;" href=3D=
+"mailto:rchouhan.network@gmail.com" class=3D"ydp8c9b3a21yiv2171930378primar=
+y-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofollow" target=
+=3D"_blank">rchouhan.network@gmail.com</a></span></span><span style=3D"colo=
+r: rgb(112, 117, 122) !important; text-decoration: none;" class=3D"ydp8c9b3=
+a21yiv2171930378secondary-text"></span></div><div><span itemprop=3D"attende=
+e" itemtype=3D"http://schema.org/Person"><span itemprop=3D"name" class=3D"y=
+dp8c9b3a21yiv2171930378notranslate"><a style=3D"display: inline-block; colo=
+r: rgb(60, 64, 67) !important; text-decoration: none;" href=3D"mailto:roy.b=
+urke@yahoo.com" class=3D"ydp8c9b3a21yiv2171930378primary-text ydp8c9b3a21yi=
+v2171930378underline-on-hover" rel=3D"nofollow" target=3D"_blank">roy.burke=
+@yahoo.com</a></span></span><span style=3D"color: rgb(112, 117, 122) !impor=
+tant; text-decoration: none;" class=3D"ydp8c9b3a21yiv2171930378secondary-te=
+xt"></span></div></div><a href=3D"https://calendar.google.com/calendar/even=
+t?action=3DVIEW&amp;eid=3DM3A2ZzY0cTVqc292c21mMW00NDRwaTkxajNfMjAyNjA1MTJUM=
+jMwMDAwWiByb3kuYnVya2VAeWFob28uY29t&amp;tok=3DMjAjbWdyYW5kQG1hcmtncmFuZC5jb=
+202NWRmYzMzMTlhZGM4ZWJiZjVmZTQ3NTRhMGM5OWY5MjQ3MGYwY2Y3&amp;ctz=3DAmerica%2=
+FNew_York&amp;hl=3Den&amp;es=3D0" style=3D"display: inline-block; color: rg=
+b(26, 115, 232) !important; text-decoration: none; font-weight: 700;" class=
+=3D"ydp8c9b3a21yiv2171930378accent-text ydp8c9b3a21yiv2171930378underline-o=
+n-hover" rel=3D"nofollow" target=3D"_blank">View all guest info</a></div></=
+td></tr><tr><td style=3D"font-size:0;padding:0;text-align:left;padding-bott=
+om:0px;"><div style=3D"color: rgb(60, 64, 67) !important; text-decoration: =
+none; font-family: Roboto, sans-serif; font-size: 14px; line-height: 20px; =
+text-align: left;" class=3D"ydp8c9b3a21yiv2171930378primary-text"><div><spa=
+n style=3D"font-weight:700;">Reply</span><span style=3D"color: rgb(112, 117=
+, 122) !important; text-decoration: none;" class=3D"ydp8c9b3a21yiv217193037=
+8secondary-text"> for <a style=3D"display: inline-block; color: rgb(112, 11=
+7, 122) !important; text-decoration: none;" href=3D"mailto:roy.burke@yahoo.=
+com" class=3D"ydp8c9b3a21yiv2171930378secondary-text ydp8c9b3a21yiv21719303=
+78underline-on-hover" rel=3D"nofollow" target=3D"_blank">roy.burke@yahoo.co=
+m</a></span></div></div></td></tr><tr><td style=3D"font-size:0;padding:0;te=
+xt-align:left;padding-bottom:16px;"><div style=3D"font-family:Roboto, sans-=
+serif;font-size:14px;line-height:20px;text-align:left;"><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" style=3D"border-collapse:separate;"><t=
+body><tr><td style=3D"padding-top:8px;padding-left:0;padding-right:12px;"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border:soli=
+d 1px #dadce0;border-radius:16px;border-collapse:separate;display:inline-bl=
+ock;margin-right:12px;margin-left:0;"><tbody><tr><td align=3D"center"><span=
+ itemprop=3D"potentialaction" itemtype=3D"http://schema.org/RsvpAction"><sp=
+an itemprop=3D"handler" itemtype=3D"http://schema.org/HttpActionHandler"><s=
+pan style=3D"color:#5f6367;"><a href=3D"https://calendar.google.com/calenda=
+r/event?action=3DRESPOND&amp;eid=3DM3A2ZzY0cTVqc292c21mMW00NDRwaTkxajNfMjAy=
+NjA1MTJUMjMwMDAwWiByb3kuYnVya2VAeWFob28uY29t&amp;rst=3D1&amp;tok=3DMjAjbWdy=
+YW5kQG1hcmtncmFuZC5jb202NWRmYzMzMTlhZGM4ZWJiZjVmZTQ3NTRhMGM5OWY5MjQ3MGYwY2Y=
+3&amp;ctz=3DAmerica%2FNew_York&amp;hl=3Den&amp;es=3D0" style=3D"font-weight=
+: 400; color: rgb(95, 99, 104) !important; font-size: 14px; line-height: 12=
+0%; margin: 0px; text-decoration: none; text-transform: none;" itemprop=3D"=
+url" class=3D"ydp8c9b3a21yiv2171930378grey-button-text" rel=3D"nofollow" ta=
+rget=3D"_blank"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tb=
+ody><tr><td align=3D"center" valign=3D"middle" style=3D"padding: 6px 12px 6=
+px 16px;"><span style=3D"font-weight: 400; color: rgb(95, 99, 104) !importa=
+nt; font-size: 14px; line-height: 120%; margin: 0px; text-decoration: none;=
+ text-transform: none;" class=3D"ydp8c9b3a21yiv2171930378grey-button-text">=
+Yes</span></td></tr></tbody></table></a></span></span></span></td><td align=
+=3D"center" style=3D"border-left:solid 1px #dadce0;border-right:solid 1px #=
+dadce0;"><span itemprop=3D"potentialaction" itemtype=3D"http://schema.org/R=
+svpAction"><span itemprop=3D"handler" itemtype=3D"http://schema.org/HttpAct=
+ionHandler"><span style=3D"color:#5f6367;"><a href=3D"https://calendar.goog=
+le.com/calendar/event?action=3DRESPOND&amp;eid=3DM3A2ZzY0cTVqc292c21mMW00ND=
+RwaTkxajNfMjAyNjA1MTJUMjMwMDAwWiByb3kuYnVya2VAeWFob28uY29t&amp;rst=3D2&amp;=
+tok=3DMjAjbWdyYW5kQG1hcmtncmFuZC5jb202NWRmYzMzMTlhZGM4ZWJiZjVmZTQ3NTRhMGM5O=
+WY5MjQ3MGYwY2Y3&amp;ctz=3DAmerica%2FNew_York&amp;hl=3Den&amp;es=3D0" style=
+=3D"font-weight: 400; color: rgb(95, 99, 104) !important; font-size: 14px; =
+line-height: 120%; margin: 0px; text-decoration: none; text-transform: none=
+;" itemprop=3D"url" class=3D"ydp8c9b3a21yiv2171930378grey-button-text" rel=
+=3D"nofollow" target=3D"_blank"><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0"><tbody><tr><td align=3D"center" valign=3D"middle" style=3D"pad=
+ding: 6px 12px;"><span style=3D"font-weight: 400; color: rgb(95, 99, 104) !=
+important; font-size: 14px; line-height: 120%; margin: 0px; text-decoration=
+: none; text-transform: none;" class=3D"ydp8c9b3a21yiv2171930378grey-button=
+-text">No</span></td></tr></tbody></table></a></span></span></span></td><td=
+ align=3D"center"><span itemprop=3D"potentialaction" itemtype=3D"http://sch=
+ema.org/RsvpAction"><span itemprop=3D"handler" itemtype=3D"http://schema.or=
+g/HttpActionHandler"><span style=3D"color:#5f6367;"><a href=3D"https://cale=
+ndar.google.com/calendar/event?action=3DRESPOND&amp;eid=3DM3A2ZzY0cTVqc292c=
+21mMW00NDRwaTkxajNfMjAyNjA1MTJUMjMwMDAwWiByb3kuYnVya2VAeWFob28uY29t&amp;rst=
+=3D3&amp;tok=3DMjAjbWdyYW5kQG1hcmtncmFuZC5jb202NWRmYzMzMTlhZGM4ZWJiZjVmZTQ3=
+NTRhMGM5OWY5MjQ3MGYwY2Y3&amp;ctz=3DAmerica%2FNew_York&amp;hl=3Den&amp;es=3D=
+0" style=3D"font-weight: 400; color: rgb(95, 99, 104) !important; font-size=
+: 14px; line-height: 120%; margin: 0px; text-decoration: none; text-transfo=
+rm: none;" itemprop=3D"url" class=3D"ydp8c9b3a21yiv2171930378grey-button-te=
+xt" rel=3D"nofollow" target=3D"_blank"><table border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0"><tbody><tr><td align=3D"center" valign=3D"middle" style=
+=3D"padding: 6px 16px 6px 12px;"><span style=3D"font-weight: 400; color: rg=
+b(95, 99, 104) !important; font-size: 14px; line-height: 120%; margin: 0px;=
+ text-decoration: none; text-transform: none;" class=3D"ydp8c9b3a21yiv21719=
+30378grey-button-text">Maybe</span></td></tr></tbody></table></a></span></s=
+pan></span></td></tr></tbody></table><a href=3D"https://calendar.google.com=
+/calendar/event?action=3DVIEW&amp;eid=3DM3A2ZzY0cTVqc292c21mMW00NDRwaTkxajN=
+fMjAyNjA1MTJUMjMwMDAwWiByb3kuYnVya2VAeWFob28uY29t&amp;tok=3DMjAjbWdyYW5kQG1=
+hcmtncmFuZC5jb202NWRmYzMzMTlhZGM4ZWJiZjVmZTQ3NTRhMGM5OWY5MjQ3MGYwY2Y3&amp;c=
+tz=3DAmerica%2FNew_York&amp;hl=3Den&amp;es=3D0" style=3D"display: inline-bl=
+ock; font-weight: 400; color: rgb(95, 99, 104) !important; font-size: 14px;=
+ line-height: 120%; margin: 0px; text-decoration: none; text-transform: non=
+e;" class=3D"ydp8c9b3a21yiv2171930378grey-button-text" rel=3D"nofollow" tar=
+get=3D"_blank"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" styl=
+e=3D"border:solid 1px #dadce0;border-radius:16px;border-collapse:separate;"=
+><tbody><tr><td align=3D"center" style=3D"padding: 6px 12px 6px 16px; color=
+: rgb(95, 99, 103);"><span style=3D"font-weight: 400; color: rgb(95, 99, 10=
+4) !important; font-size: 14px; line-height: 120%; margin: 0px; text-decora=
+tion: none; text-transform: none;" class=3D"ydp8c9b3a21yiv2171930378grey-bu=
+tton-text">More options</span></td></tr></tbody></table></a></td></tr></tbo=
+dy></table></div></td></tr></tbody></table></td></tr></tbody></table></div>=
+</td></tr></tbody></table><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" align=3D"center" style=3D"width:100%;" class=3D"ydp8c9b3a21yiv217193=
+0378"><tbody><tr><td style=3D"font-size:0;padding:0;text-align:left;padding=
+:4px 12px;" align=3D"left" class=3D"ydp8c9b3a21yiv2171930378"><div style=3D=
+"color: rgb(112, 117, 122) !important; text-decoration: none; font-family: =
+Roboto, sans-serif; font-size: 12px; line-height: 16px; text-align: left;" =
+class=3D"ydp8c9b3a21yiv2171930378secondary-text"><p style=3D"display: block=
+; margin: 13px 0px;">Invitation from <a href=3D"https://calendar.google.com=
+/calendar/" style=3D"font-family: Roboto, sans-serif; font-size: 12px; line=
+-height: 16px; color: rgb(26, 115, 232) !important; text-decoration: none;"=
+ class=3D"ydp8c9b3a21yiv2171930378accent-text ydp8c9b3a21yiv2171930378under=
+line-on-hover" rel=3D"nofollow" target=3D"_blank">Google Calendar</a></p><p=
+ style=3D"display: block; margin: 13px 0px;">You are receiving this email b=
+ecause you are an attendee on the event.</p><p style=3D"display: block; mar=
+gin: 13px 0px;">Forwarding this invitation could allow any recipient to sen=
+d a response to the organizer, be added to the guest list, invite others re=
+gardless of their own invitation status, or modify your RSVP. <a style=3D"f=
+ont-family: Roboto, sans-serif; font-size: 12px; line-height: 16px; color: =
+rgb(26, 115, 232) !important; text-decoration: none;" href=3D"https://suppo=
+rt.google.com/calendar/answer/37135#forwarding" class=3D"ydp8c9b3a21yiv2171=
+930378accent-text ydp8c9b3a21yiv2171930378underline-on-hover" rel=3D"nofoll=
+ow" target=3D"_blank">Learn more</a></p></div></td></tr></tbody></table></t=
+d></tr></tbody></table></span></span></div></div></div>
+            </div>
+        </div></body></html>
+------=_Part_3767218_568647563.1777342708474--

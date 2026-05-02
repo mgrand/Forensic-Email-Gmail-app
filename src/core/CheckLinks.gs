@@ -48,7 +48,7 @@ function checkLinks(links, trustState) {
         // (e.g. "www.paypal.com@attacker.com").  The real destination is the
         // domain after @; the local part is crafted to deceive the reader.
         var localPart = mailtoAddress.slice(0, atIdx).toLowerCase();
-        if (/(?:^|\.)(?:www\.|[a-z0-9-]+\.(?:com|org|net|edu|gov|io|co|live|info|biz|me|us|uk|de|fr|ru|cn|app|dev|xyz))/.test(localPart)) {
+        if (/(?:^|\.)(?:www\.|[a-z0-9-]+\.(?:com|org|net|edu|gov|io|co|live|info|biz|me|us|uk|de|fr|ru|cn|app|dev|xyz)\b)/.test(localPart)) {
           deceptiveMailtoLinks.push({ url: url, text: text, localPart: localPart, domain: mailtoDomain });
         }
 

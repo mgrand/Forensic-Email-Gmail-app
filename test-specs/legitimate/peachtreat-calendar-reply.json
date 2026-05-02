@@ -1,0 +1,14 @@
+{
+  "email": "legitimate/Updated invitation_ PeachTreat 2026 Organizing @ Tue May 12, 2026 7pm - 7_55pm (EDT) (roy.burke@yahoo.com).eml",
+  "_description": "Google Calendar reply with guest rchouhan.network@gmail.com must not trigger Deceptive Mailto Link — 'net' in 'network' is a TLD prefix, not a full TLD",
+  "modules": {
+    "links": {
+      "absentCategories": ["Deceptive Mailto Link"]
+    },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Possible Hidden Text" }
+      ]
+    }
+  }
+}
