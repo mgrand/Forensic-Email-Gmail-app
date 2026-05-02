@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/The Morning_ Who’s a threat_.eml",
+  "_description": "NYT Morning newsletter — 'law enforcement' across a sentence boundary should not trigger Threats & Intimidation",
+  "modules": {
+    "urgency": { "absentCategories": ["Threats & Intimidation"] }
+  }
+}

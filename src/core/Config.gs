@@ -242,7 +242,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 509;
+var BUILD_NUMBER = 510;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -684,6 +684,12 @@ var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
 // Each pattern requires second-person targeting or a coercive construction so
 // that generic passive-voice legal language (footers, news digests) does not
 // fire.  Applied with _isInformationalContext() suppression per match.
+//
+// Proximity patterns use [^.!?;:\n]{0,80} rather than .{0,80} so that a match
+// cannot span sentence-ending or clause-separating punctuation.  Phishing
+// threat phrases always place the pronoun and the threat keyword in the same
+// clause; legitimate text commonly has the two terms in adjacent sentences
+// that happen to fall within 80 characters of each other.
 var THREATS_PATTERNS = [
   // Bare "legal action" appears in class-action newsletters and legal journalism.
   // Require a coercive verb ("take/pursue/file/initiate/bring legal action"), the
@@ -691,8 +697,8 @@ var THREATS_PATTERNS = [
   // you/your") — the forms used in phishing but not in legitimate email.
   /(?:(?:take|pursue|file|initiate|bring)\s+legal\s+action|face\s+legal\s+action|legal\s+action\s+against\s+(?:you|your))/i,
   // Bare "law enforcement" is too common in news text.  Require second-person
-  // proximity within 80 characters.
-  /(?:you|your)\b.{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b.{0,80}\b(?:you|your)\b/i,
+  // proximity within the same clause (no sentence-ending punctuation in between).
+  /(?:you|your)\b[^.!?;:\n]{0,80}\blaw\s+enforcement\b|\blaw\s+enforcement\b[^.!?;:\n]{0,80}\b(?:you|your)\b/i,
   // "will be permanently deleted" and "has/have been permanently deleted" are the
   // threat forms.  "are permanently deleted" (system process) is intentionally
   // excluded; URGENCY_INFORMATIONAL_RE provides a second suppression layer.
@@ -700,15 +706,15 @@ var THREATS_PATTERNS = [
   /(?:has|have)\s+been\s+permanently\s+deleted/i,
   /account\s+terminated/i,
   // Bare "will be prosecuted" appears in T&C footers.  Require second-person targeting.
-  /(?:you|your)\b.{0,80}\bwill\s+be\s+prosecuted|\bwill\s+be\s+prosecuted.{0,80}\b(?:you|your)\b/i,
+  /(?:you|your)\b[^.!?;:\n]{0,80}\bwill\s+be\s+prosecuted|\bwill\s+be\s+prosecuted[^.!?;:\n]{0,80}\b(?:you|your)\b/i,
   // Bare "criminal charges" appears in news.  Require second-person proximity.
-  /(?:you|your)\b.{0,80}\bcriminal\s+charges|\bcriminal\s+charges.{0,80}\b(?:you|your)\b/i,
+  /(?:you|your)\b[^.!?;:\n]{0,80}\bcriminal\s+charges|\bcriminal\s+charges[^.!?;:\n]{0,80}\b(?:you|your)\b/i,
   /your\s+account\s+will\s+be\s+closed/i,
   /face\s+penalties/i,
   // Bare "arrest warrant" appears in legal news.  Require second-person proximity.
-  /(?:you|your)\b.{0,80}\barrest\s+warrant|\barrest\s+warrant.{0,80}\b(?:you|your)\b/i,
+  /(?:you|your)\b[^.!?;:\n]{0,80}\barrest\s+warrant|\barrest\s+warrant[^.!?;:\n]{0,80}\b(?:you|your)\b/i,
   // "you/your" must appear BEFORE "debt collect" — the threat construction.
-  /(?:you|your)\b.{0,80}\bdebt\s+collect/i,
+  /(?:you|your)\b[^.!?;:\n]{0,80}\bdebt\s+collect/i,
   /report\s+you\s+to\b/i,
 ];
 
