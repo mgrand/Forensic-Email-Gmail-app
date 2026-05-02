@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/💰 $5M Google Play Deal, $8.5M Airbag Settlement + More.eml",
+  "_description": "Class-action settlements newsletter — mentions 'card information on receipts' in a legal blurb; must not trigger Credit/Debit Card credential indicator",
+  "modules": {
+    "credentials": {
+      "absentCategories": ["Credit / Debit Card"]
+    }
+  }
+}

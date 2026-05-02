@@ -268,7 +268,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'payment_card_number': 4.0,
     // Diagnostic bigrams
     'card_details':        3.5,
-    'card_information':    3.0,
+    'card_information':    2.0,  // reduced: bare mention in legal/news context must not fire alone
     'card_verification':   3.5,
     'credit_card':         2.0,
     'debit_card':          2.0,
