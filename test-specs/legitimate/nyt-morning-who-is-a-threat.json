@@ -1,7 +1,11 @@
 {
   "email": "legitimate/The Morning_ Who’s a threat_.eml",
-  "_description": "NYT Morning newsletter — 'law enforcement' across a sentence boundary should not trigger Threats & Intimidation",
+  "_description": "NYT Morning newsletter — ‘law enforcement’ across a sentence boundary should not trigger Threats & Intimidation; ‘Hidden Text’ present should suppress ‘Possible Hidden Text’",
   "modules": {
-    "urgency": { "absentCategories": ["Threats & Intimidation"] }
+    "urgency": { "absentCategories": ["Threats & Intimidation"] },
+    "html": {
+      "indicators": [{ "severity": "low", "category": "Hidden Text" }],
+      "absentCategories": ["Possible Hidden Text"]
+    }
   }
 }

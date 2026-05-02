@@ -273,7 +273,10 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
                    'Invisible text is a technique used to manipulate spam filters with content you are not meant to see.'
     });
   }
-  if (ambiguousHidden > 0) {
+  // Suppress "Possible Hidden Text" when the stronger "Hidden Text" indicator
+  // already fired — both categories cover the same concern and emitting both
+  // for the same email is redundant and confusing to the user.
+  if (ambiguousHidden > 0 && suspiciousHidden === 0) {
     indicators.push({
       module: 'HTML Manipulation', severity: 'low',
       category: 'Possible Hidden Text',
