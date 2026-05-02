@@ -1,0 +1,24 @@
+{
+  "email": "legitimate/Did T-Mobile add unexpected fees to your bill_.eml",
+  "_description": "T-Mobile class action newsletter — only HTTP link and tracking pixel should fire; no threat indicators",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Unencrypted HTTP Links", "description": "plain HTTP" }
+      ],
+      "absentCategories": ["IP Address Links", "Link Shortener", "Redirect Chain", "Anchor Text Mismatch", "Excessive Subdomains"]
+    },
+    "urgency":     { "noIndicators": true },
+    "credentials": { "noIndicators": true },
+    "attachments": { "noIndicators": true },
+    "html": {
+      "indicators": [
+        { "severity": "low", "category": "Tracking Pixels", "description": "1×1 pixel" }
+      ],
+      "absentCategories": ["Hidden Text", "Possible Hidden Text", "Image-Only Email"]
+    }
+  }
+}
