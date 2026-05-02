@@ -10,6 +10,9 @@ node_modules/
 # Jest coverage output
 tests/coverage/
 
+# Per-spec test files generated at test time by setup/generate-tests.js
+tests/specs/generated/
+
 # Terraform — local state and variable files with sensitive values
 terraform/.terraform/
 terraform/.terraform.lock.hcl
