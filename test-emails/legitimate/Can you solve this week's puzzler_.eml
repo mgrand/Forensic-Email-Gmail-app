@@ -1,0 +1,1066 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:450f:0:b0:50f:aea5:c785 with SMTP id q15csp933814qtn;
+        Thu, 30 Apr 2026 07:20:33 -0700 (PDT)
+X-Received: by 2002:a05:6214:5082:b0:8ac:732b:6cf1 with SMTP id 6a1803df08f44-8b3fe7cddebmr39644706d6.24.1777558833472;
+        Thu, 30 Apr 2026 07:20:33 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777558833; cv=none;
+        d=google.com; s=arc-20240605;
+        b=jxzPwaEtfmOzc0cJtB6uBB3a98996qoTzfnqUdRMeX7WIWhSkfdyqL5gZ44hVBVrJq
+         w5fT8kIc2XyYqfw170RPIV4ilkESr0xK7Qnyek0mq49bFWA8ytQZzDhCqvYiQJObfgS+
+         2HFC/6WM1I7gYDZp7s6m3dPydikOieFsxpkLa0A46DYDbDnMbtCfVUr9B7MH/sgj7Wcy
+         zMtxM4zD1RWHMUZ6jF199aUF8j90JDYxEIeDbkxBN5L2c9KO3W8XUBqjrOAKuq5Coj9y
+         mEv5b2Ggd5V3Zi7PNrETS4/6t9KgQMf16ZrarB9sQ/hCC/LABDQlYrveVzvlil589spk
+         uJaA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe-post:list-unsubscribe:precedence
+         :reply-to:message-id:date:to:from:subject:mime-version
+         :dkim-signature:dkim-signature;
+        bh=sCRcP7sdrn6MMnTEtNzWrj9iB3Uszp4u/sYHGL6j2Qw=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=XdY2i6fuCbiPUfdqBpwMPkm1qdFEAsez53ZCSvnD4D44rmOyPRH5JSzLB3s5v3MUi8
+         CPE5eEuyjEfW2QQg637jBfvC833BdwfDxwxNH9ajyaVeLMWKwMgGEc9m97EUNFBvabDE
+         6Zju42Y9XFy+Uq1+dEpWQDcH0Mzg7JmHLiiz8SsrtUlBkE7hYPdTqIN4v4nsVmR55rLh
+         FGQMk04iybiUcbvbPUr6+lXpZoRXlW36EQeRzVRKIkypeOqvcKo/OHJ9jwHLHPpvdsne
+         Jov1oHsZYbmO+LwcrileaLOF5bRfUxNNm/p+bJjuWQn5axVHUZkVCBrxHHV/e3Ei2CbJ
+         vO/w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@cartalk.com header.s=e2ma-k1 header.b=OMCKjpQL;
+       dkim=pass header.i=@e2ma.net header.s=e2ma header.b=g1sx8Cyx;
+       spf=pass (google.com: domain of 864846153.4425.43269449@e2ma.net designates 139.60.2.72 as permitted sender) smtp.mailfrom=864846153.4425.43269449@e2ma.net;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=cartalk.com
+Return-Path: <864846153.4425.43269449@e2ma.net>
+Received: from mail72-4z9c.e2ma.net (mail72-4z9c.e2ma.net. [139.60.2.72])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b3ff315101si25459356d6.82.2026.04.30.07.20.33
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 30 Apr 2026 07:20:33 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 864846153.4425.43269449@e2ma.net designates 139.60.2.72 as permitted sender) client-ip=139.60.2.72;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@cartalk.com header.s=e2ma-k1 header.b=OMCKjpQL;
+       dkim=pass header.i=@e2ma.net header.s=e2ma header.b=g1sx8Cyx;
+       spf=pass (google.com: domain of 864846153.4425.43269449@e2ma.net designates 139.60.2.72 as permitted sender) smtp.mailfrom=864846153.4425.43269449@e2ma.net;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=cartalk.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=e2ma-k1; d=cartalk.com;
+ h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Reply-To:
+ List-Unsubscribe:List-Unsubscribe-Post:Feedback-ID:from:to:subject:cc;
+ i=Website@cartalk.com;
+ bh=sCRcP7sdrn6MMnTEtNzWrj9iB3Uszp4u/sYHGL6j2Qw=;
+ b=OMCKjpQL5oaOjiWkbmNVWXHgeiX94I1U3P/vr6/g0kbkLZ9tXtPw0SUKBL5bIgmf3DGTRIGrBsZx
+   KHsLIrLCXqYevG8zz+ExO0W528Qub4Yf9zUrQy/EC4INdLaSTazarthi1HA9wx6siaLQsGR611qa
+   Cu6KWcHHaC/kq9k5rlN2RzfpYvIsi0zJarDTARUhBwdj/EyVx9yjf7VxJJa8NbIhCHSZSk3E3AbJ
+   ezMc7euCQ5okfohtRc0C0S3gH8U6hTmssawRCYx6xb6yCTV+9YKKNT2DYk60ftyw8fiPSJR6CCL0
+   ZqyqIjlo75skuM3RmNzaplkbsJ26N+zVoDXKgg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=e2ma; d=e2ma.net;
+ h=Content-Type:MIME-Version:Subject:From:To:Date:Message-ID:Reply-To:
+ List-Unsubscribe:List-Unsubscribe-Post:Feedback-ID; i=@mail72-4z9c.e2ma.net;
+ bh=sCRcP7sdrn6MMnTEtNzWrj9iB3Uszp4u/sYHGL6j2Qw=;
+ b=g1sx8CyxGv9oCF9nTxxvR1HRqLBXR+CmoZKlJzRl/CahpEQLbrrJFK1Li3dICEH05wpoP3YlTzcr
+   1RsiPbAlZxXgqA+ospbIxhLC8/GlCZ5BarrBWXc0vHHr6BTPzJLNfU3U7OFCy1F5iOgaFkXB5DzW
+   SpKo90gcjk4rvBo5Jts=
+Received: by mail72-4z9c.e2ma.net id hudij23791sh for <mgrand@markgrand.com>; Thu, 30 Apr 2026 09:20:32 -0500 (envelope-from <864846153.4425.43269449@e2ma.net>)
+Content-Type: multipart/alternative;
+ boundary="==177755883294218=="
+MIME-Version: 1.0
+Subject: Can you solve this week's puzzler?
+From: "Car Talk Plaza" <Website@cartalk.com>
+To: mgrand@markgrand.com
+Date: Thu, 30 Apr 2026 14:20:32 -0000
+Message-ID: <7od.jux6ko.f7o1z@e2ma.net>
+Reply-To: Website@cartalk.com
+Precedence: bulk
+Return-Path: 864846153.4425.43269449@e2ma.net
+List-Unsubscribe: <https://t.e2ma.net/optout/jux6ko/f7o1z?s=M4J6yO2gBarXNzxtvhsdYfsuOfnAutnhQZEPhnjF83k>,<mailto:f7o1z.jux6ko.7od.optout@e2ma.net>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Test-Mailing: no
+Feedback-ID: 4425:864846153:mainstream:EMMAFBL
+
+--==177755883294218==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+To view this email online, paste this link into your browser:
+https://t.e2ma.net/message/jux6ko/f7o1z
+
+
+
+
+
+The $63 Bathroom Escape
+
+Puzzler time.
+
+After finishing a show, the whole Car Talk crew heads out to a local place =
+for drinks and buffalo wings.
+
+Everyone=E2=80=99s having a good time.
+
+Just before the bill comes=E2=80=A6 my brother and I sneak off to the bathr=
+oom=E2=80=94
+
+=E2=80=A6and climb out the window.
+
+(Yes, third floor. Don=E2=80=99t try this at home.)
+
+So now the rest of the group is left with the bill.
+
+The total comes to=C2=A0$63.
+
+One of the guys says, =E2=80=9CHey, those two stiffed us=E2=80=94but if eve=
+ryone else throws in an extra=C2=A0$2, we can cover it.=E2=80=9D
+
+And they do. No problem.
+
+So the puzzler question is:
+
+How many people were in the original group?
+
+And=E2=80=94this is the hard part=E2=80=94prove that your answer is the onl=
+y possible one.
+
+Good luck.
+
+Answer the Puzzler =C2=BB (https://t.e2ma.net/click/jux6ko/f7o1z/3lscy3b)
+
+Remember last week's puzzler?
+
+Less Load, More Trouble
+
+Puzzler time.
+
+This one is from long time ago.
+
+Here it is.
+
+Years ago, when railroads still ran steam locomotives, the Baltimore and Oh=
+io Railroad had a busy freight line running south from Rochester.
+
+On that line, they used a 2-8-2 steam locomotive =E2=80=94 two wheels in fr=
+ont, eight driving wheels, and two trailing wheels.
+
+A locomotive like this could normally pull a train of 80 fully loaded cars.=
+ No problem.
+
+But on this particular run, something strange happened.
+
+If the train had 80 cars, it could make the trip just fine.
+
+But if it had only 60 cars, it couldn=E2=80=99t make it at all.
+
+It needed more cars to succeed.
+
+Not fewer. More.
+
+And the hint is: there was something unusual about the route south of Roche=
+ster.
+
+So the puzzler question is:
+
+Why did the locomotive need 80 cars to make the trip, but fail with only 60=
+?
+
+Find out here =C2=BB (https://t.e2ma.net/click/jux6ko/f7o1z/jetcy3b)
+
+Congratulations to this week's
+
+puzzler winner:
+
+Jerry Nagles
+
+Rockford, IL
+
+Congratulations! This correct answer was chosen at random by our Web Lackey=
+s.
+
+ (https://t.e2ma.net/click/jux6ko/f7o1z/z6tcy3b)
+
+
+
+
+
+890 Commonwealth Avenue WBUR/Car Talk | Boston, MA 02215 United States
+
+This email was sent to mgrand@markgrand.com.
+To ensure that you continue receiving our emails,
+please add us to your address book or safe list.
+
+manage your preferences (https://app.e2ma.net/app2/audience/signup/1365044/=
+4425/864846153/43269449/?s=3DR70SJ44flUV4wrF3vn7ATZcZJ0DjFnkWiu7aJbyJDLk)
+opt out (https://t.e2ma.net/optout/jux6ko/f7o1z?s=3DM4J6yO2gBarXNzxtvhsdYfs=
+uOfnAutnhQZEPhnjF83k) using TrueRemove(r).
+
+Got this as a forward? Sign up (https://app.e2ma.net/app2/audience/signup/1=
+365044/4425.864846153/) to receive our future emails.
+email powered by Emma(R)
+http://www.myemma.com/
+
+--==177755883294218==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html><head>
+
+<!-- Time Kill Weekly [mobile] | MH 6/4/15 --><!-- Puzzler 2015 (dupe rev) =
+by MH 7/22/15 --><style type=3D"text/css">
+@media screen and (max-width: 480px) {
+    #block_pnkmksmh .e2ma-holder.e2ma-follow-holder table, #block_cjtpffdm =
+.e2ma-holder.e2ma-follow-holder table {
+        width: auto !important;
+        margin: 0 auto
+        }
+    #block_cjtpffdm .e2ma-holder.e2ma-follow-holder table td, #block_pnkmks=
+mh .e2ma-holder.e2ma-follow-holder table td {
+        display: table-cell !important;
+        float: none !important;
+        width: auto !important;
+        padding-left: 2px !important;
+        padding-right: 2px !important
+        }
+    .e2ma-template html {
+        -webkit-text-size-adjust: none
+        }
+    .e2ma-template .e2ma-combo-content li, .e2ma-template .e2ma-content-blo=
+ck div.e2ma-p-div, .e2ma-template .e2ma-combo-block li, .e2ma-template .e2m=
+a-content-block li, .e2ma-template .e2ma-combo-block div.e2ma-p-div, .e2ma-=
+template .e2ma-combo-content div.e2ma-p-div {
+        font-size: 15px !important
+        }
+    .e2ma-template .e2ma-holder table, .e2ma-template .e2ma-holder table td=
+ {
+        display: table !important;
+        float: none !important;
+        width: 100% !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important
+        }
+    .e2ma-template .e2ma-single-column-layout table {
+        float: none !important;
+        margin: 0 auto
+        }
+    .e2ma-template .e2ma-unsubscribe span, .e2ma-template .business_rsvp {
+        font-size: 12px !important
+        }
+    .e2ma-template .social-sharing {
+        text-align: center !important;
+        padding-bottom: 10px
+        }
+    .e2ma-template .scale img, .e2ma-template .e2ma-layout-column-content i=
+mg, .e2ma-template .e2ma-layout-column-sidebar img, .e2ma-template .e2ma-si=
+ngle-column-layout img, .e2ma-template .editable_image img, .e2ma-template =
+.e2ma-layout-column-sidebar-2 img, .e2ma-template .e2ma-layout-column-sideb=
+ar-3 img {
+        max-width: 100%;
+        height: auto;
+        margin: 0 auto
+        }
+    .e2ma-template .footer-social img {
+        width: 44px !important;
+        height: 43px !important;
+        margin: 0 auto
+        }
+    .e2ma-template .share-block {
+        text-align: center !important;
+        margin: 0 auto !important
+        }
+    .e2ma-template .footer-text {
+        text-align: center !important
+        }
+    .e2ma-template .mobile-width {
+        width: 100% !important;
+        padding-left: 10px;
+        padding-right: 10px
+        }
+    .e2ma-template .mobile-width-nopad {
+        width: 100% !important
+        }
+    .e2ma-template .stack, .e2ma-template .e2ma-layout-column-sidebar-3, .e=
+2ma-template .e2ma-layout-column-content, .e2ma-template .e2ma-layout-colum=
+n-sidebar, .e2ma-template .e2ma-layout-column-sidebar-2 {
+        display: block !important;
+        width: 100% !important
+        }
+    .e2ma-template .hide {
+        display: none !important
+        }
+    .e2ma-template .center img, .e2ma-template .center {
+        text-align: center !important;
+        margin: 0 auto
+        }
+    .e2ma-template .addpad {
+        padding: 10px 0 !important
+        }
+    .e2ma-template .addpad-top {
+        padding-top: 10px !important
+        }
+    .e2ma-template .addpad-btm {
+        padding-bottom: 10px !important
+        }
+    .e2ma-template .nopad {
+        padding: 0 !important
+        }
+    .e2ma-template .resize {
+        font-size: 14px !important;
+        line-height: 20px !important
+        }
+    }
+.e2ma-template h1, .e2ma-template h2, .e2ma-template h3, .e2ma-template h4,=
+ .e2ma-template h5, .e2ma-template h6 {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 100%;
+    font: inherit;
+    vertical-align: baseline
+    }
+.e2ma-template h1 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    color: #cb2026;
+    line-height: 1.3;
+    padding-bottom: 10px
+    }
+.e2ma-template h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    font-weight: normal;
+    color: #7f8183
+    }
+.e2ma-template h3 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    color: #7f8183
+    }
+.e2ma-template h4 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    color: #7f8183
+    }
+.e2ma-template .e2ma-content-block div.e2ma-p-div, .e2ma-template .e2ma-com=
+bo-block div.e2ma-p-div, .e2ma-template .e2ma-combo-content div.e2ma-p-div,=
+ .e2ma-template .e2ma-content-block li, .e2ma-template .e2ma-combo-block li=
+, .e2ma-template .e2ma-combo-content li {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #383738;
+    line-height: 1.6 !important
+    }
+.e2ma-template #template_container a, .e2ma-template .link {
+    color: #7f8183;
+    text-decoration: underline
+    }
+.e2ma-template blockquote {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+    font-style: italic
+    }
+.e2ma-template blockquote div.e2ma-p-div {
+    margin-bottom: 0
+    }
+.e2ma-template .editable_image img {
+    display: block;
+    border: 0
+    }
+.e2ma-template .e2ma-unsubscribe {
+    padding-bottom: 10px
+    }
+.e2ma-template .business_rsvp {
+    font-family: Helvetica, Arial, sans-serif;
+    padding: 10px;
+    color: #666;
+    font-size: 10px
+    }
+</style><meta content=3D"telephone=3Dno" name=3D"format-detection"></head><=
+body class=3D"e2ma-template" style=3D"margin:0; padding:0; width:100% !impo=
+rtant; background-color: #ffffff">
+<div style=3D"margin:0; padding:0; width:100% !important; background-color:=
+ #ffffff">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" data-e2ma-color=3D"=
+#cb2026, #7f1419, #ffcd05, #f1f1f2" style=3D"font-family: Arial, Helvetica,=
+ sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"center" class=3D"nopad" style=3D"padding:15px 0px" valign=3D"t=
+op">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mobile-wid=
+th-nopad" id=3D"template_container" style=3D"font-family: Arial, Helvetica,=
+ sans-serif;font-size: 12px" width=3D"700">
+<tbody><tr>
+<td align=3D"center" class=3D"stack" style=3D"color: #808284; font-family: =
+Arial, Helvetica, sans-serif; font-size: 12px; padding: 8px 0px" valign=3D"=
+top"><a href=3D'https://t.e2ma.net/message/jux6ko/f7o1z' style=3D"font-weig=
+ht: normal;font-weight: normal;color: #7f8183;text-decoration: underline;co=
+lor: #7f8183;text-decoration: underline;color:#808284">View in browser &raq=
+uo;</a></td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"scale" style=3D"padding: 20px 0px" valign=3D"=
+top"><div class=3D"ff-max-width"><a href=3D"https://t.e2ma.net/click/jux6ko=
+/f7o1z/frgcy3b" style=3D"font-weight: normal;font-weight: normal;color: #7f=
+8183;text-decoration: underline;color: #7f8183;text-decoration: underline">=
+<img alt=3D"This Week's Puzzler" border=3D"0" height=3D"186" src=3D"https:/=
+/images.e2ma.net/4425/images/templates/puzzler_header_v2.png" style=3D"disp=
+lay:block" width=3D"700"></a></div>
+</td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" class=3D"hide" valign=3D"top" width=3D"25"><img border=
+=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/templates/spacer.=
+gif" style=3D"display:block" width=3D"25"></td>
+<td align=3D"left" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" valign=3D"top"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"e2ma-row-region-content e2ma-section" style=3D"font=
+-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%"><tbod=
+y><tr><td class=3D"e2ma-layout-column-content">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_amhbdajj" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-wrappe=
+r e2ma-image-td" style=3D"padding-right: 0;padding-bottom: 0;padding-left: =
+0;font-size: 12px;line-height: 1.5" valign=3D"top"> <table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Helvetica, sa=
+ns-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-hol=
+der" style=3D"padding: 20px 40px 20px 40px;background-color: transparent" v=
+align=3D"top"> <div class=3D"e2ma-content-block"> <div class=3D"e2ma-p-div"=
+ style=3D"display: block;margin-bottom: 10px;font-size: 12px;font-weight: n=
+ormal;line-height: 1.5;font-family: Arial, Helvetica, sans-serif;font-size:=
+ 13px;color: #383738;line-height: 1.6 !important;font-family: Arial, Helvet=
+ica, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important"=
+><br>
+</div>
+<h1 style=3D"display: block;font-size: 30px;font-weight: bold;margin: 0;lin=
+e-height: 1.3;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;=
+vertical-align: baseline;font-family: Arial, Helvetica, sans-serif;font-siz=
+e: 26px;font-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 1=
+0px;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;vertical-a=
+lign: baseline;font-family: Arial, Helvetica, sans-serif;font-size: 26px;fo=
+nt-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 10px;text-a=
+lign: center">The $63 Bathroom Escape<br><span class=3D"e2ma-style" style=
+=3D"font-size: 15px"><br></span></h1><div class=3D"e2ma-p-div" style=3D"dis=
+play: block;margin-bottom: 10px;font-size: 12px;font-weight: normal;line-he=
+ight: 1.5;font-family: Arial, Helvetica, sans-serif;font-size: 13px;color: =
+#383738;line-height: 1.6 !important;font-family: Arial, Helvetica, sans-ser=
+if;font-size: 13px;color: #383738;line-height: 1.6 !important;text-align: c=
+enter"><span class=3D"e2ma-style" style=3D"font-size: 16px">Puzzler time.<b=
+r>
+<br>
+After finishing a show, the whole Car Talk crew heads out to a local place =
+for drinks and buffalo wings.<br>
+<br>
+Everyone&rsquo;s having a good time.<br>
+<br>
+Just before the bill comes&hellip; my brother and I sneak off to the bathro=
+om&mdash;<br>
+<br>
+&hellip;and climb out the window.<br>
+<br>
+(Yes, third floor. Don&rsquo;t try this at home.)<br>
+<br>
+So now the rest of the group is left with the bill.<br>
+<br>
+The total comes to&nbsp;$63.<br>
+<br>
+One of the guys says, &ldquo;Hey, those two stiffed us&mdash;but if everyon=
+e else throws in an extra&nbsp;$2, we can cover it.&rdquo;<br>
+<br>
+And they do. No problem.<br>
+<br>
+So the puzzler question is:<br>
+<br>
+How many people were in the original group?<br>
+<br>
+And&mdash;this is the hard part&mdash;prove that your answer is the only po=
+ssible one.<br>
+<br>
+Good luck.</span><br></div>
+</div>
+</td> </tr> </tbody></table> </td> </tr> </tbody></table>
+</td></tr></tbody></table> <div class=3D"e2ma-single-column-layout e2ma-sec=
+tion"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font=
+-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%"><tbod=
+y><tr><td class=3D"e2ma-design-option-template" data-e2ma-styles=3D"backgro=
+und, border-left, border-right" style=3D"background-color: transparent">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer e2ma-button" id=3D"block_qwmrloly" style=3D"font-family: Arial, Helv=
+etica, sans-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td style=3D=
+"padding-bottom:30px"></td> </tr> <tr> <td class=3D"e2ma-wrapper" style=3D"=
+padding-right: 20px;padding-bottom: 15px;padding-left: 20px" valign=3D"top"=
+> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-hol=
+der" style=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px;pad=
+ding: 0 0 0 0;background-color: transparent" width=3D"100%"> <tbody><tr> <t=
+d align=3D"center"> <table class=3D"c-collapsed-table" style=3D"font-family=
+: Arial, Helvetica, sans-serif;font-size: 12px;border-spacing: 0"> <tbody><=
+tr> <td bgcolor=3D"#cb2026" style=3D"-webkit-border-radius: 6px; -moz-borde=
+r-radius: 6px; border-radius: 6px; box-sizing: border-box; "> <a href=3D"ht=
+tps://t.e2ma.net/click/jux6ko/f7o1z/vjhcy3b" style=3D"font-weight: normal;f=
+ont-weight: normal;color: #7f8183;text-decoration: underline;color: #7f8183=
+;text-decoration: underline; padding: 12px 18px; font-size: 16px; font-fami=
+ly: Arial; color: #ffffff; text-align: center; text-decoration: none; borde=
+r-radius: 6px; -webkit-border-radius: 6px; -moz-border-radius: 6px; backgro=
+und-color: #cb2026; font-style: normal; font-weight: bold; display: block; =
+border: 1px solid #cb2026; mso-line-height-rule: exactly; line-height:110%"=
+>Answer the Puzzler &raquo;</a> </td> </tr> </tbody></table> </td> </tr> </=
+tbody></table> </td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_ouorveoe" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td style=3D"padding-bottom:50px"></td>
+</tr>
+<tr>
+<td class=3D"e2ma-wrapper" style=3D"padding-right: 0;padding-bottom: 0;padd=
+ing-left: 0" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td class=3D"e2ma-holder" style=3D"padding: 0 0 0 0;background-color: trans=
+parent">
+<div style=3D"border-bottom: #c0c0c0 solid 1px">
+<img border=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/spacer=
+.gif" style=3D"display:block" width=3D"1">
+</div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_sagvoqcq" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-wrappe=
+r e2ma-image-td" style=3D"padding-right: 0;padding-bottom: 0;padding-left: =
+0;font-size: 12px;line-height: 1.5" valign=3D"top"> <table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Helvetica, sa=
+ns-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-hol=
+der" style=3D"padding: 20px 40px 20px 40px;background-color: transparent" v=
+align=3D"top"> <div class=3D"e2ma-content-block"> <div class=3D"e2ma-p-div"=
+ style=3D"display: block;margin-bottom: 10px;font-size: 12px;font-weight: n=
+ormal;line-height: 1.5;font-family: Arial, Helvetica, sans-serif;font-size:=
+ 13px;color: #383738;line-height: 1.6 !important;font-family: Arial, Helvet=
+ica, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;=
+text-align: center"><span style=3D"line-height: 1.5"><span class=3D"e2ma-st=
+yle" style=3D'font-size: 24px; font-family: Georgia, "Times New Roman", Tim=
+es, serif; color: rgb(35, 35, 35)'><em>Remember last week's puzzler?</em></=
+span></span></div>
+</div>
+</td> </tr> </tbody></table> </td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_hwigldeh" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-wrappe=
+r e2ma-image-td" style=3D"padding-right: 0;padding-bottom: 0;padding-left: =
+0;font-size: 12px;line-height: 1.5" valign=3D"top"> <table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Helvetica, sa=
+ns-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-hol=
+der" style=3D"padding: 20px 40px 20px 40px;background-color: transparent" v=
+align=3D"top"> <div class=3D"e2ma-content-block">
+<div class=3D"e2ma-p-div" style=3D"display: block;margin-bottom: 10px;font-=
+size: 12px;font-weight: normal;line-height: 1.5;font-family: Arial, Helveti=
+ca, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;f=
+ont-family: Arial, Helvetica, sans-serif;font-size: 13px;color: #383738;lin=
+e-height: 1.6 !important"><span style=3D"line-height: 1.5"><br></span></div>
+<h1 style=3D"display: block;font-size: 30px;font-weight: bold;margin: 0;lin=
+e-height: 1.3;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;=
+vertical-align: baseline;font-family: Arial, Helvetica, sans-serif;font-siz=
+e: 26px;font-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 1=
+0px;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;vertical-a=
+lign: baseline;font-family: Arial, Helvetica, sans-serif;font-size: 26px;fo=
+nt-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 10px;text-a=
+lign: center">Less Load, More Trouble<br><span class=3D"e2ma-style" style=
+=3D"font-size: 15px"><br></span></h1><div class=3D"e2ma-p-div" style=3D"dis=
+play: block;margin-bottom: 10px;font-size: 12px;font-weight: normal;line-he=
+ight: 1.5;font-family: Arial, Helvetica, sans-serif;font-size: 13px;color: =
+#383738;line-height: 1.6 !important;font-family: Arial, Helvetica, sans-ser=
+if;font-size: 13px;color: #383738;line-height: 1.6 !important;text-align: c=
+enter"><span style=3D"line-height: 1.5"><span class=3D"e2ma-style" style=3D=
+"font-size: 16px">Puzzler time.<br><br>This one is from long time ago.<br><=
+br>Here it is.<br><br>Years ago, when railroads still ran steam locomotives=
+, the Baltimore and Ohio Railroad had a busy freight line running south fro=
+m Rochester.<br><br>On that line, they used a 2-8-2 steam locomotive &mdash=
+; two wheels in front, eight driving wheels, and two trailing wheels.<br><b=
+r>A locomotive like this could normally pull a train of 80 fully loaded car=
+s. No problem.<br><br>But on this particular run, something strange happene=
+d.<br><br>If the train had 80 cars, it could make the trip just fine.<br><b=
+r>But if it had only 60 cars, it couldn&rsquo;t make it at all.<br><br>It n=
+eeded more cars to succeed.<br><br>Not fewer. More.<br><br>And the hint is:=
+ there was something unusual about the route south of Rochester.<br><br>So =
+the puzzler question is:<br><br>Why did the locomotive need 80 cars to make=
+ the trip, but fail with only 60?</span><br></span></div>
+<div class=3D"e2ma-p-div" style=3D"display: block;margin-bottom: 10px;font-=
+size: 12px;font-weight: normal;line-height: 1.5;font-family: Arial, Helveti=
+ca, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;f=
+ont-family: Arial, Helvetica, sans-serif;font-size: 13px;color: #383738;lin=
+e-height: 1.6 !important"><span style=3D"line-height: 1.5"></span></div>
+<div class=3D"e2ma-p-div" style=3D"display: block;margin-bottom: 10px;font-=
+size: 12px;font-weight: normal;line-height: 1.5;font-family: Arial, Helveti=
+ca, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;f=
+ont-family: Arial, Helvetica, sans-serif;font-size: 13px;color: #383738;lin=
+e-height: 1.6 !important"><span style=3D"line-height: 1.5"></span></div>
+<div class=3D"e2ma-p-div" style=3D"display: block;margin-bottom: 10px;font-=
+size: 12px;font-weight: normal;line-height: 1.5;font-family: Arial, Helveti=
+ca, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;f=
+ont-family: Arial, Helvetica, sans-serif;font-size: 13px;color: #383738;lin=
+e-height: 1.6 !important"><span style=3D"line-height: 1.5"></span></div>
+<div class=3D"e2ma-p-div" style=3D"display: block;margin-bottom: 10px;font-=
+size: 12px;font-weight: normal;line-height: 1.5;font-family: Arial, Helveti=
+ca, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important;f=
+ont-family: Arial, Helvetica, sans-serif;font-size: 13px;color: #383738;lin=
+e-height: 1.6 !important"><span style=3D"line-height: 1.5"></span></div>
+</div>
+</td> </tr> </tbody></table> </td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer e2ma-button" id=3D"block_gywelvfx" style=3D"font-family: Arial, Helv=
+etica, sans-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td style=3D=
+"padding-bottom:10px"></td> </tr> <tr> <td class=3D"e2ma-wrapper" style=3D"=
+padding-right: 0;padding-bottom: 10px;padding-left: 0" valign=3D"top"> <tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-holder" s=
+tyle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px;padding: =
+0 40px 0 40px;background-color: transparent" width=3D"100%"> <tbody><tr> <t=
+d align=3D"center"> <table class=3D"c-collapsed-table" style=3D"font-family=
+: Arial, Helvetica, sans-serif;font-size: 12px;border-spacing: 0"> <tbody><=
+tr> <td bgcolor=3D"#cb2026" style=3D"-webkit-border-radius: 6px; -moz-borde=
+r-radius: 6px; border-radius: 6px; box-sizing: border-box; "> <a href=3D"ht=
+tps://t.e2ma.net/click/jux6ko/f7o1z/bcicy3b" style=3D"font-weight: normal;f=
+ont-weight: normal;color: #7f8183;text-decoration: underline;color: #7f8183=
+;text-decoration: underline; padding: 12px 18px; font-size: 16px; font-fami=
+ly: Arial; color: #ffffff; text-align: center; text-decoration: none; borde=
+r-radius: 6px; -webkit-border-radius: 6px; -moz-border-radius: 6px; backgro=
+und-color: #cb2026; font-style: normal; font-weight: bold; display: block; =
+border: 1px solid #cb2026; mso-line-height-rule: exactly; line-height:110%"=
+>Find out here &raquo;</a> </td> </tr> </tbody></table> </td> </tr> </tbody=
+></table> </td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_cjtpffdm" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td style=3D"padding-bot=
+tom:50px"></td> </tr> <tr> <td class=3D"e2ma-wrapper" style=3D"padding-righ=
+t: 50px;padding-bottom: 0;padding-left: 50px" valign=3D"top"> <table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Hel=
+vetica, sans-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=
+=3D"e2ma-holder" style=3D"padding: 0 0 0 0;background-color: #f1f1f1" valig=
+n=3D"top"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D=
+"font-family: Arial, Helvetica, sans-serif;font-size: 12px"> <tbody><tr><td=
+ valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" sty=
+le=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px"><tbody><tr=
+> <td class=3D"e2ma-image-td" style=3D"text-align: center; padding: 0px 0px=
+ 0px 0px; " valign=3D"top"> <img alt=3D"" border=3D"0" height=3D"85" src=3D=
+"https://d31hzlhk6di2h5.cloudfront.net/20260430/65/b3/e6/d4/b94de5c91197015=
+e2718108e_1100x170.png" style=3D"display: block" width=3D"550"> </td> </tr>=
+</tbody></table></td></tr> </tbody></table> </td> </tr> </tbody></table> </=
+td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_avtsjizd" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2ma-wrappe=
+r e2ma-image-td" style=3D"padding-right: 50px;padding-bottom: 0;padding-lef=
+t: 50px;font-size: 12px;line-height: 1.5" valign=3D"top"> <table border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Helveti=
+ca, sans-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=3D"e2=
+ma-holder" style=3D"padding: 10px 30px 30px 30px;background-color: #f1f1f1"=
+ valign=3D"top"> <div class=3D"e2ma-content-block"> <div class=3D"e2ma-p-di=
+v" style=3D"display: block;margin-bottom: 10px;font-size: 12px;font-weight:=
+ normal;line-height: 1.5;font-family: Arial, Helvetica, sans-serif;font-siz=
+e: 13px;color: #383738;line-height: 1.6 !important;font-family: Arial, Helv=
+etica, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !importan=
+t;text-align: center; line-height: 13px"><span style=3D"line-height: 1.5"><=
+span class=3D"e2ma-style" style=3D"font-family: Georgia, 'Times New Roman',=
+ Times, serif; font-size: 18px"><em>Congratulations to this week's <br>puzz=
+ler winner:</em></span></span></div>
+<h1 style=3D"display: block;font-size: 30px;font-weight: bold;margin: 0;lin=
+e-height: 1.3;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;=
+vertical-align: baseline;font-family: Arial, Helvetica, sans-serif;font-siz=
+e: 26px;font-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 1=
+0px;margin: 0;padding: 0;border: 0;font-size: 100%;font: inherit;vertical-a=
+lign: baseline;font-family: Arial, Helvetica, sans-serif;font-size: 26px;fo=
+nt-weight: bold;color: #cb2026;line-height: 1.3;padding-bottom: 10px;text-a=
+lign: center">Jerry Nagles<br>Rockford, IL<br></h1><div class=3D"e2ma-p-div=
+" style=3D"display: block;margin-bottom: 10px;font-size: 12px;font-weight: =
+normal;line-height: 1.5;font-family: Arial, Helvetica, sans-serif;font-size=
+: 13px;color: #383738;line-height: 1.6 !important;font-family: Arial, Helve=
+tica, sans-serif;font-size: 13px;color: #383738;line-height: 1.6 !important=
+;text-align: center; line-height: 13px"><span style=3D"line-height: 1.5"><s=
+pan class=3D"e2ma-style" style=3D'font-family: Georgia, "Times New Roman", =
+Times, serif; font-size: 18px; color: rgb(56, 55, 56)'><em>Congratulations!=
+ This correct answer was chosen at random by our Web Lackeys.</em></span></=
+span></div>
+</div>
+</td> </tr> </tbody></table> </td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_pnkmksmh" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td style=3D"padding-bot=
+tom:5px"></td> </tr> <tr> <td class=3D"e2ma-wrapper" style=3D"padding-right=
+: 5px;padding-bottom: 5px;padding-left: 5px" valign=3D"top"> <table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-family: Arial, Hel=
+vetica, sans-serif;font-size: 12px" width=3D"100%"> <tbody><tr> <td class=
+=3D"e2ma-holder" style=3D"padding: 0 0 0 0;background-color: transparent" v=
+align=3D"top"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" styl=
+e=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px"> <tbody><tr=
+><td valign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px"><tbody=
+><tr> <td class=3D"e2ma-image-td" style=3D"text-align: center; padding: 10p=
+x 10px 10px 10px; " valign=3D"top"> <a href=3D"https://t.e2ma.net/click/jux=
+6ko/f7o1z/r4icy3b" style=3D"font-weight: normal;font-weight: normal;color: =
+#7f8183;text-decoration: underline;color: #7f8183;text-decoration: underlin=
+e" target=3D"_blank"> <img alt=3D"" border=3D"0" height=3D"190" src=3D"http=
+s://d31hzlhk6di2h5.cloudfront.net/20260430/1c/c0/8e/62/25d96897e4643512cd40=
+6d17_1240x380.png" style=3D"display: block" width=3D"620"> </a> </td> </tr>=
+</tbody></table></td></tr> </tbody></table> </td> </tr> </tbody></table> </=
+td> </tr> </tbody></table>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-block=
+-outer" id=3D"block_xpjpbnck" style=3D"font-family: Arial, Helvetica, sans-=
+serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td class=3D"e2ma-wrapper" style=3D"padding-right: 0;padding-bottom: 0;padd=
+ing-left: 0" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td class=3D"e2ma-holder" style=3D"padding: 0 0 0 0;background-color: trans=
+parent">
+<div style=3D"border-bottom: #ccc dashed {u'top': u'5', u'right': u'1', u'l=
+eft': u'1', u'bottom': u'5'}px">
+<img border=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/spacer=
+.gif" style=3D"display:block" width=3D"1">
+</div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td></tr></tbody></table></div>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"e2ma-row-r=
+egion-content e2ma-section" style=3D"font-family: Arial, Helvetica, sans-se=
+rif;font-size: 12px" width=3D"100%"><tbody><tr><td class=3D"e2ma-layout-col=
+umn-content"></td></tr></tbody></table></td>
+</tr>
+<tr>
+<td align=3D"left" style=3D"border-top: 1px solid #e2e3e4" valign=3D"top" w=
+idth=3D"1"><img border=3D"0" height=3D"20" src=3D"https://images.e2ma.net/i=
+mages/templates/spacer.gif" style=3D"display:block" width=3D"1"></td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"=
+150">
+<tbody><tr>
+<td align=3D"left" valign=3D"top"><a href=3D"https://t.e2ma.net/click/jux6k=
+o/f7o1z/7wjcy3b" style=3D"font-weight: normal;font-weight: normal;color: #7=
+f8183;text-decoration: underline;color: #7f8183;text-decoration: underline"=
+><img alt=3D"Facebook" border=3D"0" height=3D"26" src=3D"https://images.e2m=
+a.net/4425/images/templates/time_kill_weekly_m_mh_08.png" style=3D"display:=
+block" width=3D"26"></a></td>
+<td align=3D"left" valign=3D"top" width=3D"19"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"19"></td>
+<td align=3D"left" valign=3D"top"><a href=3D"https://t.e2ma.net/click/jux6k=
+o/f7o1z/npkcy3b" style=3D"font-weight: normal;font-weight: normal;color: #7=
+f8183;text-decoration: underline;color: #7f8183;text-decoration: underline"=
+><img alt=3D"Twitter" border=3D"0" height=3D"26" src=3D"https://images.e2ma=
+.net/4425/images/templates/time_kill_weekly_m_mh_10.png" style=3D"display:b=
+lock" width=3D"26"></a></td>
+<td align=3D"left" valign=3D"top" width=3D"19"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"19"></td>
+<td align=3D"left" valign=3D"top"><a href=3D"https://t.e2ma.net/click/jux6k=
+o/f7o1z/3hlcy3b" style=3D"font-weight: normal;font-weight: normal;color: #7=
+f8183;text-decoration: underline;color: #7f8183;text-decoration: underline"=
+><img alt=3D"Instagram" border=3D"0" height=3D"26" src=3D"https://images.e2=
+ma.net/4425/images/templates/time_kill_weekly_m_mh_12.png" style=3D"display=
+:block" width=3D"27"></a></td>
+<td align=3D"left" valign=3D"top" width=3D"19"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"19"></td>
+<td align=3D"left" valign=3D"top"><a href=3D"mailto:website@cartalk.com" st=
+yle=3D"font-weight: normal;font-weight: normal;color: #7f8183;text-decorati=
+on: underline;color: #7f8183;text-decoration: underline"><img alt=3D"websit=
+e@cartalk.com" border=3D"0" height=3D"26" src=3D"https://images.e2ma.net/44=
+25/images/templates/time_kill_weekly_m_mh_14.png" style=3D"display:block" w=
+idth=3D"26"></a></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top" width=3D"1"><img border=3D"0" height=3D"1=
+4" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"1"></td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" class=3D"stack addpad" valign=3D"top">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"=
+315">
+<tbody><tr>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/jamcy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Cartalk.co=
+m</a></td>
+<td align=3D"left" valign=3D"top" width=3D"14"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"14"></td>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/z2mcy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Community<=
+/a></td>
+</tr>
+</tbody></table>
+</td>
+<td align=3D"left" class=3D"hide" valign=3D"top" width=3D"14"><img border=
+=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/templates/spacer.=
+gif" style=3D"display:block" width=3D"14"></td>
+<td align=3D"left" class=3D"stack" valign=3D"top">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"=
+315">
+<tbody><tr>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/fvncy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">This Week'=
+s Show</a></td>
+<td align=3D"left" valign=3D"top" width=3D"14"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"14"></td>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/vnocy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Podcast</a=
+></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top" width=3D"1"><img border=3D"0" height=3D"1=
+4" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"1"></td>
+</tr>
+<tr>
+<td align=3D"left" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" class=3D"stack addpad-btm" valign=3D"top">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"=
+315">
+<tbody><tr>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/bgpcy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Add to add=
+ress book</a></td>
+<td align=3D"left" valign=3D"top" width=3D"14"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"14"></td>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D'https://t.e2ma.net/optout/jux6ko/f7o1z?s=3DM4J6yO2gBarX=
+NzxtvhsdYfsuOfnAutnhQZEPhnjF83k' style=3D"font-weight: normal;font-weight: =
+normal;color: #7f8183;text-decoration: underline;color: #7f8183;text-decora=
+tion: underline;color:#616264">Unsubscribe from list</a></td>
+</tr>
+</tbody></table>
+</td>
+<td align=3D"left" class=3D"hide" valign=3D"top" width=3D"14"><img border=
+=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/templates/spacer.=
+gif" style=3D"display:block" width=3D"14"></td>
+<td align=3D"left" class=3D"stack" valign=3D"top">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" st=
+yle=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"=
+315">
+<tbody><tr>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/r8pcy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Email pref=
+erences</a></td>
+<td align=3D"left" valign=3D"top" width=3D"14"><img border=3D"0" height=3D"=
+1" src=3D"https://images.e2ma.net/images/templates/spacer.gif" style=3D"dis=
+play:block" width=3D"14"></td>
+<td align=3D"center" bgcolor=3D"#f1f1f2" style=3D"font-family: Arial, Helve=
+tica, sans-serif; font-size: 11px; padding: 8px 0px" valign=3D"top" width=
+=3D"151"><a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/70qcy3b" style=3D=
+"font-weight: normal;font-weight: normal;color: #7f8183;text-decoration: un=
+derline;color: #7f8183;text-decoration: underline;color:#616264">Shameless =
+Commerce</a></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"left" style=3D"border-bottom: 1px solid #e2e3e4" valign=3D"top=
+" width=3D"1"><img border=3D"0" height=3D"17" src=3D"https://images.e2ma.ne=
+t/images/templates/spacer.gif" style=3D"display:block" width=3D"1"></td>
+</tr>
+<tr>
+<td align=3D"left" bgcolor=3D"#ffffff" valign=3D"top" width=3D"1"><img bord=
+er=3D"0" height=3D"18" src=3D"https://images.e2ma.net/images/templates/spac=
+er.gif" style=3D"display:block" width=3D"1"></td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"addpad resize" style=3D"color: #808284; font-=
+family: Arial, Helvetica, sans-serif; font-size: 12px" valign=3D"top">
+<span class=3D"stack">Care of WBUR</span><span class=3D"hide">, </span><spa=
+n class=3D"stack"><a href=3D"#" style=3D"font-weight: normal;font-weight: n=
+ormal;color: #7f8183;text-decoration: underline;color: #7f8183;text-decorat=
+ion: underline;color:#808284; text-decoration:none; pointer-events:none">89=
+0 Commonwealth Avenue</a></span><span class=3D"hide">, </span><span class=
+=3D"stack"><a href=3D"#" style=3D"font-weight: normal;font-weight: normal;c=
+olor: #7f8183;text-decoration: underline;color: #7f8183;text-decoration: un=
+derline;color:#808284; text-decoration:none; pointer-events:none">Boston, M=
+A 02215</a></span>
+<br>
+												Contents &copy; 2026, Dewey, Cheatham, and Howe.
+                                        </td>
+</tr>
+</tbody></table>
+</td>
+<td align=3D"left" class=3D"hide" valign=3D"top" width=3D"25"><img border=
+=3D"0" height=3D"1" src=3D"https://images.e2ma.net/images/templates/spacer.=
+gif" style=3D"display:block" width=3D"25"></td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"center" bgcolor=3D"#F6F7F8" class=3D"e2ma-unsubscribe" style=
+=3D"padding-bottom: 10px;padding-bottom: 10px;padding:50px 0px" valign=3D"t=
+op">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"mobile-wid=
+th" style=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" wid=
+th=3D"700">
+<tbody><tr>
+<td align=3D"left" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" class=3D"stack" valign=3D"top">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"left" class=3D"share-block center" valign=3D"top">
+<table align=3D"left" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" clas=
+s=3D"mobile-width" style=3D"font-family: Arial, Helvetica, sans-serif;font-=
+size: 12px" width=3D"166"> <tbody><tr> <td align=3D"center" valign=3D"top">=
+ <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-fami=
+ly: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"166"> <tbody><tr=
+> <td align=3D"left" class=3D"center" style=3D"font-family:Helvetica, Arial=
+, sans-serif; color:#9d9e9f; font-size:12px; line-height:1.5; letter-spacin=
+g:1px; text-align:left; padding-bottom:5px" valign=3D"top"> <strong>Share t=
+his email:</strong> </td> </tr> <tr> <td align=3D"left" valign=3D"top"> <ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"center" style=
+=3D"font-family: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"aut=
+o"> <tbody><tr> <td align=3D"left" class=3D"footer-social" style=3D"width:3=
+4px;padding-right:10px" valign=3D"top"> <a href=3D'https://t.e2ma.net/share=
+/outbound/e/jux6ko/f7o1z' style=3D"font-weight: normal;font-weight: normal"=
+><img alt=3D"Email" border=3D"0" class=3D"footer-social" height=3D"33" src=
+=3D"https://d1v4jtnvxv2013.cloudfront.net/media/images/themes/editor/img/so=
+cialnetworks/social-email.png" style=3D"display:block; font-size:7px; font-=
+family:arial,serif" width=3D"34"></a> </td> <td align=3D"left" class=3D"foo=
+ter-social" style=3D"width:34px;padding-right:10px" valign=3D"top"> <a href=
+=3D'https://t.e2ma.net/share/outbound/t/jux6ko/f7o1z' style=3D"font-weight:=
+ normal;font-weight: normal"><img alt=3D"Twitter" border=3D"0" class=3D"foo=
+ter-social" height=3D"33" src=3D"https://d1v4jtnvxv2013.cloudfront.net/medi=
+a/images/themes/editor/img/socialnetworks/social-twitter.png" style=3D"disp=
+lay:block; font-size:7px; font-family:arial,serif" width=3D"34"></a> </td> =
+<td align=3D"left" class=3D"footer-social" style=3D"width:34px;padding-righ=
+t:10px" valign=3D"top"> <a href=3D'https://t.e2ma.net/share/outbound/f/jux6=
+ko/f7o1z' style=3D"font-weight: normal;font-weight: normal"><img alt=3D"Fac=
+ebook" border=3D"0" class=3D"footer-social" height=3D"33" src=3D"https://d1=
+v4jtnvxv2013.cloudfront.net/media/images/themes/editor/img/socialnetworks/s=
+ocial-facebook.png" style=3D"display:block; font-size:7px; font-family:aria=
+l,serif" width=3D"34"></a> </td> <td align=3D"left" class=3D"footer-social"=
+ style=3D"width:34px" valign=3D"top"> <a href=3D'https://t.e2ma.net/share/o=
+utbound/l/jux6ko/f7o1z' style=3D"font-weight: normal;font-weight: normal"><=
+img alt=3D"LinkedIn" border=3D"0" class=3D"footer-social" height=3D"33" src=
+=3D"https://d1v4jtnvxv2013.cloudfront.net/media/images/themes/editor/img/so=
+cialnetworks/social-linkedin.png" style=3D"display:block; font-size:7px; fo=
+nt-family:arial,serif" width=3D"34"></a> </td> </tr> </tbody></table> </td>=
+ </tr> </tbody></table> </td> </tr> </tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"left" class=3D"footer-text" style=3D"font-family:Helvetica, Ar=
+ial, sans-serif;font-size:11px; line-height:1.5; text-align:left; padding-t=
+op: 20px" valign=3D"top">
+<a href=3D"mgrand@markgrand.com" style=3D"font-weight: normal;font-weight: =
+normal;color:#9d9e9f; text-decoration:none">
+This email was sent to mgrand@markgrand.com. <br>
+<em>To continue receiving our emails, add us to your address book.</em>
+</a>
+</td>
+</tr>
+</tbody></table>
+</td>
+<td align=3D"center" class=3D"stack" valign=3D"bottom" width=3D"146">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px" width=3D"100%">
+<tbody><tr>
+<td align=3D"center" style=3D"padding-top:20px" valign=3D"bottom">
+<div>
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"font-famil=
+y: Arial, Helvetica, sans-serif;font-size: 12px">
+<tbody><tr>
+<td style=3D"padding-bottom: 6px">
+<a href=3D"https://t.e2ma.net/click/jux6ko/f7o1z/ntrcy3b" no_track=3D"" sty=
+le=3D"font-weight: normal;font-weight: normal" target=3D"_blank"><img alt=
+=3D"powered by emma" border=3D"0" height=3D"17" src=3D"https://images.e2ma.=
+net/images/powered/Emma_Logo_240x44_gray.png" width=3D"90"></a>
+</td>
+</tr>
+</tbody></table>
+</div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+<tr>
+<td align=3D"left" style=3D"line-height:0px; font-size:0px" valign=3D"top">
+<div style=3D"line-height:0px; font-size:0px"><img src=3D"https://t.e2ma.ne=
+t/track/jux6ko/f7o1z" width=3D"1" height=3D"1"></div>
+</td>
+</tr>
+</tbody></table>
+</td>
+</tr>
+</tbody></table>
+</div>
+</body></html>
+--==177755883294218==--

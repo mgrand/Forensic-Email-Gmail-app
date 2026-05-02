@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Can you solve this week's puzzler_.eml",
+  "_description": "Car Talk puzzler newsletter — contest winner announcement should not fire Prize/Lottery Scam",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Prize / Lottery Scam"]
+    }
+  }
+}

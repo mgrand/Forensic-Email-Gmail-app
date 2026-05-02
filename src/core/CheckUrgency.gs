@@ -85,6 +85,12 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
       label:    'Prize / Lottery Scam',
       severity: 'medium',
       context:  'typical of prize or lottery scams',
+      // Deduplicate tokens so that legitimate contest-winner announcements
+      // (which may say "congratulations" and "winner" multiple times) cannot
+      // reach threshold purely by repetition.  Real scam signals — "you have
+      // won", "claim your prize", "sweepstakes winner", etc. — each exceed
+      // the threshold on their own, so deduplication does not weaken detection.
+      dedup:    true,
     },
     {
       weights:   BAYES_FAKE_ORDER_WEIGHTS,
@@ -97,7 +103,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
 
   strongCategories.forEach(function(cat) {
     var catFeatures = cat.scoreText ? _nbTokenize(cat.scoreText) : features;
-    var score = _nbScore(catFeatures, cat.weights) * multiplier;
+    var score = _nbScore(catFeatures, cat.weights, cat.dedup) * multiplier;
     if (score >= CONFIG.URGENCY_NB_STRONG_THRESHOLD) {
       indicators.push({
         module:      'Urgency Language',
