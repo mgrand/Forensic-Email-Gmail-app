@@ -352,7 +352,10 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Diagnostic bigrams
     'routing_number':        4.0,
     'wire_transfer':         3.0,
-    'bank_account':          2.5,
+    // Bare-term bigram — editorial/news mention must not fire alone; a possessive
+    // or verb-anchored token is required to cross the threshold.
+    'your_bank_account':     2.5,
+    'bank_account':          1.0,
     // Negation suppressors
     'will_never':           -3.0,
     'never_ask':            -3.0,

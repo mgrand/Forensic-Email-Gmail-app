@@ -1,0 +1,1249 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:450f:0:b0:50f:aea5:c785 with SMTP id q15csp1145097qtn;
+        Thu, 30 Apr 2026 13:02:55 -0700 (PDT)
+X-Received: by 2002:a05:690c:660d:b0:79a:dae4:5832 with SMTP id 00721157ae682-7bd52892ec7mr47078507b3.22.1777579375382;
+        Thu, 30 Apr 2026 13:02:55 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777579375; cv=none;
+        d=google.com; s=arc-20240605;
+        b=eU/uQC6EdwRbrfSzA69tDmRaHF/MEAtg0nH+Hp6r8XCR5o4MRdAhfHV8jl9rZJKViu
+         I9VZTdpxNrfrAmGUs+p0n5mWKHpxuM1+7ctFIc1qR0EJQpOBeVlGma4BAPiExtqxblAK
+         7SLrL2S55l4S/36Hp1wSzeY1R9PO8BmuNLL1x9RXQcmOH/CNMpKYRS33Mmo+/Qjln6SD
+         JxkPM33eyLxQNQvcI4V+Ssv+PyAJwg7LN1CUzQeb/wIMugzSqglfgtAjGxmDMUbkxB9M
+         Tra/IaNZ+odvxie03APg+nMO3OqjPu/sa/4m8MzLIqibpVOl8nWFPlJpGHj6pdeV6RAE
+         3fOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:date:content-transfer-encoding:list-unsubscribe
+         :message-id:subject:reply-to:to:from:list-unsubscribe-post:list-id
+         :dkim-signature;
+        bh=OOQUpV/hXGscsvfqfyeLJfZQwFa+BvKoc9ED4FY8osg=;
+        fh=XDcdNU3hD4VIiJufUoozyNISw/qa6sOQJdkm4m5FmMI=;
+        b=TWPHHiiMI+ju3M1Vb3mTiuTl/WeRDOxQh1vrqwN2C8yF9Tff4vq1QrTv9nxrXoagMc
+         nnGK19pIwp8uAwbLlPM7n4Cev0lXnodxu59nOfs/ZAflEIX3zB0EYu/OObSOTqIg915n
+         mYCCaFk8Xsp0eU+D51ZKXOWFFS4CN3iL8QzOVcEqKKWxmulgt/TQVk/efdPPyWOGCVlb
+         AWR9d0lMKOR1O5KufDL1JaCICTTraEW94weIPtkbbg2aiSECh8gL+czvN08+kyr2KpVO
+         z4+ZDDVNMK96zgdqK4nxMZQppbTOcwxHzX+eKaJvVc20zxDFLnM+gK5s9/Ep8wh8xI2L
+         vDqA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@epochtimes.com header.s=ymail header.b=jtqz644D;
+       spf=pass (google.com: domain of ortbj0xm3.cmoml8jq1.m4gqyipfjq@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) smtp.mailfrom=OrtbJ0xM3.CmomL8JQ1.M4GqyiPFJq@bounce.epochtimes.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=epochtimes.com
+Return-Path: <OrtbJ0xM3.CmomL8JQ1.M4GqyiPFJq@bounce.epochtimes.com>
+Received: from mail113.youmaker.com (mail113.youmaker.com. [64.71.159.113])
+        by mx.google.com with ESMTPS id 00721157ae682-7bd668f407fsi4964837b3.146.2026.04.30.13.02.54
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 30 Apr 2026 13:02:55 -0700 (PDT)
+Received-SPF: pass (google.com: domain of ortbj0xm3.cmoml8jq1.m4gqyipfjq@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) client-ip=64.71.159.113;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@epochtimes.com header.s=ymail header.b=jtqz644D;
+       spf=pass (google.com: domain of ortbj0xm3.cmoml8jq1.m4gqyipfjq@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) smtp.mailfrom=OrtbJ0xM3.CmomL8JQ1.M4GqyiPFJq@bounce.epochtimes.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=epochtimes.com
+DKIM-Signature: v=1; s=ymail; a=rsa-sha256; t=1777579374; x=1778011374;
+ d=epochtimes.com; c=relaxed/relaxed; i=@epochtimes.com;
+ bh=OOQUpV/hXGscsvfqfyeLJfZQwFa+BvKoc9ED4FY8osg=;
+ h=Subject:To:From:Date:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Reply-To:Message-Id:List-Id:List-Unsubscribe:
+ List-Unsubscribe-Post;
+ b=jtqz644DvhIo/LJ52xwaxkDEYS/j8HaWnJ3oETAQAiA4EvDrWL/PHc/c/BlTHYx97OVoWSMf+
+ VZmQBQcFWFHcWa8yWacZ776Uw5LYgl/w+9fDlqxQuD4mHtY54RYrVWLUou4ijZIYWgyjxwo+tBb
+ RuXB9nBk4KkpFHQ573NRmeY=;
+Received: by mail113.youmaker.com (envelope-sender
+ <OrtbJ0xM3.CmomL8JQ1.M4GqyiPFJq@bounce.epochtimes.com>) with ESMTPS id
+ 1120e7a8; Thu, 30 Apr 2026 16:02:54 -0400
+Content-Type: text/html; charset=utf-8
+List-ID: Good Evening <CmomL8JQ1.lists.theepochtimes.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: Epoch Times Good Evening <newsletter@epochtimes.com>
+To: Mark  <mgrand@markgrand.com>
+Reply-To: newsletter@epochtimes.com
+Subject: Debanking Is the New World Gulag
+Message-ID: <8ca89399-094b-7f27-8409-1f7d8088b3b4@bounce.epochtimes.com>
+List-Unsubscribe:
+ <https://lists.theepochtimes.com/subscription/CmomL8JQ1/unsubscribe/M4GqyiPFJq?c=OrtbJ0xM3>
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 30 Apr 2026 20:02:54 +0000
+MIME-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1=2E0 Transitional//EN" =
+"http://www=2Ew3=2Eorg/TR/xhtml1/DTD/xhtml1-transitional=2Edtd"> <html =
+lang=3D"en" xmlns=3D"http://www=2Ew3=2Eorg/1999/xhtml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office"> <head> <!--[if gte mso=
+ 15]> <xml> <o:OfficeDocumentSettings> <o:AllowPNG/> =
+<o:PixelsPerInch>96</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml> <!=
+[endif]--> <meta charset=3D"UTF-8"> <meta http-equiv=3D"Content-Type" =
+content=3D"text/html; charset=3DUTF-8"> <meta name=3D"viewport" =
+content=3D"width=3Ddevice-width, initial-scale=3D1"> <meta =
+name=3D"x-apple-disable-message-reformatting"> <!--[if !mso]><!--> <meta =
+http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" /> <!--<![endif]--> =
+<meta name=3D"format-detection" content=3D"date=3Dno" /> <meta =
+name=3D"format-detection" content=3D"address=3Dno" /> <meta =
+name=3D"format-detection" content=3D"telephone=3Dno" /> <meta =
+name=3D"newsletter_title" content=3D"EpochTV: Debanking Is the New World =
+Gulag" /> <title>EpochTV: Debanking Is the New World Gulag</title> <!--[if =
+(mso)|(mso 16)]> <style type=3D"text/css"> body {line-height: 1;} a =
+{text-decoration: none;} </style> <![endif]--> <style type=3D"text/css" =
+id=3D"media-query">body{margin:0;padding:0;}img { -ms-interpolation-mode:bi=
+cubic; border:0; outline:none; max-width: 100%;}=2EinlineBlock {display: =
+inline-block !important;} =2Eblock {display: block;} =2EtableCell {display:=
+ table-cell !important;}=2Ealign_left {text-align: left !important;} =
+=2Ealign_right {text-align: right !important;}=2Evalign_bottom =
+{vertical-align: bottom !important;}=2Ew40 {width:40%} =2Ew49 {width:49%} =
+=2Ew50 {width:50%} =2Ew59 {width:59%} =2Ew100 {width:100%} =2Emw_100 =
+{max-width: 100%;} =2Ew_290 {width: 290px;}=2Eh_200 {height: 200px !=
+important; }=2EfloatRight { float: right !important; }=2Edesktop_hide =
+{mso-hide: all; display: none; max-height: 0px; overflow: hidden;}=2Eplr0 =
+{padding-left: 0px !important; padding-right: 0px !important;} =2Eplr10 =
+{padding-left: 10px !important; padding-right: 10px !=
+important;}=2Eptb10{padding-top: 10px !important;padding-bottom: 10px !=
+important;}@media (min-width: 620px) {=2Ewidth480 =2Eleft_thumbnail {width:=
+ 200px !important;min-width: 200px !important;} =2Ewidth480 =2Eright_text =
+{width: 280px !important;min-width: 280px !important;}}@media (max-width: =
+620px) {body {padding-left: 10px !important;padding-right: 10px !=
+important;}=2Emobile_full {width: 100% !important;min-width: 100% !=
+important;padding: 0px 0px 0px 0px !important;}=2Emobile_full100 {width: =
+100% !important;min-width: 100% !important;}=2Emobile_hide {min-height: =
+0;max-height: 0;max-width: 0;display: none !important;overflow: =
+hidden;font-size: 0;}=2Edesktop_hide {display: table-cell !=
+important;max-height: none !important;}=2Emobile_inline {display: inline !=
+important;}=2Emobile_block {display: block !important;}=2Emobile_inlineBloc=
+k {display: inline-block !important;}=2Emobile_tableCell {display: =
+table-cell !important;}=2Emobile_maxMinAuto {max-width: auto !=
+important;min-width: auto !important;max-height: auto !=
+important;min-height: auto !important;}=2Emobile_minAuto {min-width: auto !=
+important;}=2Emobile_widthAuto {width: auto !important;}=2Eimg-container=2E=
+big img {width: auto !important;}=2Emobile_rtl {direction: rtl !=
+important;}=2Emobile_90 {width: 90% !important;}=2Emobile_10 {width: 10% !=
+important;}=2Emobile_16 {width: 16% !important;}=2Emobile_20 {width: 20% !=
+important;}=2Emobile_23 {width: 23% !important;}=2Emobile_30 {width: 30% !=
+important;}=2Emobile_38 {width: 38% !important;}=2Emobile_42 {width: 42% !=
+important;}=2Emobile_46 {width: 46% !important;}=2Emobile_49 {width: 49% !=
+important;}=2Emobile_50 {width: 50% !important;}=2Emobile_53 {width: 53% !=
+important;}=2Emobile_57 {width: 57% !important;}=2Emobile_60 {width: 60% !=
+important;}=2Emobile_70 {width: 70% !important;}=2Emobile_80 {width: 80% !=
+important;}=2Emobile_84 {width: 84% !important;}=2Ew100 {width: 100% !=
+important;}=2Emobile_w18 {width: 18px !important;}=2Emobile_w41 { /* etv =
+*/width: 41px !important;}=2Emobile_alignleft {text-align: left !=
+important;}=2Emobile_alignright {text-align: right !=
+important;}=2Emobile_aligncenter {text-align: center !=
+important;}=2Emobile_floatRight {float: right !important;}=2Emobile_mauto =
+{margin: auto !important;}=2Emobile_plr5 {padding-left: 5px !=
+important;padding-right: 5px !important;}=2Emobile_plr8 {padding-left: 8px =
+!important;padding-right: 8px !important;}=2Emobile_plr10 {padding-left: =
+10px !important;padding-right: 10px !important;}=2Emobile_plr16 =
+{padding-left: 16px !important;padding-right: 16px !=
+important;}=2Emobile_ptb20 {padding-top: 20px !important;padding-bottom: =
+20px !important;}=2Emobile_ptb28 {padding-top: 28px !=
+important;padding-bottom: 28px !important;}=2Emobile_pt10 {padding-top: =
+10px !important;}=2Emobile_pt12 {padding-top: 12px !=
+important;}=2Emobile_pt16 {padding-top: 16px !important;}=2Emobile_pt18 =
+{padding-top: 18px !important;}=2Emobile_plr0 {padding-left: 0px !=
+important;padding-right: 0px !important;}=2Emobile_pt12b17 {padding-top: =
+12px !important;padding-bottom: 17px !important;}=2Emobile_px37y15 =
+{padding-left: 37px !important;padding-right: 37px !important;padding-top: =
+15px !important;padding-bottom: 15px !important;}=2Emobile_px30y11 { /* etv=
+ */padding-left: 30px !important;padding-right: 30px !=
+important;padding-top: 11px !important;padding-bottom: 11px !=
+important;}=2Emobile_px100y10 { /* etv2 */padding-left: 100px !=
+important;padding-right: 100px !important;padding-top: 10px !=
+important;padding-bottom: 10px !important;}=2Emobile_prefixPadding =
+{padding: 2px 6px 0px 6px !important;}=2Emobile_pt0 {padding-top: 0px !=
+important;}=2Emobile_pt8 {padding-top: 8px !important;}=2Emobile_pb0 =
+{padding-bottom: 0px !important;}=2Emobile_p0 {padding: 0px !=
+important;}=2Emobile_pl0 {padding-left: 0px !important;}=2Emobile_pr0 =
+{padding-right: 0px !important;}=2Emobile_pr5 {padding-right: 5px !=
+important;}=2Emobile_p10 {padding: 10px !important;}=2Emobile_pl15 =
+{padding-left: 15px !important;}=2Emobile_pl20 {padding-left: 20px !=
+important;}=2Emobile_pl40 {padding-left: 40px !important;}=2Emobile_pr10 =
+{padding-right: 10px !important;}=2Emobile_pr20 {padding-right: 20px !=
+important;}=2Emobile_plr25 {padding-left: 25px !important;padding-right: =
+25px !important;}=2Emobile_plr50 {padding-left: 50px !=
+important;padding-right: 50px !important;}=2Emobile_pb8 {padding-bottom: =
+8px !important;}=2Emobile_pb10 {padding-bottom: 10px !=
+important;}=2Emobile_pb12 {padding-bottom: 12px !important;}=2Emobile_pb30 =
+{padding-bottom: 30px !important;}=2Emobile_pb16 {padding-bottom: 16px !=
+important;}=2Emobile_ptl15 {padding-top: 15px !important;padding-left: 15px=
+ !important;}=2Emobile_pt30 {padding-top: 30px !important;}=2Emobile_pt20 =
+{padding-top: 20px !important;padding-bottom: 0px !important;}=2Emobile_pt1=
+5r15b25l15 {padding-top: 15px !important;padding-right: 15px !=
+important;padding-bottom: 25px !important;padding-left: 15px !=
+important;}=2Emb_fz12, =2Emobile-fs12 {font-size: 12px !=
+important;line-height: 14px !important;}=2Emb_fz13, =2Emobile-fs13 =
+{font-size: 13px !important;line-height: 15px !important;}=2Emb_fz15, =
+=2Emobile-fs15 {font-size: 15px !important;line-height: 18px !=
+important;}=2Emb_fz17, =2Emobile-fs17 {font-size: 17px !=
+important;line-height: 19px !important;}=2Emb_fz18 {font-size: 18px !=
+important;}=2Emb_lh21 {line-height: 21px !important;}=2Emb_fz20, =
+=2Emobile-fs20 {font-size: 20px !important;line-height: 23px !=
+important;}=2Emb_fz22 {font-size: 22px !important;}=2Emb_lh25 {line-height:=
+ 25px !important;}=2Emb_fz24, =2Emobile-fs24 {font-size: 24px !=
+important;line-height: 27px !important;}=2Emb_fz27, =2Emobile-fs27 =
+{font-size: 27px !important;line-height: 30px !important;}=2EauthorRight =
+{min-width: 63% !important;max-width: 63% !important;}=2Efooter-share =2Etd=
+ {display: block !important;width: 100% !important;}=2Efooter-share =
+=2Etdfirst {padding: 0 0 20px 0 !important;}=2Efooter-share =2Etdmiddle =
+{border-left: none !important;border-top: 1px solid #DBDBDB;padding: 20px 0=
+ 20px 0 !important;}=2Efooter-share =2Etdlast {border-left: none !=
+important;border-top: 1px solid #DBDBDB;padding: 20px 0 0 0 !=
+important;}}</style> <style>=2EcatNameLink {text-align: left !important;} =
+=2EarticleTitle{text-align: left !important;} @media (max-width: 620px) { =
+=2EauthorIMG {display: inline-block !important;width: 80px !=
+important;min-width: 80px !important;max-width: 22% !=
+important;}=2EauthorIMG img {display: inline-block !important;width: 60px !=
+important;min-width: 60px !important;max-width: 60px !=
+important;}=2EauthorRight {display: inline-block !important;width: 263px !=
+important;min-width: 76% !important;max-width: 76% !important;}  } </style>=
+ </head> <body class=3D"body" bgcolor=3D"#fff" style=3D"-webkit-text-size-a=
+djust:100%;-ms-text-size-adjust:100%"> <div style=3D"color: transparent; =
+display: block; height: 0; max-height: 0; max-width: 0; opacity: 0; =
+overflow: hidden; mso-hide: all; visibility: hidden; width: 0;"> Imagine a =
+world where political prisons no longer exist=2E Abusive regimes no longer =
+need frozen gulags=2E Re-education through labor is a far-off memory=2E But=
+ tyranny isn=E2=80=99t gone=2E It=E2=80=99s pervasive=2E Everywhere=2E Mass=
+ surveillance keeps tabs, from roadside cameras, to online trackers, to the=
+ phone in your pocket=2E You hesitate saying what you think, even if =
+it=E2=80=99s true=2E You weigh your actions based on social trends=2E =
+Stepping out of line could end your life, but not in the physical sense=2E =
+It=E2=80=99s a death that=E2=80=99s more encompassing=2E A prison =
+that=E2=80=99s everywhere, and that can be flipped in an instant=2E What =
+you risk is that the system itself =E2=80=93 society as we know it =
+=E2=80=93 will just lock you out=2E You can=E2=80=99t work because you =
+can=E2=80=99t get paid=2E You can=E2=80=99t rent a home because you =
+can=E2=80=99t digitize the payments=2E You can=E2=80=99t buy food because =
+cash isn=E2=80=99t accepted, and you have no bank account=2E&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zw=
+nj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;=
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nb=
+sp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;=
+ </div> <div> <!--[if mso | IE]><table border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" style=3D"margin-right: auto; margin-left: =
+auto;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%" width=3D"600"=
+ align=3D"center"><tr><td><![endif]--> <table style=3D" table-layout: =
+fixed; vertical-align: top; border-spacing: 0; border-collapse: collapse; =
+mso-table-lspace: 0pt; mso-table-rspace: 0pt; background-color:  #ffffff ; =
+width: 100%; " cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+width=3D"100%" bgcolor=3D" #ffffff " valign=3D"top" > <tbody> <tr> <td =
+align=3D"center" style=3D"padding:0;"> <table role=3D"presentation" =
+style=3D" border-collapse:collapse; border-spacing:0; text-align:left; =
+min-width: 320px; max-width:  600px ; overflow-wrap: break-word; word-wrap:=
+ break-word; word-break: break-word; margin: 0 auto; width: 100%; =
+background-color: #ffffff; " > <tr> <td class=3D"mobile_full top_sponsor " =
+style=3D"text-align:center; " > <div class=3D"mobile_full" style=3D" =
+margin:auto; padding: 10px 10px 10px 10px; border-bottom:  1px  solid =
+#BBBBBB; " > <div style=3D" text-align: center; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/BWFRhTNeR" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration: none;"> <img class=3D"center autowidth " =
+align=3D"center" border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/asse=
+ts/uploads/2026/04/24/id6016628-Top-Marquee-1200-10=2Ejpg" alt=3D"Sponsor" =
+style=3D" text-decoration: none; -ms-interpolation-mode: bicubic; height: =
+auto; border: 0; width: 600px; display: block; margin: auto; " =
+width=3D"600" > </a> </div> <div style=3D" text-align:  center ; " > <span =
+style=3D" font-size: 15px; line-height: 18px; font-family: Arial, =
+sans-serif; color: #555555; text-transform: none; " > </span> </div> </div>=
+ </td> </tr> <tr> <td class=3D"mobile_full" align=3D"center" =
+style=3D"padding:0px;text-align: center;"> <table role=3D"presentation" =
+style=3D" border-collapse:collapse;border-spacing:0;text-align:left;min-wid=
+th: 320px; overflow-wrap: break-word; word-wrap: break-word; word-break: =
+break-word; margin: 0 auto; max-width:  600px ; width: 100%; =
+background-color:  #ffffff ; " > <tr><td class=3D"" align=3D"center" =
+style=3D" padding: 0px; background-color:  #ffffff ; " > <span =
+class=3D"mobile_hide" style=3D"display: inline-block"> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/hLzvwW9fz5" target=3D"_blank" rel=3D"noopener"><img class=3D"logo" =
+src=3D"https://www=2Etheepochtimes=2Ecom/assets/uploads/2022/07/16/evening-=
+brief-2=2Epng" alt=3D"The Epoch Times" width=3D"600" =
+style=3D"max-width:100%;height:auto;" /></a> </span> <span =
+class=3D"desktop_hide" style=3D"mso-hide: all; display: none; max-height: =
+0px; overflow: hidden;"> <a href=3D"https://lists=2Etheepochtimes=2Ecom/lin=
+ks/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/hLzvwW9fz5" target=3D"_blank" =
+rel=3D"noopener"><img class=3D"logo" src=3D"https://www=2Etheepochtimes=2Ec=
+om/assets/uploads/2022/08/05/evening-brief-4=2Epng" alt=3D"The Epoch Times"=
+  style=3D"max-width:100%;height:auto;" /></a> </span> </td></tr> </table> =
+</td> </tr> <tr> <td style=3D" display: inline-table; width: 100%; =
+text-align: center; " > <div class=3D"date " style=3D"display:inline-block;=
+max-width:100%; width: 100%; padding: 0px; text-align: center; font-size: =
+14px; line-height: 18px; font-weight: 700; font-family: Arial, sans-serif; =
+color: #0B0B0B; text-transform: none; " > April 30, 2026 </div> </td> </tr>=
+ </table> </td> </tr> <tr> <td align=3D"center" style=3D"padding:0;"> =
+<table role=3D"presentation" style=3D" border-collapse:collapse; =
+border-spacing:0; text-align:left; min-width: 320px; max-width:  600px ; =
+overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; =
+margin: 0 auto; width: 100%; background-color: #ffffff; " > <tr> <td =
+style=3D" padding:24px 0px 0px 0px; display: block; width:100%; max-width: =
+600px; margin: auto; border-bottom: 2px solid #223435; " > <span style=3D" =
+font-size: 17px; line-height: 1=2E4; font-weight: 700; font-family: Georgia=
+, 'Times New Roman', serif; color: #223435; text-transform: none; " > TODAY=
+ IN HISTORY </span> </td> </tr> <tr> <td style=3D" padding: 0; " > <table =
+role=3D"presentation" style=3D" min-width: 320px; border-collapse:collapse;=
+border-spacing:0;text-align: left; overflow-wrap: break-word; word-wrap: =
+break-word; word-break: break-word; margin: 0 auto; max-width: 600px; =
+width: 100%; background-color: transparent; " > <tr> <td style=3D" padding:=
+ 20px 0px 0px 0px; " align=3D"center" > <span style=3D" font-size: 20px; =
+line-height: 1=2E4; font-weight: 400; font-family: Georgia, 'Times New =
+Roman', serif; font-style: italic; color: #000000; text-transform: none; " =
+> George Washington gives first presidential inaugural address=2E </span> =
+</td> </tr> <tr> <td style=3D" padding: 16px 0px 20px 0px; " =
+align=3D"center" > <span style=3D" font-size: 18px; line-height: 1=2E2; =
+font-weight: 700; font-family: Georgia, 'Times New Roman', serif; =
+font-style: normal; color: #000000; text-transform: none; " > 1789 </span> =
+</td> </tr> </table> </td> </tr> <tr> <td style=3D" padding:6px 0px 0px =
+0px; display: block; width:100%; max-width: 600px; margin: auto; =
+border-bottom: 2px solid #223435; " > <span style=3D" font-size: 17px; =
+line-height: 1=2E4; font-weight: 700; font-family: Georgia, 'Times New =
+Roman', serif; color: #223435; text-transform: none; " > TOP STORIES =
+</span> </td> </tr> <tr> <td class=3D" mobile_full100 " style=3D" padding: =
+20px 0px 20px; width:100%; border-bottom:  1px  solid #A6A6A6; " > <table =
+class=3D"mobile_full100" style=3D" width: 100%;border-collapse:collapse;bor=
+der-spacing:0;text-align:left;min-width: 320px; max-width: 600px; =
+overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; =
+margin: 0 auto; width: 100%; background-color: #ffffff; " > <tr> <td =
+class=3D"mobile_alignleft mobile_pb12" style=3D" padding: 0px 0px 20px 0px;=
+ border-radius: 0px; " > <span style=3D" display: block; text-align: =
+center; " > <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/=
+CmomL8JQ1/M4GqyiPFJq/UrZIOM8LU" target=3D"_blank" rel=3D"noopener"> <img =
+class=3D" center autowidth " align=3D"center" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/04/30/id601958=
+8-NewGulag1=2Ejpg" alt=3D"EpochTV: Debanking Is the New World Gulag" =
+style=3D" height: auto; max-width: 100%; border-radius: 0px; " =
+width=3D"600" > </a> </span> </td> </tr> <tr> <td style=3D" padding: 0px =
+0px 5px; text-align: left; " > <a class=3D"titleText" =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/UrZIOM8LU" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz20" style=3D" font-size: 24px; =
+line-height: 34px; font-weight: 700; font-family: Georgia, 'Times New =
+Roman', serif; color: #333333; text-transform: none; " > EpochTV: Debanking=
+ Is the New World Gulag </span> </span> </a> </td> </tr> <tr> <td =
+align=3D"left" > <div style=3D" padding: 0px 0px 4px 0px; font-size: 16px; =
+line-height: 24px; font-weight: 400; font-family: Georgia, 'Times New =
+Roman', serif; color: #404040; text-transform: none; " > <span> <span =
+class=3D"mb_fz15" style=3D" font-size: 16px; line-height: 24px; =
+font-weight: 400; font-family: Georgia, 'Times New Roman', serif; color: =
+#404040; text-transform: none; " > Imagine a world where political prisons =
+no longer exist=2E Abusive regimes no longer need frozen gulags=2E =
+Re-education through labor is a far-off memory=2E But tyranny isn=E2=80=99t=
+ gone=2E It=E2=80=99s pervasive=2E Everywhere=2E Mass surveillance keeps =
+tabs, from roadside cameras, to online trackers, to the phone in your =
+pocket=2E You hesitate saying what you think, even if it=E2=80=99s true=2E =
+You weigh your actions based on social trends=2E Stepping out of line could=
+ end your life, but not in the physical sense=2E It=E2=80=99s a death =
+that=E2=80=99s more encompassing=2E A prison that=E2=80=99s everywhere, and=
+ that can be flipped in an instant=2E What you risk is that the system =
+itself =E2=80=93 society as we know it =E2=80=93 will just lock you out=2E =
+You can=E2=80=99t work because you can=E2=80=99t get paid=2E You =
+can=E2=80=99t rent a home because you can=E2=80=99t digitize the =
+payments=2E You can=E2=80=99t buy food because cash isn=E2=80=99t accepted,=
+ and you have no bank account=2E <br><br> You might say you don=E2=80=99t =
+believe in sci-fi dystopias like this=2E But you better start believing=2E =
+Because this reality is already here=2E What I=E2=80=99m talking about is =
+the issue of debanking=2E And especially the issue of banks canceling =
+accounts for political reasons, tied in with emerging technologies for AI =
+mass surveillance, good or bad citizen ratings, and centralized bank =
+digital currencies=2E CBDCs=2E </span> </span> </div> </td> </tr> <tr> <td =
+style=3D" " > <div class=3D"mobile_pb12 sr_button" align=3D"right" =
+style=3D" word-break: break-word; mso-line-height-alt: 19px; margin: 0; =
+text-align: right; padding: 10px 0px 10px 0px; " > <span =
+class=3D"inlineBlock" > <a href=3D"mailto:?subject=3DCheck%20out%20this%20s=
+tory%20from%20The%20Epoch%20Times&body=3DEpochTV%3A%20Debanking%20Is%20the%=
+20New%20World%20Gulag%0A%0ARead%20more%3A%0A%0Ahttps%3A%2F%2Fwww=2Eyoutube=
+=2Ecom%2Fwatch%3Fv%3DBbAm3z3Gbpc%3Futm_source%3DGoodevening%26src_src%3DGoo=
+devening%26utm_campaign%3Dgv-2026-04-30%26src_cmp%3Dgv-2026-04-30%26utm_med=
+ium%3Demail%26est%3D%5BEMAIL_SECURE_LINK%5D%0D%0A%0D%0ASubscribe%20to%20The=
+%20Epoch%20Times%20newsletters%3A%20https%3A%2F%2Fept=2Ems%2Fnewsletters" =
+target=3D"_blank" rel=3D"noopener" style=3D" font-size: 14px; line-height: =
+14px; font-weight: 700; font-family: Arial, sans-serif; text-decoration: =
+none; color: #a5002a; text-transform: none; padding: 10px 20px; background:=
+ transparent; border-radius: 25px; border-radius: 25px; border: 1px solid =
+#a5002a; display: inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: =
+5pt;">SHARE*</span> <!--[if mso]><i style=3D"letter-spacing: 5px; =
+mso-font-width: -100%;">&nbsp;</i><![endif]--> </a> </span> <span =
+class=3D"share_space " style=3D"font-size: 16px;"> &nbsp; &nbsp; </span> =
+<span class=3D"inlineBlock" > <a href=3D"https://lists=2Etheepochtimes=2Eco=
+m/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/UrZIOM8LU" target=3D"_blank" =
+rel=3D"noopener" style=3D" font-size: 14px; line-height: 14px; font-weight:=
+ 700; font-family: Arial, sans-serif; text-decoration: none; color: =
+#a5002a; text-transform: none; padding: 10px 20px; background: transparent;=
+ border-radius: 25px; border-radius: 25px; border: 1px solid #a5002a; =
+display: inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: 5pt;">WATCH =
+NOW</span> <!--[if mso]><i style=3D"letter-spacing: 5px; mso-font-width: =
+-100%;">&nbsp;</i><![endif]--> </a> </span> </div> </td> </tr> </table> =
+</td> </tr> <tr class=3D"cta"> <td class=3D"" style=3D" padding:20px 0px =
+20px 0px; width:100%; max-width: 600px; margin: auto; " > <table =
+role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D" width: =
+100%; background: #ffffff; text-transform: none; border-radius: 0px; =
+border-top:  1px  solid #000000; border-bottom:  1px  solid #000000; =
+border-left:  1px  solid #000000; border-right:  1px  solid #000000; " > =
+<tr> <td class=3D"ctaContent mobile_plr16" style=3D" mso-line-height: =
+exactly; padding: 0px 30px 0px 30px; text-align: left; " > <span =
+class=3D"mb_fz18 mb_lh21" style=3D" font-size: 26px; line-height: 32px; =
+font-weight: 400; font-family: Georgia, 'Times New Roman', serif; color: =
+#000000; text-transform: none; " > <div style=3D"font-family: Georgia; =
+line-height: 1=2E3; font-size: 19px;"> <br><b> Give a student up to five =
+years of journalism they can actually trust=2E</b> </div> <div =
+style=3D"font-family: Arial; line-height: 1=2E3; font-size: 18px;"> <br> =
+Any enrolled college student in the U=2ES=2E can get full digital access to=
+ The Epoch Times=E2=80=94completely <i><b>free</b></i>=2E All they need is =
+a =2Eedu email address=2E <br><br> </div> </span> </td> </tr> <tr> <td =
+style=3D"mso-line-height: exactly;text-align: center; display:block;"> =
+<span class=3D" ctaButton " style=3D" mso-line-height: exactly;text-align: =
+center; display:block; " > <a href=3D"https://lists=2Etheepochtimes=2Ecom/l=
+inks/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/DA8sEteCAv" target=3D"_blank" =
+rel=3D"noopener" style=3D" text-decoration: none; display: inline-block; =
+mso-padding-alt: 0; font-size: 22px; line-height: 30px; font-weight: 500; =
+font-family: Arial, sans-serif; color: #ffffff; text-transform: none; =
+border-radius: 10px; background: #ef1d5f; text-underline-color: #ef1d5f; =
+padding: 2px 40px; " > <!--[if mso]><i style=3D"letter-spacing: =
+25px;mso-font-width:-100%;mso-text-raise:20pt" hidden>&nbsp;</i><!=
+[endif]--> <span style=3D"mso-text-raise:13px;" > Forward a student this =
+link </span> <!--[if mso]><i style=3D"letter-spacing: =
+25px;mso-font-width:-100%" hidden>&nbsp;</i><![endif]--> </a> </span> </td>=
+ </tr> <tr> <td class=3D" ctaTextUnderBtn " style=3D" mso-line-height: =
+exactly; text-align: center; padding: 10px 0px 15px; " > <span style=3D" =
+font-size: 18px; line-height: 24px; font-weight: 400; font-family: Arial, =
+sans-serif; color: #000000; text-transform: none; " > </span> </td> </tr> =
+</table> </td> </tr> <tr class=3D"cta"> <td class=3D"" style=3D" =
+padding:20px 0px 0px 0px; width:100%; max-width: 600px; margin: auto; " > =
+<table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D" =
+width: 100%; background: #F4EFE7; text-transform: none; border-radius: 0px;=
+ " > <tr> <td class=3D"" style=3D" mso-line-height: exactly; padding: 30px =
+25px 15px; " > <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0x=
+M3/CmomL8JQ1/M4GqyiPFJq/yHyiANZ5Ms" target=3D"_blank" rel=3D"noopener"> =
+<span class=3D"mobile_hide"> <img class=3D"autowidth " align=3D"center" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2023/1=
+2/06/id5542483-ETVPrimeTimePicks=2Epng" alt=3D"image alt" style=3D" =
+text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; =
+border: 0; width: 367px; display: block; " width=3D"367" > </span> <span =
+class=3D"desktop_hide" style=3D"mso-hide: all; display: none; max-height: =
+0px; overflow: hidden;"> <img class=3D"autowidth " align=3D"center" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2023/1=
+2/06/id5542483-ETVPrimeTimePicks=2Epng" alt=3D"image alt" style=3D" =
+text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; =
+border: 0; width: 367px; display: block; " width=3D"367" > </span> </a> =
+</td> </tr> </table> </td> </tr> <tr> <td class=3D" mobile_full100 " =
+style=3D" padding: 0 25px; background: #F4EFE7; width:100%; " > <table =
+class=3D"mobile_full100" style=3D" width: 100%;border-collapse:collapse;bor=
+der-spacing:0;text-align:left;min-width: 320px; max-width: 600px; =
+overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; =
+margin: 0 auto; width: 100%; background-color: #ffffff; background: =
+#F4EFE7; " > <tr> <td class=3D"mobile_alignleft mobile_pb12" style=3D" =
+padding: 15px 0 24px; border-radius: 0px; border-top:  1px  solid #554837; =
+" > <span style=3D" display: block; background: #F4EFE7; text-align: =
+center; text-align: left; " > <a href=3D"https://lists=2Etheepochtimes=2Eco=
+m/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/ckg4Sms777" target=3D"_blank" =
+rel=3D"noopener" style=3D"text-decoration: none;font-size:0;"> <img =
+class=3D" center autowidth " align=3D"center" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/04/30/id601954=
+2-260430-ATL_Sean-Spicer_HD_TN-600x338=2Ejpg" alt=3D"Inside =E2=80=98Trump =
+2=2E0=E2=80=99 and the Media=E2=80=99s Role in Political Violence | Sean =
+Spicer" style=3D" height: auto; max-width: 100%; border-radius: 0px; " =
+width=3D"442" > <span class=3D"mobile_hide" style=3D" vertical-align: =
+bottom; padding: 0 0 30px 30px; color: #CB9F5C; text-align: center; =
+font-family: Arial; font-size: 35px; font-weight: 400; line-height: normal;=
+ " > >>> </span> </a> </span> </td> </tr> <tr> <td style=3D" padding: 0px =
+0px 0px 0px; text-align: left; " > <a class=3D"titleText" =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/ckg4Sms777" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 24px; line-height: 34px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #000000; text-transform: none; " > Inside=
+ =E2=80=98Trump 2=2E0=E2=80=99 and the Media=E2=80=99s Role in Political =
+Violence | Sean Spicer </span> </span> </a> </td> </tr> <tr> <td =
+align=3D"left" > <div style=3D" padding: 0px 0px 4px 0px; font-size: 16px; =
+line-height: 24px; font-weight: 400; font-family: Georgia, 'Times New =
+Roman', serif; color: #404040; text-transform: none; " > <span> <span =
+class=3D"mb_fz15" style=3D" font-size: 16px; line-height: 24px; =
+font-weight: 400; font-family: Georgia, 'Times New Roman', serif; color: =
+#404040; text-transform: none; " > This episode will premiere on April 30, =
+2026, at 9 p=2Em=2E ET=2E In what was the third major attempt on President =
+Donald Trump=E2=80=99s life in an era of escalating political=2E=2E=2E =
+</span> </span> </div> </td> </tr> <tr> <td class=3D"mobile_full100" =
+style=3D" background: #F4EFE7; " > <table role=3D"presentation" =
+width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D" =
+border-collapse:collapse;border-spacing:0; overflow-wrap: break-word; =
+word-wrap: break-word; word-break: break-word; margin: 0 auto; width: 100%;=
+ background: #F4EFE7; padding: 0 25px; " > <tr> <td align=3D"left" =
+width=3D"49%" class=3D"mobile_hide"> <span class=3D" " style=3D" =
+word-break: break-word; margin: 0; padding: 0px 0px 5px 0px; text-align: =
+left; " > <span class=3D"mb_fz17" style=3D" font-size: 16px; line-height: =
+19px; font-weight: 700; font-family: Arial, sans-serif; color: #805724; =
+text-transform: none; vertical-align:top; max-width: 100%; " > American =
+Thought Leaders </span> </span> </td> <td align=3D"right" width=3D"50%" =
+class=3D"mobile_full"> <div class=3D"mobile_alignright mobile_pb12 =
+sr_button" align=3D"center" style=3D" word-break: break-word; =
+mso-line-height-alt: 19px; margin: 0; text-align: center; padding: 24px 0px=
+ 16px 0px; " > <span class=3D"inlineBlock" style=3D"vertical-align:middle;"=
+ > <a href=3D"mailto:?subject=3DCheck%20out%20this%20story%20from%20The%20E=
+poch%20Times&cc=3Dgiftaccess%40theepochtimes=2Ecom&body=3DInside%20%E2%80%9=
+8Trump%202=2E0%E2%80%99%20and%20the%20Media%E2%80%99s%20Role%20in%20Politic=
+al%20Violence%20%7C%20Sean%20Spicer%0A%0AWatch%20now%3A%0A%0Ahttps%3A%2F%2F=
+www=2Etheepochtimes=2Ecom%2Fepochtv%2Finside-trump-2-0-and-the-medias-role-=
+in-political-violence-sean-spicer-6019505%3Futm_source%3Dref_share%26src_sr=
+c%3Dref_share%26utm_campaign%3Dgv-cc%26src_cmp%3Dgv-cc%0D%0A%0D%0AIf%20you%=
+20don't%20have%20an%20account%20with%20The%20Epoch%20Times%20yet%2C%20you%2=
+0will%20automatically%20receive%20another%20email%20with%20a%20link%20that%=
+20gives%20you%20free%20access%20to%20read%20the%20article%2C%20and%20also%2=
+0an%20invite%20to%20try%20full%20access%20to%20the%20entire%20website=2E" =
+target=3D"_blank" rel=3D"noopener" style=3D"text-decoration: none;"> <img =
+class=3D"center autowidth mobile_w41 " align=3D"center" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2023/12/07/id554306=
+2-etvShare=2Epng" alt=3D"Share" style=3D" text-decoration: none; =
+-ms-interpolation-mode: bicubic; height: auto; border: 0; border-radius: =
+0px; width: 49px; display: block; margin: auto; " width=3D"49" > </a> =
+</span> <span class=3D"share_space " style=3D"font-size: 16px;"> &nbsp; =
+&nbsp; &nbsp; </span> <span class=3D"inlineBlock" > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/ckg4Sms777" target=3D"_blank" rel=3D"noopener" =
+class=3D"mobile_px30y11" style=3D" font-size: 18px; line-height: 21px; =
+font-weight: 700; font-family: Arial, sans-serif; text-decoration: none; =
+color: #ffffff; text-transform: none; padding: 11px 35px; background: =
+#9A7B6D; border-radius: 4px; border-radius: 4px; border: 1px solid #9A7B6D;=
+ display: inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: 5pt;">WATCH =
+NOW</span> <!--[if mso]><i style=3D"letter-spacing: 5px; mso-font-width: =
+-100%;">&nbsp;</i><![endif]--> </a> </span> </div> </td> </tr> </table> =
+</td> </tr> </table> </td> </tr> <tr class=3D"sixFourImageLeft"> <td =
+style=3D" padding: 0px 25px; background: #F4EFE7; " > <div =
+class=3D"block-grid" style=3D" border-top:  1px  solid #554837; " > <!--[if=
+ (mso)|(IE)]> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;width:600px"> <tr =
+class=3D"layout-full-width" style=3D" background: #F4EFE7; "> <td =
+align=3D"center" width=3D"314" style=3D" background: #F4EFE7; width:200px; =
+border-top: 0px solid transparent; border-left: 0px solid transparent; =
+border-bottom: 0px solid transparent; border-right: 0px solid transparent;"=
+ valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block" =
+style=3D"display: table-cell; vertical-align: top; max-width: 350px; =
+min-width: 314px; width: 314px;"> <table width=3D"100%" cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"background-color:transparent;"> =
+<tr> <td class=3D"mobile_pb12" style=3D" padding: 20px 0px 20px 0px; =
+text-align: left; " > <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/=
+OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/JhyPPAp9H" target=3D"_blank" =
+rel=3D"noopener" style=3D"text-decoration: none;"> <img class=3D"center =
+autowidth mobile_full100 " align=3D"center" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/04/28/id601852=
+6-FM-Stealing-Secrets-600x338=2Ejpg" alt=3D"Federal Judge Strips Chinese =
+Couple of US Citizenship for Stealing Sensitive Secrets" style=3D" =
+text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; =
+border: 0; border-radius: 0px; width: 314px; display: block; margin: auto; =
+" width=3D"314" > </a> </td> </tr> </table> </div> <!--[if (mso)|(IE)]> =
+</td> <td align=3D"center" width=3D"235" style=3D" background: #F4EFE7; =
+width:235px;text-align: left; " valign=3D"top" > <![endif]--> <div =
+class=3D"mobile_full mobile_block" style=3D"display: table-cell; =
+vertical-align: top; max-width: 235px; min-width: 235px; width: 235px;"> =
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" =
+style=3D"background-color:transparent;"> <tr> <td class=3D"mobile_pt0 =
+mobile_plr0" style=3D" word-break: break-word; mso-line-height-alt: 17px; =
+margin: 0; padding: 25px 10px 15px 15px; text-align: left; " > <a =
+class=3D"titleText" href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ=
+0xM3/CmomL8JQ1/M4GqyiPFJq/JhyPPAp9H" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; text-decoration: none; color: #000000; =
+text-transform: none; " > Federal Judge Strips Chinese Couple of US =
+Citizenship for Stealing Sensitive Secrets </span> </span> </a> </td> </tr>=
+ </table> </div> <!--[if (mso)|(IE)]> </td> </tr> </table> <![endif]--> =
+</div> </td> </tr> <tr> <td class=3D"mobile_full100" style=3D" background: =
+#F4EFE7; padding: 0px 25px; " > <table role=3D"presentation" width=3D"100%"=
+ cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D" =
+border-collapse:collapse;border-spacing:0; overflow-wrap: break-word; =
+word-wrap: break-word; word-break: break-word; margin: 0 auto; width: 100%;=
+ background: #F4EFE7; " > <tr> <td align=3D"left" width=3D"49%" =
+class=3D"mobile_hide"> <span class=3D" " style=3D" word-break: break-word; =
+margin: 0; " > <span style=3D" font-size: 16px; line-height: 19px; =
+font-weight: 700; font-family: Arial, sans-serif; color: #805724; =
+text-transform: none; vertical-align:top; max-width: 100%; " > Facts Matter=
+ </span> </span> </td> <td align=3D"right" width=3D"50%" =
+class=3D"mobile_full"> <div class=3D"mobile_alignright mobile_pb12 =
+sr_button" align=3D"center" style=3D" word-break: break-word; =
+mso-line-height-alt: 19px; margin: 0; text-align: center; padding: 24px 0px=
+ 16px 0px; " > <span class=3D"inlineBlock" style=3D"vertical-align:middle;"=
+ > <a href=3D"mailto:?subject=3DCheck%20out%20this%20story%20from%20The%20E=
+poch%20Times&cc=3Dgiftaccess%40theepochtimes=2Ecom&body=3DFederal%20Judge%2=
+0Strips%20Chinese%20Couple%20of%20US%20Citizenship%20for%20Stealing%20Sensi=
+tive%20Secrets%0A%0AWatch%20now%3A%0A%0Ahttps%3A%2F%2Fwww=2Etheepochtimes=
+=2Ecom%2Fepochtv%2Ffederal-judge-strips-chinese-couple-of-us-citizenship-fo=
+r-stealing-sensitive-secrets-6018344%3Futm_source%3Dref_share%26src_src%3Dr=
+ef_share%26utm_campaign%3Dgv-cc%26src_cmp%3Dgv-cc%0D%0A%0D%0AIf%20you%20don=
+'t%20have%20an%20account%20with%20The%20Epoch%20Times%20yet%2C%20you%20will=
+%20automatically%20receive%20another%20email%20with%20a%20link%20that%20giv=
+es%20you%20free%20access%20to%20read%20the%20article%2C%20and%20also%20an%2=
+0invite%20to%20try%20full%20access%20to%20the%20entire%20website=2E" =
+target=3D"_blank" rel=3D"noopener" style=3D"text-decoration: none;"> <img =
+class=3D"center autowidth mobile_w41 " align=3D"center" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2023/12/07/id554306=
+2-etvShare=2Epng" alt=3D"Share" style=3D" text-decoration: none; =
+-ms-interpolation-mode: bicubic; height: auto; border: 0; border-radius: =
+0px; width: 49px; display: block; margin: auto; " width=3D"49" > </a> =
+</span> <span class=3D"share_space " style=3D"font-size: 16px;"> &nbsp; =
+&nbsp; &nbsp; </span> <span class=3D"inlineBlock" > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/JhyPPAp9H" target=3D"_blank" rel=3D"noopener" =
+class=3D"mobile_px30y11" style=3D" font-size: 18px; line-height: 21px; =
+font-weight: 700; font-family: Arial, sans-serif; text-decoration: none; =
+color: #ffffff; text-transform: none; padding: 11px 35px; background: =
+#9A7B6D; border-radius: 4px; border-radius: 4px; border: 1px solid #9A7B6D;=
+ display: inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: 5pt;">WATCH =
+NOW</span> <!--[if mso]><i style=3D"letter-spacing: 5px; mso-font-width: =
+-100%;">&nbsp;</i><![endif]--> </a> </span> </div> </td> </tr> </table> =
+</td> </tr> <tr> <td style=3D" padding:24px 0px 0px 0px; display: block; =
+width:100%; max-width: 600px; margin: auto; border-bottom: 2px solid =
+#223435; " > <span style=3D" font-size: 17px; line-height: 1=2E4; =
+font-weight: 700; font-family: Georgia, 'Times New Roman', serif; color: =
+#223435; text-transform: none; " > HEALTH </span> </td> </tr> <tr> <td =
+style=3D" padding: 15px 0px 0px 0px; " > <div class=3D"block-grid" =
+style=3D" min-width: 320px; max-width: 600px; overflow-wrap: break-word; =
+word-wrap: break-word; word-break: break-word; Margin: 0 auto; " > <!--[if =
+(mso)|(IE)]> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;width:600px"> <tr =
+class=3D"layout-full-width" style=3D"background-color:#ffffff"> <!=
+[endif]--> <!--[if (mso)|(IE)]> <td align=3D"left" width=3D"200" =
+style=3D"background-color:#ffffff;width:200px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent;" valign=3D"top"> <!=
+[endif]--> <div class=3D"mobile_full mobile_block" style=3D"display: =
+table-cell; vertical-align: top; max-width: 320px; min-width: 200px; width:=
+ 200px;"> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;"> <tr> <td =
+class=3D"mobile_pb12" style=3D" padding: 0px 0px 0px 0px; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/aDJBy4wgpu" target=3D"_blank" rel=3D"noopener" style=3D"outline: =
+none;" tabindex=3D"-1"> <img class=3D"left mobile_full mobile_block" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/0=
+4/27/id6017677-How-Helping-Others-May-Slow-Brain-Aging2-600x400=2Ejpg" =
+alt=3D"How Helping Others May Slow Brain Aging" style=3D" line-height: =
+inherit; text-decoration: none; -ms-interpolation-mode: bicubic; height: =
+auto; border: 0; max-width: 100%; border-radius: 0px; " width=3D"180" > =
+</a> </td> </tr> </table> </div> <!--[if (mso)|(IE)]> </td> <![endif]--> <!=
+--[if (mso)|(IE)]> <td align=3D"right" width=3D"400" =
+style=3D"background-color:#ffffff;width:400px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent; text-align: left" =
+valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block" =
+style=3D"display: table-cell; vertical-align: top; max-width: 320px; =
+min-width: 400px; width: 400px; "> <div> <span style=3D" word-break: =
+break-word; mso-line-height-alt: 17px; margin: 0;display: block; padding: =
+0px 0px 16px 0px; text-align: left; " > <a class=3D"titleText" =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/aDJBy4wgpu" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #333333; text-transform: none; " > How =
+Helping Others May Slow Brain Aging </span> </span> </a> </span> </div> =
+<div class=3D"mobile_aligncenter mobile_pb12" align=3D"center" style=3D" =
+word-break: break-word; mso-line-height-alt: 19px; margin: 0; text-align: =
+center; padding: 15px 0px 0px 0px; " > <span class=3D"share_space " =
+style=3D"font-size: 16px;"> &nbsp; &nbsp; &nbsp; </span> </div> </div> <!=
+--[if (mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> </tr> </table> <=
+![endif]--> </div> </td> </tr> <tr> <td style=3D" padding: 15px 0px 0px =
+0px; " > <div class=3D"block-grid" style=3D" min-width: 320px; max-width: =
+600px; overflow-wrap: break-word; word-wrap: break-word; word-break: =
+break-word; Margin: 0 auto; " > <!--[if (mso)|(IE)]> <table width=3D"100%" =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"background-color:=
+transparent;width:600px"> <tr class=3D"layout-full-width" =
+style=3D"background-color:#ffffff"> <![endif]--> <!--[if (mso)|(IE)]> <td =
+align=3D"left" width=3D"200" style=3D"background-color:#ffffff;width:200px;=
+ border-top: 0px solid transparent; border-left: 0px solid transparent; =
+border-bottom: 0px solid transparent; border-right: 0px solid transparent;"=
+ valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block" =
+style=3D"display: table-cell; vertical-align: top; max-width: 320px; =
+min-width: 200px; width: 200px;"> <table width=3D"100%" cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"background-color:transparent;"> =
+<tr> <td class=3D"mobile_pb12" style=3D" padding: 0px 0px 0px 0px; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/GgLQGwzN4A" target=3D"_blank" rel=3D"noopener" style=3D"outline: =
+none;" tabindex=3D"-1"> <img class=3D"left mobile_full mobile_block" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/0=
+4/29/id6019090-Popular-Anti-Aging-Vitamin-Linked-to-Reduced-Chemo-Effective=
+ness-in-Pancreatic-Cancer_2-600x400=2Egif" alt=3D"Popular Anti-Aging =
+Vitamin Might Affect Pancreatic Cancer Treatment" style=3D" line-height: =
+inherit; text-decoration: none; -ms-interpolation-mode: bicubic; height: =
+auto; border: 0; max-width: 100%; border-radius: 0px; " width=3D"180" > =
+</a> </td> </tr> </table> </div> <!--[if (mso)|(IE)]> </td> <![endif]--> <!=
+--[if (mso)|(IE)]> <td align=3D"right" width=3D"400" =
+style=3D"background-color:#ffffff;width:400px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent; text-align: left" =
+valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block" =
+style=3D"display: table-cell; vertical-align: top; max-width: 320px; =
+min-width: 400px; width: 400px; "> <div> <span style=3D" word-break: =
+break-word; mso-line-height-alt: 17px; margin: 0;display: block; padding: =
+0px 0px 16px 0px; text-align: left; " > <a class=3D"titleText" =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/GgLQGwzN4A" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #333333; text-transform: none; " > =
+Popular Anti-Aging Vitamin Might Affect Pancreatic Cancer Treatment </span>=
+ </span> </a> </span> </div> <div class=3D"mobile_aligncenter mobile_pb12" =
+align=3D"center" style=3D" word-break: break-word; mso-line-height-alt: =
+19px; margin: 0; text-align: center; padding: 15px 0px 0px 0px; " > <span =
+class=3D"share_space " style=3D"font-size: 16px;"> &nbsp; &nbsp; &nbsp; =
+</span> </div> </div> <!--[if (mso)|(IE)]> </td> <![endif]--> <!--[if =
+(mso)|(IE)]> </tr> </table> <![endif]--> </div> </td> </tr> <tr> <td =
+style=3D" padding:10px 0px 0px 0px; display: block; width:100%; max-width: =
+600px; margin: auto; border-bottom: 2px solid #223435; " > <span style=3D" =
+font-size: 17px; line-height: 1=2E4; font-weight: 700; font-family: Georgia=
+, 'Times New Roman', serif; color: #223435; text-transform: none; " > =
+INSPIRING </span> </td> </tr> <tr> <td style=3D" padding: 15px 0px 0px 0px;=
+ " > <div class=3D"block-grid" style=3D" min-width: 320px; max-width: =
+600px; overflow-wrap: break-word; word-wrap: break-word; word-break: =
+break-word; Margin: 0 auto; " > <!--[if (mso)|(IE)]> <table width=3D"100%" =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"background-color:=
+transparent;width:600px"> <tr class=3D"layout-full-width" =
+style=3D"background-color:#ffffff"> <![endif]--> <!--[if (mso)|(IE)]> <td =
+align=3D"left" width=3D"200" style=3D"background-color:#ffffff;width:200px;=
+ border-top: 0px solid transparent; border-left: 0px solid transparent; =
+border-bottom: 0px solid transparent; border-right: 0px solid transparent;"=
+ valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block" =
+style=3D"display: table-cell; vertical-align: top; max-width: 320px; =
+min-width: 200px; width: 200px;"> <table width=3D"100%" cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"background-color:transparent;"> =
+<tr> <td class=3D"mobile_pb12" style=3D" padding: 0px 0px 0px 0px; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/SH78eKGI0W" target=3D"_blank" rel=3D"noopener" style=3D"outline: =
+none;" tabindex=3D"-1"> <img class=3D"left mobile_full mobile_block" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/0=
+4/29/id6019084-2026-piano-comp-image-600x400=2Ejpg" alt=3D"Pianists =
+Worldwide Invited: Applications Open for New Tang Dynasty Competition" =
+style=3D" line-height: inherit; text-decoration: none; =
+-ms-interpolation-mode: bicubic; height: auto; border: 0; max-width: 100%; =
+border-radius: 0px; " width=3D"180" > </a> </td> </tr> </table> </div> <!=
+--[if (mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> <td =
+align=3D"right" width=3D"400" style=3D"background-color:#ffffff;width:400px=
+; border-top: 0px solid transparent; border-left: 0px solid transparent; =
+border-bottom: 0px solid transparent; border-right: 0px solid transparent; =
+text-align: left" valign=3D"top"> <![endif]--> <div class=3D"mobile_full =
+mobile_block" style=3D"display: table-cell; vertical-align: top; max-width:=
+ 320px; min-width: 400px; width: 400px; "> <div> <span style=3D" =
+word-break: break-word; mso-line-height-alt: 17px; margin: 0;display: =
+block; padding: 0px 0px 16px 0px; text-align: left; " > <a =
+class=3D"titleText" href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ=
+0xM3/CmomL8JQ1/M4GqyiPFJq/SH78eKGI0W" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #333333; text-transform: none; " > =
+Pianists Worldwide Invited: Applications Open for New Tang Dynasty =
+Competition </span> </span> </a> </span> </div> <div =
+class=3D"mobile_aligncenter mobile_pb12" align=3D"center" style=3D" =
+word-break: break-word; mso-line-height-alt: 19px; margin: 0; text-align: =
+center; padding: 15px 0px 0px 0px; " > <span class=3D"share_space " =
+style=3D"font-size: 16px;"> &nbsp; &nbsp; &nbsp; </span> </div> </div> <!=
+--[if (mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> </tr> </table> <=
+![endif]--> </div> </td> </tr> <tr> <td style=3D" padding:24px 0px 4px 0px;=
+ " > <div class=3D"block-grid" style=3D"min-width: 320px; max-width: 600px;=
+ overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; =
+Margin: 0 auto;"> <!--[if (mso)|(IE)]> <table width=3D"100%" =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"background-color:=
+transparent;width:600px"> <tr class=3D"layout-full-width" =
+style=3D"background-color:#ffffff"> <td align=3D"left" width=3D"200" =
+style=3D"background-color:#ffffff;width:200px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent;" valign=3D"top"> <!=
+[endif]--> <div class=3D"mobile_full mobile_block" style=3D"display: =
+table-cell; border-collapse: collapse; vertical-align: top; max-width: =
+320px; min-width: 200px; width: 200px;"> <a href=3D"https://lists=2Etheepoc=
+htimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/41mx8fFni" =
+target=3D"_blank" style=3D"outline: none;" rel=3D"noopener" =
+tabindex=3D"-1"> <img class=3D"mobile_full mobile_block" border=3D"0" =
+src=3D"https://image5-us-west=2Ecloudokyo=2Ecloud/image/v3/cc/9d/d7/cc9dd7f=
+a-bbb1-454a-aa03-c5599f7ad7e1/672=2Ewebp" alt=3D"sponsor" style=3D" =
+line-height: inherit; text-decoration: none; -ms-interpolation-mode: =
+bicubic; height: auto; border: 0; width: 100%; max-width: 180px; display: =
+block; border-radius: 0px; " width=3D"180" > </a> </div> <!--[if =
+(mso)|(IE)]> </td> <td align=3D"center" width=3D"400" =
+style=3D"background-color:#ffffff;width:400px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent; text-align: left" =
+valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block =
+mobile_pt20" style=3D"display: table-cell; border-collapse: collapse; =
+vertical-align: top; max-width: 320px; min-width: 400px; width: 400px;"> =
+<div style=3D" word-break: break-word; font-size: 16px; line-height: 1=2E4;=
+ font-weight: 400; font-family: Georgia, 'Times New Roman', serif; color: =
+#555555; text-transform: none; padding: 0px 0px 0px 0px; max-width: 100%; =
+display: block; " > <span style=3D"vertical-align:top; max-width: 100%; =
+line-height: 1=2E4; font-size: 14px; font-family: Arial, sans-serif; =
+font-weight: 700; color: #A8570B; text-transform:  none ; ">Sponsored by =
+Gan Jing World </span> <br /> <a href=3D"https://lists=2Etheepochtimes=2Eco=
+m/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/41mx8fFni"_blank" =
+style=3D"text-decoration: none;" rel=3D"noopener"> <span =
+style=3D"font-weight:400; color: #333333;font-size:20px; font-family: =
+Georgia, 'Times New Roman', serif;"> [GJW SUBSCRIBER] Last Vision Shared by=
+ Many Who Experience Near-Death: A Blinding Light, Study Finds </span></a> =
+<br /> </div> </div> <!--[if (mso)|(IE)]> </td> </tr> </table> <![endif]-->=
+ </div> </td> </tr> <tr> <td style=3D" padding:24px 0px 0px 0px; display: =
+block; width:100%; max-width: 600px; margin: auto; border-bottom: 2px solid=
+ #223435; " > <span style=3D" font-size: 17px; line-height: 1=2E4; =
+font-weight: 700; font-family: Georgia, 'Times New Roman', serif; color: =
+#223435; text-transform: none; " > A WORD FROM OUR SPONSOR DISCOVERY =
+INSTITUTE </span> </td> </tr> <tr> <td style=3D" padding:24px 0px 4px 0px; =
+" > <div class=3D"block-grid" style=3D"min-width: 320px; max-width: 600px; =
+overflow-wrap: break-word; word-wrap: break-word; word-break: break-word; =
+Margin: 0 auto;"> <!--[if (mso)|(IE)]> <table width=3D"100%" =
+cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"background-color:=
+transparent;width:600px"> <tr class=3D"layout-full-width" =
+style=3D"background-color:#ffffff"> <td align=3D"left" width=3D"200" =
+style=3D"background-color:#ffffff;width:200px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent;" valign=3D"top"> <!=
+[endif]--> <div class=3D"mobile_full mobile_block" style=3D"display: =
+table-cell; border-collapse: collapse; vertical-align: top; max-width: =
+320px; min-width: 200px; width: 200px;"> <a href=3D"https://lists=2Etheepoc=
+htimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/BWFRhTNeR" =
+target=3D"_blank" style=3D"outline: none;" rel=3D"noopener" =
+tabindex=3D"-1"> <img class=3D"mobile_full mobile_block" border=3D"0" =
+src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/04/24/id601663=
+0-0430-GoodEvenMiddle-600by500=2Ejpg" alt=3D"sponsor" style=3D" =
+line-height: inherit; text-decoration: none; -ms-interpolation-mode: =
+bicubic; height: auto; border: 0; width: 100%; max-width: 180px; display: =
+block; border-radius: 0px; " width=3D"180" > </a> </div> <!--[if =
+(mso)|(IE)]> </td> <td align=3D"center" width=3D"400" =
+style=3D"background-color:#ffffff;width:400px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent; text-align: left" =
+valign=3D"top"> <![endif]--> <div class=3D"mobile_full mobile_block =
+mobile_pt20" style=3D"display: table-cell; border-collapse: collapse; =
+vertical-align: top; max-width: 320px; min-width: 400px; width: 400px;"> =
+<div style=3D" word-break: break-word; font-size: 16px; line-height: 1=2E4;=
+ font-weight: 400; font-family: Georgia, 'Times New Roman', serif; color: =
+#555555; text-transform: none; padding: 0px 0px 0px 0px; max-width: 100%; =
+display: block; " > Where did the universe come from? How did life begin? =
+Do we have a purpose?<br /><br style=3D"line-height:5px;"> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/BWFRhTNeR" target=3D"_blank"><span style=3D"font-weight:800; =
+font-style: italic; color:#2a519f!important; text-decoration:underline!=
+important;">The Story of Everything</span></a> tells the compelling story =
+of how <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL=
+8JQ1/M4GqyiPFJq/BWFRhTNeR" target=3D"_blank"><span style=3D"font-weight:800=
+; color:#2a519f!important; text-decoration:underline!important;">the latest=
+ discoveries of science now point to an intelligent Creator of the universe=
+ =E2=80=94 and of us</span></a>=2E<br /><br style=3D"line-height:5px;"> =
+Former atheist and bestselling author Lee Strobel calls <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/BWFRhTNeR" target=3D"_blank"><span style=3D"font-weight:800; =
+font-style: italic; color:#2a519f!important; text-decoration:underline!=
+important;">The Story of Everything</span></a> =E2=80=9Cmind-blowing=2E=
+=E2=80=9D<br /><br style=3D"line-height:5px;"> <a href=3D"https://lists=2Et=
+heepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/BWFRhTNeR" =
+target=3D"_blank"><span style=3D"font-weight:800; color:#2a519f!important; =
+text-decoration:underline!important;">Only in theaters</span></a> starting =
+<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4=
+GqyiPFJq/BWFRhTNeR" target=3D"_blank"><span style=3D"font-weight:800; =
+color:#2a519f!important; text-decoration:underline!important;">April =
+30</span></a>=2E <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ=
+0xM3/CmomL8JQ1/M4GqyiPFJq/BWFRhTNeR" target=3D"_blank"><span =
+style=3D"font-weight:800; color:#2a519f!important; text-decoration:underlin=
+e!important;">Get your tickets now to see it on the big screen</span></a>! =
+</div> </div> <!--[if (mso)|(IE)]> </td> </tr> </table> <![endif]--> </div>=
+ </td> </tr> <tr> <td style=3D" padding:24px 0px 0px 0px; display: block; =
+width:100%; max-width: 600px; margin: auto; border-bottom: 2px solid =
+#223435; " > <span style=3D" font-size: 17px; line-height: 1=2E4; =
+font-weight: 700; font-family: Georgia, 'Times New Roman', serif; color: =
+#223435; text-transform: none; " > EPOCH BUY </span> </td> </tr> <tr> <td =
+style=3D" padding: 15px 0px 0px 0px; " > <div class=3D"block-grid" =
+style=3D" min-width: 320px; max-width: 600px; overflow-wrap: break-word; =
+word-wrap: break-word; word-break: break-word; Margin: 0 auto; " > <!--[if =
+(mso)|(IE)]> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;width:600px"> <tr =
+class=3D"layout-full-width" style=3D"background-color:#ffffff"> <!=
+[endif]--> <!--[if (mso)|(IE)]> <td align=3D"left" width=3D"200" =
+style=3D"background-color:#ffffff;width:200px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent;" valign=3D"top"> <!=
+[endif]--> <div class=3D"mobile_full mobile_block" style=3D"display: =
+table-cell; vertical-align: top; max-width: 320px; min-width: 200px; width:=
+ 200px;"> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;"> <tr> <td =
+class=3D"mobile_pb12" style=3D" padding: 0px 0px 0px 0px; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/vXmGbsXcE" target=3D"_blank" rel=3D"noopener" style=3D"outline: =
+none;" tabindex=3D"-1"> <img class=3D"left mobile_full mobile_block" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/0=
+4/23/id6016204-Feature-600x335=2Ejpeg" alt=3D"Why This Mother=E2=80=99s Day=
+ Gift Is Something Moms Actually Use" style=3D" line-height: inherit; =
+text-decoration: none; -ms-interpolation-mode: bicubic; height: auto; =
+border: 0; max-width: 100%; border-radius: 0px; " width=3D"180" > </a> =
+</td> </tr> </table> </div> <!--[if (mso)|(IE)]> </td> <![endif]--> <!--[if=
+ (mso)|(IE)]> <td align=3D"right" width=3D"400" style=3D"background-color:#=
+ffffff;width:400px; border-top: 0px solid transparent; border-left: 0px =
+solid transparent; border-bottom: 0px solid transparent; border-right: 0px =
+solid transparent; text-align: left" valign=3D"top"> <![endif]--> <div =
+class=3D"mobile_full mobile_block" style=3D"display: table-cell; =
+vertical-align: top; max-width: 320px; min-width: 400px; width: 400px; "> =
+<div> <span class=3D" mobile_hide " style=3D" word-break: break-word; =
+margin: 0; padding: 0px 0px 4px 0px; " > <span style=3D" font-size: 14px; =
+line-height: 1=2E4; font-weight: 700; font-family: Arial, sans-serif; =
+color: #A8570B; text-transform: none; vertical-align:top; max-width: 100%; =
+" > Games and Puzzles </span> </span> </div> <div> <span style=3D" =
+word-break: break-word; mso-line-height-alt: 17px; margin: 0;display: =
+block; padding: 0px 0px 16px 0px; text-align: left; " > <a =
+class=3D"titleText" href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ=
+0xM3/CmomL8JQ1/M4GqyiPFJq/vXmGbsXcE" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #333333; text-transform: none; " > Why =
+This Mother=E2=80=99s Day Gift Is Something Moms Actually Use </span> =
+</span> </a> </span> </div> <div class=3D"mobile_pb12" align=3D"center" =
+style=3D" word-break: break-word; mso-line-height-alt: 19px; margin: 0; =
+text-align: center; padding: 15px 0px 0px 0px; " > <span =
+class=3D"inlineBlock" > <a href=3D"mailto:?subject=3DCheck%20out%20this%20s=
+tory%20from%20The%20Epoch%20Times&cc=3Dgiftaccess%40theepochtimes=2Ecom&bod=
+y=3DWhy%20This%20Mother%E2%80%99s%20Day%20Gift%20Is%20Something%20Moms%20Ac=
+tually%20Use%0A%0ARead%20more%3A%0A%0Ahttps%3A%2F%2Fwww=2Etheepochtimes=2Ec=
+om%2Fepochbuy%2Fwhy-this-mothers-day-gift-is-something-moms-actually-use-60=
+16173%3Futm_source%3Dref_share%26src_src%3Dref_share%26utm_campaign%3Dgv-cc=
+%26src_cmp%3Dgv-cc%0D%0A%0D%0AIf%20you%20don't%20have%20an%20account%20with=
+%20The%20Epoch%20Times%20yet%2C%20you%20will%20automatically%20receive%20an=
+other%20email%20with%20a%20link%20that%20gives%20you%20free%20access%20to%2=
+0read%20the%20article%2C%20and%20also%20an%20invite%20to%20try%20full%20acc=
+ess%20to%20the%20entire%20website=2E" target=3D"_blank" rel=3D"noopener" =
+style=3D" font-size: 14px; line-height: 1=2E4; font-weight: 700; =
+font-family: Arial, sans-serif; text-decoration: none; color: #C20000; =
+text-transform: none; padding: 8px 16px; background: transparent; =
+border-radius: 4px; border-radius: 4px; border: 1px solid #C20000; display:=
+ inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: =
+5pt;">SHARE*</span> <!--[if mso]><i style=3D"letter-spacing: 5px; =
+mso-font-width: -100%;">&nbsp;</i><![endif]--> </a> </span> <span =
+class=3D"share_space " style=3D"font-size: 16px;"> &nbsp; &nbsp; &nbsp; =
+</span> <span class=3D"inlineBlock" > <a href=3D"https://lists=2Etheepochti=
+mes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/vXmGbsXcE" target=3D"_blank"=
+ rel=3D"noopener" style=3D" font-size: 14px; line-height: 1=2E4; =
+font-weight: 700; font-family: Arial, sans-serif; text-decoration: none; =
+color: #ffffff; text-transform: none; padding: 8px 16px; background: =
+#C20000; border-radius: 4px; border-radius: 4px; border: 1px solid #C20000;=
+ display: inline-block; mso-padding-alt: 0; " > <!--[if mso]><i =
+style=3D"letter-spacing: 5px; mso-font-width: -100%; mso-text-raise: =
+20pt;">&nbsp;</i><![endif]--> <span style=3D"mso-text-raise: 5pt;">READ =
+MORE</span> <!--[if mso]><i style=3D"letter-spacing: 5px; mso-font-width: =
+-100%;">&nbsp;</i><![endif]--> </a> </span> </div> </div> <!--[if =
+(mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> </tr> </table> <!=
+[endif]--> </div> </td> </tr> <tr> <td style=3D" padding:24px 0px 0px 0px; =
+display: block; width:100%; max-width: 600px; margin: auto; border-bottom: =
+2px solid #223435; " > <span style=3D" font-size: 17px; line-height: 1=2E4;=
+ font-weight: 700; font-family: Georgia, 'Times New Roman', serif; color: =
+#223435; text-transform: none; " > LIFESTYLE </span> </td> </tr> <tr> <td =
+style=3D" padding: 15px 0px 0px 0px; " > <div class=3D"block-grid" =
+style=3D" min-width: 320px; max-width: 600px; overflow-wrap: break-word; =
+word-wrap: break-word; word-break: break-word; Margin: 0 auto; " > <!--[if =
+(mso)|(IE)]> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;width:600px"> <tr =
+class=3D"layout-full-width" style=3D"background-color:#ffffff"> <!=
+[endif]--> <!--[if (mso)|(IE)]> <td align=3D"left" width=3D"200" =
+style=3D"background-color:#ffffff;width:200px; border-top: 0px solid =
+transparent; border-left: 0px solid transparent; border-bottom: 0px solid =
+transparent; border-right: 0px solid transparent;" valign=3D"top"> <!=
+[endif]--> <div class=3D"mobile_full mobile_block" style=3D"display: =
+table-cell; vertical-align: top; max-width: 320px; min-width: 200px; width:=
+ 200px;"> <table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"background-color:transparent;"> <tr> <td =
+class=3D"mobile_pb12" style=3D" padding: 0px 0px 0px 0px; " > <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/oyke0ZRSob" target=3D"_blank" rel=3D"noopener" style=3D"outline: =
+none;" tabindex=3D"-1"> <img class=3D"left mobile_full mobile_block" =
+border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/assets/uploads/2026/0=
+4/28/id6018062-FOOD-QUICKFIX-MCT7-600x450=2Ejpeg" alt=3D"Skillet-Toasted =
+Cheese Quesadilla" style=3D" line-height: inherit; text-decoration: none; =
+-ms-interpolation-mode: bicubic; height: auto; border: 0; max-width: 100%; =
+border-radius: 0px; " width=3D"180" > </a> </td> </tr> </table> </div> <!=
+--[if (mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> <td =
+align=3D"right" width=3D"400" style=3D"background-color:#ffffff;width:400px=
+; border-top: 0px solid transparent; border-left: 0px solid transparent; =
+border-bottom: 0px solid transparent; border-right: 0px solid transparent; =
+text-align: left" valign=3D"top"> <![endif]--> <div class=3D"mobile_full =
+mobile_block" style=3D"display: table-cell; vertical-align: top; max-width:=
+ 320px; min-width: 400px; width: 400px; "> <div> <span style=3D" =
+word-break: break-word; mso-line-height-alt: 17px; margin: 0;display: =
+block; padding: 0px 0px 16px 0px; text-align: left; " > <a =
+class=3D"titleText" href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ=
+0xM3/CmomL8JQ1/M4GqyiPFJq/oyke0ZRSob" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration:none;"> <span style=3D"word-break: =
+break-word;margin: 0;"> <span class=3D"mb_fz18 mb_lh25" style=3D" =
+font-size: 20px; line-height: 28px; font-weight: 400; font-family: Georgia,=
+ 'Times New Roman', serif; color: #333333; text-transform: none; " > =
+Skillet-Toasted Cheese Quesadilla </span> </span> </a> </span> </div> <div =
+class=3D"mobile_aligncenter mobile_pb12" align=3D"center" style=3D" =
+word-break: break-word; mso-line-height-alt: 19px; margin: 0; text-align: =
+center; padding: 15px 0px 0px 0px; " > <span class=3D"share_space " =
+style=3D"font-size: 16px;"> &nbsp; &nbsp; &nbsp; </span> </div> </div> <!=
+--[if (mso)|(IE)]> </td> <![endif]--> <!--[if (mso)|(IE)]> </tr> </table> <=
+![endif]--> </div> </td> </tr> <tr> <td style=3D" padding:24px 0px 0px 0px;=
+ display: block; width:100%; max-width: 600px; margin: auto; border-bottom:=
+ 2px solid #223435; " > <span style=3D" font-size: 17px; line-height: =
+1=2E4; font-weight: 700; font-family: Georgia, 'Times New Roman', serif; =
+color: #223435; text-transform: none; " > EPOCH FUN </span> </td> </tr> <tr=
+ class=3D"cta"> <td class=3D"" style=3D" padding:20px 0px 0px 0px; =
+width:100%; max-width: 600px; margin: auto; " > <table =
+role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D" width: =
+100%; text-transform: none; border-radius: 0px; " > <tr> <td style=3D" =
+mso-line-height: exactly; " > <span style=3D" text-transform: none; " > =
+<table class=3D"mobile_full" id=3D"games" width=3D"600" align=3D"center" =
+style=3D"table-layout:fixed;vertical-align:top;border-spacing:0;border-coll=
+apse:collapse;mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;f=
+ont-family:Inter,Arial,Sans-serif" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" valign=3D"top"> <tbody> <tr> <td align=3D"center" =
+style=3D"padding-left:10px;padding-right:10px;box-sizing:border-box"> =
+<table role=3D"presentation" style=3D"border-collapse:collapse;border-spaci=
+ng:0;text-align:left;min-width:320px;max-width:600px;overflow-wrap:break-wo=
+rd;word-wrap:break-word;word-break:break-word;margin:0 =
+auto;width:100%;box-sizing:border-box"> <tbody> <tr class=3D"section"> <td =
+class=3D"mobile_full mobileWhite" align=3D"left" style=3D"text-align:left;b=
+ackground-color:#fff"> <table role=3D"presentation" =
+style=3D"border-collapse:collapse;border-spacing:0;text-align:left;min-widt=
+h:320px;overflow-wrap:break-word;word-wrap:break-word;word-break:break-word=
+;margin:0 auto;max-width:600px;width:100%"> <tbody> <tr =
+class=3D"AuthorPost"> <td class=3D"mobile_pb8 desktop_pt12" =
+style=3D"padding-bottom:0"> <table width=3D"100%" cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"background-color:transparent;min-wi=
+dth:320px;overflow-wrap:break-word;word-wrap:break-word;word-break:break-wo=
+rd;Margin:0 auto"> <tbody> <tr class=3D"layout-full-width"> <td =
+class=3D"mobile_full mobile_block mobile_pb4" align=3D"left" width=3D"170" =
+style=3D"border-collapse:collapse;vertical-align:top;max-width:170px;min-wi=
+dth:170px;width:170px" valign=3D"top"> <a href=3D"https://lists=2Etheepocht=
+imes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/lEqcD6ofnY" =
+target=3D"_blank" style=3D"outline:0;text-decoration:none;display:block" =
+tabindex=3D"-1" align=3D"center"> <img src=3D"https://img=2Etheepochtimes=
+=2Eca/img/mb_game_2024_freecell2=2Ejpg" width=3D"190" =
+style=3D"width:190px;max-width:100%;height:auto;border-radius:5px 5px 0 0" =
+class=3D"mobile_full mobile_block left"> <div style=3D"color:#444;text-alig=
+n:center;font-family:Georgia;font-size:18px;font-style:normal;font-weight:7=
+00;line-height:normal;letter-spacing:-=2E18px;padding-top:6px">Freecell =
+Solitaire</div> <div align=3D"center" style=3D"color:#999;font-family:Arial=
+;font-size:12px;font-weight:400;line-height:normal;letter-spacing:-=2E12px;=
+padding-left:5px;padding-top:5px">Arrange cards by suit in ascending order =
+to win=2E</div> <div align=3D"center" style=3D"height:10px"></div> <table =
+cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"> <tbody> <tr> <td =
+align=3D"center" width=3D"21"></td> <td align=3D"center" width=3D"121" =
+style=3D"width:121px;max-width:121px;min-width:121px"> <div =
+style=3D"border:1px solid #3890CF;color:#3890CF;text-align:center;font-fami=
+ly:Inter,Arial;font-size:13px;font-style:normal;font-weight:700;line-height=
+:1;text-transform:uppercase;padding:10px 0;border-radius:99px;margin:0 =
+auto">PLAY</div> </td> <td align=3D"center" width=3D"21"></td> </tr> =
+</tbody> </table> <div align=3D"center" class=3D"desktop_hide" =
+style=3D"mso-hide: all; display: none; max-height: 0px; overflow: =
+hidden;height:24px"></div> </a> </td> <td class=3D"mobile_full mobile_block=
+ mobile_pb4" align=3D"left" width=3D"10" style=3D"border-collapse:collapse;=
+vertical-align:top;max-width:10px;min-width:10px;width:10px" =
+valign=3D"top"></td> <td class=3D"mobile_full mobile_block mobile_pb4" =
+align=3D"left" width=3D"170" style=3D"border-collapse:collapse;vertical-ali=
+gn:top;max-width:170px;min-width:170px;width:170px" valign=3D"top"> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/nLHWDIuSaR" target=3D"_blank" style=3D"outline:0;text-decoration:none=
+;display:block" tabindex=3D"-1" align=3D"center"> <img =
+src=3D"https://img=2Etheepochtimes=2Eca/img/mb_game_2024_find-dfference6=2E=
+jpg" width=3D"190" style=3D"width:190px;max-width:100%;height:auto;border-r=
+adius:5px 5px 0 0" class=3D"mobile_full mobile_block left"> <div =
+style=3D"color:#444;text-align:center;font-family:Georgia;font-size:18px;fo=
+nt-style:normal;font-weight:700;line-height:normal;letter-spacing:-=2E18px;=
+padding-top:6px">Spot the Difference</div> <div align=3D"center" =
+style=3D"color:#999;font-family:Arial;font-size:12px;font-weight:400;line-h=
+eight:normal;letter-spacing:-=2E12px;padding-left:5px;padding-top:5px">Find=
+ the differences between 2 images=2E</div> <div align=3D"center" =
+style=3D"height:10px"></div> <table cellpadding=3D"0" cellspacing=3D"0" =
+width=3D"100%"> <tbody> <tr> <td align=3D"center" width=3D"21"></td> <td =
+align=3D"center" width=3D"121" style=3D"width:121px;max-width:121px;min-wid=
+th:121px"> <div style=3D"border:1px solid #3890CF;color:#3890CF;text-align:=
+center;font-family:Inter,Arial;font-size:13px;font-style:normal;font-weight=
+:700;line-height:1;text-transform:uppercase;padding:10px =
+0;border-radius:99px;margin:0 auto">PLAY</div> </td> <td align=3D"center" =
+width=3D"21"></td> </tr> </tbody> </table> <div align=3D"center" =
+class=3D"desktop_hide" style=3D"mso-hide: all; display: none; max-height: =
+0px; overflow: hidden;height:24px"></div> </a> </td> <td =
+class=3D"mobile_full mobile_block mobile_pb4" align=3D"left" width=3D"10" =
+style=3D"border-collapse:collapse;vertical-align:top;max-width:10px;min-wid=
+th:10px;width:10px" valign=3D"top"></td> <td class=3D"mobile_full =
+mobile_block mobile_pb4" align=3D"left" width=3D"170" =
+style=3D"border-collapse:collapse;vertical-align:top;max-width:170px;min-wi=
+dth:170px;width:170px" valign=3D"top"> <a href=3D"https://lists=2Etheepocht=
+imes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/fF2wbhBKN4" =
+target=3D"_blank" style=3D"outline:0;text-decoration:none;display:block" =
+tabindex=3D"-1" align=3D"center"> <img src=3D"https://img=2Etheepochtimes=
+=2Eca/img/mb_game_2024_word-wipe3=2Ejpg" width=3D"190" =
+style=3D"width:190px;max-width:100%;height:auto;border-radius:5px 5px 0 0" =
+class=3D"mobile_full mobile_block left"> <div style=3D"color:#444;text-alig=
+n:center;font-family:Georgia;font-size:18px;font-style:normal;font-weight:7=
+00;line-height:normal;letter-spacing:-=2E18px;padding-top:6px">Word =
+Wipe</div> <div align=3D"center" style=3D"color:#999;font-family:Arial;font=
+-size:12px;font-weight:400;line-height:normal;letter-spacing:-=2E12px;paddi=
+ng-left:5px;padding-top:5px">Create words to eliminate tiles=2E</div> <div =
+align=3D"center" style=3D"height:24px"></div> <table cellpadding=3D"0" =
+cellspacing=3D"0" width=3D"100%"> <tbody> <tr> <td align=3D"center" =
+width=3D"21"></td> <td align=3D"center" width=3D"121" =
+style=3D"width:121px;max-width:121px;min-width:121px"> <div =
+style=3D"border:1px solid #3890CF;color:#3890CF;text-align:center;font-fami=
+ly:Inter,Arial;font-size:13px;font-style:normal;font-weight:700;line-height=
+:1;text-transform:uppercase;padding:10px 0;border-radius:99px;margin:0 =
+auto">PLAY</div> </td> <td align=3D"center" width=3D"21"></td> </tr> =
+</tbody> </table> <div align=3D"center" class=3D"desktop_hide" =
+style=3D"mso-hide: all; display: none; max-height: 0px; overflow: =
+hidden;height:24px"></div> </a> </td> </tr> </tbody> </table> </td> </tr> =
+</tbody> </table> </td> </tr> </tbody> </table> </td> </tr> </tbody> =
+</table> </span> </td> </tr> </table> </td> </tr> </table> </td> </tr> <tr>=
+ <td align=3D"center" style=3D"padding:0; " > <table role=3D"presentation" =
+style=3D" border-collapse:collapse; border-spacing:0; text-align:left; =
+min-width: 320px; max-width:  600px ; overflow-wrap: break-word; word-wrap:=
+ break-word; word-break: break-word; margin: 0 auto; width: 100%; =
+background-color: #ffffff; " > <tr> <td align=3D"center" class=3D" =
+forward-signup mobile_pt30 " style=3D" padding: 24px 0px 20px 0px; " > =
+<table class=3D"w100" width=3D"100%" align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" style=3D" border-collapse: collapse !=
+important; margin-top: 0 !important; margin-bottom: 0 !important; =
+margin-right: auto !important; margin-left: auto !important; table-layout: =
+fixed; "> <tr> <td style=3D"width:100%;"> <table width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D" border-collapse:=
+ collapse !important;"> <tr> <td style=3D" border-top: 1px solid #DBDBDB; =
+border-bottom: 1px solid #DBDBDB; " > <table width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" style=3D"padding: 23px 0px 23px 0px;"> =
+<tr> <td class=3D"footer-share"> <table class=3D"w100" width=3D"100%" =
+align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+style=3D"border-collapse: collapse !important;"> <tr> <td class=3D"td =
+tdfirst" valign=3D"top" align=3D"center" width=3D"33%"> <div> <span =
+style=3D" font-size: 17px; line-height: 20px; font-family: Arial, =
+sans-serif; color: #333333; text-transform: none; " > Share this email =
+<span class=3D"mobile_hide"><br/></span>with a friend=2E </span> </div> =
+<div style=3D"display: block;height: 12px;"></div> <div> <a href=3D"mailto:=
+?subject=3DCheck%20out%20this%20story%20from%20The%20Epoch%20Times&body=3DE=
+pochTV%3A%20Debanking%20Is%20the%20New%20World%20Gulag%0A%0ARead%20more%3A%=
+0A%0Ahttps%3A%2F%2Fwww=2Eyoutube=2Ecom%2Fwatch%3Fv%3DBbAm3z3Gbpc%3Futm_sour=
+ce%3DGoodevening%26src_src%3DGoodevening%26utm_campaign%3Dgv-2026-04-30%26s=
+rc_cmp%3Dgv-2026-04-30%26utm_medium%3Demail%26est%3D%5BEMAIL_SECURE_LINK%5D=
+%0D%0A%0D%0ASubscribe%20to%20The%20Epoch%20Times%20newsletters%3A%20https%3=
+A%2F%2Fept=2Ems%2Fnewsletters" target=3D"_blank" rel=3D"noopener" style=3D"=
+ font-size: 17px; line-height: 20px; font-family: Arial, sans-serif; =
+text-decoration: underline; color: #333333; text-transform: none; =
+text-decoration:  underline ; color: #1c3b62; font-weight: 700; " > Forward=
+ </a> </div> </td> <td class=3D"td tdmiddle" valign=3D"top" =
+align=3D"center" width=3D"33%" style=3D" border-left: 1px solid #DBDBDB; " =
+> <div> <span style=3D" font-size: 17px; line-height: 20px; font-family: =
+Arial, sans-serif; color: #333333; text-transform: none; " > Received this =
+email <span class=3D"mobile_hide"><br/></span>from a friend? </span> </div>=
+ <div style=3D"display: block;height: 12px;"></div> <div> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/Oe1lRqAYc" target=3D"_blank" rel=3D"noopener" style=3D" font-size: =
+17px; line-height: 20px; font-family: Arial, sans-serif; text-decoration: =
+underline; color: #333333; text-transform: none; text-decoration:  =
+underline ; color: #1c3b62; font-weight: 700; " > Subscribe </a> </div> =
+</td> <td class=3D"td tdlast" valign=3D"top" align=3D"center" width=3D"33%"=
+ style=3D" border-left: 1px solid #DBDBDB; " > <div> <span style=3D" =
+font-size: 17px; line-height: 20px; font-family: Arial, sans-serif; color: =
+#333333; text-transform: none; " > Trouble viewing this <span =
+class=3D"mobile_hide"><br/></span>email? </span> </div> <div =
+style=3D"display: block;height: 12px;"></div> <div> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/archive/OrtbJ0xM3/CmomL8JQ1/M4G=
+qyiPFJq" target=3D"_blank" rel=3D"noopener" style=3D" font-size: 17px; =
+line-height: 20px; font-family: Arial, sans-serif; text-decoration: =
+underline; color: #333333; text-transform: none; text-decoration:  =
+underline ; color: #1c3b62; font-weight: 700; " > View in browser </a> =
+</div> </td> </tr> </table> </td> </tr> </table> </td> </tr> </table> </td>=
+ </tr> </table> </td> </tr> <tr> <td align=3D"center" =
+style=3D"padding:0;width:100%;text-align: center;"> <div style=3D" padding:=
+ 0px 0px 20px 0px; border-bottom:  1px  solid #DBDBDB; " > <div =
+style=3D"padding:0px 0px 10px 0px;"> <span style=3D" font-size: 14px; =
+line-height: 1=2E2; font-family: Arial, sans-serif; color: #555555; =
+text-transform: none; " > Advertisement: </span> </div> <div> <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/BWFRhTNeR" target=3D"_blank" rel=3D"noopener" =
+style=3D"text-decoration: none;"> <img class=3D"center autowidth " =
+align=3D"center" border=3D"0" src=3D"https://img=2Etheepochtimes=2Ecom/asse=
+ts/uploads/2026/04/24/id6016629-0430-Bottom-600by600-text=2Ejpg" =
+alt=3D"sponsor" style=3D" text-decoration: none; -ms-interpolation-mode: =
+bicubic; height: auto; border: 0; width: 600px; display: block; margin: =
+auto; " width=3D"600" > </a> </div> </div> </td> </tr> <tr> <td =
+style=3D"padding:0;" align=3D" left "> <table class=3D"mobile_full" =
+role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+style=3D"border-collapse:collapse;border-spacing:0; margin: 0 =
+auto;overflow-wrap: break-word;word-wrap: break-word;word-break: =
+break-word; text-align: left ; min-width: 320px;max-width: 100%;width: =
+600px; background-color: #ffffff; " > <tr> <td align=3D" left " style=3D" =
+padding: 24px 0 0; background-color: #ffffff; font-size: 12px; line-height:=
+ 1=2E5; font-family: Arial, sans-serif; color: rgba(51, 51, 51, 0=2E5); =
+text-transform: none; " > Copyright =C2=A9 2026 The Epoch Times, All rights=
+ reserved=2E </td> </tr> </table> </td> </tr> <tr> <td style=3D"padding:0;"=
+ align=3D" left "> <table class=3D"mobile_full" role=3D"presentation" =
+border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-collapse:c=
+ollapse;border-spacing:0; margin: 0 auto;overflow-wrap: =
+break-word;word-wrap: break-word;word-break: break-word; text-align: left ;=
+ min-width: 320px;max-width: 100%;width: 600px; background-color: #ffffff; =
+" > <tr> <td align=3D" left " style=3D" padding: 24px 0 0; padding-top: =
+0px; padding-bottom: 0px; background-color: #ffffff; font-size: 12px; =
+line-height: 1=2E5; font-family: Arial, sans-serif; color: rgba(51, 51, 51,=
+ 0=2E5); text-transform: none; " > The Epoch Times=2E 229 W=2E 28 St=2E =
+Fl=2E 7 New York, NY 10001 | <a href=3D"https://lists=2Etheepochtimes=2Ecom=
+/links/OrtbJ0xM3/CmomL8JQ1/M4GqyiPFJq/eKhTpvFuSM" target=3D"_blank" =
+rel=3D"noopener" style=3D" font-size: 12px; line-height: 1=2E5; =
+font-family: Arial, sans-serif; text-decoration: underline; color: rgba(51,=
+ 51, 51, 0=2E5); text-transform: none; text-decoration:  underline ; color:=
+ #D8730E; " > Contact Us </a> </td> </tr> </table> </td> </tr> <tr> <td =
+style=3D"padding:0;" align=3D" left "> <table class=3D"mobile_full" =
+role=3D"presentation" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+style=3D"border-collapse:collapse;border-spacing:0; margin: 0 =
+auto;overflow-wrap: break-word;word-wrap: break-word;word-break: =
+break-word; text-align: left ; min-width: 320px;max-width: 100%;width: =
+600px; background-color: #ffffff; " > <tr> <td align=3D" left " style=3D" =
+background-color: #ffffff; padding: 24px 0 0; font-size: 12px; line-height:=
+ 1=2E5; font-family: Arial, sans-serif; color: rgba(51, 51, 51, 0=2E5); =
+text-transform: none; " > * <span style=3D" font-size: 12px; line-height: =
+1=2E5; font-family: Arial, sans-serif; color: rgba(51, 51, 51, 0=2E5); =
+text-transform: none; " > When sharing an article, giftaccess@TheEpochTimes=
+=2Ecom is added to the list of recipients=2E If your friend is not already =
+a subscriber, we will send them a special link for free access to the =
+article=2E </span> <br /><br />Our <strong>Good Evening </strong> =
+newsletter helps you catch up on the big stories of the day followed by =
+lifestyle and uplifting content=2E Manage your email preferences <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqy=
+iPFJq/gtJDXKkpW" target=3D"_blank" style=3D"color: rgba(218, 121, 30, 1); =
+text-decoration: underline;">here</a> or unsubscribe from Good Evening <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/subscription/CmomL8JQ1/unsubscr=
+ibe/M4GqyiPFJq?c=3DOrtbJ0xM3" target=3D"_blank" style=3D"color: rgba(218, =
+121, 30, 1); text-decoration: underline;">here</a>=2E </p> </p> <br><br> =
+</td> </tr> </table> </td> </tr> </table> </td> </tr> </tbody> </table> <!=
+--[if mso | IE]></td></tr></table><![endif]--> </div> <img =
+src=3D"https://lists=2Etheepochtimes=2Ecom/links/OrtbJ0xM3/CmomL8JQ1/M4Gqyi=
+PFJq" width=3D"1" height=3D"1" alt=3D"mt"></body> =
+</html>=20

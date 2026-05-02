@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Debanking Is the New World Gulag.eml",
+  "_description": "Debanking editorial newsletter — must not trigger Bank Account indicator",
+  "modules": {
+    "credentials": {
+      "absentCategories": ["Bank Account"]
+    }
+  }
+}
