@@ -242,7 +242,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 517;
+var BUILD_NUMBER = 518;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -818,7 +818,10 @@ var SUPPORT_HOTLINE_RE = /customer\s+(?:support|service|care)\s+(?:hotline|line|
 // SUPPORT_HOTLINE_RE match, indicate the email is passively directing the reader
 // to the sender's own support resource rather than baiting them with a fake
 // hotline.  When this matches the lookbehind window, Check D is suppressed.
-var HOTLINE_PASSIVE_RE = /\bdirected\s+to\b|\bfor\s+(?:your\s+)?(?:questions?|assistance)\b|\bquestions?\s+can\s+be\b|\breach\s+(?:us|our)\b/i;
+// "call our" / "contact our" use the possessive "our" to signal the sender is
+// providing their own contact info.  "please call" is a polite offering rather
+// than a pressure tactic.
+var HOTLINE_PASSIVE_RE = /\bdirected\s+to\b|\bfor\s+(?:your\s+)?(?:questions?|assistance)\b|\bquestions?\s+can\s+be\b|\breach\s+(?:us|our)\b|\bcall\s+our\b|\bplease\s+call\b|\bcontact\s+our\b/i;
 
 // UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
 // phishing attacks to their visually equivalent ASCII characters.  Used by

@@ -1,0 +1,1566 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp152814qtb;
+        Fri, 1 May 2026 07:11:56 -0700 (PDT)
+X-Received: by 2002:a05:620a:2591:b0:8d8:ba4a:596c with SMTP id af79cd13be357-8fa8961620dmr1179215585a.51.1777644716156;
+        Fri, 01 May 2026 07:11:56 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777644716; cv=none;
+        d=google.com; s=arc-20240605;
+        b=b5jklyAiI2Gt412E2m5al+xH0Kir5rwtEnTay1pcj5oCJ9qvJC7r6ISuQc02GwPYEg
+         U7TYAUcqXway4BdtanGyYIpdvbKkWul80gWD7OKujv5rqXSKZU0OC8LCikxhInzz/2c0
+         oO56WCgoA47Ecxjv5SwkFMYIb8hDw4EQ4qhH5E/ILXClyba2H+o3LZbMM9+I9SZivAU7
+         qqXLIQoJSOHo5ibTE5uG7RBOnvtTdEKtkBcmzhRRWM/tGIq8kfUN8SX4jWrn0iLD/TSZ
+         6dnTOPhJfa8u/fK1jjxPN6G5wrnjDkk0NHbFvehTZS//EC2D86EWfOhrzk3ebeueGar/
+         +adA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:reply-to:mime-version:list-unsubscribe-post
+         :list-unsubscribe:date:subject:to:from:dkim-signature:dkim-signature;
+        bh=DowrEm6dbWl4SOkJAff9OGvtbcLireJLGtnM3xA7DgA=;
+        fh=f2En5Twst2a7ymbI0dX8cWVUJRGptGiMppClQQqFs6Q=;
+        b=bwUAD9XG8bh5RNDy3NXXsFZQGWeaXWOWFRK3tPIQRr4+KpFESzFCxdnkQJXr2FohT7
+         lUXL/i4OM1yMZ8OcinnhWHFRmglA7XQ0rOM1EUiQdULL5v5gNzju+5PKsPLFGYhvODJg
+         5+rkv4DR6LkxhCCx7O3xKigZlakqItoZ/e6QRwR/d3efvzJXL2jA+na7Qt7FGanFLpzr
+         KnlATs7TtEbMhyzDaC9qSlcT/6Ws5yVsfYMaK78d1R8gdcwdW2eYOCmZWKVWTNflJSxB
+         cuzxx/WEvB/gPdICmzOuAZmic6X7y/v9EI4cA8dF9+54yrFuFdXQ98TTI571DY7URxgf
+         cehw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@e.krogermail.com header.s=200608 header.b=tkvC0ydX;
+       dkim=pass header.i=@s7.y.mc.salesforce.com header.s=fbldkim7 header.b=MkrS4HEW;
+       spf=pass (google.com: domain of bounce-gqsecko53qzufn2zvpxomagcre.70251@bounce.e.krogermail.com designates 136.147.130.143 as permitted sender) smtp.mailfrom=bounce-GQSECKO53QZUFN2ZVPXOMAGCRE.70251@bounce.e.krogermail.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=e.krogermail.com
+Return-Path: <bounce-GQSECKO53QZUFN2ZVPXOMAGCRE.70251@bounce.e.krogermail.com>
+Received: from mta12.e.krogermail.com (mta12.e.krogermail.com. [136.147.130.143])
+        by mx.google.com with ESMTPS id af79cd13be357-8fc28e98875si194192185a.73.2026.05.01.07.11.55
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 01 May 2026 07:11:56 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-gqsecko53qzufn2zvpxomagcre.70251@bounce.e.krogermail.com designates 136.147.130.143 as permitted sender) client-ip=136.147.130.143;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@e.krogermail.com header.s=200608 header.b=tkvC0ydX;
+       dkim=pass header.i=@s7.y.mc.salesforce.com header.s=fbldkim7 header.b=MkrS4HEW;
+       spf=pass (google.com: domain of bounce-gqsecko53qzufn2zvpxomagcre.70251@bounce.e.krogermail.com designates 136.147.130.143 as permitted sender) smtp.mailfrom=bounce-GQSECKO53QZUFN2ZVPXOMAGCRE.70251@bounce.e.krogermail.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=e.krogermail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=e.krogermail.com;
+ h=From:To:Subject:Date:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:
+ Reply-To:Message-ID:Content-Type; i=email@e.krogermail.com;
+ bh=DowrEm6dbWl4SOkJAff9OGvtbcLireJLGtnM3xA7DgA=;
+ b=tkvC0ydXO4Q2szKZL21hFMIK2cNZ97BvKWb9tsEyyZA8IQzorV0hwPNCLBUJHCHUV+QsRnSiDfY7
+   5wCmqPdSxID/r3SDUk1nSmrOJ0vnzRP4fQiTm7+QYloAjSDgdN9JjaptMPiHDNnDDKYvCZIXotPf
+   pR+bZmLDlUsIIUGhOUI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim7; d=s7.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Unsubscribe:MIME-Version:Reply-To:Message-ID:
+ Content-Type;
+ bh=DowrEm6dbWl4SOkJAff9OGvtbcLireJLGtnM3xA7DgA=;
+ b=MkrS4HEWiuLmMc6uFL9D9f37hZhIsXy2aYp76sp7HXHK2DBH+vSYEdMPq8OPnDOv2a4v0dW//eYM
+   Sg9JKwv+HrZbFYopCns58T57hfGLEiBe3eyQI9QcWeSR4U/QIn4pAcQlhAUMqbKahCngDE0VpsHx
+   4N0t1vOi/Ako/lQ62bw7oSTF78mdwrqiORxERClM+k1EnJipsCJjrZ+0B+qHEmi5BjRnOkNPD26A
+   qN6BYOD2oO56TbYslCS7mVJ1BtMk50gLlJRksQ7N3T6lE6FTR4TC44uPKSLeIpsxDnAGjaoMsYBu
+   p825IIsThI8khAMTfLWi6PP9iVfLdj4HoE07dA==
+Received: by mta12.e.krogermail.com id huiqao2fmd47 for <mgrand@markgrand.com>; Fri, 1 May 2026 14:11:55 +0000 (envelope-from <bounce-GQSECKO53QZUFN2ZVPXOMAGCRE.70251@bounce.e.krogermail.com>)
+From: "Kroger Boost" <email@e.krogermail.com>
+To: <mgrand@markgrand.com>
+Subject: =?UTF-8?B?Qm9vc3QgTWVtYmVyOiBTYXZlIDEwJSBvbiBNZWF0IGFuZCBTZWFm?=
+ =?UTF-8?B?b29kIPCfkrUgfCBCb29zdCBTdHJlYW1pbmcgQmVuZWZpdA==?=
+Date: Fri, 01 May 2026 08:11:54 -0600
+List-Unsubscribe: <https://click.e.krogermail.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI3MjAwNDI4IiwicyI6IjMyMzU1NDY0IiwibGlkIjoiMTg4IiwiaiI6IjQxOTI2NDUiLCJqYiI6IjEwMDciLCJkIjoiNzAyNTEifQ.soj8HVAn2tyMkVrxHP571hNNtqBJgKWE16joRIlLwzQ>, <mailto:leave-TYKW6OQGOTTELCEDDLNKD7YQVM.70251@leave.e.krogermail.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+MIME-Version: 1.0
+X-SFMC-Stack: 7
+x-job: 7200428_4192645
+Reply-To: "Kroger Boost" <reply-6EURNQNUCOHEDKOKZL53QJND4A.70251@e.krogermail.com>
+Message-ID: <cadb4347-eeef-4750-894d-b6027ea140d1@atl1s07mta3189.xt.local>
+Content-Type: multipart/alternative;
+	boundary="fQjylaD3XuQY=_?:"
+
+This is a multi-part message in MIME format.
+
+--fQjylaD3XuQY=_?:
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+[{
+ "@context": "http://schema.org/",
+ "@type": "Organization",
+ "name": "kroger",
+ "logo": "https://image.e.krogermail.com/lib/fe9813727564007f7d/m/16/Kroger_logo_Gmail_48x48px.png"
+},
+{
+ "@context": "http://schema.org/",
+ "@type": "EmailMessage",
+ "subjectLine": ""
+},
+{
+ "@context": "http://schema.org/",
+ "@type": "DiscountOffer",
+ "description": "",
+ "discountCode": "",
+ "availabilityStarts": "",
+ "availabilityEnds": ""
+},
+{
+ // GIF & WEBP images are not supported and will be filtered out.
+ // Sample image is 538x138, 3.9 aspect ratio
+ "@context": "http://schema.org/",
+ "@type": "PromotionCard",
+ "image": ""
+}]
+
+
+
+
+ Take advantage of these member-exclusive savings through 5/5.
+  &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj;
+ &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; &zwnj; 
+  
+ 
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo01PjBoN4bSs7zs69leUyCb0R3qr0DWvjsY1oSoirs2XGXOT6_QSLEDIH7ctDf0mK-u0j8cXSdUiUGp5KHIVOV8mJMlvTxrQ 
+View in your browser
+ 
+ 
+
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo1pUlOXrdghm6BakgdoptCcmp3FbXWrTZslHNioFqgHqB8-ruipP9UQDQaMwseFNVf64dqm0bpaZQ0WB1AP6mZVvVPlnnlMtO47MI 
+
+
+
+ 
+
+ 
+ 
+ 
+  
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo21eSZGLK_Frn_pQu9aTRDySp0Z2SOIVdHofPzbh6U_KfWt73cGetfZWsYGRKNpYXG1glY3qfMLeCce7o-IKlbC84LsZ7sXDEMUc4 
+
+ 
+ 
+  
+ 
+ 
+ 
+ 
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+  
+
+
+
+
+
+
+ 
+
+ 
+
+  
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo3VeMZ5pUwcP2_uMQxKek-HbrsG_sTLVv-7J4DJzf1U15OSq83fWvcxYnB1B1FtpHwWTb_r5pdO7kq0Y_AHHqIqfvvydNoVWAWWjo 
+
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+ <span style="font-size:30px;line-height:34px;font-weight:bold;">10% Off Meat and Seafood*</span>
+ 
+
+
+
+
+
+
+
+
+
+ 
+ 
+
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo40cYfl8vtBqkXF9gocTF0jmoI11F1N_UOWD3ijM_1rcJgOr4Q55Wq2d6lT1wZqrHT5BMpvPjQ6coKiDB4czNI0ve6cNxAermlwIQ 
+
+ Clip Coupon
+  
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+  
+
+
+
+
+
+
+
+
+
+Boost member, you can enjoy these exclusive savings through 5/5, with your digital coupon.
+ 
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+
+
+ 
+
+ 
+
+  
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo69NIcE9z7587T4G-FnnlZwGI2dZLw_484qablKf2DwrAJQvJSxYfVAVHpfHGwBDEgK_MhWTRMgYingo3SmOwOb2BXYPu-6geXlPM 
+
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+
+
+
+Hey Boost member… your choice of 6 months of Disney+, Hulu, or ESPN+ is now included with your Boost membership.*
+ <br><br>
+ You can also upgrade your membership to enjoy ongoing streaming favorites. Thanks for being a Boost member.
+ 
+
+
+
+
+
+
+ 
+ 
+
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo7uSJ6mR6_xEJwyq5OtXw7IQZzkAsNG63xaQNfHMzk-sWZqK1G6LJ6KY9rks2nBy01GsfOou-iB309a2m4vy6N0ZHNEirL8MZBYcw 
+
+ Activate Now
+  
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+ 
+
+ 
+
+  
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo8nqPrqbnCLZkl1ZIOGXNdYWqv_oZv1MHII24_vc5n2k6-_kR_vjSou-GctWdEmArhzSbIeiWxVwr7ut6HsvXJcNMUGeX7ITpiaX0 
+
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+
+
+
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+  
+
+ 
+ 
+
+  
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo9k8lIuNrrqIqcrGFvxke292W_tTVTh50SJe3iE1m_qpt0EYE9A7GwfdjELl-FnkJ5e-Hlq-kePIpR-GRufvio3vxiUeEr41UDX-M 
+
+
+ 
+ 
+ 
+  Let Us Know if You’re Enjoying Boost &nbsp;&nbsp;<img valign='absmiddle' src='https://image.e.krogermail.com/lib/fe9813727564007f7d/m/29/94afde75-71cc-4b47-81f7-2c8b74112545.png'  width='17' style='display: inline; border: none; height:auto'>
+ 
+ 
+ 
+ 
+ 
+
+
+
+
+ 
+
+ 
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+  
+
+
+
+
+
+
+
+
+
+Need help with your Boost membership? Please call our Boost customer service line at 833-557-4278, or <a href='https://www.kroger.com/membership/management' target='_blank' style='text-decoration:underline;color:#ffffff;'>click here</a> to manage your membership.
+ 
+
+
+
+
+
+
+
+
+
+ 
+ 
+ 
+ 
+
+
+ 
+
+ 
+
+ 
+ 
+ 
+
+ 
+
+
+
+
+
+
+ 
+
+
+
+
+
+
+ 
+
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo_2PHRSFldMEzULnlksI1cylTfypat0IZcEABOrMORNoQgdqYaaleDOI1DQQlZ8rKRMDeulqqAwkqKOPytLXuO5Kd0ocaKALfeek8 
+Digital Coupons 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpA9hZDKxVHStQqZgN22CdZYSViYP-v1yqPVGABGIPO0FKSYgSTt1SRaXhZXTgOQdZw8w2p1EhArZuoMzQTBSjBrp5QhpVoidjtw-I 
+Weekly Ad 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpBEkuQjsa0HlWI4aQEEuGNPvPEyuqxghVTsz6UfyBImOu74E-i0yFLpBOYjLRuNsh6at-SzrCknyps-fywTbGCi19BIGcTNQLv27I 
+See All Deals 
+
+ 
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpCH7omr7JGGBf7IDmWSkXehlqzyWTovDpLtrC0-qKi0vP20967PpgIm0KdhnvCFnsBtjNl4hNEfueBkSnwt3DQAXcRdF5DSVSAFuQ 
+Digital Coupons 
+ 
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpDsQoLPNNAEvIABH3mJjaVjPoRJ1_-RMyH86uiCTPj9IfuA72s5tISzcWRhlenpk0fzMeSlW_RopcrqbGKi-z8DH7BUUfI9UTci3w 
+Weekly Ad 
+ 
+ 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpE8uaitmuEa39GpLdacD5zu1bRbsr_nwldtSXCLOGHoW6EYUSjPHrTESeB2hgSFoC3QxRRhnazJnCfcmrsAx0ezBjSLHew-ff17qw 
+See All Deals 
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpFQxNMfc7b1_-3TgDrYn56HkMhbgH-gzqvasD27JZB0yHc6hJotQqzlkER-yYDDpchldgELnKyDdS2t_w8-UqaTEeMRiyCZ45njiQ 
+Account Preferences
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpGZsLcPr7lOB6mWeAI8s8NaYTPa5UEP9hVeoDN9792draeIDPPPXiRbq_3hM0PYm3CjB-ht9uozeCp8cN2MLoVmK7YPDHoyiRHsJk 
+Give Email Feedback
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpH5zL8CkSj1VU1WnyLq9r5VxCKQX0NAftjeAILhL44HmUR7CPSRg2X55BGIxTub4jvakD1mvVwmLATSOqrcbh_kP3K8YWlaHyldKw 
+Contact Us
+
+ https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpI-iwI8cPG7TrzD9bCux2TsMHNkdq6aCkE8MaPCk5vSvlyoGsxL6W_SGMi4QBPCF68Is7cOaCoLxAPRfw3CFaPQgJs-wW5VM5tu24 
+
+
+ 
+ https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpJ2QP9G1TdzIlO7HZkVLxLuLQL4pDV3OhaxzLuwrUh9OBwdZaumfyXLoMD3fv_kev3lGbZFlJcnJbwVx-Xn6b0edTyD5XdGGpWOZU 
+
+
+ 
+ 
+
+ https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpK1cmMErraiEz0ubpCFNZcEI2QeKG-a0A_lqiOiTM4F9uQ1i6xbFAe5nZiYFKg8y3Ny9ObfH_01YpEgMewLOkYTgGcVTZ6w72wLD8 
+
+
+ 
+ https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpL5tkq-NzKum6Bmh5Pwt_XRdNGUsxlk8DRYgLRnYwof8GDwhwitzQc2vdzyKus1ZlmO4fD_SJ8NKFoDpByFg1WQfqAAahcBIU6VGs 
+
+
+ 
+ 
+
+<b>*10% Off Meat & Seafood:</b> Redeem the coupon unlimited times 4/29-5/5 only. Use unlimited times in a single transaction, while supplies last. Must have an active Boost membership to redeem.<div style='padding-top:5px;'><strong>*</strong>Boost Streaming Benefit: U.S. only. Must be 18+. New or returning subscribers only. Disney+, Hulu, and ESPN+ (all with ads) subscriptions only. You agree that your Boost membership status will be shared with The Walt Disney Company. After promo period, $69 plan auto-renews at then-current monthly retail price (plus tax, where applicable) until canceled. Cancel anytime, through your account settings or by contacting us, effective at the end of your billing period. Disney+, Hulu and ESPN+ is subject to 
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzo56zj-hZ-rsCHclsbQ-5f2tSFb2hhQqEYayirOohPSHOnIC17mCACj54LhrGcnGH15uVvGGHuNSK5g6efxc4Le_ZoNHWChCQ 
+the Disney+, ESPN+ and Hulu Subscriber Agreement . May not be combined with any other offers, coupons, discounts or promotions. Valid for Annual Boost Members only. Restrictions apply. (c) 2026 Disney and its related entities.</div><div style='padding-top:5px;'><span style='font-weight:bold;'>*Prices and Promotions:</span> All prices and promotions valid with Shopper’s Card, digital account or Alt ID. Select offers valid only with digital coupon. Prices and availability may vary by store.</div>
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpMPwnKguxSYMYn9OrtxD6vqq59GzWzo5uQvywyJhCeaHueS7Yr-6hRjKqtK0EqXjWTIPF3udd3TttktEQ05MMO9nfY6NruSbdJVsA 
+Unsubscribe/
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpNzGCLtEX2n9CdIQghLEylGHPY_R3Iu_RsdXDMH6YvDj04cR7mN9IDFNr9iKVLLw91NSre5RNa_BRJ_k3CwdmlxzgX1_rqQWKdYwg 
+Privacy Policy/
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpOqhPbJqm6N4sVUdRuu19EJ-vsMvkaaUP3kqnrEnMohU7M4c_NLxup03JL1BxVFopr_qqUggz2oWWdSHLrVqEdO6mKMuOt7HXwMJY 
+Terms & Conditions
+
+ 
+ This email was sent to: 
+mailto:mgrand@markgrand.com 
+mgrand@markgrand.com 
+
+ (c) Copyright 2026 The Kroger Co. 1014 Vine St. Cincinnati, OH, 45202. All Rights Reserved.
+ 
+
+Get the App
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpP08ykQNfmUJ7ONAVFmpNAwiYRdpf2T1YlvuBsdlqBh7M5cmOBfyS3zlfcoRoFXb-kZ7y2AbI5oLnTdT4A3EnAuIWmG2bvUwx_uGU 
+
+https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpQQL56ityU3uEMoxmo8FoGR4yGwGbY2SixaEykuWR0Sp98J_cqLhPadrtrIf9xn_crkzlMxnxXi-zVFvdrnggumnnIsDgtfsLhbSg
+
+ 
+ 
+ 
+ 
+
+
+  
+
+
+
+ The Kroger Co. 1014 Vine St. Cincinnati OH 45202 US
+
+https://click.e.krogermail.com/profile_center.aspx?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzpRtt2ehTS5Td1vxa60dhojbMYJUO24QKHvRQGR-lCRR2aDGhMuZGt6JaVPJI0VQ9pBtGhH7WUL3UDzCRPNQ9aCuOAx9BnNLCX4Hwmpwc8s1gYC 
+Update Profile 
+
+
+--fQjylaD3XuQY=_?:
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+ 
+
+ 
+
+<!DOCTYPE html>
+<html lang="en" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+
+<title></title>
+
+<style type="text/css">
+/* CSS_General */
+@media screen { 
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url(https://krogercdn.com/fonts/nunito-v16-latin-regular.woff) format('woff');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Nunito';
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url(https://krogercdn.com/fonts/nunito-v16-latin-700.woff) format('woff');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+  }
+  
+  /* client */
+  body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+
+  img { -ms-interpolation-mode: bicubic; }
+
+  /* begin blue links */
+  a[x-apple-data-detectors] { 
+    color: inherit !important; 
+    text-decoration: none !important; 
+    font-size: inherit !important; 
+    font-family: inherit !important; 
+    font-weight: inherit !important; 
+    line-height: inherit !important; 
+  }
+  
+  u + #body a {
+    color: inherit !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+ 
+  #MessageViewBody a {
+    color: inherit !important;
+    font-size: inherit !important;
+    font-family: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+  }
+
+  .blueLinks a { 
+    color: inherit !important; 
+    text-decoration: none !important; 
+  }
+  /* end blue links */
+
+  /* reset */
+  img {outline:none;} /* Remove the borders that appear when linking images with "border:none" and "outline:none" */
+
+  a img {border:none;}
+
+  table td { border-collapse: collapse; }
+
+  body { height: 100% !important; margin: 0 !important; padding: 0 !important; width: 100% !important; }
+
+
+  @media only screen and (max-width: 480px) {
+    .emailContainer {width: 100% !important; min-width: 100% !important;}
+    .container {width: 100% !important;}
+    .headline {font-size: 25px !important;}
+    .body-text {font-size: 18px !important;}
+    .mobile-hidden {display: none !important;}
+    .show {display: block !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; width: auto !important; max-height: inherit !important;}
+    .photo {width: 100% !important; height: auto !important;}
+    .stack01 {width:100% !important; display:table-header-group !important;}
+    .stack02 {width:100% !important; display:table-footer-group !important;}
+    .drop {display:block !important; width:100% !important;}
+    .lr07 {padding-left:7% !important; padding-right:7% !important;}
+    .lr04 {padding-left:4% !important; padding-right:4% !important;}
+    .lr02 {padding-left:2% !important; padding-right:2% !important;}
+    .lrNull {padding-left:0% !important; padding-right:0% !important;}
+    .topNull {padding-top:0px !important;}
+    .bottomNull {padding-bottom:0px !important;}
+    .mobileBreak {display:block !important;}
+    .fullWidthButton {width:100% !important; height:44px !important; line-height:44px !important; font-size:15px !important;}
+    .borderBottomNull {border-bottom: 0px !important;}
+    .socialParent {width: 60% !important; margin-right: auto !important; margin-left: auto !important}
+    .socialIcons {width:31px !important; height: 31px !important;}
+    .footer01 {display:block !important; width:100% !important; text-align:center !important; padding: 0px 0px 0px !important; margin-left: auto !important; margin-right: auto !important;}
+    .footer02 {display:block !important; width:100% !important; text-align:center !important; padding: 5px 0px 0px !important;}
+    .myLocation01 {width: 20% !important;}
+    .myLocation02 {width: 76% !important;}
+    .lineHeight14 {line-height: 14px !important;}
+    .orderDetailStack {width:100% !important; display:block !important; border-bottom:1px solid #e6e7e8 !important; padding:10px 0px !important;}
+    .paddingRight02 {padding-right: 2% !important;}
+    .alignCenter {padding-left: 0px !important; padding-right: 0px !important; text-align:center !important; margin-left: auto !important; margin-right: auto !important;}
+    .bgWipe {background: url('https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/2015_spacer.gif') !important; padding-bottom: 8px !important; border-bottom: 1px solid #767677 !important;}
+    .pt02 {padding-top: 2px !important}
+    .pt08 {padding-top: 8px !important}
+    .socialMediaTable {max-width: 206px !important;}
+    .socialMediaDrop01 {display:block !important; width:100% !important; padding:16px 0px !important; border-bottom:1px solid #ffffff !important; background-color: #064b77 !important;}
+    .socialMediaDrop02 {display:block !important; width:100% !important; padding:16px 0px !important; background-color: #ffffff !important;}
+    .socialMediaIcons {width: 44px !important; height: 44px !important;}
+    .feedbackCopy {color: #ffffff !important;}
+    .disclaimerContainer {padding: 24px 0px !important; background-color: #ffffff !important;}
+    .w44 {width:44px !important;}
+    .fs36 {font-size: 36px !important;}
+    .pt16 {padding-top: 16px !important;}
+    .brNull {border-right: 0px !important;}
+    .bb01 {border-bottom: 1px solid #cccccc !important;}
+    .pt24 {padding-top:24px !important;}
+    .cardCopyParent {padding:2px 0px 0px 4% !important;}
+    .cardPhoto {max-width:120px !important; height: auto !important;}
+    .cardContainer1 {width:47% !important;}
+    .cardContainer2 {width:53% !important;}
+  }
+</style>
+
+<!--[if mso]>  <style type="text/css">   body, table, td, p, span, h1, h2, h3, h4 {     font-family: Arial, Helvetica, sans-serif !important;   } </style> <![endif]-->
+
+<!--[if gte mso 9]><xml>  <o:OfficeDocumentSettings>   <o:AllowPNG/>   <o:PixelsPerInch>96</o:PixelsPerInch>  </o:OfficeDocumentSettings> </xml><![endif]-->
+
+
+
+
+
+
+
+
+
+<script type="application/ld+json">
+
+[{
+  "@context": "http://schema.org/",
+  "@type": "Organization",
+  "name": "kroger",
+  "logo": "https://image.e.krogermail.com/lib/fe9813727564007f7d/m/16/Kroger_logo_Gmail_48x48px.png"
+},
+{
+  "@context": "http://schema.org/",
+  "@type": "EmailMessage",
+  "subjectLine": ""
+},
+{
+  "@context": "http://schema.org/",
+  "@type": "DiscountOffer",
+  "description": "",
+  "discountCode": "",
+  "availabilityStarts": "",
+  "availabilityEnds": ""
+},
+{
+  // GIF & WEBP images are not supported and will be filtered out.
+  // Sample image is 538x138, 3.9 aspect ratio
+  "@context": "http://schema.org/",
+  "@type": "PromotionCard",
+  "image": ""
+}]
+
+</script>
+
+</head>
+<body style="margin: 0 !important; padding: 0 !important;">
+<div style="font-size:0px"><img src="https://click.e.krogermail.com/open.aspx?SYFJQMIYKOTUVF2SCONPP423DQ.70251&d=70251&bmt=0" width="1" height="1" alt=""></div>
+  <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+    <tr>
+      <td bgcolor="#ffffff" style="padding:20px 40px;" class="lrNull topNull bottomNull">
+        <div align="center">
+          <table width="600" border="0" cellspacing="0" cellpadding="0" class="emailContainer" style="min-width:600px;" role="presentation">
+            <tr>
+              <td width="600" align="left" valign="top" style="padding:8px 0px;">
+                <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                  <tr>
+                    <td class="lr02" width="450" align="left" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:15px; color:#949599; font-weight:normal;">
+                      Take advantage of these member-exclusive savings through 5/5.
+                      
+<div style="display: none; max-height: 0px; overflow:
+ hidden;">&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+                      </div>
+                    </td>
+                    <td class="lr02" width="150" align="right" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:15px; color:#949599; font-weight:normal;">
+<!---->                     
+                      
+                        <a href="https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoTusqDyO1Hu2f2RNrojrGXp39RGMxTiXDywYZheOjCMfxgkgOSns1wvWpfd7VzXfkbyhOyetiFZXhG6NnDWyaW5XGbqHFsWg"  target="_blank" style="color:#949599; font-weight:normal; text-decoration:underline;"><span style="color:#949599; font-weight:normal; text-decoration:underline;">View in your browser</span></a>
+                      
+                      
+<!---->   
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td width="600" align="left" valign="top" bgcolor="#ffffff">
+                <table border="0" cellpadding="0" cellspacing="0" width="600" class="container" role="presentation">
+<!---->
+                  
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 
+
+<!---->                     
+<tr>
+  <td width="600" align="left" valign="top" bgcolor="#cccccc">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%">
+      <tr>
+        <td width="600" align="center" valign="middle" bgcolor="#cccccc">
+          <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+              <td align="center" valign="middle" class="drop" bgcolor="#cccccc"><a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoUE31VL5wAwskKNpDgGT7G-6hZW1SXN6Pj8VLd9YfhQL9gwVg-deSikOu_hT_--_SNmToGYIyPx0mUV0r-wymxMPg--nPqPNITjkU"   target="_blank" style="text-decoration:none;"><img class="photo" alt="Kroger" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/35/0c964083-bbfc-45fb-934a-7e3b56f4425b.png" width="600" border="0" style="display:block; font-family: Arial, Helvetica, sans-serif; color: #404040; font-size: 30px; height:auto;"></a></td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<!---->
+
+<!-- Outputing the ticker into a B_HeroFull mod -->
+
+<!---->
+<!---->
+ <!---->
+
+  <tr>
+    <td width="600" align="left" valign="top">
+      
+        
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoVn4q8hKV_h-QEWZb-iVI8XrDP9cjxSBdflEz401nxb8LpJwGlOlpVBfaH3-zMD20VraCYURW4QBzUwVOvQRwOBbdBvL2Vws4BFkQ"   target="_blank" style="text-decoration:none;">
+        
+      
+      <img class="photo" alt="Online Deal Days, 4/22-5/5. View the Deals." src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/b51645ec-9ca4-4991-b99e-e5ff3ffcfe54.gif" width="600" border="0" style="display:block; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:14px; color:#767676; font-weight:normal; background-color:#cccccc; height: auto;">
+      
+        </a>
+      
+    </td>
+  </tr>
+<!---->
+<!---->
+
+<!-- RESET all module variables to empty values -->
+
+
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+
+  <!---->
+
+
+
+
+
+<!---->
+<tr>
+ <td width="600" align="left" valign="top" bgcolor="#CE0F69">
+  
+
+      
+
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoW4kQTpFB20a5U-9OOfZXSZUJearpgRMSzKdBgEC1X4-nSBpkWzoGSO87ywYRgzYNkZyXARo3cZQt4VQwLLt-f3eSuK1SWch0i3TQ"   target="_blank" style="text-decoration:none;">
+
+      
+  
+   
+   <img class="photo" alt="Boost Members Save More. Salmon, steak, shrimp and asparagus." src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/05efce79-7a7c-4e5e-a6f7-663116794e2d.jpg" width="600" border="0" style="display:block; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:14px; color:#000000; font-weight:normal; background-color:#CE0F69;height:auto;">
+   
+  </a>
+  
+ </td>
+</tr>
+<!----> 
+
+
+
+
+
+<!---->
+<tr>
+ <td width="560" align="center" valign="top" bgcolor="#CE0F69" style="padding:14px 20px 0px 20px; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:30px; line-height:34px; color:#FFFFFF; font-weight:bold;" class="lr04">
+  <span style="font-size:30px;line-height:34px;font-weight:bold;">10% Off Meat and Seafood*</span>
+ </td>
+</tr>
+<!---->
+
+
+
+
+
+
+
+<!---->
+<tr>
+ <td align="center" valign="top" bgcolor="#CE0F69">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" class="container" bgcolor="#CE0F69">
+   <tr>
+    <td align="center" valign="top" style="padding:14px 20px 20px 20px;" class="lr04" bgcolor="#CE0F69">
+     <table border="0" cellspacing="0" cellpadding="0" class="container">
+      <tr>
+       <td align="center" bgcolor="#FFFFFF" style="-webkit-border-radius: 20px; -moz-border-radius: 20px; border-radius: 20px;">
+       
+       
+
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoX_OhA5tDeiR-4tPKpyJeEjirL58QxEqEbweey5tHlUONkUVXrGJfZjYt3QikCTHdpSWircTPFOEfkCt2UL0K5rKjDnN9oZrZHdMw"   target="_blank" style="font-size: 16px; line-height: 22px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-weight: bold; color: #1D1E1F; text-decoration: none; padding: 8px 20px; border: 1px solid #FFFFFF; -webkit-border-radius: 20px; -moz-border-radius: 20px; border-radius: 20px; display: block;">
+             Clip Coupon
+            </a>
+
+      
+
+       </td>
+      </tr>
+     </table>
+    </td>
+   </tr>
+  </table>
+ </td>
+</tr>
+<!-- -->
+
+
+
+
+
+<!---->
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+
+  <!---->
+
+
+
+
+
+
+
+
+
+<!---->
+<tr>
+ <td width="560" align="center" valign="top" bgcolor="#CE0F69" style="padding:14px 20px 20px 20px; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#FFFFFF; font-weight:normal;" class="lr04">Boost member, you can enjoy these exclusive savings through 5/5, with your digital coupon.</td>
+</tr>
+<!----> 
+
+
+
+
+
+
+
+<!---->
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+
+
+<!--     Validating visibility variable, if true update subjectline/disclaimer     -->
+
+
+
+<!--     Display B_Primary module     -->
+
+<!---->
+<!---->
+
+
+  <!---->
+
+
+
+
+
+<!---->
+<tr>
+ <td width="600" align="left" valign="top" bgcolor="#CE0F69">
+  
+
+      
+
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoZU3B1odqVpP-pOADIuhBMarNVc-F7OsFtA-YrXXWFHTwC8tCXlHLRZ_VaQhesbaSQvinfA2PJ6blwoJNK2Q75e25UdmUR6hqndu4"   target="_blank" style="text-decoration:none;">
+
+      
+  
+   
+   <img class="photo" alt="You Get More With Boost" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/5db9e969-7db5-49f8-91bf-e7c81b5ea46f.jpg" width="600" border="0" style="display:block; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:14px; color:#000000; font-weight:normal; background-color:#CE0F69;height:auto;">
+   
+  </a>
+  
+ </td>
+</tr>
+<!----> 
+
+
+
+
+
+
+
+<!---->
+<tr>
+ <td width="560" align="center" valign="top" bgcolor="#CE0F69" style="padding:14px 20px 0px 20px; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#FFFFFF; font-weight:normal;" class="lr04">Hey Boost member… your choice of 6 months of Disney+, Hulu, or ESPN+ is now included with your Boost membership.*
+        <br><br>
+        You can also upgrade your membership to enjoy ongoing streaming favorites. Thanks for being a Boost member.</td>
+</tr>
+<!----> 
+
+
+
+
+
+<!---->
+<tr>
+ <td align="center" valign="top" bgcolor="#CE0F69">
+  <table width="100%" border="0" cellspacing="0" cellpadding="0" class="container" bgcolor="#CE0F69">
+   <tr>
+    <td align="center" valign="top" style="padding:14px 20px 20px 20px;" class="lr04" bgcolor="#CE0F69">
+     <table border="0" cellspacing="0" cellpadding="0" class="container">
+      <tr>
+       <td align="center" bgcolor="#FFFFFF" style="-webkit-border-radius: 20px; -moz-border-radius: 20px; border-radius: 20px;">
+       
+       
+
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoaWL2k_oMhZj0zRcRDRww-8WkNaTldT-D-UbqFBCiU7YcYN3-ek73pniIz_9uwpp28il7H_lHYOzg2z4GuhYKrwYNETidqbsJn2wU"   target="_blank" style="font-size: 16px; line-height: 22px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-weight: bold; color: #1D1E1F; text-decoration: none; padding: 8px 20px; border: 1px solid #FFFFFF; -webkit-border-radius: 20px; -moz-border-radius: 20px; border-radius: 20px; display: block;">
+             Activate Now
+            </a>
+
+      
+
+       </td>
+      </tr>
+     </table>
+    </td>
+   </tr>
+  </table>
+ </td>
+</tr>
+<!-- -->
+
+
+
+
+
+
+
+<!---->
+<tr>
+ <td width="600" align="left" valign="top" bgcolor="#CE0F69">
+  
+
+      
+
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzobnDiY5eMKfGkf9m8YhGDcd-tSCByS2wpFEpVEi8l-zwk3hG-DuapLow3IK997BEChYHKAROgXEZjJclcSA1bG3YdRP3YqgmJvTes"   target="_blank" style="text-decoration:none;">
+
+      
+  
+   
+   <img class="photo" alt="All streaming with ads." src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/2fd779a0-59fd-48f4-ab07-72f1b2ff04c3.jpg" width="600" border="0" style="display:block; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:14px; color:#000000; font-weight:normal; background-color:#CE0F69;height:auto;">
+   
+ </td>
+</tr>
+<!----> 
+
+
+
+
+
+
+<!---->
+<!---->
+
+          
+
+<!-- RESET all module variables to empty values -->
+
+
+
+
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+  <!---->
+<tr>
+ <td width="600" align="center" valign="middle" bgcolor="#eff0f1" class="container">
+   <table border="0" cellpadding="0" cellspacing="0" class="container">
+     <tr>
+       <td width="600" height="45" align="center" valign="middle" bgcolor="#eff0f1" class="container">
+         <table border="0" cellpadding="0" cellspacing="0" width="600" height="45" class="container"> 
+          <tr>
+           <td align="center" valign="middle" style="font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:20px; line-height:24px; color:#1d1e1f; font-weight:bold;">
+
+              
+                  
+
+                       <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzogCN7t-4sSy2dmDO7dLP5KpNMP00k2irtOKoUSI8AMHY9IPxdcVWl97ierz1UPG0SG4UsdZjD4P9Ke1UKvHS6ldBxblNPuIW3slkM"   target="_blank" style="font-family: 'Nunito', Arial, Helvetica, sans-serif; color:#1d1e1f; font-weight:bold; text-decoration:none;">
+
+                  
+                  
+              
+                  <span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">Let Us Know if You’re Enjoying Boost &nbsp;&nbsp;<img valign='absmiddle' src='https://image.e.krogermail.com/lib/fe9813727564007f7d/m/29/94afde75-71cc-4b47-81f7-2c8b74112545.png'  width='17' style='display: inline; border: none; height:auto'></span>
+              
+                  </a>
+              
+        
+            </td>
+          </tr>
+         </table>
+       </td>
+     </tr>
+   </table>
+ </td> 
+</tr>
+
+
+  
+
+  
+
+
+<!---->
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+
+  <!---->
+
+
+
+
+
+
+
+
+
+<!---->
+<tr>
+ <td width="560" align="center" valign="top" bgcolor="#1D1E1F" style="padding:14px 20px 20px 20px; font-family: 'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#FFFFFF; font-weight:normal;" class="lr04">Need help with your Boost membership? Please call our Boost customer service line at 833-557-4278, or <a href='https://www.kroger.com/membership/management' target='_blank' style='text-decoration:underline;color:#ffffff;'>click here</a> to manage your membership.</td>
+</tr>
+<!----> 
+
+
+
+
+
+
+
+<!---->
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                      
+
+                       
+
+                          <tr>
+                            <td width="600" align="left" valign="top">
+                              <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                                
+                                
+
+                                 <!---->
+
+
+
+<!---->
+
+
+
+<!---->
+  
+
+
+
+
+
+<!---->
+
+<!---->
+ <!---->
+
+<tr class="mobile-hidden">
+  <td width="600" align="center" valign="top">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+      <tr class="mobile-hidden">
+        <td width="600" align="center" valign="top" bgcolor="#f9f9f9" style="padding: 6px 0px 0px 0px;">
+          <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td bgcolor="#f9f9f9" width="5" align="center" valign="middle">&nbsp;</td>
+              <td bgcolor="#eff0f1" width="193" align="center" valign="middle" style="padding:10px 0px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:19px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzohuoCu99CnPriR0dmGWd5JCqHxgCI2XP6K-dnlYbKPtEyGsQcuwL9n6LdZnPTe5H_RT7izYUDyKlEJzjEIi5Uv5cJW706qrdPcuzY"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%;"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">Digital Coupons</span></a>
+              </td>
+              <td bgcolor="#f9f9f9" width="5" align="center" valign="middle">&nbsp;</td>
+              <td bgcolor="#eff0f1" width="194" align="center" valign="middle" style="padding:10px 0px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:19px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoih841OZ6yq3pDZXi0XU7auxc_pik-NsYZAMqviR5nHKNbUKno_YdubY6PSxrAZeo6IStsHxFeZcgvQ2hnItuBETg2BX68DKczBh4"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%;"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">Weekly Ad</span></a>
+              </td>
+              <td bgcolor="#f9f9f9" width="5" align="center" valign="middle">&nbsp;</td>
+              <td bgcolor="#eff0f1" width="193" align="center" valign="middle" style="padding:10px 0px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:19px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzojZ5ooXDugdENExmg6sNLlwW4j_ttxqjsJWX408WA5S7oL9WfEhZc_HfIfK9T2W3De--vRuQXag3inm8bIw1a3XORo34zeKH3w-Y8"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%;"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">See All Deals</span></a>
+              </td>
+              <td bgcolor="#f9f9f9" width="5" align="center" valign="middle">&nbsp;</td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr>
+  <!--[if !mso]><!-- -->
+    <td bgcolor="#f9f9f9" style="font-size:0%; line-height: 0px; padding:0px;">
+      <div class="show" style="font-size:0%; max-height: 0; overflow: hidden; display: none">
+        <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td colspan="3" bgcolor="#f9f9f9" width="100%" height="5" align="center" valign="middle">&nbsp;</td>
+            </tr>
+            <tr>
+              <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+              <td align="left" valign="middle" bgcolor="#eff0f1" style="padding-left:20px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:44px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzokCxiBwpYCPeb9DyXR-NWcC17xciCClCvbZCyIGGKnHjtq7ZKVkIygaKD_dxIqsajxUTiOahsZJMQzHGTttyCa_6uqgbXP5VSgb-c"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">Digital Coupons</span></a>
+              </td>
+              <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+            </tr>
+            <tr>
+              <td colspan="3" bgcolor="#f9f9f9" width="100%" height="5" align="center" valign="middle">&nbsp;</td>
+            </tr>
+            <tr>
+              <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+              <td align="left" valign="middle" bgcolor="#eff0f1" style="padding-left:20px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:44px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzolEqM_3X0TDJns2phTkON_LRrnFDOGXGwCzngUQ8H3yr9O4aIC1e5xirB5enS3gJQ1TLl87TyeKonnreabvFRKg_DAs4LkLOn9xxE"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">Weekly Ad</span></a>
+              </td>
+              <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+            </tr>
+            <tr>
+              <td colspan="3" bgcolor="#f9f9f9" width="100%" height="5" align="center" valign="middle">&nbsp;</td>
+            </tr>
+            <tr>
+              <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+              <td align="left" valign="middle" bgcolor="#eff0f1" style="padding-left:20px; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:44px; color:#1d1e1f; font-weight:bold; border-radius:4px;">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzomm74mC-4OxC3O1v67TnTFG_J1qAJZl4bRH9weYtDb9tHuKqI3Mb_VJYOSk2ircqniOtHoNtb3FxjOVmKphD7bRCXTgb6kk9B5XuE"   target="_blank" style="color:#1d1e1f; font-weight:bold; text-decoration:none; display:inline-block; width:100%"><span style="color:#1d1e1f; font-weight:bold; text-decoration:none;">See All Deals</span></a>
+                <td bgcolor="#f9f9f9" width="2%" align="center" valign="middle">&nbsp;</td>
+              </td>
+            </tr>
+          </table>  
+      </div>
+    </td>
+  <!--<![endif]--> 
+</tr>
+<tr class="stack02">
+  <td width="560" align="left" valign="top" style="padding:8px 20px; border-top:6px solid #f9f9f9" bgcolor="#f9f9f9" class="lr07 bottomNull">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+      <tr>
+        <td bgcolor="#f9f9f9" align="left" valign="top">
+          <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td bgcolor="#f9f9f9" align="left" valign="top" style="padding-left: 20px;" class="lrNull">
+                <table border="0" cellpadding="0" cellspacing="0" role="presentation">
+                  <tr>
+                    <td align="left" valign="top" style="padding-bottom: 10px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#084999; font-weight:normal;">
+                      <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzonXKKoCVH4eHM_NgC-Y6tNRIgSPPH9sSBL9TXFo-Yu8ZWxKEnfRueUwL-9CHDAIjg9AOxuAVlJL1HzH41npfV4e9f_Nk2x_TPLFPs"   target="_blank" style="color:#084999; font-weight:normal; text-decoration:underline;"><span style="color:#084999; font-weight:normal; text-decoration:underline;">Account Preferences</span></a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="top" style="padding-bottom: 10px; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#084999; font-weight:normal;">
+                      <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzooDb7lkbvsE758XyRSsiYuxL8Or-oovaLzASSWklNKfqmreQ4tP9_AK8LC3lqg60LYdpbyAWixrc5cLasfCDxSL8HjSPy3Vnen87g"   target="_blank" style="color:#084999; font-weight:normal; text-decoration:underline;"><span style="color:#084999; font-weight:normal; text-decoration:underline;">Give Email Feedback</span></a>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td align="left" valign="top" style="font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#084999; font-weight:normal;">
+                      <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzopmVB-uVhiK616CEAMlAu64iqCdMtjdxUv1DJ7MWtYAcNwT2vrvMN3iP3Q2DWjSYbISZXiSzPsHsGovuiwZ9Mv1ZCPZRl5HUx9fww"   target="_blank" style="color:#084999; font-weight:normal; text-decoration:underline;"><span style="color:#084999; font-weight:normal; text-decoration:underline;">Contact Us</span></a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+              <td bgcolor="#f9f9f9" align="left" valign="top" style="padding-left: 230px;" class="lrNull">
+                <table border="0" cellpadding="0" cellspacing="0" class="container" role="presentation">
+                  <tr>
+                    <td align="left" valign="top" bgcolor="#f9f9f9">
+                      <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                        <tr>
+                          <td align="right" valign="top" style="padding: 0px 10px 20px 0px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                              <tr>
+                                <td align="center" valign="top" style="padding-left:0px;" class="lrNull"><a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoqu41qJf0qd0S7HO29zxkzP5iPgRY7tUdTd--iH-lhNoSI81DRUAtW7QoKcwjrlX1BZEDzmM6vumEnkoqeR3PRjNMjOG4iUsNPjDE"   target="_blank" style="text-decoration:none;"><img alt="f" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/11/ecomm_SocialIcon_facebook.png" width="34" height="34" border="0" style="display:block; background-color:#f9f9f9; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:bold;"></a></td>
+                              </tr>
+                            </table>
+                          </td>
+                          
+                          <td align="right" valign="top" style="padding: 0px 0px 20px 10px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                              <tr>
+                                <td align="center" valign="top" style="padding-left:0px;" class="lrNull w44"><a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzor3Ybt__k7pS3mQs2H5FDFxd-dzUoOs9TWzb7OPvC10NbwSLUtbhVJfjfHn8QrBlYWdqc6YmeJ6yUj0-4_e31ZfjkFjLF4Kr8OcOY"   target="_blank" style="text-decoration:none;"><img alt="x" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/1/ae8c2072-4393-4d2c-83e7-ef5109f9a031.png" width="34" height="34" border="0" style="display:block; background-color:#f9f9f9; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:bold;"></a></td>
+                              </tr>
+                            </table>
+                          </td>
+                          
+                         </tr>
+                         <tr>
+                          <td align="right" valign="top" style="padding: 0px 10px 20px 0px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                              <tr>
+                                <td align="center" valign="top" style="padding-left:0px;" class="lrNull w44"><a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzosnR6fJfrujUEfTK55vFcdhyckvk8iun1qfARhg_AN97jbXME99AHzuiUS6DL1Ix2O-UMDwDTrR4-LKNZ5FbUeyzC-az8wX7ROZeU"   target="_blank" style="text-decoration:none;"><img alt="p" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/11/ecomm_SocialIcon_pinterest.png" width="34" height="34" border="0" style="display:block; background-color:#f9f9f9; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:bold;"></a></td>
+                              </tr>
+                            </table>
+                          </td>
+                          
+                          <td align="right" valign="top" style="padding: 0px 0px 20px 10px;">
+                            <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+                              <tr>
+                                <td align="center" valign="top" style="padding-left:0px;" class="lrNull w44"><a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzotpT_MVxFrf5V1hPcjMfPKwg-sgg_gVNbfp2bRO5RIhS0o2I397Oj1e1uTxRCl8XXwuerPYMTZVGcXMjd2AsAy23mcoDFm4bQbDQ0"   target="_blank" style="text-decoration:none;"><img alt="i" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/11/ecomm_SocialIcon_instagram.png" width="34" height="34" border="0" style="display:block; background-color:#f9f9f9; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:bold;"></a></td>
+                              </tr>
+                            </table>
+                          </td>
+                          
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<!--  -->
+<tr>
+  <td width="560" align="left" valign="top" style="padding:10px 20px;" class="lr04" bgcolor="#f9f9f9">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+      <tr>
+        <td width="560" align="left" valign="top" style="font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:14px; line-height:21px; color:#727374; font-weight:normal;"><b>*10% Off Meat & Seafood:</b> Redeem the coupon unlimited times 4/29-5/5 only. Use unlimited times in a single transaction, while supplies last. Must have an active Boost membership to redeem.<div style='padding-top:5px;'><strong>*</strong><strong>Boost Streaming Benefit:</strong> U.S. only. Must be 18+. New or returning subscribers only. Disney+, Hulu, and ESPN+ (all with ads) subscriptions only. You agree that your Boost membership status will be shared with The Walt Disney Company. After promo period, $69 plan auto-renews at then-current monthly retail price (plus tax, where applicable) until canceled. Cancel anytime, through your account settings or by contacting us, effective at the end of your billing period. Disney+, Hulu and ESPN+ is subject to 
+<a style='color: #727374;' href='https://click.e.krogermail.com/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoYKx0pGtBknUUf0Z3e2UsuR6MLjNBPoen-XWLKDvrHm5cdgpuj02l0-Jo-VQw8nCAld2a-IR_qrMWWdy5CGLqJ6h-4axxG_A'>the Disney+, ESPN+ and Hulu Subscriber Agreement
+</a>. May not be combined with any other offers, coupons, discounts or promotions. Valid for Annual Boost Members only. Restrictions apply. &copy; 2026 Disney and its related entities.</div><div style='padding-top:5px;'><span style='font-weight:bold;'>*Prices and Promotions:</span> All prices and promotions valid with Shopper’s Card, digital account or Alt ID. Select offers valid only with digital coupon. Prices and availability may vary by store.</div></td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<!--  -->
+<tr>
+  <td width="600" align="left" valign="middle" bgcolor="#084999" style="padding:20px 0px;">
+    <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+      <tr>
+        <td width="600" align="center" valign="top"><img alt="Kroger" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/27/d6d75353-9f15-4c7e-880c-911dac7ca940.png" width="83" height="46" border="0" style="display:block; font-family: Arial, Helvetica, sans-serif; color: #ffffff; font-size: 14px; padding-bottom:5px;"></td>
+      </tr>
+      <tr>
+        <td width="600" align="center" valign="top" style="padding:0px 0px; font-family:Arial, Helvetica, sans-serif; font-size:14px; line-height:24px; color:#ffffff; font-weight:bold;" class="lr04">
+          
+          <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzouEPdLXiyHVwsNDBW5zAKf94AvNlrU_CAL7i70xACbtwJDpeoQN0MY6YO3wNImrBGsvfyGpSro9RZYRBww5S4t0vOzagZVWDxrxik"   target="_blank" style="color:#ffffff; font-weight:bold; text-decoration:none;"><span style="color:#ffffff; font-weight:bold; text-decoration:none;">Unsubscribe</span></a> <span style="color:#ffffff;">/</span> <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzovqx5RrcJZRtYVgrax_S3_fs_LCYAnmOVlVCRIvc1KilrRz2OGZ2Shc5GyUz9nbO7irzh-2O30l9m8g24q1kpegnbPLqT0Oth-rVQ"   target="_blank" style="color:#ffffff; font-weight:bold; text-decoration:none;"><span style="color:#ffffff; font-weight:bold; text-decoration:none;">Privacy Policy</span></a> <span style="color:#ffffff;">/</span> 
+<a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzowfO-TKlPBhTkHjANJWhX1eQpPENoNlJG416k_wIXcg7Rn8Gd8c4RYwW0ja8ewSsvQwkVVmJ3i4W6ghSijqqrgopAWsdBePCYmLwU"   target="_blank" style="color:#ffffff; font-weight:bold; text-decoration:none;"><span style="color:#ffffff; font-weight:bold; text-decoration:none;">Terms&nbsp;&&nbsp;Conditions
+</span></a>
+        </td>
+      </tr>
+      
+      <tr>
+        <td width="600" align="center" valign="top" style="padding-top:5px; font-family:Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#ffffff; font-weight:normal;" class="lr04">
+         
+          This email was sent to: <a href="mailto:mgrand@markgrand.com" alias="Email Sent To" mc-deep-link="false" target="_blank" style="color:#ffffff!important; font-weight:normal; text-decoration:none;">mgrand@markgrand.com</a>
+
+          <br>
+          &copy; Copyright 2026 The Kroger Co. 1014 Vine St. Cincinnati, OH, 45202. All&nbsp;Rights&nbsp;Reserved.
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<tr>
+  <td width="600" align="left" valign="middle" bgcolor="#bbbcbe" style="padding: 0px 0px 20px 0px;">
+    <table align="center" border="0" cellpadding="0" cellspacing="0" width="285" class="alignCenter" role="presentation">
+      <tr>
+        <td colspan="2" align="center" valign="top" style="font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; color:#1d1e1f; font-weight:bold; padding:10px 0px;">Get the App</td>
+      </tr>   
+      <tr>
+        <td width="145" align="center" valign="top">
+          <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td width="140" align="center" valign="middle" style="padding-right:5px;">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoxGd0xbqWX6jEj13IlrfbmyFFKN6yk1MUd-irTSiSrYj7Zf-g0TNN-_40n5C5tQ6rAlBxHtNQSEPewmmM7jK0nSaWs1E4rwTuviNk"   target="_blank" style="text-decoration:none;"><img alt="ANDROID APP ON Google play" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/27/0506e748-cf00-4586-ab25-2ed1039c69fb.png" width="140" height="47" border="0" style="display:block; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:normal;"></a>
+              </td>
+            </tr>
+          </table>
+        </td>
+        <td width="140" align="center" valign="top">
+          <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td width="140" align="center" valign="middle">
+                <a href="https://click.e.krogermail.com/u/?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoyTVdoFD1TbtUzRcz3RVAd9pvXDZa7WMqvqSeTBrOlPXCb07hl9cC1WS7WdKUaar07fUhCvnm_LTyF714ZBYzJtcX-yCubwruNHA8"   target="_blank" style="text-decoration:none;"><img alt="Download on the AppStore" src="https://image.e.krogermail.com/lib/fe9813727564007f7d/m/27/305477c7-588e-472b-9872-3f8003b51bc0.png" width="140" height="47" border="0" style="display:block; font-family:'Nunito', Arial, Helvetica, sans-serif; font-size:12px; color:#ffffff; font-weight:normal;"></a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+<!----> 
+
+                                 
+                                 
+                                
+                              </table>
+                            </td>
+                          </tr>
+
+                                        
+<!---->
+                  
+                </table>
+              </td>
+            </tr>
+          </table>
+          <table bgcolor="#ffffff" border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
+            <tr>
+              <td><style> @media print{ #_two50 { background-image:url("https://kroger.everestengagement.com/ea/T5cXFT0WDr/?t=p&e=1&c=SSE_BST_RET_OFF10_20260430"); } } blockquote #_two50, #mailContainerBody #_two50, div.OutlookMessageHeader, table.moz-email-headers-table { background-image:url("https://kroger.everestengagement.com/ea/T5cXFT0WDr/?t=f&e=1&c=SSE_BST_RET_OFF10_20260430"); } </style> <div id="_two50"></div> <img id="_two50_img" src="https://kroger.everestengagement.com/ea/T5cXFT0WDr/?e=1&c=SSE_BST_RET_OFF10_20260430" width="1" height="1" style="margin:0 !important; padding:0 !important; border:0 !important; height:1px !important; width:1px !important;" /></td>
+            </tr>
+          </table>          
+        </div>
+        <div style="display:none !important; visibility:hidden !important; font-size:0%; line-height:0%;">
+          The Kroger Co. 1014 Vine St. Cincinnati OH 45202 US<br>
+          <a href="https://click.e.krogermail.com/profile_center.aspx?qs=ABB7InYiOjEsImQiOjQ4NjN9AAcAAAAAAMjpwzoz6krV4RyvEFkos1uvUUx2QeR8tm0nlOSaWHUdtre96eqPCaR3eFBo9q9lQqvaM6MY6oxDTHNRHITx3ToyiaZYZrVx0KiGrGz-H7p8u6v06aGL"  style="display:none !important; visibility:hidden !important; font-size:0%; line-height:0%;">Update Profile</a>
+        </div>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+
+--fQjylaD3XuQY=_?:--
+

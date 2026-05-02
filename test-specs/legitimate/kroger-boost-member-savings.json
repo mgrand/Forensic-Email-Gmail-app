@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Boost Member_ Save 10% on Meat and Seafood 💵 _ Boost Streaming Benefit.eml",
+  "_description": "Kroger Boost member promo email — customer service phone number should not trigger Fake Customer Support Hotline",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Fake Customer Support Hotline"]
+    }
+  }
+}
