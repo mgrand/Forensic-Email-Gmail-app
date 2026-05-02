@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Thank you `for your recurring contribution to Michael Thurmond!.eml",
+  "_description": "ActBlue donation receipt — repeated 'credit card' in billing context must not trigger Credit / Debit Card indicator",
+  "modules": {
+    "credentials": {
+      "noIndicators": true
+    }
+  }
+}

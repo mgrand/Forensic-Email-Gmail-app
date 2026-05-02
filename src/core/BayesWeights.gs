@@ -281,6 +281,12 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'do_not_ask':         -2.5,
     'not_ask':            -2.0,
     'will_not':           -1.5,
+    // Receipt / billing-notification suppressors — "credit card" appears naturally
+    // in receipts (e.g. "charged to your credit card", "credit card statement")
+    // but never as the sole signal in a real phishing credential request.
+    'card_statement':     -2.0,  // "credit card statement" — billing-notification phrase
+    'will_be_charged':    -1.5,  // future-charge notification, not a credential request
+    'receipt':            -1.0,  // email identifies itself as a receipt
   },
 
   otp: {
