@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/The Costco Connection Online Edition - May 2026.eml",
+  "_description": "Costco Connection newsletter — mailto: link has 1-char typo (costo.com vs costco.com); must not trigger Anchor Text Mismatch",
+  "modules": {
+    "links": {
+      "noIndicators": true
+    }
+  }
+}

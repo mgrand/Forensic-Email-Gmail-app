@@ -242,7 +242,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 519;
+var BUILD_NUMBER = 520;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -518,6 +518,65 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
     'mktomail.com',
     // Amazon Simple Email Service
     'amazonses.com'
+  ];
+  var set = {};
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
+
+// WELL_KNOWN_CONSUMER_DOMAINS_SET — eTLD+1 domains of major consumer-facing
+// brands that actively send newsletters.  Used by the mailto: anchor-text
+// mismatch check to suppress false positives caused by editorial typos: when
+// the displayed email domain and the mailto: destination domain differ by at
+// most MAX_LEVENSHTEIN_DISTANCE edits AND the mailto: destination is in this
+// table, the mismatch is treated as a newsletter typo rather than a phishing
+// indicator.  Only the mailto: destination (the authoritative address) is
+// checked against this table — a typosquatter's domain will not match.
+var WELL_KNOWN_CONSUMER_DOMAINS_SET = (function () {
+  var s = [
+    // ── Retail & E-commerce ───────────────────────────────────────────────
+    'amazon.com', 'ebay.com', 'etsy.com', 'walmart.com', 'target.com',
+    'costco.com', 'samsclub.com', 'bestbuy.com', 'homedepot.com', 'lowes.com',
+    'macys.com', 'nordstrom.com', 'kohls.com', 'gap.com', 'oldnavy.com',
+    'wayfair.com', 'chewy.com', 'zappos.com', 'newegg.com', 'overstock.com',
+
+    // ── Grocery & Pharmacy ────────────────────────────────────────────────
+    'kroger.com', 'safeway.com', 'cvs.com', 'walgreens.com', 'riteaid.com',
+
+    // ── Financial & Payments ──────────────────────────────────────────────
+    'paypal.com', 'venmo.com', 'chase.com', 'bankofamerica.com',
+    'wellsfargo.com', 'citibank.com', 'americanexpress.com', 'discover.com',
+    'capitalone.com', 'ally.com', 'usbank.com',
+
+    // ── Technology & Software ─────────────────────────────────────────────
+    'google.com', 'apple.com', 'microsoft.com', 'adobe.com',
+    'dropbox.com', 'zoom.us', 'slack.com', 'github.com', 'intuit.com',
+
+    // ── Streaming & Entertainment ─────────────────────────────────────────
+    'netflix.com', 'spotify.com', 'hulu.com', 'disney.com', 'disneyplus.com',
+    'youtube.com', 'twitch.tv', 'peacocktv.com', 'paramountplus.com',
+
+    // ── Social Media ──────────────────────────────────────────────────────
+    'facebook.com', 'instagram.com', 'twitter.com', 'x.com', 'linkedin.com',
+    'tiktok.com', 'pinterest.com', 'reddit.com', 'snapchat.com',
+
+    // ── Travel & Hospitality ──────────────────────────────────────────────
+    'delta.com', 'united.com', 'southwest.com', 'aa.com',
+    'hilton.com', 'marriott.com', 'hyatt.com', 'ihg.com',
+    'expedia.com', 'airbnb.com', 'booking.com', 'hotels.com',
+
+    // ── Telecom & Internet ────────────────────────────────────────────────
+    'att.com', 'verizon.com', 't-mobile.com', 'comcast.com', 'xfinity.com',
+    'spectrum.com', 'cox.com',
+
+    // ── Shipping & Delivery ───────────────────────────────────────────────
+    'ups.com', 'fedex.com', 'usps.com', 'dhl.com',
+
+    // ── Food & Beverage ───────────────────────────────────────────────────
+    'starbucks.com', 'mcdonalds.com', 'doordash.com', 'grubhub.com',
+
+    // ── Healthcare & Insurance ────────────────────────────────────────────
+    'aetna.com', 'humana.com', 'cigna.com', 'anthem.com'
   ];
   var set = {};
   s.forEach(function (v) { set[v] = true; });

@@ -1,0 +1,464 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp225639qtb;
+        Fri, 1 May 2026 09:03:26 -0700 (PDT)
+X-Received: by 2002:a05:620a:46a8:b0:8e9:13ea:a0e1 with SMTP id af79cd13be357-8fa875a3f57mr1276074685a.18.1777651405672;
+        Fri, 01 May 2026 09:03:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777651405; cv=none;
+        d=google.com; s=arc-20240605;
+        b=eObmHED7beiqXbR3htFaGL6cbgEUiWoeSaW6gw3KcJbkoRSE1Bl6vq2ELIxDdTaZLi
+         lHNqeW9ZVubYxEMDu+s9DJiqpoDZQZqyfWNtb29DcsFG7Sq32ECOdxxnTk1TFMYKTKHS
+         zbnCtCABWHgRdNbYLcVI5gPzHKTte/QJee39IPWZReV0PrL5O7+mJtkAhXfUD6hznIMw
+         1fc75A/g2b+AGcRanxDR2xRTct9nD2LpNyn7HacE4tAuu56FyMbRhPKzxTAUfp8O1wvU
+         2g2ASzFcubDW4RXrIXmLQNNLc4yXtse+exNrxLyh4Zv+6/rhiCmCrlB8b/EtzNwqYybt
+         WGUg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe-post:from:subject:reply-to:mime-version:date:to
+         :list-unsubscribe:message-id:dkim-signature;
+        bh=AszicB3v8xWdYQvkHeaGn1USjFR44fGhwsVahc8Oy8I=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=SVNpe8KzshEmx93HEBJT65K0Jm8T2rY0doEuM2fvQVuelMzikbVwIFniLu9u/gm4EH
+         bgHmGV/bsF0yrRnbxonKzzcDCyUMOqCL7uW6PNTiLyV7gzOVvHOlmgPPRLWinc6hGpRV
+         eMMiU/8uNpbbiJeBNn1ZqxWVTHtA3DiTna1DQFPc2H9e6Q3njmDRqTg+HmRJkaRXBLaP
+         X0Yu+Fmmy08DrU77u3gK6r0rF0oBPV3DEsNUyV0efpkTHI+/bbnranyIZRbRwbrqc1yz
+         koKiSU/1Y3nhITLrjrh2pevpwjGEHsVPLmUJ0zVostK6WlzlIwD4zu3yU/Dg2goUraSe
+         illg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@digital.costco.com header.s=costco header.b=pgmBAnE2;
+       spf=pass (google.com: domain of no-reply@digital.costco.com designates 20.57.42.87 as permitted sender) smtp.mailfrom=no-reply@digital.costco.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=costco.com
+Return-Path: <no-reply@digital.costco.com>
+Received: from r87.digital.costco.com (r87.digital.costco.com. [20.57.42.87])
+        by mx.google.com with ESMTPS id af79cd13be357-8fc28e97f04si233789185a.27.2026.05.01.09.03.25
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 01 May 2026 09:03:25 -0700 (PDT)
+Received-SPF: pass (google.com: domain of no-reply@digital.costco.com designates 20.57.42.87 as permitted sender) client-ip=20.57.42.87;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@digital.costco.com header.s=costco header.b=pgmBAnE2;
+       spf=pass (google.com: domain of no-reply@digital.costco.com designates 20.57.42.87 as permitted sender) smtp.mailfrom=no-reply@digital.costco.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=costco.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digital.costco.com;
+	s=costco; t=1777651404;
+	bh=AszicB3v8xWdYQvkHeaGn1USjFR44fGhwsVahc8Oy8I=;
+	h=Message-ID:List-Unsubscribe:To:Date:Content-Type:MIME-Version:
+	 Subject:From:List-Unsubscribe-Post;
+	b=pgmBAnE2/eJb+R9n3CtS25Ud3rPClqJ/+FVOIuCHhhbGSVOksp28byXtnk/fpJUkE
+	 Okq+GsIqvcpQa4gSlY3s7mreQARA2IV3g1sGXj7yufMYZyr+vSmiwHwohuuVUWVfAx
+	 bFxo3G+9I92v+ofHdYwtpT7JDKNbp9biXEg3jaS5fXfjHTs6qmuzBeuR+p0eHvLWUa
+	 LoFPR6Pr/M598lWFfXdRYvFZn7j6ymr1U0Id+cq53FxMR0BpugF/ilxRbk4meU9cZd
+	 8e1+0yPi6yJN+IS+8azdABLSyOjowzAOJHdgwlKL6ZoCR4ZSWdCYT3jviBLExiPnO9
+	 8LmjrCigV89Tw==
+X-MSFBL: 0S26mPAGBwMmC3e5JaDFW+AjO68pvj6TMDjyOoBZc8U=|eyJzbmlwcGV0X2NvdW5
+	0IjoiMCIsImciOiJhZmZpbml0eV82YTllMGQ0ZS1lMGRmLTQ0OTYtOWQ0OS04Njc
+	4NDBlY2E2ZGFfYmF0Y2giLCJzdWJhY2NvdW50X2lkIjoiMCIsImNhbXBhaWduX2l
+	kIjoiQ01BLTQwMDE2MTAwIiwiYiI6ImFmZmluaXR5XzZhOWUwZDRlLWUwZGYtNDQ
+	5Ni05ZDQ5LTg2Nzg0MGVjYTZkYV9iYXRjaF8yMC41Ny40Mi44NyIsInRlbXBsYXR
+	lX2lkIjoidGVtcGxhdGVfMTQ5MDc2NTAyMDczMzg4NTgiLCJyY3B0X3RhZ3MiOls
+	gXSwidGVtcGxhdGVfdmVyc2lvbiI6IjAiLCJyIjoibWdyYW5kQG1hcmtncmFuZC5
+	jb20iLCJjdXN0b21lcl9pZCI6IjEiLCJ0ZW5hbnRfaWQiOiJrZXlzcGFjZV9kZWZ
+	hdWx0IiwicmNwdF9tZXRhIjp7ICJlbmNyeXB0IjogInYxLnJ1MzRLWE1QM2lWNkZ
+	XYU12alhadlhkNlZKOE93Z2REaVZ5Y18tNzVldndYWkRjSEpzRGpzZWVsZ0JBa18
+	tN3J3UnRGWkxMclBULXVvcjdWQ3VQSDRIY0xXbUxRUnYtRjJ0MHR6M2laS2ZoSXl
+	mRzl6OUI3UmIteTZZdlU5NUVKR3N6SEdOTVcxTVZIc1Fpd0taQXVSMkRzbk12aGh
+	kMUl0dTN6S3lZRkVqYlZnQXdYWlhQNzdJcFBoUFo4MUJFRmNXRTBIN1ExcFRYdXN
+	uRXBoYlEyc1c4UFh3UlRraHhuSmxDRXJhb01VZEFRYjJEdnJqVndjajkzZi1Gai1
+	VUHdLZTNqYlFGb2hKZFRsQTc3OGN6Szk0bGNJNzVyNVhNODhQT0hwQkxYWXFEbF9
+	pTDBndGdJNGNvQXpYN1FCMnZFZk9FaEJDNENEODFhdnZjSWxHaGtUYlpoWVRJRXh
+	NNGxReE1TS0hsQVg3RHRCR24wN2E0c1RVMXA1X0FhSW5xcFNEQlF6eldrTWlvWkF
+	nRXdtY2FZM2ZMbWZLXzU4d2owN3M4b0M4a2ZZeXFfSGhyRzNKamZlMklGVUlUSVR
+	UQjMxcmVmeTdwWGs3X2MzcmV1enhFejJQdVhzNkJBRWpzb2VXanBCVTh1SjBtdTI
+	3OHZLRjFfa2d0Y05jcUdfX2RTM042ZnNFMmhsRUVXSkxDUzVWS0RBLXlRVHlPRmx
+	IWjFKWkI5c25Uak5nRjNpUktFX195a0VYdmc4Q29KWVBVUFdoaGJoQWhrbTJuTGJ
+	KbzRNM0Z6VGw5T1ItaGN0TkQ1MnVicGdpZ3JBN3UyemxhdUc5QSIgfSwibWVzc2F
+	nZV9pZCI6IjAwMDBjY2NlZjQ2OTk5MmY5OGY0IiwidGVtcGxhdGVfY29udGVudF9
+	0eXBlIjoiaW5saW5lX3BhcnRzX3dpdGhfc3Vic3RpdHV0aW9ucyIsInRyYW5zbWl
+	zc2lvbl9pZCI6IjE0OTA3NjUwMjA3MzM4ODU4In0=
+x-ess-validity: 1777953803
+x-message-profile-id: b2a60edc-43cb-3f83-a8f2-df0238537afc
+Message-ID: <b2a60edc-43cb-3f83-a8f2-df0238537afc@digital.costco.com>
+x-request-id: b2d642f4-8dc6-4d94-94e4-a92b3d3e7bf1
+List-Unsubscribe: <mailto:unsubscribe@digital.costco.com?subject=unsubscribev1.sGUMD57TeNP6ugXvHc7SOJcf6ygzBhuSTA3oenihmgYLvBx-YUDtoOKd_USbtRxVJwpgalstFyphZhhHXe1AC1Ynesyx4Ri647K4QLWn9Ul_BFqk9Yv5Tro_Q3QS8j0TKhctXUaqqpRAmiJrHsrf9T-iBT5Rd_O3qxtn2kQhE79PTUejinL4-pbh1aYUAS44TTkrevA&body=unsubscribev1.5m8ikISNb-WRY3FleiHEj42ib_nRUVTDrnysNpavbHgaGvbZeJ4cQ7jOsstvIHBwX2c9NOMrkYuVz44PlsScwc3ohC2lQQiRtwjZfBiYy9_zHMztRRYXsXmyZHO9seaYTRhc7hMLcK_Tk8aOu9SlugXgfWVCfBuQtP_X0Qd_3MTWr_JGP_6UymwI_VQzn_73GHPhx_q_KhLbbPoD9X1NKqRyHZ14qLNcNKFaoYx_h-yL6EOrC-ns7E3_onug3OFiorW4Sj9UzgNJx78lVS_WK3NUeZOgf1q5u0tX8MexyL9qzOrAM8aSer43xKyq6QXrI8HIgzRprNCuJjCHD8DMgWbsijaztaxJPIHRs46sh9pOH_M8uw8mQ9LjmzFCUQV5YOgKAoIAB6tkBdWDODaxfKF5TaUBVOqV0O2r1v_mv06-UBC0Na24gYGqAkmK5fdeqexy2hkdXI2SHU7wh9wwkf1fjTGViLuzKO1As6ZTQNSKMkoFtcfIwlLcTqyjZd1XS9o4f-GDM0cs06Q1ZSFrmEe0bQeKoPC25YJOAKj5-8_Pf4KS9YjtjO3J0zMxRoyX>,
+	<https://data.digital.costco.com/ee/v1/listUnsubscribe?params=v1.pKw-xHwlU7FG79kpNixy1fnXXZzJ6sau4fnpwGOV0xKd_RLyPrjGpkcJOGaI5cTdi5ivrAP9Tq9VpHvBTamLjfcX1j-y_Hy4yc6c-OcmNhpGcKomg90tSm0DjqIwaJnQn2Q1IotojyE0paBWY3cQgA9_V1OJVavbwF-Ei6pvGCWJYh4JpTEYmMfhttVwjN26J6NKMc1j8T8yqkHh6IwWEZpu5evnBGmNaHr6jzfGVt9xYWhTRoJdHW5lqLAzd-XEv0zP-d3qVZ3nlh9hr7lIqvxT5CLoGkl9lzM0VR4XrBazoqalWgAbFCFZWleuCp0vs7PaKSLDGH_9JSq_5IQq-MrflrUvtcF-hhhNskjQQ3y4501OAgw0laQ-_RK7kknwadWhyP_Ptxvud6AaSEVT1HFKQ4I&pid=v1.-ybJk8ep_uw3bsJGjq2epxU0rRHUo2PSdsLxgpKivpcaXXeaa6oe9-h6ETw51Z176-tC6YycKii4083RaUbWCLv1cOsArHEzXEaegmjfC08WdCTsicVR4xPL_3BHOo0xmiUgxCor4S-xCNFG4nG7Vva0ook0fgXf4huA-Pw3hjxSqWjbHTakSikVTz231C_4F0D0DZJP5LgcsOK_d9VuLnLdb0_S9Q&configId=e544e3a0-7485-453d-a0b6-39229f6afe35>
+To: mgrand@markgrand.com
+Date: Fri, 01 May 2026 16:03:24 +0000
+Content-Type: multipart/alternative; boundary="_----u8GaOub4KXgwFKd3s5WmCg===_36/2F-12185-CCEC4F96"
+MIME-Version: 1.0
+Reply-To: "no-reply" <no-reply@digital.costco.com>
+Subject: The Costco Connection Online Edition - May 2026
+x-message-type: marketing
+From: "Costco Connection" <Costco@digital.costco.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+x-affinity-id: 6a9e0d4e-e0df-4496-9d49-867840eca6da
+x-execution-mode: batch
+x-msg-execution-id: CMA-40016100
+
+--_----u8GaOub4KXgwFKd3s5WmCg===_36/2F-12185-CCEC4F96
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+undefined
+--_----u8GaOub4KXgwFKd3s5WmCg===_36/2F-12185-CCEC4F96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+
+<!doctype html>=0A<html lang=3D"en" xmlns=3D"http://www.w3.org/TR/REC-html4=
+0" xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns:o=3D"=
+urn:schemas-microsoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-c=
+om:office:word"><head><meta charset=3D"utf-8"><title>The Costco Connection =
+Online Edition - May 2026</title><meta content=3D"text/html; charset=3Dutf-=
+8" http-equiv=3D"Content-Type"><meta content=3D"IE=3Dedge" http-equiv=3D"X-=
+UA-Compatible"><meta content=3D"width=3Ddevice-width, initial-scale=3D1.0" =
+name=3D"viewport"><meta content=3D"telephone=3Dno" name=3D"format-detection=
+"><meta name=3D"x-apple-disable-message-reformatting"><!--[if gte mso 9]><x=
+ml> <o:OfficeDocumentSettings> <o:AllowPNG/> <o:PixelsPerInch>96</o:PixelsP=
+erInch> </o:OfficeDocumentSettings> </xml><![endif]--><link href=3D"https:/=
+/fonts.googleapis.com/css=3Ffamily=3DOpen+Sans:400,600,800" rel=3D"styleshe=
+et"><!--[if (gte mso 9)|(IE)]> <style type=3D"text/css"> body {font-family:=
+ sans-serif !important; color:#333333;} .customizedFont h1 {font-family:san=
+s-serif !important; color:#333333; font-size:18px !important; font-weight:6=
+00 !important;} .customizedFont h2 {font-family:sans-serif !important; colo=
+r:#333333; font-size:18px !important; font-weight:600 !important;} .customi=
+zedFont h3 {font-family:sans-serif !important; color:#333333; font-size:24p=
+x !important; font-weight:600 !important;} h3 a {color:#333333 !important; =
+text-decoration:none !important; } p {font-family: sans-serif !important; c=
+olor:#333333 !important; margin:normal !important; padding:normal !importan=
+t; } .legals {line-height:14px !important; font-size:12px !important;} </st=
+yle> <![endif]--><style> body {margin: 0; padding: 0; min-width: 100%; back=
+ground-color: #efefef; font-family: sans-serif, 'Roboto' !important;} .cust=
+omizedFont {font-family: 'Roboto', sans-serif !important; color:#333333;} /=
+* you can assign a special font for the content by chaninging it here */ .c=
+ustomizedFont b {font-weight:800;} .customizedFont h1 {font-weight:600; fon=
+t-size:20px; letter-spacing:0; padding:0; margin:0;} .customizedFont h2 {fo=
+nt-weight:600; font-size:20px;} .customizedFont h3 {font-weight:400; font-s=
+ize:28px; padding-right:1em;} .customizedFont h3 > a {color:inherit; text-d=
+ecoration:none; cursor:pointer;} table {border-spacing: 0; font-family: san=
+s-serif, 'Roboto';} td {padding: 0;} img {border: none; display:block;} .in=
+ner {width:100% !important;} a {color:#025FAC; text-decoration: underline; =
+border:none; -o-transition:.5s; -ms-transition:.5s; -moz-transition:.5s; -w=
+ebkit-transition:.5s; transition:.5s;} a:hover {color:#0060A9; text-decorat=
+ion:none;} a[x-apple-data-detectors] {color: inherit !important;text-decora=
+tion: none !important;font-size: inherit !important;font-family: inherit !i=
+mportant;font-weight: inherit !important;line-height: inherit !important;} =
+.webkit {width:100%; max-width: 676px; Margin: 0 auto;} .icons {padding:0;=
+ max-width:676px; margin:0 auto; border-bottom:1px solid #cccccc;} .icons i=
+mg {display:inline;} #preheader {background:#efefef;} .header {font-size:0.=
+9em;} .header td {padding:5px 0;} .center { text-align:inherit;} @font-face=
+ {font-family: 'Roboto';font-style: normal;font-weight: 400;src: local('Rob=
+oto'), local('Roboto-Regular'), url(https://fonts.gstatic.com/s/roboto/v15/=
+oMMgfZMQthOryQo9n22dcuvvDin1pK8aKteLpeZ5c0A.woff2) format('woff2');unicode-=
+range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206=
+F, U+2074, U+20AC, U+2212, U+2215, U+E0FF, U+EFFD, U+F000;} [style*=3D"Robo=
+to"] {font-family:'Roboto', sans-serif !important;} p, h1, h2 {Margin: 0;} =
+h1 {font-size: 26px;line-height: 34px;Margin-bottom: 5px;} h2 {font-size: 1=
+8px;line-height: 26px;Margin-bottom: 5px;} .legals p {padding:0.5em 0; line=
+-height:1.25em; font-size:0.85em;} .icons p { padding:0 4px;} img.icon {bor=
+der-radius:8px; cursor:pointer; padding:4px;} a > img.icon {-o-transition:.=
+5s; -ms-transition:.5s; -moz-transition:.5s; -webkit-transition:.5s; transi=
+tion:.5s; cursor:pointer; } a > img.icon:hover { box-shadow:1px 1px 3px #33=
+3;} a > img.icon:active { box-shadow:1px 1px 3px #333 inset;} .flexFull {wi=
+dth:100%; max-width:676px; padding:0;} .flexHalf {width:100%; max-width:338=
+px; padding:0;} .footerHalf {width:100%; max-width:338px; padding:0;} .cont=
+entTable-padding {padding:10px;} .contentTable {padding:0;} .paddingTop {pa=
+dding:10px 0 0;} .paddingBottom {padding:0 0 10px;} .paddingTopBottom {padd=
+ing:10px 0;} .paddingRight {padding:0 10px 0 0;} .paddingLeft {padding:0 0 =
+0 10px;} .paddingRightLeft {padding:0 10px;} .heroText {text-align: center;=
+ font-weight: bold; font-size: 20px;color:#d2173a; padding: 0 26px 10px 26p=
+x;}=0A        @font-face {=0A    font-family: 'Costco Sans Web';=0A    font=
+-style: normal;=0A    src: url('https://bfasset.costco-static.com/fonts/Cos=
+tcoSans-Upright.woff2') format('woff2');=0A     src: url('https://bfasset.c=
+ostco-static.com/fonts/CostcoSans-Upright.woff') format('woff');=0A    }=0A=
+    .CostcoSans-Upright-VF_wght_wdth_opsz-Web {=0A    font-family: 'Costco =
+Sans Web';=0A    font-weight: 400;=0A    font-style: normal;=0A    }=0A=0A@=
+font-face {=0A    font-family: 'Costco Sans Web';=0A    src: url('https://b=
+fasset.costco-static.com/fonts/CostcoSans-Upright-VF_wght_wdth_opsz-Web.wof=
+f2') format('woff2'),=0A         url('https://bfasset.costco-static.com/fon=
+ts/CostcoSans-Upright-VF_wght_wdth_opsz-Web.woff') format('woff');=0A    fo=
+nt-weight: 400;=0A    font-style: normal;=0A    }=0A    @font-face {=0A    =
+font-family: 'Costco Sans Web';=0A    src: url('https://bfasset.costco-stat=
+ic.com/fonts/CostcoSans-Italic.woff2') format('woff2'),=0A         url('htt=
+ps://bfasset.costco-static.com/fonts/CostcoSans-Italic.woff') format('woff'=
+);=0A    font-weight: 400;=0A    font-style: italic;=0A    }=0A        .sub=
+heroText {text-align: center;font-weight:bolder;font-size: 20px;color:#d217=
+3a;}=0A        .stackStory {padding: 26px;} .storyType {text-transform: upp=
+ercase; letter-spacing: 2px; font-weight: lighter; font-size: 10px;} .story=
+Title {font-weight: bolder; font-size: 20px;} .storyInfo {font-weight: ligh=
+ter; font-size: 13px;} .readMore {text-align: left; padding-top:10px; displ=
+ay: inline-block;} .stackFooter {padding-left:15px;} .footerTitle {font-wei=
+ght: bolder; font-size: 16px; color:#000000;} .footerText {font-weight: lig=
+hter; font-size: 13px;} .appCta {text-align: left; display: inline-block; v=
+ertical-align: bottom;} .newSections {text-decoration: none !important; col=
+or:#333333;} @media screen and (max-width: 676px) { table {width:100% !impo=
+rtant; max-width:676px;} .hide {display:none !important; visibility:collaps=
+e !important;} .center {text-align:center !important;} .icons {padding:8px;=
+} .legals {padding:8px;} .stack {display: block; text-align:center !importa=
+nt; width:100%; margin:0 auto;} .stackStory {display: block; text-align:cen=
+ter !important; margin:0 auto;} .stackFooter {display:block; text-align:cen=
+ter !important; margin:0 auto; padding:10px;} .stack p {text-align:left !im=
+portant; padding:0;} .logo {margin:0 auto;} .flexFull {width:100% !importan=
+t; height:auto !important; max-width:100%; padding:5px 0; margin:0 auto !im=
+portant;} .flexHalf {width:100% !important; height:auto !important; max-wid=
+th:100%; padding:0; margin:0 auto !important;} .footerHalf {width:40% !impo=
+rtant; height:auto !important; max-width:100%; padding:30px 0 0 0; margin:0=
+ auto !important;} } </style></head><body bgcolor=3D"#efefef" class=3D"is-h=
+tml-mode" data-contenteditable=3D"true"><span style=3D"display:none !import=
+ant;visibility:hidden;mso-hide:all;opacity:0;" class=3D"acr-preheader"></sp=
+an><!-- EMAIL TOP --><table role=3D"presentation" align=3D"center" bgcolor=
+=3D"#efefef" cellpadding=3D"0" cellspacing=3D"0" class=3D"external" style=
+=3D"border-bottom:25px solid #0073a6;" width=3D"100%"><tbody><tr><td data-s=
+ource-uuid=3D"41a0e1be-d04d-4b7c-b0a1-8d746238a298"><div class=3D"webkit"><=
+!-- start hidden preheader --><div id=3D"preheader" style=3D"font-family:sa=
+ns-serif, 'Roboto';font-size:1px;color:#efefef;line-height:1px;mso-line-hei=
+ght-rule:exactly;display:none;max-width:0px;max-height:0px;opacity:0;overfl=
+ow:hidden;mso-hide:all;">=0A=09=09=09=09=09=09=09=09The lifestyle magazine =
+exclusively for Costco members.</div><div class=3D"wcdm__"><table align=3D"=
+center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"w-resize1=
+00" role=3D"presentation" style=3D"margin:0 auto;" width=3D"696"><tbody><tr=
+><td height=3D"10" style=3D"font-size:0px;line-height:0px;">=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09&nbsp;</td></tr><tr><td align=3D"center" style=3D"f=
+ont-family:'Costco Sans Web','Roboto', sans-serif;font-size:12px;color:#737=
+474;">=0A=09=09=09=09=09=09=09=09=09=09=09=09<a style=3D"color:rgb(115, 116=
+, 116);text-decoration:none;" target=3D"_blank" data-nl-type=3D"mirrorPage"=
+ data-source-uuid=3D"9827d4d0-c012-4ff1-9d44-8ceb8846163f" href=3D"https://=
+data.digital.costco.com/ee/v1/webview=3Fparams=3Dv1.J5qKWzOtrEE1vdi9XAWBd5s=
+qASDziEbYQNJzhHBab9VwifHLSZnEd0Dr8jn2nW3e1D6A-PF4reA9BxnK6gDkSMb6jiVxk5RRd2=
+FWhRPsa0_RjbdSWFd7CSV-pX-AKPg_R9vyXyv1n0kqo3ir1n4VU-rSrw6rDSmlGCNcaHtDRbMyN=
+K_16pkaj2yrpML0Lr1YSsm3kUMsgMExA56swLbn8QeihkGK43sipBTbdI1bNWKyA6DTlukh&con=
+figId=3De544e3a0-7485-453d-a0b6-39229f6afe35&pid=3Dv1.61FGOz0pM7Y2m_DjsT2_T=
+dw3xXEYetvOx5c9v4RY__klRfP2OBoyJ15dXPdYC2I5khN4JZztSyYvqiHJ1DVWgjLD0gxeQkH9=
+Uuw3qSZWhlSwK3Bhxh7Ci_furQo6_aktS20qwBhyXl7oQTq5COCA9KbuwF7LyUZ3AssjZgR8FHF=
+0u6TPV7SxKnminQfqSRoISrCS3hVVu14jzEkmiz6pz4GlIsX7eQ&p=3Dv1.NrnTvXjWJQ-QbQW2=
+tfTR7WrsK67l3KmiYQnkxrH6wAl2G-32n3Dvp09xLuzyt_nuP72G8p8eDOg8l2WKk6XH6h3LmXX=
+LYRJKGk1wDArkxPDKCiZIw4PTmxw7pNrPwv_Zy_L_uT7ELJ1SG9t_hNfdOFg-6xyVcYPmJ8IYmn=
+AXTe0MyWviJxFfDtEi8ffdtwUM-biQKjUDVA4ozOFMa05bA4v1XBcgXASVy2PKBEBF1D9NOcCWg=
+VmPhZ6Xj8fl4l_9JZdTOsj5KIEYq-C1Vw8eViySdB-zHEwzaQ&t=3D1777651403959">View t=
+his email with images.</a></td></tr></tbody></table></div><table role=3D"pr=
+esentation" align=3D"center" bgcolor=3D"#efefef" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"inner header" width=3D"676"><tbody><tr><t=
+d align=3D"center" bgcolor=3D"#efefef">=0A=09=09=09=09=09=09=09=09=09=09=09=
+<a target=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/click=3F=
+params=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03=
+W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoC=
+WSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2=
+vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqs=
+Tf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl=
+7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f793=
+31e463f360d0b15&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35"><img alt=
+=3D"Costco Wholesale" class=3D"logo" width=3D"230" src=3D"https://mobilecon=
+tent.costco.com/live/resource/img/static-us-landing-pages/CostcoWho.png"></=
+a></td></tr></tbody></table><!-- / header table --></div></td></tr></tbody>=
+</table><!-- / EMAIL TOP --><!-- EMAIL MAIN CONTENT --><table role=3D"prese=
+ntation" align=3D"center" bgcolor=3D"#ffffff" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"external" width=3D"100%"><tbody><tr><td aria-hidden=3D"true=
+" class=3D"hide">=0A=09=09=09=09=09=09&nbsp;</td></tr><tr><td><div class=3D=
+"webkit"><!-- start main table --><table role=3D"presentation" align=3D"cen=
+ter" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" c=
+lass=3D"inner" width=3D"676"><!-- change main container bg color HERE and i=
+n the first child TD --><tbody><tr><td align=3D"center" bgcolor=3D"#ffffff"=
+ class=3D"customizedFont"><table role=3D"presentation" align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"contentTable customi=
+zedFont" width=3D"676"><tbody><tr><td align=3D"center">=0A=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09<a target=3D"_blank" href=3D"https://data.dig=
+ital.costco.com/ee/v1/click=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEa=
+qAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW=
+6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7=
+VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcA=
+NTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGf=
+o44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZy=
+IcCQtl6pXr8rc&tuid=3D69f21f79331e463f360d0b16&configId=3De544e3a0-7485-453d=
+-a0b6-39229f6afe35"><img alt=3D"Get to know The Costco Connection. Read it =
+all here." class=3D"flexFull" width=3D"676" src=3D"https://mobilecontent.co=
+stco.com/live/resource/img/static-us-pdf/MAY_OnlineEmailArt.jpg"> </a></td>=
+</tr><tr><td style=3D"font-size:0px;line-height:0px;" height=3D"15">&nbsp;<=
+/td></tr></tbody></table><table role=3D"presentation" align=3D"center" bgco=
+lor=3D"#ffffff" cellpadding=3D"0" cellspacing=3D"0" class=3D"external" widt=
+h=3D"100%"><tbody><tr><td style=3D"font-size:0px;line-height:0px;" height=
+=3D"15">&nbsp;</td></tr><tr><td align=3D"center" style=3D"font-family:'Cost=
+co Sans Web','Roboto', sans-serif;font-size:20px;line-height:22px;color:#d2=
+173a;"><a style=3D"color:#d2173a;text-decoration:none;" target=3D"_blank" h=
+ref=3D"https://data.digital.costco.com/ee/v1/click=3Fparams=3Dv1.RxMixQniVX=
+Ra-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNAT=
+cv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwV=
+nCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3Qksn=
+Bk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02m=
+InVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56=
+L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f79331e463f360d0b17&config=
+Id=3De544e3a0-7485-453d-a0b6-39229f6afe35">Check out the May <span style=3D=
+"font-style:italic;">Costco Connection</span> for stories on Costco influen=
+cers,<br>fun festivals, bike safety, asthma awareness and more.</a>=0A     =
+           </td></tr><tr><td style=3D"font-size:0px;line-height:0px;" heigh=
+t=3D"15">&nbsp;</td></tr></tbody></table><table role=3D"presentation" align=
+=3D"center" bgcolor=3D"#ffffff" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" hspace=3D"0" vspace=3D"0" width=3D"100%"><tbody><tr><!--<td align=3D=
+"center" bgcolor=3D"#ffffff" class=3D"stack" width=3D"25%">=0A=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<img alt=3D"App Store" class=
+=3D"footerHalf" width=3D"168" src=3D"https://mobilecontent.costco.com/live/=
+resource/img/static-us-landing-pages/Bottom_Phone.png" /></td>--><td align=
+=3D"left" bgcolor=3D"#ffffff" class=3D"stackFooter" valign=3D"middle"><!-- =
+change the valign to either top, middle or bottom based on your needs --><p=
+ style=3D"font-family:'Costco Sans Web','Roboto', sans-serif;" class=3D"foo=
+terTitle">=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09Al=
+l members can access the=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09<span style=3D"font-style:italic;">Costco Connection</span> onl=
+ine any time.</p><p style=3D"font-family:'Costco Sans Web','Roboto', sans-s=
+erif;" class=3D"footerText">=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09The online edition links to back issues. Download the Cos=
+tco Wholesale app for your mobile device, available through the App Store o=
+r Google Play store.<br>=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09&nbsp;</p><div class=3D"appCta">=0A=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09=09=09=09=09=09<a target=3D"_blank" href=3D"https://data.=
+digital.costco.com/ee/v1/click=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQka=
+WEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9=
+iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_=
+wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.r=
+NcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFn=
+gGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9J=
+jZyIcCQtl6pXr8rc&tuid=3D69f21f79331e463f360d0b18&configId=3De544e3a0-7485-4=
+53d-a0b6-39229f6afe35"><img alt height=3D"35" src=3D"https://mobilecontent.=
+costco.com/live/resource/img/cmpp-october/october-Solo-Email-apple.png"></a=
+></div><div class=3D"appCta">=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09=09<a target=3D"_blank" href=3D"https://data.digital.costco.=
+com/ee/v1/click=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPY=
+SsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zL=
+qcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW9=
+6arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEz=
+F3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTL=
+i0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8r=
+c&tuid=3D69f21f79331e463f360d0b19&configId=3De544e3a0-7485-453d-a0b6-39229f=
+6afe35"><img alt height=3D"36" src=3D"https://mobilecontent.costco.com/live=
+/resource/img/cmpp-october/october-Solo-Email-google.png"></a></div></td></=
+tr><tr><td style=3D"font-size:0px;line-height:0px;" height=3D"15">&nbsp;</t=
+d></tr></tbody></table><!-- / stackable object table --></td></tr></tbody><=
+/table></div></td></tr></tbody></table><!-- / main table --><!-- / EMAIL MA=
+IN CONTENT --><!-- EMAIL FOOTER CONTENT --><table role=3D"presentation" ali=
+gn=3D"center" bgcolor=3D"#efefef" cellpadding=3D"0" cellspacing=3D"0" class=
+=3D"external" width=3D"100%"><tbody><tr><td><div class=3D"webkit"><!-- star=
+t footer table --><table role=3D"presentation" align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" class=3D"inner" width=3D"676"><tbody>=
+<tr><td align=3D"center" bgcolor=3D"#efefef" class=3D"msoHack"><!-- start s=
+ocial icons table --><table role=3D"presentation" align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"icons" width=3D"676"><t=
+body><tr><td align=3D"left" class=3D"center" style=3D"padding-top:20px;padd=
+ing-bottom:8px;">=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=09<a target=
+=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/click=3Fparams=3D=
+v1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthV=
+nC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUH=
+DbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm=
+8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4Q=
+TuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0=
+DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f79331e463f36=
+0d0b1a&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35"><img alt=3D"Faceboo=
+k" border=3D"0" class=3D"icon" height=3D"36" width=3D"36" src=3D"https://mo=
+bilecontent.costco.com/live/resource/img/static-us-landing-pages/connection=
+_Facebook_icon.png"></a>&nbsp; <a target=3D"_blank" href=3D"https://data.di=
+gital.costco.com/ee/v1/click=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWE=
+aqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iF=
+W6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv=
+7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNc=
+ANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngG=
+fo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZ=
+yIcCQtl6pXr8rc&tuid=3D69f21f79331e463f360d0b1b&configId=3De544e3a0-7485-453=
+d-a0b6-39229f6afe35"><img alt=3D"Pinterest" border=3D"0" class=3D"icon" hei=
+ght=3D"36" width=3D"36" src=3D"https://mobilecontent.costco.com/live/resour=
+ce/img/static-us-landing-pages/connection_pinterest_icon_v2.png"></a>&nbsp;=
+ <a target=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/click=
+=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-=
+n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXW=
+WoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YW=
+yK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnk=
+vqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzc=
+fvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f=
+79331e463f360d0b1c&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35"><img al=
+t=3D"Instagram" border=3D"0" class=3D"icon" height=3D"36" width=3D"36" src=
+=3D"https://mobilecontent.costco.com/live/resource/img/static-us-landing-pa=
+ges/connection_instagram_icon.png"></a></td></tr></tbody></table><!-- / soc=
+ial icons table --></td></tr><tr><td align=3D"center" bgcolor=3D"#efefef" c=
+lass=3D"msoHack"><!-- start legal table --><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"legals" width=3D"676"><=
+tbody><tr><td align=3D"left"><!-- start legal table --><table align=3D"left=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"w-resize90" rol=
+e=3D"presentation" style=3D"margin:0 auto;" width=3D"750"><tbody><tr><td al=
+ign=3D"left" style=3D"font-family:'Costco Sans Web','Roboto', sans-serif;fo=
+nt-size:12px;line-height:14px;color:#333333;"><!--start legal--><div><p>If =
+you have any comments about the magazine or suggestions for topics you'd li=
+ke to see in a future issue, email us directly at <a href=3D"mailto:connect=
+ion@costco.com">connection@costo.com</a>.</p><p>Most online instant savings=
+ at <a target=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/clic=
+k=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8=
+-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVX=
+WWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7Y=
+WyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGn=
+kvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQz=
+cfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21=
+f79331e463f360d0b1d&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35">Costco=
+.com</a> are manufacturer's savings, which will automatically be applied a=
+t checkout. See specific product page for promotion valid dates. State sale=
+s tax may be due on the pre-discounted price of the item. These taxes, if a=
+ny, are in addition to the amount that you are paying for the product. </p>=
+<p>In the past you provided Costco with your email address mgrand@markgrand=
+.com. Occasionally, you will receive brief advertising announcements regar=
+ding special items and services. If you no longer want to receive these adv=
+ertisements, please click =0A                                              =
+                              <a style=3D"text-decoration:underline;color:#=
+069;" target=3D"_blank" data-nl-type=3D"landingPage" data-source-uuid=3D"dd=
+3fba7b-2a4c-479a-9b9e-c8b984bd0ade" href=3D"https://data.digital.costco.com=
+/ee/v1/click=3Fparams=3Dv1.-X7M0jwWOx8GnJFhmtp1GP8t2D6p7NuDCapV4DTScSX9aqcQ=
+JBlKnCwgfOKAOF88IpnREH0eNcYAhU--VcnPxXdsC5zaDaqmKEjRv-MFUr-3szxGNSZNx8iaRdZ=
+QQ2bXEAJcUPlYZVgQ_TSxI04bgArJmUbVjg6huOKg9qfHNcrEU3LWuskhjZ5W0MHdORjouplDp0=
+HBSKIWKskZ9rVHiToOlAYMSBOZveZMKJkRThp22dj82mGlMaFxLE_1A3af3aSiFGdb4utu9OOrw=
+_Q2kJpt1etvbAt28MvRcKANwne1F4Ho2Ptugmj2iiW1RzzLs-FzKUsV6HcnEk4PFnOmGlD_A5Iy=
+f0RUQTOno1p4S5S1zQyr7G2UwFYo6Gz-cFuJ6Zvh-wTf4G59iP0xkyA&pid=3Dv1.61FGOz0pM7=
+Y2m_DjsT2_Tdw3xXEYetvOx5c9v4RY__klRfP2OBoyJ15dXPdYC2I5khN4JZztSyYvqiHJ1DVWg=
+jLD0gxeQkH9Uuw3qSZWhlSwK3Bhxh7Ci_furQo6_aktS20qwBhyXl7oQTq5COCA9KbuwF7LyUZ3=
+AssjZgR8FHF0u6TPV7SxKnminQfqSRoISrCS3hVVu14jzEkmiz6pz4GlIsX7eQ&tuid=3D69f21=
+f79331e463f360d0b1e&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35">unsubs=
+cribe</a>. Please DO NOT CLICK REPLY, as the email will not be read.</p><p>=
+To contact us please <a style=3D"text-decoration:underline;color:#069;" tar=
+get=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/click=3Fparams=
+=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWs=
+thVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fI=
+IUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2=
+Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEU=
+a4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAO=
+rh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f79331e463=
+f360d0b1f&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35">click here</a>.<=
+br> =0A                                                                    =
+        Costco Wholesale, Customer Service | P.O. Box 34535 -- Seattle, WA =
+98124-1535<br>=0A=0A                                                       =
+                        =0A                                                =
+                            =C2=A9 1998-2026 Costco Wholesale Corporation. =
+All rights reserved. =0A                                                   =
+                         <a style=3D"text-decoration:underline;color:#069;"=
+ target=3D"_blank" href=3D"https://data.digital.costco.com/ee/v1/click=3Fpa=
+rams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6=
+CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWS=
+h8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vC=
+SV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf=
+4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7m=
+SyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f79331=
+e463f360d0b20&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35">Your Privacy=
+ Rights</a> <a style=3D"text-decoration:underline;color:#069;" target=3D"_b=
+lank" href=3D"https://data.digital.costco.com/ee/v1/click=3Fparams=3Dv1.RxM=
+ixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGSAUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iM=
+uTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaFi7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_g=
+XUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQ=
+LK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuziba=
+If0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu=
+2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6pXr8rc&tuid=3D69f21f79331e463f360d0b21=
+&configId=3De544e3a0-7485-453d-a0b6-39229f6afe35">Terms and Conditions</a> =
+</p></div><br><!--end legal--></td></tr><tr><td height=3D"30" style=3D"font=
+-size:0px;line-height:0px;">=0A=09=09=09=09=09=09=09=09=09=09=09=09=09=09=
+=09=09=09=09=09&nbsp;</td></tr></tbody></table><!-- / legal table --></td><=
+/tr></tbody></table><!-- / legal table --></td></tr></tbody></table><!-- / =
+footer table --></div></td></tr></tbody></table><!-- / EMAIL FOOTER CONTENT=
+ --> =0A    =0A    =0A    =0A    =0A    <img src=3D"https://data.digital.co=
+stco.com/ee/v1/open=3Fparams=3Dv1.RxMixQniVXRa-IuzzzjRQpkpXlkQkaWEaqAzYctGS=
+AUPYSsAtnR8VPigwl8-n03W6CyWsthVnC18iMuTZkNATcv1U-ctiYi0wvvheCDs9iFW6jz_1UaF=
+i7zLqcY6fW6vhr5VVXWWoCWSh8fIIUHDbeL_gXUs2QwVnCOmUZ5kL8Wzs1UWKCc_wv7VyjAuHS-=
+fCW96arj4JxO9For7YWyK2vCSV_2Akm8kuluQLK3QksnBk4WaSTdm&pid=3Dv1.rNcANTcdfZf6=
+yKEzF3DbDjKxdY5RGnkvqsTf4FEUa4QTuzibaIf0m02mInVHb72yLGNl0LAMBYFngGfo44kMnhF=
+5DTLi0Xq8XcPdpwNQzcfvl7mSyAOrh0DZQMXu2CeRC56L9_Q_WMCR7W5JaYkJU9JjZyIcCQtl6p=
+Xr8rc&tuid=3D69f21f79f2206e62246bed4f&configId=3De544e3a0-7485-453d-a0b6-39=
+229f6afe35" width=3D"1" height=3D"1"></body></html>
+--_----u8GaOub4KXgwFKd3s5WmCg===_36/2F-12185-CCEC4F96--
+

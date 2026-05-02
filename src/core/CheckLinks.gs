@@ -60,7 +60,16 @@ function checkLinks(links, trustState) {
             var textDomain    = textMatch[1].toLowerCase();
             var mailtoRoot    = mailtoDomain.split('.').slice(-2).join('.').replace(/^www\./, '');
             var textEmailRoot = textDomain.split('.').slice(-2).join('.').replace(/^www\./, '');
-            if (mailtoRoot !== textEmailRoot) {
+            // Suppress when the edit distance is small AND the mailto:
+            // destination is a well-known consumer brand.  A 1–2 character
+            // difference in a well-known brand's contact email almost certainly
+            // reflects an editorial typo rather than a phishing attempt (e.g.
+            // "costo.com" displayed for a "costco.com" mailto: address).
+            // Mismatches exceeding MAX_LEVENSHTEIN_DISTANCE are always flagged.
+            var isLikelyTypo =
+              _levenshtein(mailtoRoot, textEmailRoot) <= CONFIG.MAX_LEVENSHTEIN_DISTANCE &&
+              WELL_KNOWN_CONSUMER_DOMAINS_SET[mailtoRoot];
+            if (mailtoRoot !== textEmailRoot && !isLikelyTypo) {
               anchorMismatchLinks.push({
                 display: text, actual: url,
                 textDomain: textDomain, urlDomain: mailtoDomain
