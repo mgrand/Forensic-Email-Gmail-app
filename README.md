@@ -28,7 +28,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail — such as a domain name — and decided that, for that particular value, the indicated risk is not actually a problem
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
 - **Module toggles** — enable or disable individual checks via ⚙ Settings
-- **Full email analysis** — long emails are initially analyzed up to 8,000 characters; click "Analyze full email" to scan the complete body
+- **Full email analysis** — long emails are initially analyzed up to 10,000 characters; click "Analyze full email" to scan the complete body
 - **No API key required** — all analysis runs locally inside Apps Script; no email content leaves Google's infrastructure
 
 ---
@@ -100,12 +100,13 @@ All 8 detection modules are enabled by default. To adjust:
 ## Detection Modules
 
 ### Email Authentication
-Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to check the results of SPF, DKIM, and DMARC verification. SPF verifies that the sending server is authorized to send mail for the claimed domain. DKIM verifies that the message was not tampered with in transit. DMARC checks whether the email aligns with the domain owner's published policy. Failures or missing results are the strongest indicators that an email has been forged or spoofed. Additionally, when DKIM passes but every passing signing domain (`header.d=` / `header.i=`) is unrelated to the `From` address and DMARC has not independently verified alignment, the email was authenticated by a third-party relay rather than the claimed sender's own infrastructure. The module also counts occurrences of the `From`, `Date`, `Message-ID`, and `Subject` headers — each must appear exactly once in a legitimate email, so any duplicate is a sign of header injection used to forge sender identity or manipulate routing.
+Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to check the results of SPF, DKIM, and DMARC verification. SPF verifies that the sending server is authorized to send mail for the claimed domain. DKIM verifies that the message was not tampered with in transit. DMARC checks whether the email aligns with the domain owner's published policy. Failures or missing results are the strongest indicators that an email has been forged or spoofed. Additionally, when DKIM passes but every passing signing domain (`header.d=` / `header.i=`) is unrelated to the `From` address and DMARC has not independently verified alignment, the email was authenticated by a third-party relay rather than the claimed sender's own infrastructure. The module also counts occurrences of the `From`, `Date`, `Message-ID`, and `Subject` headers — each must appear exactly once in a legitimate email, so any duplicate is a sign of header injection used to forge sender identity or manipulate routing. A `From` header containing two or more distinct email addresses is similarly invalid under RFC 2822 and is flagged as a separate indicator.
 
 | Severity | Threat Indicator |
 |---|---|
 | Critical | Complete Authentication Failure |
 | High | Duplicate Singleton Headers |
+| High | Multiple From Addresses |
 | High | SPF Failure |
 | High | DKIM Failure |
 | High | DMARC Failure |
@@ -116,7 +117,7 @@ Parses the `Authentication-Results` and `ARC-Authentication-Results` headers to 
 | Medium | DMARC Not Configured |
 
 ### Email Routing
-Examines the From header, reply routing, relay headers, and recipient addressing for ten common patterns:
+Examines the From header, reply routing, relay headers, and recipient addressing for these patterns:
 
 1. A display name that contains a known brand name while the actual sending domain is a free email provider (e.g. `PayPal Support <random123@gmail.com>`)
 2. A local part of the email address that impersonates a brand via the same free-provider trick
@@ -128,6 +129,11 @@ Examines the From header, reply routing, relay headers, and recipient addressing
 8. An undisclosed-recipients `To` header, which hides the real distribution list
 9. A `Sender` header domain that differs from the `From` domain, indicating the message was submitted by a different account than the stated author
 10. A `Return-Path` domain that differs from the `From` domain, meaning bounce messages go to a different address than the claimed sender
+11. A `From` address or relay path that belongs to a known mass-marketing ESP (e.g. Mailchimp, Constant Contact, SendGrid), which means the actual sending organization is obscured behind a third-party platform
+12. A `To` header listing recipients from more than six distinct registered domains, which is characteristic of a mass phishing distribution list rather than targeted correspondence
+13. A `From` address that uses a known marketing platform's own sending domain (e.g. `@app.usehatchapp.com`), making the actual sender unidentifiable
+14. A machine-generated sender address whose local part contains a long hexadecimal token, indicating the message was sent by an automated platform rather than a person
+15. A signature name in the plain-text body that does not match the display name or local part of the `From` address, suggesting the claimed sender identity does not match the message author
 
 | Severity | Threat Indicator |
 |---|---|
@@ -137,21 +143,27 @@ Examines the From header, reply routing, relay headers, and recipient addressing
 | Medium | Reply-To Mismatch |
 | Medium | Recipient Address Mismatch |
 | Medium | Undisclosed Recipients |
+| Medium | Mass Multi-Domain Recipient List |
+| Medium | Signature Name Mismatch |
 | Low | BCC Recipient |
 | Low | Forwarded via Free Email Provider |
 | Low | Sender Header Mismatch |
-| Low | Return-Path Mismatch |
+| Low | Mass Marketing |
+| Low | Opaque Marketing Platform Sender |
+| Low | Machine-Generated Sender Address |
+| Info | Return-Path Mismatch |
 
 ### Typosquatting / Lookalike Domains
-Compares the sender's domain against ~25 commonly impersonated targets (PayPal, Microsoft, Google, Apple, Amazon, major banks, and others). Uses three techniques: detecting the legitimate domain embedded as a subdomain (e.g. `paypal.com.evil.com`), detecting the brand name used as a prefix or suffix with hyphens (e.g. `paypal-security.com`), and computing Levenshtein edit distance after normalizing common character substitutions (`0→o`, `1→l`, `rn→m`, `vv→w`, etc.) to catch variants like `paypa1.com` or `micosoft.com`.
+Compares the sender's domain against ~25 commonly impersonated targets (PayPal, Microsoft, Google, Apple, Amazon, major banks, and others). Uses four techniques: detecting the legitimate domain embedded as a subdomain (e.g. `paypal.com.evil.com`), detecting the brand name used as a prefix or suffix with hyphens (e.g. `paypal-security.com`), detecting Unicode homoglyph characters — such as Cyrillic or Greek lookalikes — substituted for Latin letters in the domain name, and computing Levenshtein edit distance after normalizing common character substitutions (`0→o`, `1→l`, `rn→m`, `vv→w`, etc.) to catch variants like `paypa1.com` or `micosoft.com`.
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Domain Embedding Trick |
+| High | Unicode Homoglyph Domain |
 | High | Lookalike Domain |
 
 ### Suspicious Links
-Analyzes every link extracted from the email HTML for nine issue types:
+Analyzes every link extracted from the email HTML for eleven issue types:
 
 1. Links that go directly to an IP address rather than a domain name
 2. Links using known URL shortening services that hide the real destination — you cannot tell where the link leads before clicking
@@ -162,10 +174,14 @@ Analyzes every link extracted from the email HTML for nine issue types:
 7. Links with an unusually deep subdomain chain (4+ levels) used to bury the real domain
 8. Redirect tracking URLs where the link routes through an intermediate tracking service before redirecting to the final destination, obscuring the true URL (social sharing intents are excluded)
 9. Links routing through a known email marketing click-tracker — your click is recorded in a database and the redirect path is opaque (the exact final address is not visible in the URL)
+10. Mailto links whose local part is formatted as a URL (e.g. `www.paypal.com@attacker.com`), a trick that makes the visible address appear to belong to a trusted domain while actually emailing an attacker-controlled address
+11. Links whose hostname contains a percent-encoded character — legitimate domain names are never percent-encoded, so this is a deliberate obfuscation technique
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Invisible Unicode in URL |
+| High | Percent-Encoded Hostname |
+| High | Deceptive Mailto Link |
 | High | IP Address Links |
 | Medium | Homograph / Punycode Domains |
 | High | Anchor Text Mismatch |
@@ -177,16 +193,20 @@ Analyzes every link extracted from the email HTML for nine issue types:
 | Low | Unencrypted HTTP Links |
 
 ### Urgency Language
-Scans the email subject line and plain-text body for eight categories of manipulative language and vishing techniques using regular-expression pattern matching:
+Scans the email subject line and plain-text body for twelve categories of manipulative language and vishing techniques. Most categories are scored with a Naive Bayes classifier trained on characteristic phrase patterns; structural phone-number checks and threat patterns use regular expressions.
 
-1. Urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended")
-2. Threats and intimidation (e.g. "legal action", "arrest warrant", "account terminated")
-3. Prize and lottery scam language (e.g. "you have won", "claim your prize")
-4. Fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised")
-5. Phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) to evade automated detection while remaining readable to humans
-6. A real phone number in the email subject line (legitimate transactional services rarely embed support numbers in subjects — this is a vishing injection technique)
-7. A real phone number appearing alongside fraud-related language such as "hacked" or "unauthorized" in the body
-8. A real phone number found near payment recipient or merchant field labels — a sign that an attacker injected a fake support number into the payee field of a legitimate payment-platform receipt
+1. Urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended") — scored by Naive Bayes
+2. Threats and intimidation with second-person targeting (e.g. "legal action will be taken against you", "arrest warrant") — regex
+3. Prize and lottery scam language (e.g. "you have won", "claim your prize") — Naive Bayes
+4. Fear-based security alerts (e.g. "unauthorized access detected", "your account has been compromised") — Naive Bayes
+5. Weak urgency signals that score below the primary threshold individually but still indicate pressure language — Naive Bayes
+6. Fake order or transaction confirmation language designed to prompt a call to a fraudulent support line — Naive Bayes
+7. Phone numbers where digits have been replaced with visually similar letters (e.g. `I` for `1`, `O` for `0`) to evade automated detection while remaining readable to humans — regex
+8. A real phone number in the email subject line (legitimate transactional services rarely embed support numbers in subjects — this is a vishing injection technique)
+9. A real phone number appearing alongside fraud-related language such as "hacked" or "unauthorized" in the body
+10. A real phone number found near payment recipient or merchant field labels — a sign that an attacker injected a fake support number into the payee field of a legitimate payment-platform receipt
+11. A phone number appearing near customer-support hotline labels (e.g. "call us now", "toll-free number") without a passive-referral framing — a pattern used to route victims to an attacker-controlled call center
+12. Obfuscated pharmaceutical drug names with inserted repeated vowels (e.g. "Viiagra", "Ciiialis") used to evade content filters in spam promoting unlicensed medication
 
 | Severity | Threat Indicator |
 |---|---|
@@ -194,10 +214,14 @@ Scans the email subject line and plain-text body for eight categories of manipul
 | High | Phone Number in Subject Line |
 | High | Vishing Phone Number |
 | High | Phone Number in Transaction Details |
+| High | Fake Customer Support Hotline |
+| High | Obfuscated Phone Number |
 | Medium | Urgency Tactics |
 | Medium | Prize / Lottery Scam |
 | Medium | Fear / Security Alert |
-| High | Obfuscated Phone Number |
+| Medium | Pharmaceutical Spam |
+| Low | Weak Urgency Signals |
+| Low | Fake Order Bait |
 
 ### Credential Harvesting
 Identifies language in the email body that requests sensitive personal or financial information. Checks for requests targeting passwords, Social Security numbers, credit and debit card numbers, one-time codes or OTPs, PINs, and bank account or routing numbers. This module catches both direct requests and softer phrasing (e.g. "please verify your password", "provide your billing information").
@@ -222,10 +246,11 @@ Inspects every attachment's file name and extension. Double-extension tricks —
 | Low | Archive File |
 
 ### HTML Manipulation
-Examines the raw HTML source of the email for three structural deception techniques: hidden text elements styled with white-on-white color, zero font size, `display:none`, or `visibility:hidden` (used to inject content that readers cannot see but that may be read by scanners); 1×1 pixel images used as tracking pixels to silently notify the sender when you open the email; and emails composed almost entirely of images with very little readable text, a technique used to bypass text-based content filters.
+Examines the raw HTML source of the email for four structural deception techniques: hidden text elements styled with white-on-white color, zero font size, `display:none`, or `visibility:hidden` (used to inject content that readers cannot see but that may be read by scanners); 1×1 pixel images used as tracking pixels to silently notify the sender when you open the email; emails composed almost entirely of images with very little readable text, a technique used to bypass text-based content filters; and visible body text in which a high proportion of alphabetic characters are Unicode confusables — Cyrillic, Greek, or small-capital lookalikes substituted for Latin letters to evade content-based scanning.
 
 | Severity | Threat Indicator |
 |---|---|
+| High | Unicode Text Obfuscation |
 | Medium | Image-Heavy Email |
 | Low | Hidden Text |
 | Low | Possible Hidden Text |
@@ -442,8 +467,8 @@ tests/               Jest test runner and supporting libraries
 ## Limitations
 
 - **Header availability** — Gmail does not expose all raw SMTP headers via the Apps Script API. The `Authentication-Results` header is typically available on Gmail-received messages but may be absent on some messages.
-- **Regex-based content analysis** — the urgency, credential harvesting, and HTML manipulation modules use pattern matching that can produce false positives on legitimate emails. Adjust sensitivity by disabling specific modules via ⚙ Settings.
+- **Pattern-based content analysis** — the urgency, credential harvesting, and HTML manipulation modules use Naive Bayes scoring and regular-expression pattern matching that can produce false positives on legitimate emails. Adjust sensitivity by disabling specific modules via ⚙ Settings.
 - **HTML-embedded text images** — text rendered as an image (e.g. a screenshot of a phishing form) cannot be read by the HTML manipulation or content modules.
-- **Body truncation** — the plain-text body is truncated to 8,000 characters for the initial analysis. When an email exceeds this limit, the card subtitle indicates partial analysis and an "Analyze full email" button appears to re-run analysis on the complete body.
+- **Body truncation** — the plain-text body is truncated to 10,000 characters for the initial analysis. When an email exceeds this limit, the card subtitle indicates partial analysis and an "Analyze full email" button appears to re-run analysis on the complete body.
 - **Apps Script execution limit** — 6 minutes per call; local analysis of a typical email completes in well under one second.
 
