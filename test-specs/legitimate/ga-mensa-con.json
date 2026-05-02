@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/GA MENSA Con (also_ Trevor Quachri).eml",
+  "_description": "Personal reply with forwarded message — Eric's closing salutation must not be mistaken for Mary's signature",
+  "modules": {
+    "routing": {
+      "absentCategories": ["Signature Name Mismatch"]
+    }
+  }
+}

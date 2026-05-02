@@ -534,6 +534,17 @@ function _findBoilerplateStart(lines, htmlBody) {
     }
   }
 
+  // ── Forwarded-message delimiter path ──────────────────────────────────
+  // Searched from line 0 because a short reply can place the delimiter in
+  // the first half of the body, before halfIdx.
+  var FORWARD_MARKER_RE = /^-{3,}\s*(forwarded message|original message|begin forwarded message)\s*-*\s*$/i;
+  for (var i = 0; i < lines.length; i++) {
+    if (FORWARD_MARKER_RE.test(lines[i])) {
+      result = Math.min(result, i);
+      break;
+    }
+  }
+
   // ── Plain-text path ────────────────────────────────────────────────────
   // Only scan the lower half of the body to avoid false positives in the
   // main email content.
