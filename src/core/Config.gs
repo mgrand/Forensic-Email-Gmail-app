@@ -142,6 +142,19 @@ var CONFIG = {
   // legitimate emails are essentially 0%.
   UNICODE_OBFUSCATION_RATIO: 0.3,
 
+  // Minimum number of content words (length > 3 characters) in the plain-text
+  // body before the word-salad type-token ratio check runs. Short emails
+  // naturally exhibit high vocabulary diversity, so the check is only
+  // meaningful once enough words are present for repetition to be expected.
+  WORD_SALAD_MIN_WORDS: 80,
+
+  // Minimum type-token ratio (unique content words / total content words)
+  // required to flag the body as word salad / Bayesian poisoning. Legitimate
+  // prose of 80+ words stays well below this value due to natural word
+  // repetition; poisoned text assembled from multiple unrelated sources
+  // approaches 0.85+ because each sentence comes from a different document.
+  WORD_SALAD_TTR_THRESHOLD: 0.78,
+
   // Naive Bayes score threshold for strong urgency categories (Urgency Tactics,
   // Prize / Lottery Scam).  A single email must accumulate at least this score
   // before an indicator is emitted.  A score of 3.0 requires at least one

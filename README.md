@@ -246,12 +246,13 @@ Inspects every attachment's file name and extension. Double-extension tricks —
 | Low | Archive File |
 
 ### HTML Manipulation
-Examines the raw HTML source of the email for four structural deception techniques: hidden text elements styled with white-on-white color, zero font size, `display:none`, or `visibility:hidden` (used to inject content that readers cannot see but that may be read by scanners); 1×1 pixel images used as tracking pixels to silently notify the sender when you open the email; emails composed almost entirely of images with very little readable text, a technique used to bypass text-based content filters; and visible body text in which a high proportion of alphabetic characters are Unicode confusables — Cyrillic, Greek, or small-capital lookalikes substituted for Latin letters to evade content-based scanning.
+Examines the raw HTML source of the email for five structural deception techniques: hidden text elements styled with white-on-white color, zero font size, `display:none`, or `visibility:hidden` (used to inject content that readers cannot see but that may be read by scanners); 1×1 pixel images used as tracking pixels to silently notify the sender when you open the email; emails composed almost entirely of images with very little readable text, a technique used to bypass text-based content filters; visible body text in which a high proportion of alphabetic characters are Unicode confusables — Cyrillic, Greek, or small-capital lookalikes substituted for Latin letters to evade content-based scanning; and word salad / Bayesian poisoning, where random sentences drawn from unrelated sources are injected into the body to manipulate spam filters by inflating legitimate-word frequency counts, while the actual payload is hidden in a linked image.
 
 | Severity | Threat Indicator |
 |---|---|
 | High | Unicode Text Obfuscation |
 | Medium | Image-Heavy Email |
+| Medium | Word Salad / Bayesian Poisoning |
 | Low | Hidden Text |
 | Low | Possible Hidden Text |
 | Low | Tracking Pixels |

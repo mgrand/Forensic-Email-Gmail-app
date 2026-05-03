@@ -390,6 +390,32 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     });
   }
 
+  // 4. Word salad / Bayesian poisoning — abnormally high type-token ratio.
+  // Poisoned bodies are assembled from multiple unrelated source documents so
+  // nearly every word is unique; genuine prose of the same length repeats
+  // common words heavily, keeping TTR well below the threshold.
+  // Filter to content words (length > 3) so that stopwords, which repeat in
+  // any email, do not dilute the uniqueness signal.
+  var ttrSource = (body || '').toLowerCase().replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ').replace(/[^a-z\s]/g, ' ');
+  var ttrWords  = ttrSource.split(/\s+/).filter(function(w) { return w.length > 3; });
+  if (ttrWords.length >= CONFIG.WORD_SALAD_MIN_WORDS) {
+    var seen = {};
+    ttrWords.forEach(function(w) { seen[w] = true; });
+    var ttr = Object.keys(seen).length / ttrWords.length;
+    if (ttr >= CONFIG.WORD_SALAD_TTR_THRESHOLD) {
+      indicators.push({
+        module:      'HTML Manipulation',
+        severity:    'medium',
+        category:    'Word Salad / Bayesian Poisoning',
+        description: 'This email body contains ' + ttrWords.length + ' words with ' +
+          Math.round(ttr * 100) + '% unique vocabulary. Legitimate emails of this ' +
+          'length repeat common words; such high diversity suggests randomly-assembled ' +
+          'text injected to confuse spam filters (Bayesian poisoning). ' +
+          'The actual content may be hidden in an image or link.'
+      });
+    }
+  }
+
   return {
     indicators: indicators,
     detailData: {
