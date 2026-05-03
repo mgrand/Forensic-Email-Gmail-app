@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Breaking news_ Mexican governor accused by U.S. of aiding drug cartel steps down.eml",
+  "_description": "NYT breaking news — 'Nobel Peace Prize winner' should not trigger Prize / Lottery Scam",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Prize / Lottery Scam"]
+    }
+  }
+}

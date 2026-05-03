@@ -88,7 +88,9 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
   'sweepstakes_winner': 3.5,
   'prize_draw':         2.5,
   'grand_prize':        2.5,
-  'prize_winner':       3.0,
+  // Kept below the strong threshold so "prize winner" alone (e.g. in a news
+  // headline about a Nobel Prize winner) cannot fire — a second signal is required.
+  'prize_winner':       2.5,
   'inheritance_fund':   4.0,
   'unclaimed_prize':    3.5,
   'unclaimed_reward':   3.5,
@@ -114,6 +116,12 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
 
   // Legitimate-email negative signals
   'paid_survey':    -3.0,  // survey-invitation language — not prize/lottery scam
+
+  // Award / journalism contexts — "Nobel Peace Prize winner" or "Nobel Prize winner"
+  // in news digests triggers prize_winner (2.5) + prize (2.0) + winner (1.5) = 6.0;
+  // these suppressors bring the score below the strong threshold.
+  'peace_prize':   -4.0,  // Nobel Peace Prize — award context, never scam language
+  'nobel_prize':   -4.0,  // Nobel Prize — award context, never scam language
 
   // Legitimate-sweepstakes regulatory disclosures (FTC-required) — scammers
   // omit these because they undermine the "you've already won" deception

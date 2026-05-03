@@ -1,0 +1,539 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp556849qtb;
+        Fri, 1 May 2026 23:24:48 -0700 (PDT)
+X-Received: by 2002:a05:690e:4089:b0:651:b73f:203f with SMTP id 956f58d0204a3-65c1b0c50b2mr6810307d50.32.1777703088431;
+        Fri, 01 May 2026 23:24:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777703088; cv=none;
+        d=google.com; s=arc-20240605;
+        b=gP9az6qhfeurBO7oELVYGkDZmlQ2HbJBPPgkHM+OEwDJW0zgKw+kjKMTLRPNlZmXzB
+         f8l1Lb3KygGxz26qRG33FXMxG3HlWY2DrJ6hiwFOhDbLWom28qgLe2x8j+Yb2rx08MJp
+         bWbdf157tzjn9mn6v+QvFMwt01NvM9ZJJxpLcTN1QpYt6gU3AC15iBfFrTM+kqrm8aHe
+         IL8W6eZPBW4X24sg50HrcOsVcHuWj5WnPoVypDVyLUoDP4kCOHUbFY0M6gDIrp4Lr+M1
+         fUq7IgpNchh1Jc452I+arMFgBjyvcZaB+Qqp+/QjBmYzdUPDzgmuXSDRwC7BaZwaIOGx
+         sFIQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe-post:list-unsubscribe:feedback-id:list-id:reply-to
+         :bimi-selector:from:subject:mime-version:date:message-id:to
+         :content-transfer-encoding:dkim-signature;
+        bh=JM9wmLbFTPUnMO9gqDCeeinhj4H0WVBHAzZjqdIi4cg=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=S0Md5xqQXd42GZqgwKEro/FF/jFyyj7dPcJahtptP8IlTj3arFKREi1o2lVKPIbTzR
+         Kqazk70ThsiGdtqeSBbW96VcWQWCDGSrd2ygmQh+WiByyJcx0HSmyhuiuiP/YboLK0yT
+         wbEj2ZeFv2LDPUVD1Z6QlqyvWiSrnE8OGahNKUuyIwqAsFEZh98kjJcPRZt6UcK3hXgz
+         V7zafFcgTQ8k0jGPB25+Oaegcib13HFurzFcqv9/iu9koU3iqg9z2PX84quhNGunhT9k
+         K3H3/rGX6XPkWY2RUedCZNBh3AkQb7OzhKNucQTvgY+4d0eX6k096ZsNVgwLsoUuXeRu
+         GXLg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@nytimes.com header.s=scph20250409 header.b=UUjfbbKZ;
+       spf=pass (google.com: domain of msprvs1=20582s2uhe3_5=bounces-1-3@bounce.nytimes.com designates 156.70.13.175 as permitted sender) smtp.mailfrom="msprvs1=20582s2uHe3_5=bounces-1-3@bounce.nytimes.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=nytimes.com
+Return-Path: <msprvs1=20582s2uHe3_5=bounces-1-3@bounce.nytimes.com>
+Received: from mta-70-13-175.sparkpostmail.com (mta-70-13-175.sparkpostmail.com. [156.70.13.175])
+        by mx.google.com with ESMTPS id 956f58d0204a3-65c2e93b329si3907015d50.194.2026.05.01.23.24.47
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 01 May 2026 23:24:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of msprvs1=20582s2uhe3_5=bounces-1-3@bounce.nytimes.com designates 156.70.13.175 as permitted sender) client-ip=156.70.13.175;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@nytimes.com header.s=scph20250409 header.b=UUjfbbKZ;
+       spf=pass (google.com: domain of msprvs1=20582s2uhe3_5=bounces-1-3@bounce.nytimes.com designates 156.70.13.175 as permitted sender) smtp.mailfrom="msprvs1=20582s2uHe3_5=bounces-1-3@bounce.nytimes.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=nytimes.com
+Return-Path: <msprvs1=20582s2uHe3_5=bounces-1-3@bounce.nytimes.com>
+X-MSFBL: JyJhbX2g1szJGkcJXhi+jFgJ92betqXWqR2YwraK0yw=|eyJtZXNzYWdlX2lkIjo
+	iNjllYWFmOThmNTY5NWQxMTMwODEiLCJzdWJhY2NvdW50X2lkIjoiMyIsInRlbmF
+	udF9pZCI6Im55dCIsImN1c3RvbWVyX2lkIjoiMSIsInIiOiJtZ3JhbmRAbWFya2d
+	yYW5kLmNvbSJ9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nytimes.com;
+	s=scph20250409; t=1777703087; i=@nytimes.com;
+	bh=JM9wmLbFTPUnMO9gqDCeeinhj4H0WVBHAzZjqdIi4cg=;
+	h=Content-Type:To:Message-ID:Date:Subject:From:List-Unsubscribe:
+	 List-Unsubscribe-Post:From:To:Cc:Subject;
+	b=UUjfbbKZWClGMkbAnslyQl8EGCfY9p6oKI1gtrO/c/mLJZ3fw/Fmcj1GNK1pmq80D
+	 RIEuh1wIkyaZcJWo7aieDHMoQFloAebOwGRhMCOEgZlKI16OFQsI3ef4YSNNz/LAjY
+	 zW9F7mz1Wsj2illE231CD8HVvSuVKbofI8/lX9mcf3b4kQKy2EiR2BY07v/pm8SXTu
+	 pWKTD5gvJnA+EFnjJCebS5Xvb0R7LaH943lOitV8XECq9jxZu1ySyBvM7rs31fW6ZG
+	 PiEfjCeKYyAoLoCKBbDYUMzyidcTnqwRJifzFz9x2ZE4Sk41ul+QtS/wLiMQyWnP9l
+	 jOxztjGbEzJt+C5yPdMEHChQhTY54ui8jEo2NQYD2ZrQz/Ve08JUWF+5VLMY4tvoRi
+	 8QycNtWAHjV2qwu0tOPwu+TK3eishC75LGG35AJ8ixfOUBM3jPxoJVFcAvVdwOiQvS
+	 KbfANrFJ+utbdh+l3afN8Lk75gYQX+N4xjalObJEg1z0PSpuGU5H2SwgJH7UpcENH7
+	 Cd5D1iZDT3bMqXUtyQ+IAzQa4ifeiSXN133OHURq1qqw6mT/bKwZleiMUkchYr2ban
+	 TDvz+WK1Dmt7UHC3hKVqJ41hVpNdczD4bJUwLkOyWjZkxeOleDNCOpX7G2sCLSMLCX
+	 Q6l1/2AjP/64zVo6jZyB0XXs=
+Received: from [10.90.13.110] ([10.90.13.110])
+	by i-093b2cb1ca1aed5a8.mta2vrest.sd.prd.sparkpost (ecelerity 5.2.0.75597 r(msys-ecelerity:tags/5.2.0.19)) with REST
+	id 18/03-00542-FA895F96; Sat, 02 May 2026 06:24:47 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+To: mgrand@markgrand.com
+Message-ID: <18.03.00542.FA895F96@i-093b2cb1ca1aed5a8.mta2vrest.sd.prd.sparkpost>
+Date: Sat, 02 May 2026 06:24:47 +0000
+MIME-Version: 1.0
+Subject: Breaking news: Mexican governor accused by U.S. of aiding drug cartel steps down
+From: The New York Times <breakingnews@nytimes.com>
+BIMI-Selector: v=BIMI1; s=nyt;
+Reply-To: breakingnews@nytimes.com
+List-ID: breaking news <na.nytimes.com>
+Feedback-ID: sid.219185:tid.581:pid.NA:nytimes
+List-Unsubscribe: <mailto:unsubscribe@nyt.mail.e.sparkpost.com?subject=unsubscribe:EvPNaRZraaC2MoQLDBk7RD97F-6J_sT0ZqBPII95w-4~|eyAicmNwdF90byI6ICJtZ3JhbmRAbWFya2dyYW5kLmNvbSIsICJsaXN0X2lkIjogIm5hLm55dGltZXMuY29tIiwgInRlbmFudF9pZCI6ICJueXQiLCAiY3VzdG9tZXJfaWQiOiAiMSIsICJzdWJhY2NvdW50X2lkIjogIjMiLCAibWVzc2FnZV9pZCI6ICI2OWVhYWY5OGY1Njk1ZDExMzA4MSIgfQ~~>,<https://unsubscribe.spmta.com/u/_PzJWULfaH2v6uW5Ehhj6Q~~/AAAAARA~/BuEAKx0SQW8nL8ve7vO34Yha4eLHJ3RTNt49uFFoQZ8MHtMSpjg4IQykySjz2IwbmmUDqdXomQf0tbFwJ75r3w~~>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+
+<!DOCTYPE html><html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:=
+schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:offi=
+ce"><head><title>Breaking news: Mexican governor accused by U.S. of aiding =
+drug cartel steps down</title><!--[if !mso]><!-- --><meta http-equiv=3D"X-U=
+A-Compatible" content=3D"IE=3Dedge"><!--<![endif]--><meta http-equiv=3D"Con=
+tent-Type" content=3D"text/html; charset=3DUTF-8"><meta name=3D"viewport" c=
+ontent=3D"width=3Ddevice-width,initial-scale=3D1"><style type=3D"text/css">=
+#outlook a{padding:0}body{margin:0;padding:0;-webkit-text-size-adjust:100%;=
+-ms-text-size-adjust:100%}table,td{border-collapse:collapse;mso-table-lspac=
+e:0;mso-table-rspace:0}img{border:0;height:auto;line-height:100%;outline:0;=
+text-decoration:none;-ms-interpolation-mode:bicubic}p{display:block;margin:=
+13px 0}p,ul{margin-top:0}@media (max-width:600px){body{padding:0 15px!impor=
+tant}}</style><!--[if mso]>=0A        <xml>=0A        <o:OfficeDocumentSett=
+ings>=0A          <o:AllowPNG/>=0A          <o:PixelsPerInch>96</o:PixelsPe=
+rInch>=0A        </o:OfficeDocumentSettings>=0A        </xml>=0A        <![=
+endif]--><style type=3D"text/css">@media (max-width:480px){.css-1ujlque{pad=
+ding-left:14px!important}}@media (max-width:480px){.css-1vh79tv{font-size:1=
+6px!important}}.css-sdwaa1:hover{-webkit-text-decoration:none!important;tex=
+t-decoration:none!important}@media (max-width:480px){.css-1bm0nbl{padding-b=
+ottom:3px!important}}@media (max-width:480px){.css-1b9cqt1{padding-bottom:1=
+5px!important;line-height:12px!important}}@media (max-width:600px){.css-6bq=
+u73{width:inherit!important}}@media (max-width:480px){.css-1oqy46o{width:12=
+0px!important}}.css-mex8pt:hover{-webkit-text-decoration:none!important;tex=
+t-decoration:none!important}.css-mex8pt:hover{-webkit-text-decoration:none!=
+important;text-decoration:none!important}.css-1n5iqtj:hover{-webkit-text-de=
+coration:none!important;text-decoration:none!important}@media (max-width:60=
+0px){.css-1n5iqtj{display:inline-block;border-right:1px solid #dcdcdc;paddi=
+ng-right:10px;margin-right:10px}}.css-wf08f0:hover{-webkit-text-decoration:=
+none!important;text-decoration:none!important}@media (max-width:600px){.css=
+-wf08f0{display:inline-block!important}}@media (max-width:480px){.css-63f6s=
+n{display:none!important}}@media (max-width:480px){.css-1npprw9{display:tab=
+le-row!important}}@media (max-width:480px){.css-36ugzx{padding-bottom:0!imp=
+ortant}}.css-afkfe3:hover{-webkit-text-decoration:none!important;text-decor=
+ation:none!important}@media (max-width:480px){.css-afkfe3{font:14px/18px!im=
+portant}}@media (max-width:480px){.css-w6qq8t{font:700 20px/27.5px georgia,=
+serif!important}}</style></head><body>=0D=0A<div style=3D"color:transparent=
+;visibility:hidden;opacity:0;font-size:0px;border:0;max-height:1px;width:1p=
+x;margin:0px;padding:0px;border-width:0px!important;display:none!important;=
+line-height:0px!important;"><img border=3D"0" width=3D"1" height=3D"1" src=
+=3D"https://nl.nytimes.com/q/ogcB9rgZvhSWcHoek75Y3Q~~/AAAAARA~/xeh8B6KkxjMB=
+_E5vFs7JBx69xkBicVS4Da2KQfCMVr1u-MGK3ZttnepBDS8yBzbhmp9NSecCsWdbQIrwpJ3bnQ~=
+~" alt=3D""/></div>=0D=0A<div style=3D"display:none;font-size:1px;color:#ff=
+f;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden">He wa=
+s accused of protecting the Sinaloa Cartel in exchange for bribes.</div><di=
+v><!--[if mso | IE]><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ style=3D"margin-right: auto; margin-left: auto" width=3D"600" align=3D"cen=
+ter"><tr><td><![endif]--><table width=3D"100%" align=3D"left" border=3D"0" =
+style=3D"margin:0" bgcolor=3D"#FFFFFF"><tbody><tr><td id=3D"EMAIL_CONTAINER=
+" align=3D"left" width=3D"100%"><div style=3D"margin:0 auto;max-width:600px=
+;width:100%"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"width:100%"><tbody><tr><td height=3D"15"></td></tr><tr><td style=3D"pad=
+ding:15px 0 5px;text-align:right;width:100%;font-family:arial,sans-serif;fo=
+nt-size:12px"><a title=3D"View in browser" href=3D"https://nl.nytimes.com/f=
+/a/_b5wXR6aHR_MZ6QAGxh47A~~/AAAAARA~/y4N9IPYH56UWg6_E22IPGJ0bmRi0dn8r0UmEnR=
+oU0jAFLZ0jA4q2RDDRsd0MOv0yKjVlf547PaCK1wuS6qxH-4frrmMtUYwXMmZ7ftbZHb2XXDqwF=
+kEGPU3ceI6K0jdTjKZkjNhOqGbP6UwJL2skAp7H0j0lfTUqqR_2FxjpVjMq1hIV80ZMQx6uml1c=
+Gpv9c7Tvp-Ip0ZyO_OUAiwX4KZjrmbd-wYo79RbbuZpdVBaiZXacIEgjjftC2l9mSdvS4eNYLEL=
+AT9l-lZ6ZIpE9svrznCn7APCUdMwzcE_uDSN_2hq4SzR8nuWYyWvXa6z29p4ujNHMzEKzFqA9ts=
+4VOfr09Jtkv-gOuaO9ugHhYWM0G0lCqZXNbTOEOY4UYhl7lFPzKvn23BXVEkcQuVZ17YIYz6ENZ=
+UZgfzYZapKMaoupYlT6Ft_QAP-XfEdnQ10_A8WqirjSiAg3bZvU1nsEQgXv_rSNhB4f0ECVYosM=
+MDwdsulvgAOc7lH20IoruSMj" class=3D"css-sdwaa1" style=3D"color:#666;-webkit-=
+text-decoration:none;text-decoration:none;line-height:18px">View in browser=
+</a></td></tr><tr><td height=3D"5"></td></tr></tbody></table><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%"><tbody><tr>=
+<td style=3D"border-top:0 solid transparent"></td></tr><tr><td><a href=3D"h=
+ttps://nl.nytimes.com/f/a/YU_0WM30MQ3TExmvBlKO9Q~~/AAAAARA~/wie0CFS4NykrV2v=
+wYy8qBlS0gqme51Gjbp1RznRDEthZolzGSyZXaVro3yQwULqwNtMbHPrgELMlcyAgLQX1uZNpd9=
+4moe3DU3p_MTeBqlXb3Ts2uoBnGgdd39XfKrYMZ1KjYKcyT79AB8mlnApx7taS57TWiV1EW-Kep=
+0VCbvjERW2H4HXZSszWXOWNeyDchbGD1z8ROB1sc1njQjhigAsTjSYmdJhV8d9y8pYv0WPOOoBq=
+rGLXS6Ou_xMGKdPurmjGvPAc5H352gfPW5PzLitgiEAiSzSSswy7YAa3jg-BjYId523BMchfjL7=
+JJUBs" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text-decoration:=
+underline;text-decoration:underline"><img src=3D"https://static01.nytimes.c=
+om/email-images/NYT-Alert-Header-Desktop-Black2.png" alt=3D"The New York Ti=
+mes" border=3D"0" width=3D"600" style=3D"display:block;width:100%;max-width=
+:600px" class=3D"css-63f6sn"></a></td></tr><tr style=3D"display:none" class=
+=3D"css-1npprw9"><td><a href=3D"https://nl.nytimes.com/f/a/YU_0WM30MQ3TExmv=
+BlKO9Q~~/AAAAARA~/wie0CFS4NykrV2vwYy8qBlS0gqme51Gjbp1RznRDEthZolzGSyZXaVro3=
+yQwULqwNtMbHPrgELMlcyAgLQX1uZNpd94moe3DU3p_MTeBqlXb3Ts2uoBnGgdd39XfKrYMZ1Kj=
+YKcyT79AB8mlnApx7taS57TWiV1EW-Kep0VCbvjERW2H4HXZSszWXOWNeyDchbGD1z8ROB1sc1n=
+jQjhigAsTjSYmdJhV8d9y8pYv0WPOOoBqrGLXS6Ou_xMGKdPurmjGvPAc5H352gfPW5PzLitgiE=
+AiSzSSswy7YAa3jg-BjYId523BMchfjL7JJUBs" class=3D"css-sdwaa1" style=3D"color=
+:#286ed0;-webkit-text-decoration:underline;text-decoration:underline"><img =
+src=3D"https://static01.nytimes.com/email-images/NYT-Alert-Header-Mobile-He=
+ader-Black.png" alt=3D"The New York Times" border=3D"0" width=3D"480" style=
+=3D"display:block;width:100%;max-width:480px"></a></td></tr><tr><td height=
+=3D"5"></td></tr><tr><td><p style=3D"font:normal 13px/17px arial,sans-serif=
+;margin:0">May 2, 2026, 2:23 a.m. ET</p></td></tr><tr><td height=3D"15"></t=
+d></tr><tr><td style=3D"border-bottom:0 solid transparent"></td></tr></tbod=
+y></table><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"=
+width:100%" role=3D"presentation"><tbody><tr><td><div style=3D"width:100%">=
+<p style=3D"font:700 17px/25px arial,sans-serif;letter-spacing:.4px;margin:=
+0 0 8px 0">BREAKING NEWS</p><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" style=3D"width:100%" role=3D"presentation"><tbody><tr><td><a href=
+=3D"https://nl.nytimes.com/f/newsletter/rN6E5AQAhxATgwt2M1gZbQ~~/AAAAARA~/2=
+iUb3FwndKITFjbCaEXvy0bawLip7a60aKwlT6rkLz4TZJ94zvBLJAnbY5ynOV4gKc48fVHg8vt5=
+_PlWnsQnbhpZGowQeXLAuRDHYyfWK4JxEPaF-C-RCa4-EHFAum8aeJqMyVLtfy6_uotM-zslkTk=
+V2m1Hji99emAr-raBTDxDt9oM0vWedQovVDCeYpRPa4RSn1mEiDkAGiBs4zXM2T5mhoidwPL-ui=
+4y1AXP2b5e35QV3G_78V4G_dzaRrEQSuMCH-IDgvn8rpZqJtXO6ElX_UUPyERSfLyUh-wAMcIJH=
+tha0uA06jpFBxCz150iNvPOTczOJGbj7KRpwOlc5K58FOQBsD3P5PdQG2fSXbWrMGr1TqZArWiQ=
+vvEmRq1Qe-9dWp1JemR2dIBJCqz4GQ~~" class=3D"css-sdwaa1" style=3D"color:#286e=
+d0;-webkit-text-decoration:underline;text-decoration:underline"><img width=
+=3D"600" style=3D"width:100%;height:auto;display:block;padding-top:0;paddin=
+g-bottom:5px" class=3D"css-1bm0nbl" src=3D"https://static01.nyt.com/images/=
+2026/05/02/multimedia/02int-mexico-governor-hqvk/02int-mexico-governor-hqvk=
+-videoLarge.jpg"></a></td></tr><tr><td style=3D"text-align:right;width:100%=
+;padding-bottom:10px;line-height:14px" class=3D"css-1b9cqt1"><span style=3D=
+"margin:0;font:11px/11px georgia,serif;color:#888;letter-spacing:.01em">Ras=
+hide Frias/Agence France-Presse =E2=80=94 Getty Images</span></td></tr></tb=
+ody></table><a href=3D"https://nl.nytimes.com/f/newsletter/rN6E5AQAhxATgwt2=
+M1gZbQ~~/AAAAARA~/2iUb3FwndKITFjbCaEXvy0bawLip7a60aKwlT6rkLz4TZJ94zvBLJAnbY=
+5ynOV4gKc48fVHg8vt5_PlWnsQnbhpZGowQeXLAuRDHYyfWK4JxEPaF-C-RCa4-EHFAum8aeJqM=
+yVLtfy6_uotM-zslkTkV2m1Hji99emAr-raBTDxDt9oM0vWedQovVDCeYpRPa4RSn1mEiDkAGiB=
+s4zXM2T5mhoidwPL-ui4y1AXP2b5e35QV3G_78V4G_dzaRrEQSuMCH-IDgvn8rpZqJtXO6ElX_U=
+UPyERSfLyUh-wAMcIJHtha0uA06jpFBxCz150iNvPOTczOJGbj7KRpwOlc5K58FOQBsD3P5PdQG=
+2fSXbWrMGr1TqZArWiQvvEmRq1Qe-9dWp1JemR2dIBJCqz4GQ~~" class=3D"css-sdwaa1" s=
+tyle=3D"-webkit-text-decoration:underline;color:#000;text-decoration:none;d=
+isplay:block"><h3 style=3D"color:#000;margin:0;padding:0 0 10px;font:700 20=
+px/27.5px georgia,serif" class=3D"css-w6qq8t">Mexican Governor Accused by U=
+=2ES. of Aiding Drug Cartel Steps Down</h3><p style=3D"color:#333;font:17px=
+/25px georgia,serif;margin:0;margin-bottom:15px">U.S. prosecutors accused R=
+ub=C3=A9n Rocha Moya of protecting the powerful Sinaloa Cartel in exchange =
+for bribes and political support, setting off a national scandal.</p><span =
+style=3D"display:block;font:17px/25px georgia,serif;font-weight:700;color:#=
+286ed0;margin-top:0;text-decoration:underline" class=3D"css-afkfe3">Read mo=
+re</span></a></div></td></tr><tr><td height=3D"30"></td></tr></tbody></tabl=
+e><table width=3D"100%"><tbody><tr><td style=3D"padding-bottom:15px" class=
+=3D"css-36ugzx"></td></tr><tr><td style=3D"border-top:1px solid #dcdcdc;pad=
+ding-bottom:15px"></td></tr></tbody></table><p style=3D"font:700 17px/25px =
+arial,sans-serif;letter-spacing:.4px;margin:0">More Top Stories</p><table b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%" role=
+=3D"presentation"><tbody><tr><td style=3D"padding-top:15px"></td></tr><tr><=
+td style=3D"padding:0;padding-bottom:30px;border-top:1px solid #dcdcdc;padd=
+ing-top:15px"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"width:100%" role=3D"presentation"><tbody><tr><td style=3D"vertical-alig=
+n:top" class=3D"css-6bqu73"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" width=3D"120" align=3D"right" role=3D"presentation"><tbody><tr><td=
+ style=3D"vertical-align:top;padding:0 0 0 20px"><a href=3D"https://nl.nyti=
+mes.com/f/newsletter/YA6mdRNNW87aii_M_QQHyw~~/AAAAARA~/akRdo3ec-kWB7V3YKt-8=
+fdvO4IE7umywszHkjKoTRg2HtUlmiggQEQ1ZmvmQpWEbYFiH6P_7ryyW-KyqsAsINBqZNbyFxNM=
+q4E0ytunuNhgkFHA1xcsiEPH_gSWRgx3xn6e04Bn9MQ53dC_mYNzEygIiqFrH7iwjOCPdJ86eKa=
+2-bWip-hO7mTFVM9PcKJBMNSC7MkpRy_65JVmM24qnNwjGNltNyChcNsrtG_3TNujrZdu9u1EKI=
+JHgjFsDfMip3mt2cNfM74mr2cp60VZLe7XnazmB2CRdPpTY5n_KAgeRH5veYu3Eba3ix0k5OBac=
+97LP-BTG9XqAuPoRQ-iyDPHN-enK8d8WE0DKp7xDi_Y~" class=3D"css-sdwaa1" style=3D=
+"color:#286ed0;-webkit-text-decoration:underline;text-decoration:none;displ=
+ay:block"><img src=3D"https://static01.nyt.com/images/2026/05/01/multimedia=
+/01dc-military-germany-qgpk/01dc-military-germany-qgpk-moth.jpg" alt style=
+=3D"display:block;width:120px" class=3D"css-1oqy46o" width=3D"120"></a></td=
+></tr></tbody></table><a href=3D"https://nl.nytimes.com/f/newsletter/YA6mdR=
+NNW87aii_M_QQHyw~~/AAAAARA~/akRdo3ec-kWB7V3YKt-8fdvO4IE7umywszHkjKoTRg2HtUl=
+miggQEQ1ZmvmQpWEbYFiH6P_7ryyW-KyqsAsINBqZNbyFxNMq4E0ytunuNhgkFHA1xcsiEPH_gS=
+WRgx3xn6e04Bn9MQ53dC_mYNzEygIiqFrH7iwjOCPdJ86eKa2-bWip-hO7mTFVM9PcKJBMNSC7M=
+kpRy_65JVmM24qnNwjGNltNyChcNsrtG_3TNujrZdu9u1EKIJHgjFsDfMip3mt2cNfM74mr2cp6=
+0VZLe7XnazmB2CRdPpTY5n_KAgeRH5veYu3Eba3ix0k5OBac97LP-BTG9XqAuPoRQ-iyDPHN-en=
+K8d8WE0DKp7xDi_Y~" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text=
+-decoration:underline;text-decoration:none;display:block"><h3 style=3D"colo=
+r:#000;margin:0;padding:0 0 5px;font:700 18px/22.5px georgia,serif"><span>T=
+he U.S. will withdraw 5,000 troops from Germany, the Pentagon said.</span> =
+<span style=3D"font-family:arial,sans-serif">=E2=86=92</span></h3></a></td>=
+</tr></tbody></table></td></tr><tr><td style=3D"padding:0;padding-bottom:30=
+px;border-top:1px solid #dcdcdc;padding-top:15px"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"width:100%" role=3D"presentation"><=
+tbody><tr><td style=3D"vertical-align:top" class=3D"css-6bqu73"><table bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"120" align=3D"right" =
+role=3D"presentation"><tbody><tr><td style=3D"vertical-align:top;padding:0 =
+0 0 20px"><a href=3D"https://nl.nytimes.com/f/newsletter/fVaB7trY2OESTCt_OZ=
+ukQw~~/AAAAARA~/_8S9JxbDJ_54Y1Jx4X4CVSE9hMDWEX_hhNWn4tbSTZbOE0gi3M4uC-ldU19=
+itX55JsQCIh1vRWHHmXfvUvagyxj7qQfwkAx-lpP9kbDxvtv4zMKM1N2ocfUKfvuIuBjJi8_vLH=
+YnFk21dTQChJX8ZGHYLX-GgDJu9zIrDGTINNEGlQpIOtF4p92z_11Sqa3JuPThOmDRE8OG2kgIy=
+wOzmirgA1QG0PWQDv5cLkuTiv0ejjuZKESy3bLRYGmnH-L5sy4pH5SknNngk4Sj8Lpcr-HRhSx4=
+ve2Em8GjfwQz_C1LYcHM3mE3snM_FyWJj-NQVMoTPoJSnk9Yzi3BcimUz9cAs5Qu8Qti8MHCulc=
+eW66X4bUxOb8cHNiCZKjbKVIwzqK8Nv4ydEaSptNVlwaOng~~" class=3D"css-sdwaa1" sty=
+le=3D"color:#286ed0;-webkit-text-decoration:underline;text-decoration:none;=
+display:block"><img src=3D"https://static01.nyt.com/images/2026/05/01/multi=
+media/01iran-mohammadi-jmkv/01iran-mohammadi-jmkv-moth.jpg" alt=3D"Narges M=
+ohammadi poses in an undated photo provided by her family. She is wearing a=
+ white top." style=3D"display:block;width:120px" class=3D"css-1oqy46o" widt=
+h=3D"120"></a></td></tr></tbody></table><a href=3D"https://nl.nytimes.com/f=
+/newsletter/fVaB7trY2OESTCt_OZukQw~~/AAAAARA~/_8S9JxbDJ_54Y1Jx4X4CVSE9hMDWE=
+X_hhNWn4tbSTZbOE0gi3M4uC-ldU19itX55JsQCIh1vRWHHmXfvUvagyxj7qQfwkAx-lpP9kbDx=
+vtv4zMKM1N2ocfUKfvuIuBjJi8_vLHYnFk21dTQChJX8ZGHYLX-GgDJu9zIrDGTINNEGlQpIOtF=
+4p92z_11Sqa3JuPThOmDRE8OG2kgIywOzmirgA1QG0PWQDv5cLkuTiv0ejjuZKESy3bLRYGmnH-=
+L5sy4pH5SknNngk4Sj8Lpcr-HRhSx4ve2Em8GjfwQz_C1LYcHM3mE3snM_FyWJj-NQVMoTPoJSn=
+k9Yzi3BcimUz9cAs5Qu8Qti8MHCulceW66X4bUxOb8cHNiCZKjbKVIwzqK8Nv4ydEaSptNVlwaO=
+ng~~" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text-decoration:u=
+nderline;text-decoration:none;display:block"><h3 style=3D"color:#000;margin=
+:0;padding:0 0 5px;font:700 18px/22.5px georgia,serif"><span>A jailed Irani=
+an Nobel Peace Prize winner has been hospitalized in critical condition.</s=
+pan> <span style=3D"font-family:arial,sans-serif">=E2=86=92</span></h3></a>=
+</td></tr></tbody></table></td></tr><tr><td style=3D"padding:0;padding-bott=
+om:30px;border-top:1px solid #dcdcdc;padding-top:15px"><table border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" style=3D"width:100%" role=3D"presentati=
+on"><tbody><tr><td style=3D"vertical-align:top" class=3D"css-6bqu73"><table=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"120" align=3D"ri=
+ght" role=3D"presentation"><tbody><tr><td style=3D"vertical-align:top;paddi=
+ng:0 0 0 20px"><a href=3D"https://nl.nytimes.com/f/newsletter/-l-YEK4m-gwka=
+jHH3KzzDg~~/AAAAARA~/2iUb3FwndKITFjbCaEXvy0bawLip7a60aKwlT6rkLz5UBQZmL4M7yP=
+dhjQivmWbRiAqRygsauP8Kma1k-QzwAntZpTD5xxN18ltxjjXgj47807FrNRgh3wCICZgPHxZyu=
+JaHrez5hvci9I4kQFsv6UvzobKbQNqfmoRdCKL8HFuNIF6XYyRxkH2A_i3WE1Z6PINplJCyRxVL=
+zdqeCF7TmGMkHPt8DHjca6tO1gl63aPe0eqgBGzoRMy2Z77hpa1aKh1AKbzK7xSAvHKRTfwAIxQ=
+TXadJWHAoQd63I2BlzJxbZKvQA6tYwA3tkvgtsMl8pTcL5p4Xi--ihPaXkpOu9LC4MLui5SxRFA=
+hCO6VHvFLighvxadT8qrCR6y4Kpd7l46TdpBMLzWPFY5P94Khjjw~~" class=3D"css-sdwaa1=
+" style=3D"color:#286ed0;-webkit-text-decoration:underline;text-decoration:=
+none;display:block"><img src=3D"https://static01.nyt.com/images/2026/05/01/=
+us/politics/01trump-news-whcd-video-topart/01trump-news-whcd-video-topart-m=
+oth.png" alt=3D"A man appears as a blur running through a metal detector as=
+ an officer points a gun toward him." style=3D"display:block;width:120px" c=
+lass=3D"css-1oqy46o" width=3D"120"></a></td></tr></tbody></table><a href=3D=
+"https://nl.nytimes.com/f/newsletter/-l-YEK4m-gwkajHH3KzzDg~~/AAAAARA~/2iUb=
+3FwndKITFjbCaEXvy0bawLip7a60aKwlT6rkLz5UBQZmL4M7yPdhjQivmWbRiAqRygsauP8Kma1=
+k-QzwAntZpTD5xxN18ltxjjXgj47807FrNRgh3wCICZgPHxZyuJaHrez5hvci9I4kQFsv6Uvzob=
+KbQNqfmoRdCKL8HFuNIF6XYyRxkH2A_i3WE1Z6PINplJCyRxVLzdqeCF7TmGMkHPt8DHjca6tO1=
+gl63aPe0eqgBGzoRMy2Z77hpa1aKh1AKbzK7xSAvHKRTfwAIxQTXadJWHAoQd63I2BlzJxbZKvQ=
+A6tYwA3tkvgtsMl8pTcL5p4Xi--ihPaXkpOu9LC4MLui5SxRFAhCO6VHvFLighvxadT8qrCR6y4=
+Kpd7l46TdpBMLzWPFY5P94Khjjw~~" class=3D"css-sdwaa1" style=3D"color:#286ed0;=
+-webkit-text-decoration:underline;text-decoration:none;display:block"><h3 s=
+tyle=3D"color:#000;margin:0;padding:0 0 5px;font:700 18px/22.5px georgia,se=
+rif"><span>Video showed the press gala suspect run through a checkpoint and=
+ raise a gun.</span> <span style=3D"font-family:arial,sans-serif">=E2=86=92=
+</span></h3></a></td></tr></tbody></table></td></tr></tbody></table><div st=
+yle=3D"margin:0 auto;max-width:600px;width:100%"><table style=3D"width:100%=
+;cell-padding:0" width=3D"100%"><tbody><tr style=3D"width:100%"><td height=
+=3D"0"></td></tr><tr style=3D"width:100%"><td height=3D"17" style=3D"border=
+-top:1px solid #dcdcdc;font-size:0"></td></tr><tr style=3D"width:100%"><td =
+align=3D"left"><table><tbody><tr style=3D"width:100%"><td style=3D"vertical=
+-align:top;margin:0;padding:0;width:62px;height:66px" width=3D"62" height=
+=3D"66" valign=3D"top"><img src=3D"https://static.nytimes.com/email-images/=
+NYT-Newsletters-TheEvening-Icon.jpg" alt=3D"Catch up on the biggest news, a=
+nd wind down to end your day. " style=3D"margin-top:4px;width:62px;height:6=
+2px" width=3D"62" height=3D"62"></td><td class=3D"css-1ujlque" style=3D"ver=
+tical-align:top;margin:0;padding:1px 0 0 16px" valign=3D"top"><p class=3D"c=
+ss-1vh79tv" style=3D"font-style:italic;font-weight:700;font-family:georgia,=
+serif;color:#000;padding:0 0 2px 0;margin:0;font-size:16px;line-height:20px=
+"><span>Sign up for the Evening newsletter.</span></p><p style=3D"font-styl=
+e:italic;font-weight:300;font-family:georgia,serif;color:#000;padding:0 0 2=
+px 0;margin:0;display:block;font-size:16px;line-height:20px"><span>Catch up=
+ on the biggest news, and wind down to end your day.</span></p><a class=3D"=
+css-mex8pt" href=3D"https://nl.nytimes.com/f/a/1-hVLTAGJDWSlD5C4WSdBQ~~/AAA=
+AARA~/6mJvddf-KQQZr75fc8vTu9nsJpg5oUvBpjPnc-JKZHiZ3oj0gB97nkXi2J-m38ly1AvOP=
+VXnskH0H4m7kGPkNppZloEC141SxineEuZBNOey_j71Ec9CDmJLgDh5I65mViHHm-F4mOY54SSy=
+NeFj4WctO2Mww_DwtvScXV34q82xTn4AecRgS-_z2wFBj8FCMUWXnwGCrGLyDwy2HtbKs-ReMrz=
+puTr_xbC_ycTaEuojRGWDptP06R9dl_4aTVd_wUOGEfK8XLUGNwi04_Ti7YR9GJqpUD7dG6oA3V=
+N5JKbKBFHI-vqW5NjlWTvlnLVtDmF6kimzo_flHkGLvEDRbs_o2MWMVt9wAotY3ztDU_LFkSsEA=
+Gtnom135Au-jyvk" style=3D"color:#286ed0;-webkit-text-decoration:underline;t=
+ext-decoration:underline;font-style:italic;font-weight:300;font-family:geor=
+gia,serif;color:#286ed0;-webkit-text-decoration:underline;text-decoration:u=
+nderline;padding:0;margin:0;font-size:16px;line-height:20px">Get it in your=
+ inbox</a></td></tr></tbody></table></td></tr><tr style=3D"width:100%"><td =
+height=3D"24"></td></tr></tbody></table></div><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" style=3D"width:100%"><tbody><tr><td style=3D"bor=
+der-top:0 solid #dcdcdc;padding-top:15px"></td></tr><tr aria-hidden=3D"true=
+"><td><div style=3D"width:100%;text-align:center;line-height:0"><img alt=3D=
+"Ad" src=3D"https://liveintent.newyorktimesinfo.com/imp=3Fs=3D1059085&li=3D=
+NA&m=3D0ac58b13888254bd438707901e4ed086&p=3DNA_20260502&stpe=3Ddefault" bor=
+der=3D"0" style=3D"max-width:96px;margin-bottom:7px"></div><span style=3D"t=
+ext-align:center"><table style=3D"margin:0 auto" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0"><tbody><tr><td style=3D"line-height:0;font-size:0"=
+><a rel=3D"noopener noreferrer nofollow" tabindex=3D"-1" target=3D"_blank" =
+href=3D"https://nl.nytimes.com/f/a/n0m1yads35w2LO1xU5aA6w~~/AAAAARA~/4fcjgM=
+qC62oTJC3z_PJhj3LINKLKi4trn8Fkk2TcA8zAbXnBeuMhOsmwpS6GA0czEsOy-zhYqToT6W-Iz=
+RfOC3HvI0kC7t_K4evdj-pLR6RS6s310X9YuI5f-1qpH0XjnOnMFyyYdGl-BpxYSgEg94uyBFj6=
+8UF_Sd5YtVoB33bEqd2Ymdqzr2j1hUJpHtmyc1MJWux134WZlvySmtmiFUrqpsYJL1mg1YWuK9X=
+wdsE~" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text-decoration:=
+underline;text-decoration:underline"><img src=3D"https://liveintent.newyork=
+timesinfo.com/imp=3Fs=3D62659&li=3DNA&m=3D0ac58b13888254bd438707901e4ed086&=
+p=3DNA_20260502&stpe=3Ddefault&li_coord=3Ddesktop&collapse_width=3D600" alt=
+=3D"Ad" border=3D"0" width=3D"600" style=3D"display:block;width:100%;max-wi=
+dth:600px" class=3D"css-63f6sn"></a></td></tr><tr style=3D"display:none" cl=
+ass=3D"css-1npprw9"><td style=3D"line-height:0;font-size:0"><a rel=3D"noope=
+ner noreferrer nofollow" tabindex=3D"-1" target=3D"_blank" href=3D"https://=
+nl.nytimes.com/f/a/n0m1yads35w2LO1xU5aA6w~~/AAAAARA~/4fcjgMqC62oTJC3z_PJhj3=
+LINKLKi4trn8Fkk2TcA8zAbXnBeuMhOsmwpS6GA0czEsOy-zhYqToT6W-IzRfOC3HvI0kC7t_K4=
+evdj-pLR6RS6s310X9YuI5f-1qpH0XjnOnMFyyYdGl-BpxYSgEg94uyBFj68UF_Sd5YtVoB33bE=
+qd2Ymdqzr2j1hUJpHtmyc1MJWux134WZlvySmtmiFUrqpsYJL1mg1YWuK9XwdsE~" class=3D"=
+css-sdwaa1" style=3D"color:#286ed0;-webkit-text-decoration:underline;text-d=
+ecoration:underline"><img src=3D"https://liveintent.newyorktimesinfo.com/im=
+p=3Fs=3D62659&li=3DNA&m=3D0ac58b13888254bd438707901e4ed086&p=3DNA_20260502&=
+stpe=3Ddefault&li_coord=3Dmobile&collapse_width=3D480" alt=3D"Ad" border=3D=
+"0" width=3D"480" style=3D"display:block;width:100%;max-width:480px"></a></=
+td></tr></tbody></table></span></td></tr><tr><td style=3D"padding-bottom:15=
+px;border-bottom:0 solid #dcdcdc"></td></tr></tbody></table><div style=3D"o=
+verflow:hidden;height:0;width:100%;max-width:600px;margin:0 auto" aria-hidd=
+en=3D"true"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" width=
+=3D"40"><tbody><tr><td height=3D"6"><img src=3D"https://liveintent.newyorkt=
+imesinfo.com/imp=3Fs=3D62662&sz=3D2x1&m=3D0ac58b13888254bd438707901e4ed086&=
+p=3DNA_20260502&li=3DNA" width=3D"2" height=3D"6" border=3D"0"></td><td hei=
+ght=3D"6"><img src=3D"https://liveintent.newyorktimesinfo.com/imp=3Fs=3D626=
+63&sz=3D2x1&m=3D0ac58b13888254bd438707901e4ed086&p=3DNA_20260502&li=3DNA" w=
+idth=3D"2" height=3D"6" border=3D"0"></td><td height=3D"6"><img src=3D"http=
+s://liveintent.newyorktimesinfo.com/imp=3Fs=3D62664&sz=3D2x1&m=3D0ac58b1388=
+8254bd438707901e4ed086&p=3DNA_20260502&li=3DNA" width=3D"2" height=3D"6" bo=
+rder=3D"0"></td><td height=3D"6"><img src=3D"https://liveintent.newyorktime=
+sinfo.com/imp=3Fs=3D62665&sz=3D2x1&m=3D0ac58b13888254bd438707901e4ed086&p=
+=3DNA_20260502&li=3DNA" width=3D"2" height=3D"6" border=3D"0"></td><td heig=
+ht=3D"6"><img src=3D"https://liveintent.newyorktimesinfo.com/imp=3Fs=3D6266=
+6&sz=3D2x1&m=3D0ac58b13888254bd438707901e4ed086&p=3DNA_20260502&li=3DNA" wi=
+dth=3D"2" height=3D"6" border=3D"0"></td></tr></tbody></table></div><table>=
+<tbody><tr><td style=3D"height:15px"></td></tr><tr><td style=3D"padding:12p=
+x 0;border-top:1px solid #000"><p style=3D"font:12px/15px arial,sans-serif;=
+color:#666;margin-bottom:7px">If you received this newsletter from someone =
+else, <a href=3D"https://nl.nytimes.com/f/a/q5NuG1zH7NeFxcbxIEqXtA~~/AAAAAR=
+A~/6mJvddf-KQQZr75fc8vTu9nsJpg5oUvBpjPnc-JKZHiZ3oj0gB97nkXi2J-m38ly1AvOPVXn=
+skH0H4m7kGPkNppZloEC141SxineEuZBNOey_j71Ec9CDmJLgDh5I65mViHHm-F4mOY54SSyNeF=
+j4WctO2Mww_DwtvScXV34q82xTn4AecRgS-_z2wFBj8FCw7jMXv2Z0fL0Q73nZIzfXgKCDRzAwz=
+wW8WW2JPKQ9exS3FffzMrCZ9IB1NTRGlKuCU2XrUKT4R116MsGWRAyLX_T4jbHO-4CImLUPOhJq=
+pZJXVK2Ab5wy3-6ybAi4sbSbKbQ6QEa-gkNGV3ywyfoBeHYT5roxBSgGbiCPXXZI4mtcucF9B9o=
+-0Y0uYKzXWIU" class=3D"css-sdwaa1" style=3D"-webkit-text-decoration:underli=
+ne;text-decoration:none;color:#286ed0">subscribe here</a>.</p><p style=3D"f=
+ont:12px/15px arial,sans-serif;color:#666;margin-bottom:7px">Need help=3F R=
+eview our <a href=3D"https://nl.nytimes.com/f/a/7-YRUul4Gf4gclCg3bbPGg~~/AA=
+AAARA~/M47Pg3CKDn7pJoBF6a6h4KgpLLhbqXAr_uoDzGwZCi0N2mmbMmoL8CaFCbfdyiXRGsfK=
+kfBM7Imxxe4ZM3eKMv5m_cZvGpTBt7W_2GgvxQETxlQlramGeRThRcohVpl91oW4CyIFOdZ_p_B=
+hfsgdWEon-7QxVgkeHQ9ns6wgGyAlWCqQ-xdCfIFI1cF4fZcZTDHci1WiLCDyeABrtueVD7Xyi1=
+nsQQ28mSUnpFkee5Tu_5OBlypnTHc1u-s4yTX_01MInHpDK8Hvu-J74G363hqRbWFXBT3og4Orv=
+wl6YMl-Xz38bLrQwcPHyOA2dtU0MaZvnit2C-hehKNPyZEioUiJAVhIoPEF4ck_2LlEK5j-7-qZ=
+ddtBIbsNYdO814w_" class=3D"css-sdwaa1" style=3D"-webkit-text-decoration:und=
+erline;text-decoration:none;color:#286ed0">newsletter help page</a> or <a h=
+ref=3D"https://nl.nytimes.com/f/a/40lns2FaqONip3PMm9Qi9w~~/AAAAARA~/m7J4smj=
+1wn-FQjgCQplgjA2-frx29dJrqx2lkfC70j6bGaTPUNMIiPg0sw5wb16e09t8_yiDVobnWyjnFL=
+BO1Y2X0c_dTBTOCVlZag8ulZiv6b2xsAs8nXSK9vgvo60uLAVqGUpNBX_KmsRYXbUQ58Mi5rDmx=
+k708rg1598VLD8dbaOhK9McE1DVF_GEDSNDQDxjCfdQL2Vb2BZ8nOmA2f1Np93GRa0lSXQGh1EK=
+fNhKmwdvP_Unji99ORup8sy3qfydGY75uN82PLzfZ-kWZX48TEhkOBY_fGC8Hq7UsqmlGpdDDwh=
+xnd48WVmFMElBhZGNL0p2MrAsDJ7LUWToZrQ_VP-mJMwkziAPHN7UxYU~" class=3D"css-sdw=
+aa1" style=3D"-webkit-text-decoration:underline;text-decoration:none;color:=
+#286ed0">contact us</a> for assistance.</p><p style=3D"font:12px/15px arial=
+,sans-serif;color:#666;margin-bottom:7px"><span>You received this email bec=
+ause you signed up for Breaking News from The New York Times.</span></p><p =
+style=3D"font:12px/15px arial,sans-serif;color:#666;margin-bottom:7px">To s=
+top receiving Breaking News, <a href=3D"https://nl.nytimes.com/f/a/sL0ZXAh8=
+AaywogxsUrPQmw~~/AAAAARA~/xBRCjnKxOXwoZvsuATfczwnWLxxRV8wUNO8mFmW1Pp0SiUIcC=
+myn4hFwp_78rqn49xqvq8J3_nmsa33z4JN-vAum-kX0ynLy1eQyl2CHZl8dkyd58H0aiHrd0Emy=
+EmQvhUPDvM9QhHeQxAJ0AbssF4Yfu_YtWR00FWzIknRL-9204ecb5g62bS10u2KCWEaNCCwaRad=
+oNqHd-MwjMThye1ds_xOlPr9joI3H870qyUz22ykHUwyugHdXQvc9zJtwoMWz6_gnns3vad3qdE=
+XYd-ZU4Uq1rytpfWN1-Ueqcv9pVqaRGV28FCoxEgUrTdlL" class=3D"css-sdwaa1" style=
+=3D"-webkit-text-decoration:underline;text-decoration:none;color:#286ed0">u=
+nsubscribe</a>. To opt out of other promotional emails from The Times, incl=
+uding those regarding The Athletic, <a href=3D"https://nl.nytimes.com/f/a/_=
+s6Nd2o3N-ICpl3kw115CQ~~/AAAAARA~/eZP61tZFUAkUWuMuOrlCUDZngHdhf6TVwwI7hE45er=
+JrSWorX4ePZR7H-_HxXn8H_XX0ddGADGWoXwmlaLEza5kgU0gzAk_ISwrvVtffRa9p2T-i24-cI=
+z-seuqDypJ6fLHrz0yXgegX1ja9CaAoylJPB40dPT9Yl61Sd_-vo4RLnzOqMSYhJPiClEKkcS8-=
+gTDVlT3FVEOaZAj33gCKAvLb3povpOQOs1SqzAPcvJ4swQfGxeEHtF0UwA9nQnTCecdqbc6NapL=
+PQ1kCiEAuj6sG-pQxPARNAD-i92ygvls~" class=3D"css-sdwaa1" style=3D"-webkit-te=
+xt-decoration:underline;text-decoration:none;color:#286ed0">manage your=C2=
+=A0email=C2=A0settings</a>.</p></td></tr><tr><td style=3D"padding:10px 0;bo=
+rder-top:1px solid #dcdcdc"><p style=3D"font:12px/15px arial,sans-serif;col=
+or:#666;margin:0"><a class=3D"css-1n5iqtj" href=3D"https://nl.nytimes.com/f=
+/a/3zaGaAzcaVSY1OUAeBPZ_w~~/AAAAARA~/LoGkek1CpTx01qlusRV0C79Y8la4Y2llVM_jNu=
+DhvYcIlBuECPbGLvddUxwDsM6epMjzzGCdMKSxXGi6p2VocE4bYayGipyGkePdM3_uHJSrEW5ha=
+-XZF3MqPFjPlzjv2aoSw-2U2Mp_nfklS_tegqEtq1LYzlnUmPtyk_OndhYbucgUvUSgjbqVg6zb=
+luirvSFrYIjlimHbdEjg1I3xAyILb-YT3xXadTWVSFtbYKRbvR2YndAJiiACLtloeeZQp36TEyD=
+cSwgZsjdWyXPzDCJvWTv5_akWhe_MQ-NguUPs1Nlk9pLlUiU8kOTiyy5u6ENJaOoFd2O-JucfHo=
+HWyA~~" style=3D"-webkit-text-decoration:underline;text-decoration:none;col=
+or:#286ed0">Subscribe to The Times</a><a class=3D"css-wf08f0" href=3D"https=
+://nl.nytimes.com/f/a/P9xPbpELxZP-7xyBstb2Bg~~/AAAAARA~/KO1bxNevwSYxnWK_5Lc=
+voHEClTmWh2Ycllnwd5TezWPIk5q94owZ1I6WNghMpps-gFp45Bx_JcO5UCYp2I9njIokeQ_fdl=
+g5r1kuTDdpaTP15fGcIirGyMmN37W4VwZrGHkbLO569jMc-kF1v-_UrxF213GKiogomNgwip6z-=
+zB1gT-e0sTxqF9N1qob0z16OBXcMIV8OmIAXUkf8AU84l8bI733SqX0mM2jGyZvWWzokzbRSB5A=
+h5XvrE0X6mERGzmIsr0S8Qa7dBlsAUnjvuKqGcw_Sk3vpp8byqKFQA6MCz6S32q7APrsjP96aTR=
+5nWZ1PDyYIWYhiR7DWi7H5A~~" style=3D"-webkit-text-decoration:underline;text-=
+decoration:none;color:#286ed0;display:none">Get The New York Times app</a><=
+/p></td></tr><tr><td style=3D"padding:9px 0 8px;border-top:1px solid #dcdcd=
+c"><table><tbody><tr><td style=3D"padding-right:15px"><p style=3D"font:12px=
+/15px arial,sans-serif;color:#666;margin:0">Connect with us on:</p></td><td=
+ style=3D"padding-right:15px"><a href=3D"https://nl.nytimes.com/f/a/0CKaxDU=
+tpu1ct0nylWKDYg~~/AAAAARA~/mB1lCW_W9Jqvro8KJJN0CgOUt96Adrj14sNwGiJeuxHR3NHv=
+1a5NR1XJV6FMNf4G2JBj9Vt-hxHFwHrDkAFbG5ZEsj042IDU39NFJxv0inUZZiZzllOK3oaZXcA=
+OZ4DOCptUiUJdgVlUxnbBeiOtRSIfZKkHDXxQR6LN0shTncv0iohuTVytQgFUxm_d59aX1ZZsJr=
+MkQ-W2YeHv_I8-Eek0lcRStWvKwK28m-HkrkfgBuHgjnCi6TNXjglF76Pv9IlVMev6TIGx04sZ3=
+kN7SJI_VFJN30yX1yUQcXdYn7tS5lpJpas2TOcWJGgNgM5j" class=3D"css-sdwaa1" style=
+=3D"color:#286ed0;-webkit-text-decoration:underline;text-decoration:underli=
+ne"><img width=3D"25" height=3D"25" alt=3D"facebook" style=3D"vertical-alig=
+n:middle" src=3D"https://static.nytimes.com/email-images/design-system/soci=
+al-icons/facebook.png"></a></td><td style=3D"padding-right:15px"><a href=3D=
+"https://nl.nytimes.com/f/a/kGQCfKeTey3e643ejXzQwA~~/AAAAARA~/xnv3CbZ6xaR7P=
+o92G23ZdCbbT5Goohpo7eLckqAxzQ67TnHRltizEfZb1N6jN3P_i3Y49jjq1RyXqSmkeVXv5esb=
+kvJN2g9MPTmTq71oUhkXpH5bySEYJd72yZ6NVXGUc4dLak5jnTTbr542ratU9u2LSPSzGJwJV--=
+6D6aqsDIoBksNRiMHZ1cfrikJYuEQ_XQubPdFiJ05VuOq1G4T9RQLshiabyraYizFBYhcNSSLOL=
+RKoTSoLaFhtTgblsgOmGi8RsBYI39tPqddvkHWhg9bs1gGrBY5XtrEsRZtDEY~" class=3D"cs=
+s-sdwaa1" style=3D"color:#286ed0;-webkit-text-decoration:underline;text-dec=
+oration:underline"><img width=3D"25" height=3D"25" alt=3D"x" style=3D"verti=
+cal-align:middle" src=3D"https://static.nytimes.com/email-images/design-sys=
+tem/social-icons/x.png"></a></td><td style=3D"padding-right:15px"><a href=
+=3D"https://nl.nytimes.com/f/a/YACzb-3VOupJpNFSAlCHFg~~/AAAAARA~/76N0YD-esl=
+XzmTmw63eMVGtVDToskRwAGjLLgKG8_dwhcABa0-7pVEYvNVRfpriTtZ4HGoTvyvxAvuvml99Ie=
+LX4fQOhxBcXgwEbsumn9chZJN1Z6zxRugH-U7hzf13aqoVBG8agsyR8gpLrL5LWPVK0k6WpW7Gt=
+ZR_DowPHtaxSxvDbtEyhgc48SK4JqprLHi5hiFYNdhrL35lFBq4Rxk6L1XJCLhOGXd4T6E2uo6C=
+6kLcWqdkVCxuH3d2vQB3bSkWVi03XT_j4GqwYWPfNi-_tWTj4Ec8xQkH9atMkkh5sw87QDkuZ5y=
+o7Rk0Atz9n" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text-decora=
+tion:underline;text-decoration:underline"><img width=3D"25" height=3D"25" a=
+lt=3D"instagram" style=3D"vertical-align:middle" src=3D"https://static.nyti=
+mes.com/email-images/design-system/social-icons/instagram.png"></a></td><td=
+ style=3D"padding-right:15px"><a href=3D"https://nl.nytimes.com/f/a/_OhhC3y=
+lnY8kGDp8BKq35A~~/AAAAARA~/gg1qjoNXOsmirFSylf9ekC7oTT0a8wp2CdK4I0sNoPHcehDs=
+JjNU0shfV6By7r_CyWZPsEi-2_-6N-vqhCC7cyHHNeLS69nQqNv9AbunXmCscaYI3S3xQiOXf54=
+EtDIS3l1Oy2JQXhcVh-wgcVhhtSpdPLAFByxA0l1yvqGQsLZxFdmCq65ED6N73YcrtE6SKHYPfw=
+i-9azKG5D4LsJLXpGP8UGOSNMStoO0Heev0a3B-F8vi_f-XMkfkzwiZgufBY3ERe_u_98WYvqoY=
+sEf-beOmz0ln8kUJ2RrSaLx-vznXEGawExTCGLnx8MjSTw_zCy7AD_KBJz556VnkWRfY52xsur2=
+coYGmjfnQ0q0pPU~" class=3D"css-sdwaa1" style=3D"color:#286ed0;-webkit-text-=
+decoration:underline;text-decoration:underline"><img width=3D"25" height=3D=
+"25" alt=3D"whatsapp" style=3D"vertical-align:middle" src=3D"https://static=
+=2Enytimes.com/email-images/design-system/social-icons/whatsapp.png"></a></=
+td></tr></tbody></table></td></tr><tr><td style=3D"padding:10px 0;border-to=
+p:1px solid #dcdcdc"><p style=3D"font:12px/15px arial,sans-serif;color:#666=
+;margin:0;line-height:20px"><a href=3D"https://nl.nytimes.com/f/a/WH-nJ6jeg=
+X4WeiDng5hDRg~~/AAAAARA~/hDy2uH7eyB0g_xx20C0es29hJKO9P1m9_VD3pRbuFbpUPp0pTG=
+PCx-ImFGROmuh1bPqqpBYVWkcHkKyiyZurUHZp4GKKq6-SHtZbCk8O8-LvEVXVkp1eicuU2IxB9=
+DaO_uXcsNs-CgfzPZk1Lhsb-48LuUnd8ENCuB5wzvEKjXpxLb858ArKkP28BGIXbhQFeSd5_diR=
+jVUmz3r5o3VAt0oMrBqu9InZ1Ik4ppLEeFs5N8v3MgpWDwV3d-AeK2x7SvdsnR5IBXt6YwxLIVE=
+a55UepjwViGTqeK6X8TWaN3UB1bjVGG7y-EZ8EY1S-nI-5BARL7ZkYbD9JfzG7L11Tg~~" clas=
+s=3D"css-sdwaa1" style=3D"-webkit-text-decoration:underline;text-decoration=
+:none;color:#286ed0;display:inline-block;border-right:1px solid #dcdcdc;pad=
+ding-right:10px;margin-right:10px">Change Your Email</a><a href=3D"https://=
+nl.nytimes.com/f/a/tPgEodcl_Wotlu6TF95Bxw~~/AAAAARA~/R_kAjBuZMp7B_AlhjJfkOb=
+BD9PFlsNSPZUM8NY0SHDKUZlnLhc8HZshZ2C4xayPqaRXtRfSh21x5yh4beILfISw_ZhbT4jO5h=
+rKxlyZ7jnx2OrFoJo-tJXTXgnyHAPhI11z-MnqLRlcYEOtDi7XTvxYgQI6j-pzcf8wnTzBN-Tf-=
+LMViF8cBYKPUxCsIoA7IOCR0wd8KF-FLEYtv5FVS8zT_GQi5BFqyWbp_MVnM-66Yl6Jf3cX1Rqf=
+XeWp-X1W7-OxqQJeRVeD_NroLd06IetLKkMxOsoH0bb-qFTfCsZzNALmhBNFI8CmA2xhsjmUH7E=
+BU3mebeHfhHNKr1ZZ2AciPI05GHoBTFZ2Rj0sbI0OinygYAH03HxregaYe_DDd" class=3D"cs=
+s-sdwaa1" style=3D"-webkit-text-decoration:underline;text-decoration:none;c=
+olor:#286ed0;display:inline-block;border-right:1px solid #dcdcdc;padding-ri=
+ght:10px;margin-right:10px">Privacy Policy</a><a href=3D"https://nl.nytimes=
+=2Ecom/f/a/_QwEceypE8zn5P00xU26pA~~/AAAAARA~/GUXkBo50Jxyf1bnw8yNEVekBf5UWLH=
+NZb5u86-ohYZ3yBsKUBWeQDkMBThVHgLF_AJygA4x4OzA4NID-wrIdgOPW6Ix84ZHaGoK1Rp_eJ=
+cbS6qegBJ5158Vkybn4X2Riw40DHop6DUNo-SOQWMhjBJjjKfSgLkyNqMLyLgPlz-RuAAFbp3u6=
+JT2cHCKPjcAFlivnSG-rKi4CwMSphWUZ3WLn5-1vBXhc7uqiwPbkJ0CE05wGDLNWHAFDcQPteMZ=
+C5j16wiCcIlio56-G5Py0UYG1B6YHePwqqPzGSwlveRjYaDiiUt6z9DK610NuzTWfWFOqhXyZ6S=
+43h4o0-FjkCg~~" class=3D"css-sdwaa1" style=3D"-webkit-text-decoration:under=
+line;text-decoration:none;color:#286ed0;display:inline-block;border-right:1=
+px solid #dcdcdc;padding-right:10px;margin-right:10px">Contact Us</a><a hre=
+f=3D"https://nl.nytimes.com/f/a/Bm4Mn64pWsItYHNkeKsyXg~~/AAAAARA~/Ve5oEctE3=
+MGvwV24nc0IkXZKmW_xQDHusNMpEtYfl3xkwHV0tUHlhIX9AtZjKj93EToOeODkWSH140WBNGzr=
+LV67BzpNWXKA1vnK0Yf1xVKTfz80I7Wcsw-lSC41SOc6T1_m8TfEYu1jdgI0ZUTszDawIWCifT5=
+V5pJNWEhdB2nw7LrYUysl1J1KNGTquIL2-hrDKfZz0nJwb-8HebdH2U9vGZ3O0u2KVTW8nHGquu=
+rPHw9wbkCHe5itTAcr-akRlU8oZEhopQ1SaADXt1grVH6YPWKc7KSYduB_Ac8Qr81ool_Ws8mYD=
+DBnQVh_4dzCgS9x3bsPFNzWM-Nyra5ATA~~" class=3D"css-sdwaa1" style=3D"-webkit-=
+text-decoration:underline;text-decoration:none;color:#286ed0">California No=
+tices</a></p></td></tr><tr><td style=3D"padding:5px 0 7px;border-top:1px so=
+lid #dcdcdc"><a href=3D"https://nl.nytimes.com/f/a/563UTQaS0hj8c3P0QO1QtA~~=
+/AAAAARA~/TF4Flr3LkeHXzBWcY4z6GeIkWn7VzlYt7gf2gGL4NTbnngg29XdNdPd1Nv1TKC0M5=
+vbFPpxOwADBtz90SV__cUl3N0fbG14UOP0GVHlPx1k6cc-jTWMfYS4NUTx8ma30" class=3D"c=
+ss-sdwaa1" style=3D"-webkit-text-decoration:underline;text-decoration:none;=
+color:#666;line-height:0;display:inline-block;border-right:1px solid #dcdcd=
+c;padding-right:10px;margin-right:10px"><img width=3D"150" alt=3D"Zeta Logo=
+" style=3D"vertical-align:middle" src=3D"https://static.nytimes.com/email-i=
+mages/design-system/ads/ads-powered-by-zeta-cropped.png"></a><a href=3D"htt=
+ps://nl.nytimes.com/f/a/TPLlwz9MxUKNwMC7882R4Q~~/AAAAARA~/TF4Flr3LkeHXzBWcY=
+4z6GeIkWn7VzlYt7gf2gGL4NTbnkRLHpJGfE1P3nijqGE6uoiXVtZvM3U86KpAJOv3UX8H5t4Ie=
+QCsb_-2TsJ3NxUP3zqF556j2NkWt4worqJtQ" class=3D"css-sdwaa1" style=3D"-webkit=
+-text-decoration:underline;text-decoration:none;color:#666;line-height:0"><=
+img width=3D"70" alt=3D"AdChoices Logo" style=3D"vertical-align:middle" src=
+=3D"https://static.nytimes.com/email-images/design-system/ads/adchoices.png=
+"></a></td></tr><tr><td style=3D"border-top:1px solid #dcdcdc;padding:10px =
+0 30px"><p style=3D"color:#999;font:12px/15px arial,sans-serif;margin:0">Th=
+e New York Times Company. 620 Eighth Avenue New York, NY 10018</p></td></tr=
+></tbody></table></div></td></tr></tbody></table><!--[if mso | IE]></td></t=
+r></table><![endif]--></div>=0D=0A<img border=3D"0" width=3D"1" height=3D"1=
+" alt=3D"" src=3D"https://nl.nytimes.com/q/BTRJCqMnnv5CLgVZelaUgA~~/AAAAARA=
+~/ZdajlCfEz2_j62rt6-vhzhsy6SENNIdfnJMmzNKPlx9-IMjZTX9muBXa8jkwciNo46QPKMtkF=
+CbMdKNHgacNhA~~">=0D=0A</body></html>
+
