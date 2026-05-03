@@ -142,16 +142,19 @@ var CONFIG = {
   // legitimate emails are essentially 0%.
   UNICODE_OBFUSCATION_RATIO: 0.3,
 
-  // Minimum number of content words (length > 3 characters) in the plain-text
-  // body before the word-salad type-token ratio check runs. Short emails
-  // naturally exhibit high vocabulary diversity, so the check is only
-  // meaningful once enough words are present for repetition to be expected.
+  // Minimum number of content words (length > 3 characters) in a single
+  // paragraph before the word-salad type-token ratio check runs for that
+  // paragraph. The check runs per paragraph so that catalog-style emails
+  // (multiple short item descriptions) are not falsely flagged — each
+  // short description has 100% TTR by nature, but never enough words to
+  // reach this threshold. Bayesian poisoning text is a contiguous wall with
+  // no paragraph breaks, so its single paragraph accumulates enough words.
   WORD_SALAD_MIN_WORDS: 80,
 
   // Minimum type-token ratio (unique content words / total content words)
-  // required to flag the body as word salad / Bayesian poisoning. Legitimate
-  // prose of 80+ words stays well below this value due to natural word
-  // repetition; poisoned text assembled from multiple unrelated sources
+  // required to flag a paragraph as word salad / Bayesian poisoning.
+  // Legitimate prose of 80+ words stays well below this value due to natural
+  // word repetition; poisoned text assembled from multiple unrelated sources
   // approaches 0.85+ because each sentence comes from a different document.
   WORD_SALAD_TTR_THRESHOLD: 0.78,
 
@@ -255,7 +258,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 527;
+var BUILD_NUMBER = 528;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

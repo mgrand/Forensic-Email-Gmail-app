@@ -396,9 +396,21 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   // common words heavily, keeping TTR well below the threshold.
   // Filter to content words (length > 3) so that stopwords, which repeat in
   // any email, do not dilute the uniqueness signal.
-  var ttrSource = (body || '').toLowerCase().replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ').replace(/[^a-z\s]/g, ' ');
-  var ttrWords  = ttrSource.split(/\s+/).filter(function(w) { return w.length > 3; });
-  if (ttrWords.length >= CONFIG.WORD_SALAD_MIN_WORDS) {
+  //
+  // TTR is evaluated per paragraph (blank-line boundaries) rather than across
+  // the full body. Legitimate catalog-style emails (e.g. "here are 4 shows to
+  // watch") naturally exhibit high whole-body TTR because each item introduces
+  // fresh vocabulary — but each individual paragraph is short and focused and
+  // never reaches the minimum word count. Real Bayesian poisoning text is
+  // a contiguous wall with no paragraph breaks, so its single paragraph
+  // accumulates enough words to cross both thresholds.
+  var ttrSource = (body || '').toLowerCase()
+    .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ')
+    .replace(/[^a-z\s]/g, ' ');
+  var ttrParas = ttrSource.split(/\n[ \t]*\n+/);
+  for (var pi = 0; pi < ttrParas.length; pi++) {
+    var ttrWords = ttrParas[pi].split(/\s+/).filter(function(w) { return w.length > 3; });
+    if (ttrWords.length < CONFIG.WORD_SALAD_MIN_WORDS) continue;
     var seen = {};
     ttrWords.forEach(function(w) { seen[w] = true; });
     var ttr = Object.keys(seen).length / ttrWords.length;
@@ -413,6 +425,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
           'text injected to confuse spam filters (Bayesian poisoning). ' +
           'The actual content may be hidden in an image or link.'
       });
+      break;
     }
   }
 

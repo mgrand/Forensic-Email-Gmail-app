@@ -1,0 +1,1357 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1355015qtb;
+        Sun, 3 May 2026 14:35:32 -0700 (PDT)
+X-Received: by 2002:a05:6a21:3284:b0:398:7d6e:27f1 with SMTP id adf61e73a8af0-3a7f1ad5165mr7428305637.9.1777844131864;
+        Sun, 03 May 2026 14:35:31 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777844131; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Gv0PemX0ai2eNEkYfbxDw0ok0Hrr2z88cSEc99PVZVUJyWYK/GO68LTQ88xYiF7Wiq
+         1sBr77HUqTd9VmBYzKWwRBgPCvd5gQK5HeH58bJaPd9wL1d5sJMhqc5MqbRR2fkRwL3J
+         XYXcZ5RGD/lwLiJBGU5M+WQ54kOw/KgSrei72EoJquA4c/3x+GE8J2B68DBbIsLwO67g
+         Fp9QF5xVf1Ux3Ju/VsDI0BLZ8Q9maKacswBJStEdrfKYVqmAhvjTV/IwjjqYmIZHgQhs
+         rd79r4NxkFZl7N1rhI524fiBnnNWqgFUhC3KjneZg+NK2tlAvOxCzgR5AWg87RPb+LeV
+         OztQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:list-unsubscribe:list-unsubscribe-post:mime-version
+         :subject:message-id:to:from:date:dkim-signature:dkim-signature;
+        bh=vIIdoALPcv2COTYj/mpXN4LsxKJmXKNgrqyFDE3FZXw=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=iDameRPEEiRuqk4Zz9ZK5OUsar04y2RmdGKE/l2bhaYgmPmDiNJVXj0KQQ0Gf8TmPz
+         WtIly5rhwURuGs5TdJcyGnER3ILFQuNaK8BUW57pfS8laXX2+Qqk/+98NAersAwQhTOt
+         pkxjTCDDXQ/7OCLUzDiejzowkgjFgJuq7su70DeNlbXA5ZOu1uGzJ98I0OfnqhTDfDWM
+         h7zAZdtkagJsxmuPXbRz/Gve89vmlU24DEfzItzWUUrg3SomUdwJVAatfiCSHhJT+s99
+         qKK692xE9jZWSiEigUVy2QM5dh+2tX+M5FNffiYwLWSKN+Wo3PpnCBGz4mqa7H9YpiTm
+         Dm6g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@members.netflix.com header.s=ezg4uu7w7knyqokxvfiu2d3ml3qz5riv header.b=Fx2EM6Th;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=BvUdzYiu;
+       spf=pass (google.com: domain of 0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com designates 54.240.112.54 as permitted sender) smtp.mailfrom=0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=netflix.com
+Return-Path: <0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com>
+Received: from a112-54.smtp-out.us-west-2.amazonses.com (a112-54.smtp-out.us-west-2.amazonses.com. [54.240.112.54])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-83515c168adsi20780812b3a.268.2026.05.03.14.35.31
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 03 May 2026 14:35:31 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com designates 54.240.112.54 as permitted sender) client-ip=54.240.112.54;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@members.netflix.com header.s=ezg4uu7w7knyqokxvfiu2d3ml3qz5riv header.b=Fx2EM6Th;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=BvUdzYiu;
+       spf=pass (google.com: domain of 0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com designates 54.240.112.54 as permitted sender) smtp.mailfrom=0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@mailer.members.netflix.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=netflix.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ezg4uu7w7knyqokxvfiu2d3ml3qz5riv; d=members.netflix.com;
+	t=1777844131;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:List-Unsubscribe-Post:List-Unsubscribe;
+	bh=xk0upTGBaapTJqAN/wvSVPIXxJ07/0doaJajwXVlHHk=;
+	b=Fx2EM6Th4nQzfdJYe4VsOj1ivXY6Y5tIYvozJ/gEHm5sPF8RYSJmD/rLoqRGEl78
+	F9O+7SHNeFeF5Jc4bomqGtbDpXba4DdIBryuQDhVip6CUm1LjwntveumTDS2AnmbH2s
+	8A8nrAhU2LwXjOjgEz69DkMTqPIKI+WG3CdhFo0c=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1777844131;
+	h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:List-Unsubscribe-Post:List-Unsubscribe:Feedback-ID;
+	bh=xk0upTGBaapTJqAN/wvSVPIXxJ07/0doaJajwXVlHHk=;
+	b=BvUdzYiuzGnXI0a53oCiVerYMNiJN+X2Qw2nu4PJ6kWYeNygDMBkpdvb30hSkiH2
+	QIPdRTvnQm5c2afuAsK0b7JVfAXcC6K17XOn/fVMxTyqoG9YTQp3EO65TIn0ggfMOSg
+	nlAP9eotfIutlCUG0extZ2BgeEEdJkuaQpNi3Tcw=
+Date: Sun, 3 May 2026 21:35:31 +0000
+From: Netflix <info@members.netflix.com>
+To: mgrand@markgrand.com
+Message-ID: <0101019defc495be-51ae54f2-f59a-4b33-8c97-ef2757cc6a51-000000@us-west-2.amazonses.com>
+Subject: Drama that gets you
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_17400744_782031932.1777844131129"
+X-TrackingUuid: 67cb2230-4cae-4126-a359-ff3e143c538c
+X-AppInfo: emailservice::us-west-2::engagement::emailservice-237aa4f9-9f51-481b-9ef3-a1897bd55da3::prod
+X-MessageGuid: 00e894db-9186-4c23-a729-186d47da44b9
+X-localeCountry: en-US::US
+X-SourceAppName: MSG_ORCHESTRATOR
+X-ProcEnc: BgiYuOvcAxIi3p1bnBkrbJQdALueQXjkJh4tc/gu3WLG0hw01XP0M+DINRgGIg4KDFZgkSM0wTcYVd4o2g==
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-WorkflowId: 695A7CFB
+X-MsgArtifactId: 
+List-Unsubscribe: <mailto:UFFOUVdTS1NPRkg2TkEySUFaMlpWREJaRFEyQ0E5@unsubscribe.netflix.com>, <https://www.netflix.com/notificationsettings/email?id=Bgi%2FuOvcAxKOAeAfFzgr%2FgKVvkhN%2BrUSyfW4awJg176wSYdluNiCFZBirGgVC2poa9%2Bb86uXit727Abz%2Fmx25q9Xoxi4PRXm1oxsB1VaR1st31LdOrT%2BB0M8d5N8PrY8R8MnJKt1Gwx9yKQcrwLzQ3PyCn7ZCcoOlWBC222oqLqnavphB5y7FBGEmLoUu2n9TiSHwroGMMIYBiIOCgxIISmmAi%2F71dFNbhE%3D&lnktrk=EVO&g=00e894db-9186-4c23-a729-186d47da44b9&lkid=unsubscribe_link&mid=none>
+X-To: mgrand@markgrand.com
+X-TaskUuid: e9257f85-f9e8-4532-9ce9-52c55fb8c75d
+X-EventGuid: 67cb2230-4cae-4126-a359-ff3e143c538c
+X-MsgVariantId: 
+Feedback-ID: ::1.us-west-2.vAGwcx32r9SmoUeEkGU7O1lt6AGt+QwEO1F2Y53YU6w=:AmazonSES
+X-SES-Outgoing: 2026.05.03-54.240.112.54
+
+------=_Part_17400744_782031932.1777844131129
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+These custom picks blend emotion with masterful storytelling.
+
+=C2=A0
+
+Your personalized drama lineup
+
+Find everything from love and loss to rivalry and revenge.
+
+Explore All
+[https://www.netflix.com/browse/genre/81746405?g=3D00e894db-9186-4c23-a729-=
+186d47da44b9&lkid=3DURL_PRIMARY_CTA_EXPLORE_ALL&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D81746405]
+
+=C2=A0
+
+=C2=A0
+
+https://www.netflix.com/title/70155602?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECOLLECTION_TOP_ROW_IMAGE_0&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D70155602
+
+=C2=A0
+
+https://www.netflix.com/title/80043578?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECOLLECTION_TOP_ROW_IMAGE_1&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D80043578   =C2=A0   https://www.netflix.com/title/82699800?g=
+=3D00e894db-9186-4c23-a729-186d47da44b9&lkid=3DURL_TITLECOLLECTION_TOP_ROW_=
+IMAGE_2&lnktrk=3DEVO&trkid=3D13710079&MSG_TITLE=3D82699800   =C2=A0   https=
+://www.netflix.com/title/70157152?g=3D00e894db-9186-4c23-a729-186d47da44b9&=
+lkid=3DURL_TITLECOLLECTION_TOP_ROW_IMAGE_3&lnktrk=3DEVO&trkid=3D13710079&MS=
+G_TITLE=3D70157152
+
+=C2=A0
+
+https://www.netflix.com/title/81189423?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECARD_IMAGE_HERO_0&lnktrk=3DEVO&trkid=3D13710079&MSG_TI=
+TLE=3D81189423
+
+=C2=A0
+
+Prodigal Son
+
+A gifted criminal profiler juggles his work for the NYPD, a
+fragile family relationship and the consequences of having a
+serial killer father. More Info
+[https://www.netflix.com/title/81189423?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_TEXT_MORE_INFO_0&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D81189423]
+
+Play                                                                       =
+                                                                           =
+       =C2=A0   + My List
+[https://www.netflix.com/watch/81189423?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_PLAY_0&lnktrk=3DEVO&trkid=3D13710079&MSG_TIT=
+LE=3D81189423]       [https://www.netflix.com/add/81189423?g=3D00e894db-918=
+6-4c23-a729-186d47da44b9&lkid=3DURL_TITLECARD_CTA_ADD_0&lnktrk=3DEVO&trkid=
+=3D13710079&MSG_TITLE=3D81189423&msg_token=3DEQEAmQABAYEADw7vZNXpArDCMJ8vX1=
+TGF8b3%2Bx9GxWqVg3KqJOIdJaZFuZJQJGVmJzIIPexvXqoeE8gmLUwbUUYqHSyuCwF0Xqk6P0l=
+a3fYwEWzLk4gIhynTxUdHaggDK1qzs1PXHwgyubX8XYulsJOyW9OIW0ruFK7wFeGK3J1KaRzUqC=
+4M0wFT%2FzYmCPfW7QbBe1Nm9buwEZECT3CFlFS9fGh%2FEAGu2gFiEFNTHqX%2FhGUSwrd7F3b=
+xuLAoNwZowiIYxQNsC6tTJEudwBwWXP3cwshQK61k80VQ0gUioe%2FMg%2B%2FGxmjEgVn3HNgT=
+HxAhjDnduYVAwl6CER1Cqsp29frS6mFUfgPwaSD9d%2Fs%3D]
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+https://www.netflix.com/title/81013585?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECARD_IMAGE_HERO_1&lnktrk=3DEVO&trkid=3D13710079&MSG_TI=
+TLE=3D81013585
+
+=C2=A0
+
+Green Book
+
+When a refined pianist hires a street-smart driver to
+navigate a concert tour of the segregated South, a
+friendship forms amid the backdrop of racism. More Info
+[https://www.netflix.com/title/81013585?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_TEXT_MORE_INFO_1&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D81013585]
+
+Play                                                                       =
+                                                                           =
+       =C2=A0   + My List
+[https://www.netflix.com/watch/81013585?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_PLAY_1&lnktrk=3DEVO&trkid=3D13710079&MSG_TIT=
+LE=3D81013585]       [https://www.netflix.com/add/81013585?g=3D00e894db-918=
+6-4c23-a729-186d47da44b9&lkid=3DURL_TITLECARD_CTA_ADD_1&lnktrk=3DEVO&trkid=
+=3D13710079&MSG_TITLE=3D81013585&msg_token=3DEQEAmQABAYEAoQ9yzKEJIgX7UJQQk9=
+dwfZNJXKws6SFrJ%2Br%2FuA0cqBy%2FAJiKikhk1skc%2FUNSdVVYY0u7plb6OxrFDw8slW2Nk=
+r78LLqu3DqszwEXHQx3Gc29ELhgE0uGPjc8Drso%2FUcb64kz7C8zMoc5EYc%2Fcg7SjEi6P7Qw=
+5skmcQdhla3r3jKy0KOcLZk%2FN7zc50lnvllijMHKbwUC8%2B10qDWtIK%2B2s16oTNzqkbEr7=
+BDm5C1sBIs0eQ%2B5WMra8%2BFtndq%2BKhWF%2Bq8wDBwJl5u9kUZk6m6RSgi95fvY46f%2B%2=
+FTuC0mWjfG3M42zeBFsuUeNNfSnlQs5gs8607nai%2BWWWBIEFNnWTJ9MpZTI%3D]
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+https://www.netflix.com/title/70142391?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECARD_IMAGE_HERO_2&lnktrk=3DEVO&trkid=3D13710079&MSG_TI=
+TLE=3D70142391
+
+=C2=A0
+
+Veronica Mars
+
+Veronica Mars is only 17, but she's learning to solve crimes
+like a seasoned detective. Her first big mission: find
+whoever murdered her best friend. More Info
+[https://www.netflix.com/title/70142391?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_TEXT_MORE_INFO_2&lnktrk=3DEVO&trkid=3D137100=
+79&MSG_TITLE=3D70142391]
+
+Play                                                                       =
+                                                                           =
+       =C2=A0   + My List
+[https://www.netflix.com/watch/70142391?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECARD_CTA_PLAY_2&lnktrk=3DEVO&trkid=3D13710079&MSG_TIT=
+LE=3D70142391]       [https://www.netflix.com/add/70142391?g=3D00e894db-918=
+6-4c23-a729-186d47da44b9&lkid=3DURL_TITLECARD_CTA_ADD_2&lnktrk=3DEVO&trkid=
+=3D13710079&MSG_TITLE=3D70142391&msg_token=3DEQEAmQABAYEAfXCZSc2rsno1mwmXPJ=
+esjQXIeK12HdI5D9oSIXNMxZjYuKLM8AJLfRT6bDRoSBC1hmf99Em6ap3UVLqd81R8Bc8P1jttH=
+ANx0LWyZ5Wi0lnL1ZZNycqSWK7S0BNTWd5nbxLjAwPycWiJkNwfIQbkb3zJQUq4VzhpDCdYqrcv=
+12HU%2FWfk8lOOy7rd87swAD3pxTvQXjIhSQfFoT0lRiG0YZbdf6BOVp4Xi0h274s9ksnA8uAiv=
+%2FCoPggI6nLczIdr9nNsm8E9gDWvXJZ2NbkPDgK3c4H7mCHW52FGFVMnzCX3c1c%2Fe5i7Y8vY=
+7emqR5qDzHMJ9avj%2FPA1knqZaIn1pMRB9G0%3D]
+
+=C2=A0
+
+=C2=A0
+
+=C2=A0
+
+We think you'll also love these
+
+=C2=A0
+
+https://www.netflix.com/title/70195800?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TITLECOLLECTION_BOTTOM_ROW_IMAGE_0&lnktrk=3DEVO&trkid=3D137=
+10079&MSG_TITLE=3D70195800   =C2=A0   https://www.netflix.com/title/7024358=
+9?g=3D00e894db-9186-4c23-a729-186d47da44b9&lkid=3DURL_TITLECOLLECTION_BOTTO=
+M_ROW_IMAGE_1&lnktrk=3DEVO&trkid=3D13710079&MSG_TITLE=3D70243589   =C2=A0  =
+ https://www.netflix.com/title/80115017?g=3D00e894db-9186-4c23-a729-186d47d=
+a44b9&lkid=3DURL_TITLECOLLECTION_BOTTOM_ROW_IMAGE_2&lnktrk=3DEVO&trkid=3D13=
+710079&MSG_TITLE=3D80115017
+
+View All Shows & Movies
+[https://www.netflix.com/browse?g=3D00e894db-9186-4c23-a729-186d47da44b9&lk=
+id=3DURL_VIEW_ALL&lnktrk=3DEVO]
+=C2=A0
+
+   Questions? Call 1-866-952-4456
+  =20
+   121 Albright Way, Los Gatos, CA 95032, U.S.A.
+   [https://help.netflix.com/legal/corpinfo?g=3D00e894db-9186-4c23-a729-186=
+d47da44b9&lkid=3DURL_CORP_INFO&lnktrk=3DEVO]
+  =20
+   Unsubscribe
+   [https://www.netflix.com/notificationsettings/email?id=3DBgi%2FuOvcAxKOA=
+eAfFzgr%2FgKVvkhN%2BrUSyfW4awJg176wSYdluNiCFZBirGgVC2poa9%2Bb86uXit727Abz%2=
+Fmx25q9Xoxi4PRXm1oxsB1VaR1st31LdOrT%2BB0M8d5N8PrY8R8MnJKt1Gwx9yKQcrwLzQ3PyC=
+n7ZCcoOlWBC222oqLqnavphB5y7FBGEmLoUu2n9TiSHwroGMMIYBiIOCgxIISmmAi%2F71dFNbh=
+E%3D&g=3D00e894db-9186-4c23-a729-186d47da44b9&mid=3D2&lkid=3DURL_UNSUB&lnkt=
+rk=3DEVO]
+   Terms of Use
+   [https://www.netflix.com/TermsOfUse?g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&lkid=3DURL_TERMS&lnktrk=3DEVO]
+   Privacy
+   [https://www.netflix.com/PrivacyPolicy?g=3D00e894db-9186-4c23-a729-186d4=
+7da44b9&lkid=3DURL_PRIVACY&lnktrk=3DEVO]
+   Help Center
+   [https://help.netflix.com/help?g=3D00e894db-9186-4c23-a729-186d47da44b9&=
+lkid=3DURL_HELP&lnktrk=3DEVO]
+  =20
+   This message was mailed to [mgrand@markgrand.com]
+   [https://www.netflix.com/browse?g=3D00e894db-9186-4c23-a729-186d47da44b9=
+&lkid=3DURL_EMAIL&lnktrk=3DEVO]
+   by Netflix as part of your Netflix=C2=A0membership.
+   SRC: 695A7CFB_00e894db-9186-4c23-a729-186d47da44b9_en_US_EVO
+   [https://www.netflix.com/browse?g=3D00e894db-9186-4c23-a729-186d47da44b9=
+&lkid=3DURL_SRC&lnktrk=3DEVO]
+------=_Part_17400744_782031932.1777844131129
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+    <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http:/=
+/www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+    <html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:o=3D"urn:schemas-mic=
+rosoft-com:office:office" style=3D"background-color: rgb(15, 15, 15); margi=
+n-top: 0; padding: 0; margin: 0;">
+    <head>
+      <meta http-equiv=3D"Content-Type" content=3D"text/html charset=3DUTF-=
+8">
+      <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scal=
+e=3D1">
+      <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+      <meta name=3D"format-detection" content=3D"telephone=3Dno">
+      <style type=3D"text/css">
+@media (max-width: 499px) {
+  u + .body .inbox-fix,
+u + .body .content-shell-table,
+u + .body .footer-shell-table,
+u + .body .footer {
+    min-width: 91.5vw !important;
+  }
+
+  .mobile-hide,
+.ios-hide {
+    display: none !important;
+  }
+
+  .desktop-hide,
+.desktop-hide img {
+    display: initial !important;
+  }
+
+  table.desktop-hide {
+    display: table !important;
+  }
+
+  .mobile-100w {
+    width: 100% !important;
+  }
+
+  .mobile-block {
+    display: block !important;
+  }
+
+  .mobile-center {
+    margin: 0 auto;
+    text-align: center !important;
+  }
+
+  .inner-padding {
+    padding-left: 6% !important;
+    padding-right: 6% !important;
+  }
+
+  .outside-padding {
+    padding-left: 12% !important;
+    padding-right: 12% !important;
+  }
+
+  .content-padding {
+    padding-left: 3.2% !important;
+    padding-right: 3.2% !important;
+  }
+
+  .desktop-hide-max,
+.desktop-hide-max img {
+    display: initial !important;
+  }
+}
+@media screen and (-webkit-min-device-pixel-ratio: 0) and (max-width: 499px=
+) {
+  .container.main-border {
+    padding: 0 !important;
+  }
+
+  .content-shell {
+    border: none !important;
+  }
+}
+@media yahoo {
+  table {
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  table table {
+    table-layout: auto;
+  }
+}
+.hide-link a,
+.iosnonlink a,
+.hide-link {
+  text-decoration: none !important;
+  cursor: text;
+}
+@media (max-width: 499px) {
+  .evergreen-revamp .content-padding {
+    padding-left: 3.2% !important;
+    padding-right: 3.2% !important;
+  }
+}
+@media screen {
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Lt.w=
+off");
+    font-weight: 300;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Rg.w=
+off");
+    font-weight: 400;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Md.w=
+off");
+    font-weight: 500;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Bd.w=
+off");
+    font-weight: 700;
+  }
+}
+@media screen {
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Lt.w=
+off");
+    font-weight: 300;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Rg.w=
+off");
+    font-weight: 400;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Md.w=
+off");
+    font-weight: 500;
+  }
+
+  @font-face {
+    font-family: "Netflix Sans";
+    src: url("https://assets.nflxext.com/us/email/fonts/v2/NetflixSans_Bd.w=
+off");
+    font-weight: 700;
+  }
+}
+@media (max-width: 499px) {
+  .color-wrapper {
+    width: 100% !important;
+  }
+}
+@media (max-width: 499px) {
+  .bullet .indent.true {
+    width: 8% !important;
+  }
+
+  .bullet .indent.true {
+    padding-left: 3% !important;
+  }
+
+  .envelope.rtl .bullet .indent.true {
+    padding-right: 3% !important;
+  }
+}
+@media (max-width: 499px) {
+  .bullet-point {
+    line-height: 22px !important;
+  }
+}
+@media (max-width: 768px) {
+  .icon {
+    padding-top: 4px !important;
+  }
+}
+@media (max-width: 499px) {
+  .image .default-image-width img {
+    width: 100%;
+  }
+}
+@media (max-width: 499px) {
+  .mobile-hide-max,
+.ios-hide-max {
+    display: none !important;
+  }
+
+  .inbox-fix {
+    display: none;
+  }
+
+  .desktop-hide-max,
+.desktop-hide-max img {
+    display: initial !important;
+  }
+
+  table.content-shell-table,
+table.footer-shell-table,
+.footer {
+    width: 100% !important;
+  }
+
+  .content {
+    width: 100% !important;
+  }
+}
+.footer-shell .footer-link {
+  line-height: 20px;
+}
+@media (max-width: 499px) {
+  u + .body .gmail-screen {
+    background: #000;
+    mix-blend-mode: screen;
+  }
+
+  u + .body .gmail-difference {
+    background: #000;
+    mix-blend-mode: difference;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .module-kar-hero-inner-body-cell {
+    width: 88% !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .module-kar-hero-inner-body-cell {
+    width: 88% !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .module-kar-themed-category-spacer-td {
+    height: 12px !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .right-pencil-image img {
+    width: 75% !important;
+    height: auto !important;
+  }
+
+  .left-pencil-image img {
+    width: 85% !important;
+    height: auto !important;
+  }
+
+  .left-pencil-cell {
+    width: 30% !important;
+  }
+
+  .right-pencil-cell {
+    width: 30% !important;
+  }
+
+  .color-page-cell {
+    width: 40% !important;
+  }
+
+  .printable-logo-image img {
+    width: 40% !important;
+    height: auto !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .module-kar-theme-bars-images img {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+@media (max-width: 500px) {
+  .button-copy a {
+    padding: 13px 0px !important;
+    width: 100% !important;
+  }
+}
+@media (min-width: 501px) {
+  .button-copy a {
+    padding: 13px 40px;
+  }
+}
+@media (max-width: 499px) {
+  .evidence-cards-component-image-cell {
+    width: 12% !important;
+  }
+}
+@media (max-width: 499px) {
+  .evidence-images img {
+    width: 100% !important;
+    height: auto !important;
+  }
+}
+@media (max-width: 499px) {
+  .marker {
+    padding: 5px 7px 5px 7px !important;
+  }
+}
+@media (max-width: 499px) {
+  .evidence-trailer-component-image-cell {
+    width: 12% !important;
+  }
+}
+@media only screen and (max-width: 500px) {
+  .main-header-icon-cell {
+    width: 12% !important;
+  }
+
+  .header-copy-cell {
+    width: 85% !important;
+  }
+
+  .header-copy-cell-with-profile-icon {
+    width: 78% !important;
+  }
+
+  .netflix-logo-cell {
+    width: 10% !important;
+  }
+}
+@media (max-width: 500px) {
+  .mosaic-module .middle {
+    width: 46% !important;
+    padding-right: 4% !important;
+    padding-left: 4% !important;
+  }
+
+  .mosaic-module .left,
+.mosaic-module .right {
+    width: 24.8% !important;
+  }
+
+  .mosaic-module .component-image.cell,
+.mosaic-module .single-button .content-padding {
+    padding-top: 15px !important;
+  }
+}
+@media (max-width: 499px) {
+  .circle-icons-row .circle {
+    width: 27.5vw !important;
+    height: 27.5vw !important;
+  }
+
+  ._1 {
+    padding-right: "8px";
+  }
+
+  .envelope.rtl ._1 {
+    padding-left: "8px";
+  }
+
+  ._3 {
+    padding-left: "8px";
+  }
+
+  .envelope.rtl ._3 {
+    padding-right: "8px";
+  }
+}
+@media (max-width: 499px) {
+  .sidepadding-88 {
+    padding-left: 23% !important;
+    padding-right: 23% !important;
+  }
+}
+@media (max-width: 499px) {
+  .game-bullet .game-bullet-indent.true {
+    width: 8% !important;
+  }
+
+  .game-bullet .game-bullet-indent.true {
+    padding-left: 3% !important;
+  }
+
+  .envelope.rtl .game-bullet .game-bullet-indent.true {
+    padding-right: 3% !important;
+  }
+}
+@media (max-width: 499px) {
+  .game-bullet-point {
+    line-height: 22px !important;
+  }
+}
+@media (max-width: 499px) {
+  .nfl2024 .hero + .spacer-table .spacer {
+    height: 44vw !important;
+  }
+}
+@media (min-width: 500px) {
+  .lewis-content-treatment .content {
+    background-size: contain;
+  }
+}
+</style>
+    </head>
+    <body class=3D"body" style=3D"background-color: rgb(15, 15, 15); margin=
+-top: 0; padding: 0; margin: 0;">
+      <div class=3D"hide" data-testid=3D"preview-text" style=3D"display: no=
+ne; width: 0; height: 0; max-height: 0; line-height: 0; mso-hide: all; over=
+flow: hidden; visibility: hidden;">These custom picks blend emotion with ma=
+sterful storytelling.<br><div class=3D"hide disabled-plaintext" style=3D"di=
+splay: none; width: 0; height: 0; max-height: 0; line-height: 0; mso-hide: =
+all; overflow: hidden; visibility: hidden;">&#8199;&#847; &#8199;&#847; &#8=
+199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&=
+#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;=
+ &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#81=
+99;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#=
+847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; =
+&#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#819=
+9;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#8=
+47; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &=
+#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199=
+;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#84=
+7; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#=
+8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;=
+&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847=
+; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8=
+199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&=
+#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;=
+ &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#81=
+99;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#=
+847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; =
+&#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#819=
+9;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#8=
+47; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &=
+#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199=
+;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#84=
+7; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#=
+8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;=
+&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847=
+; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8=
+199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&=
+#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847;=
+ &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#81=
+99;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#=
+847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; =
+&#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &#819=
+9;&#847; &#8199;&#847; &#8199;&#847; &#8199;&#847; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &sh=
+y; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; =
+&shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &shy; &nbsp;</div></div><ta=
+ble width=3D"100%" border=3D"0" class=3D"envelope account  " data-testid=3D=
+"envelope" cellpadding=3D"0" cellspacing=3D"0" style=3D"background-color: r=
+gb(15, 15, 15);" bgcolor=3D"rgb(15, 15, 15)"><tbody><tr><td align=3D"center=
+" class=3D"container" style=3D"background-color: rgb(15, 15, 15); margin-to=
+p: 0;" bgcolor=3D"rgb(15, 15, 15)"><table align=3D"center" border=3D"0" cla=
+ss=3D"content" style=3D"background-color: rgb(0, 0, 0); width: 500px; backg=
+round: radial-gradient(150.2% 110.12% at -22.93% -12.82%, rgba(231, 80, 148=
+, 0.40) 15.82%,rgba(0,0,0,0.0) 86.42%),radial-gradient(237.19% 237.19% at 1=
+00% 0%, rgba(44, 66, 156, 0.15) 13.83%,rgba(0,0,0,0.0) 100%);" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"500" bgcolor=3D"rgb(0, 0, 0)"><tbody><tr =
+class=3D"tracking-pixel"><td><table class=3D"tracking-pixel disabled-plaint=
+ext image" width=3D"100%" data-testid=3D"image" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tbody><tr><td class=3D"cell tracking-pixel disabled-plaintext con=
+tent-padding" align=3D"center" style=3D"padding-left: 36px; padding-right: =
+36px; padding-top: 0;"><img src=3D"https://beaconimages.netflix.net/img/BAQ=
+gCEAIa8wIGCJO569wDEtcCAG6xdRiYElbC2-tICI4yA7vI1NUNs0blsVzBMIRg2h3RJre3yOSLv=
+lK6Jlts7XksxzdRxNpYahBeFwYTrJMQ3BxIQereiKZ03YzASukTp608eDzCzb-VWA8vO-DeQ4Pm=
+sqP7uUBMKy43eF9RY1zhcjXvRpxP2O2XguGueJfz3PRzgpd5gVgEo5xZW5J0APXiANLulV3tdRJ=
+OJ5ixBujXiGpwWm7zXgz2R7JY_WBsonTXXKYDKp6yWX6eaPWq_VtUtRcXK0LPZK27kJl9l72FpP=
+LtN4p8kTd2P8PNhURIzMjVaX62DbKdc6QwyvafCZar0V6icusOs6qfrfmMCbUuBCth2OhqCqENc=
+-QFK6fMPU4uxijaWuFXhyPBQozQpay7bRSVu5efMLG5Y1XdZgewvaLDxWs3EtGIykilhWriCa-0=
+ICoZBDZZJMMD1kjffFs0Ce27VtSo-RgGIg4KDD1RP4D3dT9XMyW9nA=3D=3D" alt width=3D"=
+0" border=3D"0" class=3D"undefined " style=3D"-ms-interpolation-mode: bicub=
+ic; border: none; outline: none; border-collapse: collapse; display: block;=
+"></td></tr></tbody></table></td></tr><tr><td align=3D"center" class=3D"she=
+ll"><table width=3D"100%" id=3D"hero-text-only" cellpadding=3D"0" cellspaci=
+ng=3D"0"><tbody><tr><td class=3D"content-padding" style=3D"padding-left: 36=
+px; padding-right: 36px;"><a href=3D"https://www.netflix.com/browse?g=3D00e=
+894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_LOGO&amp;lnktrk=3DEVO" cla=
+ss=3D"disabled-plaintext" data-testid=3D"logo" style=3D"color: inherit;"><t=
+able class=3D"logo image" width=3D"100%" data-testid=3D"image" cellpadding=
+=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell logo content-padding"=
+ align=3D"center" style=3D"padding-left: 36px; padding-right: 36px; padding=
+-top: 20px;"><img src=3D"https://assets.nflxext.com/us/email/gem/nflx.png" =
+alt=3D"Netflix" width=3D"27" border=3D"0" class=3D"undefined " style=3D"-ms=
+-interpolation-mode: bicubic; border: none; outline: none; border-collapse:=
+ collapse; display: block; border-style: none;"></td></tr></tbody></table><=
+/a><table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cell=
+padding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"fo=
+nt-size: 0; line-height: 0; height: 44px;" height=3D"44">=C2=A0</td></tr></=
+tbody></table><table align=3D"left" width=3D"100%" class=3D"copy-table " da=
+ta-testid=3D"copy" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td align=
+=3D"left" class=3D"copy subheader-large none" style=3D"font-family: 'Netfli=
+x Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 700; =
+font-size: 32px; line-height: 40px; padding-top: 4px; color: rgb(255,255,25=
+5);">Your personalized drama lineup</td></tr></tbody></table><table align=
+=3D"left" width=3D"100%" class=3D"copy-table " data-testid=3D"copy" cellpad=
+ding=3D"0" cellspacing=3D"0"><tbody><tr><td align=3D"left" class=3D"copy su=
+btitle none" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Roboto=
+, Segoe UI, sans-serif; font-weight: 400; font-size: 18px; line-height: 27p=
+x; padding-top: 4px; color: rgba(255,255,255,0.7);">Find everything from lo=
+ve and loss to rivalry and revenge.</td></tr></tbody></table><table class=
+=3D"single-button mobile-100w " align=3D"center" width=3D"100%" data-testid=
+=3D"single-button" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"none" style=3D"padding-top:16px" align=3D"center"><table class=3D"inner=
+-button border-true" style=3D"border-style: solid; border-radius: 32px; bor=
+der-color: rgba(128,128,128,0.6); background-color: transparent; border-wid=
+th: 2px; width: 100%;" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" b=
+gcolor=3D"transparent"><tbody><tr><td class=3D"body-standard-heavy button-t=
+d" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI=
+, sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; padding=
+: 12px; color: rgb(255,255,255);" align=3D"center"><a class=3D"body-standar=
+d-heavy" href=3D"https://www.netflix.com/browse/genre/81746405?g=3D00e894db=
+-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_PRIMARY_CTA_EXPLORE_ALL&amp;lnk=
+trk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D81746405" style=3D"font-fami=
+ly: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-we=
+ight: 500; font-size: 16px; line-height: 24px; text-align: center; text-dec=
+oration: none; display: block; color: rgb(255,255,255);">Explore All</a></t=
+d></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+<table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpad=
+ding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-=
+size: 0; line-height: 0; height: 40px;" height=3D"40">=C2=A0</td></tr></tbo=
+dy></table><table class=3D"bg-color-wrapper " width=3D"100%" data-testid=3D=
+"titleCollection" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"content-padding" style=3D"padding-left: 36px; padding-right: 36px;"><ta=
+ble class=3D"color-wrapper" width=3D"100%" cellpadding=3D"0" cellspacing=3D=
+"0"><tbody><tr><td class=3D"inner-wrapper drop-shadow-false" bgcolor=3D"rgb=
+(15,15,15)" style=3D"padding-bottom:12px;border:1px solid rgba(255,255,255,=
+0.1);border-radius:16px;background-color:rgb(15,15,15)"><table width=3D"100=
+%" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td style=3D"padding-left=
+:12px;padding-right:12px"><table width=3D"100%" class=3D"spacer-table" data=
+-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"spacer" style=3D"font-size: 0; line-height: 0; height: 12px;" height=3D=
+"12">=C2=A0</td></tr></tbody></table><table width=3D"100%" cellpadding=3D"0=
+" cellspacing=3D"0"><tbody><tr><td><table class=3D"component-image image" w=
+idth=3D"100%" data-testid=3D"image" cellpadding=3D"0" cellspacing=3D"0"><tb=
+ody><tr><td class=3D"cell component-image none" align=3D"center" style=3D"p=
+adding-top: 0;"><a href=3D"https://www.netflix.com/title/70155602?g=3D00e89=
+4db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECOLLECTION_TOP_ROW_IMAG=
+E_0&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D70155602" target=
+=3D"_blank" style=3D"color: inherit;"><img src=3D"https://dnm.nflximg.net/a=
+pi/v6/0Qzqdxw-HG1AiOKLWWPsFOUDA2E/AAAABS28-3A3N085c5TTk2lhFprpMMq6iCIHE5ORX=
+4dToTaDnmRDy24YMtNHO3OEFwM3x5ygoJjsIzpXkm9DcGEGOauEsT3NP9vaK9G6.jpg?r=3Dfa4=
+" alt=3D"The Closer" width=3D"402" border=3D"0" class=3D"undefined mobile-1=
+00w" style=3D"-ms-interpolation-mode: bicubic; border: none; outline: none;=
+ border-collapse: collapse; display: block; border-style: none; border-radi=
+us: 8px;"></a></td></tr></tbody></table></td></tr></tbody></table><table wi=
+dth=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"0=
+" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0; =
+line-height: 0; height: 8px;" height=3D"8">=C2=A0</td></tr></tbody></table>=
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td><t=
+able class=3D"component-image image" width=3D"100%" data-testid=3D"image" c=
+ellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell component-i=
+mage none" align=3D"center" style=3D"padding-top: 0;"><a href=3D"https://ww=
+w.netflix.com/title/80043578?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;l=
+kid=3DURL_TITLECOLLECTION_TOP_ROW_IMAGE_1&amp;lnktrk=3DEVO&amp;trkid=3D1371=
+0079&amp;MSG_TITLE=3D80043578" target=3D"_blank" style=3D"color: inherit;">=
+<img src=3D"https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAA=
+BcAr_5bB4ktUho74IyJlBuwCPmuINRcJN-5iuO4bsaVLkKMIktnK_pqZ1Oqr4r5mpVm95MgUPz4=
+ESVjx0UgL9e7I60mjNXwQLqUM.jpg?r=3D3a4" alt=3D"Grantchester" width=3D"128" b=
+order=3D"0" class=3D"undefined mobile-100w" style=3D"-ms-interpolation-mode=
+: bicubic; border: none; outline: none; border-collapse: collapse; display:=
+ block; border-style: none; border-radius: 8px;"></a></td></tr></tbody></ta=
+ble></td><td class=3D"spacer" style=3D"font-size: 0; line-height: 0; height=
+: 20px; width: 8px;" width=3D"8" height=3D"20">=C2=A0</td><td><table class=
+=3D"component-image image" width=3D"100%" data-testid=3D"image" cellpadding=
+=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell component-image none"=
+ align=3D"center" style=3D"padding-top: 0;"><a href=3D"https://www.netflix.=
+com/title/82699800?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_=
+TITLECOLLECTION_TOP_ROW_IMAGE_2&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;M=
+SG_TITLE=3D82699800" target=3D"_blank" style=3D"color: inherit;"><img src=
+=3D"https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABUlFDVtT=
+Vff8-bOzTsSd2wE7K2tp0RGcO58paAFxiNNy7Cv8tA9j6Qi0XTHry9GV6QSVJMYDecuDMKTzJln=
+SuxKUUA1qFTu9lAWG0ClKsAJHpWV4EpDQKzgYRQZ3xIe69vC1pJTyByKJq_7vvNn8h_3VzKqUFU=
+BUJeWBcGV9Pk4bgwXlp8uQLSsDQreFepMBheoUeb1JnekO8-xQGzMGHqrYYQtShAK03Ap5SFOMr=
+Q2uXCAL3FvsMoZtODpd2W5KZeHiG3MPujSk6YctYHTCBi1v4j3MufVvHQjFw-LSYyGG8SZI9n_y=
+ZVArWq706w.jpg?r=3Dda9" alt=3D"Phantom Lawyer" width=3D"128" border=3D"0" c=
+lass=3D"undefined mobile-100w" style=3D"-ms-interpolation-mode: bicubic; bo=
+rder: none; outline: none; border-collapse: collapse; display: block; borde=
+r-style: none; border-radius: 8px;"></a></td></tr></tbody></table></td><td =
+class=3D"spacer" style=3D"font-size: 0; line-height: 0; height: 20px; width=
+: 8px;" width=3D"8" height=3D"20">=C2=A0</td><td><table class=3D"component-=
+image image" width=3D"100%" data-testid=3D"image" cellpadding=3D"0" cellspa=
+cing=3D"0"><tbody><tr><td class=3D"cell component-image none" align=3D"cent=
+er" style=3D"padding-top: 0;"><a href=3D"https://www.netflix.com/title/7015=
+7152?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECOLLECTIO=
+N_TOP_ROW_IMAGE_3&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D701=
+57152" target=3D"_blank" style=3D"color: inherit;"><img src=3D"https://dnm.=
+nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5_OA/AAAABVssd9PBejayQYJ68R6pUsEL=
+WuITVjNFPmXVnfGhc0mHPRBtnh-XRPeUoJmSwBl6F9x_MLQ4CbKM1kUFcNRmSADGi6DaCC-SEmV=
+v.jpg?r=3D232" alt=3D"The West Wing" width=3D"128" border=3D"0" class=3D"un=
+defined mobile-100w" style=3D"-ms-interpolation-mode: bicubic; border: none=
+; outline: none; border-collapse: collapse; display: block; border-style: n=
+one; border-radius: 8px;"></a></td></tr></tbody></table></td></tr></tbody><=
+/table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbod=
+y></table><table width=3D"100%" data-testid=3D"background-wrapper" cellpadd=
+ing=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"background-shell conten=
+t-padding" style=3D"padding-left: 36px; padding-right: 36px; padding-top: 1=
+2px;"><table class=3D"background-table mobile-100w" cellpadding=3D"0" cells=
+pacing=3D"0"><tbody><tr><td class=3D"background-content" style=3D"backgroun=
+d-size:cover;background-repeat:no-repeat;background-color:rgb(15,15,15);bor=
+der-radius:24px;border:1px solid rgba(255,255,255,0.1)"><table width=3D"100=
+%" class=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspac=
+ing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0; line-heigh=
+t: 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbody></table><table c=
+lass=3D"title-asset sidepadding-12" align=3D"center" cellpadding=3D"0" cell=
+spacing=3D"0" style=3D"padding-left: 12px; padding-right: 12px;"><tbody><tr=
+><td align=3D"center" class=3D"marquee-cell"><table style=3D"overflow:hidde=
+n;border-radius:16px" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td><t=
+able class=3D"component-image image" width=3D"100%" data-testid=3D"image" c=
+ellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell component-i=
+mage none" align=3D"center" style=3D"padding-top: 0;"><a href=3D"https://ww=
+w.netflix.com/title/81189423?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;l=
+kid=3DURL_TITLECARD_IMAGE_HERO_0&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;=
+MSG_TITLE=3D81189423" target=3D"_blank" style=3D"color: inherit;"><img src=
+=3D"https://dnm.nflximg.net/api/v6/0Qzqdxw-HG1AiOKLWWPsFOUDA2E/AAAABTd3pM14=
+OmIjNyOY0c9qbCt0iL9yZ9bi2Clkh_Cv-5iMz_-P566tSyI_px3ULLTtnenHGiweVDn3WNc1uhA=
+DETPaCpjP16cgPPnn.jpg?r=3Dbf0" alt=3D"Prodigal Son" width=3D"402" border=3D=
+"0" class=3D"undefined mobile-100w" style=3D"-ms-interpolation-mode: bicubi=
+c; border: none; outline: none; border-collapse: collapse; display: block; =
+border-style: none;"></a></td></tr></tbody></table></td></tr></tbody></tabl=
+e></td></tr></tbody></table><table width=3D"100%" class=3D"spacer-table" da=
+ta-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td cla=
+ss=3D"spacer" style=3D"font-size: 0; line-height: 0; height: 12px;" height=
+=3D"12">=C2=A0</td></tr></tbody></table><table align=3D"left" width=3D"100%=
+" class=3D"copy-table " data-testid=3D"copy" cellpadding=3D"0" cellspacing=
+=3D"0"><tbody><tr><td align=3D"left" class=3D"copy subheader-standard-heavy=
+ sidepadding-12" style=3D"padding-left: 12px; padding-right: 12px; font-fam=
+ily: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-w=
+eight: 500; font-size: 24px; line-height: 30px; padding-top: 0; color: rgb(=
+255,255,255);">Prodigal Son</td></tr></tbody></table><table align=3D"left" =
+width=3D"100%" class=3D"copy-table " data-testid=3D"copy" cellpadding=3D"0"=
+ cellspacing=3D"0"><tbody><tr><td align=3D"left" class=3D"copy subtitle sid=
+epadding-12" style=3D"padding-left: 12px; padding-right: 12px; font-family:=
+ 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weigh=
+t: 400; font-size: 18px; line-height: 27px; padding-top: 0; color: rgba(255=
+,255,255,0.7);">A gifted criminal profiler juggles his work for the NYPD, a=
+ fragile family relationship and the consequences of having a serial killer=
+ father. <a style=3D"color: inherit; text-decoration: underline; white-spac=
+e: nowrap;" href=3D"https://www.netflix.com/title/81189423?g=3D00e894db-918=
+6-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_CTA_TEXT_MORE_INFO_0&amp;=
+lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D81189423">More Info</a></=
+td></tr></tbody></table><table width=3D"100%" class=3D"revamp-dual-buttons"=
+ cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td style=3D"padding-left: =
+12px; padding-right: 12px; padding-top: 16px;" class=3D"sidepadding-12"><ta=
+ble width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td width=
+=3D"49%"><table class=3D"single-button mobile-100w " align=3D"center" width=
+=3D"100%" data-testid=3D"single-button" cellpadding=3D"0" cellspacing=3D"0"=
+><tbody><tr><td class=3D"none" style=3D"padding-top:0" align=3D"center"><ta=
+ble class=3D"inner-button border-true" style=3D"border-style: solid; border=
+-radius: 32px; border-color: rgb(229,9,20); background-color: rgb(229,9,20)=
+; border-width: 2px; width: 100%;" cellpadding=3D"0" cellspacing=3D"0" widt=
+h=3D"100%" bgcolor=3D"rgb(229,9,20)"><tbody><tr><td class=3D"body-standard-=
+heavy button-td" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Ro=
+boto, Segoe UI, sans-serif; font-weight: 500; font-size: 16px; line-height:=
+ 24px; padding: 12px; padding-left: 4px; padding-right: 4px; color: rgb(255=
+,255,255);" align=3D"center"><a class=3D"body-standard-heavy" href=3D"https=
+://www.netflix.com/watch/81189423?g=3D00e894db-9186-4c23-a729-186d47da44b9&=
+amp;lkid=3DURL_TITLECARD_CTA_PLAY_0&amp;lnktrk=3DEVO&amp;trkid=3D13710079&a=
+mp;MSG_TITLE=3D81189423" style=3D"font-family: 'Netflix Sans', 'Helvetica N=
+eue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-size: 16px; line=
+-height: 24px; text-align: center; text-decoration: none; display: block; c=
+olor: rgb(255,255,255);">Play</a></td></tr></tbody></table></td></tr></tbod=
+y></table></td><td class=3D"spacer" width=3D"2%" style=3D"font-size: 0; lin=
+e-height: 0; height: 20px;" height=3D"20">=C2=A0</td><td width=3D"49%"><tab=
+le class=3D"single-button mobile-100w " align=3D"center" width=3D"100%" dat=
+a-testid=3D"single-button" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><=
+td class=3D"none" style=3D"padding-top:0" align=3D"center"><table class=3D"=
+inner-button border-true" style=3D"border-style: solid; border-radius: 32px=
+; border-color: rgba(128,128,128,0.6); background-color: transparent; borde=
+r-width: 2px; width: 100%;" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" bgcolor=3D"transparent"><tbody><tr><td class=3D"body-standard-heavy but=
+ton-td" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Seg=
+oe UI, sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; pa=
+dding: 12px; padding-left: 4px; padding-right: 4px; color: rgb(255,255,255)=
+;" align=3D"center"><a class=3D"body-standard-heavy" href=3D"https://www.ne=
+tflix.com/add/81189423?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3D=
+URL_TITLECARD_CTA_ADD_0&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=
+=3D81189423&amp;msg_token=3DEQEAmQABAYEADw7vZNXpArDCMJ8vX1TGF8b3%2Bx9GxWqVg=
+3KqJOIdJaZFuZJQJGVmJzIIPexvXqoeE8gmLUwbUUYqHSyuCwF0Xqk6P0la3fYwEWzLk4gIhynT=
+xUdHaggDK1qzs1PXHwgyubX8XYulsJOyW9OIW0ruFK7wFeGK3J1KaRzUqC4M0wFT%2FzYmCPfW7=
+QbBe1Nm9buwEZECT3CFlFS9fGh%2FEAGu2gFiEFNTHqX%2FhGUSwrd7F3bxuLAoNwZowiIYxQNs=
+C6tTJEudwBwWXP3cwshQK61k80VQ0gUioe%2FMg%2B%2FGxmjEgVn3HNgTHxAhjDnduYVAwl6CE=
+R1Cqsp29frS6mFUfgPwaSD9d%2Fs%3D" style=3D"font-family: 'Netflix Sans', 'Hel=
+vetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-size: 16=
+px; line-height: 24px; text-align: center; text-decoration: none; display: =
+block; color: rgb(255,255,255);">+ My List</a></td></tr></tbody></table></t=
+d></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+<table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpad=
+ding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-=
+size: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbo=
+dy></table><table width=3D"100%" data-testid=3D"divider" cellpadding=3D"0" =
+cellspacing=3D"0"><tbody><tr><td class=3D"divider sidepadding-12" style=3D"=
+padding-left: 12px; padding-right: 12px; padding-top: 12px;"><table align=
+=3D"center" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><=
+td class=3D"empty divider-border" style=3D"font-size: 0; line-height: 0; bo=
+rder-style: solid; border-bottom-width: 0; border-color: #221F1F; border-to=
+p-width: 1px;">=C2=A0</td></tr></tbody></table></td></tr></tbody></table><t=
+able width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-si=
+ze: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbody=
+></table><table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer=
+" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=
+=3D"font-size: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td><=
+/tr></tbody></table><table class=3D"title-asset sidepadding-12" align=3D"ce=
+nter" cellpadding=3D"0" cellspacing=3D"0" style=3D"padding-left: 12px; padd=
+ing-right: 12px;"><tbody><tr><td align=3D"center" class=3D"marquee-cell"><t=
+able style=3D"overflow:hidden;border-radius:16px" cellpadding=3D"0" cellspa=
+cing=3D"0"><tbody><tr><td><table class=3D"component-image image" width=3D"1=
+00%" data-testid=3D"image" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><=
+td class=3D"cell component-image none" align=3D"center" style=3D"padding-to=
+p: 0;"><a href=3D"https://www.netflix.com/title/81013585?g=3D00e894db-9186-=
+4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_IMAGE_HERO_1&amp;lnktrk=3DE=
+VO&amp;trkid=3D13710079&amp;MSG_TITLE=3D81013585" target=3D"_blank" style=
+=3D"color: inherit;"><img src=3D"https://dnm.nflximg.net/api/v6/0Qzqdxw-HG1=
+AiOKLWWPsFOUDA2E/AAAABRV8pJhu1Tp8jwvqMGCyFzNFPpX2OxzmMVfWJvDeAAvE5IF3PCtsig=
+D7uBtIImXJUQkmwmR0kY815hjsSJaafNyjZ520AgUicC1Kp-JBxVgygZCWYpH7yEcFlnDGUb968=
+njm7wGctJqVfoUUM29tZhmGgeFZc7xGQtbsCTr2afXshg.jpg?r=3Db1d" alt=3D"Green Boo=
+k" width=3D"402" border=3D"0" class=3D"undefined mobile-100w" style=3D"-ms-=
+interpolation-mode: bicubic; border: none; outline: none; border-collapse: =
+collapse; display: block; border-style: none;"></a></td></tr></tbody></tabl=
+e></td></tr></tbody></table></td></tr></tbody></table><table width=3D"100%"=
+ class=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspacin=
+g=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0; line-height:=
+ 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbody></table><table ali=
+gn=3D"left" width=3D"100%" class=3D"copy-table " data-testid=3D"copy" cellp=
+adding=3D"0" cellspacing=3D"0"><tbody><tr><td align=3D"left" class=3D"copy =
+subheader-standard-heavy sidepadding-12" style=3D"padding-left: 12px; paddi=
+ng-right: 12px; font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Sego=
+e UI, sans-serif; font-weight: 500; font-size: 24px; line-height: 30px; pad=
+ding-top: 0; color: rgb(255,255,255);">Green Book</td></tr></tbody></table>=
+<table align=3D"left" width=3D"100%" class=3D"copy-table " data-testid=3D"c=
+opy" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td align=3D"left" clas=
+s=3D"copy subtitle sidepadding-12" style=3D"padding-left: 12px; padding-rig=
+ht: 12px; font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, =
+sans-serif; font-weight: 400; font-size: 18px; line-height: 27px; padding-t=
+op: 0; color: rgba(255,255,255,0.7);">When a refined pianist hires a street=
+-smart driver to navigate a concert tour of the segregated South, a friends=
+hip forms amid the backdrop of racism. <a style=3D"color: inherit; text-dec=
+oration: underline; white-space: nowrap;" href=3D"https://www.netflix.com/t=
+itle/81013585?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLE=
+CARD_CTA_TEXT_MORE_INFO_1&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TIT=
+LE=3D81013585">More Info</a></td></tr></tbody></table><table width=3D"100%"=
+ class=3D"revamp-dual-buttons" cellpadding=3D"0" cellspacing=3D"0"><tbody><=
+tr><td style=3D"padding-left: 12px; padding-right: 12px; padding-top: 16px;=
+" class=3D"sidepadding-12"><table width=3D"100%" cellpadding=3D"0" cellspac=
+ing=3D"0"><tbody><tr><td width=3D"49%"><table class=3D"single-button mobile=
+-100w " align=3D"center" width=3D"100%" data-testid=3D"single-button" cellp=
+adding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"none" style=3D"paddi=
+ng-top:0" align=3D"center"><table class=3D"inner-button border-true" style=
+=3D"border-style: solid; border-radius: 32px; border-color: rgb(229,9,20); =
+background-color: rgb(229,9,20); border-width: 2px; width: 100%;" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" bgcolor=3D"rgb(229,9,20)"><tbody>=
+<tr><td class=3D"body-standard-heavy button-td" style=3D"font-family: 'Netf=
+lix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500=
+; font-size: 16px; line-height: 24px; padding: 12px; padding-left: 4px; pad=
+ding-right: 4px; color: rgb(255,255,255);" align=3D"center"><a class=3D"bod=
+y-standard-heavy" href=3D"https://www.netflix.com/watch/81013585?g=3D00e894=
+db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_CTA_PLAY_1&amp;lnkt=
+rk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D81013585" style=3D"font-famil=
+y: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-wei=
+ght: 500; font-size: 16px; line-height: 24px; text-align: center; text-deco=
+ration: none; display: block; color: rgb(255,255,255);">Play</a></td></tr><=
+/tbody></table></td></tr></tbody></table></td><td class=3D"spacer" width=3D=
+"2%" style=3D"font-size: 0; line-height: 0; height: 20px;" height=3D"20">=
+=C2=A0</td><td width=3D"49%"><table class=3D"single-button mobile-100w " al=
+ign=3D"center" width=3D"100%" data-testid=3D"single-button" cellpadding=3D"=
+0" cellspacing=3D"0"><tbody><tr><td class=3D"none" style=3D"padding-top:0" =
+align=3D"center"><table class=3D"inner-button border-true" style=3D"border-=
+style: solid; border-radius: 32px; border-color: rgba(128,128,128,0.6); bac=
+kground-color: transparent; border-width: 2px; width: 100%;" cellpadding=3D=
+"0" cellspacing=3D"0" width=3D"100%" bgcolor=3D"transparent"><tbody><tr><td=
+ class=3D"body-standard-heavy button-td" style=3D"font-family: 'Netflix San=
+s', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-=
+size: 16px; line-height: 24px; padding: 12px; padding-left: 4px; padding-ri=
+ght: 4px; color: rgb(255,255,255);" align=3D"center"><a class=3D"body-stand=
+ard-heavy" href=3D"https://www.netflix.com/add/81013585?g=3D00e894db-9186-4=
+c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_CTA_ADD_1&amp;lnktrk=3DEVO&a=
+mp;trkid=3D13710079&amp;MSG_TITLE=3D81013585&amp;msg_token=3DEQEAmQABAYEAoQ=
+9yzKEJIgX7UJQQk9dwfZNJXKws6SFrJ%2Br%2FuA0cqBy%2FAJiKikhk1skc%2FUNSdVVYY0u7p=
+lb6OxrFDw8slW2Nkr78LLqu3DqszwEXHQx3Gc29ELhgE0uGPjc8Drso%2FUcb64kz7C8zMoc5EY=
+c%2Fcg7SjEi6P7Qw5skmcQdhla3r3jKy0KOcLZk%2FN7zc50lnvllijMHKbwUC8%2B10qDWtIK%=
+2B2s16oTNzqkbEr7BDm5C1sBIs0eQ%2B5WMra8%2BFtndq%2BKhWF%2Bq8wDBwJl5u9kUZk6m6R=
+Sgi95fvY46f%2B%2FTuC0mWjfG3M42zeBFsuUeNNfSnlQs5gs8607nai%2BWWWBIEFNnWTJ9MpZ=
+TI%3D" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Sego=
+e UI, sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; tex=
+t-align: center; text-decoration: none; display: block; color: rgb(255,255,=
+255);">+ My List</a></td></tr></tbody></table></td></tr></tbody></table></t=
+d></tr></tbody></table></td></tr></tbody></table><table width=3D"100%" clas=
+s=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"=
+0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0; line-height: 0; h=
+eight: 12px;" height=3D"12">=C2=A0</td></tr></tbody></table><table width=3D=
+"100%" data-testid=3D"divider" cellpadding=3D"0" cellspacing=3D"0"><tbody><=
+tr><td class=3D"divider sidepadding-12" style=3D"padding-left: 12px; paddin=
+g-right: 12px; padding-top: 12px;"><table align=3D"center" width=3D"100%" c=
+ellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"empty divider-bo=
+rder" style=3D"font-size: 0; line-height: 0; border-style: solid; border-bo=
+ttom-width: 0; border-color: #221F1F; border-top-width: 1px;">=C2=A0</td></=
+tr></tbody></table></td></tr></tbody></table><table width=3D"100%" class=3D=
+"spacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><=
+tbody><tr><td class=3D"spacer" style=3D"font-size: 0; line-height: 0; heigh=
+t: 12px;" height=3D"12">=C2=A0</td></tr></tbody></table><table width=3D"100=
+%" class=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspac=
+ing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0; line-heigh=
+t: 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbody></table><table c=
+lass=3D"title-asset sidepadding-12" align=3D"center" cellpadding=3D"0" cell=
+spacing=3D"0" style=3D"padding-left: 12px; padding-right: 12px;"><tbody><tr=
+><td align=3D"center" class=3D"marquee-cell"><table style=3D"overflow:hidde=
+n;border-radius:16px" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td><t=
+able class=3D"component-image image" width=3D"100%" data-testid=3D"image" c=
+ellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell component-i=
+mage none" align=3D"center" style=3D"padding-top: 0;"><a href=3D"https://ww=
+w.netflix.com/title/70142391?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;l=
+kid=3DURL_TITLECARD_IMAGE_HERO_2&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;=
+MSG_TITLE=3D70142391" target=3D"_blank" style=3D"color: inherit;"><img src=
+=3D"https://dnm.nflximg.net/api/v6/0Qzqdxw-HG1AiOKLWWPsFOUDA2E/AAAABRyb8amx=
+TKmQvJT93GsOziKI5uj-nTDdnrL67rG7JZjDawszL_i5KOUcl_vcOUiSUIylgJf54Z82NDUDDif=
+w5Q6BjG1ZS9zyBH-7.jpg?r=3D4a3" alt=3D"Veronica Mars" width=3D"402" border=
+=3D"0" class=3D"undefined mobile-100w" style=3D"-ms-interpolation-mode: bic=
+ubic; border: none; outline: none; border-collapse: collapse; display: bloc=
+k; border-style: none;"></a></td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table><table width=3D"100%" class=3D"spacer-table"=
+ data-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td =
+class=3D"spacer" style=3D"font-size: 0; line-height: 0; height: 12px;" heig=
+ht=3D"12">=C2=A0</td></tr></tbody></table><table align=3D"left" width=3D"10=
+0%" class=3D"copy-table " data-testid=3D"copy" cellpadding=3D"0" cellspacin=
+g=3D"0"><tbody><tr><td align=3D"left" class=3D"copy subheader-standard-heav=
+y sidepadding-12" style=3D"padding-left: 12px; padding-right: 12px; font-fa=
+mily: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-=
+weight: 500; font-size: 24px; line-height: 30px; padding-top: 0; color: rgb=
+(255,255,255);">Veronica Mars</td></tr></tbody></table><table align=3D"left=
+" width=3D"100%" class=3D"copy-table " data-testid=3D"copy" cellpadding=3D"=
+0" cellspacing=3D"0"><tbody><tr><td align=3D"left" class=3D"copy subtitle s=
+idepadding-12" style=3D"padding-left: 12px; padding-right: 12px; font-famil=
+y: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-wei=
+ght: 400; font-size: 18px; line-height: 27px; padding-top: 0; color: rgba(2=
+55,255,255,0.7);">Veronica Mars is only 17, but she&#x27;s learning to solv=
+e crimes like a seasoned detective. Her first big mission: find whoever mur=
+dered her best friend. <a style=3D"color: inherit; text-decoration: underli=
+ne; white-space: nowrap;" href=3D"https://www.netflix.com/title/70142391?g=
+=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_CTA_TEXT_M=
+ORE_INFO_2&amp;lnktrk=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D70142391">=
+More Info</a></td></tr></tbody></table><table width=3D"100%" class=3D"revam=
+p-dual-buttons" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td style=3D=
+"padding-left: 12px; padding-right: 12px; padding-top: 16px;" class=3D"side=
+padding-12"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0"><tbod=
+y><tr><td width=3D"49%"><table class=3D"single-button mobile-100w " align=
+=3D"center" width=3D"100%" data-testid=3D"single-button" cellpadding=3D"0" =
+cellspacing=3D"0"><tbody><tr><td class=3D"none" style=3D"padding-top:0" ali=
+gn=3D"center"><table class=3D"inner-button border-true" style=3D"border-sty=
+le: solid; border-radius: 32px; border-color: rgb(229,9,20); background-col=
+or: rgb(229,9,20); border-width: 2px; width: 100%;" cellpadding=3D"0" cells=
+pacing=3D"0" width=3D"100%" bgcolor=3D"rgb(229,9,20)"><tbody><tr><td class=
+=3D"body-standard-heavy button-td" style=3D"font-family: 'Netflix Sans', 'H=
+elvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-size: =
+16px; line-height: 24px; padding: 12px; padding-left: 4px; padding-right: 4=
+px; color: rgb(255,255,255);" align=3D"center"><a class=3D"body-standard-he=
+avy" href=3D"https://www.netflix.com/watch/70142391?g=3D00e894db-9186-4c23-=
+a729-186d47da44b9&amp;lkid=3DURL_TITLECARD_CTA_PLAY_2&amp;lnktrk=3DEVO&amp;=
+trkid=3D13710079&amp;MSG_TITLE=3D70142391" style=3D"font-family: 'Netflix S=
+ans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; fon=
+t-size: 16px; line-height: 24px; text-align: center; text-decoration: none;=
+ display: block; color: rgb(255,255,255);">Play</a></td></tr></tbody></tabl=
+e></td></tr></tbody></table></td><td class=3D"spacer" width=3D"2%" style=3D=
+"font-size: 0; line-height: 0; height: 20px;" height=3D"20">=C2=A0</td><td =
+width=3D"49%"><table class=3D"single-button mobile-100w " align=3D"center" =
+width=3D"100%" data-testid=3D"single-button" cellpadding=3D"0" cellspacing=
+=3D"0"><tbody><tr><td class=3D"none" style=3D"padding-top:0" align=3D"cente=
+r"><table class=3D"inner-button border-true" style=3D"border-style: solid; =
+border-radius: 32px; border-color: rgba(128,128,128,0.6); background-color:=
+ transparent; border-width: 2px; width: 100%;" cellpadding=3D"0" cellspacin=
+g=3D"0" width=3D"100%" bgcolor=3D"transparent"><tbody><tr><td class=3D"body=
+-standard-heavy button-td" style=3D"font-family: 'Netflix Sans', 'Helvetica=
+ Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-size: 16px; li=
+ne-height: 24px; padding: 12px; padding-left: 4px; padding-right: 4px; colo=
+r: rgb(255,255,255);" align=3D"center"><a class=3D"body-standard-heavy" hre=
+f=3D"https://www.netflix.com/add/70142391?g=3D00e894db-9186-4c23-a729-186d4=
+7da44b9&amp;lkid=3DURL_TITLECARD_CTA_ADD_2&amp;lnktrk=3DEVO&amp;trkid=3D137=
+10079&amp;MSG_TITLE=3D70142391&amp;msg_token=3DEQEAmQABAYEAfXCZSc2rsno1mwmX=
+PJesjQXIeK12HdI5D9oSIXNMxZjYuKLM8AJLfRT6bDRoSBC1hmf99Em6ap3UVLqd81R8Bc8P1jt=
+tHANx0LWyZ5Wi0lnL1ZZNycqSWK7S0BNTWd5nbxLjAwPycWiJkNwfIQbkb3zJQUq4VzhpDCdYqr=
+cv12HU%2FWfk8lOOy7rd87swAD3pxTvQXjIhSQfFoT0lRiG0YZbdf6BOVp4Xi0h274s9ksnA8uA=
+iv%2FCoPggI6nLczIdr9nNsm8E9gDWvXJZ2NbkPDgK3c4H7mCHW52FGFVMnzCX3c1c%2Fe5i7Y8=
+vY7emqR5qDzHMJ9avj%2FPA1knqZaIn1pMRB9G0%3D" style=3D"font-family: 'Netflix =
+Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; fo=
+nt-size: 16px; line-height: 24px; text-align: center; text-decoration: none=
+; display: block; color: rgb(255,255,255);">+ My List</a></td></tr></tbody>=
+</table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbo=
+dy></table><table width=3D"100%" class=3D"spacer-table" data-testid=3D"spac=
+er" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" sty=
+le=3D"font-size: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td=
+></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table><=
+table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpadd=
+ing=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-s=
+ize: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td></tr></tbod=
+y></table><table class=3D"bg-color-wrapper " width=3D"100%" data-testid=3D"=
+titleCollection" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"content-padding" style=3D"padding-left: 36px; padding-right: 36px;"><ta=
+ble class=3D"color-wrapper" width=3D"100%" cellpadding=3D"0" cellspacing=3D=
+"0"><tbody><tr><td class=3D"inner-wrapper drop-shadow-false" bgcolor=3D"rgb=
+(15,15,15)" style=3D"padding-bottom:12px;border:1px solid rgba(255,255,255,=
+0.1);border-radius:16px;background-color:rgb(15,15,15)"><table width=3D"100=
+%" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td style=3D"padding-left=
+:12px;padding-right:12px"><table width=3D"100%" class=3D"spacer-table" data=
+-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"spacer" style=3D"font-size: 0; line-height: 0; height: 12px;" height=3D=
+"12">=C2=A0</td></tr></tbody></table><table align=3D"left" width=3D"100%" c=
+lass=3D"copy-table " data-testid=3D"copy" cellpadding=3D"0" cellspacing=3D"=
+0"><tbody><tr><td align=3D"left" class=3D"copy title-heavy none" style=3D"f=
+ont-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif;=
+ font-weight: 500; font-size: 20px; line-height: 30px; padding-top: 0; colo=
+r: rgb(255,255,255);">We think you&#x27;ll also love these</td></tr></tbody=
+></table><table width=3D"100%" class=3D"spacer-table" data-testid=3D"spacer=
+" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=
+=3D"font-size: 0; line-height: 0; height: 12px;" height=3D"12">=C2=A0</td><=
+/tr></tbody></table><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"=
+0"><tbody><tr><td><table class=3D"component-image image" width=3D"100%" dat=
+a-testid=3D"image" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=
+=3D"cell component-image none" align=3D"center" style=3D"padding-top: 0;"><=
+a href=3D"https://www.netflix.com/title/70195800?g=3D00e894db-9186-4c23-a72=
+9-186d47da44b9&amp;lkid=3DURL_TITLECOLLECTION_BOTTOM_ROW_IMAGE_0&amp;lnktrk=
+=3DEVO&amp;trkid=3D13710079&amp;MSG_TITLE=3D70195800" target=3D"_blank" sty=
+le=3D"color: inherit;"><img src=3D"https://dnm.nflximg.net/api/v6/mAcAr9TxZ=
+IVbINe88xb3Teg5_OA/AAAABVyCVfcHc9-PhHRHt_lUvgf3iwKTX_wmph5yLA0jNyGljG5wx0Wd=
+1NtlM9dKvOmjVRJy0WRBjjxr3HQh2ct4Y0o7lJ6cjnvBW2bG.jpg?r=3Df41" alt=3D"Suits"=
+ width=3D"128" border=3D"0" class=3D"undefined mobile-100w" style=3D"-ms-in=
+terpolation-mode: bicubic; border: none; outline: none; border-collapse: co=
+llapse; display: block; border-style: none; border-radius: 8px;"></a></td><=
+/tr></tbody></table></td><td class=3D"spacer" style=3D"font-size: 0; line-h=
+eight: 0; height: 20px; width: 8px;" width=3D"8" height=3D"20">=C2=A0</td><=
+td><table class=3D"component-image image" width=3D"100%" data-testid=3D"ima=
+ge" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell compon=
+ent-image none" align=3D"center" style=3D"padding-top: 0;"><a href=3D"https=
+://www.netflix.com/title/70243589?g=3D00e894db-9186-4c23-a729-186d47da44b9&=
+amp;lkid=3DURL_TITLECOLLECTION_BOTTOM_ROW_IMAGE_1&amp;lnktrk=3DEVO&amp;trki=
+d=3D13710079&amp;MSG_TITLE=3D70243589" target=3D"_blank" style=3D"color: in=
+herit;"><img src=3D"https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3Teg5=
+_OA/AAAABdsC-nXLcTcP1ZOZc0STI-ciSJwy6i7pFtQw0bPaf5InfOlo-B4sYGBHyLV7g10FaYa=
+JG19zJuWZyCQs7MhzmHtVJQYQDKQCSaK3.jpg?r=3D9f2" alt=3D"The Magic of Belle Is=
+le" width=3D"128" border=3D"0" class=3D"undefined mobile-100w" style=3D"-ms=
+-interpolation-mode: bicubic; border: none; outline: none; border-collapse:=
+ collapse; display: block; border-style: none; border-radius: 8px;"></a></t=
+d></tr></tbody></table></td><td class=3D"spacer" style=3D"font-size: 0; lin=
+e-height: 0; height: 20px; width: 8px;" width=3D"8" height=3D"20">=C2=A0</t=
+d><td><table class=3D"component-image image" width=3D"100%" data-testid=3D"=
+image" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"cell com=
+ponent-image none" align=3D"center" style=3D"padding-top: 0;"><a href=3D"ht=
+tps://www.netflix.com/title/80115017?g=3D00e894db-9186-4c23-a729-186d47da44=
+b9&amp;lkid=3DURL_TITLECOLLECTION_BOTTOM_ROW_IMAGE_2&amp;lnktrk=3DEVO&amp;t=
+rkid=3D13710079&amp;MSG_TITLE=3D80115017" target=3D"_blank" style=3D"color:=
+ inherit;"><img src=3D"https://dnm.nflximg.net/api/v6/mAcAr9TxZIVbINe88xb3T=
+eg5_OA/AAAABbjDBqUM9H2SUlWQTyNDHvnlA_Z2J0NUJCL9tXK6RIg1xGY64T4jYNE6tVGYZH3S=
+Np6aVpNaUkx4yRgoYes41Ed9bAfnI9C1YekaxNoZ7Tt2Dsd2BviU9IenDcHHWxkq4yWXvwH7DhY=
+YA7GoHgSfwy5ukFuatB7dbOhBaOYigSi-lQ.jpg?r=3D78e" alt=3D"Denial" width=3D"12=
+8" border=3D"0" class=3D"undefined mobile-100w" style=3D"-ms-interpolation-=
+mode: bicubic; border: none; outline: none; border-collapse: collapse; disp=
+lay: block; border-style: none; border-radius: 8px;"></a></td></tr></tbody>=
+</table></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table><table class=3D"single-button mobile-1=
+00w " align=3D"center" width=3D"100%" data-testid=3D"single-button" cellpad=
+ding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"content-padding" style=
+=3D"padding-left: 36px; padding-right: 36px; padding-top: 12px;" align=3D"c=
+enter"><table class=3D"inner-button border-true" style=3D"border-style: sol=
+id; border-radius: 32px; border-color: rgb(229,9,20); background-color: rgb=
+(229,9,20); border-width: 2px; width: 100%;" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%" bgcolor=3D"rgb(229,9,20)"><tbody><tr><td class=3D"bod=
+y-standard-heavy button-td" style=3D"font-family: 'Netflix Sans', 'Helvetic=
+a Neue', Roboto, Segoe UI, sans-serif; font-weight: 500; font-size: 16px; l=
+ine-height: 24px; padding: 12px; color: rgb(255,255,255);" align=3D"center"=
+><a class=3D"body-standard-heavy" href=3D"https://www.netflix.com/browse?g=
+=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_VIEW_ALL&amp;lnktrk=
+=3DEVO" style=3D"font-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Seg=
+oe UI, sans-serif; font-weight: 500; font-size: 16px; line-height: 24px; te=
+xt-align: center; text-decoration: none; display: block; color: rgb(255,255=
+,255);">View All Shows &amp; Movies</a></td></tr></tbody></table></td></tr>=
+</tbody></table></td></tr><tr><td align=3D"center" class=3D"footer-shell" s=
+tyle=3D"background-color: transparent;" bgcolor=3D"transparent"><table clas=
+s=3D"footer" width=3D"100%" border=3D"0" data-testid=3D"footer" cellpadding=
+=3D"0" cellspacing=3D"0"><tbody><tr><td align=3D"center" valign=3D"top" cla=
+ss=3D"footer-shell content-padding" style=3D"padding-left: 36px; padding-ri=
+ght: 36px; background-color: transparent;" bgcolor=3D"transparent"><table w=
+idth=3D"100%" class=3D"spacer-table" data-testid=3D"spacer" cellpadding=3D"=
+0" cellspacing=3D"0"><tbody><tr><td class=3D"spacer" style=3D"font-size: 0;=
+ line-height: 0; height: 40px;" height=3D"40">=C2=A0</td></tr></tbody></tab=
+le><table width=3D"100%" class=3D"outer-footer-table" cellpadding=3D"0" cel=
+lspacing=3D"0"><tbody><tr><td valign=3D"top" class=3D"footer-icon-wrapper" =
+style=3D"padding: 0 20px 0 0;"><table class=3D"component-image image" width=
+=3D"100%" data-testid=3D"image" cellpadding=3D"0" cellspacing=3D"0"><tbody>=
+<tr><td class=3D"cell component-image none" align=3D"center" style=3D"paddi=
+ng-top: 0;"><img src=3D"https://assets.nflxext.com/us/email/gem/nflx.png" a=
+lt width=3D"24" border=3D"0" class=3D"undefined " style=3D"-ms-interpolatio=
+n-mode: bicubic; border: none; outline: none; border-collapse: collapse; di=
+splay: block;"></td></tr></tbody></table></td><td valign=3D"top" class=3D"f=
+ooter-copy-wrapper"><table class=3D"footer-table" width=3D"100%" valign=3D"=
+top" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td class=3D"footer-cop=
+y-shell"><table align=3D"left" width=3D"100%" class=3D"copy-table footer-co=
+py phone-number" data-testid=3D"copy" cellpadding=3D"0" cellspacing=3D"0"><=
+tbody><tr><td align=3D"left" class=3D"copy p1 none" style=3D"font-family: '=
+Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight:=
+ 400; font-size: 14px; line-height: 18px; letter-spacing: -0.25px; color: #=
+a4a4a4; padding-top: 0;"><span class=3D"ignore-diff" data-testid=3D"phone-n=
+umber">Questions? Call 1-866-952-4456</span></td></tr></tbody></table><tabl=
+e align=3D"left" width=3D"100%" class=3D"copy-table footer-copy address" da=
+ta-testid=3D"copy" cellpadding=3D"0" cellspacing=3D"0"><tbody><tr><td align=
+=3D"left" class=3D"copy legal none" style=3D"font-family: 'Netflix Sans', '=
+Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight: 400; font-size:=
+ 11px; line-height: 14px; letter-spacing: -0.1px; color: #a4a4a4; padding-t=
+op: 0;"><span class=3D"hide-link" style=3D"cursor: text; text-decoration: n=
+one;"><a href=3D"https://help.netflix.com/legal/corpinfo?g=3D00e894db-9186-=
+4c23-a729-186d47da44b9&amp;lkid=3DURL_CORP_INFO&amp;lnktrk=3DEVO" style=3D"=
+cursor: text; color: #a4a4a4; text-decoration: none;"><span data-testid=3D"=
+address">121 Albright Way, Los Gatos, CA 95032, U.S.A.</span></a></span></t=
+d></tr></tbody></table><table align=3D"left" width=3D"100%" class=3D"copy-t=
+able legal-links" data-testid=3D"copy" cellpadding=3D"0" cellspacing=3D"0">=
+<tbody><tr><td align=3D"left" class=3D"copy p2 none" style=3D"font-family: =
+'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; font-weight=
+: 400; font-size: 12px; line-height: 15px; letter-spacing: -0.12px; padding=
+-top: 20px; color: #a9a6a6;"><span data-testid=3D"footer-legal-links"><a cl=
+ass=3D"footer-link unsub" href=3D"https://www.netflix.com/notificationsetti=
+ngs/email?id=3DBgi%2FuOvcAxKOAeAfFzgr%2FgKVvkhN%2BrUSyfW4awJg176wSYdluNiCFZ=
+BirGgVC2poa9%2Bb86uXit727Abz%2Fmx25q9Xoxi4PRXm1oxsB1VaR1st31LdOrT%2BB0M8d5N=
+8PrY8R8MnJKt1Gwx9yKQcrwLzQ3PyCn7ZCcoOlWBC222oqLqnavphB5y7FBGEmLoUu2n9TiSHwr=
+oGMMIYBiIOCgxIISmmAi%2F71dFNbhE%3D&amp;g=3D00e894db-9186-4c23-a729-186d47da=
+44b9&amp;mid=3D2&amp;lkid=3DURL_UNSUB&amp;lnktrk=3DEVO" style=3D"text-decor=
+ation: underline; line-height: 20px; color: #a4a4a4;">Unsubscribe</a><br><a=
+ class=3D"footer-link tou" href=3D"https://www.netflix.com/TermsOfUse?g=3D0=
+0e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_TERMS&amp;lnktrk=3DEVO" =
+style=3D"text-decoration: underline; line-height: 20px; color: #a4a4a4;">Te=
+rms of Use</a><br><a class=3D"footer-link privacy" href=3D"https://www.netf=
+lix.com/PrivacyPolicy?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DU=
+RL_PRIVACY&amp;lnktrk=3DEVO" style=3D"text-decoration: underline; line-heig=
+ht: 20px; color: #a4a4a4;">Privacy</a><br><a class=3D"footer-link help-cent=
+er" href=3D"https://help.netflix.com/help?g=3D00e894db-9186-4c23-a729-186d4=
+7da44b9&amp;lkid=3DURL_HELP&amp;lnktrk=3DEVO" style=3D"text-decoration: und=
+erline; line-height: 20px; color: #a4a4a4;">Help Center</a></span></td></tr=
+></tbody></table><table align=3D"left" width=3D"100%" class=3D"copy-table f=
+ooter-copy disclaimer" data-testid=3D"copy" cellpadding=3D"0" cellspacing=
+=3D"0"><tbody><tr><td align=3D"left" class=3D"copy legal none" style=3D"fon=
+t-family: 'Netflix Sans', 'Helvetica Neue', Roboto, Segoe UI, sans-serif; f=
+ont-weight: 400; font-size: 11px; line-height: 14px; letter-spacing: -0.1px=
+; color: #a4a4a4; padding-top: 20px;"><span data-testid=3D"footer-disclaime=
+r">This message was mailed to <a href=3D"https://www.netflix.com/browse?g=
+=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_EMAIL&amp;lnktrk=3DE=
+VO" class=3D"hide-link ignore-diff" style=3D"cursor: text; color: #a4a4a4; =
+text-decoration: none;">[mgrand@markgrand.com]</a> by Netflix as part of yo=
+ur Netflix=C2=A0membership.</span><br>SRC: <a href=3D"https://www.netflix.c=
+om/browse?g=3D00e894db-9186-4c23-a729-186d47da44b9&amp;lkid=3DURL_SRC&amp;l=
+nktrk=3DEVO" class=3D"hide-link ignore-diff" style=3D"cursor: text; color: =
+#a4a4a4; text-decoration: none;">695A7CFB_00e894db-9186-4c23-a729-186d47da4=
+4b9_en_US_EVO</a></td></tr></tbody></table><table width=3D"100%" class=3D"s=
+pacer-table" data-testid=3D"spacer" cellpadding=3D"0" cellspacing=3D"0"><tb=
+ody><tr><td class=3D"spacer" style=3D"font-size: 0; line-height: 0; height:=
+ 40px;" height=3D"40">=C2=A0</td></tr></tbody></table></td></tr></tbody></t=
+able></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody>=
+</table></td></tr></tbody></table><div class=3D"mobile-hide-max gmail-fix-n=
+o-inline" data-testid=3D"gmail-fix" style=3D"white-space: 'nowrap'; font: '=
+15px courier'; line-height: 0;">=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0</div>
+    </body>
+    </html>
+ =20
+------=_Part_17400744_782031932.1777844131129--
