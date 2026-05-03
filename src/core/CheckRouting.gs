@@ -481,7 +481,11 @@ function _extractSignatureName(plainBody, htmlBody) {
   var cutoff      = _findBoilerplateStart(lines, htmlBody);
   var searchLines = lines.slice(0, cutoff);
   var last20      = searchLines.slice(Math.max(0, searchLines.length - 20));
-  var salutationRe = /^\s*(sincerely|regards|best\s+regards|warm\s+regards|kind\s+regards|best\s+wishes|with\s+best\s+regards|yours(\s+(truly|sincerely|faithfully))?|cordially|faithfully|respectfully|all\s+the\s+best|many\s+thanks|with\s+(?:our|my)(?:\s+\w+)*\s+thanks|thank\s+you|thanks\s+and\s+regards|best|thanks|cheers|take\s+care)\b/i;
+  // The salutation must occupy the whole line (optional trailing comma/period
+  // allowed). This prevents content lines that merely start with a salutation
+  // word — e.g. "Best Seller: $19.99" or "Thanks for your purchase" — from
+  // being mistaken for closing salutations.
+  var salutationRe = /^\s*(sincerely\s+yours|sincerely|regards|best\s+regards|warm\s+regards|kind\s+regards|best\s+wishes|with\s+best\s+regards|yours(\s+(truly|sincerely|faithfully))?|cordially|faithfully|respectfully|all\s+the\s+best|many\s+thanks|with\s+(?:our|my)(?:\s+\w+)*\s+thanks|thank\s+you|thanks\s+and\s+regards|best|thanks|cheers|take\s+care)\s*[,.]?\s*$/i;
   for (var i = 0; i < last20.length; i++) {
     if (salutationRe.test(last20[i])) {
       for (var j = i + 1; j < last20.length; j++) {

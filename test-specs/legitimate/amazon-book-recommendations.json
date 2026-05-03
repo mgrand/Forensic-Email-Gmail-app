@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Book recommendations for Mark Grand.eml",
+  "_description": "Amazon book-recommendation email — 'Best Seller' product listings should not trigger Signature Name Mismatch",
+  "modules": {
+    "routing": {
+      "absentCategories": ["Signature Name Mismatch"]
+    }
+  }
+}
