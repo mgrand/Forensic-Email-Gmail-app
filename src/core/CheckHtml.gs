@@ -397,14 +397,42 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   // Filter to content words (length > 3) so that stopwords, which repeat in
   // any email, do not dilute the uniqueness signal.
   //
-  // TTR is evaluated per paragraph (blank-line boundaries) rather than across
-  // the full body. Legitimate catalog-style emails (e.g. "here are 4 shows to
-  // watch") naturally exhibit high whole-body TTR because each item introduces
-  // fresh vocabulary — but each individual paragraph is short and focused and
-  // never reaches the minimum word count. Real Bayesian poisoning text is
-  // a contiguous wall with no paragraph breaks, so its single paragraph
-  // accumulates enough words to cross both thresholds.
-  var ttrSource = (body || '').toLowerCase()
+  // TTR is evaluated per paragraph rather than across the full body. Legitimate
+  // catalog-style emails (e.g. "here are 4 shows to watch") naturally exhibit
+  // high whole-body TTR because each item introduces fresh vocabulary — but
+  // each individual paragraph is short and focused and never reaches the minimum
+  // word count. Real Bayesian poisoning text is a contiguous wall with no
+  // paragraph breaks, so its single paragraph accumulates enough words to cross
+  // both thresholds.
+  //
+  // Paragraph boundaries are derived from the HTML body rather than from the
+  // plain-text body. Gmail's getPlainBody() converts block-level elements to
+  // single newlines, losing paragraph structure; the HTML source preserves it.
+  // Closing tags of block-level elements are replaced with \n\n before tag
+  // stripping so that the resulting text has reliable blank-line paragraph breaks.
+  // For plain-text-only emails htmlBody is empty; fall back to body directly.
+  // Plain-text emails from getPlainBody() already have reliable paragraph
+  // structure (senders write their own newlines), so no HTML conversion needed.
+  var ttrRaw;
+  if (htmlBody) {
+    // Block-level and table-cell closing tags mark paragraph boundaries.
+    // <br> is an inline line break — treat it as a space so that <br>-separated
+    // text (e.g. Bayesian poisoning injected directly into <body> without block
+    // structure) stays in one paragraph rather than fragmenting into many tiny
+    // ones. The HTML source often has a literal newline after each <br> tag;
+    // replacing <br> with \n would compound that into \n\n (a paragraph break),
+    // which would incorrectly split the poisoning text into short fragments that
+    // each fall below the minimum word count.
+    ttrRaw = htmlBody
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<\/(?:p|div|td|th|li|blockquote|h[1-6]|section|article|header|footer|main)\b[^>]*>/gi, '\n\n')
+      .replace(/<br\b[^>]*>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ');
+  } else {
+    ttrRaw = body || '';
+  }
+  var ttrSource = ttrRaw.toLowerCase()
     .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ')
     .replace(/[^a-z\s]/g, ' ');
   var ttrParas = ttrSource.split(/\n[ \t]*\n+/);
