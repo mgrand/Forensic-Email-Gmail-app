@@ -1,0 +1,15 @@
+{
+  "email": "phishing/Collection 1/control-char-subject.eml",
+  "_description": "Non-null C0 control character (\\x01) in Subject header — RFC 5322 violation",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Control Characters in Header",
+          "description": "/Subject header/"
+        }
+      ]
+    }
+  }
+}

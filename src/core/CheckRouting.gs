@@ -1,6 +1,6 @@
 // CheckRouting.gs — Module 2: Email Routing
 
-function checkEmailRouting(headers, from, plainBody, htmlBody, trustState) {
+function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustState) {
   trustState = trustState || {};
   var indicators = [];
 
@@ -460,6 +460,65 @@ function checkEmailRouting(headers, from, plainBody, htmlBody, trustState) {
           });
         }
       }
+    }
+  }
+
+  // Check 14: HTML/script injection in displayed header values.
+  // A mail client that renders header values as HTML (or that passes them
+  // to a WebView/browser component) can be exploited if an attacker embeds
+  // an HTML tag or event-handler attribute in a header such as To, From,
+  // Subject, Reply-To, or Cc.  Null bytes and other C0 control characters
+  // are stripped before matching because they are commonly used to split
+  // attack strings and evade simple pattern detection (e.g. "one\x00rror=").
+  var HEADER_INJECTION_RE = /<\s*(?:script|img|svg|iframe|object|embed|form|video|audio|style|link|meta)\b|\bon\w+\s*=|javascript\s*:/i;
+  var injectionHeaders = [
+    { name: 'From',     value: from                         },
+    { name: 'To',       value: headers.to      || ''        },
+    { name: 'Reply-To', value: headers.replyTo || ''        },
+    { name: 'Cc',       value: headers.cc      || ''        },
+    { name: 'Subject',  value: subject         || ''        }
+  ];
+  // Check 15: RFC-violating control characters in displayed header values.
+  // Null bytes and other C0 control characters are prohibited by RFC 5322.
+  // Their presence in a header is a deliberate obfuscation technique: security
+  // tools that stop at a null byte see a different value than mail clients that
+  // strip it, so different pipeline components disagree about the header's
+  // content.  This parser desynchronization allows an attacker to hide a payload
+  // from a scanner while still delivering it to a vulnerable client.
+  var HEADER_CONTROL_CHAR_RE = /[\x00-\x08\x0b\x0c\x0e-\x1f]/;
+
+  for (var hi = 0; hi < injectionHeaders.length; hi++) {
+    var ihdr = injectionHeaders[hi];
+
+    var ctrlMatch = HEADER_CONTROL_CHAR_RE.exec(ihdr.value);
+    if (ctrlMatch) {
+      var ctrlCode = ctrlMatch[0].charCodeAt(0);
+      var ctrlName = ctrlCode === 0
+        ? 'a null byte (\\x00)'
+        : 'a control character (\\x' + ('0' + ctrlCode.toString(16)).slice(-2) + ')';
+      indicators.push({
+        module: 'Email Routing', severity: 'high',
+        category: 'Control Characters in Header',
+        description: 'The ' + ihdr.name + ' header contains ' + ctrlName + ', which is ' +
+                     'prohibited by RFC 5322. Control characters in headers are used to ' +
+                     'create parser desynchronization — security tools that stop at the ' +
+                     'control character see a different value than mail clients that strip ' +
+                     'it, allowing the attacker to hide a payload from scanners while ' +
+                     'still delivering it to a vulnerable client.'
+      });
+    }
+
+    var normalized = ihdr.value.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+    var injMatch = HEADER_INJECTION_RE.exec(normalized);
+    if (injMatch) {
+      indicators.push({
+        module: 'Email Routing', severity: 'critical',
+        category: 'Header Injection Attack',
+        description: 'The ' + ihdr.name + ' header contains what appears to be an HTML or ' +
+                     'script injection attack ("' + injMatch[0] + '"). Mail clients that ' +
+                     'render header values as HTML could execute arbitrary code or load ' +
+                     'attacker-controlled content.'
+      });
     }
   }
 

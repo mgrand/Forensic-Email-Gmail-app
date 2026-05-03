@@ -1,0 +1,15 @@
+{
+  "email": "phishing/Collection 1/00a7cdad95b4cecb52d38c259485249e.eml",
+  "_description": "HTML injection attack in To header (null-byte-obfuscated onerror handler)",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "critical",
+          "category": "Header Injection Attack",
+          "description": "/To header/"
+        }
+      ]
+    }
+  }
+}

@@ -33,7 +33,7 @@ function analyzeEmailLocally(emailData, message, mods, trustState) {
   var normalizedBodyForUrgency = _normalizeForHomoglyph(emailData.bodyForUrgency || emailData.body || '');
 
   if (mods.auth)          _runModule('Authentication',       function() { return checkAuthentication(emailData.headers, emailData.from); },                                              indicators);
-  if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from, emailData.body, emailData.htmlBody, trustState); },             indicators);
+  if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from, emailData.subject, emailData.body, emailData.htmlBody, trustState); },             indicators);
   if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
   if (mods.links)         _runModuleWithDetail('Links',      function() { return checkLinks(emailData.links, trustState); },                                                        indicators, detailData);
   if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain, trustState); },     indicators);

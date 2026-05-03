@@ -134,12 +134,16 @@ Examines the From header, reply routing, relay headers, and recipient addressing
 13. A `From` address that uses a known marketing platform's own sending domain (e.g. `@app.usehatchapp.com`), making the actual sender unidentifiable
 14. A machine-generated sender address whose local part contains a long hexadecimal token, indicating the message was sent by an automated platform rather than a person
 15. A signature name in the plain-text body that does not match the display name or local part of the `From` address, suggesting the claimed sender identity does not match the message author
+16. HTML tags or JavaScript event handlers embedded in a displayed header value (From, To, Reply-To, Cc, or Subject) — mail clients that render header values as HTML could execute arbitrary code or load attacker-controlled content; null bytes and other C0 control characters are stripped before pattern matching so that split attack strings (e.g. `one\x00rror=`) are still detected
+17. Null bytes or other C0 control characters in a displayed header value — prohibited by RFC 5322, these characters create parser desynchronization: security tools that stop at the control character see a different value than mail clients that strip it, allowing a payload to be hidden from scanners while still being delivered to a vulnerable client
 
 | Severity | Threat Indicator |
 |---|---|
+| Critical | Header Injection Attack |
 | High | Display Name Spoofing |
 | High | Address Local-Part Spoofing |
 | High | Display Name Formatted as Email Address |
+| High | Control Characters in Header |
 | Medium | Reply-To Mismatch |
 | Medium | Recipient Address Mismatch |
 | Medium | Undisclosed Recipients |
