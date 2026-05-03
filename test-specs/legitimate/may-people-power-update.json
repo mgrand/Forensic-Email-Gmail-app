@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Your May People Power Update.eml",
+  "_description": "NGP VAN political newsletter — click.ngpvan.com is a legitimate ESP click-tracker; must not trigger Anchor Text Mismatch",
+  "modules": {
+    "links": {
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}

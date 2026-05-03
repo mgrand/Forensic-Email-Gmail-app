@@ -242,7 +242,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 520;
+var BUILD_NUMBER = 521;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -517,7 +517,9 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
     // Marketo (Adobe Marketo Engage)
     'mktomail.com',
     // Amazon Simple Email Service
-    'amazonses.com'
+    'amazonses.com',
+    // NGP VAN (political / advocacy campaign email platform)
+    'ngpvan.com'
   ];
   var set = {};
   s.forEach(function (v) { set[v] = true; });
