@@ -1,0 +1,771 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1230803qtb;
+        Sun, 3 May 2026 08:39:14 -0700 (PDT)
+X-Received: by 2002:a05:622a:48a:b0:50d:7384:a660 with SMTP id d75a77b69052e-5104bdf1340mr95326551cf.6.1777822754085;
+        Sun, 03 May 2026 08:39:14 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777822754; cv=none;
+        d=google.com; s=arc-20240605;
+        b=L25a1AbJojqa62oAtYjjkLqYpDEPEWFBs6pTfqya+giP1+b9F6Odf+cr6hLwkpZH00
+         0G6dOn0Y3ly/riecU0PIKYnx9HjmRv1R4fgOjAVUdSVhlRyD58jWkyXGYzB0xepAG3a7
+         0+INxDtXvXjM+mHs30CpC3frJP8NB+12adNmw4G8UQWgI9OZwuifuvHRR3iRvHqLwtDa
+         4htFZRVCF8F3ql1DY+CsPhnwqDIMINXcl/W0adkho977YsGR4X4U9jaKmqCkF4+52icG
+         ex52yoER5obM63dYMs7qXuIEzG5j1Z1aOw4VBEAGAsqJpo7XzSZtp2fMc85L8XsPbewU
+         w0VA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:reply-to:pre-header:feedback-id:list-unsubscribe-post
+         :list-unsubscribe:content-transfer-encoding:mime-version:subject
+         :message-id:from:date:dkim-signature;
+        bh=nMdXurO4MQZ4/sKBnfIr5wrrVb7IfMFX4pp9yHGGrWU=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=Lf+dfc3hnudp1cAPEabDhkd4zUeI10Rm3Jvg7fL8vHLtjMQSchey4Y31hOnh4VNi+E
+         YoiqU4NXO/IUDe7lVq3rcO8gCjipHmFnNlcigLE/j3nXYuNFBHx/deQobradpEHF+hPj
+         b6NEthDDOhsRCrA4BrEi7/OqCJkzmSdkGRB4J+o/a+rAPM8TefJL1lIlj9a+F3+LoV5M
+         05/fvddO5wAmL4SPyFbTbyGLZFjqEjuMurteXk6xIyWplNYhK5+W1l2dLn6pMBEAPvnk
+         UVOsK1tfiNBpi1+newDjq52vHDrPOiDBW9dSu5ZvbH9wSyu5mafa4F4q1unDpe1k0Dsb
+         H4lA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@braverangels.org header.s=s1 header.b=tZtusrZ4;
+       spf=pass (google.com: domain of bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org designates 168.245.74.193 as permitted sender) smtp.mailfrom="bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=braverangels.org
+Return-Path: <bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org>
+Received: from o13.mailings.actionnetwork.org (o13.mailings.actionnetwork.org. [168.245.74.193])
+        by mx.google.com with ESMTPS id d75a77b69052e-5104c47e754si52027491cf.3.2026.05.03.08.39.13
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 03 May 2026 08:39:14 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org designates 168.245.74.193 as permitted sender) client-ip=168.245.74.193;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@braverangels.org header.s=s1 header.b=tZtusrZ4;
+       spf=pass (google.com: domain of bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org designates 168.245.74.193 as permitted sender) smtp.mailfrom="bounces+1584542-c946-mgrand=markgrand.com@em827.braverangels.org";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=braverangels.org
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=braverangels.org;
+	h=date:from:subject:mime-version:content-type:content-transfer-encoding:
+	list-unsubscribe:list-unsubscribe-post:reply-to:to:cc:content-type:date:from:subject:
+	to;
+	s=s1; t=1777822753; bh=nMdXurO4MQZ4/sKBnfIr5wrrVb7IfMFX4pp9yHGGrWU=;
+	b=tZtusrZ4GYsVTjF2u0FFeTd8bJQSkboioB4ZzaRgMBSe4kZc6PuPt8B67c+TYj8k956A
+	GFRNxOaVaNIphD93NYrwg9KqL8GizloMjWfHPFTP+sS+kZ9EUHXOR9bWTHgzqXYZLLhlMH
+	/xyGnsyW6MLqZODbu0nowyKE7yx5PWzN1jdXlM2zlIWgjB+4bbGtJUmpb0r+MZX1cgv7i3
+	xTp1HaJqqteAVR2PcUBOVMISwIhF9VfUPuQAzqeYggu4w3J4djFclwJq8T0bv2X5iUN6YA
+	Xu6PSElGaDLoabMK+VXm6/loIRfv1gM5jKzfoXvwNVtTuvTqlx9CZpi0I8fZaJiA==
+Received: by recvd-65447b9b58-gtd4z with SMTP id recvd-65447b9b58-gtd4z-1-69F76C21-4A
+	2026-05-03 15:39:13.474588999 +0000 UTC m=+410701.866892759
+Received: from actionnetwork.org (unknown)
+	by geopod-ismtpd-92 (SG)
+	with ESMTP id LPAg_uL5RG-piZYKoy4xQQ
+	for <mgrand@markgrand.com>;
+	Sun, 03 May 2026 15:39:13.440 +0000 (UTC)
+Date: Sun, 03 May 2026 15:39:13 +0000 (UTC)
+From: Maury Giles from Braver Angels <maury-replies@braverangels.org>
+Message-ID: <69f76c2148866_95d2b39194a56289709a4@ip-10-1-8-253.mail>
+Subject: Braver Angels and CommonSense American: Partners on Immigration
+Mime-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+List-Unsubscribe: 
+ =?us-ascii?Q?=3Chttps=3A=2F=2Factionnetwork=2Eorg=2Fparse=3Fenvelope=3Demail=5F3221286=2E380dd6?=
+ =?us-ascii?Q?90-0a08-49d7-a6e0-0ba8a8cd7391=40inbound-?=
+ =?us-ascii?Q?parse=2Eactionnetwork=2Eorg=3E=2C?=
+ =?us-ascii?Q?_=3Cmailto=3Aemail=5F3221286=2E380dd690-0a08-49d7-a6e0-0ba8a8cd7391=40inb?=
+ =?us-ascii?Q?ound-parse=2Eactionnetwork=2Eorg=3E?=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Feedback-ID: email_3221286:braverangels.org:action_network
+pre-header: 
+Reply-To: maury-replies@braverangels.org
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EKpG4TCfo2y1hbGigpQTW2m1k=2Fyc=2F3wVXh+iVHoaFAdWuaNYGwT9ypTTsW?=
+ =?us-ascii?Q?Q0mJLFDVi7v14s+IhPUbXXlvNORtWZF9dnr7MX=2F?=
+ =?us-ascii?Q?yig4=2FzcDvh659eBRtt3d5FTU5xuJCw5ZBoTWUvO?=
+ =?us-ascii?Q?sii0k3kmNClgOURW8sC9UC0uNYrY80WnfzGI9sq?=
+ =?us-ascii?Q?OMRNeDIm8MqIOZMPcoIz7Od44xiZlfK56eqlUsU?=
+ =?us-ascii?Q?XvUFE3ot5AQET6UVJ3GZhJsh7ruLHDeo2yXJ9vJ?=
+ =?us-ascii?Q?Sw=2F0XW1AuqMXzwncY54UxYkDFA=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3Bg4n3DvKX8uMvXdn7Skzxpgx7HEcHec7LU9ey?=
+ =?us-ascii?Q?NQwIgkDL4C3aXW2RrAP5fUHwHFrRQ=3D=3D?=
+To: mgrand@markgrand.com
+X-Entity-ID: u001.d2h9ld8lUWB4bG8SCFfz8w==
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "https://www.w3.or=
+g/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html lang=3D"en">
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+    <title></title>
+
+    <style type=3D"text/css">
+      #outlook a {padding:0;}
+      .ExternalClass {width:100%;}
+      .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass=
+ font, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+
+      img {outline:none; text-decoration:none; -ms-interpolation-mode: bicu=
+bic;}
+      a img {border:none;}
+      .image_fix {display:block;}
+
+      p {margin: 1em 0;}
+
+      h1, h2, h3, h4, h5, h6 {color: #404040;}
+
+      table td {border-collapse: collapse;}
+
+      @media only screen and (max-device-width: 480px) {
+        a[href^=3D"tel"], a[href^=3D"sms"] {
+              text-decoration: none;
+              color: blue;
+              /* pointer-events: none; */
+              cursor: default;
+            }
+
+        .mobile_link a[href^=3D"tel"], .mobile_link a[href^=3D"sms"] {
+              text-decoration: default;
+              color: orange;
+              pointer-events: auto;
+              cursor: default;
+            }
+
+      }
+
+      @media only screen and (min-device-width: 768px) and (max-device-widt=
+h: 1024px) {
+        a[href^=3D"tel"], a[href^=3D"sms"] {
+              text-decoration: none;
+              color: blue;
+              /* pointer-events: none; */
+              cursor: default;
+            }
+
+        .mobile_link a[href^=3D"tel"], .mobile_link a[href^=3D"sms"] {
+              text-decoration: default;
+              color: orange;
+              pointer-events: auto;
+              cursor: default;
+            }
+      }
+
+      @media only screen and (-webkit-min-device-pixel-ratio: 2) {
+
+      }
+
+
+      @media only screen and (-webkit-device-pixel-ratio:.75){
+
+      }
+      @media only screen and (-webkit-device-pixel-ratio:1){
+
+      }
+      @media only screen and (-webkit-device-pixel-ratio:1.5){
+
+      }
+
+    </style>
+
+    <!--[if IEMobile 7]>
+    <style type=3D"text/css">
+
+    </style>
+    <![endif]-->
+
+    <!--[if gte mso 9]>
+      <style>
+
+      </style>
+    <![endif]-->
+  </head>
+  <body leftmargin=3D"0" marginwidth=3D"0" topmargin=3D"0" marginheight=3D"=
+0" offset=3D"0" style=3D"margin: 0;padding: 0;background-color: #FFFFFF;wid=
+th: 100% !important; -webkit-text-size-adjust:100%; -ms-text-size-adjust:10=
+0%;">
+   =20
+    <center>
+      <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=3D"cent=
+er" id=3D"backgroundTable" style=3D"margin: 0;padding: 0;background-color: =
+#FFFFFF;height: 100% !important;width: 100% !important; line-height: 100% !=
+important; border-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace=
+:0pt;" role=3D"presentation">
+        <tr>
+          <td align=3D"center" valign=3D"top" style=3D"border-collapse: col=
+lapse;">
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" align=
+=3D"center" style=3D"border: 0;background-color: #FFFFFF; border-collapse:c=
+ollapse; mso-table-lspace:0pt; mso-table-rspace:0pt;" role=3D"presentation"=
+>
+              <tr>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse;">
+<table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" style=3D"border-co=
+llapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+  <tr>
+    <td valign=3D"top" style=3D"border-collapse: collapse; background-color=
+: #FFFFFF; padding:10px 10px 40px;">
+      <table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" style=3D"bor=
+der-collapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;">
+        <tr>
+          <td valign=3D"top" style=3D"border-collapse: collapse;" width=3D"=
+600">
+            <div style=3D"color: #505050;font-family: Arial;font-size: 14px=
+;line-height: 150%;text-align: left;">
+               <center>
+                <img
+ src=3D"https://actionnetwork.org/user_files/user_files/000/072/250/origina=
+l/ba-logo-w400.png" style=3D"max-width:400px; width: 100%; margin: 20px aut=
+o">
+               </center>
+<p>Dear Mark,</p>
+
+<p>In June 2024, about 750 of you stood in a convention hall and voted to m=
+ake immigration our next national initiative.</p>
+
+<p>We knew what we were stepping into.</p>
+
+<p>Bipartisan consensus on immigration has eluded Congress for over thirty =
+years. The year-and-a-half since you voted has only sharpened what was alre=
+ady true. Enforcement actions and policy changes have moved fast, and commu=
+nities have responded in very different ways. The longest government shutdo=
+wn in American history had immigration funding at the center of it. Within =
+Braver Angels, our members hold the full range of views on what the country=
+ should do, and many of you feel the weight of this issue personally, every=
+ day.</p>
+
+<p>We take on divisive issues of the day the Braver Angels Way to be releva=
+nt. Your efforts need to impact culture in the moments actually defining Am=
+erican life. The country needs proof, right now, that Americans across the =
+divide can still find the answers we share.</p>
+
+<p>Here is where the work stands today. Through the Citizens Commission on =
+Immigration (CCI), Braver Angels members have now convened 36 Common Ground=
+ Workshops and 59 total immigration events across 21 states. The Immigratio=
+n Policy Roundtable has brought more than 20 leaders from top immigration o=
+rganizations across the political spectrum to the same table four times, an=
+d they are finding points of agreement. We have a goal of holding 26 Common=
+ Ground Constituent Conversations with 26 different members of Congress by =
+the end of 2026, balanced between Republicans and Democrats. Eight are comp=
+leted or confirmed. More are in motion. The Report to the Nation is due by =
+mid-2027.</p>
+
+<p>We are learning that when Americans come together with discipline and di=
+gnity, we agree on more than the country thinks. Not on everything. Not by =
+erasing real differences. But the points of agreement are real, and they ar=
+e reachable, and they are the kind of agreement Congress could act on to ad=
+dress immigration if Congress saw them.</p>
+
+<p>The work of CCI continues. More workshops. More forums. More roundtables=
+. More constituent conversations. <strong>And the report itself will not be=
+ the end of the work</strong>, just the beginning of the next chapter.</p>
+
+<p>Picture what that next chapter could look like in your community. A Comm=
+on Ground Workshop built around the report's findings. A Braver Angels town=
+ hall bringing the report into public conversation. A constituent conversat=
+ion where you sit down with your member of Congress, report in hand, and wa=
+lk them through what your neighbors found together. A debate that tests the=
+ findings. A forum that shares them.</p>
+
+<p>The conversation will not stop when the report is published. The convers=
+ation will deepen, and you will be able to carry it if you choose to engage=
+.</p>
+
+<p><strong>In the meantime, we want to share with you an opportunity from a=
+ partner organization to do more right now on immigration</strong>. CommonS=
+ense American (CSA) with the National Institute of Civil Discourse is a 90,=
+000-member bipartisan organization led by Keith Allred (roughly 1/3 Republi=
+cans, 1/3 Democrats, 1/3 Independents). They pick one issue per year, build=
+ a thorough policy brief from member input, and brief Congress on where Ame=
+ricans across the partisan divide actually agree. They are four for four. C=
+ongress has passed legislation reflecting their member consensus every time=
+.</p>
+
+<p>Immigration is their fifth.</p>
+
+<p>Braver Angels is partnering with CSA on immigration in three ways:</p>
+
+<ol>
+<li><p>CSA has been inviting its members to join our Immigration Common Gro=
+und Workshops.</p>
+</li>
+
+<li><p><strong>In a few weeks, Braver Angels members will get an invitation=
+ to join CommonSense American and weigh in on their online immigration brie=
+f</strong>.</p>
+</li>
+
+<li><p>CSA has been receiving our findings to date and will include prelimn=
+ary Braver Angels Common Ground Workshop results in their congressional bri=
+efings.</p>
+</li>
+
+</ol>
+<p>If you choose to vote on CSA's brief, you will review legislative propos=
+als under active consideration in Congress, the strongest case for and agai=
+nst each, and be asked whether you support or oppose. CSA will then aggrega=
+te the results, publish them alongside our Common Ground Workshop findings,=
+ and brief over 300 congressional offices on where everyday Americans acros=
+s the partisan divide actually agree.</p>
+
+<p>Now, here's where it gets even more exciting. CSA staff and State Ambass=
+adors will brief over 300 congressional offices on where Americans across t=
+he partisan divide agree on immigration legislation. BA members involved wi=
+th CCI will have a chance to participate in those briefings to share common=
+ ground findings from Braver Angels workshops.</p>
+
+<p><strong>Your participation in voting on CSA's brief is your choice.</str=
+ong> If joining CommonSense American is not for you, the work on immigratio=
+n Braver Angels is doing is still yours.</p>
+
+<p>But if joining CSA to vote on the brief is for you, here is what you sho=
+uld know. The story they will tell, with our findings beside theirs, is the=
+ one you have been making true through workshops across the country.</p>
+
+<p>Americans are not as polarized as people think.</p>
+
+<p>Now go show Congress what you found.</p>
+
+<p>Onward!</p>
+
+<div>- Maury Giles, CEO of Braver Angels<br>
+- David Lapp, Director of National Initiatives at Braver Angels<br>
+- Keith Allred, Executive Director of CommonSense American</div>
+
+<p><br>
+</p>
+
+<h2><em>Debate Red/Blue Framing This Tuesday</em></h2>
+
+<div>
+<em>Why do we do Red/Blue the way we do it?</em> This is the question that =
+Maury has seen surface repeatedly on his listening tour. It's a fair questi=
+on. The world of 2026 is not the world of 2016. The people hearing about us=
+ and walking through our doors are different. The associations those words =
+carry are different. And if we're honest, our membership data tells us we'r=
+e not reaching the full cross-section of America our mission requires.</div=
+>
+
+<div><br>
+</div>
+
+<div>So we're doing what Braver Angels does best. We're turning our own met=
+hods on ourselves.</div>
+
+<div><br>
+</div>
+
+<div>Is the Red/Blue dichotomy the heart of Braver Angels' success, or is i=
+t a limitation we=E2=80=99ve outgrown? Most Americans don=E2=80=99t fit in =
+a =E2=80=9CRed=E2=80=9D or =E2=80=9CBlue=E2=80=9D box. And, still, we need =
+a way we can clearly signal to newcomers that people like them are welcome =
+here. So, what do we do? This is a complex challenge and the stakes are hig=
+h. </div>
+
+<div><br>
+</div>
+
+<div>Help us surface what must be preserved and what must change so that th=
+e people working on solutions have the full picture. Join us this Tuesday, =
+May 5th, at 8 pm ET/5 pm PT for a Braver Angels Debate on <em>Resolved: The=
+ Red/Blue dichotomy is the best way to ensure viewpoint diversity at Braver=
+ Angels</em>. Register <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMfml=
+NIJNf2HTQL6f_0MMwrxh27Ii_DUZk6bvQ7S7-nDUiZ6uiOO6S-PopS8xD0XsHARq-WiVkORYSyL=
+nuSicVihz4arqv9gAaRhVxLQFciBO6vhf8Tqh3H-2l0DKWR4_vO7w6yLM_0tlyi6aiBpLW0mXDw=
+W8Z1jRbCGDYcVl7Sij8k8yLLD3XFYChWozCipB1GRpbiESnugbHramUNQLTfyI37lqfw-LJEJrn=
+Y8xE3bAs6kOG4kdn6crXOPjLN2T9S8RcPuZq5SS0u5xn89MTei8iRCgmCHqviYDzHMz1Y9EGrRy=
+Qb1L0yw57ywIoLVyGe4iGXdZndg2CdZBj9ZwqeeLppwSmPk-9Nz3PQBtlby1_q3IXr1ioPs3Sx_=
+RE-qSOXwAifO7bIR5ExgBpgb49eE/4qb/R0Scx7H1T2SdECL6s4nNsA/h0/h001.vekauOSQBFw=
+UG6ljwBcoud54RqwRx7mz95ztz75O6nU">here</a>.</div>
+
+<p><br>
+</p>
+
+<h2>Coming Up</h2>
+
+<p><strong>Our latest resolution poll. </strong>Help us choose a resolution=
+ for our June 2nd national debate on Christianity and politics! It only tak=
+es a minute.<br>
+=F0=9F=93=8A Take the poll: <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.RNKlYhK-gnABEpCnH88uwKeM=
+_1zQ14Jt28gWq3ad0s4ndbPMM5B1iFhYMif7ylJAqWcLgHxL-mHfXr7Pslc76CODK16wTppXR76=
+H_FwThtotEVAZVHo5c7teMxvtnooYuej_UaSzIzbYPz4sH4Ze9anHIW734k9Hena65Fy55VhGDL=
+fnE4eELZ5A70qhoC2QAPy6AyUu26Mv2JnFZvkfx5ZSY-1Qp7SKZ8Ue32mLrya0YkGv9VKOdqDRH=
+BJmTRWLgH7HJ5XYynIVJuZHLBsC_3mh0AGhz4ZYR5EOc3dgQbNjlFnyljMlFmkQktPtWtLf75Qa=
+VDSQu3pAZuvfWJ8VTg/4qb/R0Scx7H1T2SdECL6s4nNsA/h1/h001.YhhiY5L-Gj8G6q612eSKs=
+oxSnYFA2VWMR3InPHkPY0c" style=3D"background-color: rgb(255, 255, 255);"><st=
+rong>Poll on National Debate Resolution</strong></a><br>
+</p>
+
+<p><strong>Reflections on Lincoln. </strong>On America's National Day of Pr=
+ayer, join Braver Faith to reflect on Lincoln's Gettysburg Address speech a=
+nd pray for healing.<br>
+=E2=9C=85 Sign up <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMfml=
+NIJNf2HTQL6f_0MMwrzWshayJw0gcpPgdQ1bi8UPxp9jmN_dCDuMN2pAhxB2uzv3Z5hdPJ2LUGn=
+kCbbkUpZ5iCk7O_JmcGVyD3Xp0CEc2GySo-L1Ja60gyfX6IUDBV60x4Yk5o8ATYjF9N0yACJoEj=
+vFFAJOZNhkSQCAS6j-gZV_jW4uUCuceBzjQpMRsoiT6UIsbRAD0Eb7d726uu2wIVeNJPvqV28dW=
+q9mdYr9LezLlN20Ddgz3dwrpVQC23JKLmLhgmQi5uD5YLg0NkrWFlqOJ-j0_gbKVGi-ht8evwEY=
+_NHsBIFvVSMSD5MaM8_fF7jXEmXUcUN9kTXUMEUvprAlL-ayzb24-DAbZn4ryPVt7NaE-ddFT49=
+2pEcleRI_GaEqJDMr-6Uh4KdQfRn83HZzw3mjg4OkQl4aii44IQSCSQJfTuk-tehblW8r8ayQo5=
+eSRRtrkrlSYkZIP3tWxy2eaqv3ftw2lLZqLF-wtbHmpoZ3aLFvo-S43kRmxSP8LFfeUhVYhhpj2=
+ilshxbzx1oZJGijqGGbpgp1FoGJmsrYTEFGudSK9fHJSmIzGI213ddzz7gqw6rQR05C8VS81IPp=
+akJGdIaA1XgoVcg5/4qb/R0Scx7H1T2SdECL6s4nNsA/h2/h001.1-Vn2hMDalBcbC1sAhiOlpA=
+IpthLFmFPstQMrO-YLiE" style=3D"background-color: rgb(255, 255, 255);"><stro=
+ng>Reflection on the Gettysburg Address On the National Day of Prayer</stro=
+ng></a><br>
+Thursday, May 7 at 8 p.m. ET</p>
+
+<p><strong>Our volunteer forum. </strong>Are you a BA Debate volunteer? Cur=
+ious about becoming one? Looking to gain wisdom or to pass on what you've l=
+earned? If so, join our monthly Debate Volunteer Forum.<br>
+=E2=9C=85 Sign up <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMfml=
+NIJNf2HTQL6f_0MMwrymZwrwH41ReavVjgDurNkOAYsk45FFIpU2T0lSSWqUlpGpsqGHS3jj4xI=
+73yS738B4HHPrH9q-iCta57PJtT_78OE7VPKzMsH9A6OyTyZy7-y6n68la-nGR2zs9QWrXZHhSD=
+hzPTBesaqV3uYEB3_P3SBS06lfnd_AfbpEN4xzX2J1taM23az1k2yj_B-zR_wuJbDySKpYTHBYb=
+nbCp1O4qjgHMqcnduoI7Tprh-HiF6-oGJ9MNa4EWVYpkUiSpBKWIVDr-5feBzG68J2K3omilYa4=
+mAL_fGWZ5Ypp3nxhtut5Q4aFH-dYVcC_LFYBCSVdjam6B-RSKrNct6Ic2qEpMzgNk1tnQ2wyt_Q=
+0_2Qp8JkSNfJnJBUK7NNS-Xh1-ADxPzFtQSKtYVb-1XRhpRJc/4qb/R0Scx7H1T2SdECL6s4nNs=
+A/h3/h001.wQQXvzfXt_sXANYekrRMC44hQZ8h_YwcJgrmQ770gW0" style=3D"background-=
+color: rgb(255, 255, 255);"><strong>Debate Volunteer Forum</strong></a><br>
+Wednesday, May 13 at 8 p.m. ET</p>
+
+<p><strong>Tackle a tough topic. </strong>Join equal numbers of Reds and Bl=
+ues to take a deep dive into immigration and work on finding common ground =
+and proposing solutions-- together.<br>
+=E2=9C=85 Sign up <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMfml=
+NIJNf2HTQL6f_0MMwrwh1vwXUceRNIVEUQFCnq9h67O3DLSHyGIslbUve_sNqAMCUMzEoyQAvJO=
+pGrUDGzUnVDBZtWyWQHfghYf2UvyHnjO5xNoqXyPQUwQlyeBLGTTUMW_Hdr2aPIHSeap-l_FF2O=
+0DYpcatogaGy8uJ8nts6ADi7k00cApZ4w9mYJ0-yFGJNJrT3HjOjc_iDtsjOv5Y8J2af62BXMWF=
+-dY6qYPrVvqyOQmhMjSIk5t6nbJFe15yUhO-mbCYS_6N9r9JYmZEBIoaqZ2rREVJNUiGYsrIkK7=
+_ljph4-cDM0hWy1Ta4KDyNR_aDQDtNahNznBy63S3SNJGmpLaYnUcGnVSqVsUtT_2NcF20xYb5r=
+emAOuMvYuHq6f__QbTJz1_5_8AdoYAgZke0VSp_-WWibn_y0rg8F3asZjisaqjT0HCqevoCIECt=
+l2pJXBErrgTHQicwomIFgs369wxghVZ6NShcl2i8tBCSFJdkmBE_lWmZ7vAgtBffmvlJX29AEDj=
+5iCeIv-LL8gt9p138RC2jRjh0K_sIoKqk4QOEhNIY4VnI3o3jwgSw6iZSq7MChyw1ZAswwhfWsg=
+E5FExMKozv1rfDPF/4qb/R0Scx7H1T2SdECL6s4nNsA/h4/h001.F9xv8Kc3EN5m0mS3igYZfKy=
+nqYGkomxhchzsp7PqGuc" style=3D"background-color: rgb(255, 255, 255);"><stro=
+ng>Workshop to Address Unauthorized Immigrants in U.S. Today</strong></a><b=
+r>
+Saturday, May 16 at 2 p.m. ET</p>
+
+<p><strong>Great debates. </strong>If you want to bring a debate to your BA=
+ Alliance, one thing you'll want to put extra time into is your resolution.=
+ Learn how to choose the right wording and pose great questions.<br>
+=E2=9C=85 Sign up <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMfml=
+NIJNf2HTQL6f_0MMwryDAGotOZW0Egfsz4028YhqTXYAr-Tw_a_htK9R5ZPleAdxtr1QvDdNPdd=
+khoVZe09W3MgfDxxsOuo1H4Y3Ym2JY3RoKb5jsCdPuKorPFHRXK-Nuwzm9UzBH3XFoxNFIisbAB=
+jikMtsGMg5liJGwdQTnAN7-KNp18QRqihs6U8rQXVpzkYT3KscP_5xbiS0aHO4MmFb5ZwsJW9hb=
+A0wuP9rCUVe2DsXhmDqpTyBCqhUjTk_wN95Uak-X6hgwIeJKzMri_T3GRj7yLx6-AtQjLU0XCHx=
+CK_jqhBng2KlksTHLyhPWBylHQJeDcSTKn5E9RG8vJt8vditiy22wi68HvOhcjnKJEOvGcNJeKb=
+SXjvZ2SMDB0C-dklvFWTa81iwyDMaXDzpaKMo6m2lT3ygB33P4ZTaTfsNRdXptEZ2ixefBtb0YD=
+U_qiPtQsgdn8IwVDA/4qb/R0Scx7H1T2SdECL6s4nNsA/h5/h001.k9klmC_5UIlthRp1krOlhK=
+T7yBEYYr2zKeOy9H8DkLw"><strong>Braver Angels Resolution Development Worksho=
+p</strong></a> <br>
+Thursday, May 28 at 7 p.m. ET</p>
+
+<p>***</p>
+
+<p><strong>=F0=9F=94=94 Join us in Philadelphia. </strong>On America=E2=80=
+=99s 250th Anniversary=E2=80=94and Braver Angels=E2=80=99 10th Anniversary=
+=E2=80=94we will convene on hallowed ground in Philadelphia to renew the pl=
+edge the founders took 250 years ago. Our 2026 National Convention is a cal=
+l for courageous citizens to deepen their commitment to democratic principl=
+es and strengthen their bonds with each other. Join us for inspiring speake=
+rs, interactive workshops, stirring debates, and many more exciting program=
+s. Learn more and submit your application to attend through our<strong> </s=
+trong><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.EtNV8HBC60Tl7UuGmXS3sZTj=
+wE2yAZMJsx23Qb0lG7E6d5V4WD6qgds4IPb4k_Fvgk04KGQPap7gSLGz2ppZlfwHNEVaLUSS1DA=
+92xkidaFN7qIAMjsz0hxBuGFHuxJ91tFXYRS938gZNBw32gT-862dZO-S7WdbBHzlkMAEsX6fHW=
+191gJR8OUmswpZ0eKnM_FP9B5HyBWNRvY3-kqmWX2WPrMkkwTF3eHyglmuCg7BxUK6niWEotV8w=
+iz-O-j1EulOoHJdGl3uNopt8ZUeZ13656HjPKD_Aob4GfCz5WGZ6V3kBYQTwauXP7DdEoR4fXAK=
+FJRQzuzQdr33bTtT7eLQY_LWIr56C9OhUh7sit88qNXvxvWZexZzot1TGE4Uc1a2c3wJbD3Fpi0=
+bkWwywUWbedFqwE-kThE1NTb1hdNv96OJkPcohCu2w6_QqmT1ak0gkTAN8-KU6b-YIxieRR2jks=
+hzeDK4X1VaVGD0MNaVHa3GCqHKUIXmDoxkn3mdnXbVH9mL_N2SjoKbBgT-ftMPQLrqyjUeDyqvS=
+s_dJ10Pwy4L9D7GwZ78wpKH9zPsfZT4JKxbaWPUHBL2yHFHzFMlpZ4rfswDk6si0uePN0uYEMFB=
+m8cEImI0rdqW0kMiw8thZqATtJ6TwB2iIG5z_Koyzcau1CJrjiiZGyAWlS_4hfjp1e17XmdtQqC=
+S0Psh3FT_XczfXXJjSFuCp7pIfyEgDEV_OjeiCLK-p8JkL7QJhxe9x3hcDWMFNWVLAf0W1nG1eu=
+iDLruggYJO3eAEaRyPZH-Rs5HnuFN6FoOFTFRNgYFiYrHNQSZDt6Bv2qxM8HRHlCQQhnQlN6IhB=
+GbZJqHUBoShqcfgPaUZGUzcf4x_6bAfaRRhgv5ufRnnHvzcrA0M2eXDoebGim2aL9ZVycsfD0Ir=
+Vh88LO64EwPQOrG7aG4IV90lcYCsGdbRfB-njlDTyq4CqFr1bQJZ1KKOuYj7CZPII2v1GCnlpzz=
+g3Gw3_1BABUyp1KLNAv3XgHV0G8GbmdMSEr5MrqvEcrJQX4KERd6axILtJcsHvf8_lteZBFeOYb=
+cjTAXNC87oOhDkcG598SVfdFn3-eZnSjOshEGspQEKjeNDvD5qJrApXFObRqAkWqdK3FchfoCAF=
+CpgG00weqYUcPcI5NhPlZJe0vHfq1ANl7FVAKRg27CIgik1DF0EEX40etDzckVwQcFlb0rLg8Zw=
+EzCYcQgajjMNdUUa3srLGmsPZk8wAm4ay3J6h8i1DzCo4o-I_KuNuh0WEjWWTTS6XSey2rT5STd=
+pBfKx_zuyxpax3rulDpC15-MoC1B-j0-mFIPtDmNj_j5T0SwixYouF-Sv2gfxGH32PtDvYUoYH4=
+tIPGWj7H3lpJNng5hAvJygqnqwFjftyfJ16cCADjUxlDsSQ-Cx0tCIC7Tfy0Zj-w5i-JBo_ooi3=
+YFb2yw5PPbiWkRaF_nKTTK6O8lNY92ChSVL-GWzHc8yr2WizutO8-7OrDgLpVVM1x6DWvrMeggZ=
+xyv-1iXoR13wfW5TyTVa9Ep9NKavyAOd8w/4qb/R0Scx7H1T2SdECL6s4nNsA/h6/h001.UuiR9=
+9pP1flzAX3KKBdjA4Ow-rpuiX_A8lYv7km112A"><strong>2026 National Convention we=
+bsite</strong></a><strong>.</strong></p>
+
+<p><strong>=F0=9F=A4=9D We're hiring!</strong> Our fundraising team is sear=
+ching for a Senior Manager of Development Operations & Donor Engagement. Co=
+uld this be you or someone you know? This person plays a central role in ad=
+vancing Braver Angels=E2=80=99 fundraising efforts by managing technical do=
+nor systems, supporting major gift strategy, and executing annual fundraisi=
+ng initiatives. This role combines relationship-building, data-informed fun=
+draising, and operational leadership, ensuring that donor engagement is str=
+ategic, personalized, and well-coordinated across the organization. The dea=
+dline to apply is May 15. Visit our website for <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.jTd4CJP2oHMhBHdrjS9uuqXx=
+R9IMs4qWfFcZukJnmTFgDm8Cqa41lPAuoLXjO-SZaBWFB9iivnxE0z47GMM8b446cWWp6TqPaAJ=
+OG2ReIt6zYLBVTvFchW8Hyl-0TdBl3R24nH2pjy-fTxm-7RDcpljqfBE9fkOil6ZniM7_z07_Xe=
+s9VDyadEGbDg2Q__3SljwOuR3N3P75C65XFCSHiUN8G3XuXe-6B6rnoAtmQuGro1wxfKfw4Dw6b=
+dRFuHzjXwtadbrW2ptu3hketyb6vUtEEt249WMYYLjGE-akADeGA_YEM0f1tnVqmilD0kV46g2s=
+1l0Dx6zbkKsDkdmrWw/4qb/R0Scx7H1T2SdECL6s4nNsA/h7/h001.nTYDLiqRjh3ISfXfXNc44=
+d9d25G5sIvElP69nSNWlM8"><strong>more information and job description</stron=
+g></a> and then apply through the portal on<strong> </strong><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.T4f1s0H8aL8dqpmq959YtNfL=
+CvyA8L4Fy_MncFJT4Oq4XwpYcR_8MbiGuCGLdbrnAEauNjPg5OTZZVKwpmnLPIexzB5ZREfQP49=
+VWjrPnhCd8kvmhZq7cmFPds-2JnLGU4AC-bqh2bgssKqAE26OAE1ssQw3M90jOifQmXAbYTUtmv=
+lI1XULT3Dgfk12edk4T2KTzgGhb-J2uWFqt6u9aMpEEC9wf9SUCQdAY-fsN70Cj-ZuS6Ep8IB62=
+twaHMO8i4Q6OyjXCZRiGYSSCJSSVM4l8oRwu7XyqJ66UdYU0ExrZa_d1jdLdAf6m90g282Q/4qb=
+/R0Scx7H1T2SdECL6s4nNsA/h8/h001.ZieLqX2VGTJl9oMhRmGZnTRrw2DwY1A4KrcIzZ0IuCw=
+"><strong>Idealist.org</strong></a>.</p>
+
+<p>***</p>
+
+<p><strong>Courageous conversations.</strong> This author argues that unive=
+rsity students are hungry for civil discourse and that schools must seize t=
+his moment to build ideological bridges on their campuses. <br>
+=F0=9F=93=96 Read <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.SEgofQhSb9pGg8bz5XQG3Yip=
+lG74l9lf-Ta5i0fXvu3FO1jwBMQBDD7r66YgY1hiIgNU-bd1eeDoScWb5sI16ekPaXpqAWqjpsh=
+bw3-mGm8uJcxfadfy7B65JJsI_dZQZ9qKTquRJ0zqZg58U5iBMffkxmip_V9PF0yVX2Ic5CAw0z=
+37XpShhCqPqBzG1PVMDS_aspI83sxJhpRRvfK5G9Tyu543A5luEqYSkUfaBRCM4M30a3m9cBD8l=
+jUdKNezFh-bsnG4hd91WYKl899toNpmgaT6pmxI0Dq249XVG0hsWwG9nnC9J9idL5V6fgRuas0m=
+mZMUy5KSweejlgQtHJ3Z_1km30SnVbr26odfXlPVcrC0qkAloplvX-nk93ZxPHo8nY_173Wuo_p=
+p-_CAMlP5f-d5R8uonvsNrXyf8q0i2wjGU0xwz6STPLsu4RzKD-9ADQBA2l7qPzw8imZyZyPLe7=
+LtSuayJW0ksqRsofyqBWXE2wgXw_GGcm0V8PhKRGk0GRURbpE3zt0pymg_fw/4qb/R0Scx7H1T2=
+SdECL6s4nNsA/h9/h001.DXmqC6yXiozzaebmfjTh4qDovj-Q0l5u-xQFcXXbfrI" style=3D"=
+background-color: rgb(255, 255, 255);"><strong>A Blueprint for Civil Discou=
+rse on Campus</strong></a></p>
+
+<p><strong>A different kind of ABCs.</strong> Civil discourse can=E2=80=99t=
+ occur within an echo chamber. Read how the authors of <em>Beyond Contempt =
+</em>led a workshop on how to have more constructive conversations. <br>
+=F0=9F=93=96 Read <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMbNV=
+axHMsiOByPKNq1XVAK0NSxew8GdtDMp_1w3zHS-HSG8LhaNNHvXEG7c9KBPYb3WDl4zjGpGs-Uf=
+Z9qcqsNin_in5ftFGtY7BBmJKbjglqFs5l8yeOlZqUVNtWGJzApMb6-CbPZ-Vrci3kSr2ee0MyG=
+AUmUYy1nDIOHX1pcY-0peS8k5hsBfkNjWbXyMWU25df2cDXH812IoBDM6wudhNWBClBQwR3yDBt=
+bYPH4IIa-DAbP9Qrb3LOAV_1yKOFc6t53F38KlQP2zi6QMRw2IYnMaghWefWaEAmkM9VPSTS8kv=
+-ok95SOCFPei-3mCXPL4v3gfovCfo26DXGoK0W0mPuxMFZRY5Gfe-wQL9EJRzVVu4JCYJNl6xXK=
+cI9lsw_7VrFak_q6XbhIkbEbbcT1B-z3EyaXqde2skxGsWm3fAzR5AbBpftA3clu96_Yacj3tuG=
+BPe8M_jTQUkda3VcLjLZVyv_z_sPksNHzveoYXLgUKFA9NcirAfSIFf12tfdaqHIVIxrk38DzH3=
+HH9gEV8BEZgwZSE0BJHZQend3jFaCFM9j3hYcMlRdMzC0-H2zi3ektN4jNwbgbnp8gXVRY/4qb/=
+R0Scx7H1T2SdECL6s4nNsA/h10/h001.XQlDTYsoGxRH1qdVjmvig5D1MT6RfXUIA8SRHMDgDLI=
+" style=3D"background-color: rgb(255, 255, 255);"><strong>Braver Angels wor=
+kshop attracts twenty people willing to talk and listen</strong></a></p>
+
+<p><strong>Two phone booths.</strong> In our hyper-polarized world, this so=
+cial experiment showed that we can bridge deep divides by tapping into peop=
+le=E2=80=99s creativity, curiosity, and desire for connection. <br>
+=F0=9F=93=96 Read <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMUc4=
+Q2fPpIRAB_wUFFAGCDZwmCBvtM7P7cGygRw5xP5s-BGNlGXQ3BcNv4WcLsYxsLJd6TirI6NCNFx=
+LQgBu_YEGw9r52kpXAcBWNyhFNxh5dRDhgiydL6BNpF1LTAIAUCSiI4RjgdpT2CAsukey1PKtsH=
+l9H56lo1XcWM05LRxAtXzlpGQ-XEuAicVUeNIgwLbi112AYqI6Z4LH9_YDu9PcgnQAEuVTDDC1v=
+6HWQOKG6EQurcNzwywnnWlGifAAvZGJ481TJAsShgLHUZ46tA3nV7Wtua9fRA0ery_b1JUDis9d=
+WUvTG_cWKGeSRl4JLfKn5KFXNw-Fpmw5qNYz9cUKfJIlQHDQcAJUjVq9BLtKPgQf0Xo9wzC2SO6=
+OazBiAg/4qb/R0Scx7H1T2SdECL6s4nNsA/h11/h001.4bXU0bf_26XVLya_pMwkEOCoZFpjdEK=
+3ZR0pH9UkEew" style=3D"background-color: rgb(255, 255, 255);"><strong>How t=
+wo phone booths connected strangers across party lines</strong></a></p>
+
+<p><strong>Bridging the divide.</strong> Read about a great BA workshop in =
+Ramona, CA, and what the participants learned and took away. =F0=9F=93=96 R=
+ead <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMQZS=
+MEQ3wLKoRp0gxPedwGKJ0aHUvB9LGDN0lgTa7Mx6zk9IIU-XSY2Q-7fHepFctsXGOfUe9bgwt4T=
+-KttSUA8CWZF03wMZlJcPux-taC8LooIqv_eqWhMXRxiqATnb-tzrUDEx9gKM3N-AMQ-ul7nswU=
+kWs3UjM5nBTisXOziRhFV7_cTBcEgjZksuJ_7B-HqAzGAGsR6dcPuXdIc9azznbanOCI6IIN0u_=
+Z8idZfPAl26FwicfDvkvdH2w1verWkdMg-Gq573ScAxicczcw7n7WMn7VyOaBdvVsa9G9XztRVQ=
+Gw3Mj6HMk5d5Ae7XKyYC7rir5SOY3ONFUs2CZX50Ju2KtNRL8dlV7TpNKEX_niCZ_Ny5lGPh4xt=
+QFSKYPDhiGNiB69T2fmTVsY7c4RZ5caDaNMrZI37_Pg3tPeuHEdnVxv6cz8zIABB6jlW4P0M8Y2=
+JHNGIHVi3TBTqCO8c0nzwk7p_2ds4SaCebGeQ7yHggP-DBuVi0Ya2EG3Z207MfCWMNuVWWFnAaI=
+DHPGvhRUJuiNkie_N9UVAyPNuqY2WrJAejmhy-y3QKvniWpBqsMNHrlZxHexqPBkx9y9HM/4qb/=
+R0Scx7H1T2SdECL6s4nNsA/h12/h001.zsqY9Vec9Zc2SXdeVRsMmE_WmDseQIS6cRD_iWLWlsM=
+" style=3D"background-color: rgb(255, 255, 255);"><strong>Braver Angels wor=
+kshop begins process of opening dialogue in polarized times</strong></a></p=
+>
+
+<p><strong>Going local. </strong>Listen to Wilk talk to Spike Cohen, the 20=
+20 Libertarian Party Vice Presidential candidate, about the organization Yo=
+u Are the Power. <br>
+=F0=9F=8E=A7 Listen<strong> </strong><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.yjJN_MEbNx94PLaWzZ6hWyXC=
+z7BPhQSTLSQekrOyI1LmffVOXH9PuEJq-Peta9n9Peehckqc9Rx2VOWFFPkGJLxLX4MPMO9zSVV=
+U0BK2JmOxb9Fz8eTkkIFfo996_qTVxgxst7H6PeXnsf-SP0EQXbHvC-gxVIKC-xWEPj1zWjqgQM=
+Q9z26D3I2BQ67vNC2XEvZr176AGVmq-ccvOV31sE2Gu8FsDOPCelz8W6WT7F-jtg9FU1LlPcvBK=
+MKxA-NenIigZ4eE8cqkZrVfazNEiHdJWGx6Z5g2fYweAtewncL0_aV3AKuDsqz-gq12tf037968=
+Ki57BcZRO5WKOp_pJaHtPE4_hqwk2B5fQtANoRk6NB_dDq3vsaPnSyAWgzVeCfWICvUV1Rl_x3c=
+IS7rWkrgXaPvXt9kgiZrJiPTmGNao2mJpeaqOZC43UunIvzpQb5FcNnSVyLXO2in2FoTx1Q/4qb=
+/R0Scx7H1T2SdECL6s4nNsA/h13/h001.FWAAV1BcaJ_rYCN40izCe0laTWLxWcVjzOp3Deqn8-=
+g" style=3D"background-color: rgb(255, 255, 255);"><strong>You Are the Powe=
+r: The Movement to Stop Local Government Abuse</strong></a></p>
+
+<p><strong>Conversations across differences. </strong>The Spark recently ho=
+sted a live taping at Penn State Harrisburg following a =E2=80=9CSkills for=
+ Disagreeing Better=E2=80=9D workshop facilitated by BA. Listen to it here.=
+ <br>
+=F0=9F=8E=A7 Listen<strong> </strong><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.XaF8mXqsA6b2dSPmhsleMb3u=
+AEu-AccrDRAmiAPrEDYWq_mE6V_NPhplyhiJ1PGMZZI-INt3pKLf_PD0MPwHJqR6WTMgZJhTny4=
+WhLlwyCLpHOeK7xW2BUZjcyP2y-aDd95KFFnAJM6_HMnN-REjYZe6S9XD6SXhylV_X8oxOMUIv9=
+x0oXQAmxDSoJli0NmYzX_1Tefwe1pSpAGUb1OdbatV9IPl1qNFK_cOY1x7WxFfeCtFxxxtRVTR8=
+-uhlLK1tAslykm68UgVA-OeEfsIUC8eA-s0OGIMFjX4D50se53A2qWqhPHHiNmCeV9aDtXwGTBJ=
+B8yf7SsXdRomwSK207tEbEj2CMXD4_I09fFuLnWjfBm-MgoC82A32VZebraHYuNlOr3yFnVFgcv=
+23njpg1k3WMhqKDwHN3YXn4WSBrZsZoZwEP-DKdl_hMTsW-oS/4qb/R0Scx7H1T2SdECL6s4nNs=
+A/h14/h001.5jcTV9cTRRz-KUFahID1VlXIa8X0wZRNHnJCIJCMD1g" style=3D"background=
+-color: rgb(255, 255, 255);"><strong>The Spark Features Braver Angels Works=
+hop on Civil Discourse at Penn State Harrisburg</strong></a></p>
+
+<p><strong>Looking ahead.</strong> Watch this keynote at the E.N. Thomson F=
+orum on World Issues by the author of <em>The Upswing: How America Came Tog=
+ether a Century Ago and How We Can Do It Again</em>. =C2=A0<br>
+<strong>=F0=9F=8E=A5</strong>Watch<strong> </strong><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.A3cd-kVlFz1CzUMSYeTvVeBi=
+FCgXZoGNPDCRqEc5Xyj5TRET0lcekmXIrrGMMQbaHtiXHK7h7Q7Woz4R4a4G9BO8Qm0XSPefw-W=
+d8etTgdAdPKW-SWnbwl2K6l0o1EaclvpcDEG6a_ZV3NTy45IXxQ3n9yu8v2pe6e3Lw29tC_36lQ=
+wCeWinHv5JWkTMCTWwPpOHpogE6BbIe3txTUs-bFsyvfby4OIz-2X5tA6CCYXlCh_bj061T93pj=
+nPRuGaVandNdJmZ75NkwI3psLRC2cSgR1-d4G65apKDkUF9s6624Gy9NuGIpjRQOYG6tJr_J7Zu=
+btTp3SXIi7igIibwZUHFJWb6FEqxO_eyakcM67pdj88uMRPTmdujYBp56YIVAjsNfa-Yon03PPT=
+ryigC-oNCUimtgED8F1bjCR7fdPxKZBnTcbipWNF2wnrPPEe6B8YkoqsDk42UrlIOtu-enUshIG=
+E1V4GA_QrN1hB1Zmk/4qb/R0Scx7H1T2SdECL6s4nNsA/h15/h001.UoXhUcd-EtD5y0mkgs1Us=
+rqyspg0IJfqygYlAsOdqnY" style=3D"background-color: rgb(255, 255, 255);"><st=
+rong>America's Upswing</strong></a></p>
+
+<p><br>
+</p>
+
+<em>Not a member? </em><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.jTd4CJP2oHMhBHdrjS9uuqXx=
+R9IMs4qWfFcZukJnmTHxGHQMUjbCdNrr6HYKbau18ZGzmMe4S0vg3IypirGJ9tU-h3JTZNU-7nl=
+8tAjg9zMi6XVrvSovxfDCyUggV2r8w_PCjUiYSaWCsXlFA-yUx2cWmEJg16_AUDtZ5QOy4qb3Sn=
+3m3FR106VbRihEwSvCZ6LizLmxpx58I1bm1kPyC3iYTdr5fIcSuXvJ_ttK0h1vQHaM03ri42yf6=
+Q2WPKICqL2OHquyjyn59wWccELFiePYBiNPWHj5kMM3ZnX5DMLzUttNsSny-WdA7NHhFaQXojd6=
+pHOUH9wQFnGZp6wHmg/4qb/R0Scx7H1T2SdECL6s4nNsA/h16/h001.3R_18XKduy3n_iIOn1NU=
+ui-fO6-RRRYvtZBsbQYcAUM"><em>Join today!</em></a><p><a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.jTd4CJP2oHMhBHdrjS9uuqXx=
+R9IMs4qWfFcZukJnmTHxGHQMUjbCdNrr6HYKbau112-l1Ce4KfC1V3X0XLFMcAeZd4A-SSeuQlo=
+dtLPwoDdMGOudwFMtEzGHb6eSt_T39RQ2q_hZ1FRY6SuBRz1JsFJ-iEdKw5b5E9z0zFew8WZ8pl=
+hNQWQzm7aJBhC3QWX4yd_F2lxaIAYTB5AAefxXbcbeK3Z3aLfLOjaSphx-PKYH7tYKA7aQXDgvG=
+gkZNE3TQanDyqHipoh13LvZVJD1wa62_Q0UN-bsASY2jauM-UPynaAkh1XOv6dzeEjrK-SqVV9q=
+TAcDN_HZE80VyYx1RA/4qb/R0Scx7H1T2SdECL6s4nNsA/h17/h001.T2wOI2SbehFq8aeHDU31=
+n5WPc-IYt5TOmkku9XakUjk" style=3D"background-color: rgb(255, 255, 255);"><e=
+m></em></a>
+</p>
+               <center>
+<a style=3D"display: inline-block; padding: 10px 20px; background: #bc2f2c;=
+ color: white; text-decoration: none; text-transform: uppercase; margin-top=
+: 20px; border-radius: 3px;"
+ href=3D"https://click.actionnetwork.org/ss/c/u001.jTd4CJP2oHMhBHdrjS9uuqXx=
+R9IMs4qWfFcZukJnmTGglRSqOXKo3j2cO8bbZzu7N8BVTKz_s00p_Y3lcN7x96O1fAPCO4lv5Qd=
+qmDRMqrg4Nu-rpmj9o6MM3wqalYxsO7M0PIiuqi7PRku1-8r2qHWANAgKtSHRqs1kYoyC1PYoRY=
+ZDO5_5clyV9TecZeh1AIZj0RepgLXRkC6u_EVQH7Bc98sGdewGf2Io3B89meR4MGe-MB3ict0eP=
+v5bmOd7IypFyKehYKCfIG3w9tvgYTg7bEw1rmkvzNBwllYbV-96w8HN3NHkxGOZUXZceZLhnRpx=
+SbvqqS333xLF5-juZw/4qb/R0Scx7H1T2SdECL6s4nNsA/h18/h001.SwhZTKj8avBT3kpvBDMN=
+tOtllbdfm5-lqEAeix1IVdc">Donate</a>
+               </center>
+<div style=3D"padding: 15px; background-color: whitesmoke; width: 100%; box=
+-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23); border-rad=
+ius: 2px; display: inline-block; margin-top: 25px; margin-bottom: 200px;">
+
+<p>To find a Braver Angels Alliance in your area or connect with your State=
+ Coordinator, click <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.RNKlYhK-gnABEpCnH88uwHv_=
+33ZLLG2H9DtWyWexhmj0nXfd5xuHqA_4gWlVZFst8d8GO0E9tuqYpEQTUYpI6pnn9JgpuTQRoNV=
+IQnze6VzVk45rRgLWWXsSaxgxpiTk-p7zXjKy4i14H6vEo9CbF6tjMsGxFLl7ZZdJOTu6Rqxr84=
+GN1nEf3YqXptv7X1umNtJH5Fug5HZQYq7zU1BCGUNrHL2J6maSFf61BvzjyQoCuM6T9WTpEPj1g=
+x-_Wf0MQCNSdN1z22c6j8xcf_NdwfuOxYgWom4yT1ZfnvjZdolu181ME_n2aQ4YskfaTnf0wCqG=
+I4YHhMPCe7skGV2Q1WrQRO07ALrgLOMFITH-2rw/4qb/R0Scx7H1T2SdECL6s4nNsA/h19/h001=
+.-DgTAkkaJsqBQyZOjaalUXfS5VqpZhRpoLn2vwh8B4g" target=3D"_blank">here.</a><b=
+r>
+
+</p>
+
+   =20
+<p><strong>Too many Braver Angels emails?</strong> <a
+ href=3D"https://click.actionnetwork.org/ss/c/u001.lmpSTrE-G07FKUPTdpC9IcO3=
+-801dTxHFo14IPytkdf_A4LFvTXILugBTG-oo3HUKAf3pnN01BWbVbKSQ6yI9zPrsFnvPRrJlEp=
+zLJt8B6pO6AtotAJy3N-5xRQdvUkAMSYN_etpLS9JX2bzn11Im-GC-4x7R-wtERWeQjo3j7tUwB=
+G_TrY427lfiCIoguGXJ5vNuwHu2Mn8Y-zzRdJg_CVCa3Mgk6kuOJNZIQ0NN78ySFuVh1UThrGY3=
+47TBNLTJOVxjqeevYZoeE4xiInPTqh-7ATYkd7oVjhBBTF91D5Yl40uJvNMoZNL1_rJBwGbKobO=
+s4J6o5oZ4102kUaaIdu7jOpZPOBcGfeDnSAOJhtT-wCBJZrR5nGKJmhDWZLwHLgAFhE6l2f6Es2=
+snBfHAw/4qb/R0Scx7H1T2SdECL6s4nNsA/h20/h001.pmmSOJaLX4G4vk_M1UyyyPJt_NLn7p-=
+tpbiV0WvvMYg" target=3D"_blank">Manage your preferences</a>
+</p>
+=20
+</div>
+
+            </div>
+
+          </td>
+
+        </tr>
+      </table>
+    </td>
+
+  </tr>
+</table>
+</td>
+              </tr>
+              <tr>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse;">
+                  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" s=
+tyle=3D"background-color: #FFFFFF;border-top: 2px solid #909090; border-col=
+lapse:collapse; mso-table-lspace:0pt; mso-table-rspace:0pt;" role=3D"presen=
+tation">
+                    <tr>
+                      <td valign=3D"top" style=3D"border-collapse: collapse=
+;">
+                        <table border=3D"0" cellpadding=3D"10" cellspacing=
+=3D"0" style=3D"border-collapse:collapse; mso-table-lspace:0pt; mso-table-r=
+space:0pt;" role=3D"presentation">
+                          <tr>
+                            <td colspan=3D"2" valign=3D"middle" style=3D"bo=
+rder-collapse: collapse;background-color: #FFFFFF;border-top: 0;">
+                             =20
+
+                              <div style=3D"color: #707070;font-family: Ari=
+al;font-size: 11px;line-height: 125%;text-align: left; ">
+                                Sent via <a href=3D"https://click.actionnet=
+work.org/ss/c/u001.vJH41MPG4bgUd6h6NGKFpj-Lrvy5aFcFyt94Rovp4kU/4qb/R0Scx7H1=
+T2SdECL6s4nNsA/h21/h001.UX7fLRX9sbsXVwl_OQ4zC_h15jeffefLR-BMSKEy9E4" style=
+=3D"color: #0096DB;">ActionNetwork.org</a>.
+                               =20
+                                  To update your email address, change your=
+ name or address, or to stop receiving emails from Braver Angels, please <a=
+ href=3D"https://click.actionnetwork.org/ss/c/u001.qUXRBnqZ7T8nxbpAcIVwoUsW=
+LkUMWlo_0JmZttSlm3-gP0Xd1LL-Lub7Gk22PHy9J0pcJBT3K-2pNMoRW87GuaogPGyf6IKX0Pv=
+7zOc_uQYqf2lKcAKqQfkjYsgHSWawnB40phn5HHLhK2T_KKLyJZzBYa9N4Nlw2WaEypdA7jneRM=
+-EDxuib8N-s_JccSG9qEJLkIe39UDm-nsilEIM7DxZUPS0d1UQ7UkLs7qsDSA/4qb/R0Scx7H1T=
+2SdECL6s4nNsA/h22/h001.YrB_n0PsGMFaEOoIRTHLZaUVge1icbtOMEaGhWvdl10" style=
+=3D"color: #0096DB;font-weight: normal;text-decoration: underline;">click h=
+ere</a>.
+                               =20
+                              </div>
+                            </td>
+                          </tr>
+                        </table>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+      <br>
+    </center>
+<img src=3D"https://click.actionnetwork.org/ss/o/u001.ZbNyqOfLYPaP-d23SgKjn=
+Q/4qb/R0Scx7H1T2SdECL6s4nNsA/ho.gif" alt=3D"" width=3D"1" height=3D"1" bord=
+er=3D"0" style=3D"height:1px !important;width:1px !important;border-width:0=
+ !important;margin-top:0 !important;margin-bottom:0 !important;margin-right=
+:0 !important;margin-left:0 !important;padding-top:0 !important;padding-bot=
+tom:0 !important;padding-right:0 !important;padding-left:0 !important;"/></=
+body>
+</html>

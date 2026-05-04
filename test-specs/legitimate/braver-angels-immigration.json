@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Braver Angels and CommonSense American_ Partners on Immigration.eml",
+  "_description": "Braver Angels newsletter via Action Network — oblique ESP click-tracker must not trigger Anchor Text Mismatch (Idealist.org link)",
+  "modules": {
+    "links": {
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}

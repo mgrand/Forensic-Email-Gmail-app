@@ -258,7 +258,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 529;
+var BUILD_NUMBER = 530;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -535,7 +535,21 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
     // Amazon Simple Email Service
     'amazonses.com',
     // NGP VAN (political / advocacy campaign email platform)
-    'ngpvan.com'
+    'ngpvan.com',
+    // Action Network (nonprofit / civic advocacy organizing platform)
+    'actionnetwork.org',
+    // Salesforce Pardot (B2B marketing automation), click-tracking via pi.pardot.com
+    'pardot.com',
+    // Oracle Eloqua, click-tracking via t.eloqua.com
+    'eloqua.com',
+    // Mailjet
+    'mailjet.com',
+    // SAP Emarsys
+    'emarsys.net',
+    // Salsa Labs (nonprofit / political advocacy platform)
+    'salsalabs.org', 'salsalabs.com',
+    // NationBuilder (political campaigns and civic organizations)
+    'nationbuilder.com'
   ];
   var set = {};
   s.forEach(function (v) { set[v] = true; });
