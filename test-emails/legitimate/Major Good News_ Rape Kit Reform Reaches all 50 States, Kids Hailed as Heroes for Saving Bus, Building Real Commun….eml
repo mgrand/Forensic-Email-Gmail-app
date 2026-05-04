@@ -1,0 +1,2222 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1185045qtb;
+        Sun, 3 May 2026 06:57:24 -0700 (PDT)
+X-Received: by 2002:a05:6214:3d07:b0:8a1:8ddd:e12e with SMTP id 6a1803df08f44-8b66900817fmr114415036d6.48.1777816644544;
+        Sun, 03 May 2026 06:57:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777816644; cv=none;
+        d=google.com; s=arc-20240605;
+        b=czg3Xb23Xalojc54g1GxKPE6wGMYzs876gBGAv7PfAhTNB+DVUoh+pqI9R/7hEO59U
+         Jje7V+dTR+1G+6H9cl2genk4V0cE2NuEGPCq5GllQZfwsHcT1xzpKIwZonYkeH9MfxF0
+         PkFYn6YhvBZZl0zV2mEL5d2d0IYSXsTQuAdDwBs/YLO814RIAZNtfpqIyY6PDw8qRXxf
+         QLfXeHdN3MIDKNXOLlVwM5HfoOV6RHOvU+LzZWc44z5IePk3qP8zxdgXe//M/fVcfzcY
+         nkwSuw7vlJhYCtEymnP47QvXK91GPnEuonGv6fwkmwFyvobu4do5d/3sThNuQnxbCsuH
+         7ubg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe-post:list-unsubscribe:list-post:list-id
+         :list-archive:list-url:list-owner:reply-to:in-reply-to:references
+         :sender:feedback-id:date:message-id:to:from:subject:mime-version
+         :dkim-signature;
+        bh=OFSNs1aTnBrR8nHX4vWjk5J4NeDNXmXxeqx41KHQZnA=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=Wnwg/KCLVHEE7dKZY+qX9E0YH49PO+sVE58Q/VF/EV9azaBLJIIcgntOu++0Z7CKKZ
+         EOtRg3KymQOoNm3QNs5J0d0F2NyycC3SC4Ndg5ImkkqcdWRv+IugAMKtJBXAlAiNaIyX
+         ZJVeG9GbFKe7B4oKlc4ZsnuABYANeMGcxvVESlRfbhGQTUBRdRn3X+xGmjU9Qago3wTf
+         i2Mnwv7hmmjl7i/lpjqYHV+geeqtCMI/f8w9HQI6f59NNQ66APMrA76W5LePpB/aSTFG
+         WN3154UNl9AoA8dMQFVFc7yHO0jefmnPZ07Olbtf0tCn5RijZUFjsTOMS2Xkuuj+8xYn
+         c/ig==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mg1.substack.com header.s=mailo header.b=pRtp0GFp;
+       spf=pass (google.com: domain of bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com designates 161.38.195.132 as permitted sender) smtp.mailfrom="bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=substack.com
+Return-Path: <bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com>
+Received: from mg-195-132.substack.com (mg-195-132.substack.com. [161.38.195.132])
+        by mx.google.com with UTF8SMTPS id 6a1803df08f44-8b53dd096b2si104344486d6.637.2026.05.03.06.57.24
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 03 May 2026 06:57:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com designates 161.38.195.132 as permitted sender) client-ip=161.38.195.132;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mg1.substack.com header.s=mailo header.b=pRtp0GFp;
+       spf=pass (google.com: domain of bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com designates 161.38.195.132 as permitted sender) smtp.mailfrom="bounce+c44c2a.072c7b-mgrand=markgrand.com@mg1.substack.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=substack.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mg1.substack.com; q=dns/txt; s=mailo; t=1777816643; x=1777823843;
+ h=List-Unsubscribe-Post: List-Unsubscribe: List-Post: List-Id: List-Archive: List-Owner: Reply-To: In-Reply-To: References: Sender: Sender: Date: Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version;
+ bh=OFSNs1aTnBrR8nHX4vWjk5J4NeDNXmXxeqx41KHQZnA=;
+ b=pRtp0GFpgKyPvq9vh+E5v8ITWJw5OIrK41oPwhpTnRb9iCSd1YbskP85dqtHY6tl4ILgrIkKC/OCwEsZfq6AfWwS9H1kbLo/98KZa83WEmkh98YTgJbF66WZ0L4dwLe/D5hDkoZfcDx1zisKQrOdWYVv1QXxtsUsaFdqhA4tG5o=
+X-Mailgun-Sid: WyI3OGE3OSIsIm1ncmFuZEBtYXJrZ3JhbmQuY29tIiwiMDcyYzdiIl0=
+Received: by a7758c309415e7029e27f575915d80ea9ef952ca29f3af78d2a3ba559072fa4a with HTTP
+ id 69f754439671738817e12246; Sun, 03 May 2026 13:57:23 GMT
+X-Mailgun-Sending-Ip: 161.38.195.132
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="1ca0add32ae660582a35ba62f040ca0d9a91a7d0ec238e22bcb771beddbd"
+Subject: =?UTF-8?q?Major_Good_News:_Rape_Kit_Reform_Reaches_all_50_States,_Kids_Ha?=
+ =?UTF-8?q?iled_as_Heroes_for_Saving_Bus,_Building_Real_Commun=E2=80=A6?=
+From: Aaron Parnas from The Parnas Perspective <aaronparnas@substack.com>
+To: mgrand@markgrand.com
+X-Mailgun-Tag: post
+X-Mailgun-Track-Clicks: false
+Message-Id: <20260503135641.3.004036a3dbd9a6b0@mg1.substack.com>
+Date: Sun, 3 May 2026 13:56:41 +0000
+Feedback-Id: post-196308325:cat-post:pub-1810164:substack
+Sender: Aaron Parnas from The Parnas Perspective <aaronparnas@substack.com>
+References: <post-196308325@substack.com>
+In-Reply-To: <post-196308325@substack.com>
+Reply-To: Aaron Parnas from The Parnas Perspective
+ <reply+38vkh1&2f9w9&&1bf9a7ed4a0f89d5a64edbbae25fe6a2ffa4e9e7887cdc0890fa71ee970e941e@mg1.substack.com>
+List-Owner: <mailto:aaronparnas@substack.com>
+List-Url: <https://aaronparnas.substack.com/>
+List-Archive: <https://aaronparnas.substack.com/archive>
+List-Id: <aaronparnas.substack.com>
+List-Post: <https://aaronparnas.substack.com/p/major-good-news-rape-kit-reform-reaches>
+List-Unsubscribe: <https://aaronparnas.substack.com/action/disable_email/disable?token=eyJ1c2VyX2lkIjo0MDcxODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsImlhdCI6MTc3NzgxNjY0MywiZXhwIjoxODA5MzUyNjQzLCJpc3MiOiJwdWItMTgxMDE2NCIsInN1YiI6ImRpc2FibGVfZW1haWwifQ.lq-xmUG4c16w8eant7iVzeyETq-pes8jLlvD2c8N9-w&all_sections=true>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Mailgun-Variables: {"category": "post", "email_generated_at": "1777816643316", "post_audience":
+ "everyone", "post_id": "196308325", "post_type": "podcast",
+ "pub_community_enabled": "true", "publication_id": "1810164", "subdomain":
+ "aaronparnas", "user_id": "4071897"}
+
+--1ca0add32ae660582a35ba62f040ca0d9a91a7d0ec238e22bcb771beddbd
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+View this post on the web at https://aaronparnas.substack.com/p/major-good-=
+news-rape-kit-reform-reaches
+
+Good morning everyone. I=E2=80=99ve said it before and I will say it again:=
+ no matter what happens, Sunday morning is reserved for good news only. Thi=
+s Sunday is no different. Every weekend, and especially Saturdays this year=
+, seems to bring a wave of chaos. Whether it is war abroad or shocking head=
+lines dominating the cycle, it can feel relentless. That is exactly why tod=
+ay is focused on something different. Today is about good news.
+As always, I invite you to comment one piece of good news that happened to =
+you this week and share this so others can do the same. For me, the good ne=
+ws is that my daughter is sleeping a little longer. I am also seeing real c=
+ommunity being built here, and it is exciting to watch. Today is World Pres=
+s Freedom Day, and I am proud to have you all by my side as we support an i=
+ndependent and strong press.
+When I say we cannot normalize what we are seeing in this country, I mean i=
+t. I refuse to accept it as routine. Instead, I choose to make space for so=
+mething better, and I am grateful to have you here with me. If you can, con=
+sider subscribing, upgrading, or gifting a subscription to support this wor=
+k. More updates soon. [ https://substack.com/redirect/d6146cb2-bf4e-4c90-9b=
+6d-1a97cffd04de?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj=
+9kuuicc ]
+Here=E2=80=99s the good news:
+Mariska Hargitay=E2=80=99s Joyful Heart Foundation has reached a major mile=
+stone through its End the Backlog campaign, successfully helping pass rape =
+kit reform laws in all 50 U.S. states, Washington, D.C., and Puerto Rico af=
+ter 16 years of advocacy. The campaign promotes six key reforms, including =
+mandatory testing of all rape kits, statewide tracking systems, and dedicat=
+ed funding to prevent future backlogs. Inspired by her role on Law & Order:=
+ Special Victims Unit, Hargitay founded the organization to improve respons=
+es to sexual violence and support survivors. The final step came when Maine=
+ adopted at least one reform pillar, marking a nationwide breakthrough. Har=
+gitay credited survivors, advocates, and lawmakers for the progress while e=
+mphasizing that the work to transform the system is ongoing.
+During a Stanley Cup playoff game in Buffalo, fans created a memorable mome=
+nt when singer Cami Clune=E2=80=99s microphone cut out while performing =E2=
+=80=9CO Canada,=E2=80=9D prompting thousands in the crowd to finish the ant=
+hem together. The spontaneous act of unity moved players and highlighted Bu=
+ffalo=E2=80=99s long-standing tradition of singing both the U.S. and Canadi=
+an national anthems due to its proximity to the border. Despite the Buffalo=
+ Sabres losing that game, they went on to win the playoff series, marking t=
+heir first series victory since 2007.=20
+Lawrence Santucci, recognized as the oldest TSA officer in the U.S., was su=
+rprised with a 90th birthday celebration by colleagues, friends, and family=
+ at John Wayne Airport. He has worked there since 2008, becoming known for =
+his positive attitude and dedication to helping passengers and mentoring co=
+workers. Santucci, a former Army serviceman, credits his long career to his=
+ love of people and strong sense of purpose. Despite his milestone age, he =
+has no plans to retire, saying he prefers to stay active and continue servi=
+ng others.
+A Michigan guitar teacher [ https://substack.com/redirect/df458d1f-6176-4f7=
+b-bc85-da59b1702acf?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDN=
+MNdj9kuuicc ], James Lenger, has developed a therapy program to help people=
+ with Parkinson=E2=80=99s disease improve motor skills through playing guit=
+ar. His 12-week =E2=80=9CTheraplaying=E2=80=9D program builds on his earlie=
+r invention, Strum Perfect, which stabilizes hand movements for easier stru=
+mming. Students report benefits like improved finger control and muscle mem=
+ory, helping ease some symptoms of the condition. Lenger is also collaborat=
+ing with medical researchers to explore how music-based therapy can support=
+ people with Parkinson=E2=80=99s and other movement disorders.
+A heartwarming viral moment [ https://substack.com/redirect/ea62b8f2-d4d9-4=
+f98-ac26-8bf08745073f?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7S=
+DNMNdj9kuuicc ] showed a performer dressed as Woody from Toy Story communic=
+ating in American Sign Language with a deaf girl during a meet-and-greet, a=
+fter realizing she couldn=E2=80=99t hear. The interaction, shared by her mo=
+ther Jessica Moore on TikTok, quickly gained over a million views. Though b=
+rief, the exchange made a lasting impact, with the performer=E2=80=99s thou=
+ghtful gesture making the child=E2=80=99s day. The moment resonated widely =
+as a touching example of kindness and inclusion.
+Five middle school students in Mississippi are being praised as heroes afte=
+r saving their school bus when the driver lost consciousness during an asth=
+ma attack. One student steered the bus, another carefully applied the brake=
+s, a third called 911, while two others helped the driver regain awareness =
+and access her medication. Their quick, coordinated actions prevented a pot=
+entially serious accident and ensured the safety of everyone on board. The =
+driver later expressed deep gratitude, saying the students likely saved liv=
+es.
+A heartwarming friendship [ https://substack.com/redirect/f00774d9-07a4-400=
+4-968f-db55804a354d?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDN=
+MNdj9kuuicc ] between Matt Baumgartner and airport bartender Kathy Winn has=
+ gone viral after he shared videos of their interactions at Albany Internat=
+ional Airport. Baumgartner, who is a nervous flyer, says Winn=E2=80=99s war=
+m and welcoming presence helps him feel calm and safe before flights. The t=
+wo have built a genuine bond over years of encounters, highlighting how mea=
+ningful connections can form even in transient places like airports. Their =
+story resonated online as a touching example of everyday kindness and human=
+ connection.
+Scientists have developed [ https://substack.com/redirect/d0d53a34-0ee6-47e=
+3-b1a5-b579064a9656?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDN=
+MNdj9kuuicc ] a sustainable, hemp-based alternative to plastic that is both=
+ highly durable and flexible, capable of stretching up to 1,600% of its ori=
+ginal size and withstanding boiling temperatures. The material uses cannabi=
+diol (CBD) from hemp as a safer substitute for harmful chemicals like bisph=
+enol-A, commonly found in traditional plastics. Researchers say it could re=
+place widely used petroleum-based plastics like PET in packaging, coatings,=
+ and electronics while reducing environmental and health risks. Although la=
+rge-scale production is still limited, the team is working to improve stren=
+gth and expand manufacturing as hemp cultivation continues to grow.
+A 62-year-old Texas man, Kent Burris, has become [ https://substack.com/red=
+irect/08b42d7d-a59b-4347-b66e-6d3083d26125?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8=
+T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc ] a viral sensation on TikTok through hi=
+s =E2=80=9CDine With Kent=E2=80=9D videos, where he explores different cuis=
+ines for the first time. His popularity grew after he began trying internat=
+ional foods, especially following a viral visit to a Nigerian restaurant th=
+at sparked his curiosity about global cultures. Known for his openness and =
+willingness to step out of his comfort zone, Burris has inspired millions t=
+o embrace cultural diversity through food. He encourages others to start ex=
+ploring new experiences at any age, emphasizing that it=E2=80=99s never too=
+ late to try something new.
+A man named Simon White returned [ https://substack.com/redirect/7c53cbd2-7=
+43e-4542-9f82-0df46a6fc5b2?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3=
+r2-7SDNMNdj9kuuicc ] three 700-year-old medieval floor tiles he had stolen =
+as a child from Wenlock Priory in England, after rediscovering them nearly =
+60 years later in a tin in his attic. He said he had long felt guilty about=
+ taking them=E2=80=94an act encouraged by his father=E2=80=94and was reliev=
+ed to finally give them back to English Heritage. Experts confirmed the til=
+es dated to the 13th=E2=80=9314th century and praised their preservation, n=
+oting they add valuable insight into the site=E2=80=99s history. The artifa=
+cts will remain at Wenlock Priory or be studied further, with officials hop=
+ing the story encourages others to return historical items.
+China is celebrating 40 years of conservation [ https://substack.com/redire=
+ct/5af524d3-df8c-4ec4-af9c-9b7125b456f8?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-R=
+vqe7ynwxRN2B3r2-7SDNMNdj9kuuicc ] efforts that have successfully reintroduc=
+ed nearly 900 Przewalski=E2=80=99s horse to its grasslands through the Wild=
+ Horse Return Program. Once extinct in the wild in China, the species has r=
+ebounded thanks to breeding programs and innovative relocation methods, wit=
+h populations now living across multiple reserves. The horses, which repres=
+ent the last truly wild horse species, have become a symbol of ecological r=
+estoration and cultural pride. Conservationists say the population is now s=
+elf-sustaining and continuing to grow, marking a major environmental succes=
+s.
+A record-breaking =E2=80=9Csupergroup=E2=80=9D of 304 individual [ https://=
+substack.com/redirect/49cf2472-5d47-4ccc-afec-dc9de18d7cb7?j=3DeyJ1IjoiMmY5=
+dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc ] humpback whales was ob=
+served feeding off the coast of South Africa, highlighting a remarkable wil=
+dlife event. These large gatherings, driven by abundant food from nutrient-=
+rich ocean currents, can involve hundreds of whales feeding together in clo=
+se proximity. Scientists believe the phenomenon may be linked to recovering=
+ whale populations and shifting feeding behaviors following the end of wide=
+spread whaling. The sighting underscores the humpback whale=E2=80=99s conse=
+rvation success, with global numbers rebounding significantly in recent dec=
+ades.
+A 6-year-old girl in the UK regained [ https://substack.com/redirect/81aed8=
+50-fcd7-4563-888d-24dc76ba94a0?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxR=
+N2B3r2-7SDNMNdj9kuuicc ] her vision thanks to a one-time gene therapy treat=
+ment for Leber=E2=80=99s Congenital Amaurosis, a rare condition that can le=
+ad to blindness. The therapy, called Luxturna, delivers a healthy gene to t=
+he eyes and significantly improved her ability to see in both low light and=
+ daytime conditions. Developed by Great Ormond Street Hospital, the treatme=
+nt has shown promising results, with most children in trials experiencing m=
+eaningful vision improvement. The breakthrough highlights the growing poten=
+tial of gene therapy to transform outcomes for children with inherited visi=
+on disorders.
+A Humboldt penguin named [ https://substack.com/redirect/1e60dd66-dd2b-49b6=
+-b85f-c7bc6fe26bd9?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNM=
+Ndj9kuuicc ] Spneb, believed to be the oldest of her species at 38, celebra=
+ted her birthday at a UK wildlife sanctuary with a special ice cake topped =
+with fish. Despite her age, she remains active, curious, and even keeps an =
+eye on younger penguins in the colony. Spneb was named after medications th=
+at saved her life during a serious fungal infection in 2007, from which she=
+ fully recovered. Her keepers say she still has a healthy appetite and a li=
+vely personality, making her a beloved member of the sanctuary.
+During the Boston Marathon, two runners=E2=80=94Aaron Beggs and Robson Oliv=
+eira=E2=80=94stopped to help fellow competitor Ajay Haridasse after he coll=
+apsed from severe leg cramps near the finish line. Instead of continuing fo=
+r personal records, they supported him on both sides and helped him cross t=
+he finish. Their selfless act cost them their own race goals and left them =
+needing medical attention, but all recovered. The moment was widely praised=
+ as a powerful example of sportsmanship and compassion in competition.
+At the London Marathon, Kenya=E2=80=99s Sabastian Sawe became [ https://sub=
+stack.com/redirect/fe851ca6-5222-4bcd-bb82-e91619f568d2?j=3DeyJ1IjoiMmY5dzk=
+ifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc ] the first runner to offic=
+ially complete a marathon in under two hours, finishing in 1:59:30 and brea=
+king the previous world record by over a minute. Ethiopia=E2=80=99s Yomif K=
+ejelcha also achieved a sub-2-hour time, while Uganda=E2=80=99s Jacob Kipli=
+mo placed third with a time still faster than the old record. The milestone=
+ marks a historic breakthrough long pursued in athletics, previously only a=
+chieved under unofficial conditions. Ideal weather, strong fan support, and=
+ advanced running gear all contributed to this landmark moment.
+A Sumatran orangutan was recorded using a canopy rope bridge to cross a roa=
+d for the first time, marking a major conservation milestone. The bridges w=
+ere built to help endangered orangutans safely move between fragmented fore=
+st habitats and avoid traffic danger. After more than two years of waiting,=
+ the sighting confirms the species can adapt to these structures. Conservat=
+ionists hope this success will encourage wider use of rope bridges to prote=
+ct wildlife and support coexistence with human development.
+Phone-free social events are rapidly [ https://substack.com/redirect/bdbf75=
+2b-8780-47e1-b82f-c3ae39e43f61?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxR=
+N2B3r2-7SDNMNdj9kuuicc ] gaining popularity, with participation increasing =
+by 567% globally between 2024 and 2025, according to Eventbrite. The trend =
+is largely driven by Millennials and Gen Z, who are seeking more meaningful=
+, offline connections in response to constant digital engagement. The movem=
+ent has expanded across multiple countries, with especially strong growth i=
+n the U.S. and U.K., where events focus on reducing loneliness and fosterin=
+g real-world interaction. Early 2026 data suggests this shift is continuing=
+, signaling that phone-free gatherings are becoming a mainstream social tre=
+nd rather than a niche activity.
+See you soon.=20
+=E2=80=94 Aaron
+
+Unsubscribe https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9hYXJvbnBhcm5=
+hcy5zdWJzdGFjay5jb20vYWN0aW9uL2Rpc2FibGVfZW1haWw_dG9rZW49ZXlKMWMyVnlYMmxrSW=
+pvME1EY3hPRGszTENKd2IzTjBYMmxrSWpveE9UWXpNRGd6TWpVc0ltbGhkQ0k2TVRjM056Z3hOa=
+lkwTXl3aVpYaHdJam94T0RBNU16VXlOalF6TENKcGMzTWlPaUp3ZFdJdE1UZ3hNREUyTkNJc0lu=
+TjFZaUk2SW1ScGMyRmliR1ZmWlcxaGFXd2lmUS5scS14bVVHNGMxNnc4ZWFudDdpVnpleUVUcS1=
+wZXM4akxsdkQyYzhOOS13IiwicCI6MTk2MzA4MzI1LCJzIjoxODEwMTY0LCJmIjpmYWxzZSwidS=
+I6NDA3MTg5NywiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjIwOTMzOTI2NDMsImlzcyI6InB1Yi0wI=
+iwic3ViIjoibGluay1yZWRpcmVjdCJ9.IM73B4qiT85BgVjMCbgcEI7hzdipQaBNNMFCwVqcQ_8=
+?
+--1ca0add32ae660582a35ba62f040ca0d9a91a7d0ec238e22bcb771beddbd
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html lang=3D"en" dir=3D"ltr" style=3D"scrollbar-width: thin;scrollbar-colo=
+r: rgb(219,219,219)rgb(255,255,255);"><head><meta charset=3D"utf-8"><title>=
+Major Good News: Rape Kit Reform Reaches all 50 States, Kids Hailed as Hero=
+es for Saving Bus, Building Real Community on Press Freedom Day</title><sty=
+le>
+@media (max-width: 1024px) {
+  .typography .pullquote-align-left,
+  .typography.editor .pullquote-align-left,
+  .typography .pullquote-align-right,
+  .typography.editor .pullquote-align-right,
+  .typography .pullquote-align-wide,
+  .typography.editor .pullquote-align-wide,
+  .typography .pullquote-align-center,
+  .typography.editor .pullquote-align-center {
+    float: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .typography .markup table.image-wrapper img,
+  .typography.editor .markup table.image-wrapper img,
+  .typography .markup table.kindle-wrapper img,
+  .typography.editor .markup table.kindle-wrapper img {
+    max-width: 550px;
+  }
+}
+@media (min-width: 1024px) {
+  .typography:not(:has(#toc)) .captioned-image-container figure:has(> a.ima=
+ge2-offset-left),
+  .typography.editor:not(:has(#toc)) .captioned-image-container figure:has(=
+> a.image2-offset-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  .typography:not(:has(#toc)) .captioned-image-container figure:has(> a.ima=
+ge2-offset-right),
+  .typography.editor:not(:has(#toc)) .captioned-image-container figure:has(=
+> a.image2-offset-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (min-width: 1300px) {
+  .typography .captioned-image-container figure:has(> a.image2-offset-left)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  .typography .captioned-image-container figure:has(> a.image2-offset-right=
+),
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (max-width: 1024px) {
+  .typography,
+  .typography.editor {
+    /* Disable offset on mobile/tablet */
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left),
+  .typography .captioned-image-container figure:has(> a.image2-align-right)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right) {
+    float: none;
+    margin: 1em auto;
+    max-width: 100%;
+    width: auto;
+    padding: 0;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left.t=
+hefp),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left.thefp),
+  .typography .captioned-image-container figure:has(> a.image2-align-right.=
+thefp),
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right.thefp) {
+    margin: 1em auto;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-offset-left)=
+,
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-left),
+  .typography .captioned-image-container figure:has(> a.image2-offset-right=
+),
+  .typography.editor .captioned-image-container figure:has(> a.image2-offse=
+t-right) {
+    margin: 1em auto;
+  }
+  .typography .captioned-image-container figure:has(> a.image2-align-left) =
+=2Eimage2-inset,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-left) .image2-inset,
+  .typography .captioned-image-container figure:has(> a.image2-align-right)=
+ .image2-inset,
+  .typography.editor .captioned-image-container figure:has(> a.image2-align=
+-right) .image2-inset {
+    display: block;
+    justify-content: initial;
+  }
+}
+@media (max-width: 768px) {
+  .typography .markup div.sponsorship-campaign-embed,
+  .typography.editor .markup div.sponsorship-campaign-embed {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+  .typography .markup div.sponsorship-campaign-embed:first-child,
+  .typography.editor .markup div.sponsorship-campaign-embed:first-child {
+    margin-top: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.youtube-overlay,
+  .typography.editor .markup div.youtube-overlay,
+  .typography .markup div.vimeo-overlay,
+  .typography.editor .markup div.vimeo-overlay {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 370px) {
+  .typography .markup div.tiktok-wrap,
+  .typography.editor .markup div.tiktok-wrap {
+    width: calc(95vw - 32px);
+    height: calc((95vw - 32px - 2px) / 0.485714);
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.embedded-publication-wrap .embedded-publication.s=
+how-subscribe,
+  .typography.editor .markup div.embedded-publication-wrap .embedded-public=
+ation.show-subscribe {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.subscription-widget-wrap .subscription-widget.sho=
+w-subscribe,
+  .typography.editor .markup div.subscription-widget-wrap .subscription-wid=
+get.show-subscribe,
+  .typography .markup div.subscription-widget-wrap-editor .subscription-wid=
+get.show-subscribe,
+  .typography.editor .markup div.subscription-widget-wrap-editor .subscript=
+ion-widget.show-subscribe,
+  .typography .markup div.captioned-button-wrap .subscription-widget.show-s=
+ubscribe,
+  .typography.editor .markup div.captioned-button-wrap .subscription-widget=
+=2Eshow-subscribe {
+    padding: 0px 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup div.subscription-widget-wrap .subscription-widget.sho=
+w-subscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.subscription-widget-wrap .subscription-wid=
+get.show-subscribe .subscription-widget-subscribe .button,
+  .typography .markup div.subscription-widget-wrap-editor .subscription-wid=
+get.show-subscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.subscription-widget-wrap-editor .subscript=
+ion-widget.show-subscribe .subscription-widget-subscribe .button,
+  .typography .markup div.captioned-button-wrap .subscription-widget.show-s=
+ubscribe .subscription-widget-subscribe .button,
+  .typography.editor .markup div.captioned-button-wrap .subscription-widget=
+=2Eshow-subscribe .subscription-widget-subscribe .button {
+    padding: 10px 12px;
+    min-width: 110px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed,
+  .typography.editor .markup .twitter-embed,
+  .typography .markup .tweet,
+  .typography.editor .markup .tweet {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed .tweet-text,
+  .typography.editor .markup .twitter-embed .tweet-text,
+  .typography .markup .tweet .tweet-text,
+  .typography.editor .markup .tweet .tweet-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed .tweet-photos-container.two,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.two,
+  .typography .markup .tweet .tweet-photos-container.two,
+  .typography.editor .markup .tweet .tweet-photos-container.two,
+  .typography .markup .twitter-embed .tweet-photos-container.three,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.three,
+  .typography .markup .tweet .tweet-photos-container.three,
+  .typography.editor .markup .tweet .tweet-photos-container.three,
+  .typography .markup .twitter-embed .tweet-photos-container.four,
+  .typography.editor .markup .twitter-embed .tweet-photos-container.four,
+  .typography .markup .tweet .tweet-photos-container.four,
+  .typography.editor .markup .tweet .tweet-photos-container.four {
+    height: 200px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed a.expanded-link .expanded-link-img,
+  .typography.editor .markup .twitter-embed a.expanded-link .expanded-link-=
+img,
+  .typography .markup .tweet a.expanded-link .expanded-link-img,
+  .typography.editor .markup .tweet a.expanded-link .expanded-link-img {
+    max-height: 180px;
+  }
+}
+@media (max-width: 650px) {
+  .typography .markup .twitter-embed a.expanded-link .expanded-link-descrip=
+tion,
+  .typography.editor .markup .twitter-embed a.expanded-link .expanded-link-=
+description,
+  .typography .markup .tweet a.expanded-link .expanded-link-description,
+  .typography.editor .markup .tweet a.expanded-link .expanded-link-descript=
+ion {
+    display: none;
+  }
+}
+@media screen and (max-width: 650px) {
+  .typography .markup .apple-podcast-container,
+  .typography.editor .markup .apple-podcast-container {
+    width: unset;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed img.install-substack-app-=
+embed-img,
+  .typography.editor .markup .install-substack-app-embed img.install-substa=
+ck-app-embed-img {
+    margin: 0 auto 16px auto;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed .install-substack-app-emb=
+ed-text,
+  .typography.editor .markup .install-substack-app-embed .install-substack-=
+app-embed-text {
+    margin: 0 0 12px 0;
+    max-width: 100%;
+    width: auto;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .typography .markup .install-substack-app-embed .install-substack-app-emb=
+ed-link,
+  .typography.editor .markup .install-substack-app-embed .install-substack-=
+app-embed-link {
+    display: flex;
+    justify-content: center;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container {
+    height: 38px;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container a.comment {
+    height: 38px;
+    line-height: 38px;
+    padding-right: 10px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .share-button-container .separator {
+    display: block;
+    margin: 0;
+    height: 8px;
+    border-left: none;
+  }
+}
+@media screen and (max-width: 480px) {
+  .share-button-container a.share.first img {
+    padding-left: 0;
+  }
+}
+@media screen and (min-width: 481px) {
+  .share-button-container a.mobile {
+    display: none !important;
+  }
+}
+@media screen and (min-width: 541px) {
+  .settings-add-pub-modal-wrapper .container .add-recommending-pub-modal-co=
+ntainer {
+    padding: 36px;
+    height: 680px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .settings-add-pub-modal-wrapper .container .add-recommending-pub-modal-co=
+ntainer .footer {
+    position: absolute;
+    bottom: 36px;
+    margin: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .header-anchor-parent {
+    display: none;
+  }
+}
+@media screen and (max-width: 768px) {
+  .post {
+    padding: 16px 0 0 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-header .post-label {
+    margin-top: 8px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-header .meta-author-wrap.alternative-meta .meta-right-column =
+=2Epost-meta {
+    margin-top: 6px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .footer-facepile-container {
+    height: 64px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-footer.use-separators {
+    justify-content: center;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .post-footer.next-prev {
+    height: 64px;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-contributor-footer .post-contributor-bio-table {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-table-row {
+    display: flex;
+    flex-direction: row;
+  }
+  .post-contributor-footer .post-contributor-bio-userhead-cell,
+  .post-contributor-footer .post-contributor-bio-body-cell {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-body-cell {
+    flex-grow: 1;
+  }
+  .post-contributor-footer .post-contributor-bio-body-table {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-body-table-row {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-copy-cell,
+  .post-contributor-footer .post-contributor-bio-controls-cell {
+    display: block;
+  }
+  .post-contributor-footer .post-contributor-bio-copy-cell {
+    margin: 0 0 16px 0;
+  }
+  .post-contributor-footer .post-contributor-bio-controls-cell {
+    width: auto;
+  }
+  .post-contributor-footer .post-contributor-bio-controls {
+    margin: auto;
+  }
+  .post-contributor-footer .post-contributor-bio-controls .button.primary {
+    width: 100%;
+  }
+  .post-contributor-footer .post-contributor-bio-text {
+    font-size: 14px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .post-silhouette {
+    padding: 32px 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-title {
+    margin-top: 10.44225025px;
+    height: 120px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-meta {
+    width: 75%;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-silhouette .post-silhouette-meta.with-byline-image {
+    margin: 20px 0;
+  }
+}
+@media screen and (max-width: 650px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item,
+  .post-meta.alternative-meta .post-meta-item {
+    padding-right: 16px;
+  }
+}
+@media screen and (max-width: 370px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item,
+  .post-meta.alternative-meta .post-meta-item {
+    font-size: 14px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .use-theme-bg .post-meta.alternative-meta .post-meta-item.guest-author-pu=
+blication,
+  .post-meta.alternative-meta .post-meta-item.guest-author-publication {
+    display: none;
+  }
+}
+@media screen and (max-width: 370px) {
+  .post-meta .post-meta-item .post-meta-button {
+    height: 36px !important;
+    /* important to override in-line height style on emails */
+  }
+  .post-meta .post-meta-item .post-meta-button .meta-button-label {
+    display: none;
+  }
+  .post-meta .post-meta-item .post-meta-button > svg {
+    margin-right: 0;
+  }
+}
+@media screen and (max-width: 370px) {
+  .post-meta .post-meta-item {
+    font-size: 12px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post .floating-subscribe-button {
+    bottom: 20px;
+    right: 20px;
+  }
+}
+@media (max-width: 1024px) {
+  body .pullquote-align-left,
+  body .pullquote-align-right,
+  body .pullquote-align-wide,
+  body .pullquote-align-center {
+    float: none;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  body .markup table.image-wrapper img,
+  body .markup table.kindle-wrapper img {
+    max-width: 550px;
+  }
+}
+@media (min-width: 1024px) {
+  body:not(:has(#toc)) .captioned-image-container figure:has(> a.image2-off=
+set-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  body:not(:has(#toc)) .captioned-image-container figure:has(> a.image2-off=
+set-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (min-width: 1300px) {
+  body .captioned-image-container figure:has(> a.image2-offset-left) {
+    margin-left: var(--image-offset-margin);
+  }
+  body .captioned-image-container figure:has(> a.image2-offset-right) {
+    margin-right: var(--image-offset-margin);
+  }
+}
+@media (max-width: 1024px) {
+  body {
+    /* Disable offset on mobile/tablet */
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left),
+  body .captioned-image-container figure:has(> a.image2-align-right) {
+    float: none;
+    margin: 1em auto;
+    max-width: 100%;
+    width: auto;
+    padding: 0;
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left.thefp),
+  body .captioned-image-container figure:has(> a.image2-align-right.thefp) =
+{
+    margin: 1em auto;
+  }
+  body .captioned-image-container figure:has(> a.image2-offset-left),
+  body .captioned-image-container figure:has(> a.image2-offset-right) {
+    margin: 1em auto;
+  }
+  body .captioned-image-container figure:has(> a.image2-align-left) .image2=
+-inset,
+  body .captioned-image-container figure:has(> a.image2-align-right) .image=
+2-inset {
+    display: block;
+    justify-content: initial;
+  }
+}
+@media (max-width: 768px) {
+  body .markup div.sponsorship-campaign-embed {
+    margin-top: 24px;
+    margin-bottom: 24px;
+  }
+  body .markup div.sponsorship-campaign-embed:first-child {
+    margin-top: 0px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.youtube-overlay,
+  body .markup div.vimeo-overlay {
+    display: none !important;
+  }
+}
+@media screen and (max-width: 370px) {
+  body .markup div.tiktok-wrap {
+    width: calc(95vw - 32px);
+    height: calc((95vw - 32px - 2px) / 0.485714);
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.embedded-publication-wrap .embedded-publication.show-sub=
+scribe {
+    padding: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.subscription-widget-wrap .subscription-widget.show-subsc=
+ribe,
+  body .markup div.subscription-widget-wrap-editor .subscription-widget.sho=
+w-subscribe,
+  body .markup div.captioned-button-wrap .subscription-widget.show-subscrib=
+e {
+    padding: 0px 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup div.subscription-widget-wrap .subscription-widget.show-subsc=
+ribe .subscription-widget-subscribe .button,
+  body .markup div.subscription-widget-wrap-editor .subscription-widget.sho=
+w-subscribe .subscription-widget-subscribe .button,
+  body .markup div.captioned-button-wrap .subscription-widget.show-subscrib=
+e .subscription-widget-subscribe .button {
+    padding: 10px 12px;
+    min-width: 110px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed,
+  body .markup .tweet {
+    padding: 12px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed .tweet-text,
+  body .markup .tweet .tweet-text {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed .tweet-photos-container.two,
+  body .markup .tweet .tweet-photos-container.two,
+  body .markup .twitter-embed .tweet-photos-container.three,
+  body .markup .tweet .tweet-photos-container.three,
+  body .markup .twitter-embed .tweet-photos-container.four,
+  body .markup .tweet .tweet-photos-container.four {
+    height: 200px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed a.expanded-link .expanded-link-img,
+  body .markup .tweet a.expanded-link .expanded-link-img {
+    max-height: 180px;
+  }
+}
+@media (max-width: 650px) {
+  body .markup .twitter-embed a.expanded-link .expanded-link-description,
+  body .markup .tweet a.expanded-link .expanded-link-description {
+    display: none;
+  }
+}
+@media screen and (max-width: 650px) {
+  body .markup .apple-podcast-container {
+    width: unset;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed img.install-substack-app-embed-i=
+mg {
+    margin: 0 auto 16px auto;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed .install-substack-app-embed-text=
+ {
+    margin: 0 0 12px 0;
+    max-width: 100%;
+    width: auto;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  body .markup .install-substack-app-embed .install-substack-app-embed-link=
+ {
+    display: flex;
+    justify-content: center;
+  }
+}
+@media screen and (min-width: 500px) {
+  body .header a.logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+  }
+}
+@media screen and (max-width: 420px) {
+  body .subscription-receipt table:first-of-type .subscription-amount .subs=
+cription-discount {
+    width: 72px !important;
+  }
+}
+@media screen and (min-width: 481px) {
+  body .share-button-container {
+    height: auto;
+  }
+}
+@media screen and (max-width: 480px) {
+  body .share-button-container .separator {
+    display: block !important;
+    margin: 0 !important;
+    height: 8px !important;
+    border-left: none !important;
+  }
+}
+@media screen and (max-width: 650px) {
+  .digest .item .post-meta-item.audience {
+    display: none;
+  }
+}
+@media screen and (min-width: 500px) {
+  .digest-publication .logo img {
+    width: 42px;
+    height: 42px;
+    border-radius: 8px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .comments-page .container .comment-list .collapsed-reply {
+    margin-left: calc(10 + 32px - 24px);
+  }
+}
+@media screen and (max-width: 650px) {
+  .comment > .comment-list {
+    padding-left: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .finish-magic-login-modal .modal-content .container {
+    padding: 24px 0;
+  }
+}
+@media (max-width: 650px) {
+  .reader2-text-b3 {
+    line-height: 24px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .reader2-text-h4 {
+    line-height: 24px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .user-profile-modal {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .subscribe-widget form.form .sideBySideWrap button.rightButton {
+    padding: 10px 12px;
+  }
+}
+@media screen and (min-width: 541px) {
+  .pub-icon:hover .logo-hover,
+  .feed-item-icon:hover .logo-hover {
+    display: block;
+  }
+}
+@media screen and (max-width: 650px) {
+  .post-ufi.single-full-width-button .post-ufi-button-wrapper {
+    width: 100%;
+    padding: 16px;
+  }
+  .post-ufi.single-full-width-button .post-ufi-button-wrapper:empty {
+    display: none;
+  }
+  .post-ufi.single-full-width-button .post-ufi-button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper-editor {
+    padding: 0;
+  }
+}
+@media screen and (max-width: 768px) {
+  .file-embed-wrapper-editor:active {
+    padding: 0;
+  }
+}
+@media only screen and (max-width: 650px) {
+  .file-embed-button.wide,
+  .file-embed-error-button.wide {
+    display: none;
+  }
+}
+@media only screen and (min-width: 630px) {
+  .file-embed-button.narrow,
+  .file-embed-error-button.narrow {
+    display: none;
+  }
+}
+@media screen and (min-width: 541px) {
+  .audio-player-wrapper .audio-player {
+    min-width: 500px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper .audio-player .audio-player-progress {
+    border-left-width: 16px;
+    border-right-width: 16px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper .audio-player .audio-player-progress .audio-player-=
+progress-bar .audio-player-progress-bar-popup {
+    top: -54px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-progress {
+    border-left-width: 16px;
+    border-right-width: 16px;
+  }
+}
+@media screen and (max-width: 650px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-progress .audio-p=
+layer-progress-bar .audio-player-progress-bar-popup {
+    top: -54px;
+  }
+}
+@media (min-width: 250px) {
+  .audio-player-wrapper-fancy .audio-player {
+    padding: 32px;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: flex;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:last-of-type=
+ {
+    display: block;
+  }
+}
+@media (min-width: 300px) {
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+}
+@media (min-width: 350px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-substack-logo {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-title {
+    margin-top: 16px;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 15%;
+    width: 15%;
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .audio-player-substack-logo {
+    display: block;
+  }
+}
+@media (min-width: 350px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 25%;
+    width: 25%;
+    display: block;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    display: flex;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button:first-of-typ=
+e {
+    display: block;
+  }
+}
+@media (min-width: 400px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 40%;
+    width: 40%;
+  }
+}
+@media (max-width: 400px) {
+  .audio-player-wrapper-fancy .audio-player .btn-group {
+    margin-top: 12px;
+  }
+  .audio-player-wrapper-fancy .audio-player .btn-group .button {
+    font-size: 13px;
+    padding: 6px 12px;
+    height: auto;
+    margin-top: 10px;
+  }
+}
+@media (min-width: 600px) {
+  .audio-player-wrapper-fancy .audio-player .audio-player-hero-image-contai=
+ner {
+    padding-top: 55%;
+    width: 55%;
+  }
+}
+@media (max-width: 650px) {
+  .poll-editor-modal {
+    min-width: calc(100% - 20px);
+  }
+}
+@media (max-width: 750px) {
+  .poll-embed .poll-anchor-target .poll-anchor-copy-button {
+    left: 8px;
+    top: 45px;
+  }
+}</style></head><body class=3D"email-body" style=3D"font-kerning: auto;--im=
+age-offset-margin: -120px;"><img src=3D"https://eotrx.substackcdn.com/o/3b6=
+ee7e32ea9f39f/p.gif?token=3DeyJtIjoiPDIwMjYwNTAzMTM1NjQxLjMuMDA0MDM2YTNkYmQ=
+5YTZiMEBtZzEuc3Vic3RhY2suY29tPiIsInUiOjQwNzE4OTcsInIiOiJtZ3JhbmRAbWFya2dyYW=
+5kLmNvbSIsImQiOiJtZzEuc3Vic3RhY2suY29tIiwicCI6MTk2MzA4MzI1LCJ0IjoicG9kY2Fzd=
+CIsImEiOiJldmVyeW9uZSIsInMiOjE4MTAxNjQsImMiOiJwb3N0IiwiZiI6ZmFsc2UsInBvc2l0=
+aW9uIjoidG9wIiwiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjE3ODA0MDg2NDMsImlzcyI6InB1Yi0=
+wIiwic3ViIjoiZW8ifQ.B2YgCwGIYnMzBRyWUr60Whsjho4F_B5x_oYDjTEhN_w" alt=3D"" w=
+idth=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1=
+px !important;border-width:0 !important;margin-top:0 !important;margin-bott=
+om:0 !important;margin-right:0 !important;margin-left:0 !important;padding-=
+top:0 !important;padding-bottom:0 !important;padding-right:0 !important;pad=
+ding-left:0 !important;"/><div class=3D"preview" style=3D"display:none;font=
+-size:1px;color:#333333;line-height:1px;max-height:0px;max-width:0px;opacit=
+y:0;overflow:hidden;">Watch now (2 mins) | Good morning everyone.</div><div=
+ class=3D"preview" style=3D"display:none;font-size:1px;color:#333333;line-h=
+eight:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &n=
+bsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;=
+&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#819=
+9; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nb=
+sp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&=
+#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199=
+; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbs=
+p; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#=
+847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199;=
+ &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp=
+; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847=
+; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#=
+173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &=
+#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847;=
+ &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#1=
+73;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#=
+8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; =
+&nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#17=
+3;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8=
+199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &n=
+bsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;=
+&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#819=
+9; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nb=
+sp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&=
+#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199=
+; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbs=
+p; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#=
+847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199;=
+ &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp=
+; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847=
+; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#=
+173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &=
+#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847;=
+ &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#1=
+73;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#=
+8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; =
+&nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#17=
+3;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8=
+199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &=
+nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173=
+;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#81=
+99; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &n=
+bsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;=
+&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#819=
+9; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nb=
+sp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&=
+#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199=
+; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbs=
+p; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#=
+847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199;=
+ &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp=
+; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#8=
+47; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; =
+&#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp;=
+ &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#84=
+7; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &=
+#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; &#8199; &#173;&#847; &nbsp; =
+&#8199; &#173;&#847; &nbsp; &#8199; &#173;</div><table class=3D"email-body-=
+container" role=3D"presentation" width=3D"100%" border=3D"0" cellspacing=3D=
+"0" cellpadding=3D"0"><tbody><tr><td></td><td class=3D"content" width=3D"55=
+0"></td><td></td></tr><tr><td></td><td class=3D"content" width=3D"550" alig=
+n=3D"left"><div style=3D"font-size: 16px;line-height: 26px;max-width: 550px=
+;width: 100%;margin: 0 auto;overflow-wrap: break-word;"><table role=3D"pres=
+entation" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><=
+tbody><tr><td align=3D"right" style=3D"height:20px;"><table role=3D"present=
+ation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbo=
+dy><tr><td style=3D"vertical-align:middle;"><span class=3D"pencraft pc-rese=
+t reset-IxiVJZ tw-font-body tw-text-ssm tw-text-substack-secondary" style=
+=3D"font-family: SF Pro Text, -apple-system, system-ui, BlinkMacSystemFont,=
+ Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif, Apple Color Emoji, =
+Segoe UI Emoji, Segoe UI Symbol;font-size: 13px;color: unset;list-style: no=
+ne;text-decoration: unset;margin: 0;"><div class=3D"pencraft pc-reset align=
+-right-VJbKw5 size-12-mmZ61m reset-IxiVJZ" style=3D"list-style: none;color:=
+ unset;text-align: right;font-size: 12px;line-height: 16px;text-decoration:=
+ unset;margin: 0;"><span class=3D"pencraft pc-reset reset-IxiVJZ" translate=
+d=3D"" style=3D"list-style: none;color: unset;text-decoration: unset;margin=
+: 0;">Forwarded this email? <a class=3D"pencraft pc-reset decoration-underl=
+ine-ClTkYc reset-IxiVJZ" href=3D"https://substack.com/redirect/2/eyJlIjoiaH=
+R0cHM6Ly9hYXJvbnBhcm5hcy5zdWJzdGFjay5jb20vc3Vic2NyaWJlP3V0bV9zb3VyY2U9ZW1ha=
+WwmdXRtX2NhbXBhaWduPWVtYWlsLXN1YnNjcmliZSZyPTJmOXc5Jm5leHQ9aHR0cHMlM0ElMkYl=
+MkZhYXJvbnBhcm5hcy5zdWJzdGFjay5jb20lMkZwJTJGbWFqb3ItZ29vZC1uZXdzLXJhcGUta2l=
+0LXJlZm9ybS1yZWFjaGVzIiwicCI6MTk2MzA4MzI1LCJzIjoxODEwMTY0LCJmIjpmYWxzZSwidS=
+I6NDA3MTg5NywiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjIwOTMzOTI2NDMsImlzcyI6InB1Yi0wI=
+iwic3ViIjoibGluay1yZWRpcmVjdCJ9.Hzn5Q2cWqjgCBaoBRpizOL1mtFZTZP6rPQxvQ44LZSs=
+?" style=3D"list-style: none;color: unset;text-decoration: unset;margin: 0;=
+-webkit-text-decoration-line: underline;text-decoration-line: underline;">S=
+ubscribe here</a> for more</span></div></span></td></tr></tbody></table></t=
+d></tr></tbody></table><table role=3D"presentation" width=3D"auto" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"width:100%;"><tbody><tr=
+><td style=3D"vertical-align:middle;width:100%;"><a href=3D"https://substac=
+k.com/app-link/post?publication_id=3D1810164&post_id=3D196308325&utm_source=
+=3Dpodcast-email&play_audio=3Dtrue&r=3D2f9w9&utm_campaign=3Demail-play-on-s=
+ubstack&token=3DeyJ1c2VyX2lkIjo0MDcxODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsImlhdCI=
+6MTc3NzgxNjY0MywiZXhwIjoxNzgwNDA4NjQzLCJpc3MiOiJwdWItMTgxMDE2NCIsInN1YiI6In=
+Bvc3QtcmVhY3Rpb24ifQ.pbGOlDOCYzRFbzYNhyGcVeR4E00_dkC-QcnYARbitEE&utm_conten=
+t=3Dwatch_now_gif"><img src=3D"https://substackcdn.com/image/fetch/$s_!MpYa=
+!,w_1138,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubs=
+tack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F5082a09a-4a90-44a2-916=
+d-0306c6ae3ca0_320x180.gif" alt=3D"Untitled recording (Edited) - 2026-05-03=
+T095323.578.mp4" style=3D"max-width: 550px;border: none;vertical-align: mid=
+dle;width: 100%;border-radius: 12px"></a></td></tr></tbody></table><table r=
+ole=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadd=
+ing=3D"0" style=3D"width:100%;"><tbody><tr><td><div style=3D"font-size: 16p=
+x;line-height: 26px;height: 16px">&nbsp;</div></td></tr><tr height=3D"8"><t=
+d></td></tr><tr><td><table role=3D"presentation" width=3D"auto" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0" style=3D"width:100%;"><tbody><tr><td =
+style=3D"vertical-align:middle;width:100%;"><table class=3D"fullWidth-mgXGs=
+7" role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cell=
+padding=3D"0" style=3D"box-sizing: border-box;width: 100%;min-height: 40px;=
+padding-left: 0;padding-right: 0;"><tbody><tr><td class=3D"fullWidth-mgXGs7=
+ emailButtonTd-o2ymya priority_primary-vWRHI0" align=3D"center" style=3D"bo=
+x-sizing: border-box;width: 100%;min-height: 40px;padding-left: 0;padding-r=
+ight: 0;border-radius: 8px;background-color: #FF0000;"><a class=3D"fullWidt=
+h-mgXGs7 emailButtonA-Ktpg7h" href=3D"https://substack.com/app-link/post?pu=
+blication_id=3D1810164&post_id=3D196308325&utm_source=3Dpodcast-email&play_=
+audio=3Dtrue&r=3D2f9w9&utm_campaign=3Demail-play-on-substack&token=3DeyJ1c2=
+VyX2lkIjo0MDcxODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsImlhdCI6MTc3NzgxNjY0MywiZXhwI=
+joxNzgwNDA4NjQzLCJpc3MiOiJwdWItMTgxMDE2NCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.p=
+bGOlDOCYzRFbzYNhyGcVeR4E00_dkC-QcnYARbitEE&utm_content=3Dwatch_now_button" =
+style=3D"box-sizing: border-box;width: 100%;min-height: 40px;padding-left: =
+0;padding-right: 0;font-family: system-ui,-apple-system,BlinkMacSystemFont,=
+'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI =
+Emoji','Segoe UI Symbol';font-size: 14px;font-weight: 600;letter-spacing: -=
+=2E15px;border-radius: 8px;padding: 12p=
+x 24px;line-height: 1;text-decoration:=
+ none;display: inline-block;color: #ffffff;border: none;"><img src=3D"https=
+://substackcdn.com/image/fetch/$s_!JR-4!,w_26.046511627906977,c_scale,f_png=
+,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FPlayI=
+con%3Fv%3D4%26height%3D32%26fill%3D%2523ffffff%26stroke%3D%2523ffffff%26str=
+okeWidth%3D2" width=3D"13.023255813953488" height=3D"16" style=3D"border: n=
+one;vertical-align: middle;max-width: 13.023255813953488px" alt=3D""><span =
+style=3D"margin-left:8px;vertical-align:middle;color:#ffffff;">Watch now</s=
+pan></a></td></tr></tbody></table></td></tr></tbody></table></td></tr><tr h=
+eight=3D"8"><td></td></tr><tr><td><div style=3D"font-size: 16px;line-height=
+: 26px;height: 16px">&nbsp;</div></td></tr></tbody></table><div class=3D"po=
+st typography" dir=3D"auto" style=3D"--image-offset-margin: -120px;padding:=
+ 32px 0 0 0;font-size: 16px;line-height: 26px;"><div class=3D"post-header" =
+role=3D"region" aria-label=3D"Post header" style=3D"font-size: 16px;line-he=
+ight: 26px;"><h1 class=3D"post-title published title-X77sOw" dir=3D"auto" s=
+tyle=3D"direction: auto;text-align: start;unicode-bidi: isolate;color: rgb(=
+54,55,55);font-family: 'SF Pro Display',-apple-system-headline,system-ui,-a=
+pple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif=
+,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';font-weight: bold;-=
+webkit-font-smoothing: antialiased;-moz-osx-font-smoothing: antialiased;-we=
+bkit-appearance: optimizelegibility;-moz-appearance: optimizelegibility;app=
+earance: optimizelegibility;margin: 0;line-height: 36px;font-size: 32px;"><=
+a href=3D"https://substack.com/app-link/post?publication_id=3D1810164&post_=
+id=3D196308325&utm_source=3Dpost-email-title&utm_campaign=3Demail-post-titl=
+e&isFreemail=3Dfalse&r=3D2f9w9&token=3DeyJ1c2VyX2lkIjo0MDcxODk3LCJwb3N0X2lk=
+IjoxOTYzMDgzMjUsImlhdCI6MTc3NzgxNjY0MywiZXhwIjoxNzgwNDA4NjQzLCJpc3MiOiJwdWI=
+tMTgxMDE2NCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.pbGOlDOCYzRFbzYNhyGcVeR4E00_dkC=
+-QcnYARbitEE" style=3D"color: rgb(54,55,55);text-decoration: none;">Major G=
+ood News: Rape Kit Reform Reaches all 50 States, Kids Hailed as Heroes for =
+Saving Bus, Building Real Community on Press Freedom Day</a></h1><table cla=
+ss=3D"post-meta" role=3D"presentation" width=3D"100%" border=3D"0" cellspac=
+ing=3D"0" cellpadding=3D"0" style=3D"margin: 1em 0;height: 20px;align-items=
+: center;"><tbody><tr><td><table role=3D"presentation" width=3D"auto" borde=
+r=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td><table role=3D"p=
+resentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0=
+"><tbody><tr><td style=3D"vertical-align:middle;"><div class=3D"pencraft pc=
+-reset color-primary-zABazT line-height-20-t4M0El font-meta-MWBumP size-11-=
+NuY2Zx weight-medium-fw81nC transform-uppercase-yKDgcq reset-IxiVJZ meta-Eg=
+zBVA custom-css-email-post-author" style=3D"list-style: none;font-size: 11p=
+x;line-height: 20px;text-decoration: unset;color: rgb(54,55,55);margin: 0;f=
+ont-family: 'SF Compact',-apple-system,system-ui,-apple-system,BlinkMacSyst=
+emFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Se=
+goe UI Emoji','Segoe UI Symbol';font-weight: 500;text-transform: uppercase;=
+letter-spacing: .2px;"><a class=3D"pencraft pc-reset color-primary-zABazT l=
+ine-height-20-t4M0El font-meta-MWBumP size-11-NuY2Zx weight-medium-fw81nC t=
+ransform-uppercase-yKDgcq reset-IxiVJZ meta-EgzBVA" style=3D"list-style: no=
+ne;color: rgb(54,55,55);margin: 0;font-size: 11px;line-height: 20px;font-fa=
+mily: 'SF Compact',-apple-system,system-ui,-apple-system,BlinkMacSystemFont=
+,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI=
+ Emoji','Segoe UI Symbol';font-weight: 500;text-transform: uppercase;letter=
+-spacing: .2px;text-decoration: none" href=3D"https://substack.com/@aaronpa=
+rnas">Aaron Parnas</a></div></td></tr></tbody></table></td></tr><tr><td><ta=
+ble role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0"><tbody><tr><td style=3D"vertical-align:middle;"><div class=
+=3D"pencraft pc-reset color-secondary-ls1g8s line-height-20-t4M0El font-met=
+a-MWBumP size-11-NuY2Zx weight-medium-fw81nC transform-uppercase-yKDgcq res=
+et-IxiVJZ meta-EgzBVA" style=3D"list-style: none;font-size: 11px;line-heigh=
+t: 20px;text-decoration: unset;color: rgb(119,119,119);margin: 0;font-famil=
+y: 'SF Compact',-apple-system,system-ui,-apple-system,BlinkMacSystemFont,'S=
+egoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Em=
+oji','Segoe UI Symbol';font-weight: 500;text-transform: uppercase;letter-sp=
+acing: .2px;"><time datetime=3D"2026-05-03T13:56:41.616Z">May 3</time></div=
+></td></tr></tbody></table></td></tr></tbody></table></td><td align=3D"righ=
+t"><table role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0"><tbody><tr><td style=3D"vertical-align:middle;"><a hre=
+f=3D"https://substack.com/@aaronparnas"><img class=3D"custom-css-email-avat=
+ar avatar-QIQ5yR" src=3D"https://substackcdn.com/image/fetch/$s_!mOAW!,f_au=
+to,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.am=
+azonaws.com%2Fpublic%2Fimages%2F02e468d5-e2de-46c1-870c-d6502a65bdb0_400x40=
+0.jpeg" style=3D"box-sizing: border-box;max-width: 550px;border: none;verti=
+cal-align: middle;width: 40px;height: 40px;min-width: 40px;min-height: 40px=
+;object-fit: cover;margin: 0px;display: inline;border-radius: 50%" width=3D=
+"40" height=3D"40"></a></td></tr></tbody></table></td></tr></tbody></table>=
+<table class=3D"email-ufi-2-top" role=3D"presentation" width=3D"100%" borde=
+r=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"border-top: 1px solid =
+rgb(0,0,0,.1);border-bottom: 1px solid rgb(0,0,0,.1);min-width: 100%;"><tbo=
+dy><tr height=3D"16"><td height=3D"16" style=3D"font-size:0px;line-height:0=
+;">&nbsp;</td></tr><tr><td><table role=3D"presentation" width=3D"100%" bord=
+er=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td><table role=3D"=
+presentation" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0"><tbody><tr><td style=3D"vertical-align:middle;"><table role=3D"presentat=
+ion" width=3D"38" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><=
+tr><td align=3D"center"><a class=3D"email-icon-button" href=3D"https://subs=
+tack.com/app-link/post?publication_id=3D1810164&post_id=3D196308325&utm_sou=
+rce=3Dsubstack&isFreemail=3Dfalse&submitLike=3Dtrue&token=3DeyJ1c2VyX2lkIjo=
+0MDcxODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsInJlYWN0aW9uIjoi4p2kIiwiaWF0IjoxNzc3OD=
+E2NjQzLCJleHAiOjE3ODA0MDg2NDMsImlzcyI6InB1Yi0xODEwMTY0Iiwic3ViIjoicmVhY3Rpb=
+24ifQ.sHKmav3LPrdHHfMOLschs5NvqfGNN95pJweT2jbjbNA&utm_medium=3Demail&utm_ca=
+mpaign=3Demail-reaction&r=3D2f9w9" style=3D"font-family: system-ui,-apple-s=
+ystem,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Appl=
+e Color Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inline-block;fon=
+t-weight: 500;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;text-tr=
+ansform: uppercase;font-size: 12px;line-height: 1;padding: 9px 0;text-decor=
+ation: none;color: rgb(119,119,119);min-width: 38px;box-sizing: border-box;=
+width: 38px"><img class=3D"icon" src=3D"https://substackcdn.com/image/fetch=
+/$s_!PeVs!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F%=
+2Fsubstack.com%2Ficon%2FLucideHeart%3Fv%3D4%26height%3D36%26fill%3Dnone%26s=
+troke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" style=3D"=
+border: none;vertical-align: middle;max-width: 18px" alt=3D""></a></td></tr=
+></tbody></table></td><td width=3D"8" style=3D"min-width:8px;"></td><td sty=
+le=3D"vertical-align:middle;"><table role=3D"presentation" width=3D"38" bor=
+der=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"cente=
+r"><a class=3D"email-icon-button" href=3D"https://substack.com/app-link/pos=
+t?publication_id=3D1810164&post_id=3D196308325&utm_source=3Dsubstack&utm_me=
+dium=3Demail&isFreemail=3Dfalse&comments=3Dtrue&token=3DeyJ1c2VyX2lkIjo0MDc=
+xODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsImlhdCI6MTc3NzgxNjY0MywiZXhwIjoxNzgwNDA4Nj=
+QzLCJpc3MiOiJwdWItMTgxMDE2NCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.pbGOlDOCYzRFbz=
+YNhyGcVeR4E00_dkC-QcnYARbitEE&r=3D2f9w9&utm_campaign=3Demail-half-magic-com=
+ments&action=3Dpost-comment&utm_source=3Dsubstack&utm_medium=3Demail" style=
+=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Robo=
+to,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe U=
+I Symbol';display: inline-block;font-weight: 500;border: 1px solid rgb(0,0,=
+0,.1);border-radius: 9999px;text-transform: uppercase;font-size: 12px;line-=
+height: 1;padding: 9px 0;text-decoration: none;color: rgb(119,119,119);min-=
+width: 38px;box-sizing: border-box;width: 38px"><img class=3D"icon" src=3D"=
+https://substackcdn.com/image/fetch/$s_!x1tS!,w_36,c_scale,f_png,q_auto:goo=
+d,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FLucideComments%3=
+Fv%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2=
+" width=3D"18" height=3D"18" style=3D"border: none;vertical-align: middle;m=
+ax-width: 18px" alt=3D""></a></td></tr></tbody></table></td><td width=3D"8"=
+ style=3D"min-width:8px;"></td><td style=3D"vertical-align:middle;"><table =
+role=3D"presentation" width=3D"38" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0"><tbody><tr><td align=3D"center"><a class=3D"email-icon-button" hre=
+f=3D"https://substack.com/app-link/post?publication_id=3D1810164&post_id=3D=
+196308325&utm_source=3Dsubstack&utm_medium=3Demail&utm_content=3Dshare&utm_=
+campaign=3Demail-share&action=3Dshare&triggerShare=3Dtrue&isFreemail=3Dfals=
+e&r=3D2f9w9&token=3DeyJ1c2VyX2lkIjo0MDcxODk3LCJwb3N0X2lkIjoxOTYzMDgzMjUsIml=
+hdCI6MTc3NzgxNjY0MywiZXhwIjoxNzgwNDA4NjQzLCJpc3MiOiJwdWItMTgxMDE2NCIsInN1Yi=
+I6InBvc3QtcmVhY3Rpb24ifQ.pbGOlDOCYzRFbzYNhyGcVeR4E00_dkC-QcnYARbitEE" style=
+=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Robo=
+to,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe U=
+I Symbol';display: inline-block;font-weight: 500;border: 1px solid rgb(0,0,=
+0,.1);border-radius: 9999px;text-transform: uppercase;font-size: 12px;line-=
+height: 1;padding: 9px 0;text-decoration: none;color: rgb(119,119,119);min-=
+width: 38px;box-sizing: border-box;width: 38px"><img class=3D"icon" src=3D"=
+https://substackcdn.com/image/fetch/$s_!_L14!,w_36,c_scale,f_png,q_auto:goo=
+d,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2FLucideShare2%3Fv=
+%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2" =
+width=3D"18" height=3D"18" style=3D"border: none;vertical-align: middle;max=
+-width: 18px" alt=3D""></a></td></tr></tbody></table></td><td width=3D"8" s=
+tyle=3D"min-width:8px;"></td><td style=3D"vertical-align:middle;"><table ro=
+le=3D"presentation" width=3D"38" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0"><tbody><tr><td align=3D"center"><a class=3D"email-icon-button" href=
+=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9vcGVuLnN1YnN0YWNrLmN=
+vbS9wdWIvYWFyb25wYXJuYXMvcC9tYWpvci1nb29kLW5ld3MtcmFwZS1raXQtcmVmb3JtLXJlYW=
+NoZXM_dXRtX3NvdXJjZT1zdWJzdGFjayZ1dG1fbWVkaXVtPWVtYWlsJnV0bV9jYW1wYWlnbj1lb=
+WFpbC1yZXN0YWNrLWNvbW1lbnQmYWN0aW9uPXJlc3RhY2stY29tbWVudCZyPTJmOXc5JnRva2Vu=
+PWV5SjFjMlZ5WDJsa0lqbzBNRGN4T0RrM0xDSndiM04wWDJsa0lqb3hPVFl6TURnek1qVXNJbWx=
+oZENJNk1UYzNOemd4TmpZME15d2laWGh3SWpveE56Z3dOREE0TmpRekxDSnBjM01pT2lKd2RXSX=
+RNVGd4TURFMk5DSXNJbk4xWWlJNkluQnZjM1F0Y21WaFkzUnBiMjRpZlEucGJHT2xET0NZelJGY=
+npZTmh5R2NWZVI0RTAwX2RrQy1RY25ZQVJiaXRFRSIsInAiOjE5NjMwODMyNSwicyI6MTgxMDE2=
+NCwiZiI6ZmFsc2UsInUiOjQwNzE4OTcsImlhdCI6MTc3NzgxNjY0MywiZXhwIjoyMDkzMzkyNjQ=
+zLCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.1jUPYxaWQG6S9jYc5MQ0EwR=
+Q6xuudUNLHn2C5monxmU?&utm_source=3Dsubstack&utm_medium=3Demail" style=3D"fo=
+nt-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Hel=
+vetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symb=
+ol';display: inline-block;font-weight: 500;border: 1px solid rgb(0,0,0,.1);=
+border-radius: 9999px;text-transform: uppercase;font-size: 12px;line-height=
+: 1;padding: 9px 0;text-decoration: none;color: rgb(119,119,119);min-width:=
+ 38px;box-sizing: border-box;width: 38px"><img class=3D"icon" src=3D"https:=
+//substackcdn.com/image/fetch/$s_!ubXF!,w_36,c_scale,f_png,q_auto:good,fl_p=
+rogressive:steep/https%3A%2F%2Fsubstack.com%2Ficon%2Fnotes__NoteRestackIcon=
+%3Fv%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2523808080%26strokeWidth%3=
+D2%26strokeLinecap%3Dround%26strokeLinejoin%3Dround" width=3D"18" height=3D=
+"18" alt=3D"" style=3D"max-width: 550px;border: none !important;vertical-al=
+ign: middle;"></a></td></tr></tbody></table></td></tr></tbody></table></td>=
+<td align=3D"right"><table role=3D"presentation" width=3D"auto" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td style=3D"vertical-alig=
+n:middle;"><table role=3D"presentation" width=3D"auto" border=3D"0" cellspa=
+cing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"center"><a class=3D"em=
+ail-button-outline" href=3D"https://open.substack.com/pub/aaronparnas/p/maj=
+or-good-news-rape-kit-reform-reaches?utm_source=3Demail&redirect=3Dapp-stor=
+e&utm_campaign=3Demail-read-in-app" style=3D"font-family: system-ui,-apple-=
+system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'App=
+le Color Emoji','Segoe UI Emoji','Segoe UI Symbol';display: inline-block;fo=
+nt-weight: 500;border: 1px solid rgb(0,0,0,.1);border-radius: 9999px;text-t=
+ransform: uppercase;font-size: 12px;line-height: 12px;padding: 9px 14px;tex=
+t-decoration: none;color: rgb(119,119,119);"><div class=3D"email-button-spa=
+cer" style=3D"font-size: 16px;line-height: 26px;display: inline-block;verti=
+cal-align: middle;max-width: 0;min-height: 18px;"></div><span class=3D"emai=
+l-button-text" style=3D"vertical-align: middle;margin-right: 4px">READ IN A=
+PP</span><img class=3D"icon text-icon" src=3D"https://substackcdn.com/image=
+/fetch/$s_!ET-_!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%=
+3A%2F%2Fsubstack.com%2Ficon%2FLucideArrowUpRight%3Fv%3D4%26height%3D36%26fi=
+ll%3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"=
+18" style=3D"min-width: 18px;min-height: 18px;border: none;vertical-align: =
+middle;margin-right: 0;margin-left: 0;max-width: 18px" alt=3D""></a></td></=
+tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></td=
+></tr><tr height=3D"16"><td height=3D"16" style=3D"font-size:0px;line-heigh=
+t:0;">&nbsp;</td></tr></tbody></table></div></div><div class=3D"post typogr=
+aphy" dir=3D"auto" style=3D"--image-offset-margin: -120px;padding: 32px 0 0=
+ 0;font-size: 16px;line-height: 26px;"><div class=3D"body markup" dir=3D"au=
+to" style=3D"text-align: initial;font-size: 16px;line-height: 26px;width: 1=
+00%;word-break: break-word;margin-bottom: 16px;"><p style=3D"margin: 0 0 20=
+px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;margin-top: 0;"=
+>Good morning everyone. I&#8217;ve said it before and I will say it again: =
+no matter what happens, Sunday morning is reserved for good news only. This=
+ Sunday is no different. Every weekend, and especially Saturdays this year,=
+ seems to bring a wave of chaos. Whether it is war abroad or shocking headl=
+ines dominating the cycle, it can feel relentless. That is exactly why toda=
+y is focused on something different. Today is about good news.</p><p style=
+=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16=
+px;">As always, I invite you to comment one piece of good news that happene=
+d to you this week and share this so others can do the same. For me, the go=
+od news is that my daughter is sleeping a little longer. I am also seeing r=
+eal community being built here, and it is exciting to watch. Today is World=
+ Press Freedom Day, and I am proud to have you all by my side as we support=
+ an independent and strong press.</p><p style=3D"margin: 0 0 20px 0;color: =
+rgb(54,55,55);line-height: 26px;font-size: 16px;"><span>When I say we canno=
+t normalize what we are seeing in this country, I mean it. I refuse to acce=
+pt it as routine. </span><strong><a href=3D"https://substack.com/redirect/d=
+6146cb2-bf4e-4c90-9b6d-1a97cffd04de?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7=
+ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: rgb(54,55,55);text-decoration:=
+ underline;">Instead, I choose to make space for something better, and I am=
+ grateful to have you here with me. If you can, consider subscribing, upgra=
+ding, or gifting a subscription to support this work. More updates soon.</a=
+></strong></p><div class=3D"subscribe-widget is-signed-up is-fully-subscrib=
+ed" data-component-name=3D"SubscribeWidget" style=3D"margin: 0 0 1em;direct=
+ion: ltr;font-size: 16px;line-height: 26px;"><div class=3D"pencraft pc-rese=
+t button-wrapper" style=3D"text-decoration: unset;list-style: none;font-siz=
+e: 16px;line-height: 26px;text-align: center;cursor: pointer;border-radius:=
+ 4px;"><a class=3D"button subscribe-btn outline" href=3D"https://substack.c=
+om/redirect/2/eyJlIjoiaHR0cHM6Ly9hYXJvbnBhcm5hcy5zdWJzdGFjay5jb20vYWNjb3Vud=
+CIsInAiOjE5NjMwODMyNSwicyI6MTgxMDE2NCwiZiI6ZmFsc2UsInUiOjQwNzE4OTcsImlhdCI6=
+MTc3NzgxNjY0MywiZXhwIjoyMDkzMzkyNjQzLCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmV=
+kaXJlY3QifQ.PvIWjAUCbIizA9mi6Vo6UKsIfxbCabR1CRCNMtKkXzI?" style=3D"font-fam=
+ily: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica=
+,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';di=
+splay: inline-block;box-sizing: border-box;cursor: pointer;border-radius: 8=
+px;font-size: 14px;line-height: 20px;font-weight: 600;text-align: center;ba=
+ckground-color: transparent;opacity: 1;outline: none;white-space: nowrap;te=
+xt-decoration: none !important;border: 1px solid #ff0000;margin: 0 auto;bac=
+kground: transparent;color: #ff0000;padding: 12px 20px;height: auto;"><img =
+class=3D"check-icon static" src=3D"https://substackcdn.com/image/fetch/$s_!=
+c-5S!,w_40,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsub=
+stack.com%2Ficon%2FLucideCheck%3Fv%3D4%26height%3D40%26fill%3Dtransparent%2=
+6stroke%3D%2523FF0000%26strokeWidth%3D3.6" width=3D"20" height=3D"20" style=
+=3D"border: none;vertical-align: middle;-ms-interpolation-mode: bicubic;hei=
+ght: auto;display: inline-block;margin: -2px 8px 0 0;max-width: 20px" alt=
+=3D""><span style=3D"text-decoration: none;">Subscribed</span></a></div></d=
+iv><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line-height: 26px;fo=
+nt-size: 16px;">Here&#8217;s the good news:</p><ul style=3D"margin-top: 0;p=
+adding: 0;"><li style=3D"margin: 8px 0 0 32px;mso-special-format: bullet;">=
+<p style=3D"color: rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-siz=
+ing: border-box;padding-left: 4px;font-size: 16px;margin: 0;">Mariska Hargi=
+tay&#8217;s Joyful Heart Foundation has reached a major milestone through i=
+ts End the Backlog campaign, successfully helping pass rape kit reform laws=
+ in all 50 U.S. states, Washington, D.C., and Puerto Rico after 16 years of=
+ advocacy. The campaign promotes six key reforms, including mandatory testi=
+ng of all rape kits, statewide tracking systems, and dedicated funding to p=
+revent future backlogs. Inspired by her role on Law &amp; Order: Special Vi=
+ctims Unit, Hargitay founded the organization to improve responses to sexua=
+l violence and support survivors. The final step came when Maine adopted at=
+ least one reform pillar, marking a nationwide breakthrough. Hargitay credi=
+ted survivors, advocates, and lawmakers for the progress while emphasizing =
+that the work to transform the system is ongoing.</p></li></ul><div class=
+=3D"captioned-image-container-static" style=3D"font-size: 16px;line-height:=
+ 26px;margin: 32px auto;"><figure style=3D"width: 100%;margin: 0 auto;"><ta=
+ble class=3D"image-wrapper" width=3D"100%" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0" data-component-name=3D"Image2ToDOMStatic" style=3D"mso-pad=
+ding-alt: 1em 0 1.6em;"><tbody><tr><td style=3D"text-align: center;"></td><=
+td class=3D"content" align=3D"left" width=3D"1080" style=3D"text-align: cen=
+ter;"><a class=3D"image-link" target=3D"_blank" href=3D"https://substack.co=
+m/redirect/d7c306ab-889f-49f6-8079-2c0fa0fc1191?j=3DeyJ1IjoiMmY5dzkifQ.hair=
+b26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"position: relative;flex-d=
+irection: column;align-items: center;padding: 0;width: auto;height: auto;bo=
+rder: none;text-decoration: none;display: block;margin: 0;"><img class=3D"w=
+ide-image" data-attrs=3D"{&quot;src&quot;:&quot;https://substack-post-media=
+=2Es3.amazonaws.com/public/images/d76ba=
+06b-22e2-4759-9ec4-b7272b6e76af_1080x1=
+256.png&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&=
+quot;imageSize&quot;:null,&quot;height&quot;:1256,&quot;width&quot;:1080,&q=
+uot;resizeWidth&quot;:null,&quot;bytes&quot;:1393685,&quot;alt&quot;:null,&=
+quot;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quo=
+t;:null,&quot;belowTheFold&quot;:false,&quot;topImage&quot;:true,&quot;inte=
+rnalRedirect&quot;:&quot;https://aaronparnas.substack.com/i/196308325?img=
+=3Dhttps%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd=
+76ba06b-22e2-4759-9ec4-b7272b6e76af_1080x1256.png&quot;,&quot;isProcessing&=
+quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}" alt=3D"" widt=
+h=3D"550" height=3D"639.6296296296297" src=3D"https://substackcdn.com/image=
+/fetch/$s_!UiGQ!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/htt=
+ps%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fd76ba06=
+b-22e2-4759-9ec4-b7272b6e76af_1080x1256.png" style=3D"border: none !importa=
+nt;vertical-align: middle;display: block;-ms-interpolation-mode: bicubic;he=
+ight: auto;margin-bottom: 0;width: auto !important;max-width: 100% !importa=
+nt;margin: 0 auto;"></a></td><td style=3D"text-align: center;"></td></tr></=
+tbody></table></figure></div><ul style=3D"margin-top: 0;padding: 0;"><li st=
+yle=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"color:=
+ rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;pa=
+dding-left: 4px;font-size: 16px;margin: 0;">During a Stanley Cup playoff ga=
+me in Buffalo, fans created a memorable moment when singer Cami Clune&#8217=
+;s microphone cut out while performing &#8220;O Canada,&#8221; prompting th=
+ousands in the crowd to finish the anthem together. The spontaneous act of =
+unity moved players and highlighted Buffalo&#8217;s long-standing tradition=
+ of singing both the U.S. and Canadian national anthems due to its proximit=
+y to the border. Despite the Buffalo Sabres losing that game, they went on =
+to win the playoff series, marking their first series victory since 2007. <=
+/p></li></ul><a class=3D"youtube-wrap" href=3D"https://substack.com/redirec=
+t/2325bdf7-27c2-4d61-9457-f5b32633a239?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rv=
+qe7ynwxRN2B3r2-7SDNMNdj9kuuicc" target=3D"_blank" data-component-name=3D"Yo=
+utube2ToDOMStatic" style=3D"display: block;margin: 32px 0;"><img src=3D"htt=
+ps://substackcdn.com/image/youtube/w_728,c_limit/l_youtube_play_qyqt8q,w_12=
+0/PdFvUMesJzA" style=3D"border: none !important;vertical-align: middle;-ms-=
+interpolation-mode: bicubic;max-width: 100%;height: auto;margin: 0 auto;dis=
+play: block;width: 100%;"></a><ul style=3D"margin-top: 0;padding: 0;"><li s=
+tyle=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"color=
+: rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;p=
+adding-left: 4px;font-size: 16px;margin: 0;">Lawrence Santucci, recognized =
+as the oldest TSA officer in the U.S., was surprised with a 90th birthday c=
+elebration by colleagues, friends, and family at John Wayne Airport. He has=
+ worked there since 2008, becoming known for his positive attitude and dedi=
+cation to helping passengers and mentoring coworkers. Santucci, a former Ar=
+my serviceman, credits his long career to his love of people and strong sen=
+se of purpose. Despite his milestone age, he has no plans to retire, saying=
+ he prefers to stay active and continue serving others.</p></li></ul><div c=
+lass=3D"captioned-image-container-static" style=3D"font-size: 16px;line-hei=
+ght: 26px;margin: 32px auto;"><figure style=3D"width: 100%;margin: 0 auto;"=
+><table class=3D"image-wrapper" width=3D"100%" border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0" data-component-name=3D"Image2ToDOMStatic" style=3D"mso=
+-padding-alt: 1em 0 1.6em;"><tbody><tr><td style=3D"text-align: center;"></=
+td><td class=3D"content" align=3D"left" width=3D"1456" style=3D"text-align:=
+ center;"><a class=3D"image-link" target=3D"_blank" href=3D"https://substac=
+k.com/redirect/d159e149-b5f0-4175-97ee-05a7f131d8be?j=3DeyJ1IjoiMmY5dzkifQ.=
+hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"position: relative;fl=
+ex-direction: column;align-items: center;padding: 0;width: auto;height: aut=
+o;border: none;text-decoration: none;display: block;margin: 0;"><img class=
+=3D"wide-image" data-attrs=3D"{&quot;src&quot;:&quot;https://substack-post-=
+media.s3.amazonaws.com/public/images/856addf1-da04-4d9b-bade-b3c0ba37a3b0_1=
+600x900.png&quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:nu=
+ll,&quot;imageSize&quot;:null,&quot;height&quot;:819,&quot;width&quot;:1456=
+,&quot;resizeWidth&quot;:null,&quot;bytes&quot;:1180544,&quot;alt&quot;:nul=
+l,&quot;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&=
+quot;:null,&quot;belowTheFold&quot;:true,&quot;topImage&quot;:false,&quot;i=
+nternalRedirect&quot;:&quot;https://aaronparnas.substack.com/i/196308325?im=
+g=3Dhttps%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F=
+856addf1-da04-4d9b-bade-b3c0ba37a3b0_1600x900.png&quot;,&quot;isProcessing&=
+quot;:false,&quot;align&quot;:null,&quot;offset&quot;:false}" alt=3D"" widt=
+h=3D"550" height=3D"309.375" src=3D"https://substackcdn.com/image/fetch/$s_=
+!p0KE!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2=
+Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F856addf1-da04-4d9=
+b-bade-b3c0ba37a3b0_1600x900.png" style=3D"border: none !important;vertical=
+-align: middle;display: block;-ms-interpolation-mode: bicubic;height: auto;=
+margin-bottom: 0;width: auto !important;max-width: 100% !important;margin: =
+0 auto;"></a></td><td style=3D"text-align: center;"></td></tr></tbody></tab=
+le></figure></div><ul style=3D"margin-top: 0;padding: 0;"><li style=3D"marg=
+in: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"color: rgb(54,55,=
+55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;padding-left:=
+ 4px;font-size: 16px;margin: 0;"><span>A Michigan guitar </span><a href=3D"=
+https://substack.com/redirect/df458d1f-6176-4f7b-bc85-da59b1702acf?j=3DeyJ1=
+IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color:=
+ rgb(54,55,55);text-decoration: underline;">teacher</a><span>, James Lenger=
+, has developed a therapy program to help people with Parkinson&#8217;s dis=
+ease improve motor skills through playing guitar. His 12-week &#8220;Therap=
+laying&#8221; program builds on his earlier invention, Strum Perfect, which=
+ stabilizes hand movements for easier strumming. Students report benefits l=
+ike improved finger control and muscle memory, helping ease some symptoms o=
+f the condition. Lenger is also collaborating with medical researchers to e=
+xplore how music-based therapy can support people with Parkinson&#8217;s an=
+d other movement disorders.</span></p></li></ul><div class=3D"captioned-ima=
+ge-container-static" style=3D"font-size: 16px;line-height: 26px;margin: 32p=
+x auto;"><figure style=3D"width: 100%;margin: 0 auto;"><table class=3D"imag=
+e-wrapper" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+data-component-name=3D"Image2ToDOMStatic" style=3D"mso-padding-alt: 1em 0 1=
+=2E6em;"><tbody><tr><td style=3D"text-a=
+lign: center;"></td><td class=3D"conte=
+nt" align=3D"left" width=3D"1342" style=3D"text-align: center;"><a class=3D=
+"image-link" target=3D"_blank" href=3D"https://substack.com/redirect/ab30e1=
+f1-08d7-437b-abb5-da5eb1203131?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxR=
+N2B3r2-7SDNMNdj9kuuicc" style=3D"position: relative;flex-direction: column;=
+align-items: center;padding: 0;width: auto;height: auto;border: none;text-d=
+ecoration: none;display: block;margin: 0;"><img class=3D"wide-image" data-a=
+ttrs=3D"{&quot;src&quot;:&quot;https://substack-post-media.s3.amazonaws.com=
+/public/images/94915b6c-773e-4559-b513-e14792383a7b_1342x872.png&quot;,&quo=
+t;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&quot;imageSize&quo=
+t;:null,&quot;height&quot;:872,&quot;width&quot;:1342,&quot;resizeWidth&quo=
+t;:null,&quot;bytes&quot;:1544764,&quot;alt&quot;:null,&quot;title&quot;:nu=
+ll,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quot;:null,&quot;below=
+TheFold&quot;:true,&quot;topImage&quot;:false,&quot;internalRedirect&quot;:=
+&quot;https://aaronparnas.substack.com/i/196308325?img=3Dhttps%3A%2F%2Fsubs=
+tack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F94915b6c-773e-4559-b51=
+3-e14792383a7b_1342x872.png&quot;,&quot;isProcessing&quot;:false,&quot;alig=
+n&quot;:null,&quot;offset&quot;:false}" alt=3D"" width=3D"550" height=3D"35=
+7.37704918032784" src=3D"https://substackcdn.com/image/fetch/$s_!nR8W!,w_11=
+00,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-p=
+ost-media.s3.amazonaws.com%2Fpublic%2Fimages%2F94915b6c-773e-4559-b513-e147=
+92383a7b_1342x872.png" style=3D"border: none !important;vertical-align: mid=
+dle;display: block;-ms-interpolation-mode: bicubic;height: auto;margin-bott=
+om: 0;width: auto !important;max-width: 100% !important;margin: 0 auto;"></=
+a></td><td style=3D"text-align: center;"></td></tr></tbody></table></figure=
+></div><ul style=3D"margin-top: 0;padding: 0;"><li style=3D"margin: 8px 0 0=
+ 32px;mso-special-format: bullet;"><p style=3D"color: rgb(54,55,55);line-he=
+ight: 26px;margin-bottom: 0;box-sizing: border-box;padding-left: 4px;font-s=
+ize: 16px;margin: 0;"><span>A heartwarming viral </span><a href=3D"https://=
+substack.com/redirect/ea62b8f2-d4d9-4f98-ac26-8bf08745073f?j=3DeyJ1IjoiMmY5=
+dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: rgb(54,=
+55,55);text-decoration: underline;">moment</a><span> showed a performer dre=
+ssed as Woody from Toy Story communicating in American Sign Language with a=
+ deaf girl during a meet-and-greet, after realizing she couldn&#8217;t hear=
+=2E The interaction, shared by her moth=
+er Jessica Moore on TikTok, quickly ga=
+ined over a million views. Though brief, the exchange made a lasting impact=
+, with the performer&#8217;s thoughtful gesture making the child&#8217;s da=
+y. The moment resonated widely as a touching example of kindness and inclus=
+ion.</span></p></li></ul><div class=3D"captioned-image-container-static" st=
+yle=3D"font-size: 16px;line-height: 26px;margin: 32px auto;"><figure style=
+=3D"width: 100%;margin: 0 auto;"><table class=3D"image-wrapper" width=3D"10=
+0%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" data-component-name=3D=
+"Image2ToDOMStatic" style=3D"mso-padding-alt: 1em 0 1.6em;"><tbody><tr><td =
+style=3D"text-align: center;"></td><td class=3D"content" align=3D"left" wid=
+th=3D"886" style=3D"text-align: center;"><a class=3D"image-link" target=3D"=
+_blank" href=3D"https://substack.com/redirect/e2496686-3197-4ddb-967e-a0c80=
+d90b809?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc"=
+ style=3D"position: relative;flex-direction: column;align-items: center;pad=
+ding: 0;width: auto;height: auto;border: none;text-decoration: none;display=
+: block;margin: 0;"><img class=3D"wide-image" data-attrs=3D"{&quot;src&quot=
+;:&quot;https://substack-post-media.s3.amazonaws.com/public/images/bd39fe1e=
+-642c-48ad-9df4-8597a566288a_886x526.png&quot;,&quot;srcNoWatermark&quot;:n=
+ull,&quot;fullscreen&quot;:null,&quot;imageSize&quot;:null,&quot;height&quo=
+t;:526,&quot;width&quot;:886,&quot;resizeWidth&quot;:null,&quot;bytes&quot;=
+:1018856,&quot;alt&quot;:null,&quot;title&quot;:null,&quot;type&quot;:&quot=
+;image/png&quot;,&quot;href&quot;:null,&quot;belowTheFold&quot;:true,&quot;=
+topImage&quot;:false,&quot;internalRedirect&quot;:&quot;https://aaronparnas=
+=2Esubstack.com/i/196308325?img=3Dhttps%=
+3A%2F%2Fsubstack-post-media.s3.amazon=
+aws.com%2Fpublic%2Fimages%2Fbd39fe1e-642c-48ad-9df4-8597a566288a_886x526.pn=
+g&quot;,&quot;isProcessing&quot;:false,&quot;align&quot;:null,&quot;offset&=
+quot;:false}" alt=3D"" width=3D"550" height=3D"326.5237020316027" src=3D"ht=
+tps://substackcdn.com/image/fetch/$s_!0Jgh!,w_1100,c_limit,f_auto,q_auto:go=
+od,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%=
+2Fpublic%2Fimages%2Fbd39fe1e-642c-48ad-9df4-8597a566288a_886x526.png" style=
+=3D"border: none !important;vertical-align: middle;display: block;-ms-inter=
+polation-mode: bicubic;height: auto;margin-bottom: 0;width: auto !important=
+;max-width: 100% !important;margin: 0 auto;"></a></td><td style=3D"text-ali=
+gn: center;"></td></tr></tbody></table></figure></div><ul style=3D"margin-t=
+op: 0;padding: 0;"><li style=3D"margin: 8px 0 0 32px;mso-special-format: bu=
+llet;"><p style=3D"color: rgb(54,55,55);line-height: 26px;margin-bottom: 0;=
+box-sizing: border-box;padding-left: 4px;font-size: 16px;margin: 0;">Five m=
+iddle school students in Mississippi are being praised as heroes after savi=
+ng their school bus when the driver lost consciousness during an asthma att=
+ack. One student steered the bus, another carefully applied the brakes, a t=
+hird called 911, while two others helped the driver regain awareness and ac=
+cess her medication. Their quick, coordinated actions prevented a potential=
+ly serious accident and ensured the safety of everyone on board. The driver=
+ later expressed deep gratitude, saying the students likely saved lives.</p=
+></li></ul><a class=3D"youtube-wrap" href=3D"https://substack.com/redirect/=
+8de9796d-d5fe-4e2c-897d-ca39a22fa245?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe=
+7ynwxRN2B3r2-7SDNMNdj9kuuicc" target=3D"_blank" data-component-name=3D"Yout=
+ube2ToDOMStatic" style=3D"display: block;margin: 32px 0;"><img src=3D"https=
+://substackcdn.com/image/youtube/w_728,c_limit/l_youtube_play_qyqt8q,w_120/=
+oiJaj2qSn_M" style=3D"border: none !important;vertical-align: middle;-ms-in=
+terpolation-mode: bicubic;max-width: 100%;height: auto;margin: 0 auto;displ=
+ay: block;width: 100%;"></a><ul style=3D"margin-top: 0;padding: 0;"><li sty=
+le=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"color: =
+rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;pad=
+ding-left: 4px;font-size: 16px;margin: 0;"><span>A heartwarming </span><a h=
+ref=3D"https://substack.com/redirect/f00774d9-07a4-4004-968f-db55804a354d?j=
+=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D=
+"color: rgb(54,55,55);text-decoration: underline;">friendship</a><span> bet=
+ween Matt Baumgartner and airport bartender Kathy Winn has gone viral after=
+ he shared videos of their interactions at Albany International Airport. Ba=
+umgartner, who is a nervous flyer, says Winn&#8217;s warm and welcoming pre=
+sence helps him feel calm and safe before flights. The two have built a gen=
+uine bond over years of encounters, highlighting how meaningful connections=
+ can form even in transient places like airports. Their story resonated onl=
+ine as a touching example of everyday kindness and human connection.</span>=
+</p></li><li style=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p =
+style=3D"color: rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing=
+: border-box;padding-left: 4px;font-size: 16px;margin: 0;"><span>Scientists=
+ have </span><a href=3D"https://substack.com/redirect/d0d53a34-0ee6-47e3-b1=
+a5-b579064a9656?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj=
+9kuuicc" style=3D"color: rgb(54,55,55);text-decoration: underline;">develop=
+ed</a><span> a sustainable, hemp-based alternative to plastic that is both =
+highly durable and flexible, capable of stretching up to 1,600% of its orig=
+inal size and withstanding boiling temperatures. The material uses cannabid=
+iol (CBD) from hemp as a safer substitute for harmful chemicals like bisphe=
+nol-A, commonly found in traditional plastics. Researchers say it could rep=
+lace widely used petroleum-based plastics like PET in packaging, coatings, =
+and electronics while reducing environmental and health risks. Although lar=
+ge-scale production is still limited, the team is working to improve streng=
+th and expand manufacturing as hemp cultivation continues to grow.</span></=
+p></li><li style=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p st=
+yle=3D"color: rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing: =
+border-box;padding-left: 4px;font-size: 16px;margin: 0;"><span>A 62-year-ol=
+d Texas man, Kent Burris, has </span><a href=3D"https://substack.com/redire=
+ct/08b42d7d-a59b-4347-b66e-6d3083d26125?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-R=
+vqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: rgb(54,55,55);text-decorat=
+ion: underline;">become</a><span> a viral sensation on TikTok through his &=
+#8220;Dine With Kent&#8221; videos, where he explores different cuisines fo=
+r the first time. His popularity grew after he began trying international f=
+oods, especially following a viral visit to a Nigerian restaurant that spar=
+ked his curiosity about global cultures. Known for his openness and willing=
+ness to step out of his comfort zone, Burris has inspired millions to embra=
+ce cultural diversity through food. He encourages others to start exploring=
+ new experiences at any age, emphasizing that it&#8217;s never too late to =
+try something new.</span></p></li></ul><div class=3D"tiktok-wrap static" da=
+ta-component-name=3D"TikTokCreateStaticTikTokEmbed" style=3D"line-height: 2=
+6px;position: relative;box-sizing: border-box;display: block;z-index: 0;max=
+-width: 100vw;padding: 3px;margin: 2em auto;font-family: system-ui,-apple-s=
+ystem,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Appl=
+e Color Emoji','Segoe UI Emoji','Segoe UI Symbol';width: 260px;height: auto=
+;font-size: 14px;border: 1px solid rgb(0,0,0,.1);background-color: rgb(255,=
+255,255);"><a href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9hY=
+XJvbnBhcm5hcy5zdWJzdGFjay5jb20vcC9tYWpvci1nb29kLW5ld3MtcmFwZS1raXQtcmVmb3Jt=
+LXJlYWNoZXM_dXRtX2NhbXBhaWduPWVtYWlsLXBvc3Qmcj0yZjl3OSZ0b2tlbj1leUoxYzJWeVg=
+ybGtJam8wTURjeE9EazNMQ0p3YjNOMFgybGtJam94T1RZek1EZ3pNalVzSW1saGRDSTZNVGMzTn=
+pneE5qWTBNeXdpWlhod0lqb3hOemd3TkRBNE5qUXpMQ0pwYzNNaU9pSndkV0l0TVRneE1ERTJOQ=
+0lzSW5OMVlpSTZJbkJ2YzNRdGNtVmhZM1JwYjI0aWZRLnBiR09sRE9DWXpSRmJ6WU5oeUdjVmVS=
+NEUwMF9ka0MtUWNuWUFSYml0RUUiLCJwIjoxOTYzMDgzMjUsInMiOjE4MTAxNjQsImYiOmZhbHN=
+lLCJ1Ijo0MDcxODk3LCJpYXQiOjE3Nzc4MTY2NDMsImV4cCI6MjA5MzM5MjY0MywiaXNzIjoicH=
+ViLTAiLCJzdWIiOiJsaW5rLXJlZGlyZWN0In0.SFlkj6zXd9QTkuT8vSU9NrC92h8c5y_xpMTCT=
+5UYFyE?/#tiktok-iframe?media=3D1&app=3D1&url=3Dhttps%3A%2F%2Fwww.tiktok.com=
+%2F%40dine.with.kent%2Fvideo%2F7630912313364630815%3Fembed_source%3D1213744=
+63%252C121468991%252C121439635%252C121749182%252C121433650%252C121404359%25=
+2C121497414%252C122221973%252C122122240%252C121351166%252C121811500%252C121=
+960941%252C122122244%252C122122243%252C122122242%252C121487028%252C12167941=
+0%252C122258714%252C121331973%252C120811592%252C120810756%252C121885509%253=
+Bnull%253Bembed_blank%26refer%3Dembed%26referer_url%3Diframe.nbcnews.com%25=
+2F5sQCHWWz%253F_showcaption%253Dtrue%2526app%253D1%26referer_video_id%3D763=
+0912313364630815&key=3De27c740634285c9ddc20db64f73358dd" target=3D"_blank">=
+<img class=3D"tiktok thumbnail" src=3D"https://substackcdn.com/image/fetch/=
+$s_!VtAh!,w_640,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F=
+%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fda764066-db76-4=
+ed5-bb16-42f1f7c4dd95_1014x1473.jpeg" style=3D"border: none;vertical-align:=
+ middle;display: block;-ms-interpolation-mode: bicubic;max-width: 100%;heig=
+ht: auto;margin: 0 auto;border-top-left-radius: 4px;border-top-right-radius=
+: 4px;background-image: url(https://substackcdn.com/image/fetch/$s_!VtAh!,f=
+_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3=
+=2Eamazonaws.com%2Fpublic%2Fimages%2Fda=
+764066-db76-4ed5-bb16-42f1f7c4dd95_101=
+4x1473.jpeg)" loading=3D"lazy"></a><div class=3D"content" style=3D"font-siz=
+e: 16px;line-height: 26px;padding: 12px 12px 14px;"><a class=3D"author" hre=
+f=3D"https://substack.com/redirect/aa52dded-e2f1-4f97-a585-023aad9963fa?j=
+=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" target=
+=3D"_blank" style=3D"display: block;color: rgb(54,55,55);text-decoration: n=
+one;font-weight: 600;">@dine.with.kent</a><a class=3D"title" href=3D"https:=
+//substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9hYXJvbnBhcm5hcy5zdWJzdGFjay5jb=
+20vcC9tYWpvci1nb29kLW5ld3MtcmFwZS1raXQtcmVmb3JtLXJlYWNoZXM_dXRtX2NhbXBhaWdu=
+PWVtYWlsLXBvc3Qmcj0yZjl3OSZ0b2tlbj1leUoxYzJWeVgybGtJam8wTURjeE9EazNMQ0p3YjN=
+OMFgybGtJam94T1RZek1EZ3pNalVzSW1saGRDSTZNVGMzTnpneE5qWTBNeXdpWlhod0lqb3hOem=
+d3TkRBNE5qUXpMQ0pwYzNNaU9pSndkV0l0TVRneE1ERTJOQ0lzSW5OMVlpSTZJbkJ2YzNRdGNtV=
+mhZM1JwYjI0aWZRLnBiR09sRE9DWXpSRmJ6WU5oeUdjVmVSNEUwMF9ka0MtUWNuWUFSYml0RUUi=
+LCJwIjoxOTYzMDgzMjUsInMiOjE4MTAxNjQsImYiOmZhbHNlLCJ1Ijo0MDcxODk3LCJpYXQiOjE=
+3Nzc4MTY2NDMsImV4cCI6MjA5MzM5MjY0MywiaXNzIjoicHViLTAiLCJzdWIiOiJsaW5rLXJlZG=
+lyZWN0In0.SFlkj6zXd9QTkuT8vSU9NrC92h8c5y_xpMTCT5UYFyE?/#tiktok-iframe?media=
+=3D1&app=3D1&url=3Dhttps%3A%2F%2Fwww.tiktok.com%2F%40dine.with.kent%2Fvideo=
+%2F7630912313364630815%3Fembed_source%3D121374463%252C121468991%252C1214396=
+35%252C121749182%252C121433650%252C121404359%252C121497414%252C122221973%25=
+2C122122240%252C121351166%252C121811500%252C121960941%252C122122244%252C122=
+122243%252C122122242%252C121487028%252C121679410%252C122258714%252C12133197=
+3%252C120811592%252C120810756%252C121885509%253Bnull%253Bembed_blank%26refe=
+r%3Dembed%26referer_url%3Diframe.nbcnews.com%252F5sQCHWWz%253F_showcaption%=
+253Dtrue%2526app%253D1%26referer_video_id%3D7630912313364630815&key=3De27c7=
+40634285c9ddc20db64f73358dd" target=3D"_blank" style=3D"display: block;colo=
+r: rgb(54,55,55);text-decoration: none;margin-top: 8px;font-size: 14px;line=
+-height: 120%;">Turan Uyghur Kitchen is a must try 9330 Bellaire Houston#re=
+staurantreviews #restaurantshouston #houstontexas #uyghur #uyghurfood </a><=
+/div></div><ul style=3D"margin-top: 0;padding: 0;"><li style=3D"margin: 8px=
+ 0 0 32px;mso-special-format: bullet;"><p style=3D"color: rgb(54,55,55);lin=
+e-height: 26px;margin-bottom: 0;box-sizing: border-box;padding-left: 4px;fo=
+nt-size: 16px;margin: 0;"><span>A man named Simon White </span><a href=3D"h=
+ttps://substack.com/redirect/7c53cbd2-743e-4542-9f82-0df46a6fc5b2?j=3DeyJ1I=
+joiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: =
+rgb(54,55,55);text-decoration: underline;">returned</a><span> three 700-yea=
+r-old medieval floor tiles he had stolen as a child from Wenlock Priory in =
+England, after rediscovering them nearly 60 years later in a tin in his att=
+ic. He said he had long felt guilty about taking them&#8212;an act encourag=
+ed by his father&#8212;and was relieved to finally give them back to Englis=
+h Heritage. Experts confirmed the tiles dated to the 13th&#8211;14th centur=
+y and praised their preservation, noting they add valuable insight into the=
+ site&#8217;s history. The artifacts will remain at Wenlock Priory or be st=
+udied further, with officials hoping the story encourages others to return =
+historical items.</span></p></li><li style=3D"margin: 8px 0 0 32px;mso-spec=
+ial-format: bullet;"><p style=3D"color: rgb(54,55,55);line-height: 26px;mar=
+gin-bottom: 0;box-sizing: border-box;padding-left: 4px;font-size: 16px;marg=
+in: 0;"><span>China is celebrating 40 years of </span><a href=3D"https://su=
+bstack.com/redirect/5af524d3-df8c-4ec4-af9c-9b7125b456f8?j=3DeyJ1IjoiMmY5dz=
+kifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: rgb(54,55=
+,55);text-decoration: underline;">conservation</a><span> efforts that have =
+successfully reintroduced nearly 900 Przewalski&#8217;s horse to its grassl=
+ands through the Wild Horse Return Program. Once extinct in the wild in Chi=
+na, the species has rebounded thanks to breeding programs and innovative re=
+location methods, with populations now living across multiple reserves. The=
+ horses, which represent the last truly wild horse species, have become a s=
+ymbol of ecological restoration and cultural pride. Conservationists say th=
+e population is now self-sustaining and continuing to grow, marking a major=
+ environmental success.</span></p></li><li style=3D"margin: 8px 0 0 32px;ms=
+o-special-format: bullet;"><p style=3D"color: rgb(54,55,55);line-height: 26=
+px;margin-bottom: 0;box-sizing: border-box;padding-left: 4px;font-size: 16p=
+x;margin: 0;"><span>A record-breaking &#8220;supergroup&#8221; of 304 </spa=
+n><a href=3D"https://substack.com/redirect/49cf2472-5d47-4ccc-afec-dc9de18d=
+7cb7?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" st=
+yle=3D"color: rgb(54,55,55);text-decoration: underline;">individual</a><spa=
+n> humpback whales was observed feeding off the coast of South Africa, high=
+lighting a remarkable wildlife event. These large gatherings, driven by abu=
+ndant food from nutrient-rich ocean currents, can involve hundreds of whale=
+s feeding together in close proximity. Scientists believe the phenomenon ma=
+y be linked to recovering whale populations and shifting feeding behaviors =
+following the end of widespread whaling. The sighting underscores the humpb=
+ack whale&#8217;s conservation success, with global numbers rebounding sign=
+ificantly in recent decades.</span></p></li><li style=3D"margin: 8px 0 0 32=
+px;mso-special-format: bullet;"><p style=3D"color: rgb(54,55,55);line-heigh=
+t: 26px;margin-bottom: 0;box-sizing: border-box;padding-left: 4px;font-size=
+: 16px;margin: 0;"><span>A 6-year-old girl in the UK </span><a href=3D"http=
+s://substack.com/redirect/81aed850-fcd7-4563-888d-24dc76ba94a0?j=3DeyJ1Ijoi=
+MmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"color: rgb=
+(54,55,55);text-decoration: underline;">regained</a><span> her vision thank=
+s to a one-time gene therapy treatment for Leber&#8217;s Congenital Amauros=
+is, a rare condition that can lead to blindness. The therapy, called Luxtur=
+na, delivers a healthy gene to the eyes and significantly improved her abil=
+ity to see in both low light and daytime conditions. Developed by Great Orm=
+ond Street Hospital, the treatment has shown promising results, with most c=
+hildren in trials experiencing meaningful vision improvement. The breakthro=
+ugh highlights the growing potential of gene therapy to transform outcomes =
+for children with inherited vision disorders.</span></p></li><li style=3D"m=
+argin: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"color: rgb(54,=
+55,55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;padding-le=
+ft: 4px;font-size: 16px;margin: 0;"><span>A Humboldt penguin </span><a href=
+=3D"https://substack.com/redirect/1e60dd66-dd2b-49b6-b85f-c7bc6fe26bd9?j=3D=
+eyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"co=
+lor: rgb(54,55,55);text-decoration: underline;">named</a><span> Spneb, beli=
+eved to be the oldest of her species at 38, celebrated her birthday at a UK=
+ wildlife sanctuary with a special ice cake topped with fish. Despite her a=
+ge, she remains active, curious, and even keeps an eye on younger penguins =
+in the colony. Spneb was named after medications that saved her life during=
+ a serious fungal infection in 2007, from which she fully recovered. Her ke=
+epers say she still has a healthy appetite and a lively personality, making=
+ her a beloved member of the sanctuary.</span></p></li></ul><div class=3D"c=
+aptioned-image-container-static" style=3D"font-size: 16px;line-height: 26px=
+;margin: 32px auto;"><figure style=3D"width: 100%;margin: 0 auto;"><table c=
+lass=3D"image-wrapper" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpa=
+dding=3D"0" data-component-name=3D"Image2ToDOMStatic" style=3D"mso-padding-=
+alt: 1em 0 1.6em;"><tbody><tr><td style=3D"text-align: center;"></td><td cl=
+ass=3D"content" align=3D"left" width=3D"886" style=3D"text-align: center;">=
+<a class=3D"image-link" target=3D"_blank" href=3D"https://substack.com/redi=
+rect/c440eb92-7ec1-45e6-ac19-57a7dab768ac?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T=
+-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"position: relative;flex-directi=
+on: column;align-items: center;padding: 0;width: auto;height: auto;border: =
+none;text-decoration: none;display: block;margin: 0;"><img class=3D"wide-im=
+age" data-attrs=3D"{&quot;src&quot;:&quot;https://substack-post-media.s3.am=
+azonaws.com/public/images/aad7e32b-39e0-4db7-9a02-46336b08e5b2_886x516.png&=
+quot;,&quot;srcNoWatermark&quot;:null,&quot;fullscreen&quot;:null,&quot;ima=
+geSize&quot;:null,&quot;height&quot;:516,&quot;width&quot;:886,&quot;resize=
+Width&quot;:null,&quot;bytes&quot;:911422,&quot;alt&quot;:&quot;&quot;,&quo=
+t;title&quot;:null,&quot;type&quot;:&quot;image/png&quot;,&quot;href&quot;:=
+null,&quot;belowTheFold&quot;:true,&quot;topImage&quot;:false,&quot;interna=
+lRedirect&quot;:&quot;https://aaronparnas.substack.com/i/195857987?img=3Dht=
+tps%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faad7e3=
+2b-39e0-4db7-9a02-46336b08e5b2_886x516.png&quot;,&quot;isProcessing&quot;:f=
+alse,&quot;align&quot;:null,&quot;offset&quot;:false}" alt=3D"" title=3D"" =
+width=3D"550" height=3D"320.3160270880361" src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!5jIP!,w_1100,c_limit,f_auto,q_auto:good,fl_progressive:steep=
+/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Faad=
+7e32b-39e0-4db7-9a02-46336b08e5b2_886x516.png" style=3D"border: none !impor=
+tant;vertical-align: middle;display: block;-ms-interpolation-mode: bicubic;=
+height: auto;margin-bottom: 0;width: auto !important;max-width: 100% !impor=
+tant;margin: 0 auto;"></a></td><td style=3D"text-align: center;"></td></tr>=
+</tbody></table></figure></div><ul style=3D"margin-top: 0;padding: 0;"><li =
+style=3D"margin: 8px 0 0 32px;mso-special-format: bullet;"><p style=3D"colo=
+r: rgb(54,55,55);line-height: 26px;margin-bottom: 0;box-sizing: border-box;=
+padding-left: 4px;font-size: 16px;margin: 0;">During the Boston Marathon, t=
+wo runners&#8212;Aaron Beggs and Robson Oliveira&#8212;stopped to help fell=
+ow competitor Ajay Haridasse after he collapsed from severe leg cramps near=
+ the finish line. Instead of continuing for personal records, they supporte=
+d him on both sides and helped him cross the finish. Their selfless act cos=
+t them their own race goals and left them needing medical attention, but al=
+l recovered. The moment was widely praised as a powerful example of sportsm=
+anship and compassion in competition.</p></li></ul><a class=3D"youtube-wrap=
+" href=3D"https://substack.com/redirect/49b04173-b4c1-4382-b08a-35911a02989=
+0?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" targe=
+t=3D"_blank" data-component-name=3D"Youtube2ToDOMStatic" style=3D"display: =
+block;margin: 32px 0;"><img src=3D"https://substackcdn.com/image/youtube/w_=
+728,c_limit/l_youtube_play_qyqt8q,w_120/_6wROeaGloo" style=3D"border: none =
+!important;vertical-align: middle;-ms-interpolation-mode: bicubic;max-width=
+: 100%;height: auto;margin: 0 auto;display: block;width: 100%;"></a><ul sty=
+le=3D"margin-top: 0;padding: 0;"><li style=3D"margin: 8px 0 0 32px;mso-spec=
+ial-format: bullet;"><p style=3D"color: rgb(54,55,55);line-height: 26px;mar=
+gin-bottom: 0;box-sizing: border-box;padding-left: 4px;font-size: 16px;marg=
+in: 0;"><span>At the London Marathon, Kenya&#8217;s Sabastian Sawe </span><=
+a href=3D"https://substack.com/redirect/fe851ca6-5222-4bcd-bb82-e91619f568d=
+2?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=
+=3D"color: rgb(54,55,55);text-decoration: underline;">became</a><span> the =
+first runner to officially complete a marathon in under two hours, finishin=
+g in 1:59:30 and breaking the previous world record by over a minute. Ethio=
+pia&#8217;s Yomif Kejelcha also achieved a sub-2-hour time, while Uganda&#8=
+217;s Jacob Kiplimo placed third with a time still faster than the old reco=
+rd. The milestone marks a historic breakthrough long pursued in athletics, =
+previously only achieved under unofficial conditions. Ideal weather, strong=
+ fan support, and advanced running gear all contributed to this landmark mo=
+ment.</span></p></li><li style=3D"margin: 8px 0 0 32px;mso-special-format: =
+bullet;"><p style=3D"color: rgb(54,55,55);line-height: 26px;margin-bottom: =
+0;box-sizing: border-box;padding-left: 4px;font-size: 16px;margin: 0;">A Su=
+matran orangutan was recorded using a canopy rope bridge to cross a road fo=
+r the first time, marking a major conservation milestone. The bridges were =
+built to help endangered orangutans safely move between fragmented forest h=
+abitats and avoid traffic danger. After more than two years of waiting, the=
+ sighting confirms the species can adapt to these structures. Conservationi=
+sts hope this success will encourage wider use of rope bridges to protect w=
+ildlife and support coexistence with human development.</p></li></ul><a cla=
+ss=3D"youtube-wrap" href=3D"https://substack.com/redirect/5263067b-9727-43e=
+3-810d-dded9a9ebdcf?j=3DeyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDN=
+MNdj9kuuicc" target=3D"_blank" data-component-name=3D"Youtube2ToDOMStatic" =
+style=3D"display: block;margin: 32px 0;"><img src=3D"https://substackcdn.co=
+m/image/youtube/w_728,c_limit/l_youtube_play_qyqt8q,w_120/GsX6zZGfsFw" styl=
+e=3D"border: none !important;vertical-align: middle;-ms-interpolation-mode:=
+ bicubic;max-width: 100%;height: auto;margin: 0 auto;display: block;width: =
+100%;"></a><ul style=3D"margin-top: 0;padding: 0;"><li style=3D"margin: 8px=
+ 0 0 32px;mso-special-format: bullet;"><p style=3D"color: rgb(54,55,55);lin=
+e-height: 26px;margin-bottom: 0;box-sizing: border-box;padding-left: 4px;fo=
+nt-size: 16px;margin: 0;"><span>Phone-free social events are </span><a href=
+=3D"https://substack.com/redirect/bdbf752b-8780-47e1-b82f-c3ae39e43f61?j=3D=
+eyJ1IjoiMmY5dzkifQ.hairb26x8T-Rvqe7ynwxRN2B3r2-7SDNMNdj9kuuicc" style=3D"co=
+lor: rgb(54,55,55);text-decoration: underline;">rapidly</a><span> gaining p=
+opularity, with participation increasing by 567% globally between 2024 and =
+2025, according to Eventbrite. The trend is largely driven by Millennials a=
+nd Gen Z, who are seeking more meaningful, offline connections in response =
+to constant digital engagement. The movement has expanded across multiple c=
+ountries, with especially strong growth in the U.S. and U.K., where events =
+focus on reducing loneliness and fostering real-world interaction. Early 20=
+26 data suggests this shift is continuing, signaling that phone-free gather=
+ings are becoming a mainstream social trend rather than a niche activity.</=
+span></p></li></ul><p style=3D"margin: 0 0 20px 0;color: rgb(54,55,55);line=
+-height: 26px;font-size: 16px;">See you soon. </p><p style=3D"margin: 0 0 2=
+0px 0;color: rgb(54,55,55);line-height: 26px;font-size: 16px;margin-bottom:=
+ 0;">&#8212; Aaron</p></div></div><div class=3D"container-border" style=3D"=
+margin: 32px 0 0;width: 100%;box-sizing: border-box;border-top: 1px solid #=
+e6e6e6;font-size: 16px;line-height: 26px;"></div><div class=3D"post-cta typ=
+ography markup" style=3D"--image-offset-margin: -120px;text-align: initial;=
+word-break: break-word;margin-bottom: 32px;margin: 32px 0;font-size: 16px;l=
+ine-height: 26px;"><p class=3D"referrals-cta-text" style=3D"color: rgb(54,5=
+5,55);text-align: center;width: 90%;line-height: 26px;font-size: 16px;margi=
+n-top: 0;max-width: 384px;margin: auto"></p><h4 style=3D"font-family: 'SF P=
+ro Display',-apple-system-headline,system-ui,-apple-system,BlinkMacSystemFo=
+nt,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe =
+UI Emoji','Segoe UI Symbol';font-weight: bold;-webkit-font-smoothing: antia=
+liased;-moz-osx-font-smoothing: antialiased;-webkit-appearance: optimizeleg=
+ibility;-moz-appearance: optimizelegibility;appearance: optimizelegibility;=
+margin: 1em 0 0.625em 0;color: rgb(54,55,55);line-height: 1.16em;font-size:=
+ 1.125em;text-align: center">Invite your friends and earn rewards</h4><div =
+style=3D"line-height: 26px;text-align: center;font-size: 14px">If you enjoy=
+ The Parnas Perspective, share it with your friends and earn rewards when t=
+hey subscribe.</div><p style=3D"color: rgb(54,55,55);margin: 0 auto 20px;te=
+xt-align: center;width: 90%;line-height: 26px;font-size: 16px;"></p><p clas=
+s=3D"cta-box" style=3D"color: rgb(54,55,55);margin: 0 auto 20px;width: 90%;=
+line-height: 26px;font-size: 16px;margin-bottom: 0;text-align: center;margi=
+n-left: auto;margin-right: auto;"><a class=3D"button primary" role=3D"butto=
+n" href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9hYXJvbnBhcm5h=
+cy5zdWJzdGFjay5jb20vbGVhZGVyYm9hcmQ_cmVmZXJyZXJfdG9rZW49MmY5dzkmcj0yZjl3OSZ=
+1dG1fY2FtcGFpZ249ZW1haWwtbGVhZGVyYm9hcmQiLCJwIjoxOTYzMDgzMjUsInMiOjE4MTAxNj=
+QsImYiOmZhbHNlLCJ1Ijo0MDcxODk3LCJpYXQiOjE3Nzc4MTY2NDMsImV4cCI6MjA5MzM5MjY0M=
+ywiaXNzIjoicHViLTAiLCJzdWIiOiJsaW5rLXJlZGlyZWN0In0.R1YXkbywuphQ1z6bbt8G6BHa=
+OlP1hsO0O1wh_Rlzrt4?&utm_source=3Dsubstack&utm_medium=3Demail&utm_content=
+=3Dpostcta" style=3D"font-family: system-ui,-apple-system,BlinkMacSystemFon=
+t,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe U=
+I Emoji','Segoe UI Symbol';display: inline-block;box-sizing: border-box;cur=
+sor: pointer;border: none;height: 40px;border-radius: 8px;font-size: 14px;l=
+ine-height: 20px;font-weight: 600;text-align: center;padding: 10px 20px;mar=
+gin: 0;opacity: 1;outline: none;white-space: nowrap;color: #ffffff !importa=
+nt;text-decoration: none !important;background-color: #FF0000;">Invite Frie=
+nds</a></p></div><table class=3D"email-ufi-2-bottom" role=3D"presentation" =
+width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"bo=
+rder-top: 1px solid rgb(0,0,0,.1);border-bottom: 1px solid rgb(0,0,0,.1);mi=
+n-width: 100%;"><tbody><tr height=3D"16"><td height=3D"16" style=3D"font-si=
+ze:0px;line-height:0;">&nbsp;</td></tr><tr><td><table role=3D"presentation"=
+ width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr=
+><td><table role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"margin:0 auto;"><tbody><tr><td style=3D"v=
+ertical-align:middle;"><table role=3D"presentation" width=3D"auto" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"center">=
+<a class=3D"email-button-outline" href=3D"https://substack.com/app-link/pos=
+t?publication_id=3D1810164&post_id=3D196308325&utm_source=3Dsubstack&isFree=
+mail=3Dfalse&submitLike=3Dtrue&token=3DeyJ1c2VyX2lkIjo0MDcxODk3LCJwb3N0X2lk=
+IjoxOTYzMDgzMjUsInJlYWN0aW9uIjoi4p2kIiwiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjE3ODA=
+0MDg2NDMsImlzcyI6InB1Yi0xODEwMTY0Iiwic3ViIjoicmVhY3Rpb24ifQ.sHKmav3LPrdHHfM=
+OLschs5NvqfGNN95pJweT2jbjbNA&utm_medium=3Demail&utm_campaign=3Demail-reacti=
+on&r=3D2f9w9" style=3D"font-family: system-ui,-apple-system,BlinkMacSystemF=
+ont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe=
+ UI Emoji','Segoe UI Symbol';display: inline-block;font-weight: 500;border:=
+ 1px solid rgb(0,0,0,.1);border-radius: 9999px;text-transform: uppercase;fo=
+nt-size: 12px;line-height: 12px;padding: 9px 14px;text-decoration: none;col=
+or: rgb(119,119,119);"><img class=3D"icon" src=3D"https://substackcdn.com/i=
+mage/fetch/$s_!PeVs!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/ht=
+tps%3A%2F%2Fsubstack.com%2Ficon%2FLucideHeart%3Fv%3D4%26height%3D36%26fill%=
+3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2" width=3D"18" height=3D"18"=
+ style=3D"margin-right: 8px;min-width: 18px;min-height: 18px;border: none;v=
+ertical-align: middle;max-width: 18px" alt=3D""><span class=3D"email-button=
+-text" style=3D"vertical-align: middle;">Like</span></a></td></tr></tbody><=
+/table></td><td width=3D"8" style=3D"min-width:8px;"></td><td style=3D"vert=
+ical-align:middle;"><table role=3D"presentation" width=3D"auto" border=3D"0=
+" cellspacing=3D"0" cellpadding=3D"0"><tbody><tr><td align=3D"center"><a cl=
+ass=3D"email-button-outline" href=3D"https://substack.com/app-link/post?pub=
+lication_id=3D1810164&post_id=3D196308325&utm_source=3Dsubstack&utm_medium=
+=3Demail&isFreemail=3Dfalse&comments=3Dtrue&token=3DeyJ1c2VyX2lkIjo0MDcxODk=
+3LCJwb3N0X2lkIjoxOTYzMDgzMjUsImlhdCI6MTc3NzgxNjY0MywiZXhwIjoxNzgwNDA4NjQzLC=
+Jpc3MiOiJwdWItMTgxMDE2NCIsInN1YiI6InBvc3QtcmVhY3Rpb24ifQ.pbGOlDOCYzRFbzYNhy=
+GcVeR4E00_dkC-QcnYARbitEE&r=3D2f9w9&utm_campaign=3Demail-half-magic-comment=
+s&action=3Dpost-comment&utm_source=3Dsubstack&utm_medium=3Demail" style=3D"=
+font-family: system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,H=
+elvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Sy=
+mbol';display: inline-block;font-weight: 500;border: 1px solid rgb(0,0,0,.1=
+);border-radius: 9999px;text-transform: uppercase;font-size: 12px;line-heig=
+ht: 12px;padding: 9px 14px;text-decoration: none;color: rgb(119,119,119);">=
+<img class=3D"icon" src=3D"https://substackcdn.com/image/fetch/$s_!x1tS!,w_=
+36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.co=
+m%2Ficon%2FLucideComments%3Fv%3D4%26height%3D36%26fill%3Dnone%26stroke%3D%2=
+523808080%26strokeWidth%3D2" width=3D"18" height=3D"18" style=3D"margin-rig=
+ht: 8px;min-width: 18px;min-height: 18px;border: none;vertical-align: middl=
+e;max-width: 18px" alt=3D""><span class=3D"email-button-text" style=3D"vert=
+ical-align: middle;">Comment</span></a></td></tr></tbody></table></td><td w=
+idth=3D"8" style=3D"min-width:8px;"></td><td style=3D"vertical-align:middle=
+;"><table role=3D"presentation" width=3D"auto" border=3D"0" cellspacing=3D"=
+0" cellpadding=3D"0"><tbody><tr><td align=3D"center"><a class=3D"email-butt=
+on-outline" href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9vcGV=
+uLnN1YnN0YWNrLmNvbS9wdWIvYWFyb25wYXJuYXMvcC9tYWpvci1nb29kLW5ld3MtcmFwZS1raX=
+QtcmVmb3JtLXJlYWNoZXM_dXRtX3NvdXJjZT1zdWJzdGFjayZ1dG1fbWVkaXVtPWVtYWlsJnV0b=
+V9jYW1wYWlnbj1lbWFpbC1yZXN0YWNrLWNvbW1lbnQmYWN0aW9uPXJlc3RhY2stY29tbWVudCZy=
+PTJmOXc5JnRva2VuPWV5SjFjMlZ5WDJsa0lqbzBNRGN4T0RrM0xDSndiM04wWDJsa0lqb3hPVFl=
+6TURnek1qVXNJbWxoZENJNk1UYzNOemd4TmpZME15d2laWGh3SWpveE56Z3dOREE0TmpRekxDSn=
+BjM01pT2lKd2RXSXRNVGd4TURFMk5DSXNJbk4xWWlJNkluQnZjM1F0Y21WaFkzUnBiMjRpZlEuc=
+GJHT2xET0NZelJGYnpZTmh5R2NWZVI0RTAwX2RrQy1RY25ZQVJiaXRFRSIsInAiOjE5NjMwODMy=
+NSwicyI6MTgxMDE2NCwiZiI6ZmFsc2UsInUiOjQwNzE4OTcsImlhdCI6MTc3NzgxNjY0MywiZXh=
+wIjoyMDkzMzkyNjQzLCJpc3MiOiJwdWItMCIsInN1YiI6ImxpbmstcmVkaXJlY3QifQ.1jUPYxa=
+WQG6S9jYc5MQ0EwRQ6xuudUNLHn2C5monxmU?&utm_source=3Dsubstack&utm_medium=3Dem=
+ail" style=3D"font-family: system-ui,-apple-system,BlinkMacSystemFont,'Sego=
+e UI',Roboto,Helvetica,Arial,sans-serif,'Apple Color Emoji','Segoe UI Emoji=
+','Segoe UI Symbol';display: inline-block;font-weight: 500;border: 1px soli=
+d rgb(0,0,0,.1);border-radius: 9999px;text-transform: uppercase;font-size: =
+12px;line-height: 12px;padding: 9px 14px;text-decoration: none;color: rgb(1=
+19,119,119);"><img class=3D"icon" src=3D"https://substackcdn.com/image/fetc=
+h/$s_!ubXF!,w_36,c_scale,f_png,q_auto:good,fl_progressive:steep/https%3A%2F=
+%2Fsubstack.com%2Ficon%2Fnotes__NoteRestackIcon%3Fv%3D4%26height%3D36%26fil=
+l%3Dnone%26stroke%3D%2523808080%26strokeWidth%3D2%26strokeLinecap%3Dround%2=
+6strokeLinejoin%3Dround" width=3D"18" height=3D"18" alt=3D"" style=3D"margi=
+n-right: 8px;min-width: 18px;min-height: 18px;max-width: 550px;border: none=
+ !important;vertical-align: middle;"><span class=3D"email-button-text" styl=
+e=3D"vertical-align: middle;">Restack</span></a></td></tr></tbody></table><=
+/td></tr></tbody></table></td><td align=3D"right"><table role=3D"presentati=
+on" width=3D"auto" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"><tbody>=
+<tr></tr></tbody></table></td></tr></tbody></table></td></tr><tr height=3D"=
+16"><td height=3D"16" style=3D"font-size:0px;line-height:0;">&nbsp;</td></t=
+r></tbody></table><div class=3D"footer footer-ZM59BM" style=3D"color: rgb(1=
+19,119,119);text-align: center;font-size: 16px;line-height: 26px;padding: 2=
+4px0;"><div style=3D"font-size: 16px;line-height: 26px;padding-bottom: 24px=
+"><p class=3D"pencraft pc-reset color-secondary-ls1g8s size-12-mmZ61m reset=
+-IxiVJZ small meta-B2bqa5" style=3D"list-style: none;font-family: system-ui=
+,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-se=
+rif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol';padding-bottom: =
+0;font-size: 12px;line-height: 16px;margin: 0;color: rgb(119,119,119);text-=
+decoration: unset;">&#169; 2026 <span>Aaron Parnas</span><br>PO Box # 75443=
+, Washington, DC 20013 <br><a href=3D"https://substack.com/redirect/2/eyJlI=
+joiaHR0cHM6Ly9hYXJvbnBhcm5hcy5zdWJzdGFjay5jb20vYWN0aW9uL2Rpc2FibGVfZW1haWw_=
+dG9rZW49ZXlKMWMyVnlYMmxrSWpvME1EY3hPRGszTENKd2IzTjBYMmxrSWpveE9UWXpNRGd6TWp=
+Vc0ltbGhkQ0k2TVRjM056Z3hOalkwTXl3aVpYaHdJam94T0RBNU16VXlOalF6TENKcGMzTWlPaU=
+p3ZFdJdE1UZ3hNREUyTkNJc0luTjFZaUk2SW1ScGMyRmliR1ZmWlcxaGFXd2lmUS5scS14bVVHN=
+GMxNnc4ZWFudDdpVnpleUVUcS1wZXM4akxsdkQyYzhOOS13IiwicCI6MTk2MzA4MzI1LCJzIjox=
+ODEwMTY0LCJmIjpmYWxzZSwidSI6NDA3MTg5NywiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjIwOTM=
+zOTI2NDMsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay1yZWRpcmVjdCJ9.IM73B4qiT85BgVjMC=
+bgcEI7hzdipQaBNNMFCwVqcQ_8?" style=3D"text-decoration: underline;color: rgb=
+(119,119,119);"><span style=3D"color: rgb(119,119,119);text-decoration: und=
+erline;">Unsubscribe</span></a></p></div><p class=3D"footerSection-EHR0jG s=
+mall powered-by-substack" style=3D"padding: 0 24px;font-size: 12px;line-hei=
+ght: 20px;margin: 0;color: rgb(119,119,119);font-family: system-ui,-apple-s=
+ystem,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif,'Appl=
+e Color Emoji','Segoe UI Emoji','Segoe UI Symbol';padding-bottom: 0;margin-=
+top: 0;"><a href=3D"https://substack.com/redirect/2/eyJlIjoiaHR0cHM6Ly9zdWJ=
+zdGFjay5jb20vc2lnbnVwP3V0bV9zb3VyY2U9c3Vic3RhY2smdXRtX21lZGl1bT1lbWFpbCZ1dG=
+1fY29udGVudD1mb290ZXImdXRtX2NhbXBhaWduPWF1dG9maWxsZWQtZm9vdGVyJmZyZWVTaWdud=
+XBFbWFpbD1tZ3JhbmRAbWFya2dyYW5kLmNvbSZyPTJmOXc5IiwicCI6MTk2MzA4MzI1LCJzIjox=
+ODEwMTY0LCJmIjpmYWxzZSwidSI6NDA3MTg5NywiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjIwOTM=
+zOTI2NDMsImlzcyI6InB1Yi0wIiwic3ViIjoibGluay1yZWRpcmVjdCJ9.ROK2cYxoxDfo5DPf6=
+-Vq-43H3lyvLt7FarPXoslxs3Q?" style=3D"color: rgb(119,119,119);text-decorati=
+on: none;display: inline-block;margin: 0 4px;"><img src=3D"https://substack=
+cdn.com/image/fetch/$s_!LkrL!,w_270,c_limit,f_auto,q_auto:good,fl_progressi=
+ve:steep/https%3A%2F%2Fsubstack.com%2Fimg%2Femail%2Fpublish-button%402x.png=
+" srcset=3D"https://substackcdn.com/image/fetch/$s_!wgfj!,w_135,c_limit,f_a=
+uto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.com%2Fimg%2Fema=
+il%2Fpublish-button.png, https://substackcdn.com/image/fetch/$s_!LkrL!,w_27=
+0,c_limit,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack.co=
+m%2Fimg%2Femail%2Fpublish-button%402x.png 2x, https://substackcdn.com/image=
+/fetch/$s_!KjtY!,w_405,c_limit,f_auto,q_auto:good,fl_progressive:steep/http=
+s%3A%2F%2Fsubstack.com%2Fimg%2Femail%2Fpublish-button%403x.png 3x" width=3D=
+"135" alt=3D"Start writing" height=3D"40" style=3D"max-width: 550px;border:=
+ none !important;vertical-align: middle;"></a></p></div></div></td><td></td=
+></tr></tbody></table><img src=3D"https://eotrx.substackcdn.com/o/d9328e360=
+4a73c40/p.gif?token=3DeyJtIjoiPDIwMjYwNTAzMTM1NjQxLjMuMDA0MDM2YTNkYmQ5YTZiM=
+EBtZzEuc3Vic3RhY2suY29tPiIsInUiOjQwNzE4OTcsInIiOiJtZ3JhbmRAbWFya2dyYW5kLmNv=
+bSIsImQiOiJtZzEuc3Vic3RhY2suY29tIiwicCI6MTk2MzA4MzI1LCJ0IjoicG9kY2FzdCIsImE=
+iOiJldmVyeW9uZSIsInMiOjE4MTAxNjQsImMiOiJwb3N0IiwiZiI6ZmFsc2UsInBvc2l0aW9uIj=
+oiYm90dG9tIiwiaWF0IjoxNzc3ODE2NjQzLCJleHAiOjE3ODA0MDg2NDMsImlzcyI6InB1Yi0wI=
+iwic3ViIjoiZW8ifQ.Lt342CI1aBarFPQ5X5OCEgSJfttSw7axCKBzqapRIgs" alt=3D"" wid=
+th=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px=
+ !important;border-width:0 !important;margin-top:0 !important;margin-bottom=
+:0 !important;margin-right:0 !important;margin-left:0 !important;padding-to=
+p:0 !important;padding-bottom:0 !important;padding-right:0 !important;paddi=
+ng-left:0 !important;"/><img width=3D"1" height=3D"1" alt=3D"" src=3D"https=
+://email.mg1.substack.com/o/eJxMkE2q7CAQRlfzHIZSE00GtZZQar1c6VaDPw3Z_SWdyZ0=
+V34HDoTx1Pkq98Cyti4BglbdOMEpr7SqNmbXgRPG9H5y5UuewU_9DtTTiB0ERsFoW_5_UymRIOQ=
+4LWNh41cY5EVGBMrCAlnoxs5z0BDCDNqSDCxsZB_9mSIec2nCtk39NviRxV-00QuTsGfnD9SqZn=
+zkGlJvRsGq1PEu_TsazBE-ti3O43ZeURo792jmTe3PAXgff6B099Vjy17JKkGYWFdNRKYc7hOrr=
+e38r2nChJIoZiWrJJ9VMTfTnZ6NxvS0zWLluVnxQ_QYAAP__jzRv3w"></body></html>
+
+--1ca0add32ae660582a35ba62f040ca0d9a91a7d0ec238e22bcb771beddbd--

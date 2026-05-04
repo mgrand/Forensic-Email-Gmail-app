@@ -149,11 +149,15 @@ var CONFIG = {
   // short description has 100% TTR by nature, but never enough words to
   // reach this threshold. Bayesian poisoning text is a contiguous wall with
   // no paragraph breaks, so its single paragraph accumulates enough words.
-  WORD_SALAD_MIN_WORDS: 80,
+  // 120 rather than 80: dense journalism paragraphs (news roundup newsletters)
+  // naturally achieve very high TTR through proper nouns and specific facts
+  // without being poisoning; short paragraphs (< 120 words) are too small to
+  // be effective Bayesian poisoning anyway.
+  WORD_SALAD_MIN_WORDS: 120,
 
   // Minimum type-token ratio (unique content words / total content words)
   // required to flag a paragraph as word salad / Bayesian poisoning.
-  // Legitimate prose of 80+ words stays well below this value due to natural
+  // Legitimate prose of 120+ words stays well below this value due to natural
   // word repetition; poisoned text assembled from multiple unrelated sources
   // approaches 0.85+ because each sentence comes from a different document.
   WORD_SALAD_TTR_THRESHOLD: 0.78,
@@ -258,7 +262,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 530;
+var BUILD_NUMBER = 531;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
