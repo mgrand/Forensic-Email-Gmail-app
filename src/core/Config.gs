@@ -162,6 +162,13 @@ var CONFIG = {
   // approaches 0.85+ because each sentence comes from a different document.
   WORD_SALAD_TTR_THRESHOLD: 0.78,
 
+  // Minimum content words (length > 3) in the combined hidden-text corpus
+  // before the word-salad TTR check runs against it. Legitimate emails never
+  // hide significant amounts of diverse prose, so the bar is much lower than
+  // the visible-text threshold. Bayesian poisoning injected via CSS-hidden
+  // elements or textarea tags is typically 30–60 words.
+  WORD_SALAD_HIDDEN_MIN_WORDS: 30,
+
   // Naive Bayes score threshold for strong urgency categories (Urgency Tactics,
   // Prize / Lottery Scam).  A single email must accumulate at least this score
   // before an indicator is emitted.  A score of 3.0 requires at least one
@@ -262,7 +269,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 531;
+var BUILD_NUMBER = 532;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

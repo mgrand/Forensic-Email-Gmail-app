@@ -426,6 +426,9 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     ttrRaw = htmlBody
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
+      // Strip textarea tags without substituting whitespace so their contents
+      // flow into the surrounding paragraph rather than forming isolated fragments.
+      .replace(/<\/?textarea\b[^>]*>/gi, '')
       .replace(/<\/(?:p|div|td|th|li|blockquote|h[1-6]|section|article|header|footer|main)\b[^>]*>/gi, '\n\n')
       .replace(/<br\b[^>]*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ');
@@ -454,6 +457,52 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
           'The actual content may be hidden in an image or link.'
       });
       break;
+    }
+  }
+
+  // 4b. Word salad in hidden content — same TTR test applied to the corpus of
+  // all hidden text: inline-styled hidden elements (already collected in
+  // hiddenSnippets) plus textarea elements (hidden by stylesheet rules, so
+  // invisible to the token-based scan above which only reads inline styles).
+  // Because legitimate emails never hide significant amounts of diverse prose,
+  // a much lower minimum word count suffices and false positives are rare.
+  // Only runs when Track 4 (visible text) did not already fire the indicator.
+  if (!indicators.some(function(i) { return i.category === 'Word Salad / Bayesian Poisoning'; })) {
+    var hiddenParts = hiddenSnippets.map(function(s) { return s.text; });
+
+    // textarea elements are hidden by CSS rules, not inline styles — extract
+    // their text content directly since the tokenizer didn't capture them.
+    if (htmlBody) {
+      var taRe = /<textarea\b[^>]*>([\s\S]*?)<\/textarea>/gi;
+      var taM;
+      while ((taM = taRe.exec(htmlBody)) !== null) {
+        hiddenParts.push(taM[1]);
+      }
+    }
+
+    var hiddenWords = hiddenParts.join(' ')
+      .toLowerCase()
+      .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ')
+      .replace(/[^a-z\s]/g, ' ')
+      .split(/\s+/)
+      .filter(function(w) { return w.length > 3; });
+
+    if (hiddenWords.length >= CONFIG.WORD_SALAD_HIDDEN_MIN_WORDS) {
+      var hiddenSeen = {};
+      hiddenWords.forEach(function(w) { hiddenSeen[w] = true; });
+      var hiddenTtr = Object.keys(hiddenSeen).length / hiddenWords.length;
+      if (hiddenTtr >= CONFIG.WORD_SALAD_TTR_THRESHOLD) {
+        indicators.push({
+          module:      'HTML Manipulation',
+          severity:    'medium',
+          category:    'Word Salad / Bayesian Poisoning',
+          description: 'This email contains ' + hiddenWords.length + ' hidden words ' +
+            'with ' + Math.round(hiddenTtr * 100) + '% unique vocabulary. ' +
+            'Legitimate emails do not hide significant amounts of diverse text; ' +
+            'this pattern is consistent with Bayesian poisoning — randomly-assembled ' +
+            'text injected into invisible elements to confuse spam filters.'
+        });
+      }
     }
   }
 

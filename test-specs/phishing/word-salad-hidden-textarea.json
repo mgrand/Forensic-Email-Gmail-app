@@ -1,0 +1,11 @@
+{
+  "email": "phishing/Collection 1/00b20cf914ed3fa04d79331d23abdbae.eml",
+  "_description": "Bayesian poisoning via hidden textarea elements: word-salad novel excerpts injected into CSS-hidden textareas alongside a pharma-spam image link",
+  "modules": {
+    "html": {
+      "indicators": [
+        { "severity": "medium", "category": "Word Salad / Bayesian Poisoning" }
+      ]
+    }
+  }
+}
