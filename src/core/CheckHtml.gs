@@ -390,30 +390,43 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     });
   }
 
-  // 4. Word salad / Bayesian poisoning — abnormally high type-token ratio.
-  // Poisoned bodies are assembled from multiple unrelated source documents so
-  // nearly every word is unique; genuine prose of the same length repeats
-  // common words heavily, keeping TTR well below the threshold.
-  // Filter to content words (length > 3) so that stopwords, which repeat in
-  // any email, do not dilute the uniqueness signal.
+  // 4. Word salad / Bayesian poisoning — three orthogonal lexical-statistics
+  // signals, of which at least WORD_SALAD_MIN_VOTES (2 of 3) must vote
+  // "salad-like" for a long-enough paragraph to be flagged:
+  //   (a) hapax-legomena ratio  ≥ WORD_SALAD_HAPAX_RATIO_MIN
+  //       — fraction of content words appearing exactly once
+  //   (b) top-10 token share    ≤ WORD_SALAD_TOP10_SHARE_MAX
+  //       — fraction accounted for by the 10 most frequent content words
+  //   (c) stop-word density     ≤ WORD_SALAD_STOP_DENSITY_MAX
+  //       — fraction of all tokens that are common English function words
   //
-  // TTR is evaluated per paragraph rather than across the full body. Legitimate
-  // catalog-style emails (e.g. "here are 4 shows to watch") naturally exhibit
-  // high whole-body TTR because each item introduces fresh vocabulary — but
-  // each individual paragraph is short and focused and never reaches the minimum
-  // word count. Real Bayesian poisoning text is a contiguous wall with no
-  // paragraph breaks, so its single paragraph accumulates enough words to cross
-  // both thresholds.
+  // Two attack patterns motivate the 2-of-3 vote rather than strict AND:
+  //   - Noun-bag salad (random keywords from spam corpora) trips all three:
+  //     near-flat frequency distribution and missing grammatical glue.
+  //   - Sentence-glue salad (excerpts from random real prose) trips only (a)
+  //     and one of (b)/(c): hapax stays high because each excerpt covers a
+  //     different topic, but stop-word density looks like normal prose.
+  // 2-of-3 catches both without either signal having to make all the calls.
   //
-  // Paragraph boundaries are derived from the HTML body rather than from the
-  // plain-text body. Gmail's getPlainBody() converts block-level elements to
-  // single newlines, losing paragraph structure; the HTML source preserves it.
-  // Closing tags of block-level elements are replaced with \n\n before tag
-  // stripping so that the resulting text has reliable blank-line paragraph breaks.
-  // For plain-text-only emails htmlBody is empty; fall back to body directly.
+  // Signals are evaluated per paragraph rather than across the full body, so
+  // catalog-style emails (item descriptions in separate paragraphs) cannot
+  // accumulate false-positive uniqueness across unrelated items, and dense
+  // journalism cannot be flagged unless an individual paragraph itself
+  // exceeds the minimum word count — which natural newsletter prose almost
+  // never does. The length gate (CONFIG.WORD_SALAD_MIN_WORDS) is therefore
+  // the primary discriminator against legitimate prose; the three-signal
+  // vote characterizes the abnormality of paragraphs that pass the length
+  // gate.
+  //
+  // Paragraph boundaries are derived from the HTML body rather than the plain-
+  // text body. Gmail's getPlainBody() converts block-level elements to single
+  // newlines, losing paragraph structure; the HTML source preserves it. Closing
+  // tags of block-level elements are replaced with \n\n before tag stripping
+  // so that the resulting text has reliable blank-line paragraph breaks. For
+  // plain-text-only emails htmlBody is empty; fall back to body directly.
   // Plain-text emails from getPlainBody() already have reliable paragraph
   // structure (senders write their own newlines), so no HTML conversion needed.
-  var ttrRaw;
+  var saladRaw;
   if (htmlBody) {
     // Block-level and table-cell closing tags mark paragraph boundaries.
     // <br> is an inline line break — treat it as a space so that <br>-separated
@@ -423,7 +436,7 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     // replacing <br> with \n would compound that into \n\n (a paragraph break),
     // which would incorrectly split the poisoning text into short fragments that
     // each fall below the minimum word count.
-    ttrRaw = htmlBody
+    saladRaw = htmlBody
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
       // Strip textarea tags without substituting whitespace so their contents
@@ -433,40 +446,43 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
       .replace(/<br\b[^>]*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ');
   } else {
-    ttrRaw = body || '';
+    saladRaw = body || '';
   }
-  var ttrSource = ttrRaw.toLowerCase()
-    .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ')
-    .replace(/[^a-z\s]/g, ' ');
-  var ttrParas = ttrSource.split(/\n[ \t]*\n+/);
-  for (var pi = 0; pi < ttrParas.length; pi++) {
-    var ttrWords = ttrParas[pi].split(/\s+/).filter(function(w) { return w.length > 3; });
-    if (ttrWords.length < CONFIG.WORD_SALAD_MIN_WORDS) continue;
-    var seen = {};
-    ttrWords.forEach(function(w) { seen[w] = true; });
-    var ttr = Object.keys(seen).length / ttrWords.length;
-    if (ttr >= CONFIG.WORD_SALAD_TTR_THRESHOLD) {
+  // Strip URLs once at the source level so individual paragraphs do not see
+  // them. Keep newlines so paragraph splitting still works.
+  var saladSource = saladRaw
+    .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
+  var saladParas = saladSource.split(/\n[ \t]*\n+/);
+  for (var pi = 0; pi < saladParas.length; pi++) {
+    var sigs = _wordSaladSignals(saladParas[pi]);
+    if (!sigs || sigs.contentCount < CONFIG.WORD_SALAD_MIN_WORDS) continue;
+    if (_wordSaladVotes(sigs) >= CONFIG.WORD_SALAD_MIN_VOTES) {
       indicators.push({
         module:      'HTML Manipulation',
         severity:    'medium',
         category:    'Word Salad / Bayesian Poisoning',
-        description: 'This email body contains ' + ttrWords.length + ' words with ' +
-          Math.round(ttr * 100) + '% unique vocabulary. Legitimate emails of this ' +
-          'length repeat common words; such high diversity suggests randomly-assembled ' +
-          'text injected to confuse spam filters (Bayesian poisoning). ' +
-          'The actual content may be hidden in an image or link.'
+        description: 'This email body contains ' + sigs.contentCount + ' content words with ' +
+          'vocabulary structure consistent with Bayesian poisoning: ' +
+          Math.round(sigs.hapaxRatio * 100) + '% of content words appear only once, ' +
+          'the ten most common terms account for ' + Math.round(sigs.top10Share * 100) + '% ' +
+          'of the text, and ' + Math.round(sigs.stopDensity * 100) + '% of all tokens are ' +
+          'common function words. Legitimate prose of this length follows a Zipfian ' +
+          'distribution with abundant connective grammar; this pattern suggests randomly-' +
+          'assembled text injected to confuse spam filters. The actual content may be ' +
+          'hidden in an image or link.'
       });
       break;
     }
   }
 
-  // 4b. Word salad in hidden content — same TTR test applied to the corpus of
-  // all hidden text: inline-styled hidden elements (already collected in
-  // hiddenSnippets) plus textarea elements (hidden by stylesheet rules, so
-  // invisible to the token-based scan above which only reads inline styles).
-  // Because legitimate emails never hide significant amounts of diverse prose,
-  // a much lower minimum word count suffices and false positives are rare.
-  // Only runs when Track 4 (visible text) did not already fire the indicator.
+  // 4b. Word salad in hidden content — same three-signal test applied to the
+  // corpus of all hidden text: inline-styled hidden elements (already
+  // collected in hiddenSnippets) plus textarea elements (hidden by stylesheet
+  // rules, so invisible to the token-based scan above which only reads inline
+  // styles). Because legitimate emails never hide significant amounts of
+  // diverse prose, a much lower minimum word count suffices and false
+  // positives are rare. Only runs when track 4 (visible text) did not already
+  // fire the indicator.
   if (!indicators.some(function(i) { return i.category === 'Word Salad / Bayesian Poisoning'; })) {
     var hiddenParts = hiddenSnippets.map(function(s) { return s.text; });
 
@@ -480,29 +496,23 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
       }
     }
 
-    var hiddenWords = hiddenParts.join(' ')
-      .toLowerCase()
-      .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ')
-      .replace(/[^a-z\s]/g, ' ')
-      .split(/\s+/)
-      .filter(function(w) { return w.length > 3; });
-
-    if (hiddenWords.length >= CONFIG.WORD_SALAD_HIDDEN_MIN_WORDS) {
-      var hiddenSeen = {};
-      hiddenWords.forEach(function(w) { hiddenSeen[w] = true; });
-      var hiddenTtr = Object.keys(hiddenSeen).length / hiddenWords.length;
-      if (hiddenTtr >= CONFIG.WORD_SALAD_TTR_THRESHOLD) {
-        indicators.push({
-          module:      'HTML Manipulation',
-          severity:    'medium',
-          category:    'Word Salad / Bayesian Poisoning',
-          description: 'This email contains ' + hiddenWords.length + ' hidden words ' +
-            'with ' + Math.round(hiddenTtr * 100) + '% unique vocabulary. ' +
-            'Legitimate emails do not hide significant amounts of diverse text; ' +
-            'this pattern is consistent with Bayesian poisoning — randomly-assembled ' +
-            'text injected into invisible elements to confuse spam filters.'
-        });
-      }
+    var hiddenText = hiddenParts.join(' ')
+      .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
+    var hSigs = _wordSaladSignals(hiddenText);
+    if (hSigs && hSigs.contentCount >= CONFIG.WORD_SALAD_HIDDEN_MIN_WORDS &&
+        _wordSaladVotes(hSigs) >= CONFIG.WORD_SALAD_MIN_VOTES) {
+      indicators.push({
+        module:      'HTML Manipulation',
+        severity:    'medium',
+        category:    'Word Salad / Bayesian Poisoning',
+        description: 'This email contains ' + hSigs.contentCount + ' hidden content words ' +
+          'with vocabulary structure consistent with Bayesian poisoning: ' +
+          Math.round(hSigs.hapaxRatio * 100) + '% of content words appear only once and ' +
+          Math.round(hSigs.stopDensity * 100) + '% of tokens are common function words. ' +
+          'Legitimate emails do not hide significant amounts of diverse text; this pattern ' +
+          'suggests randomly-assembled text injected into invisible elements to confuse ' +
+          'spam filters.'
+      });
     }
   }
 
@@ -514,6 +524,91 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
       pixelImgs:                pixelImgs
     }
   };
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Word-salad lexical-statistics signals
+// ─────────────────────────────────────────────────────────────────────────────
+
+/**
+ * Computes the three orthogonal lexical-statistics signals used by the
+ * word-salad detector:
+ *   - stopDensity  fraction of all tokens that are common function words
+ *   - hapaxRatio   fraction of content tokens that appear exactly once
+ *   - top10Share   fraction of content tokens accounted for by the 10 most
+ *                  frequent content words
+ *
+ * Stop density is computed across the full token stream (including short
+ * function words). Hapax ratio and top-10 share are computed over content
+ * tokens only (length > 3) so that the diversity metrics are not dominated
+ * by stop-word repetition.
+ *
+ * Apostrophes are stripped before splitting so that contractions like "don't"
+ * become a single token "dont", matching the convention used by _nbTokenize().
+ *
+ * @param {string} text  Already URL-stripped text to analyse.
+ * @returns {?{ totalTokens: number, contentCount: number, stopDensity: number,
+ *              hapaxRatio: number, top10Share: number }}
+ *          null when there are no tokens at all.
+ */
+function _wordSaladSignals(text) {
+  if (!text) return null;
+  var tokens = text.toLowerCase()
+    .replace(/[´''`]/g, '')
+    .replace(/[^a-z\s]/g, ' ')
+    .split(/\s+/)
+    .filter(function(w) { return w.length > 0; });
+  if (tokens.length === 0) return null;
+
+  var stopCount = 0;
+  for (var i = 0; i < tokens.length; i++) {
+    if (STOP_WORDS[tokens[i]]) stopCount++;
+  }
+  var stopDensity = stopCount / tokens.length;
+
+  var content = tokens.filter(function(w) { return w.length > 3; });
+  if (content.length === 0) {
+    return { totalTokens: tokens.length, contentCount: 0,
+             stopDensity: stopDensity, hapaxRatio: 0, top10Share: 0 };
+  }
+
+  var freq = {};
+  for (var j = 0; j < content.length; j++) {
+    freq[content[j]] = (freq[content[j]] || 0) + 1;
+  }
+  var counts     = [];
+  var hapaxCount = 0;
+  Object.keys(freq).forEach(function(k) {
+    counts.push(freq[k]);
+    if (freq[k] === 1) hapaxCount++;
+  });
+  counts.sort(function(a, b) { return b - a; });
+  var top10Sum = 0;
+  for (var n = 0; n < counts.length && n < 10; n++) top10Sum += counts[n];
+
+  return {
+    totalTokens:  tokens.length,
+    contentCount: content.length,
+    stopDensity:  stopDensity,
+    hapaxRatio:   hapaxCount / content.length,
+    top10Share:   top10Sum / content.length
+  };
+}
+
+/**
+ * Counts how many of the three word-salad signals vote "salad-like" for the
+ * given lexical statistics.  Each signal contributes 0 or 1; the caller
+ * compares the sum against CONFIG.WORD_SALAD_MIN_VOTES.
+ *
+ * @param {Object} sigs  Output of _wordSaladSignals().
+ * @returns {number}     0..3
+ */
+function _wordSaladVotes(sigs) {
+  var votes = 0;
+  if (sigs.hapaxRatio  >= CONFIG.WORD_SALAD_HAPAX_RATIO_MIN) votes++;
+  if (sigs.top10Share  <= CONFIG.WORD_SALAD_TOP10_SHARE_MAX) votes++;
+  if (sigs.stopDensity <= CONFIG.WORD_SALAD_STOP_DENSITY_MAX) votes++;
+  return votes;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────

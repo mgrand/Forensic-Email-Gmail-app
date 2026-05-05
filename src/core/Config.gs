@@ -143,27 +143,46 @@ var CONFIG = {
   UNICODE_OBFUSCATION_RATIO: 0.3,
 
   // Minimum number of content words (length > 3 characters) in a single
-  // paragraph before the word-salad type-token ratio check runs for that
-  // paragraph. The check runs per paragraph so that catalog-style emails
-  // (multiple short item descriptions) are not falsely flagged — each
-  // short description has 100% TTR by nature, but never enough words to
-  // reach this threshold. Bayesian poisoning text is a contiguous wall with
-  // no paragraph breaks, so its single paragraph accumulates enough words.
-  // 120 rather than 80: dense journalism paragraphs (news roundup newsletters)
-  // naturally achieve very high TTR through proper nouns and specific facts
-  // without being poisoning; short paragraphs (< 120 words) are too small to
-  // be effective Bayesian poisoning anyway.
+  // paragraph before the word-salad three-signal check runs for that
+  // paragraph. The length gate is the primary discriminator against legitimate
+  // dense newsletters: their per-paragraph content-word statistics can look
+  // statistically similar to sentence-style salad, but they almost never
+  // accumulate this many content words in a single paragraph. Bayesian
+  // poisoning is typically a single contiguous wall with no paragraph breaks,
+  // so its sole paragraph clears this gate easily.
   WORD_SALAD_MIN_WORDS: 120,
 
-  // Minimum type-token ratio (unique content words / total content words)
-  // required to flag a paragraph as word salad / Bayesian poisoning.
-  // Legitimate prose of 120+ words stays well below this value due to natural
-  // word repetition; poisoned text assembled from multiple unrelated sources
-  // approaches 0.85+ because each sentence comes from a different document.
-  WORD_SALAD_TTR_THRESHOLD: 0.78,
+  // Minimum hapax-legomena ratio (content words appearing exactly once /
+  // total content words) for the hapax signal to vote "salad-like". Long
+  // legitimate paragraphs (120+ content words) of natural prose stay below
+  // 0.70 thanks to Zipfian repetition of topical terms and connectives;
+  // word salad assembled from many sources sustains ratios above 0.75.
+  WORD_SALAD_HAPAX_RATIO_MIN: 0.70,
+
+  // Maximum top-10 share (fraction of content-word tokens accounted for by
+  // the ten most frequent content words) for the top-10 signal to vote
+  // "salad-like". Natural prose concentrates 20%+ of its content tokens in
+  // its ten most-repeated terms; noun-bag word salad has a near-flat
+  // frequency distribution where the top-10 share drops below this value.
+  WORD_SALAD_TOP10_SHARE_MAX: 0.20,
+
+  // Maximum stop-word density (fraction of all tokens that are common
+  // English function words) for the stop-density signal to vote "salad-like".
+  // Natural English prose ranges 40-55% function words; sentence-style
+  // poisoning that re-uses real prose excerpts can also fall in this range,
+  // so the threshold is set above 0.50 to catch the boundary case where the
+  // vocabulary signals are abnormal even though grammar looks normal.
+  WORD_SALAD_STOP_DENSITY_MAX: 0.55,
+
+  // Number of three-signal votes (hapax ratio, top-10 share, stop-word
+  // density) that must indicate "salad-like" for a paragraph to be flagged.
+  // 2-of-3 lets each signal abstain when it doesn't apply to a given attack
+  // pattern: noun-bag salads typically trigger all three; sentence-glue
+  // salads (excerpts from real prose) usually trigger hapax + one other.
+  WORD_SALAD_MIN_VOTES: 2,
 
   // Minimum content words (length > 3) in the combined hidden-text corpus
-  // before the word-salad TTR check runs against it. Legitimate emails never
+  // before the word-salad check runs against it. Legitimate emails never
   // hide significant amounts of diverse prose, so the bar is much lower than
   // the visible-text threshold. Bayesian poisoning injected via CSS-hidden
   // elements or textarea tags is typically 30–60 words.
@@ -269,7 +288,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 532;
+var BUILD_NUMBER = 533;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -378,6 +397,68 @@ var TIMEZONE_OPTIONS = [
   { label: 'Tokelau (Fakaofo) UTC+13',                         value: 'Pacific/Fakaofo' },
   { label: 'Kiribati — Line Islands UTC+14',                   value: 'Pacific/Kiritimati' }
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// English stop words (function words) for word-salad detection
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Common English function words used by the word-salad detector to compute
+// stop-word density. Natural English text is roughly 40–50% function words;
+// word salad assembled from noun-bag corpora drops sharply below 25%.
+//
+// Includes contractions in their apostrophe-stripped form ("dont", "isnt",
+// "youre") because the tokenizer in _wordSaladSignals() strips apostrophes
+// before splitting, mirroring _nbTokenize() in Analyzer.gs.
+//
+// Stored as an object literal for O(1) hash lookups. Values are 1 — only
+// key membership matters.
+var STOP_WORDS = {
+  // Articles
+  a:1, an:1, the:1,
+  // Personal and possessive pronouns
+  i:1, me:1, my:1, mine:1, myself:1,
+  you:1, your:1, yours:1, yourself:1, yourselves:1,
+  he:1, him:1, his:1, himself:1,
+  she:1, her:1, hers:1, herself:1,
+  it:1, its:1, itself:1,
+  we:1, us:1, our:1, ours:1, ourselves:1,
+  they:1, them:1, their:1, theirs:1, themselves:1,
+  // Demonstratives, interrogatives, relatives
+  this:1, that:1, these:1, those:1,
+  who:1, whom:1, whose:1, which:1, what:1,
+  // Prepositions
+  of:1, in:1, on:1, at:1, to:1, for:1, with:1, by:1, from:1,
+  about:1, as:1, into:1, like:1, through:1, during:1,
+  before:1, after:1, above:1, below:1, between:1, against:1,
+  among:1, under:1, over:1, until:1, while:1, within:1,
+  // Coordinating and subordinating conjunctions
+  and:1, or:1, but:1, nor:1, so:1, yet:1, if:1, then:1, than:1,
+  because:1, although:1, since:1, unless:1, when:1, where:1, why:1, how:1,
+  // Forms of be, have, do, and modal auxiliaries
+  am:1, is:1, are:1, was:1, were:1, be:1, been:1, being:1,
+  have:1, has:1, had:1, having:1,
+  do:1, does:1, did:1, doing:1, done:1,
+  will:1, would:1, shall:1, should:1, can:1, could:1, may:1, might:1, must:1,
+  // Negation forms
+  not:1, no:1, never:1, none:1,
+  // Apostrophe-stripped contractions
+  dont:1, doesnt:1, didnt:1, isnt:1, arent:1, wasnt:1, werent:1,
+  hasnt:1, havent:1, hadnt:1, wont:1, wouldnt:1, shouldnt:1, couldnt:1, cant:1,
+  im:1, ive:1, ill:1,
+  youre:1, youve:1, youll:1, youd:1,
+  hes:1, shes:1, theyre:1, theyve:1, theyll:1, theyd:1,
+  weve:1, well:1,
+  thats:1, whats:1, hows:1, wheres:1, whens:1, whos:1, whys:1, lets:1,
+  // Determiners and quantifiers
+  some:1, any:1, all:1, every:1, each:1,
+  many:1, much:1, more:1, most:1, less:1, least:1, few:1, several:1,
+  other:1, others:1, another:1, such:1, same:1, both:1, either:1, neither:1,
+  // Adverbs and discourse markers
+  also:1, just:1, only:1, even:1, too:1, very:1, well:1, here:1, there:1,
+  now:1, again:1, ever:1, still:1, already:1,
+  // High-frequency email connective words
+  please:1, thanks:1, thank:1, hi:1, hello:1, dear:1
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Domain and brand lists
