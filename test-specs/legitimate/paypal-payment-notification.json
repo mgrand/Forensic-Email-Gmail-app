@@ -1,0 +1,12 @@
+{
+  "email": "legitimate/Payments to PayPal.eml",
+  "_description": "Google Groups mailing-list post — display name embeds original sender's address in 'via' format; should not trigger Multiple From Addresses or Display Name Formatted as Email Address",
+  "modules": {
+    "auth": {
+      "absentCategories": ["Multiple From Addresses"]
+    },
+    "routing": {
+      "absentCategories": ["Display Name Formatted as Email Address"]
+    }
+  }
+}

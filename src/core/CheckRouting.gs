@@ -248,8 +248,12 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
   // around '@', dot-separated domain) to avoid false positives on decorative uses
   // of '@' such as "community @ Qodo".
   var _emailLikeInName = /[^\s@]+@[^\s@]*\.[^\s@]+/.test(displayName);
+  // Mailing-list "via" pattern: "'sender@domain' via listname" <list@listdomain.com>
+  // The embedded address is the original sender surfaced by the list software,
+  // not an impersonation of the list address — suppress the indicator.
+  var _viaPattern = /[^\s@]+@[^\s@]*\.[^\s@]+\s+via\s+\S/i.test(displayName);
   if (displayName && _emailLikeInName && displayName !== emailAddress &&
-      !_endsWithActualAddr) {
+      !_endsWithActualAddr && !_viaPattern) {
     indicators.push({
       module: 'Email Routing', severity: 'high',
       category: 'Display Name Formatted as Email Address',

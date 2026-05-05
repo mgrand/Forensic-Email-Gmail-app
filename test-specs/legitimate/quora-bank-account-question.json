@@ -1,0 +1,7 @@
+{
+  "email": "legitimate/Melania Trump relied on an interpreter when Pope Francis spoke to her in Italian. She ....eml",
+  "_description": "Quora digest — question mentioning 'your bank account has a large balance' must not flag credential harvesting",
+  "modules": {
+    "credentials": { "noIndicators": true }
+  }
+}

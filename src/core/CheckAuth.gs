@@ -43,10 +43,15 @@ function checkAuthentication(headers, from) {
   // whenever it finds at least one angle-bracket address, so it would miss
   // the non-standard [addr] form used in malformed headers.
   var rawFrom = (headers.fromValues && headers.fromValues[0]) || '';
+  // Strip RFC 2822 quoted strings (display-name segments) before scanning.
+  // Mailing lists (e.g. Google Groups) embed the original sender's address
+  // inside the quoted display-name field — scanning there falsely detects a
+  // second From address. Addresses placed outside quotes are still detected.
+  var _fromScannable = rawFrom.replace(/"[^"]*"/g, '');
   var _mfRe = /[^\s,<>[\]"']+@[^\s,<>[\]"']+/g;
   var _mfAddrs = [];
   var _mfM;
-  while ((_mfM = _mfRe.exec(rawFrom)) !== null) {
+  while ((_mfM = _mfRe.exec(_fromScannable)) !== null) {
     var _mfCleaned = _mfM[0].replace(/[>\].,;]+$/, '').toLowerCase();
     if (_mfAddrs.indexOf(_mfCleaned) === -1) _mfAddrs.push(_mfCleaned);
   }

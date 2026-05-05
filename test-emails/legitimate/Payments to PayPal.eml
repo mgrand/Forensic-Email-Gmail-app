@@ -1,0 +1,261 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp2108910qtb;
+        Mon, 4 May 2026 19:56:28 -0700 (PDT)
+X-Forwarded-Encrypted: i=4; AFNElJ9YgF5zq4HsFrmTiqRrVUsP5GDCFGyQKkunhvDcTJTbbuSigl/wR2Hd0EGCrTHeDM5190Op1z8=@markgrand.com
+X-Received: by 2002:a17:903:a48:b0:2ae:55eb:f82d with SMTP id d9443c01a7336-2b9f2533113mr72493985ad.1.1777949788633;
+        Mon, 04 May 2026 19:56:28 -0700 (PDT)
+ARC-Seal: i=3; a=rsa-sha256; t=1777949788; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=DaBfbbQNKbM2B0q+YMJ4Q7EfuPDlRYWnkhXvQFInWMASeJIM0YwAbaQBdTC5vUjpok
+         WTUrVqCBwR3gZkMoRohUnx7bA5fa5tWP5xYdsAnaFtdNhKdGiCC9vrUHvaDMymF4zUdv
+         Nclqq/jmie6Sk8LxXlOt6OiwrH9B3sOd0x76E2oVtZsE4e42A8M7YfI2RINBXX+5ubpR
+         bRv479ySq4Q5qqys2RjzdhrbiXOwf888YgTau98yWcVGg8E68CWNu+wH+ou4x8SZyYbF
+         avsMPMolMsZ2w83yAhicd7GEf0cyoSV+G//GiQUH/dCF561CRdkJOvA3Jz20e64/c9yg
+         d2SA==
+ARC-Message-Signature: i=3; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:precedence:reply-to:references:mime-version:subject
+         :message-id:to:from:date:dkim-signature;
+        bh=dVgseFKYnqdMmMJT3mVjACFGGy1MO/RCrfKErwPwfwk=;
+        fh=ELJg2hSxKvzPxnHQdypJwdj5mi59SrIX8KV6OIc7e08=;
+        b=X+eIIDtSi6D7ajU7wAHS/jFpEItGdIoVxYSlbvTIsBqAI8Z6sRl9M+iFPJhr73CeVT
+         T1biIN04/dCcvlij61WIA55xSOVjUbv8Evj5aDfFx3luISJMn/KUS71Hn7ePRloCmRI0
+         1/R59HlpCF/xGoH96Jn8gNJBfVj9uAga+/tXlGOJy70MohxlZiTeQzwO4cGKXLVRKw/r
+         Ty9QMUikJoaxhSRHPaIc7sKy8eB3n0jYQRJfO+vBmwKqVHTMP0sXxFb/nuOXj/xTAyry
+         YBV68S3c3T4/ZYuE0k2692z7J+l6n9zjnZm2wTu9kgzud2lJ60Lyzy1ZFKgd27lPk1+B
+         2xyg==;
+        dara=google.com
+ARC-Authentication-Results: i=3; mx.google.com;
+       dkim=pass header.i=@googlegroups.com header.s=20251104 header.b=E3YPW5bR;
+       arc=pass (i=2 spf=pass spfdomain=yahoo.com dkim=pass dkdomain=yahoo.com dmarc=pass fromdomain=yahoo.com);
+       spf=pass (google.com: domain of peachtreat2026+bncbcxoznwmv4dbbw5y4xhqmgqeds5vwyi@googlegroups.com designates 209.85.220.55 as permitted sender) smtp.mailfrom=peachtreat2026+bncBCXOZNWMV4DBBW5Y4XHQMGQEDS5VWYI@googlegroups.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=googlegroups.com;
+       dara=neutral header.i=@markgrand.com
+Return-Path: <peachtreat2026+bncBCXOZNWMV4DBBW5Y4XHQMGQEDS5VWYI@googlegroups.com>
+Received: from mail-sor-f55.google.com (mail-sor-f55.google.com. [209.85.220.55])
+        by mx.google.com with SMTPS id d9443c01a7336-2b9ca9a8d03sor36577025ad.3.2026.05.04.19.56.28
+        for <mgrand@markgrand.com>
+        (Google Transport Security);
+        Mon, 04 May 2026 19:56:28 -0700 (PDT)
+Received-SPF: pass (google.com: domain of peachtreat2026+bncbcxoznwmv4dbbw5y4xhqmgqeds5vwyi@googlegroups.com designates 209.85.220.55 as permitted sender) client-ip=209.85.220.55;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@googlegroups.com header.s=20251104 header.b=E3YPW5bR;
+       arc=pass (i=2 spf=pass spfdomain=yahoo.com dkim=pass dkdomain=yahoo.com dmarc=pass fromdomain=yahoo.com);
+       spf=pass (google.com: domain of peachtreat2026+bncbcxoznwmv4dbbw5y4xhqmgqeds5vwyi@googlegroups.com designates 209.85.220.55 as permitted sender) smtp.mailfrom=peachtreat2026+bncBCXOZNWMV4DBBW5Y4XHQMGQEDS5VWYI@googlegroups.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=googlegroups.com;
+       dara=neutral header.i=@markgrand.com
+ARC-Seal: i=2; a=rsa-sha256; t=1777949788; cv=pass;
+        d=google.com; s=arc-20240605;
+        b=Afs2+AO6gpQ5HFW7T55NcrJb6RfT5QE0oXuLeWxPs6B7OD9wEkS9hQBSUdIV59M7x9
+         eYaRGYvdkWUjIViceNLnwwVjvuTSwN7xrkMdQ8jyt7HNaGXezkSV1HRrvqGGuvseMgt5
+         nFxH4CFr0BCGg/sbH3ANoChRys4H9RWHawBu+Qw3X5dh9kl6P0/eq3dLBw27dMvkdVhn
+         97lWE0C1KTZRALz+4ZRx75zZTwuRcZKC7TLaN9eOCLiXveFE+Sdo6yj1HCniXTPdHiYb
+         zcCvEad7GU201WUUBMNin40i7cplVV132O/MsN+LtUVPQNikbQdEFE/iITNS/s94YiOV
+         oRIw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-unsubscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:precedence:reply-to:references:mime-version:subject
+         :message-id:to:from:date:dkim-signature;
+        bh=dVgseFKYnqdMmMJT3mVjACFGGy1MO/RCrfKErwPwfwk=;
+        fh=ELJg2hSxKvzPxnHQdypJwdj5mi59SrIX8KV6OIc7e08=;
+        b=d8Fa4pWoOduF0x+xiSdkIfnEoD+yk7KsCnlv46p+QThMrbN6FS/Is6Itj6BmFwppbA
+         PjYW+5yZ5hrs2cTu2Uc7/5Vrqn9NyY4L5i+oA0iXMMnb5nhOLBhIh47BZ+BWyBimYPmj
+         G0A2eDsdxkO19z8ZfW/eH2fy3fPZ1C8BJRB2nVVxhU+I5efFaVT3q3OYsUzdJWx7kch9
+         keESXU1dY2N3cjzXFGFM/bkH6kYJVRNN4eyvq7ykg/DRWBgLWFuz1rkmbDsmqn4x8wv/
+         1SK7l69zdqsdZnsfaADCUgf7a5mS+G02HF0xKmIumeU5byeyAM8s6qiphZM/sgx2j653
+         ILIA==;
+        darn=markgrand.com
+ARC-Authentication-Results: i=2; gmr-mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=pZZwUJYG;
+       spf=pass (google.com: domain of roy.burke@yahoo.com designates 66.163.191.83 as permitted sender) smtp.mailfrom=roy.burke@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=googlegroups.com; s=20251104; t=1777949788; x=1778554588; darn=markgrand.com;
+        h=list-unsubscribe:list-archive:list-help:list-post:list-id
+         :mailing-list:precedence:reply-to:x-original-authentication-results
+         :x-original-sender:references:mime-version:subject:message-id:to
+         :from:date:from:to:cc:subject:date:message-id:reply-to;
+        bh=dVgseFKYnqdMmMJT3mVjACFGGy1MO/RCrfKErwPwfwk=;
+        b=E3YPW5bRbRG7Vk+YkKpWVYjlJScBmvV8GB7t/NBiPURrx9h1kr8WIWSxcLyKHAjEAD
+         cg7vkJd1bzQIU6oYD4Lo9Vbqqow7Mt8VPZKnIEiXDNDE5Cvmu9bf0LAwWZv0mIRiPhXb
+         O+Goy+GsDvOmcI1MlO+XJsowk7A8jka6u/rf9IGiWsrCKEJFKgLXPzqV4gBLjd0vTrUL
+         KKZUUo68hkX4VS63hqRuctcFoQs5BkkrSQv7s1bxwF0tEcR9mGEYH5/uXkkhvOTNMDhZ
+         LJoBQd9cBQDVsbcMF3FMr89geVzvrZSmasbXOJB8uYA0Zp+pbiU0yoNjHjCH9TXZrKES
+         qvYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1777949788; x=1778554588;
+        h=list-unsubscribe:list-archive:list-help:list-post
+         :x-spam-checked-in-group:list-id:mailing-list:precedence:reply-to
+         :x-original-authentication-results:x-original-sender:references
+         :mime-version:subject:message-id:to:from:date:x-beenthere
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to;
+        bh=dVgseFKYnqdMmMJT3mVjACFGGy1MO/RCrfKErwPwfwk=;
+        b=gUMKhf43NNFqA3P9AM/fM6KzbzJBcQvNtJZBpUllBMPOghrFw+XyfnlRQLe4/uNkCp
+         QBqxrMUFcxCBD3I2R6THm3prdK/XRpChG6usCyllZ7fqvdp2HQDxxh4kMcNiY3EIOCGv
+         m8k6cFj7KmBnRM6FGPmr813b6DW4Jr5He9gu8mbyJFznJ+OhsyVKd3Xm6A+48p7ccvYS
+         Pp5U7KpkEatKW9LVRq5A2pKGQc+ZH7lNOAlvVuEbTNER7D7VGZmw2TsP1mTr1wHtGx0V
+         zogaQEITwwfiAQi4GLMRj9xKihdqwMNayGLrVC+/kfvucJJtf6mVxUwkQacCBcrSO+lH
+         Iopw==
+X-Forwarded-Encrypted: i=2; AFNElJ93Yg+Vq45nzS+0uiQOUAkcnT7RRFSlgTKeAGNXyPz6cTrPf/ZZ8w0su6r9EEYw4fjkuAee1vM=@markgrand.com
+X-Gm-Message-State: AOJu0Yw8pmQYNAYER2tO3KfKLEdDqeCeCeDGk7SsgVH1REaFReiZ+O8A
+	M5HQPulozDhgvSgkunuRxMWIxtzu9SzrRJJPbI1+nISZ+2vYgi4jm5Y=
+X-Received: by 2002:a17:90b:3f8d:b0:35f:b137:5a63 with SMTP id 98e67ed59e1d1-3650cda4dd3mr12676474a91.5.1777949788029;
+        Mon, 04 May 2026 19:56:28 -0700 (PDT)
+X-BeenThere: peachtreat2026@googlegroups.com; h="AUV6zMOSF+8PZI04pDb5iI3svAzxGQxQ2FBu99g8pJuScJRvxA=="
+Received: by 2002:a17:90b:3f4e:b0:35f:c2b6:facc with SMTP id
+ 98e67ed59e1d1-364bf4f32b5ls6806190a91.1.-pod-prod-08-us; Mon, 04 May 2026
+ 19:56:26 -0700 (PDT)
+X-Received: by 2002:a17:90b:17d0:b0:364:7464:12a3 with SMTP id 98e67ed59e1d1-3650cddf9b2mr13299595a91.10.1777949786424;
+        Mon, 04 May 2026 19:56:26 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777949786; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Mm+I66Q6MMXjeEGeSr5Co2p8T+VD3riEPwGYO4jrLJOJ/8jnuMe8MkzK2LWw9cx7y0
+         KT5I6jNHerRtQ1J51aI7VwDABKmSCaOQyBZgmO7lYgpKCowSUNj4BPCSHmnnuxNPiQiV
+         sdkl4uvsvve0OKGvuY4aSLkb23hwmZACXekadwAPgGDdMa1OkLzT2TybrlnWkidUPLW6
+         2wepgLLQ97HHpuypFUjp38B30Q6J0kigVogtIYFQwBfz6c7BMMQA7liWZbvJvhHisLiU
+         nvq8nGY3fzLCTAXNMWT1rACHyNStifZZ1hprPhYms78mT7WCP0AaPzbIaQcXilfXWiG7
+         Wobw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=references:mime-version:subject:message-id:to:from:date
+         :dkim-signature;
+        bh=s48Qbvlz782TsXENxrWW4oVtGAqZWz11GEruecHlssM=;
+        fh=Z0efW6TocAmkAKGndMazWPrzzr3wZT0A6SvyqaFYMk4=;
+        b=a3KFxFk/N3JNIEzTHVU1/+cg//n853FdNlLm7IspjIE06yXN0+3MLx2Vx2R8qaqQGW
+         okeUNzjqGjGihzJ5XrdHlZAyln+vfy5hKyn3lWp/QB4sM+4pmwIS0qdiraW8OuIKkoZK
+         kcKCcsK+QcdBUNZ/XLrc45MaiWJwtS1Q2xcGKRA8YKQFcZAQpnF6ZaZjK8HMwsidkyfO
+         0GfXHdFeDIzNVbK/LND9GJlsv1xWPZlUorjL6qUh85d4vLuyZKNfqEPevLwa9Eblbh1r
+         S9b1f60YNAIHwIaR/SGvGo/uXMxGAYjrZtC8vBkVAoAS5xixTrj8IFs1DLmmaYs6nmO5
+         6N3A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; gmr-mx.google.com;
+       dkim=pass header.i=@yahoo.com header.s=s2048 header.b=pZZwUJYG;
+       spf=pass (google.com: domain of roy.burke@yahoo.com designates 66.163.191.83 as permitted sender) smtp.mailfrom=roy.burke@yahoo.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+Received: from sonic320-21.consmr.mail.ne1.yahoo.com (sonic320-21.consmr.mail.ne1.yahoo.com. [66.163.191.83])
+        by gmr-mx.google.com with ESMTPS id 98e67ed59e1d1-3657841d930si19927a91.3.2026.05.04.19.56.26
+        for <peachtreat2026@googlegroups.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 04 May 2026 19:56:26 -0700 (PDT)
+Received-SPF: pass (google.com: domain of roy.burke@yahoo.com designates 66.163.191.83 as permitted sender) client-ip=66.163.191.83;
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1777949785; bh=DSr/eYpNPb527yCvrH5LwQ6GfFMI+fHZdvHt+sHaGCI=; h=X-Sonic-MF:Date:From:To:Subject:From:Subject; b=jXpYc3xjf3+HF/d3c+Pf2hvnq9K+zNOLxtG7taJcKivtXbUHQuF8GbSApV3z4lLH0aDflY3EfW2ik3WL1Pg0AsmVjlv4pkTFnjuOMXzisP26TABE/Sv7eAarDjy7AYIbMSqRrz5/LIzM/O20tVT/rt/eXBy2uaOinbcBFMhboqg6sEWPfHEVSDNsxfJwiEKE+BWJ5DYSB8b5mPh7Nxn6pliCzzmCkXqNM/UWyeq3nXzHw/EBMP1VRQ9uX697nuR6cXM9ug8v9sRltB9jCAjrYP1pTePaNwOegXMdMGspcQhOVdLJRGd+5YsZSmGI5qV94bETGmA8HLu0iYmVwzWQuw==
+X-YMail-OSG: 8qG3O1sVM1lNlDpIf2nElkrssuLFV.n0IM.NG3REBoTxHG5p8QoI98JyMxl.7.4
+ HojBJl9xEXtrQB717vLIweUamvYFcq7dHEbdr1SOIrOf9AkjMqxZMvM3IvtuQHhQeUpasQ7IxvgX
+ z4BfB9IvKvqr8mW8LI7yGzUe0SbTtx6S2UnVJ0Gx_OEXdSN5bAdP3zehYzK7.nJI2ou.tzlSYdPB
+ 1hlCm5fal1vF4SckktnPqQQwuK2glAgFeryzUGghDqxvuYH9VWCGh5Y.vZ.M7kBlrpBu4zVMRQz.
+ ItaGU6eI.tIsJUuq_uUZDPnTXbjO_QoSqgkG141mWjFkg6L4X.88a2XqryW_ajpGH4NbUiqcHfa1
+ pbMpvHeaQKK._Ejm_.1eHH7088cqAUZM82YaQoGvGqXmb3I_CUK4Jq9GEdq2uMyxJCTBKWaRs83e
+ 782eWWfDPXhwSguOSW3BRrvO0t3F8_v9_Lys8dp2.Ff9BKGWDwVw1HeQz2VNDpyIx3pvvcOhd5ev
+ rBAX5DAKIK.Kxva8YV3AJ59YymXLDxzKV62gnjfFojS_TGzDF5TRR.ejk96hSB1ESdr7OfIuAsLn
+ IR57FCuZxiOPBmfXv_a3szxdXvHGxUntjUHBmfqP9TPBzmU5MoMGlBGgY_9fAY3AUT8RIDsaCUdd
+ qB8EBvP0ofs0WCjmqojRofEwAphNTsy4mUD7pm0U5pArrye.bw924l1NF7E1X2Ww5sEQmz6jQI8b
+ IDBGK7dJqD4aLR33wWl7__7O9shBbMQZNCpXAbnBmMUroxzioVISUhTGF0zIsZVhXMwe2tsa6MOv
+ K_VntK5bkVHRc4Z0cIreHLQB5pkNIZqsThKD48UBteRDtjdExpsbtYM5UT.nESYPU2sPeInIoQFj
+ 8JMv43HpfjslapPCKWMYB3AynQuvK8UHGuy3llTvLRQuf7GOOEVtaPcjfk5CTlPuqmXtNneuXF8J
+ _Wxn5Y3S2xJqe3slEQsJwIqrvmZ3zlHO4GyDtZPrQ.L3frLL7q22MjIjzPpstFjJE0LkooxxkMiq
+ T7pcbDS.D4fyGZ2K.ou1_EgvwsgCvyNK5wOPzQDje2MibsaT3m3iEJMtG2T4XL_VP8b_9riRna8A
+ ZEpt_SIxKNGOE4AMKqguGceviZfEBdYntaR5zwrBFPY4WibQcjQ1D2xi2WLya37SA_4lLalFqFZv
+ 3PJ6uQDlWTTwFEUTUBRjoXK.tLlzmFdUJ7RGFq8MdmZMx3PZFaLY3ntSapceC72wwTmIJhsvlpAn
+ sj6c8z2qF5UfjyI8Mv87wzNu8i8vhfzNm3KokxuNRXBp6lTsPiJWsuxskPXgrj4NVkYiVCMEC0Hr
+ nc5o8zQFmawu3YtE1Lsk2JtFSgoamlRL4D8Qwg56OSuCCscW0Q8Gr2gCqFF.7P2iIVolnJLcpVy9
+ X0pwIRAv2xM62ffcJo7SFPOrp06WfENvbruY1KuuWD_dLSkT1QSCGSWpuiYwf2qPd0mB0GtbDBl.
+ FABgGOMeX3UBAPiWw20dvF766mZM2X0htL4T7AcrvXu02ueVKPZLPXIf5J.41kp.5VEiB5LJx2Uq
+ OQbqYMtnjMQrmo9OLwpyI9TUuBWIRjO4htq9lrdRIvlHmsoGo8cTGvGDN7NDp8xA.h6pIS.2RsRp
+ MYBWC_qjMJjQmzRjzNuncmcaY6AGNFp7RaBqK2usQTNDvCuM.PlRhKj79YtEkZizZIw9MIOi0Wqn
+ PMwj9S7bW4nX8VSGpnpamxiRB1AiLAwZHOBY_N7LDhyNFYaiYokG70aFJjnhpnrjybtEcqnsmynt
+ 5D6RyyJwlqwk2wN1OTDv.wfzbxMEny_P4IAyqYu5oSIidcbO6lJPH.e0Vsbo2w.rNZ7lZUp83aDp
+ ZKssu_IQ33OvseOh9hqYqcfsD5bcYSGwstQbj89hO34c1KeDIK_oQAeu01Z72wqP5hveZkWAoZf8
+ jq2ePte5yf1G3OskVYl2NynAVWx8KQwHf8x1jHH6HWF8kzNq13DgoMzugTCGjGJ3cGznTgqw8G.1
+ OaO.oGld_iPtEXooWjm_8IXGlG96.zsfCJ8geNAVS5pQ6Q0w7evhodvpU5OeFJsU4XQ8L_G4iYja
+ 6qvyPuePFxkaiMo1ydEclOB2FuYx.YQZxLhZ.Gi65FNsAatdmwYJo2KvdPt9E_BD9Dme8SWljp1e
+ QExSs10WA4imN_r253xLS6qNYNRN5tsSTsls3vRZzQdU2ipkqJ4EjeWNfW21fYS2dRS320FI4vap
+ eUIhq_fhNT.u1j0qCKGnfd2j8ESw7CBke.0cUNe9Ze71lvQ--
+X-Sonic-MF: <roy.burke@yahoo.com>
+X-Sonic-ID: 2169c681-ef0a-4d48-bf39-0fb393d90c4e
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic320.consmr.mail.ne1.yahoo.com with HTTP; Tue, 5 May 2026 02:56:25 +0000
+Date: Tue, 5 May 2026 02:56:24 +0000 (UTC)
+From: "'roy.burke@yahoo.com' via peachtreat2026" <peachtreat2026@googlegroups.com>
+To: "peachtreat2026@googlegroups.com" <peachtreat2026@googlegroups.com>
+Message-ID: <440917492.5822089.1777949784477@mail.yahoo.com>
+Subject: Payments to PayPal
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_5822088_1536200336.1777949784476"
+References: <440917492.5822089.1777949784477.ref@mail.yahoo.com>
+X-Mailer: WebService/1.1.25559 YMailNorrin
+Content-Length: 1763
+X-Original-Sender: roy.burke@yahoo.com
+X-Original-Authentication-Results: gmr-mx.google.com;       dkim=pass
+ header.i=@yahoo.com header.s=s2048 header.b=pZZwUJYG;       spf=pass
+ (google.com: domain of roy.burke@yahoo.com designates 66.163.191.83 as
+ permitted sender) smtp.mailfrom=roy.burke@yahoo.com;       dmarc=pass
+ (p=REJECT sp=REJECT dis=NONE) header.from=yahoo.com
+X-Original-From: "roy.burke@yahoo.com" <roy.burke@yahoo.com>
+Reply-To: "roy.burke@yahoo.com" <roy.burke@yahoo.com>
+Precedence: list
+Mailing-list: list peachtreat2026@googlegroups.com; contact peachtreat2026+owners@googlegroups.com
+List-ID: <peachtreat2026.googlegroups.com>
+X-Spam-Checked-In-Group: peachtreat2026@googlegroups.com
+X-Google-Group-Id: 27339427202
+List-Post: <https://groups.google.com/group/peachtreat2026/post>, <mailto:peachtreat2026@googlegroups.com>
+List-Help: <https://groups.google.com/support/>, <mailto:peachtreat2026+help@googlegroups.com>
+List-Archive: <https://groups.google.com/group/peachtreat2026
+List-Unsubscribe: <mailto:googlegroups-manage+27339427202+unsubscribe@googlegroups.com>,
+ <https://groups.google.com/group/peachtreat2026/subscribe>
+
+------=_Part_5822088_1536200336.1777949784476
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Peachtreat organizers,
+We have received a payment from John Sigman. The amount of the payment rece=
+ived was $121.26.For those who are not familiar, if payments are not sent f=
+rom an individual's PayPal balance, or if the payment is not checked as "Fr=
+iends and Family", a fee is charged on the transfer.I do not know how payme=
+nts are to be received, but the Peachtreat committee may want to decide how=
+ to handle these short payments.
+Thanks,Roy Burke, Treasurer Mensa in Georgia770-856-6715
+
+--=20
+You received this message because you are subscribed to the Google Groups "=
+peachtreat2026" group.
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to peachtreat2026+unsubscribe@googlegroups.com.
+To view this discussion visit https://groups.google.com/d/msgid/peachtreat2=
+026/440917492.5822089.1777949784477%40mail.yahoo.com.
+For more options, visit https://groups.google.com/d/optout.
+
+------=_Part_5822088_1536200336.1777949784476
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><head></head><body><div class=3D"yahoo-style-wrap" style=3D"font-fami=
+ly:Helvetica Neue, Helvetica, Arial, sans-serif;font-size:16px;"><div dir=
+=3D"ltr" data-setdir=3D"false">Hello Peachtreat organizers,</div><div dir=
+=3D"ltr" data-setdir=3D"false"><br></div><div dir=3D"ltr" data-setdir=3D"fa=
+lse">We have received a payment from John Sigman. The amount of the payment=
+ received was $121.26.</div><div dir=3D"ltr" data-setdir=3D"false">For thos=
+e who are not familiar, if payments are not sent from an individual's PayPa=
+l balance, or if the payment is not checked as "Friends and Family", a fee =
+is charged on the transfer.</div><div dir=3D"ltr" data-setdir=3D"false">I d=
+o not know how payments are to be received, but the Peachtreat committee ma=
+y want to decide how to handle these short payments.</div><div dir=3D"ltr" =
+data-setdir=3D"false"><br>Thanks,</div><div dir=3D"ltr" data-setdir=3D"fals=
+e">Roy Burke, Treasurer Mensa in Georgia</div><div dir=3D"ltr" data-setdir=
+=3D"false">770-856-6715</div></div></body></html>
+
+<p></p>
+
+-- <br />
+You received this message because you are subscribed to the Google Groups &=
+quot;peachtreat2026&quot; group.<br />
+To unsubscribe from this group and stop receiving emails from it, send an e=
+mail to <a href=3D"mailto:peachtreat2026+unsubscribe@googlegroups.com">peac=
+htreat2026+unsubscribe@googlegroups.com</a>.<br />
+To view this discussion visit <a href=3D"https://groups.google.com/d/msgid/=
+peachtreat2026/440917492.5822089.1777949784477%40mail.yahoo.com?utm_medium=
+=3Demail&utm_source=3Dfooter">https://groups.google.com/d/msgid/peachtreat2=
+026/440917492.5822089.1777949784477%40mail.yahoo.com</a>.<br />
+For more options, visit <a href=3D"https://groups.google.com/d/optout">http=
+s://groups.google.com/d/optout</a>.<br />
+
+------=_Part_5822088_1536200336.1777949784476--
