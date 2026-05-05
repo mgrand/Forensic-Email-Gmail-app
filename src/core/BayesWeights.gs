@@ -160,6 +160,13 @@ var BAYES_FEAR_ALERT_WEIGHTS = {
   'breach_lawsuit':  -2.0,
   'breach_lawsuits': -2.0,
   'class_action':    -1.5,
+
+  // Newsletter / article-roundup suppressors — security journalism covers
+  // breaches and unauthorized-access incidents as reported events, not as
+  // threats directed at the recipient.  These tokens are exclusive to
+  // newsletter-style emails and never appear in phishing.
+  'minute_read':  -1.5,  // "(2 MINUTE READ)", "(8 MINUTE READ)", etc.
+  'unsubscribe':  -1.5,  // email-list footer present in all legitimate newsletters
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -360,9 +367,11 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Diagnostic bigrams
     'routing_number':        4.0,
     'wire_transfer':         3.0,
-    // Bare-term bigram — editorial/news mention must not fire alone; a possessive
-    // or verb-anchored token is required to cross the threshold.
-    'your_bank_account':     2.5,
+    // Bare-term bigrams — neither the possessive nor the bare term alone can
+    // reach the threshold; a verb-anchored token is required (e.g. `provide_your_bank`).
+    // Keeping `your_bank_account` at 1.5 prevents Q&A / editorial mentions such as
+    // "your bank account has a large balance" from accumulating to threshold.
+    'your_bank_account':     1.5,
     'bank_account':          1.0,
     // Negation suppressors
     'will_never':           -3.0,

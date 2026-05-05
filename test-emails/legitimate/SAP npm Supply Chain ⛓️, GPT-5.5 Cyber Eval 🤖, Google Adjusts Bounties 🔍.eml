@@ -1,0 +1,1674 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1705017qtb;
+        Mon, 4 May 2026 06:36:49 -0700 (PDT)
+X-Received: by 2002:a05:622a:1b15:b0:50d:7135:5631 with SMTP id d75a77b69052e-5104be062fbmr150970221cf.6.1777901808962;
+        Mon, 04 May 2026 06:36:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777901808; cv=none;
+        d=google.com; s=arc-20240605;
+        b=G1SZrNZTCHncFd1uIvnjQhKmd4N9Z3weHuKCO1RnH3aGWBZrEBraYhZqxMhMgJYPV1
+         pPbkbvL71J4u92YeXTkftaaYV0CzlwcsjVDQJrdDDhq9nl1DLpGe+YJL3qUUQoO4FthQ
+         NSCx+DhWPs2hLP/jsyOcjE/oEVkCIEFExzoTMyWloz0elWfVtQg4n/Qug7fkJFBgOd/s
+         dIYIfmYtnwik34ByXzaoKdaSfvBXvRX0ekuPdnQHEPkgpNGK39G2NgYzCq7bcGSwSDKJ
+         ZqOFj52na5P80iBc2zy6A1h9lQMKIcl4pzFg9IEDxDS23+2r2JMFtvqc0w3O9HquwIe2
+         l2ew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:mime-version:list-unsubscribe-post
+         :list-unsubscribe:subject:to:from:dkim-signature:dkim-signature;
+        bh=aF6xcYMDAI26XEjk6KQm7R5I0HWSPgSc9WPkVL4dSQE=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=d5dLeO43pXk4PowIEpkshf3jZWJjZ2msx9FJiksx5Jp3qGotMP81LiDAw5wdt+oYfJ
+         rufRedNVj8VgFwOTp70XjJyY0dDuDFq+DJL1SKigUda152PUSgDOSzF10jnXGXD8UROU
+         r+kyfFqN2sIa87Q7NKAmjGfhEtPI2G3MhR0VYXMBrg7IepO2ytWNKT2kQdaY0V8cbylc
+         lG8elqNRNmh3K7xf+oH98rbP+oF5jeKiJxgVGtQpS52tbA4nnQardWaMSLgZxLmxfFRK
+         /okxOZVMLW5xkOmZb2LawgGRkJEEEbTU2VjpDBn68Eb26nrVhOTLFA20cFog17WJGPFZ
+         r24A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=MD4yFi8k;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=svYdVEU8;
+       spf=pass (google.com: domain of 0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com designates 54.240.123.114 as permitted sender) smtp.mailfrom=0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+Return-Path: <0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com>
+Received: from a123-114.smtp-out.amazonses.com (a123-114.smtp-out.amazonses.com. [54.240.123.114])
+        by mx.google.com with ESMTPS id d75a77b69052e-51040af9f0asi111928551cf.132.2026.05.04.06.36.48
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 04 May 2026 06:36:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com designates 54.240.123.114 as permitted sender) client-ip=54.240.123.114;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=MD4yFi8k;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=svYdVEU8;
+       spf=pass (google.com: domain of 0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com designates 54.240.123.114 as permitted sender) smtp.mailfrom=0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ygiuxamnxevikrd5dtfwanslhs6b24mt; d=tldrnewsletter.com;
+	t=1777901808;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type;
+	bh=4kADE0aFTwq4RewXG0BRBF2jGT+hqPoZ8PbsSAy9qjY=;
+	b=MD4yFi8k/4NKrnPM/XfdFZMsIfkLQ3mNT4Web/5ys8k/+cEofTkuGMU/10HY8x1G
+	8IRzejPoYrosErjh/daIlk5yexhdUuIFcuQjhfMN1mrQY/21JuPC7KqqXtaHc7olWP7
+	Fc5xJx/HbEYaYhKsdhSVeqxPQ+kg/K8oUZSfza3Y=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1777901808;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type:Feedback-ID;
+	bh=4kADE0aFTwq4RewXG0BRBF2jGT+hqPoZ8PbsSAy9qjY=;
+	b=svYdVEU8y1TULbsUQXrj89CaE9BHmSQhZx0sdiDqfEPUns+oyqc5FJsrwiaj8ZrQ
+	E1MzUaQo1u/T/IU7aIStNOk9fltXyyjNBbaDdOSjLUPmpo8uUQCjPVA90Q7WXriQqZA
+	4a0JSQLmVOrDoExAXsfy0DeAsnCw2nOEWIQfpXJ0=
+From: TLDR InfoSec <dan@tldrnewsletter.com>
+To: mgrand@markgrand.com
+Subject: SAP npm Supply Chain =?utf-8?Q?=E2=9B=93=EF=B8=8F=2C?= GPT-5.5
+ Cyber Eval =?utf-8?Q?=F0=9F=A4=96=2C?= Google Adjusts Bounties
+ =?utf-8?Q?=F0=9F=94=8D?=
+X-Entity-Ref-Id: 2b68d442-26b3-499b-bcfa-5a1e8a4b7d0c
+X-EmailOctopus-Parent-Id: a5f6a904-476c-11f1-b4d4-97bcd90c99b6
+X-EmailOctopus-Parent-Type-Id: campaign
+X-EmailOctopus-List-Id: 8d9cea11-3e94-11ed-9a32-0241b9615763
+X-EmailOctopus-List-Contact-Id: e1e36833-4006-11ed-9a32-0241b9615763
+X-EmailOctopus-Started-Preparing-At: 2026-05-04T13:02:38+00:00
+X-EmailOctopus-Sent-At: 2026-05-04T13:36:48+00:00
+X-EmailOctopus-Team-Id: 66987ef2-4f4c-11e9-a3c9-06b79b628af2
+X-EmailOctopus-Version: 4
+List-Unsubscribe: <https://a.tldrnewsletter.com/unsubscribe?ep=1&l=8d9cea11-3e94-11ed-9a32-0241b9615763&lc=e1e36833-4006-11ed-9a32-0241b9615763&p=a5f6a904-476c-11f1-b4d4-97bcd90c99b6&pt=campaign&pv=4&spa=1777899758&t=1777901808&s=23b08382159926de01cd2068b4dbc2f882c1899fe0e0cbd3e2c029dcbf82d3b5>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-EmailOctopus-Ses-Configuration-Set-Name: emailoctopus-a9f7b12f74f3c968d9408897fb35539c
+MIME-Version: 1.0
+Date: Mon, 4 May 2026 13:36:48 +0000
+Message-ID: <0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000@email.amazonses.com>
+Content-Type: multipart/alternative; boundary=OSBJyZwi
+Feedback-ID: ::1.us-east-1.Dj5/7DYmgk+n1sSGGXSQSLIthSjNQ0MGtV5Dro1Tr8U=:AmazonSES
+X-SES-Outgoing: 2026.05.04-54.240.123.114
+
+--OSBJyZwi
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+TeamPCP compromised four SAP npm packages, receiving 572,000 weekly
+downl=
+oads, plus Intercom's SDK and Lightning deep learning
+framework=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0
+
+
+ Sign Up [1] |Advertise [2]|View Online [3]=20
+
+=09=09TLDR =
+
+
+=09=09TOGETHER WITH [1Password] [4]
+
+TLDR INFORMATION SECURITY 20=
+26-05-04
+
+ WEBINAR: ACCESS MANAGEMENT FOR AI AGENTS (SPONSOR) [4]=20
+=
+
+ AI agents and automation are reshaping access management. They use
+AP=
+I tokens and service accounts across IDEs, scripts, and CI
+pipelines. The=
+se credentials are created on developer machines and
+used by machine work=
+flows.
+
+As AI adoption increases, security teams face growing secret sp=
+rawl
+outside the visibility of traditional controls.
+
+In this webinar=
+, we'll explore how organizations can adopt AI and
+automation without exp=
+anding credential risk.
+
+Key Takeaways:=C2=A0
+
+=09* Why AI agents a=
+nd machine identities expand access risk
+=09* Where non-human credential =
+blind spots emerge
+=09* How to secure credentials at time of use
+
+Wat=
+ch now [4]
+
+=F0=9F=94=93=20
+
+ATTACKS & VULNERABILITIES
+
+ UBUNTU S=
+ERVICES HIT BY OUTAGES AFTER DDOS ATTACK (2 MINUTE READ) [5]=20
+
+ Iraq's =
+313 Team executed a DDoS attack on Ubuntu and Canonical
+infrastructure. O=
+utages lasted over 20 hours, blocking access to
+security APIs and update =
+servers, preventing servers from installing
+or updating packages. Attacke=
+rs used Beamed, a DDoS-for-hire service
+that generated 3.5 Tbps of traffi=
+c.=20
+
+ TRELLIX CONFIRMS SOURCE CODE BREACH WITH UNAUTHORIZED REPOSITORY=
+
+ACCESS (2 MINUTE READ) [6]=20
+
+ Cybersecurity company Trellix disclose=
+d unauthorized access to a
+portion of its source code repository. The com=
+pany found no evidence
+that the code was exploited or that its release pr=
+ocess was
+compromised. Trellix notified law enforcement and is working wi=
+th
+forensic experts to investigate.=20
+
+=F0=9F=A7=A0=20
+
+STRATEGIES &=
+ TACTICS
+
+ THE CASE FOR DEPENDENCY COOLDOWNS IN A POST-AXIOS WORLD (4 M=
+INUTE
+READ) [7]=20
+
+ Recent npm supply chain compromises, including Axi=
+os (57M+ weekly
+downloads, 84,000 dependents), s1ngularity, and both Shai=
+-Hulud waves,
+have weaponized semantic versioning ranges (^ and ~) into s=
+ilent
+attacker delivery channels, with malicious versions propagating
+w=
+orldwide within minutes of publication. Dependency cooldowns enforce
+a de=
+lay before newly released versions become installable, and a
+12-hour mini=
+mum would have blocked the Axios and s1ngularity attacks
+entirely since b=
+oth were detected within 3 to 4 hours, though one week
+is the recommended=
+ window. Defenders should configure min-release-age
+in npm 11.10.0+, mini=
+mumReleaseAge in pnpm, npmMinimalAgeGate in Yarn,
+or Dependabot cooldown =
+settings (which extend to GitHub Actions and
+Python), while pairing coold=
+owns with package scanners like GuardDog
+and install-time blockers like S=
+upply-Chain Firewall since patient
+attackers will adapt by delaying paylo=
+ad execution past the window.=20
+
+ WATCH GUARD! QILIN AFFILIATE EXPLOITS =
+NETWORK APPLIANCES FOR INITIAL
+ACCESS (10 MINUTE READ) [8]=20
+
+ Ctrl-Al=
+t-Intel tracked a Qilin RaaS affiliate across 5 exposed
+open-directories =
+from August 2025 to March 2026, observing 1,929
+exploit invocations again=
+st 918 unique WatchGuard Firebox IPs (71.5%
+Germany, 28.1% US) using watc=
+hTowr's CVE-2025-9242 POC, alongside POCs
+for CVE-2025-14733, CVE-2025-40=
+554 (SolarWinds), CVE-2025-59718
+(FortiOS), CVE-2025-60021 (Apache bRPC),=
+ CVE-2026-24061, and
+CVE-2026-24423. The kill chain ran IKE exploitation =
+on port 500 to
+force callbacks on port 2007, dropped a renamed Chisel bin=
+ary (fos)
+for reverse SOCKS pivoting, and deployed Sliver C2 from servers=
+ at
+31.57.147.229, 31.57.38.155, 23.27.140.108, and 23.27.143.170, with=
+
+victim-named Qilin binaries (kruss, qusar, tron, sssd) capable of
+encr=
+ypting Linux, ESXi, and Nutanix AHV hosts via ChaCha20. Defenders
+should =
+hunt for Sliver/Chisel processes on edge appliances, monitor
+/etc/wg conf=
+ig.xml access on WatchGuard, block the listed C2 IPs,
+patch the seven CVE=
+s immediately, and treat firewalls/VPNs as
+high-priority telemetry gaps s=
+ince these appliances rarely run AV/EDR
+stacks.=20
+
+ SEVEN QUERIES TO A=
+UDIT THE SENTINEL DETECTIONS YOUR SOC MAY HAVE
+MISSED (8 MINUTE READ) [9]=
+=20
+
+ Rohitashokgowd published seven KQL queries that surface the failure=
+
+modes Sentinel's built-in health checks miss: silent zombie rules
+runn=
+ing successfully against empty tables (using the underused
+QueryResultAmo=
+unt column in _SentinelHealth), shadow detectors
+generating alerts that n=
+ever become incidents, "everything is benign"
+rules where analyst Classif=
+ication data shows over 90% non-actionable
+closures, broken feeds where r=
+ules query tables that stopped
+ingesting, forgotten-disabled rules flagge=
+d via SentinelAudit,
+untracked detections missing MITRE tactics or entity=
+ mappings, and
+coverage drift where a MITRE technique's alert volume drop=
+s 60%+
+between rolling 30-day windows. Three of the checks depend on a ru=
+le
+inventory pattern in which a scheduled Logic App pulls ARM analytics=
+
+rule definitions into a custom Log Analytics table
+(SentinelAnalytical=
+Rules_CL), so query text and metadata can be joined
+in KQL. Detection eng=
+ineers should run these quarterly to catch the
+dangerous middle ground wh=
+ere rules are green, and data flows, but the
+detection pattern has stoppe=
+d matching, then retire, retune, or
+redirect rules accordingly, rather th=
+an letting disabled rules and
+silent feeds masquerade as coverage.=20
+
+=
+=F0=9F=A7=91=E2=80=8D=F0=9F=92=BB=20
+
+LAUNCHES & TOOLS
+
+ 87% OF ORGS =
+HAVE EXPLOITABLE VULNERABILITIES IN PROD. HERE'S HOW
+DEVSECOPS CHANGES TH=
+AT (SPONSOR) [10]=20
+
+ Datadog's 2026 State of DevSecOps Report [10] puts=
+ it bluntly: 80% of
+alerts are noise and almost 9 out of 10 orgs are ship=
+ping vulnerable
+code. The report also covers the workflows and metrics hi=
+gh-performing
+security orgs rely upon to reduce exposure without slowing =
+their
+teams. Get your free copy [10]=20
+
+ SHARKMCP (GITHUB REPO) [11] =
+
+
+ SharkMCP is an MCP server that exposes Wireshark's programmatic
+in=
+terface (sharkd) as a set of tools to LLMs.=20
+
+ PIKE AGENT (GITHUB REPO)=
+ [12]=20
+
+ Pike Agent records and analyzes how programs behave on Linux. =
+It
+traces a program's activity, indexes it into a database, and lets you=
+
+chat with an LLM agent about it in a TUI.=20
+
+ TRAILTOOL: CLOUDTRAIL F=
+OR AI AGENTS (4 MINUTE READ) [13]=20
+
+ TrailTool is an open-source AWS to=
+ol that pre-processes CloudTrail
+logs via Lambda and caches them in Dynam=
+oDB grouped by entities
+(People, Sessions, Roles, Services, and Resources=
+) so AI agents can
+answer access-pattern questions without burning contex=
+t on raw log
+queries. The CLI surfaces four agent-driven workflows: detec=
+ting
+ClickOps resource modifications, generating least-privilege IAM
+po=
+licies from session activity using iamlive mappings, auto-drafting
+permis=
+sion fixes for AccessDenied errors, and validating break-glass
+justificat=
+ions by comparing stated intent against actual session
+activity. Defender=
+s deploy the Ingestor Lambda via SAM and query with
+standard AWS credenti=
+als. A hosted version is available at
+trailtool.io for teams that want to=
+ skip the deployment step.=20
+
+=F0=9F=8E=81=20
+
+MISCELLANEOUS
+
+ 76%=
+ OF ALL CRYPTO STOLEN IN 2026 IS NOW IN NORTH KOREA (5 MINUTE
+READ) [14] =
+
+
+ North Korean hackers stole 76% of all cryptocurrency losses in 2026=
+
+through two major breaches: $285 million from Drift Protocol and $292
+=
+million from KelpDAO. The DPRK uses AI to enhance social engineering
+and =
+reconnaissance, enabling high-yield attacks at low frequency.=20
+
+ CELEBR=
+ITIES' AND INFLUENCERS' PRIVATE COMMUNICATIONS EXPOSED IN
+STALKERWARE DAT=
+A BREACH (8 MINUTE READ) [15]=20
+
+ Security researcher Jeremiah Fowler di=
+scovered an unprotected,
+unencrypted database containing nearly 87k scree=
+nshots of a user's
+device, taken by stalkerware. The database does not se=
+em to be
+affiliated with the stalkerware company named in it, but rather =
+a
+private individual's activities. Fowler notified the victim and law
+e=
+nforcement of the database.=20
+
+ OUR EVALUATION OF OPENAI'S GPT-5.5 CYBER=
+ CAPABILITIES (5 MINUTE READ)
+[16]=20
+
+ The UK's AI Security Institute =
+(AISI) followed up on their evaluation
+of Claude Mythos with an evaluatio=
+n of OpenAI's GPT-5.5 in their cyber
+range. The model was able to trivial=
+ly complete all the CTF-style
+challenges and, in 2 out of 10 attempts (co=
+mpared to Mythos' 3 out of
+10), complete the =E2=80=9CThe Last Ones=
+=E2=80=9D end-to-end challenge, which is
+meant to mimic an enterprise net=
+work. No model has yet been able to
+solve AISI's second cyber range, whic=
+h mimics an Industrial Control
+System (ICS) network.=20
+
+=E2=9A=A1=20
+=
+
+QUICK LINKS
+
+ EVILTOKENS: BIG CYBERCRIME'S AI PLATFORM BUILT TO BYPA=
+SS YOUR MFA
+(SPONSOR) [17]=20
+
+ 340+ organizations were compromised wit=
+hout a single line of malware.
+Learn how AI-powered attacks bypass MFA un=
+detected and what you can do
+about it. Register Now =E2=86=92 [18]=20
+
+=
+ GOOGLE ADJUSTS BUG BOUNTIES: CHROME PAYOUTS DROP AS ANDROID REWARDS
+RISE=
+ AMID AI SURGE (2 MINUTE READ) [19]=20
+
+ Google raised maximum Android VR=
+P payouts to $1.5 million for
+zero-click Pixel Titan M exploits with pers=
+istence.=20
+
+ TWO AMERICANS WHO ATTACKED MULTIPLE U.S. VICTIMS USING ALPH=
+V BLACKCAT
+RANSOMWARE SENTENCED TO PRISON (3 MINUTE READ) [20]=20
+
+ Rya=
+n Goldberg and Kevin Martin, two cybersecurity professionals from
+the US,=
+ were each sentenced to four years in prison for deploying
+ALPHV BlackCat=
+ ransomware as affiliates against multiple American
+victims in 2023, exto=
+rting $1.2 million from one victim and leaking
+patient data from a doctor=
+'s office.=20
+
+ NEW BLUEKIT PHISHING KIT FEATURES AI ASSISTANT (2 MINUTE =
+READ) [21]=20
+
+ Bluekit is a phishing kit advertising 40+ templates targe=
+ting Apple
+ID, iCloud, GitHub, Gmail, Ledger, and ProtonMail.=20
+
+Love =
+TLDR? Tell your friends and get rewards!
+
+ Share your referral link bel=
+ow with friends to get free TLDR swag!=20
+
+ https://refer.tldr.tech/5b4dc=
+5b3/8 [22]=20
+
+=09=09 Track your referrals here. [23]=20
+
+Want to adver=
+tise in TLDR? =F0=9F=93=B0
+
+ If your company is interested in reaching =
+an audience of
+cybersecurity professionals and decision makers, you may w=
+ant to
+ADVERTISE WITH US [24].=20
+
+Want to work at TLDR? =F0=9F=92=
+=BC
+
+ APPLY HERE [25], CREATE YOUR OWN ROLE [26] or send a friend's res=
+ume
+to jobs@tldr.tech and get $1k if we hire them! TLDR is one of INC.'S=
+
+BEST BOOTSTRAPPED BUSINESSES [27] of 2025.=20
+
+ If you have any commen=
+ts or feedback, just respond to this email!=20
+
+Thanks for reading,=20
+Pr=
+asanna Gautam [28], Eric Fernandez [29] & Sammy Tbeile [30]=20
+
+ Manage y=
+our subscriptions [31] to our other newsletters on tech,
+startups, and pr=
+ogramming. Or if TLDR Information Security isn't for
+you, please unsubscr=
+ibe [32].=20
+
+=20
+
+Links:
+------
+[1] https://tldr.tech/infosec?utm_=
+source=3Dtldrinfosec
+[2] https://advertise.tldr.tech/?utm_source=3Dtldrin=
+fosec&utm_medium=3Dnewsletter&utm_campaign=3Dadvertisetopnav
+[3] https://=
+a.tldrnewsletter.com/web-version?ep=3D1&lc=3De1e36833-4006-11ed-9a32-0241b9=
+615763&p=3Da5f6a904-476c-11f1-b4d4-97bcd90c99b6&pt=3Dcampaign&t=3D177790180=
+8&s=3Dc4ac95e320024dbccdd8455d1c7979ce0e1d8ed73f1cf2e94fb1cb6d361f34bb
+[4=
+] https://1password.com/webinars/solving-the-access-trust-gap-in-the-age-of=
+-ai-and-automation?utm_medium=3Dpaid_newsletter&utm_source=3Dtldr&utm_campa=
+ign=3D2026q1_unified-access_wb_solving-the-access-trust-gap-in-the-age-of-a=
+i-and-automation_sa&utm_content=3Dnewsletter_042226
+[5] https://techcrunc=
+h.com/2026/05/01/ubuntu-services-hit-by-outages-after-ddos-attack/?utm_sour=
+ce=3Dtldrinfosec
+[6] https://thehackernews.com/2026/05/trellix-confirms-s=
+ource-code-breach.html?utm_source=3Dtldrinfosec
+[7] https://securitylabs.=
+datadoghq.com/articles/dependency-cooldowns/?utm_source=3Dtldrinfosec
+[8]=
+ https://ctrlaltintel.com/research/Qilin/?utm_source=3Dtldrinfosec
+[9] ht=
+tps://links.tldrnewsletter.com/w1JBkp
+[10] https://www.datadoghq.com/reso=
+urces/state-of-devsecops-2026/?utm_source=3Dtldrnewsletter&utm_medium=3Dnew=
+sletter&utm_campaign=3Ddg-security-ww-devsecops-26-infosec
+[11] https://g=
+ithub.com/weirdmachine64/SharkMCP?utm_source=3Dtldrinfosec
+[12] https://g=
+ithub.com/synacktiv/pike-agent?utm_source=3Dtldrinfosec
+[13] https://engs=
+eclabs.com/blog/cloudtrail-for-ai-agents/?utm_source=3Dtldrinfosec
+[14] h=
+ttps://links.tldrnewsletter.com/CWaz11
+[15] https://www.expressvpn.com/bl=
+og/celebrities-stalkerware-data-exposed/?utm_source=3Dtldrinfosec
+[16] ht=
+tps://www.aisi.gov.uk/blog/our-evaluation-of-openais-gpt-5-5-cyber-capabili=
+ties?utm_source=3Dtldrinfosec
+[17] https://www.huntress.com/eviltokens-ai=
+-bypass-mfa?utm_source=3Dtldr&utm_medium=3Demail&utm_campaign=3Dcy26-q2-050=
+5-web-brand-na-broad-all-x-phish-self_fails-pitstop-eviltokens&utm_content=
+=3Doops&hnt=3Dcqpzblzmppxv
+[18] https://d2swt604.na1.hs-sales-engage.com/=
+Ctc/GH+23284/d2SwT604/JkM5m-BpW6N1X8z6lZ3mBW40XNCd3_F-rpW1CybJz2R-1L1W5c_4x=
+T159_TKW2ZZHs05xgLV3VRVTZC5WQTGnW1VDHMn7W5hVFW5khp8D3HfjcFVHm6zS5lgkwzW1SpV=
+w37nL7BhW2hyFNh84wMwJW4BjCDJ1GpX8dMd4Xf9MF075W9gTJLt1c4Sc8W1j6VJX1dcc4DW2Xb=
+WhB5884xpW7Xysd68zsCgTW4Pf6N15qPCRdW7c2FKH11j_-XW1plshc64_97MW58sBdP7gQMHCW=
+8FS2ZX90--MZW2_VqFL6ZGTSYW3H1rJ811fzmXW425cVR9gzmzhMx2k8K4QNCFW3c_8c53KkVZR=
+W69fQTG86SyZwW23-FvZ6rxr-XW7ctZVT39PS_VW6JtJcH43-9MxW46F76p2Pr67SN8nd8JCn5l=
+b-W5nsc9p9krpT4W1bZQrs931gwFW6kSJGj5cVPHXW6zFrZM4_4JDFN30W26QW9ZcWW1tc9jl7V=
+-_3Vf9dpyY804
+[19] https://links.tldrnewsletter.com/duMnwM
+[20] https:/=
+/www.justice.gov/opa/pr/two-americans-who-attacked-multiple-us-victims-usin=
+g-alphv-blackcat-ransomware-sentenced?utm_source=3Dtldrinfosec
+[21] https=
+://links.tldrnewsletter.com/K1X83g
+[22] https://refer.tldr.tech/5b4dc5b3/=
+8
+[23] https://hub.sparklp.co/sub_541375ababe3/8
+[24] https://advertise=
+.tldr.tech/?utm_source=3Dtldrinfosec&utm_medium=3Dnewsletter&utm_campaign=
+=3Dadvertisecta
+[25] https://jobs.ashbyhq.com/tldr.tech
+[26] https://jo=
+bs.ashbyhq.com/tldr.tech/c227b917-a6a4-40ce-8950-d3e165357871
+[27] https:=
+//www.linkedin.com/feed/update/urn:li:activity:7401699691039830016/
+[28] =
+https://www.linkedin.com/in/prasannagautam/
+[29] https://www.linkedin.com=
+/in/ericfernandezdelcampo/
+[30] https://www.linkedin.com/in/sammy-tbeile/=
+
+[31] https://tldr.tech/infosec/manage?email=3Dmgrand%40markgrand.com
+[=
+32] https://a.tldrnewsletter.com/unsubscribe?ep=3D1&l=3D8d9cea11-3e94-11ed-=
+9a32-0241b9615763&lc=3De1e36833-4006-11ed-9a32-0241b9615763&p=3Da5f6a904-47=
+6c-11f1-b4d4-97bcd90c99b6&pt=3Dcampaign&pv=3D4&spa=3D1777899758&t=3D1777901=
+808&s=3D23b08382159926de01cd2068b4dbc2f882c1899fe0e0cbd3e2c029dcbf82d3b5
+--OSBJyZwi
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html charset=3DUTF-8"><meta charset=3D"UTF-8"><meta name=3D"v=
+iewport" content=3D"width=3Ddevice-width"><meta name=3D"x-apple-disable-mes=
+sage-reformatting"><title>TLDR InfoSec</title><meta name=3D"color-scheme" c=
+ontent=3D"light dark"><meta name=3D"supported-color-schemes" content=3D"lig=
+ht dark"><style type=3D"text/css">
+=09=09=09:root {
+=09=09=09=09color-scheme: light dark; supported-color-schemes: light dark;
+=09=09=09}
+=09=09=09
+=09=09=09*,
+=09=09=09*:after,
+=09=09=09*:before {
+=09=09=09=09-webkit-box-sizing: border-box; -moz-box-sizing: border-box; bo=
+x-sizing: border-box;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;
+=09=09=09}
+=09=09=09
+=09=09=09html,
+=09=09=09body,
+=09=09=09.document {
+=09=09=09=09width: 100% !important; height: 100% !important; margin: 0; pad=
+ding: 0;
+=09=09=09}
+=09=09=09
+=09=09=09body {
+=09=09=09=09-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: g=
+rayscale; text-rendering: optimizeLegibility;
+=09=09=09}
+=09=09=09
+=09=09=09div[style*=3D"margin: 16px 0"] {
+=09=09=09=09margin: 0 !important;
+=09=09=09}
+=09=09=09
+=09=09=09table,
+=09=09=09td {
+=09=09=09=09mso-table-lspace: 0pt; mso-table-rspace: 0pt;
+=09=09=09}
+=09=09=09
+=09=09=09table {
+=09=09=09=09border-spacing: 0; border-collapse: collapse; table-layout: fix=
+ed; margin: 0 auto;
+=09=09=09}
+=09=09=09
+=09=09=09img {
+=09=09=09=09-ms-interpolation-mode: bicubic; max-width: 100%; border: 0;
+=09=09=09}
+=09=09=09
+=09=09=09*[x-apple-data-detectors] {
+=09=09=09=09color: inherit !important; text-decoration: none !important;
+=09=09=09}
+=09=09=09
+=09=09=09.x-gmail-data-detectors,
+=09=09=09.x-gmail-data-detectors *,
+=09=09=09.aBn {
+=09=09=09=09border-bottom: 0 !important; cursor: default !important;
+=09=09=09}
+=09=09=09
+=09=09=09.btn {
+=09=09=09=09-webkit-transition: all 200ms ease; transition: all 200ms ease;
+=09=09=09}
+=09=09=09
+=09=09=09.btn:hover {
+=09=09=09=09background-color: #f67575; border-color: #f67575;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09font-family: Arial, Helvetica, sans-serif; font-size: 18px;
+=09=09=09}
+=09=09=09
+=09=09=09@media screen and (max-width: 600px) {
+=09=09=09=09.container {
+=09=09=09=09=09width: 100%; margin: auto;
+=09=09=09=09}
+=09=09=09=09.stack {
+=09=09=09=09=09display: block!important; width: 100%!important; max-width: =
+100%!important;
+=09=09=09=09}
+=09=09=09=09.btn {
+=09=09=09=09=09display: block; width: 100%; text-align: center;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09body,
+=09=09=09p,
+=09=09=09td,
+=09=09=09tr,
+=09=09=09.body,
+=09=09=09table,
+=09=09=09h1,
+=09=09=09h2,
+=09=09=09h3,
+=09=09=09h4,
+=09=09=09h5,
+=09=09=09h6,
+=09=09=09div,
+=09=09=09span {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09body,
+=09=09=09=09p,
+=09=09=09=09td,
+=09=09=09=09tr,
+=09=09=09=09.body,
+=09=09=09=09table,
+=09=09=09=09h1,
+=09=09=09=09h2,
+=09=09=09=09h3,
+=09=09=09=09h4,
+=09=09=09=09h5,
+=09=09=09=09h6,
+=09=09=09=09div,
+=09=09=09=09span {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09a {
+=09=09=09=09color: inherit !important; text-decoration: underline !importan=
+t;
+=09=09=09}
+
+=09=09</style><!--[if mso | ie]>
+=09=09<style type=3D"text/css">
+=09=09=09a {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09a {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09 </style>
+=09=09=09<![endif]--></head><body class=3D"">
+
+
+
+
+
+
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">TeamPCP co=
+mpromised four SAP npm packages, receiving 572,000 weekly downloads, plus I=
+ntercom&#039;s SDK and Lightning deep learning framework&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbs=
+p;&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;</div>
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+<br>
+</div>
+
+<table align=3D"center" class=3D"document"><tbody><tr><td valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"container" width=3D"600"><tbody><tr class=3D"inner-body"><td>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr class=3D"header"><td bgcolor=3D"" class=3D"containe=
+r">
+
+<table width=3D"100%"><tbody><tr><td class=3D"container">
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"margin-top: 0px;" width=3D"100%"><tbody><tr><td style=
+=3D"padding: 0px;">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div style=3D"text-align: center;">
+<span style=3D"margin-right: 0px;"><a href=3D"https://tracking.tldrnewslett=
+er.com/CL0/https:%2F%2Ftldr.tech%2Finfosec%3Futm_source=3Dtldrinfosec/1/010=
+0019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/TKS-x4FB4M_Xhcuo4=
+aNkkvAINkPrM3PnJAGQ0FRvtks=3D452" rel=3D"noopener noreferrer" target=3D"_bl=
+ank"><span>Sign Up</span></a>
+|<span style=3D"margin-right: 2px; margin-left: 2px;"><a href=3D"https://tr=
+acking.tldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_sour=
+ce=3Dtldrinfosec%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisetopnav=
+/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/2tE5WG9uQ2R=
+gi2rPVEy13cfs7G581DVIfMBRB15RU2U=3D452" rel=3D"noopener noreferrer" target=
+=3D"_blank"><span>Advertise</span></a></span>|<span style=3D"margin-left: 2=
+px;"><a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.tldrn=
+ewsletter.com%2Fweb-version%3Fep=3D1%26lc=3De1e36833-4006-11ed-9a32-0241b96=
+15763%26p=3Da5f6a904-476c-11f1-b4d4-97bcd90c99b6%26pt=3Dcampaign%26t=3D1777=
+901808%26s=3Dc4ac95e320024dbccdd8455d1c7979ce0e1d8ed73f1cf2e94fb1cb6d361f34=
+bb/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/2d3fRxdzI=
+sYjRT1E4iE7RFaaq5NueWG93BGQyaMdP9Y=3D452"><span>View Online</span></a></spa=
+n>
+<br>
+</span></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"text-=
+align: center;"><span data-darkreader-inline-color=3D"" style=3D"--darkread=
+er-inline-color:#3db3ff; color: rgb(51, 175, 255) !important; font-size: 30=
+px;">T</span><span style=3D"font-size: 30px;"><span data-darkreader-inline-=
+color=3D"" style=3D"color: rgb(232, 192, 96) !important; --darkreader-inlin=
+e-color:#e8c163; font-size:30px;">L</span><span data-darkreader-inline-colo=
+r=3D"" style=3D"color: rgb(101, 195, 173) !important; --darkreader-inline-c=
+olor:#6ec7b2; font-size:30px;">D</span></span><span data-darkreader-inline-=
+color=3D"" style=3D"--darkreader-inline-color:#dd6e6e; color: rgb(220, 107,=
+ 107) !important; font-size: 30px;">R</span>
+<br>
+</td></tr></tbody></table>
+
+<br>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr id=3D"together-with"><td align=3D"cent=
+er" height=3D"20" style=3D"vertical-align:middle !important;" valign=3D"mid=
+dle" width=3D"100%"><strong style=3D"vertical-align:middle !important; heig=
+ht: 100%;">Together With </strong>
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2F1password.co=
+m%2Fwebinars%2Fsolving-the-access-trust-gap-in-the-age-of-ai-and-automation=
+%3Futm_medium=3Dpaid_newsletter%26utm_source=3Dtldr%26utm_campaign=3D2026q1=
+_unified-access_wb_solving-the-access-trust-gap-in-the-age-of-ai-and-automa=
+tion_sa%26utm_content=3Dnewsletter_042226/1/0100019df334aab7-9e46369d-6327-=
+4329-ab61-b56cc4b99940-000000/9EDG1ssJL1x3jDUuWt1SqITnXq2AO3XSsvLmHKCP3Aw=
+=3D452"><img src=3D"https://images.tldr.tech/1password-2.png" valign=3D"mid=
+dle" style=3D"vertical-align: middle !important; height: 100%;" alt=3D"1Pas=
+sword"></a></td></tr></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody><tr=
+><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0;=
+">
+<div style=3D"text-align: center;">
+
+<h1><strong>TLDR Information Security <span id=3D"date">2026-05-04</span></=
+strong></h1>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody><tr=
+ id=3D"sponsy-copy"><td class=3D"container" style=3D"padding: 15px 15px;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2F1password.com%2Fwebinars%2Fsolving-the-access-trust-gap=
+-in-the-age-of-ai-and-automation%3Futm_medium=3Dpaid_newsletter%26utm_sourc=
+e=3Dtldr%26utm_campaign=3D2026q1_unified-access_wb_solving-the-access-trust=
+-gap-in-the-age-of-ai-and-automation_sa%26utm_content=3Dnewsletter_042226/2=
+/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/CUFObP2DtpYvA=
+1czWxktsgpQf-X5WUa5HnCbsqbXCjY=3D452">
+                                    <span>
+                                        <strong>Webinar: Access management =
+for AI agents (Sponsor)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    AI agents and automation are reshaping =
+access management. They use API tokens and service accounts across IDEs, sc=
+ripts, and CI pipelines. These credentials are created on developer machine=
+s and used by machine workflows.<p></p><p>As AI adoption increases, securit=
+y teams face growing secret sprawl outside the visibility of traditional co=
+ntrols.</p><p>In this webinar, we'll explore how organizations can adopt AI=
+ and automation without expanding credential risk.<br><br>Key Takeaways:&nb=
+sp;</p><ul><li>Why AI agents and machine identities expand access risk</li>=
+<li>Where non-human credential blind spots emerge</li><li>How to secure cre=
+dentials at time of use</li></ul><p><a href=3D"https://tracking.tldrnewslet=
+ter.com/CL0/https:%2F%2F1password.com%2Fwebinars%2Fsolving-the-access-trust=
+-gap-in-the-age-of-ai-and-automation%3Futm_medium=3Dpaid_newsletter%26utm_s=
+ource=3Dtldr%26utm_campaign=3D2026q1_unified-access_wb_solving-the-access-t=
+rust-gap-in-the-age-of-ai-and-automation_sa%26utm_content=3Dnewsletter_0422=
+26/3/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/JdK3utf70=
+IfLhdO5SC-kq7ZkKcJbf6Llr0GqRAMUOM0=3D452" rel=3D"noopener noreferrer nofoll=
+ow" target=3D"_blank"><span>Watch now</span></a>
+
+
+</p>
+</span></span></div>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr bgcolor=3D""><td class=3D"container">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding: 0px;">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=94=93</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Attacks &amp; Vulnerabilities</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Ftechcrunch.com%2F2026%2F05%2F01%2Fubuntu-services-hit-b=
+y-outages-after-ddos-attack%2F%3Futm_source=3Dtldrinfosec/1/0100019df334aab=
+7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/9cN9wd31uW2tf7MWoNeQr8SlQVMaX=
+kpHEAEaeFPW5Fw=3D452">
+                                    <span>
+                                        <strong>Ubuntu services hit by outa=
+ges after DDoS attack (2 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Iraq's 313 Team executed a DDoS attack =
+on Ubuntu and Canonical infrastructure. Outages lasted over 20 hours, block=
+ing access to security APIs and update servers, preventing servers from ins=
+talling or updating packages. Attackers used Beamed, a DDoS-for-hire servic=
+e that generated 3.5 Tbps of traffic.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fthehackernews.com%2F2026%2F05%2Ftrellix-confirms-source=
+-code-breach.html%3Futm_source=3Dtldrinfosec/1/0100019df334aab7-9e46369d-63=
+27-4329-ab61-b56cc4b99940-000000/1HDyRK3Ng7kOedATXwnoJXfuK9kImu9IG4QgOnPo9i=
+0=3D452">
+                                    <span>
+                                        <strong>Trellix Confirms Source Cod=
+e Breach With Unauthorized Repository Access (2 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Cybersecurity company Trellix disclosed=
+ unauthorized access to a portion of its source code repository. The compan=
+y found no evidence that the code was exploited or that its release process=
+ was compromised. Trellix notified law enforcement and is working with fore=
+nsic experts to investigate.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+
+
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=A0</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Strategies &amp; Tactics</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fsecuritylabs.datadoghq.com%2Farticles%2Fdependency-cool=
+downs%2F%3Futm_source=3Dtldrinfosec/1/0100019df334aab7-9e46369d-6327-4329-a=
+b61-b56cc4b99940-000000/xLcpfNKX14-CXBu4pcdFDQmRdECs4W7fF_Byc4D9tPI=3D452">
+                                    <span>
+                                        <strong>The case for dependency coo=
+ldowns in a post-axios world (4 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Recent npm supply chain compromises, in=
+cluding Axios (57M+ weekly downloads, 84,000 dependents), s1ngularity, and =
+both Shai-Hulud waves, have weaponized semantic versioning ranges (^ and ~)=
+ into silent attacker delivery channels, with malicious versions propagatin=
+g worldwide within minutes of publication. Dependency cooldowns enforce a d=
+elay before newly released versions become installable, and a 12-hour minim=
+um would have blocked the Axios and s1ngularity attacks entirely since both=
+ were detected within 3 to 4 hours, though one week is the recommended wind=
+ow. Defenders should configure min-release-age in npm 11.10.0+, minimumRele=
+aseAge in pnpm, npmMinimalAgeGate in Yarn, or Dependabot cooldown settings =
+(which extend to GitHub Actions and Python), while pairing cooldowns with p=
+ackage scanners like GuardDog and install-time blockers like Supply-Chain F=
+irewall since patient attackers will adapt by delaying payload execution pa=
+st the window.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fctrlaltintel.com%2Fresearch%2FQilin%2F%3Futm_source=3Dt=
+ldrinfosec/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/g=
+EnmZJc6LHW5BHbACVBSSA2DQvQoDDudQ6PAwhzYtps=3D452">
+                                    <span>
+                                        <strong>Watch Guard! Qilin affiliat=
+e exploits network appliances for initial access (10 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Ctrl-Alt-Intel tracked a Qilin RaaS aff=
+iliate across 5 exposed open-directories from August 2025 to March 2026, ob=
+serving 1,929 exploit invocations against 918 unique WatchGuard Firebox IPs=
+ (71.5% Germany, 28.1% US) using watchTowr's CVE-2025-9242 POC, alongside P=
+OCs for CVE-2025-14733, CVE-2025-40554 (SolarWinds), CVE-2025-59718 (FortiO=
+S), CVE-2025-60021 (Apache bRPC), CVE-2026-24061, and CVE-2026-24423. The k=
+ill chain ran IKE exploitation on port 500 to force callbacks on port 2007,=
+ dropped a renamed Chisel binary (fos) for reverse SOCKS pivoting, and depl=
+oyed Sliver C2 from servers at 31.57.147.229, 31.57.38.155, 23.27.140.108, =
+and 23.27.143.170, with victim-named Qilin binaries (kruss, qusar, tron, ss=
+sd) capable of encrypting Linux, ESXi, and Nutanix AHV hosts via ChaCha20. =
+Defenders should hunt for Sliver/Chisel processes on edge appliances, monit=
+or /etc/wg config.xml access on WatchGuard, block the listed C2 IPs, patch =
+the seven CVEs immediately, and treat firewalls/VPNs as high-priority telem=
+etry gaps since these appliances rarely run AV/EDR stacks.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2Fw1JBkp/1/0100019df334aab7-9e=
+46369d-6327-4329-ab61-b56cc4b99940-000000/Pf0Ju6c_oWeXka4wcmTJyad8rQBygzy0B=
+OVjR0ygHjE=3D452">
+                                    <span>
+                                        <strong>Seven Queries to Audit the =
+Sentinel Detections Your SOC May Have Missed (8 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Rohitashokgowd published seven KQL quer=
+ies that surface the failure modes Sentinel's built-in health checks miss: =
+silent zombie rules running successfully against empty tables (using the un=
+derused QueryResultAmount column in _SentinelHealth), shadow detectors gene=
+rating alerts that never become incidents, "everything is benign" rules whe=
+re analyst Classification data shows over 90% non-actionable closures, brok=
+en feeds where rules query tables that stopped ingesting, forgotten-disable=
+d rules flagged via SentinelAudit, untracked detections missing MITRE tacti=
+cs or entity mappings, and coverage drift where a MITRE technique's alert v=
+olume drops 60%+ between rolling 30-day windows. Three of the checks depend=
+ on a rule inventory pattern in which a scheduled Logic App pulls ARM analy=
+tics rule definitions into a custom Log Analytics table (SentinelAnalytical=
+Rules_CL), so query text and metadata can be joined in KQL. Detection engin=
+eers should run these quarterly to catch the dangerous middle ground where =
+rules are green, and data flows, but the detection pattern has stopped matc=
+hing, then retire, retune, or redirect rules accordingly, rather than letti=
+ng disabled rules and silent feeds masquerade as coverage.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=91=E2=80=8D=F0=9F=92=BB</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Launches &amp; Tools</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.datadoghq.com%2Fresources%2Fstate-of-devsecops-2026=
+%2F%3Futm_source=3Dtldrnewsletter%26utm_medium=3Dnewsletter%26utm_campaign=
+=3Ddg-security-ww-devsecops-26-infosec/1/0100019df334aab7-9e46369d-6327-432=
+9-ab61-b56cc4b99940-000000/ZFc3EsxmJowCUYg1GeH8Lq2ljnbhv1U5YF1m-6m_exU=3D45=
+2">
+                                    <span>
+                                        <strong>87% of orgs have exploitabl=
+e vulnerabilities in prod. Here's how DevSecOps changes that (Sponsor)</str=
+ong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Datadog's 2026 <a href=3D"https://track=
+ing.tldrnewsletter.com/CL0/https:%2F%2Fwww.datadoghq.com%2Fresources%2Fstat=
+e-of-devsecops-2026%2F%3Futm_source=3Dtldrnewsletter%26utm_medium=3Dnewslet=
+ter%26utm_campaign=3Ddg-security-ww-devsecops-26-infosec/2/0100019df334aab7=
+-9e46369d-6327-4329-ab61-b56cc4b99940-000000/ea-xFmjzEwItGl1hTgmO_Ae8wEOnvN=
+XpCxAHUdmSa_I=3D452" rel=3D"noopener noreferrer nofollow" target=3D"_blank"=
+><span>State of DevSecOps Report</span></a> puts it bluntly: 80% of alerts =
+are noise and almost 9 out of 10 orgs are shipping vulnerable code. The rep=
+ort also covers the workflows and metrics high-performing security orgs rel=
+y upon to reduce exposure without slowing their teams. <a href=3D"https://t=
+racking.tldrnewsletter.com/CL0/https:%2F%2Fwww.datadoghq.com%2Fresources%2F=
+state-of-devsecops-2026%2F%3Futm_source=3Dtldrnewsletter%26utm_medium=3Dnew=
+sletter%26utm_campaign=3Ddg-security-ww-devsecops-26-infosec/3/0100019df334=
+aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/2rZoSQP1I7Lj4Y3bP0fLcrufRE=
+TVISR_hkZTd0KGAfY=3D452" rel=3D"noopener noreferrer nofollow" target=3D"_bl=
+ank"><span>Get your free copy</span></a>
+</span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgithub.com%2Fweirdmachine64%2FSharkMCP%3Futm_source=3Dt=
+ldrinfosec/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/5=
+yXtQp02eKZVykkdufqm-_tHOGSfd94xPRXGOel_09o=3D452">
+                                    <span>
+                                        <strong>SharkMCP (GitHub Repo)</str=
+ong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    SharkMCP is an MCP server that exposes =
+Wireshark's programmatic interface (sharkd) as a set of tools to LLMs.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgithub.com%2Fsynacktiv%2Fpike-agent%3Futm_source=3Dtldr=
+infosec/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/6gAU=
+-z9RcLZ4SyztkpbSb-q31DKaZ6R7sC2C6n9XiZs=3D452">
+                                    <span>
+                                        <strong>Pike Agent (GitHub Repo)</s=
+trong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Pike Agent records and analyzes how pro=
+grams behave on Linux. It traces a program's activity, indexes it into a da=
+tabase, and lets you chat with an LLM agent about it in a TUI.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fengseclabs.com%2Fblog%2Fcloudtrail-for-ai-agents%2F%3Fu=
+tm_source=3Dtldrinfosec/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b9=
+9940-000000/FFUb0mecsTMkqHDNYHF9ir50wie1ZSJE065AOjvfgmo=3D452">
+                                    <span>
+                                        <strong>TrailTool: CloudTrail for A=
+I Agents (4 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    TrailTool is an open-source AWS tool th=
+at pre-processes CloudTrail logs via Lambda and caches them in DynamoDB gro=
+uped by entities (People, Sessions, Roles, Services, and Resources) so AI a=
+gents can answer access-pattern questions without burning context on raw lo=
+g queries. The CLI surfaces four agent-driven workflows: detecting ClickOps=
+ resource modifications, generating least-privilege IAM policies from sessi=
+on activity using iamlive mappings, auto-drafting permission fixes for Acce=
+ssDenied errors, and validating break-glass justifications by comparing sta=
+ted intent against actual session activity. Defenders deploy the Ingestor L=
+ambda via SAM and query with standard AWS credentials. A hosted version is =
+available at trailtool.io for teams that want to skip the deployment step.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=8E=81</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><strong><h1>Miscellaneous</h1></strong><=
+/div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2FCWaz11/1/0100019df334aab7-9e=
+46369d-6327-4329-ab61-b56cc4b99940-000000/0BIob_kNZ8h4_TQKwMNmbiU3OL4x7eRkx=
+WoozSMtRgw=3D452">
+                                    <span>
+                                        <strong>76% of All Crypto Stolen in=
+ 2026 Is Now in North Korea (5 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    North Korean hackers stole 76% of all c=
+ryptocurrency losses in 2026 through two major breaches: $285 million from =
+Drift Protocol and $292 million from KelpDAO. The DPRK uses AI to enhance s=
+ocial engineering and reconnaissance, enabling high-yield attacks at low fr=
+equency.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.expressvpn.com%2Fblog%2Fcelebrities-stalkerware-dat=
+a-exposed%2F%3Futm_source=3Dtldrinfosec/1/0100019df334aab7-9e46369d-6327-43=
+29-ab61-b56cc4b99940-000000/MNVLqVbF1J3skXYpnhltM4TQpNA7D9_l9klOxbkQRlA=3D4=
+52">
+                                    <span>
+                                        <strong>Celebrities' and Influencer=
+s' Private Communications Exposed in Stalkerware Data Breach (8 minute read=
+)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Security researcher Jeremiah Fowler dis=
+covered an unprotected, unencrypted database containing nearly 87k screensh=
+ots of a user's device, taken by stalkerware. The database does not seem to=
+ be affiliated with the stalkerware company named in it, but rather a priva=
+te individual's activities. Fowler notified the victim and law enforcement =
+of the database.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.aisi.gov.uk%2Fblog%2Four-evaluation-of-openais-gpt-=
+5-5-cyber-capabilities%3Futm_source=3Dtldrinfosec/1/0100019df334aab7-9e4636=
+9d-6327-4329-ab61-b56cc4b99940-000000/fAatVdqvK2kRHn6HpuAf1z7Ts9UepjzjhIEdk=
+A_vWJw=3D452">
+                                    <span>
+                                        <strong>Our Evaluation of OpenAI's =
+GPT-5.5 Cyber Capabilities (5 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    The UK's AI Security Institute (AISI) f=
+ollowed up on their evaluation of Claude Mythos with an evaluation of OpenA=
+I's GPT-5.5 in their cyber range. The model was able to trivially complete =
+all the CTF-style challenges and, in 2 out of 10 attempts (compared to Myth=
+os' 3 out of 10), complete the =E2=80=9CThe Last Ones=E2=80=9D end-to-end c=
+hallenge, which is meant to mimic an enterprise network. No model has yet b=
+een able to solve AISI's second cyber range, which mimics an Industrial Con=
+trol System (ICS) network.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=E2=9A=
+=A1</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Quick Links</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.huntress.com%2Feviltokens-ai-bypass-mfa%3Futm_sourc=
+e=3Dtldr%26utm_medium=3Demail%26utm_campaign=3Dcy26-q2-0505-web-brand-na-br=
+oad-all-x-phish-self_fails-pitstop-eviltokens%26utm_content=3Doops%26hnt=3D=
+cqpzblzmppxv/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000=
+/WNInGy_oS7yPkI1GfxnGnKvjI8fSeYihP2Zhy2-TgoA=3D452">
+                                    <span>
+                                        <strong>EvilTokens: Big Cybercrime'=
+s AI Platform Built to Bypass Your MFA (Sponsor)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    340+ organizations were compromised wit=
+hout a single line of malware. Learn how AI-powered attacks bypass MFA unde=
+tected and what you can do about it. <a href=3D"https://tracking.tldrnewsle=
+tter.com/CL0/https:%2F%2Fd2swt604.na1.hs-sales-engage.com%2FCtc%2FGH%2B2328=
+4%2Fd2SwT604%2FJkM5m-BpW6N1X8z6lZ3mBW40XNCd3_F-rpW1CybJz2R-1L1W5c_4xT159_TK=
+W2ZZHs05xgLV3VRVTZC5WQTGnW1VDHMn7W5hVFW5khp8D3HfjcFVHm6zS5lgkwzW1SpVw37nL7B=
+hW2hyFNh84wMwJW4BjCDJ1GpX8dMd4Xf9MF075W9gTJLt1c4Sc8W1j6VJX1dcc4DW2XbWhB5884=
+xpW7Xysd68zsCgTW4Pf6N15qPCRdW7c2FKH11j_-XW1plshc64_97MW58sBdP7gQMHCW8FS2ZX9=
+0--MZW2_VqFL6ZGTSYW3H1rJ811fzmXW425cVR9gzmzhMx2k8K4QNCFW3c_8c53KkVZRW69fQTG=
+86SyZwW23-FvZ6rxr-XW7ctZVT39PS_VW6JtJcH43-9MxW46F76p2Pr67SN8nd8JCn5lb-W5nsc=
+9p9krpT4W1bZQrs931gwFW6kSJGj5cVPHXW6zFrZM4_4JDFN30W26QW9ZcWW1tc9jl7V-_3Vf9d=
+pyY804/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/7wlJ8=
+1AA8RWG3zqSbkUphk8IEgKjfw2Vw6eJT0d2cD8=3D452" rel=3D"noopener noreferrer no=
+follow" target=3D"_blank"><span>Register Now =E2=86=92</span></a>
+</span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2FduMnwM/1/0100019df334aab7-9e=
+46369d-6327-4329-ab61-b56cc4b99940-000000/6pdHS_7VyCekeK9FRQqNTyDv-NcXllIGO=
+5kSUsxel6Q=3D452">
+                                    <span>
+                                        <strong>Google Adjusts Bug Bounties=
+: Chrome Payouts Drop as Android Rewards Rise Amid AI Surge (2 minute read)=
+</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Google raised maximum Android VRP payou=
+ts to $1.5 million for zero-click Pixel Titan M exploits with persistence.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.justice.gov%2Fopa%2Fpr%2Ftwo-americans-who-attacked=
+-multiple-us-victims-using-alphv-blackcat-ransomware-sentenced%3Futm_source=
+=3Dtldrinfosec/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-0000=
+00/trDnAAYwNEnX20IlMEiaye7eajZUyuUi1kbCu6PMfTI=3D452">
+                                    <span>
+                                        <strong>Two Americans Who Attacked =
+Multiple U.S. Victims Using ALPHV BlackCat Ransomware Sentenced to Prison (=
+3 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Ryan Goldberg and Kevin Martin, two cyb=
+ersecurity professionals from the US, were each sentenced to four years in =
+prison for deploying ALPHV BlackCat ransomware as affiliates against multip=
+le American victims in 2023, extorting $1.2 million from one victim and lea=
+king patient data from a doctor's office.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2FK1X83g/1/0100019df334aab7-9e=
+46369d-6327-4329-ab61-b56cc4b99940-000000/0wndA7z5lQCOJKgcjVUs3rJVi1hdg-i3w=
+GIDv1Xqz6g=3D452">
+                                    <span>
+                                        <strong>New Bluekit Phishing Kit Fe=
+atures AI Assistant (2 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Bluekit is a phishing kit advertising 4=
+0+ templates targeting Apple ID, iCloud, GitHub, Gmail, Ledger, and ProtonM=
+ail.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+
+
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Love TLDR? Tell your friends and get rewards!
+</p>
+</td></tr>
+<tr><td class=3D"container" style=3D"padding: 0px 10px 15px;">
+<div class=3D"text-block">
+Share your referral link below with friends to get free TLDR swag!
+</div>
+</td></tr>
+<tr><td align=3D"left" style=3D"padding: 10px;">
+<div class=3D"text-block">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Frefer.tldr.t=
+ech%2F5b4dc5b3%2F8/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-=
+000000/AL0oo4uBXn3TnFJY6bHITwnSowI3WrtrL5OTgll4ftU=3D452" style=3D"color: #=
+464ba4; text-decoration: underline;">https://refer.tldr.tech/5b4dc5b3/8</a>
+</div>
+</td></tr>
+<tr></tr>
+<tr><td align=3D"left" style=3D"padding:5px 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fhub.sparklp.=
+co%2Fsub_541375ababe3%2F8/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4=
+b99940-000000/xWpcZb6S3unvJDllcumBBd2BqKu-eQYz_WYCqXtZPxA=3D452" style=3D"f=
+ont-size: 16px; line-height: 1.6;  padding: 10px 0; display: inline-block; =
+ text-decoration: underline;"><span style=3D"mso-text-raise:13pt; text-deco=
+ration: underline;">Track your referrals here.</span></a>
+</td></tr></tbody></table>
+
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to advertise in TLDR? =F0=9F=93=B0
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+If your company is interested in reaching an audience of cybersecurity prof=
+essionals and decision makers, you may want to <a href=3D"https://tracking.=
+tldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_source=3Dtl=
+drinfosec%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisecta/1/0100019=
+df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/CITQGbxJiXm-nL2beK0iy=
+C68kpe_e1PiIoVQRV6SGVA=3D452"><strong><span>advertise with us</span></stron=
+g></a>.
+</div>
+<br>
+
+<!-- New "Want to work at TLDR?" section -->
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to work at TLDR? =F0=9F=92=BC
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-00=
+0000/KCIl_nInjAijuTic7XDvAVasD1D92Welln16LzNYI54=3D452" rel=3D"noopener nor=
+eferrer" style=3D"color: #0000EE; text-decoration: underline;" target=3D"_b=
+lank"><strong>Apply here</strong></a>,
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech%2Fc227b917-a6a4-40ce-8950-d3e165357871/1/0100019df334aab7-=
+9e46369d-6327-4329-ab61-b56cc4b99940-000000/KHK72TB5Zokc9Y_SCwlu6XBE3waLnis=
+UD6YljzE38vM=3D452" rel=3D"noopener noreferrer" style=3D"color: #0000EE; te=
+xt-decoration: underline;" target=3D"_blank"><strong>create your own role</=
+strong></a> or send a friend's resume to <a href=3D"mailto:jobs@tldr.tech" =
+style=3D"color: #0000EE; text-decoration: underline;">jobs@tldr.tech</a> an=
+d get $1k if we hire them! TLDR is one of <a href=3D"https://tracking.tldrn=
+ewsletter.com/CL0/https:%2F%2Fwww.linkedin.com%2Ffeed%2Fupdate%2Furn:li:act=
+ivity:7401699691039830016%2F/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56=
+cc4b99940-000000/Jz9hnFznMPUys7_2TynpqN8dqvuTH7FFS58o03p3GRQ=3D452" rel=3D"=
+noopener noreferrer" style=3D"color: #0000EE; text-decoration: underline;" =
+target=3D"_blank"><strong>Inc.'s Best Bootstrapped businesses</strong></a> =
+of 2025.
+</div>
+<br>
+
+<div class=3D"text-block">
+If you have any comments or feedback, just respond to this email!
+<br>
+<br> Thanks for reading,
+<br>
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.linkedin=
+.com%2Fin%2Fprasannagautam%2F/1/0100019df334aab7-9e46369d-6327-4329-ab61-b5=
+6cc4b99940-000000/kM3JgWMziO6E6GbLeaeyjnqWbHtAtxzkUGzb52gQOgE=3D452"><span>=
+Prasanna Gautam</span></a>, <a href=3D"https://tracking.tldrnewsletter.com/=
+CL0/https:%2F%2Fwww.linkedin.com%2Fin%2Fericfernandezdelcampo%2F/1/0100019d=
+f334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/mRLPfKaazNK4cQnTipNYxE=
+nQ5RWu2KJxthZzg8eQZ_I=3D452"><span>Eric Fernandez</span></a> &amp; <a href=
+=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.linkedin.com%2F=
+in%2Fsammy-tbeile%2F/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b9994=
+0-000000/v1yXzlkKdKPguJnR2muOfbeXisYeXPtCyqer-em6bEw=3D452"><span>Sammy Tbe=
+ile</span></a>
+<br>
+<br>
+</div>
+<br>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div class=3D"text-block" id=3D"testing-id">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Ftldr.tech%2F=
+infosec%2Fmanage%3Femail=3Dmgrand%2540markgrand.com/1/0100019df334aab7-9e46=
+369d-6327-4329-ab61-b56cc4b99940-000000/fYzYNTWnehdTMmyNv4P0PNQnLYrfTLTMp3C=
+2a9N2Des=3D452">Manage your subscriptions</a> to our other newsletters on t=
+ech, startups, and programming. Or if TLDR Information Security isn't for y=
+ou, please <a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa=
+.tldrnewsletter.com%2Funsubscribe%3Fep=3D1%26l=3D8d9cea11-3e94-11ed-9a32-02=
+41b9615763%26lc=3De1e36833-4006-11ed-9a32-0241b9615763%26p=3Da5f6a904-476c-=
+11f1-b4d4-97bcd90c99b6%26pt=3Dcampaign%26pv=3D4%26spa=3D1777899758%26t=3D17=
+77901808%26s=3D23b08382159926de01cd2068b4dbc2f882c1899fe0e0cbd3e2c029dcbf82=
+d3b5/1/0100019df334aab7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/eBEEvsm=
+h-1TBm1gJ8e9on687Kb6gqXD1HP_n-22_AHw=3D452">unsubscribe</a>.
+<br>
+
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+
+
+
+<img alt=3D"" src=3D"http://tracking.tldrnewsletter.com/CI0/0100019df334aab=
+7-9e46369d-6327-4329-ab61-b56cc4b99940-000000/9y1IDi6sNYvfXGeyiiMZ1FFasqIkn=
+uhbxokFakdIU4s=3D452" style=3D"display: none; width: 1px; height: 1px;">
+</body></html>
+--OSBJyZwi--

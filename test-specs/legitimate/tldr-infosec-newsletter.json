@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/SAP npm Supply Chain ⛓️, GPT-5.5 Cyber Eval 🤖, Google Adjusts Bounties 🔍.eml",
+  "_description": "TLDR InfoSec newsletter — security journalism should not trigger Fear / Security Alert",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Fear / Security Alert"]
+    }
+  }
+}
