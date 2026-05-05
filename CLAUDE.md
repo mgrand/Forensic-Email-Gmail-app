@@ -166,7 +166,7 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 | `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.gs — prefix labels count to flag |
 | `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count threshold separating Hidden Text (LOW) from Possible Hidden Text (LOW) |
 | `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.gs — image-only heuristic |
-| `WORD_SALAD_MIN_WORDS` | 120 | CheckHtml.gs — minimum content-word count per paragraph for the word-salad three-signal vote to run |
+| `WORD_SALAD_MIN_WORDS` | 150 | CheckHtml.gs — minimum content-word count per paragraph for the word-salad three-signal vote to run |
 | `WORD_SALAD_HAPAX_RATIO_MIN` / `WORD_SALAD_TOP10_SHARE_MAX` / `WORD_SALAD_STOP_DENSITY_MAX` | 0.70 / 0.20 / 0.55 | CheckHtml.gs — per-signal thresholds for the salad-likeness vote |
 | `WORD_SALAD_MIN_VOTES` | 2 | CheckHtml.gs — number of three signals (hapax, top-10 share, stop-word density) that must vote salad-like |
 | `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.gs — snippet truncation |

@@ -146,17 +146,22 @@ var CONFIG = {
   // paragraph before the word-salad three-signal check runs for that
   // paragraph. The length gate is the primary discriminator against legitimate
   // dense newsletters: their per-paragraph content-word statistics can look
-  // statistically similar to sentence-style salad, but they almost never
-  // accumulate this many content words in a single paragraph. Bayesian
-  // poisoning is typically a single contiguous wall with no paragraph breaks,
-  // so its sole paragraph clears this gate easily.
-  WORD_SALAD_MIN_WORDS: 120,
+  // statistically identical to sentence-style salad — sampled legit fixtures
+  // include news-roundup paragraphs reaching 137 content words at 2–3
+  // salad-likeness votes, so length is the only reliable separator. 150
+  // leaves a margin above the largest observed legitimate paragraph (137)
+  // and below the canonical positive fixture (168). Bayesian poisoning is
+  // typically a single contiguous wall with no paragraph breaks, so its sole
+  // paragraph clears this gate easily.
+  WORD_SALAD_MIN_WORDS: 150,
 
   // Minimum hapax-legomena ratio (content words appearing exactly once /
-  // total content words) for the hapax signal to vote "salad-like". Long
-  // legitimate paragraphs (120+ content words) of natural prose stay below
-  // 0.70 thanks to Zipfian repetition of topical terms and connectives;
-  // word salad assembled from many sources sustains ratios above 0.75.
+  // total content words) for the hapax signal to vote "salad-like". The
+  // hapax signal alone does not separate sentence-style salad from dense
+  // newsletter prose — both can sit at 0.70–0.78 in 150-content-word
+  // paragraphs — so this threshold is set just below the positive fixture's
+  // observed ratio (0.756) to ensure the hapax vote does fire on canonical
+  // poisoning while leaving a small margin for variation.
   WORD_SALAD_HAPAX_RATIO_MIN: 0.70,
 
   // Maximum top-10 share (fraction of content-word tokens accounted for by
@@ -288,7 +293,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 533;
+var BUILD_NUMBER = 534;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

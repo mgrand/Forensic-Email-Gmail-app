@@ -1,0 +1,919 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1752478qtb;
+        Mon, 4 May 2026 07:48:19 -0700 (PDT)
+X-Received: by 2002:a0c:f10c:0:b0:8b5:6654:7556 with SMTP id 6a1803df08f44-8b6693eb569mr134580336d6.42.1777906099653;
+        Mon, 04 May 2026 07:48:19 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777906099; cv=none;
+        d=google.com; s=arc-20240605;
+        b=L1bwUvKZTrRqY6v0O1sQp/P0QIGR/cgtEDbLbLpYfbPebfCYMIzJH9GKEqhOBu6oMp
+         JwCwXLvNfd86cl/Hel6mcK4zJT1kLZwrs/d0PeoY7mHe+onbpvRFl0qZArs/qMw03TRI
+         ziwZTXCuz3q3hSteVjHoVXajdvVE4ux5sEzNlJRRnQev6kiiL7jSuFMaMkDWOuyP44S2
+         X3r+BVpW7EBGwPn5R9rHmhAMdnjtRZXHYN9uCgek1bno+Uj1d4aIduFm4KK5EIkSI1O4
+         rwW3YSQ+u7lVxtePB9GAA1tVe+vuu7C5PcEaqXN0PdovrOnF99EGWJP7ke/1Ys/wgJBQ
+         orRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:message-id:subject:from:to
+         :date:dkim-signature:dkim-signature;
+        bh=pxcS3eD1MFLUUu1fgeukrfYYCrLSpDneL7rm9GWQIDU=;
+        fh=rqrS/wnEvZqpBSgzf6uC0YWZda9WY3o/Dp9rvwBi8Ss=;
+        b=HyRKsLLoNgyi4PVFTQ0UhDA9vOkhbDs4OkqgyHyLYlH070VNtMjGASVH6Bu3QVTC61
+         obcIy7rcZYPfRILjf8jJpZEH+BMLhq4lwcW4GBSHvobaGLgq9PMaecuvBrOo4UQPaU5A
+         VvZZvZlhBFP2cYUASbexZxBnkworSuhsx44yRuq6LOpMo/x4Y6Fe6bfr3DqYdJlw0fgU
+         p2yg3PTM+FVDjVf+dDIP06uafKot+fVe7n9SGqSUWCBxmq1q+d6jOdEoUwRQ1dOzzd9B
+         oiMv1sfrWH+TJ8VN/4Jpu7x0J6cQl3IAfxRrwd4hoZdFx3dFTPM2liUuY0bcslIq+BW3
+         Oz6A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@thisistrue.com header.s=dkim header.b=q4XYZehb;
+       dkim=pass header.i=@email-od.com header.s=dkim header.b=VOQ2bvu8;
+       spf=pass (google.com: domain of 8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com designates 142.0.180.192 as permitted sender) smtp.mailfrom=8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thisistrue.com
+Return-Path: <8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com>
+Received: from s1-b4c0.socketlabs.email-od.com (s1-b4c0.socketlabs.email-od.com. [142.0.180.192])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b538456d0asi154159316d6.29.2026.05.04.07.48.19
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 04 May 2026 07:48:19 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com designates 142.0.180.192 as permitted sender) client-ip=142.0.180.192;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@thisistrue.com header.s=dkim header.b=q4XYZehb;
+       dkim=pass header.i=@email-od.com header.s=dkim header.b=VOQ2bvu8;
+       spf=pass (google.com: domain of 8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com designates 142.0.180.192 as permitted sender) smtp.mailfrom=8780.82.5ccc50000f13d7a.28786c6b577ef3c1c523b757051c7a75@bounces.thisistrue.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thisistrue.com
+DKIM-Signature: v=1; a=rsa-sha256; d=thisistrue.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1777906100; x=1780498100;
+	h=content-transfer-encoding:content-type:mime-version:message-id:subject:from:to:date:x-thread-info:subject:to:from:cc:reply-to;
+	bh=pxcS3eD1MFLUUu1fgeukrfYYCrLSpDneL7rm9GWQIDU=;
+	b=q4XYZehbKjvNwO8xQciTjS+nLXEyV5+MAXpXl28Uyo8RJYvgANl3RyHgeFScyzSxHx4GN3e24sCWTwSUbdBbsK+lZuzn7sSRC1+RwEnVwQDNaJF6Cxr/5d8sBHtPIcLyCSymfTslbWjcObQDAiirFjLj8r4UylI26JAyAkeEKBY=
+DKIM-Signature: v=1; a=rsa-sha256; d=email-od.com;i=@email-od.com;s=dkim;
+	c=relaxed/relaxed; q=dns/txt; t=1777906100; x=1780498100;
+	h=content-transfer-encoding:content-type:mime-version:message-id:subject:from:to:date:x-thread-info:subject:to:from:cc:reply-to;
+	bh=pxcS3eD1MFLUUu1fgeukrfYYCrLSpDneL7rm9GWQIDU=;
+	b=VOQ2bvu82unn9rA3Cfb9AhLn5c89LtzPSfNsiAvNpl92THk3toaEJpbHs2XmG5LiZWKmhYbx/Kdn8DWDZl1D/sThHe1G1i21QuALmAe3GSfm/OpTKjRdS1O3+gN53nVLYaIkQFd+QKVzggmqIq/PglwlI4LerYuc6HWejs9aK0E=
+X-Thread-Info: ODc4MC4xMi41Y2NjNTAwMDBmMTNkN2EubWdyYW5kPW1hcmtncmFuZC5jb20=
+x-xsSpam: eyJTY29yZSI6MCwiRGV0YWlscyI6bnVsbH0=
+Date: Mon, 4 May 2026 08:48:15 -0600
+To: Mark Grand <mgrand@markgrand.com>
+From: This is True <randy@thisistrue.com>
+Subject: Premium TRUE 1664: My Dinner with Andre
+Message-ID: <qUeprBmbBdwX52aXzKelR9IuPo4iwQzPNWHWn5SvUAk@thisistrue.com>
+X-Mailer: Eudora 39.6 for Cray EX255a
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="b1=_qUeprBmbBdwX52aXzKelR9IuPo4iwQzPNWHWn5SvUAk"
+Content-Transfer-Encoding: 8bit
+
+--b1=_qUeprBmbBdwX52aXzKelR9IuPo4iwQzPNWHWn5SvUAk
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+This is the plain text version, which is sent along with
+the "Simple HTML" formatted version. If you're seeing this,
+you're missing out on the rich look that Randy designed.
+See if your mailer can be set to show you the formatted
+version.
+
+LONG-time readers . . .
+
+Since 1994, this is the 1664th issue of Randy Cassingham’s...
+
+[This is True - Click to go to web site](https://thisistrue.com)
+3 May 2026: My Dinner with Andre	Copyright ©2026, Forwarding Prohibited
+---------------------------------------------------------------
+
+[The Sauro, during repairs (FS:D photo) - click to see
+larger.](https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/1371f346f17c40e2b57a5fb3575419db.jpeg)Bones:
+A theme park in Derby, Kan., rushed to repair one of its attractions so it
+would be available for viewing for its spring season, which started April
+1. The Sauroposeidon, which was dubbed by Field Station: Dinosaurs as
+“the longest animatronic dinosaur ever built” (100 ft, weighing 60
+tons), had been damaged by wind. They finished on time, but in late April
+it was hit by lightning shortly before closing time. It burst into flame
+and its skin and innards (including the animatronic mechanisms) were
+destroyed, leaving it “beyond repair.” The park can’t replace it
+anytime soon: “Pretty much all the dinosaur manufacturers are in China,
+so they are not shipping right now [due to tariffs],” said Guy Gsell, the
+park’s executive producer. None of the other 39 dinosaurs in the park
+were damaged. “I still can’t believe it,” Gsell said. From China to
+the Czech Republic to Colorado, “I’ve been to all the dinosaur parks.
+No one has ever had a dinosaur hit by lightning.” (RC/Wichita Eagle)
+...Yeah, but there was that one megapark that was hit by an asteroid.
+
+Who’s Crazy Now? Matthew Keirans and William Woods worked together at an
+Albuquerque, N.M., hot dog stand in the late 1980s. Back then, Keirans
+stole Woods’ wallet. He returned it, but not before applying for a
+driver’s license in Woods’ name. Keirans built a life as William Woods,
+getting married, having a kid, opening bank accounts, and working under
+that name. Years later Woods tried to reclaim his identity, but Keirans
+convinced officials that Woods was the imposter. Woods was charged with
+identity theft and false impersonation, and spent over a year in jail —
+followed by a few months in a state mental hospital. Eventually, a
+detective used DNA to prove Keirans wasn’t Woods, and confronted him.
+“My life is over,” Keirans told the cop. He was sentenced to 12 years
+in prison because of the “unique, unusual, and egregious” nature of the
+crime. Kierans appealed, calling the sentence unreasonable, but the appeals
+court let the sentence stand. Woods, meanwhile, has moved back to
+Albuquerque. “My main goal,” he said, “is to rebuild my life.”
+(MS/CBS) ...One life is over, the other is finally beginning.
+
+[Ready... set... - click to see
+larger.](https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/ff02179a935545978469f2a5d50103cc.jpeg)False
+Start: The Homestead (Fla.) Police Dept. has opened an investigation to
+identify and question an officer who appears, in a video, to drag-race a
+citizen. The video was recorded by that citizen by a camera mounted on his
+trunk, and he posted it online, with captions indicating the conversation
+between the two. After a discussion, the cop, in his marked Dodge Charger
+squad car, takes off first, leaving the surprised civilian, driving a red
+Dodge Challenger SRT, behind the entire run. “It went to our Professional
+Compliance Bureau, Internal Affairs, and they are conducting their
+investigation,” confirmed Homestead spokescop Oscar Roque. “If the
+officer was wrong, he’ll pay for it.” (RC/WSVN Miami) ...Which is
+sufficiently vague to avoid being held to any particular outcome.
+
+Water Damage: When firefighters show up, “they’re not going to have a
+hydrant within 600 or 900 feet, which [will] put people’s lives at
+risk,” said Sam Smalley, deputy director of the Detroit Water and
+Sewerage Department. In a period of 48 hours, thieves took parts of almost
+75 fire hydrants on the Michigan city’s west side, putting the hydrants
+out of service. It’s not just scattered hydrants across the area, but
+consecutive hydrants, creating long stretches without working ones. Smalley
+said the stolen metal bits from the tops of the hydrants are being replaced
+with ones that take specialized tools to remove. Meanwhile, scrapyards are
+being warned not to risk being caught with the roughly $600 items. (AC/WXYZ
+Detroit) ...People have fought fires for generations. Now we have people on
+the fires’ side.
+
+Charmed, I’m Sure: An unnamed tourist from Bavaria, Germany, vacationing
+in Hurghada, Egypt, was attending a snake charmer show at a hotel. Part of
+the show included draping snakes — apparently cobras — around
+attendees’ necks. “The ‘snake charmer’ then let one of the snakes
+crawl into the trousers” of the 57-year-old man, said police in Germany
+— they’re investigating because the man was bit on the leg, showed
+“clear signs of poisoning,” and died after being taken to a hospital.
+(RC/AFP) ...Tourists: the most disposable part of the act.
+
+Behind the Wheel: Kimberly Brown, 37, let her Tesla’s autopilot take her
+home. “There are actually monitors within the vehicle that make sure that
+you’re looking forwards and will initially warn you,” said Alistair
+Weaver of the automotive publication Edmunds, “and then ultimately shut
+down the car ... if you’re not paying attention.” Brown wasn’t paying
+attention: the Florida Highway Patrol says they found her asleep behind the
+wheel after the car came to a stop in the middle of Interstate 75. “She
+should not have been behind the wheel,” State Trooper Kenn Watson said.
+“Unfortunately she was intoxicated more than two times the legal
+limit.” Police are investigating where Brown was driving from, and why
+she got in the car. (MS/WWSB Sarasota) ...Smart cars amplify dumb drivers.
+
+Outsmarted: An unnamed 17-year-old male riding an Intercity Transit bus in
+Olympia, Wash., says a man sat next to him, showed him a gun, and asked if
+he wanted to use marijuana with him. He declined. The man tried to engage
+him in “a conversation about sexual habits,” but his target wouldn’t
+engage. The man then allegedly referenced the gun and ordered his victim to
+get off the bus with him. Once off the bus, the man tried to guide the teen
+to a specific direction, but the teen instead jumped onto another bus as
+its doors were closing and escaped. On arrival at the next transit station
+he got off and called police. Police didn’t indicate how they knew who
+the suspect was, but it was very easy to find the 18-year-old: he was
+wearing an ankle monitor, which showed him in Tumwater; police there picked
+him up. He’s also not named, but he was charged with kidnap and felony
+harassment. He still had the gun on him — a BB gun. (RC/Olympia Olympian)
+...Which, for him, shoots brain-sized pellets.
+
+[Before, and after - click to see
+larger.](https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/2da6e4cbf04d4f09af71a98fe5af9157.jpeg)Pain
+in the Neck: An alcoholic named Wang sometimes experienced discomfort, but
+he thought it was a “normal reaction” to alcohol. It was, however, a
+reaction to something he had swallowed late last decade while drinking and
+eating: a 12 cm (4.7 in.) metal chopstick. The utensil was lodged in his
+neck. He started getting up with pain and feeling even worse when he
+swallowed, so he went to China’s Dalian Municipal Central Hospital, where
+they wanted to cut into his neck and retrieve it. He didn’t like that
+idea. They found another way, a minimally invasive procedure where, rather
+like the chopstick itself, they went in through his mouth. It worked.
+(AC/South China Morning Post) ...Rather like a correctly used chopstick,
+they did not go in all the way
+
+Fighting the Priesthood: In 2021, a 13-year-old girl died at a London,
+England, hospital after a doctor didn’t realize how serious her condition
+was, and ignored a nurse’s suggestion to admit her to ICU. The National
+Health Service instituted “Martha’s Rule”, named for the girl, giving
+patients and family a hotline to call to raise concerns; that can trigger
+an “urgent review” by a critical care team. In its first 18 months, the
+hotline fielded 12,300 calls. Analysis shows that not all calls come from
+patients or families: nearly 10 percent came from nurses and other hospital
+staffers — and about two-thirds of those calls resulted in “needed
+escalation” of care. In a statement, Martha’s parents said the result
+is “clear evidence that issues such as hierarchy, poor communication, and
+some doctors’ resistance to being challenged affect hospital care every
+day.” (RC/London Telegraph) ...Escalation shouldn’t require escalation,
+yet success is measured by how often the doctors are caught being wrong.
+
+Water Only: It started innocently enough, with two customers of a West Palm
+Beach, Fla., Taco Bell asking clerk D’Mari Patterson, 20, for water. But
+then Patterson spotted them filling the water cups with soda, and
+confronted them. Another employee said he heard Patterson shouting, “Do
+something!” That was followed by the sound of a gun being racked.
+Patterson allegedly fired, hitting one of the customers, and then fired a
+second shot as he chased them and a third man who was with them out the
+door. Patterson called 911, claiming a customer had “jumped behind the
+register,” then “pulled his weapon out and shot.” But surveillance
+video, cell phone video, and witness testimony all pointed to Patterson
+being the shooter. He was arrested and charged with three counts of
+aggravated assault. (MS/WPTV West Palm Beach) ...Theft of 3 cents’ worth
+of syrup is a capital offense in Patterson’s world.
+
+[Bebop boarding, and some of the comments - click to see
+larger.](https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/75056494415c4d558f529b0b2d1e8b07.jpeg)“Bags
+Fly Free” is Only a Slogan: A retired reporter from the San Francisco
+Chronicle got a scoop while waiting for a plane at Oakland International
+Airport: he saw another passenger walking around with his robot, allowing
+other passengers to get selfies while waiting to board. It was really
+marketing: although Eily Ben-Abraham of Dallas-based Elite Event Robotics
+really did need to fly to San Diego, the 4-foot-tall humanoid robot,
+“Bebop”, is available for hire for events. Southwest Airlines declared
+the robot to be too heavy to be baggage, so Ben-Abraham bought a seat for
+it, and boarding commenced. But then, the flight was still delayed for an
+hour since something else occurred to the crew. “The device’s lithium
+battery exceeded the maximum allowable size, so the customer was asked to
+remove it,” explained Southwest spokeswoman Lynn Lunsford. They’re
+mailing it back to Elite Events, but that left Ben-Abraham without a way to
+power Bebop in San Diego, so the company overnighted one to him. The story
+went wild online, so the company quickly jumped on Instagram to post photos
+and videos to capitalize on the coverage, leading to a backlash in the
+comments. (RC/San Francisco Chronicle) ...Airline logic: the safest place
+for a big battery is on someone else’s plane.
+
+Unfazed: At the sound of gunshots, most people at the White House
+Correspondents’ Dinner hit the floor. Not talent agent Michael Glantz,
+who continued eating his salad. The floor of the Washington, D.C., Hilton
+ballroom was dirty, and his tuxedo was new, he explained. Besides, he has
+back troubles. “I couldn’t get on the floor, and if I did get on the
+floor, they’d have to bring in people to get me off the floor.” And in
+any event, he said, he’s a New Yorker: “We live with sirens and
+activity happening all the time. I wasn’t scared. There are hundreds of
+Secret Service agents hurtling themselves over tables and chairs, and I
+wanted to watch.” (AC/New York Times) ...Come to think of it, why did
+anyone hit the floor?
+
+At Rest: After a long career as a registered nurse, Becky Gibson, is now 82
+and retired. 17 months ago she moved into a nursing home near her daughter
+in Massillon, Ohio, about 225 miles from where she grew up near Cincinnati.
+One of her regrets: she had lost touch with her younger brother, and
+hadn’t seen him in 30 years. They were not estranged, and family members
+knew where both lived (her brother, Ralph Slawter, 75, lived in Florida),
+but as he put it, “I just stayed to myself down there.” Slawter’s
+daughter posted on Facebook that “we got dad all tucked away” at a
+nursing home — naming it. She adds that Gibson’s daughter saw the post,
+recognized the name, and replied, “‘Is he in Massillon, Ohio, now?’
+And I said yes, and she said, ‘Well, mom is there too!’” Not just in
+the same 32,000-population city, but in the same nursing home. His room is
+just a few doors down the hall from hers. They’re now catching up with 30
+years’ worth of their lives. (RC/WJW Cleveland) ...It’s never too late
+until it’s too late.
+
+---------------------------------------------------------------
+
+Fully Cleansed
+‘Burning Sage to Cleanse the House’: Family Escapes to Safety after OKC
+Home Catches Fire
+KOCO Oklahoma City (Okla.) headline
+
+---------------------------------------------------------------
+
+Did You Find an Error? Check the [Errata
+Page](https://thisistrue.com/errata/) for updates.
+
+This Week’s Contributors: MS-Mike Straw, AC-Alexander Cohen, RC-Randy
+Cassingham.
+
+---------------------------------------------------------------
+
+Stories This Week were Written/Edited at sea between Bali and Java.
+
+Classic: A reader suggested one of the stories this week. The URL they
+found was on MSN. MSN said their source was a radio station, and, happily,
+provided a link to that. The radio station said their source was a TV
+station, and again provided a link. You guessed it: the story wasn’t
+originally reported by the TV station, either: they linked to a story at
+the local newspaper, which is the one I used for the True treatment.
+
+As much as possible, I prefer to follow the chain to the original
+on-the-scene journalist who reported the story. Anyone who has played
+[telephone](https://en.wikipedia.org/wiki/Telephone_game) (often called
+“Chinese whispers” in British countries) knows why. But at least I give
+kudos to the outlets who not just admitted where they got the info, but
+linked to it. Very often, outlets don’t.
+
+Eric in Michigan upgraded to Premium in 2001. “I love this way to start
+out my Tuesday morning,” he writes. “I started reading [True] back when
+I was single and on AOL. This fall is our 29th anniversary.”
+
+Nice! It’s a bit mind-boggling to know that many of you have been
+following along for that long (or longer!), but you have. Yet many of you
+don’t realize that this means you’ve been in my life a long time too.
+It’s bittersweet, but I like it when you write to say you’re signing
+off, rather than leaving without saying something.
+
+Some say their vision is failing, and they don’t want to deal with new
+tech to keep reading. Way too many have said they have cancer, and don’t
+expect to be around much longer. Some just say they need a break from
+obliviocy and will come back later, and very often they do. Whichever it
+is, please send me a note if you can.
+
+Premium Reader Johan in Sweden writes: “You said recently that you got
+more support for the Honorary Unsubscribe site. My question is, is it
+enough? Or is there always going to be a need? You don’t have to answer
+if that is a private business secret.” Well, I’m pretty transparent
+with business details, at least to a certain line, so I don’t mind the
+question at all. The answer: both, actually. Ads on the H.U. archive site
+brought in more than enough to pay for hosting the site, which includes not
+just the server, but that site’s share of software licensing costs, with
+a little bit left over for my time. That income was ongoing, and presumably
+would have increased as I have been
+[re-posting](https://thisistrue.com/hu-archive/) nearly 900 pages of
+tributes that have been unavailable on the site for several years. [Aside:
+Last week I finished with the job of reactivating them, and all H.U.s are
+showing again! Yay!]
+
+But of course, I had already blocked the site’s ads [last
+year](https://thisistrue.com/google-banned-hu/) once I found out how
+utterly disgusting the ads were, which income readers stepped forward to
+replace. Last year they contributed enough to cover a year’s worth of
+site income. The continuing need comes from not all of them setting their
+support for an ongoing (annual recurring) basis, so when I mentioned it
+again recently, 10 readers sent just over $250 (combined) of additional
+support, and that plus the upcoming “renewals” of last year’s support
+that trigger in September and October should be enough to cover another
+year. After that, we’ll see, but we’re not talking big numbers either
+way: I think it will be a bit more than $500/year if nothing changes,
+though certainly it will change.
+
+Some might ask “Isn’t $42/month expensive to host a single site?” and
+I’d agree, except that my longstanding and pretty-high-traffic sites are
+a pretty big hacker target, so I pay quite a bit for security defense,
+among other software that has a monthly or yearly cost. Even with all of
+that, my reviews alerted me on April 7 that there was a noticeable cracking
+probe of True’s shopping cart, with a 5x burst in traffic for that day
+(only).
+
+Obviously I won’t specify what they were doing, but security thwarted it.
+Still, I thought it prudent to invest in another layer of security to help
+insure that always remains the case. A couple of weeks later, security
+alerted me to suspicious probes out of Poland (on rotating IP addresses, so
+I couldn’t block just the one), so fine: everyone in Poland now has to do
+a Captcha test to get in, at least for now.
+
+It’s a never-ending battle, yaknow? While this new security is at a cost
+per month per domain, I don’t really need it on every domain in my
+portfolio (I don’t think it’s critical to put it onto the Honorary
+Unsubscribe, for instance, but it is set up to cover the main True sites).
+I will continue to monitor it all ...as I must. And it’s very likely I
+won’t repeat any of this in the free issue.... :-)
+
+So, thanks for the question. As of right now all is well, and thanks to all
+who helped. I am still going through the posts to categorize them, and am
+currently wrapping up 2017. There are a LOT of amazing people featured on
+the site! It has been fun to revisit them. Each week I’m putting a link
+to a “Best Of the H.U.” in the H.U. section at the bottom of each
+newsletter to highlight those who are standing out in my reviews.
+
+---------------------------------------------------------------
+
+Ten Years Ago in True: a classic tale of American fear, with IMO a great
+tagline, [Instruments of Math
+Instruction](https://thisistrue.com/instruments_of_math_instruction_16955/).
+
+Another Coincidence: The story this week about the guy bitten by a cobra
+that went into his pants? I almost slugged it “Trouser Snake” ...but
+thought that was too flippant considering he died. When the stories were
+all done for the week I went into the archive to see which one to choose
+for the above link. Another from the same week? You guessed it: it’s
+called [Trouser Snake](https://thisistrue.com/trouser_snake_16964/).
+
+Last Week’s Story of the Week (you’re welcome to share it), about the
+“influencer” mother, is shareable via
+[Telegram](https://t.me/thisistrue_newsletter),
+[Mastodon](https://mastodon.social/@ThisIsTrue/116484345935510012),
+[Instagram](https://www.instagram.com/p/DXsI5RHDjWu/),
+[Threads](https://www.threads.com/@thisistrue/post/DXsI5K6DddG),
+[Bluesky](https://bsky.app/profile/thisistrue.com/post/3mkli5rkf442r),
+and/or
+[Facebook](https://www.facebook.com/ThisIsTrue/posts/pfbid02QSmXtosXKywbQvQQrrYTgUdcYKH5pHH85knB9BsegVv4mCKnAkVF7pzpSd5wt74zl),
+or grab from any of those to post elsewhere.
+
+This Week’s Sunday Reading: V.E. Day (celebrating the end of WW2 in
+Europe) is this week. A story from 2020 makes for interesting reading. [A
+Just War](https://go.thisistrue.com/war).
+
+This Week’s Honorary Unsubscribe goes to [Peter L.P.
+Dillon](https://honoraryunsubscribe.com/peter-lp-dillon/). A physicist,
+Dillon joined Kodak Research Labs in 1959, where he worked for his entire
+career. In 1974, Kodak started work on what would become the camcorder.
+James U. Lemke got the job of developing the video recording mechanism;
+Dillon was assigned to create the image sensor.
+
+The charge-coupled device (CCD) had already been invented by [George E.
+Smith](https://honoraryunsubscribe.com/george-e-smith/) and [Willard
+Boyle](https://honoraryunsubscribe.com/willard-boyle/) of Bell Labs, but it
+was monochrome; consumers, and thus Kodak, wanted color. The problem: at
+the time, producing color required a prism to separate the light onto three
+sensors, one each for red, green, and blue, plus circuitry to combine the
+resulting signals into one stream, all of which would add size, weight, and
+cost. Dillon came up with the solution: a pattern of color filters over the
+pixels of a single sensor. This “color filter array” could produce
+color with just one CCD.
+
+Dillon consulted another Kodak researcher, Bryce Bayer, as to the best
+pattern to use. Bayer invented what’s now known as the “Bayer filter”
+— but that design was incompatible with the American NTSC scanning
+pattern, so Dillon came up with his own filter array that was. Kodak’s
+Albert Brault came up with a process to apply Dillon’s filter onto CCDs
+during wafer fabrication (an early stage of chip manufacturing) so that the
+resulting chips were incredibly cheap, as well as reasonably compact. (See
+prototype photo in archive.)
+
+Since then, further refinements have resulted in smaller and smaller chips
+with higher and higher resolution — yet more and more cheaply, so that
+today, high-resolution color cameras are cheap enough to put in every
+phone, drone, dashcam, police bodycam, and even in doorbell buttons. Dillon
+also came up with another refinement shortly after inventing the color CCD:
+a way to make them sensitive to infrared light to make “night vision”
+CCDs. In 2019 Dillon and Brault received Technology and Engineering Emmy
+Awards for “Pioneering Development of the Single-Chip Color Camera” —
+“Emmys for the nerds,” laughed Dillon at the time. In 2022, they
+received the IEEE Masaru Ibuka Consumer Electronics Award for
+“Contributions to the development of image sensors with integrated color
+filter arrays for digital video and still cameras”. Peter Lewis Presnall
+Dillon died April 30, at 92.
+
+- This Week’s Best-of the H.U. Archive: [Aram
+Glorig](https://honoraryunsubscribe.com/aram-glorig/), a hearing specialist
+(and hearing aid developer), from 28 June 1998, back when the write-ups
+were generally still very short.
+- [Honorary Unsubscribe Archive](https://www.HonoraryUnsubscribe.com).
+
+---------------------------------------------------------------
+
+This is the Premium Edition of This is True. All stories are completely
+rewritten using facts from the noted sources. This is True® (and Get Out
+of Hell Free® and Stella Awards®) are registered trademarks of
+ThisisTrue.Inc, PO Box 666, Ridgway CO 81432 USA, https://thisistrue.com.
+
+Copyright ©2026 by Randy Cassingham, All Rights Reserved. All forwarding,
+broadcast, publication, retransmission or copying, in any medium, online or
+not, is strictly prohibited without prior written permission, with
+exceptions shown in the [Premium FAQ](https://thisistrue.com/premiumfaq/),
+or the option to [send to friends](https://thisistrue.com/sendprem/).)
+
+- This Issue was Sent To: mgrand@markgrand.com
+- Subscription Expires: 27-Jul-2026 (2099 dates indicate autorenewal)
+[[Renew Here](https://thisistrue.com/renew/)]
+- Your total annualized subscription contribution: $51.99
+- To update your address or unsubscribe, [Click
+Here](https://thisistrue.com/premiumupdate/).
+- How to get [Missing Premium](https://thisistrue.com/missing/) issues.
+- Other Questions? See the [Premium
+FAQ](https://thisistrue.com/premiumfaq/).
+- Comments? Just reply to this issue.
+
+--b1=_qUeprBmbBdwX52aXzKelR9IuPo4iwQzPNWHWn5SvUAk
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<?xml version=3D"1.0" encoding=3D"utf-8"?>=0A<!DOCTYPE html PUBLIC "-//W3C/=
+/DTD XHTML 1.0 Transitional//EN"=0A    "http://www.w3.org/TR/xhtml1/DTD/xht=
+ml1-transitional.dtd">=0A<html xmlns=3D"http://www.w3.org/1999/xhtml">=0A<h=
+ead><title>Premium TRUE 1664: My Dinner with Andre</title>=0A<meta http-equ=
+iv=3D"Content-type" content=3D"text/html; charset=3Dutf-8" />=0A<style type=
+=3D"text/css">=0Ap, hr {margin-bottom:10px;}=0A</style>=0A</head>=0A<body s=
+tyle=3D"background-color:white;padding-left:5px;padding-right:5px">=0A<span=
+ style=3D"color:#fff;display:none;font-size:0;line-height:0;margin:0;paddin=
+g:0;visibility:hidden;">LONG-time readers . . . </span>=0A<p><span style=3D=
+"color:blue;font-weight:bold;">Since 1994,</span> this is the 1664th issue =
+of Randy Cassingham&rsquo;s...</p>=0A<a href=3D"https://thisistrue.com"><im=
+g src=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/de416=
+e8928284ce1a6ba7aa2ab8c10e2.png"=0Aalt=3D"This is True PREMIUM: Enable imag=
+es to see header" title=3D"This is True - Click to go to web site" border=
+=3D"0"></a>=0A<table style=3D"width:100%"><tr><td><b>3 May 2026:</b> <i>My =
+Dinner with Andre</i></td>=0A<td style=3D"text-align:right;">Copyright &cop=
+y;2026, <b>Forwarding Prohibited</b></td></tr></table>=0A<hr color=3D"blue"=
+ />=0A=0A<p><a href=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/=
+original/1371f346f17c40e2b57a5fb3575419db.jpeg"><img src=3D"https://hostedi=
+mages-cdn.aweber-static.com/MjI3NzU1/optimized/1371f346f17c40e2b57a5fb35754=
+19db.jpeg" align=3D"right" border=3D"0" width=3D"125" alt=3D"The Sauro, dur=
+ing repairs (FS:D photo)." title=3D"The Sauro, during repairs (FS:D photo) =
+- click to see larger."></a><b>Bones:</b> A theme park in Derby, Kan., rush=
+ed to repair one of its attractions so it would be available for viewing fo=
+r its spring season, which started April 1. The Sauroposeidon, which was du=
+bbed by Field Station: Dinosaurs as =E2=80=9Cthe longest animatronic dinosa=
+ur ever built=E2=80=9D (100 ft, weighing 60 tons), had been damaged by wind=
+. They finished on time, but in late April it was hit by lightning shortly =
+before closing time. It burst into flame and its skin and innards (includin=
+g the animatronic mechanisms) were destroyed, leaving it =E2=80=9Cbeyond re=
+pair.=E2=80=9D The park can=E2=80=99t replace it anytime soon: =E2=80=9CPre=
+tty much all the dinosaur manufacturers are in China, so they are not shipp=
+ing right now [due to tariffs],=E2=80=9D said Guy Gsell, the park=E2=80=
+=99s executive producer. None of the other 39 dinosaurs in the park were da=
+maged. =E2=80=9CI still can=E2=80=99t believe it,=E2=80=9D Gsell said. From=
+ China to the Czech Republic to Colorado, =E2=80=9CI=E2=80=99ve been to all=
+ the dinosaur parks. No one has ever had a dinosaur hit by lightning.=
+=E2=80=9D (RC/Wichita Eagle) <i>...Yeah, but there was that one megapark th=
+at was hit by an asteroid.</i></p>
+
+<p><b>Who=E2=80=99s Crazy Now?</b> Matthew Keirans and William Woods worked=
+ together at an Albuquerque, N.M., hot dog stand in the late 1980s. Back th=
+en, Keirans stole Woods=E2=80=99 wallet. He returned it, but not before app=
+lying for a driver=E2=80=99s license in Woods=E2=80=99 name. Keirans built =
+a life as William Woods, getting married, having a kid, opening bank accoun=
+ts, and working under that name. Years later Woods tried to reclaim his ide=
+ntity, but Keirans convinced officials that Woods was the imposter. Woods w=
+as charged with identity theft and false impersonation, and spent over a ye=
+ar in jail =E2=80=94 followed by a few months in a state mental hospital. E=
+ventually, a detective used DNA to prove Keirans wasn=E2=80=99t Woods, and =
+confronted him. =E2=80=9CMy life is over,=E2=80=9D Keirans told the cop. He=
+ was sentenced to 12 years in prison because of the =E2=80=9Cunique, unusua=
+l, and egregious=E2=80=9D nature of the crime. Kierans appealed, calling th=
+e sentence unreasonable, but the appeals court let the sentence stand. Wood=
+s, meanwhile, has moved back to Albuquerque. =E2=80=9CMy main goal,=
+=E2=80=9D he said, =E2=80=9Cis to rebuild my life.=E2=80=9D (MS/CBS) <i>...=
+One life is over, the other is finally beginning.</i></p>
+
+<p><a href=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/=
+ff02179a935545978469f2a5d50103cc.jpeg"><img src=3D"https://hostedimages-cdn=
+.aweber-static.com/MjI3NzU1/optimized/ff02179a935545978469f2a5d50103cc.jpeg=
+" align=3D"right" border=3D"0" width=3D"100" alt=3D"Ready... set..." title=
+=3D"Ready... set... - click to see larger."></a><b>False Start:</b> The Hom=
+estead (Fla.) Police Dept. has opened an investigation to identify and ques=
+tion an officer who appears, in a video, to drag-race a citizen. The video =
+was recorded by that citizen by a camera mounted on his trunk, and he poste=
+d it online, with captions indicating the conversation between the two. Aft=
+er a discussion, the cop, in his marked Dodge Charger squad car, takes off =
+first, leaving the surprised civilian, driving a red Dodge Challenger SRT, =
+behind the entire run. =E2=80=9CIt went to our Professional Compliance Bure=
+au, Internal Affairs, and they are conducting their investigation,=E2=80=
+=9D confirmed Homestead spokescop Oscar Roque. =E2=80=9CIf the officer was =
+wrong, he=E2=80=99ll pay for it.=E2=80=9D (RC/WSVN Miami) <i>...Which is su=
+fficiently vague to avoid being held to any particular outcome.</i></p>
+
+<p><b>Water Damage:</b> When firefighters show up, =E2=80=9Cthey=E2=80=
+=99re not going to have a hydrant within 600 or 900 feet, which [will] put =
+people=E2=80=99s lives at risk,=E2=80=9D said Sam Smalley, deputy director =
+of the Detroit Water and Sewerage Department. In a period of 48 hours, thie=
+ves took parts of almost 75 fire hydrants on the Michigan city=E2=80=99s we=
+st side, putting the hydrants out of service. It=E2=80=99s not just scatter=
+ed hydrants across the area, but consecutive hydrants, creating long stretc=
+hes without working ones. Smalley said the stolen metal bits from the tops =
+of the hydrants are being replaced with ones that take specialized tools to=
+ remove. Meanwhile, scrapyards are being warned not to risk being caught wi=
+th the roughly $600 items. (AC/WXYZ Detroit) <i>...People have fought fires=
+ for generations. Now we have people on the fires=E2=80=99 side.</i></p>
+
+<p><b>Charmed, I=E2=80=99m Sure:</b> An unnamed tourist from Bavaria, Germa=
+ny, vacationing in Hurghada, Egypt, was attending a snake charmer show at a=
+ hotel. Part of the show included draping snakes =E2=80=94 apparently cobra=
+s =E2=80=94 around attendees=E2=80=99 necks. =E2=80=9CThe =E2=80=98snake ch=
+armer=E2=80=99 then let one of the snakes crawl into the trousers=E2=80=
+=9D of the 57-year-old man, said police in Germany =E2=80=94 they=E2=80=
+=99re investigating because the man was bit on the leg, showed =E2=80=9Ccle=
+ar signs of poisoning,=E2=80=9D and died after being taken to a hospital. (=
+RC/AFP) <i>...Tourists: the most disposable part of the act.</i></p>
+
+<p><b>Behind the Wheel:</b> Kimberly Brown, 37, let her Tesla=E2=80=99s aut=
+opilot take her home. =E2=80=9CThere are actually monitors within the vehic=
+le that make sure that you=E2=80=99re looking forwards and will initially w=
+arn you,=E2=80=9D said Alistair Weaver of the automotive publication Edmund=
+s, =E2=80=9Cand then ultimately shut down the car ... if you=E2=80=99re not=
+ paying attention.=E2=80=9D Brown wasn=E2=80=99t paying attention: the Flor=
+ida Highway Patrol says they found her asleep behind the wheel after the ca=
+r came to a stop in the middle of Interstate 75. =E2=80=9CShe should not ha=
+ve been behind the wheel,=E2=80=9D State Trooper Kenn Watson said. =
+=E2=80=9CUnfortunately she was intoxicated more than two times the legal li=
+mit.=E2=80=9D Police are investigating where Brown was driving from, and wh=
+y she got in the car. (MS/WWSB Sarasota) <i>...Smart cars amplify dumb driv=
+ers.</i></p>
+
+<p><b>Outsmarted:</b> An unnamed 17-year-old male riding an Intercity Trans=
+it bus in Olympia, Wash., says a man sat next to him, showed him a gun, and=
+ asked if he wanted to use marijuana with him. He declined. The man tried t=
+o engage him in =E2=80=9Ca conversation about sexual habits,=E2=80=9D but h=
+is target wouldn=E2=80=99t engage. The man then allegedly referenced the gu=
+n and ordered his victim to get off the bus with him. Once off the bus, the=
+ man tried to guide the teen to a specific direction, but the teen instead =
+jumped onto another bus as its doors were closing and escaped. On arrival a=
+t the next transit station he got off and called police. Police didn=
+=E2=80=99t indicate how they knew who the suspect was, but it was very easy=
+ to find the 18-year-old: he was wearing an ankle monitor, which showed him=
+ in Tumwater; police there picked him up. He=E2=80=99s also not named, but =
+he was charged with kidnap and felony harassment. He still had the gun on h=
+im =E2=80=94 a BB gun. (RC/Olympia Olympian) <i>...Which, for him, shoots b=
+rain-sized pellets.</i></p>
+
+<p><a href=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/=
+2da6e4cbf04d4f09af71a98fe5af9157.jpeg"><img src=3D"https://hostedimages-cdn=
+.aweber-static.com/MjI3NzU1/optimized/2da6e4cbf04d4f09af71a98fe5af9157.jpeg=
+" align=3D"right" border=3D"0" width=3D"100" alt=3D"Before, and after." tit=
+le=3D"Before, and after - click to see larger."></a><b>Pain in the Neck:</b=
+> An alcoholic named Wang sometimes experienced discomfort, but he thought =
+it was a =E2=80=9Cnormal reaction=E2=80=9D to alcohol. It was, however, a r=
+eaction to something he had swallowed late last decade while drinking and e=
+ating: a 12 cm (4.7 in.) metal chopstick. The utensil was lodged in his nec=
+k. He started getting up with pain and feeling even worse when he swallowed=
+, so he went to China=E2=80=99s Dalian Municipal Central Hospital, where th=
+ey wanted to cut into his neck and retrieve it. He didn=E2=80=99t like that=
+ idea. They found another way, a minimally invasive procedure where, rather=
+ like the chopstick itself, they went in through his mouth. It worked. (AC/=
+South China Morning Post) <i>...Rather like a correctly used chopstick, the=
+y did not go in all the way</i></p>
+
+<p><b>Fighting the Priesthood:</b> In 2021, a 13-year-old girl died at a Lo=
+ndon, England, hospital after a doctor didn=E2=80=99t realize how serious h=
+er condition was, and ignored a nurse=E2=80=99s suggestion to admit her to =
+ICU. The National Health Service instituted =E2=80=9CMartha=E2=80=99s Rule=
+=E2=80=9D, named for the girl, giving patients and family a hotline to call=
+ to raise concerns; that can trigger an =E2=80=9Curgent review=E2=80=9D by =
+a critical care team. In its first 18 months, the hotline fielded 12,300 ca=
+lls. Analysis shows that not all calls come from patients or families: near=
+ly 10 percent came from nurses and other hospital staffers =E2=80=94 and ab=
+out two-thirds of those calls resulted in =E2=80=9Cneeded escalation=
+=E2=80=9D of care. In a statement, Martha=E2=80=99s parents said the result=
+ is =E2=80=9Cclear evidence that issues such as hierarchy, poor communicati=
+on, and some doctors=E2=80=99 resistance to being challenged affect hospita=
+l care every day.=E2=80=9D (RC/London Telegraph) <i>...Escalation shouldn=
+=E2=80=99t require escalation, yet success is measured by how often the doc=
+tors are caught being wrong.</i></p>
+
+<p><b>Water Only:</b> It started innocently enough, with two customers of a=
+ West Palm Beach, Fla., Taco Bell asking clerk D=E2=80=99Mari Patterson, 20=
+, for water. But then Patterson spotted them filling the water cups with so=
+da, and confronted them. Another employee said he heard Patterson shouting,=
+ =E2=80=9CDo something!=E2=80=9D That was followed by the sound of a gun be=
+ing racked. Patterson allegedly fired, hitting one of the customers, and th=
+en fired a second shot as he chased them and a third man who was with them =
+out the door. Patterson called 911, claiming a customer had =E2=80=9Cjumped=
+ behind the register,=E2=80=9D then =E2=80=9Cpulled his weapon out and shot=
+.=E2=80=9D But surveillance video, cell phone video, and witness testimony =
+all pointed to Patterson being the shooter. He was arrested and charged wit=
+h three counts of aggravated assault. (MS/WPTV West Palm Beach) <i>...Theft=
+ of 3 cents=E2=80=99 worth of syrup is a capital offense in Patterson=
+=E2=80=99s world.</i></p>
+
+<p><a href=3D"https://hostedimages-cdn.aweber-static.com/MjI3NzU1/original/=
+75056494415c4d558f529b0b2d1e8b07.jpeg"><img src=3D"https://hostedimages-cdn=
+.aweber-static.com/MjI3NzU1/optimized/75056494415c4d558f529b0b2d1e8b07.jpeg=
+" align=3D"right" border=3D"0" width=3D"100" alt=3D"Bebop boarding, and som=
+e of the comments." title=3D"Bebop boarding, and some of the comments - cli=
+ck to see larger."></a><b>=E2=80=9CBags Fly Free=E2=80=9D is Only a Slogan:=
+</b> A retired reporter from the <i>San Francisco Chronicle</i> got a scoop=
+ while waiting for a plane at Oakland International Airport: he saw another=
+ passenger walking around with his robot, allowing other passengers to get =
+selfies while waiting to board. It was really marketing: although Eily Ben-=
+Abraham of Dallas-based Elite Event Robotics really did need to fly to San =
+Diego, the 4-foot-tall humanoid robot, =E2=80=9CBebop=E2=80=9D, is availabl=
+e for hire for events. Southwest Airlines declared the robot to be too heav=
+y to be baggage, so Ben-Abraham bought a seat for it, and boarding commence=
+d. But then, the flight was still delayed for an hour since something else =
+occurred to the crew. =E2=80=9CThe device=E2=80=99s lithium battery exceede=
+d the maximum allowable size, so the customer was asked to remove it,=
+=E2=80=9D explained Southwest spokeswoman Lynn Lunsford. They=E2=80=99re ma=
+iling it back to Elite Events, but that left Ben-Abraham without a way to p=
+ower Bebop in San Diego, so the company overnighted one to him. The story w=
+ent wild online, so the company quickly jumped on Instagram to post photos =
+and videos to capitalize on the coverage, leading to a backlash in the comm=
+ents. (RC/San Francisco Chronicle) <i>...Airline logic: the safest place fo=
+r a big battery is on someone else=E2=80=99s plane.</i></p>
+
+<p><b>Unfazed:</b> At the sound of gunshots, most people at the White House=
+ Correspondents=E2=80=99 Dinner hit the floor. Not talent agent Michael Gla=
+ntz, who continued eating his salad. The floor of the Washington, D.C., Hil=
+ton ballroom was dirty, and his tuxedo was new, he explained. Besides, he h=
+as back troubles. =E2=80=9CI couldn=E2=80=99t get on the floor, and if I di=
+d get on the floor, they=E2=80=99d have to bring in people to get me off th=
+e floor.=E2=80=9D And in any event, he said, he=E2=80=99s a New Yorker: =
+=E2=80=9CWe live with sirens and activity happening all the time. I wasn=
+=E2=80=99t scared. There are hundreds of Secret Service agents hurtling the=
+mselves over tables and chairs, and I wanted to watch.=E2=80=9D (AC/New Yor=
+k Times) <i>...Come to think of it, why did anyone hit the floor?</i></p>
+
+<p><b>At Rest:</b> After a long career as a registered nurse, Becky Gibson,=
+ is now 82 and retired. 17 months ago she moved into a nursing home near he=
+r daughter in Massillon, Ohio, about 225 miles from where she grew up near =
+Cincinnati. One of her regrets: she had lost touch with her younger brother=
+, and hadn=E2=80=99t seen him in 30 years. They were not estranged, and fam=
+ily members knew where both lived (her brother, Ralph Slawter, 75, lived in=
+ Florida), but as he put it, =E2=80=9CI just stayed to myself down there.=
+=E2=80=9D Slawter=E2=80=99s daughter posted on Facebook that =E2=80=9Cwe go=
+t dad all tucked away=E2=80=9D at a nursing home =E2=80=94 naming it. She a=
+dds that Gibson=E2=80=99s daughter saw the post, recognized the name, and r=
+eplied, =E2=80=9C=E2=80=98Is he in Massillon, Ohio, now?=E2=80=99 And I sai=
+d yes, and she said, =E2=80=98Well, mom is there too!=E2=80=99=E2=80=9D Not=
+ just in the same 32,000-population city, but in the same nursing home. His=
+ room is just a few doors down the hall from hers. They=E2=80=99re now catc=
+hing up with 30 years=E2=80=99 worth of their lives. (RC/WJW Cleveland) <i>=
+...It=E2=80=99s never too late until it=E2=80=99s too late.</i></p>
+
+<hr style=3D"text-align:center" width=3D"50%" />
+<p style=3D"text-align:center">Fully Cleansed
+<br /><b>=E2=80=98Burning Sage to Cleanse the House=E2=80=99: Family Escape=
+s to Safety after OKC Home Catches Fire</b>
+<br />KOCO Oklahoma City (Okla.) headline</p>
+<hr style=3D"text-align:center" width=3D"50%" />=0A=0A<p><span style=3D"col=
+or:blue;font-weight:bold;">Did You Find an Error?</span> Check the <a href=
+=3D"https://thisistrue.com/errata/">Errata Page</a> for updates.</p>=0A=0A<=
+p><b>This Week&rsquo;s Contributors:</b> MS-Mike Straw, AC-Alexander Cohen,=
+ RC-Randy Cassingham.</p>=0A=0A<hr color=3D"blue" />=0A=0A<p><b>Stories Thi=
+s Week were Written/Edited</b> at sea between Bali and Java.</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">Classic:</span> A reader su=
+ggested one of the stories this week. The URL they found was on MSN. MSN sa=
+id <i>their</i> source was a radio station, and, happily, provided a link t=
+o that. The radio station said their source was a TV station, and again pro=
+vided a link. You guessed it: the story wasn=E2=80=99t originally reported =
+by the TV station, either: they linked to a story at the local newspaper, w=
+hich is the one I used for the <i>True</i> treatment.</p>
+
+<p>As much as possible, I prefer to follow the chain to the <i>original</i>=
+ on-the-scene journalist who reported the story. Anyone who has played <a h=
+ref=3D"https://en.wikipedia.org/wiki/Telephone_game">telephone</a> (often c=
+alled =E2=80=9CChinese whispers=E2=80=9D in British countries) knows why. B=
+ut at least I give kudos to the outlets who not just admitted where they go=
+t the info, but linked to it. Very often, outlets don=E2=80=99t.</p>
+
+<p><b>Eric in Michigan</b> upgraded to Premium in 2001. =E2=80=9CI love thi=
+s way to start out my Tuesday morning,=E2=80=9D he writes. =E2=80=9CI start=
+ed reading [<i>True</i>] back when I was single and on AOL. This fall is ou=
+r 29th anniversary.=E2=80=9D</p>
+
+<p>Nice! It=E2=80=99s a bit mind-boggling to know that many of you have bee=
+n following along for that long (or longer!), but you have. Yet many of you=
+ don=E2=80=99t realize that this means you=E2=80=99ve been in <i>my</i> lif=
+e a long time too. It=E2=80=99s bittersweet, but I like it when you write t=
+o say you=E2=80=99re signing off, rather than leaving without saying someth=
+ing.</p>
+
+<p>Some say their vision is failing, and they don=E2=80=99t want to deal wi=
+th new tech to keep reading. Way too many have said they have cancer, and d=
+on=E2=80=99t expect to be around much longer. Some just say they need a bre=
+ak from obliviocy and will come back later, and very often they do. Whichev=
+er it is, please send me a note if you can.</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">Premium Reader Johan in Swe=
+den</span> writes: =E2=80=9CYou said recently that you got more support for=
+ the Honorary Unsubscribe site. My question is, is it enough? Or is there a=
+lways going to be a need? You don=E2=80=99t have to answer if that is a pri=
+vate business secret.=E2=80=9D Well, I=E2=80=99m pretty transparent with bu=
+siness details, at least to a certain line, so I don=E2=80=99t mind the que=
+stion at all. The answer: both, actually. Ads on the H.U. archive site brou=
+ght in more than enough to pay for hosting the site, which includes not jus=
+t the server, but that site=E2=80=99s share of software licensing costs, wi=
+th a little bit left over for my time. That income was ongoing, and presuma=
+bly would have increased as I have been <a href=3D"https://thisistrue.com/h=
+u-archive/" title=3D"More in that recent blog post.">re-posting</a> nearly =
+900 pages of tributes that have been unavailable on the site for several ye=
+ars. [<b>Aside:</b> Last week I finished with the job of reactivating them,=
+ and <u>all</u> H.U.s are showing again! Yay!]</p>
+
+<p>But of course, I had already blocked the site=E2=80=99s ads <a href=3D"h=
+ttps://thisistrue.com/google-banned-hu/" title=3D"The September post about =
+that.">last year</a> once I found out how utterly disgusting the ads were, =
+which income readers stepped forward to replace. Last year they contributed=
+ enough to cover a year=E2=80=99s worth of site income. The continuing need=
+ comes from not all of them setting their support for an ongoing (annual re=
+curring) basis, so when I mentioned it again recently, 10 readers sent just=
+ over $250 (combined) of additional support, and that plus the upcoming =
+=E2=80=9Crenewals=E2=80=9D of last year=E2=80=99s support that trigger in S=
+eptember and October should be enough to cover another year. After that, we=
+=E2=80=99ll see, but we=E2=80=99re not talking big numbers either way: I th=
+ink it will be a bit more than $500/year if nothing changes, though certain=
+ly it will change.</p>
+
+<p>Some might ask =E2=80=9CIsn=E2=80=99t $42/month expensive to host a sing=
+le site?=E2=80=9D and I=E2=80=99d agree, except that my longstanding and pr=
+etty-high-traffic sites are a pretty big hacker target, so I pay quite a bi=
+t for security defense, among other software that has a monthly or yearly c=
+ost. Even with all of that, my reviews alerted me on April 7 that there was=
+ a noticeable cracking probe of <i>True</i>=E2=80=99s shopping cart, with a=
+ 5x burst in traffic for that day (only).</p>
+
+<p>Obviously I won=E2=80=99t specify what they were doing, but security thw=
+arted it. Still, I thought it prudent to invest in another layer of securit=
+y to help insure that always remains the case. A couple of weeks later, sec=
+urity alerted me to suspicious probes out of Poland (on rotating IP address=
+es, so I couldn=E2=80=99t block just the one), so fine: <i>everyone</i> in =
+Poland now has to do a Captcha test to get in, at least for now.</p>
+
+<p>It=E2=80=99s a never-ending battle, yaknow? While this new security is a=
+t a cost per month per domain, I don=E2=80=99t really need it on every doma=
+in in my portfolio (I don=E2=80=99t think it=E2=80=99s critical to put it o=
+nto the Honorary Unsubscribe, for instance, but it <i>is</i> set up to cove=
+r the main <i>True</i> sites). I will continue to monitor it all ...as I mu=
+st. And it=E2=80=99s very likely I won=E2=80=99t repeat any of this in the =
+free issue.... :-) </p>
+
+<p>So, thanks for the question. As of right now all is well, and thanks to =
+all who helped. I am still going through the posts to categorize them, and =
+am currently wrapping up 2017. There are a LOT of amazing people featured o=
+n the site! It has been fun to revisit them. Each week I=E2=80=99m putting =
+a link to a =E2=80=9CBest Of the H.U.=E2=80=9D in the H.U. section at the b=
+ottom of each newsletter to highlight those who are standing out in my revi=
+ews.</p>=0A=0A<hr color=3D"blue" />=0A=0A<p><span style=3D"color:blue;font-=
+weight:bold;">Ten Years Ago in True:</span> a classic tale of American fear=
+, with IMO a great tagline, <a href=3D"https://thisistrue.com/instruments_o=
+f_math_instruction_16955/">Instruments of Math Instruction</a>.</p>
+
+<p>Another Coincidence: The story this week about the guy bitten by a cobra=
+ that went into his pants? I <i>almost</i> slugged it =E2=80=9CTrouser Snak=
+e=E2=80=9D ...but thought that was too flippant considering he died. When t=
+he stories were all done for the week I went into the archive to see which =
+one to choose for the above link. Another from the same week? You guessed i=
+t: it=E2=80=99s called <a href=3D"https://thisistrue.com/trouser_snake_1696=
+4/">Trouser Snake</a>.</p>
+
+<p>Last Week=E2=80=99s Story of the Week (you=E2=80=99re welcome to share i=
+t), about the =E2=80=9Cinfluencer=E2=80=9D mother, is shareable via <a href=
+=3D"https://t.me/thisistrue_newsletter">Telegram</a>, <a href=3D"https://ma=
+stodon.social/@ThisIsTrue/116484345935510012">Mastodon</a>, <a href=3D"http=
+s://www.instagram.com/p/DXsI5RHDjWu/">Instagram</a>, <a href=3D"https://www=
+.threads.com/@thisistrue/post/DXsI5K6DddG">Threads</a>, <a href=3D"https://=
+bsky.app/profile/thisistrue.com/post/3mkli5rkf442r">Bluesky</a>, and/or <a =
+href=3D"https://www.facebook.com/ThisIsTrue/posts/pfbid02QSmXtosXKywbQvQQrr=
+YTgUdcYKH5pHH85knB9BsegVv4mCKnAkVF7pzpSd5wt74zl">Facebook</a>, or grab from=
+ any of those to post elsewhere.</p>
+
+<p><b>This Week=E2=80=99s Sunday Reading:</b> V.E. Day (celebrating the end=
+ of WW2 in Europe) is this week. A story from 2020 makes for interesting re=
+ading. <a href=3D"https://go.thisistrue.com/war">A Just War</a>.</p>
+
+<p><span style=3D"color:blue;font-weight:bold;">This Week=E2=80=99s Honorar=
+y Unsubscribe</span> goes to <b><a href=3D"https://honoraryunsubscribe.com/=
+peter-lp-dillon/" title=3D"Click to read in the archive.">Peter L.P. Dillon=
+</a></b>. A physicist, Dillon joined Kodak Research Labs in 1959, where he =
+worked for his entire career. In 1974, Kodak started work on what would bec=
+ome the camcorder. James U. Lemke got the job of developing the video recor=
+ding mechanism; Dillon was assigned to create the image sensor.</p>
+
+<p>The charge-coupled device (CCD) had already been invented by <a href=3D"=
+https://honoraryunsubscribe.com/george-e-smith/" title=3D"H.U., 2025">Georg=
+e E. Smith</a> and <a href=3D"https://honoraryunsubscribe.com/willard-boyle=
+/" title=3D"H.U., 2011">Willard Boyle</a> of Bell Labs, but it was monochro=
+me; consumers, and thus Kodak, wanted color. The problem: at the time, prod=
+ucing color required a prism to separate the light onto three sensors, one =
+each for red, green, and blue, plus circuitry to combine the resulting sign=
+als into one stream, all of which would add size, weight, and cost. Dillon =
+came up with the solution: a pattern of color filters over the pixels of a =
+single sensor. This =E2=80=9Ccolor filter array=E2=80=9D could produce colo=
+r with just one CCD.</p>
+
+<p>Dillon consulted another Kodak researcher, Bryce Bayer, as to the best p=
+attern to use. Bayer invented what=E2=80=99s now known as the =E2=80=9CBaye=
+r filter=E2=80=9D =E2=80=94 but that design was incompatible with the Ameri=
+can NTSC scanning pattern, so Dillon came up with his own filter array that=
+ was. Kodak=E2=80=99s Albert Brault came up with a process to apply Dillon=
+=E2=80=99s filter onto CCDs during wafer fabrication (an early stage of chi=
+p manufacturing) so that the resulting chips were incredibly cheap, as well=
+ as reasonably compact. (See prototype photo in archive.)</p>
+
+<p>Since then, further refinements have resulted in smaller and smaller chi=
+ps with higher and higher resolution =E2=80=94 yet more and more cheaply, s=
+o that today, high-resolution color cameras are cheap enough to put in ever=
+y phone, drone, dashcam, police bodycam, and even in doorbell buttons. Dill=
+on also came up with another refinement shortly after inventing the color C=
+CD: a way to make them sensitive to infrared light to make =E2=80=9Cnight v=
+ision=E2=80=9D CCDs. In 2019 Dillon and Brault received Technology and Engi=
+neering Emmy Awards for =E2=80=9CPioneering Development of the Single-Chip =
+Color Camera=E2=80=9D =E2=80=94 =E2=80=9CEmmys for the nerds,=E2=80=9D laug=
+hed Dillon at the time. In 2022, they received the IEEE Masaru Ibuka Consum=
+er Electronics Award for =E2=80=9CContributions to the development of image=
+ sensors with integrated color filter arrays for digital video and still ca=
+meras=E2=80=9D. Peter Lewis Presnall Dillon died April 30, at 92.</p>
+
+<ul><li><b>This Week=E2=80=99s Best-of the H.U. Archive:</b> <a href=3D"htt=
+ps://honoraryunsubscribe.com/aram-glorig/">Aram Glorig</a>, a hearing speci=
+alist (and hearing aid developer), from 28 June 1998, back when the write-u=
+ps were generally still <i>very</i> short.</li>
+<li><a href=3D"https://www.HonoraryUnsubscribe.com">Honorary Unsubscribe Ar=
+chive</a>.</li></ul>=0A=0A<hr color=3D"blue" />=0A=0A<p><span style=3D"colo=
+r:blue;font-weight:bold;">This is the Premium Edition</span> of <i>This is =
+True.</i>=0AAll stories are completely rewritten using facts from the noted=
+ sources. <b>This is True</b>&reg; (and =0A<b>Get Out of Hell Free</b>&reg;=
+ and <b>Stella Awards</b>&reg;) are registered trademarks of ThisisTrue.Inc=
+, =0APO Box 666, Ridgway CO 81432 USA, <a href=3D"https://thisistrue.com">h=
+ttps://thisistrue.com</a>.</p>=0A=0A<p><span style=3D"color:blue;font-weigh=
+t:bold;">Copyright &copy;2026 by Randy Cassingham,</span> All Rights =0ARes=
+erved. All forwarding, broadcast, publication, retransmission or copying, i=
+n any medium, online or not, is =0A<i>strictly prohibited</i> without <u>pr=
+ior</u> written permission, with exceptions shown in the=0A<a href=3D"https=
+://thisistrue.com/premiumfaq/">Premium FAQ</a>, or the option to=0A<a href=
+=3D"https://thisistrue.com/sendprem/">send to friends</a>.)</p>=0A=0A<ul><l=
+i><span style=3D"color:blue;font-weight:bold;">This Issue was Sent To:</spa=
+n> mgrand@markgrand.com</li>=0A<li><b>Subscription Expires:</b> 27-Jul-2026=
+ (2099 dates indicate autorenewal) [<a =0Ahref=3D"https://thisistrue.com/re=
+new/">Renew Here</a>]</li>=0A<li>Your total annualized subscription contrib=
+ution: $51.99</li>=0A<li>To update your address or unsubscribe, <a href=3D"=
+https://thisistrue.com/premiumupdate/">Click Here</a>.</li>=0A<li>How to ge=
+t <a href=3D"https://thisistrue.com/missing/">Missing Premium</a> issues.</=
+li>=0A<li>Other Questions? See the <a href=3D"https://thisistrue.com/premiu=
+mfaq/" title=3D"Frequently Asked Questions">Premium FAQ</a>.</li>=0A<li>Com=
+ments? Just reply to this issue.</li></ul>=0A</body></html>=0A
+
+--b1=_qUeprBmbBdwX52aXzKelR9IuPo4iwQzPNWHWn5SvUAk--
+
