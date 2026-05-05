@@ -132,6 +132,12 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
   'chance_to_win':         -2.0,  // invitation framing vs scam's "you have won" framing
   'enter_daily':           -2.0,  // invitation to enter, not to claim an already-won prize
   'official_rules':        -2.0,  // legitimate sweepstakes cite their official rules
+
+  // Poll / survey invitation suppressors — "you've been selected" to participate
+  // in a poll is invitation framing, not prize-scam language.  Prize scammers
+  // never ask recipients to "please participate" in anything.
+  'please_participate': -2.5,
+  'national_poll':      -2.0,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

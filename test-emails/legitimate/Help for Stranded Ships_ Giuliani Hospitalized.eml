@@ -1,0 +1,1516 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1585227qtb;
+        Mon, 4 May 2026 03:02:07 -0700 (PDT)
+X-Received: by 2002:a05:690e:11c7:b0:657:4633:b67e with SMTP id 956f58d0204a3-65c3db7a8bemr8514881d50.46.1777888926898;
+        Mon, 04 May 2026 03:02:06 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777888926; cv=none;
+        d=google.com; s=arc-20240605;
+        b=T9A/hEnVWrpsRWCOhpRtFX92MhYy/9hAuEV3l68sVU0JSeJxveQVb+E7HS2m0GFVvH
+         XDAIf8mec/QJtzIkcMmciTOV6YiHO0Kg0lpMJDUU6GZv3CmbynoAOQPHbUJQWDi02vJk
+         SVhUatL3SbJFa2rkKaM4OtpRLy1deiIVi8qzVwdKHVpOcWsqLzUn0wko8SMkZae1zBDd
+         KTzkuk1R8P5mDXSFc4Hr3fEJCdLFeKJvIvC/haD+PI3fyMvkoMZjfCz6GzF3koNkHcbO
+         6/ahxlQLlhT1NX6EL1+o2NDdze5yXrR5YAyJvwJm3Qp32gpWVlqS9v/A/O+h8OZjaikW
+         4Chw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=mime-version:date:content-transfer-encoding:list-unsubscribe
+         :message-id:subject:reply-to:to:from:list-unsubscribe-post:list-id
+         :dkim-signature;
+        bh=1VGWvxs5v9dKvCKkOK5ueaD5tWmhsi6Oei0u93U0Mc4=;
+        fh=XDcdNU3hD4VIiJufUoozyNISw/qa6sOQJdkm4m5FmMI=;
+        b=kVRAUSeMukounOhT0DjilWVpNvE8HByKfk7L1ZGqaJmXu7nYn2c6lHySh2nTDmfVCo
+         cR/u2HERTj25R1gZ0PvIkOKLyhel/jQqxeG2sUX4xhehoc9awMn1AwOGoCkZQ4iQCrr8
+         C9MrZlPfaNiUcC71sEiOLPiqamZlRizmHgZNKtGCe6ce3E43tgiu5u5Y7/y6FZJ7rHfm
+         GxIQSAHtt2lIlX4tklHvvu7Q3AEUA6fVSkvuWeEBA4WyOoLP8CE94bQwwWBXjM5d/4lV
+         HXKhL/tUw6cYbVnnXzKJExXaHRH4ZT9tv8HyjaBAGft6n3uCqclwCi34/3LtKch/RPPw
+         SdLQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@epochtimes.com header.s=ymail header.b=TO+77k39;
+       spf=pass (google.com: domain of inrjcwqrz.jlid8tcrj.ffzes4umg@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) smtp.mailfrom=InrjCwQRz.Jlid8tcrj.FFzEs4UMg@bounce.epochtimes.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=epochtimes.com
+Return-Path: <InrjCwQRz.Jlid8tcrj.FFzEs4UMg@bounce.epochtimes.com>
+Received: from mail113.youmaker.com (mail113.youmaker.com. [64.71.159.113])
+        by mx.google.com with ESMTPS id 956f58d0204a3-65c2e8c5039si8095592d50.139.2026.05.04.03.02.06
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 04 May 2026 03:02:06 -0700 (PDT)
+Received-SPF: pass (google.com: domain of inrjcwqrz.jlid8tcrj.ffzes4umg@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) client-ip=64.71.159.113;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@epochtimes.com header.s=ymail header.b=TO+77k39;
+       spf=pass (google.com: domain of inrjcwqrz.jlid8tcrj.ffzes4umg@bounce.epochtimes.com designates 64.71.159.113 as permitted sender) smtp.mailfrom=InrjCwQRz.Jlid8tcrj.FFzEs4UMg@bounce.epochtimes.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=epochtimes.com
+DKIM-Signature: v=1; s=ymail; a=rsa-sha256; t=1777888925; x=1778320925;
+ d=epochtimes.com; c=relaxed/relaxed; i=@epochtimes.com;
+ bh=1VGWvxs5v9dKvCKkOK5ueaD5tWmhsi6Oei0u93U0Mc4=;
+ h=Subject:To:From:Date:MIME-Version:Content-Type:
+ Content-Transfer-Encoding:Reply-To:Message-Id:List-Id:List-Unsubscribe:
+ List-Unsubscribe-Post;
+ b=TO+77k39+XinlT1FN/6IKpKBrXENxsZ36T109WN1/ZTMBhinay4QhmfA8UH7EW6nfd0fAZ002
+ ENOoExW9ELEf3S6e43h/mTe79eHak6SB+HzL9bKSKcFQWJwyvL4zNLvqiRqSVluldaAgejDWvma
+ AjPq/Hu+xRExnlphfxawHOA=;
+Received: by mail113.youmaker.com (envelope-sender
+ <InrjCwQRz.Jlid8tcrj.FFzEs4UMg@bounce.epochtimes.com>) with ESMTPS id
+ c96ddda1; Mon, 04 May 2026 06:02:05 -0400
+Content-Type: text/html; charset=utf-8
+List-ID: Morning Brief Newsletter <Jlid8tcrj.lists.theepochtimes.com>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: Epoch Times Morning Brief <newsletter@epochtimes.com>
+To: Mark  <mgrand@markgrand.com>
+Reply-To: newsletter@epochtimes.com
+Subject: Help for Stranded Ships; Giuliani Hospitalized
+Message-ID: <8ed32e33-89a7-5836-9717-80e7f1bf0797@bounce.epochtimes.com>
+List-Unsubscribe:
+ <https://lists.theepochtimes.com/subscription/Jlid8tcrj/unsubscribe/FFzEs4UMg?c=InrjCwQRz>
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 04 May 2026 10:02:05 +0000
+MIME-Version: 1.0
+
+
+<!DOCTYPE html><html xmlns:v=3D"urn:schemas-microsoft-com:vml" =
+xmlns:o=3D"urn:schemas-microsoft-com:office:office" lang=3D"en" =
+style=3D"box-sizing: border-box;"><head><title></title><meta =
+http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><meta =
+name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"><!=
+--[if mso]>
+<xml><w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:offic=
+e:word"><w:DontUseAdvancedTypographyReadingMail/></w:WordDocument>
+<o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/=
+></o:OfficeDocumentSettings></xml>
+<![endif]--><!--[if !mso]><!--><link =
+href=3D"https://fonts=2Egoogleapis=2Ecom/css?family=3DRoboto" =
+rel=3D"stylesheet" type=3D"text/css"><!--<![endif]--><style>
+@media (max-width:620px) {
+  =2Eimage_block div=2EfullWidth {
+    max-width: 100%!important;
+  }
+
+  =2Erow-content {
+    width: 100%!important;
+  }
+
+  =2Estack =2Ecolumn {
+    width: 100%;
+    display: block;
+  }
+
+  =2Emobile_hide {
+    min-height: 0;
+    max-height: 0;
+    max-width: 0;
+    display: none;
+    overflow: hidden;
+    font-size: 0;
+  }
+
+  =2Edesktop_hide,
+=2Edesktop_hide table {
+    display: table!important;
+    max-height: none!important;
+  }
+
+  =2Erow-1 =2Ecolumn-1 =
+=2Eblock-5=2Eparagraph_block td=2Epad>div {
+    font-size: 12px!important;
+  }
+
+  =2Erow-1 =2Ecolumn-1 =2Eblock-5=2Eparagraph_block td=2Epad {
+    padding: 15px 10px!important;
+  }
+
+  =2Erow-3 =2Ecolumn-2 =
+=2Eblock-1=2Eparagraph_block td=2Epad {
+    padding: 10px 15px 0 0!=
+important;
+  }
+
+  =2Erow-3 =2Ecolumn-1 =2Eblock-1=2Eimage_block td=2Epad {
+    padding: 0!important;
+  }
+
+  =2Erow-4 =2Ecolumn-1 =
+=2Eblock-1=2Eimage_block td=2Epad {
+    padding: 4px 5px 0 0!important;
+  }
+
+  =2Erow-4 =2Ecolumn-1 =2Eblock-1=2Eimage_block td=2Epad div {
+    margin: 0 0 0 auto!important;
+  }
+
+  =2Erow-4 =2Ecolumn-2 =
+=2Eblock-1=2Eparagraph_block td=2Epad>div {
+    font-size: 13px!important;
+  }
+
+  =2Erow-4 =2Ecolumn-2 =2Eblock-1=2Eparagraph_block td=2Epad {
+    padding: 17px 15px 0 0!important;
+  }
+}
+</style><!--[if mso =
+]><style>sup, sub { font-size: 100% !important; } sup { mso-text-raise:10% =
+} sub { mso-text-raise:-10% }</style> <![endif]--></head><body =
+class=3D"body" style=3D"box-sizing: border-box; margin: 0; padding: 0; =
+-webkit-text-size-adjust: none; text-size-adjust: none; background-color: =
+#fff;"><table class=3D"nl-container" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #fff;" bgcolor=3D"#fff"><tbody style=3D"box-sizing: =
+border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing:=
+ border-box;"><table class=3D"row row-1" align=3D"center" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: =
+border-box;"><td style=3D"box-sizing: border-box;"><table =
+class=3D"row-content stack" align=3D"center" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; background-color: #fff; =
+border-radius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"=
+ bgcolor=3D"#fff"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td class=3D"column column-1" =
+width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: 0; =
+mso-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: =
+20px; padding-right: 1px; vertical-align: top;" align=3D"left" =
+valign=3D"top"><table class=3D"html_block block-1" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box;"><div style=3D"box-sizing: border-box; =
+font-family: Georgia,Georgia,Serif; text-align: center;" =
+align=3D"center"><body class=3D"body" bgcolor=3D"#fff" style=3D"box-sizing:=
+ border-box; margin: 0; padding: 0; -webkit-text-size-adjust: 100%; =
+-ms-text-size-adjust: 100%;">
+  <div style=3D"box-sizing: border-box; =
+color: transparent; display: block; height: 0; max-height: 0; max-width: 0;=
+ opacity: 0; overflow: hidden; mso-hide: all; visibility: hidden; width: =
+0;">
+    The U=2ES=2E will guide ships stuck in the Strait of Hormuz from =
+Monday, Trump said=2E=20
+  </div><img src=3D"https://lists=2Etheepochtimes=
+=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg" width=3D"1" height=3D"1" =
+alt=3D"mt"></body></div></td></tr></table><table class=3D"image_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%; padding-bottom:=
+ 5px;" align=3D"center" width=3D"100%"><div class=3D"fullWidth" =
+style=3D"box-sizing: border-box; max-width: 599px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/SvesXgRZv" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/69f807e4cfcc4a0081ee7614/original=2Epng?1777862627" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"599" alt title height=3D"auto"></a></div></td></tr><=
+/table><table class=3D"divider_block block-3" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; padding-bottom: 30px;" =
+align=3D"center"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" width=3D"100%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"divider_inner" style=3D"box-sizing: border-box; =
+font-size: 1px; line-height: 1px; border-top: 1px solid #cfcfcf;"><span =
+style=3D"box-sizing: border-box; word-break: break-word;">&#8202;</span></t=
+d></tr></table></td></tr></table><table class=3D"image_block block-4" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%;" =
+align=3D"center" width=3D"100%"><div class=3D"fullWidth" =
+style=3D"box-sizing: border-box; max-width: 389px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/IM7ydpuh5w" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/67111f983618fd0066b33a12/original=2Ejpg?1729175448" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"389" alt title height=3D"auto"></a></div></td></tr><=
+/table><table class=3D"paragraph_block block-5" width=3D"100%" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 5px; =
+padding-bottom: 25px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #000; direction: ltr; font-family: =
+Arial,Georgia,Serif; font-size: 14px; font-weight: 400; letter-spacing: 0; =
+line-height: 1=2E3; text-align: center; mso-line-height-alt: 18px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">
+<a href=3D"https://lists=2Etheepochtimes=2Ecom/archive/=
+InrjCwQRz/Jlid8tcrj/FFzEs4UMg" target=3D"_blank" style=3D"box-sizing: =
+border-box; text-decoration: underline; color: #003965;" =
+data-mce-attribute-name-1 data-mce-attribute-value-1 rel=3D"noopener"><span=
+ style=3D"box-sizing: border-box; word-break: break-word; color: =
+#003965;"><u style=3D"box-sizing: border-box;"><span style=3D"box-sizing: =
+border-box; word-break: break-word; color: #364d87; text-decoration: =
+underline;"><span style=3D"box-sizing: border-box; word-break: break-word; =
+color: #003965; text-decoration: underline;">Read Online</span></span></u><=
+/span></a>&nbsp; | &nbsp;May 4, 2026&nbsp; |&nbsp; <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/4X5S6rdhlg" target=3D"_blank" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;" data-mce-attribute-name-1 =
+data-mce-attribute-value-1 rel=3D"noopener">E-Paper</a>&nbsp; | =
+=F0=9F=8E=A7 <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz=
+/Jlid8tcrj/FFzEs4UMg/plPvROxdyw" target=3D"_self" style=3D"box-sizing: =
+border-box; text-decoration: underline; color: #003965;">Listen</a>
+</p><p style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0;">&nbsp;</p></div></td></tr></table></td></tr></tbody></table></td></tr><=
+/tbody></table><table class=3D"row row-2" align=3D"center" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: =
+border-box;"><td style=3D"box-sizing: border-box;"><table =
+class=3D"row-content" align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 4px; color: #000; =
+width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing: =
+border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column =
+column-1" width=3D"8=2E333333333333334%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" =
+align=3D"left" valign=3D"top"><table class=3D"empty_block block-1" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: =
+border-box;"></div></td></tr></table></td><td class=3D"column column-2" =
+width=3D"83=2E33333333333333%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; background-color: #fafafa; padding-bottom: 10px; padding-left: 30px; =
+padding-right: 30px; padding-top: 10px; vertical-align: top;" =
+align=3D"left" bgcolor=3D"#fafafa" valign=3D"top"><table =
+class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 25px; =
+padding-bottom: 10px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;"><em style=3D"box-sizing: =
+border-box;"><strong style=3D"box-sizing: border-box;">=E2=80=9C</strong>It=
+ is a rough road that leads to the heights of greatness=2E<strong =
+style=3D"box-sizing: border-box;">=E2=80=9D</strong></em></p></div></td></t=
+r></table><table class=3D"paragraph_block block-2" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-bottom: 10px; =
+padding-left: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: right; mso-line-height-alt: 21px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0;">=E2=80=94 Seneca the Younger</p></div></td></tr></table></td><td =
+class=3D"column column-3" width=3D"8=2E333333333333334%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"empty_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><div =
+style=3D"box-sizing: border-box;"></div></td></tr></table></td></tr></tbody=
+></table></td></tr></tbody></table><table class=3D"row row-3 mobile_hide" =
+align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; background-color: #fff;" =
+bgcolor=3D"#fff"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td style=3D"box-sizing: =
+border-box;"><table class=3D"row-content" align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #fff; border-radius: 0; color: #000; width: 600px; =
+margin: 0 auto;" width=3D"600" bgcolor=3D"#fff"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column =
+column-1" width=3D"16=2E666666666666668%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; padding-left: 16px; padding-top: 15px; vertical-align: top;" =
+align=3D"left" valign=3D"top"><table class=3D"image_block block-1" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%; padding-top: =
+13px; padding-left: 5px;" align=3D"center" width=3D"100%"><div =
+style=3D"box-sizing: border-box; max-width: 50=2E4px;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/69e9741601041700c1631b7a/original=2Epng?1776907286" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"50=2E4" alt title height=3D"auto"></div></td></tr></=
+table></td><td class=3D"column column-2" width=3D"83=2E33333333333333%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-left: 16px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 30px; =
+padding-right: 15px;"><div style=3D"box-sizing: border-box; color: #3e3e3e;=
+ direction: ltr; font-family: Arial,Georgia,Serif; font-size: 14px; =
+font-weight: 400; letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 18px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">Cathy He<br style=3D"box-sizing: =
+border-box;">Politics Editor</p></div></td></tr></table></td></tr></tbody><=
+/table></td></tr></tbody></table>
+<!--[if !mso]><!--><table class=3D"row =
+row-4 desktop_hide" align=3D"center" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+mso-hide: all; display: none; max-height: 0; overflow: hidden; =
+background-color: #fff;" bgcolor=3D"#fff"><tbody style=3D"box-sizing: =
+border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing:=
+ border-box;"><table class=3D"row-content" align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+mso-hide: all; display: none; max-height: 0; overflow: hidden; =
+background-color: #fff; border-radius: 0; color: #000; width: 600px; =
+margin: 0 auto;" width=3D"600" bgcolor=3D"#fff"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column =
+column-1" width=3D"25%" style=3D"box-sizing: border-box; mso-table-lspace: =
+0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-left: =
+16px; padding-top: 15px; vertical-align: top;" align=3D"left" =
+valign=3D"top"><table class=3D"image_block block-1" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+mso-hide: all; display: none; max-height: 0; overflow: hidden;"><tr =
+style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: =
+border-box; width: 100%; padding-top: 13px; padding-left: 5px;" =
+align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; =
+max-width: 40px;"><img src=3D"https://braze-images=2Ecom/appboy/communicati=
+on/assets/image_assets/images/69e9741601041700c1631b7a/original=2Epng?=
+1776907286" style=3D"box-sizing: border-box; display: block; height: auto; =
+border: 0; width: 100%;" width=3D"40" alt title height=3D"auto"></div></td>=
+</tr></table></td><td class=3D"column column-2" width=3D"75%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-left: 16px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word; mso-hide: all; display: none; max-height: 0; =
+overflow: hidden;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; padding-top: 25px; padding-right: =
+15px;"><div style=3D"box-sizing: border-box; color: #3e3e3e; direction: =
+ltr; font-family: Arial,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">Cathy He<br style=3D"box-sizing: =
+border-box;">Politics Editor</p></div></td></tr></table></td></tr></tbody><=
+/table></td></tr></tbody></table><!--<![endif]--><table class=3D"row row-5"=
+ align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: =
+border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing:=
+ border-box;"><table class=3D"row-content stack" align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #fff; border-radius: 0; color: #000; width: 600px; =
+margin: 0 auto;" width=3D"600" bgcolor=3D"#fff"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column =
+column-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace:=
+ 0; mso-table-rspace: 0; font-weight: 400; text-align: left; =
+padding-bottom: 20px; padding-left: 16px; padding-right: 16px; padding-top:=
+ 5px; vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 23px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;">Good =
+morning, happy Monday! Here are today=E2=80=99s top =
+stories=2E&nbsp;</p></div></td></tr></table><table class=3D"list_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word; color: #3e3e3e; direction: =
+ltr; font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400;=
+ letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;" align=3D"left"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 5px; padding-bottom: 10px; padding-left: 10px; padding-right: =
+10px;"><div style=3D"box-sizing: border-box; margin-left: -20px;"><ul =
+style=3D"box-sizing: border-box; margin-top: 0; margin-bottom: 0; =
+list-style-type: disc;"><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">U=2ES=2E forces will <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/NgwnTwidT" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">=E2=80=9Chelp free up=E2=80=9D ships</a> =
+trapped in the Strait of Hormuz starting this morning, President Donald =
+Trump said=2E</li><li aria-level=3D"1" style=3D"box-sizing: border-box; =
+Margin: 0 0 16px 0;">
+Iranian officials <a href=3D"https://lists=2Etheepoch=
+times=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/oAU7ALIluW" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">sent a message</a> to the United States via Pakistan for a =
+two-month-long ceasefire amid negotiations to end the war, according to =
+state-run media=2E</li><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+Former New York City Mayor <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/Wg04ECG7RR" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">Rudy Giuliani</a> is hospitalized and in =
+critical condition, according to his spokesperson, who did not provide =
+further details on Giuliani=E2=80=99s condition or the reason for his =
+hospitalization=2E&nbsp;</li><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+The bullet that hit a Secret Service =
+agent just outside of the White House Correspondents=E2=80=99 Association =
+Dinner was <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/J=
+lid8tcrj/FFzEs4UMg/Jep1NXTv3Y" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">fired by the gunman</a> and =
+was not friendly fire, said Jeanine Pirro, the U=2ES=2E attorney for the =
+District of Columbia=2E</li><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+=F0=9F=8D=B5 Health: Our reporter tried =
+waking up at 5 a=2Em=2E for 30 days=2E <a href=3D"https://lists=2Etheepocht=
+imes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/CHvujCPwqY" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">Here=E2=80=99s what happened</a>=2E</li></ul></div></td></tr></ta=
+ble></td></tr></tbody></table></td></tr></tbody></table><table class=3D"row=
+ row-6" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; background-color: #fff;" =
+bgcolor=3D"#fff"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td style=3D"box-sizing: =
+border-box;"><table class=3D"row-content stack" align=3D"center" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #fff; color: #000; width: 600px; margin: 0 auto;" =
+width=3D"600" bgcolor=3D"#fff"><tbody style=3D"box-sizing: border-box;"><tr=
+ style=3D"box-sizing: border-box;"><td class=3D"column column-1" =
+width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: 0; =
+mso-table-rspace: 0; font-weight: 400; text-align: left; background-color: =
+#fff; padding-left: 16px; padding-right: 16px; padding-top: 40px; =
+vertical-align: top;" align=3D"left" bgcolor=3D"#fff" valign=3D"top"><table=
+ class=3D"image_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 568px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/NgwnTwidT" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/69f81f552603b0007f48e2f0/original=2Ejpg?1777868628" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"568" alt title height=3D"auto">
+</a></div></td></tr></table><table class=3D"paragraph_block block-2" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 10px; padding-bottom: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Arial,Georgia,Serif; font-size: 12px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 16px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">
+The Ateela 2 Oil Tanker boat navigates =
+the sea on Qeshm Island, Iran, in the Strait of Hormuz, on April 28, =
+2026=2E (Asghar Besharati/Getty Images)</p></div></td></tr></table><table =
+class=3D"paragraph_block block-3" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 5px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 31px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/NgwnTwidT" target=3D"_self" style=3D"box-sizing: border-box; =
+text-decoration: none; color: #3e3e3e;"><strong style=3D"box-sizing: =
+border-box;">US to Help =E2=80=98Free Up=E2=80=99 Ships in Strait of =
+Hormuz: Trump</strong></a></p></div></td></tr></table><table =
+class=3D"paragraph_block block-4" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 5px; =
+padding-bottom: 10px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+U=2ES=2E forces will =E2=80=9Chelp free up=E2=80=9D ships trapped in the =
+Strait of Hormuz starting on Monday morning, President Donald Trump said on=
+ May 3=2E</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box;=
+ line-height: inherit; margin: 0; margin-bottom: 0;">Trump said countries =
+from across the world had asked the United States to help move the stranded=
+ ships=2E</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box;=
+ line-height: inherit; margin: 0; margin-bottom: 0;">
+=E2=80=9CThey are merely neutral and innocent bystanders!=E2=80=9D Trump =
+wrote on Truth Social=2E =E2=80=9CFor the good of Iran, the Middle East, =
+and the United States, we have told these Countries that we will guide =
+their Ships safely out of these restricted Waterways, so that they can =
+freely and ably get on with their business=2E=E2=80=9D</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+Trump said on Sunday that the ships the United States will help move are =
+=E2=80=9Cnot in any way involved=E2=80=9D with the conflict in the Middle =
+East and described the operation as a =E2=80=9Chumanitarian =
+gesture=2E=E2=80=9D</p><p style=3D"box-sizing: border-box; line-height: =
+inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: 0;">=E2=80=9CI =
+have told my Representatives to inform them that we will use best efforts =
+to get their Ships and Crews safely out of the Strait,=E2=80=9D Trump =
+added=2E</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box;=
+ line-height: inherit; margin: 0; margin-bottom: 0;">=E2=80=9CIn all cases,=
+ they said they will not be returning until the area becomes safe for =
+navigation, and everything else=2E=E2=80=9D</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">Trump did not reveal whether the U=2ES=2E =
+Navy would be involved=2E</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">
+U=2ES=2E Central Command (CENTCOM) said on May 4 that =
+its forces will begin assisting merchant vessels =E2=80=9Cseeking to freely=
+ transit=E2=80=9D through the Strait of Hormuz as part of a mission known =
+as =E2=80=9CProject Freedom=2E=E2=80=9D</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">The command said that 15,000 U=2ES=2E service=
+ members, guided-missile destroyers, multi-domain unmanned platforms, and =
+over 100 land and sea-based aircraft will take part in the mission=2E</p><p=
+ style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">=E2=80=9COur support =
+for this defensive mission is essential to regional security and the global=
+ economy as we also maintain the naval blockade,=E2=80=9D CENTCOM commander=
+ Adm=2E Brad Cooper said in a statement=2E</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0;">
+The announcement was made hours after the United Kingdom =
+Maritime Trade Operations said a bulk carrier was attacked by multiple =
+small craft as it transited toward the Strait of Hormuz near Iran on =
+Sunday=2E</p></div></td></tr></table><table class=3D"html_block block-5" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: =
+border-box; font-family: Georgia,Georgia,Serif; text-align: center;" =
+align=3D"center">
+<table align=3D"center" style=3D"box-sizing: border-box; =
+padding: 30px 0px 0px 0px;"></table>
+<table width=3D"94%" align=3D"center" =
+style=3D"box-sizing: border-box; width: 94%; max-width: 600px; =
+background-color: #FAF8F7; padding: 15px 10px 20px 10px;" =
+bgcolor=3D"#FAF8F7">
+  <tr style=3D"box-sizing: border-box;">
+    <td style=3D"box-sizing: border-box; text-align: center; font-size: =
+16px; font-style: italic; font-family: Roboto; line-height: 1px; padding: =
+5px 0px 25px 0px; color: #7E7E7E;" align=3D"center"> Sponsored by Birch =
+Gold Group</td>
+  </tr>
+  <tr style=3D"box-sizing: border-box;">
+    <td style=3D"box-sizing: border-box; color: #3e3e3e; font-family: =
+Roboto; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: =
+130%; text-align: left;" align=3D"left">
+
+      <div style=3D"box-sizing: =
+border-box; padding: 0px 0px 18px 0px;"><a href=3D"https://lists=2Etheepoch=
+times=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/yaHbJnoZ2" =
+style=3D"box-sizing: border-box; text-decoration: none;" target=3D"_blank">=
+ <span style=3D"box-sizing: border-box; font-weight: 800; font-family: =
+Georgia; font-size: 21px; color: #3e3e3e;">
+Trump's "Gold Reset" Will Catch=
+ Millions Unprepared
+</span></a> </div>
+
+      <div style=3D"box-sizing: =
+border-box;">=20
+Did you know the U=2ES=2E government has the legal power =
+to change the price of gold with the stroke of a pen? Insiders are =
+privately discussing the powerful economic tool that the Trump =
+Administration may activate=2E  <a href=3D"https://lists=2Etheepochtimes=2E=
+com/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/yaHbJnoZ2" target=3D"_blank" =
+style=3D"box-sizing: border-box; font-weight: 400; color: #003965; =
+text-decoration: underline;">Here's what you need to know=2E</a></div>
+
+    </td>
+  </tr>
+  <tr style=3D"box-sizing: border-box;">
+    <td style=3D"box-sizing: border-box; font-family: Roboto; font-size: =
+17px; font-weight: 400; letter-spacing: 0; line-height: 100%; text-align: =
+center; padding: 18px 0px 0px 0px;" align=3D"center">
+      <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8t=
+crj/FFzEs4UMg/yaHbJnoZ2" target=3D"_blank" style=3D"box-sizing: border-box;=
+ font-weight: 400; color: #003965; text-decoration: underline;">Read =
+Now</a> =E2=9E=9C
+    </td>
+  </tr>
+</table>
+<br style=3D"box-sizing: =
+border-box;"></div></td></tr></table><table class=3D"paragraph_block =
+block-6" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 30px; padding-bottom: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Arial,Georgia,Serif; font-size: 20px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 26px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;"><strong style=3D"box-sizing: =
+border-box;">IRAN CEASEFIRE</strong></p></div></td></tr></table><table =
+class=3D"list_block block-7" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word; color: =
+#3e3e3e; direction: ltr; font-family: Georgia,Georgia,Serif; font-size: =
+18px; font-weight: 400; letter-spacing: 0; line-height: 1=2E3; text-align: =
+left; mso-line-height-alt: 23px;" align=3D"left"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 5px; padding-bottom: 10px; padding-left: 10px; padding-right: =
+10px;"><div style=3D"box-sizing: border-box; margin-left: -20px;"><ul =
+style=3D"box-sizing: border-box; margin-top: 0; margin-bottom: 0; =
+list-style-type: disc;"><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+Trump said the United States will <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/Y9uQ7Ounh2" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">withdraw even more U=2ES=2E troops from =
+Germany</a> than previously confirmed amid Washington=E2=80=99s =
+disagreement with Berlin over the Iran war=2E The Pentagon had said that it=
+ was pulling 5,000 U=2ES=2E troops stationed in Germany, but Trump later =
+said, =E2=80=9CWe=E2=80=99re cutting a lot further than 5,=
+000=2E=E2=80=9D</li><li aria-level=3D"1" style=3D"box-sizing: border-box; =
+Margin: 0 0 16px 0;">
+A bulk carrier was <a href=3D"https://lists=2Etheepoc=
+htimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/uCHygnScr3" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">attacked</a> by multiple small craft as it transited toward the =
+Strait of Hormuz=2E The incident occurred about 11 miles west of Sirik, =
+Iran, according to a warning issued by the United Kingdom Maritime Trade =
+Operations=2E&nbsp;</li></ul></div></td></tr></table><table =
+class=3D"paragraph_block block-8" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 30px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Arial,Georgia,=
+Serif; font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 26px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><strong =
+style=3D"box-sizing: border-box;">POLITICS</strong></p></div></td></tr></ta=
+ble><table class=3D"list_block block-9" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word; color: #3e3e3e; direction: ltr; font-family: =
+Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; letter-spacing: =
+0; line-height: 1=2E3; text-align: left; mso-line-height-alt: 23px;" =
+align=3D"left"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; padding-top: 5px; padding-bottom: 10px; =
+padding-left: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; margin-left: -20px;"><ul style=3D"box-sizing: border-box; =
+margin-top: 0; margin-bottom: 0; list-style-type: disc;"><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px =
+0;">Transportation Secretary Sean Duffy said that U=2ES=2E airlines will <a=
+ href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzE=
+s4UMg/8kxuh9oVSY" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">assist stranded passengers</a> and displaced =
+workers after Spirit Airlines shut down its operations on =
+Saturday=2E&nbsp;</li><li aria-level=3D"1" style=3D"box-sizing: border-box;=
+ Margin: 0 0 16px 0;">
+The No Surprises Act, which went into effect in 2022=
+, was designed to protect patients against surprise bills when they receive=
+ care from an out-of-network provider=2E Data suggest it has also had the =
+<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FF=
+zEs4UMg/c5efLkotjC" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">unintended effect of raising medical =
+costs</a>=2E</li></ul></div></td></tr></table><table =
+class=3D"paragraph_block block-10" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 30px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Arial,Georgia,=
+Serif; font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 26px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><strong =
+style=3D"box-sizing: border-box;">LATEST NEWS</strong></p></div></td></tr><=
+/table><table class=3D"list_block block-11" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word; color: #3e3e3e; direction: ltr; font-family: =
+Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; letter-spacing: =
+0; line-height: 1=2E3; text-align: left; mso-line-height-alt: 23px;" =
+align=3D"left"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; padding-top: 5px; padding-bottom: 10px; =
+padding-left: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; margin-left: -20px;"><ul style=3D"box-sizing: border-box; =
+margin-top: 0; margin-bottom: 0; list-style-type: disc;"><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px =
+0;">U=2ES=2E and Moroccan forces are conducting a search and rescue =
+operation after <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCw=
+QRz/Jlid8tcrj/FFzEs4UMg/ii2pJEiaqS" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">two U=2ES=2E Army soldiers</a>=
+ participating in training exercises in Morocco were reported missing and =
+may have fallen into the ocean on May 2, officials said=2E</li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">
+Acting Attorney General Todd Blanche said that former FBI Director James =
+Comey <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8t=
+crj/FFzEs4UMg/zaflLzVJ97" style=3D"box-sizing: border-box; text-decoration:=
+ underline; color: #003965;">wasn=E2=80=99t just indicted</a> for his =
+=E2=80=9C86 47=E2=80=9D seashell social media post=2E</li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">
+The IRS=E2=80=99s internal watchdog has stated that <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/RrIJ7MqvwR" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">tens of millions of U=2ES=2E taxpayers may be =
+owed refunds</a> or abatements of penalties or interest during the COVID-19=
+ federal disaster period=2E</li><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+Four noncitizen residents of New Jersey =
+have been charged in separate criminal complaints for allegedly <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/FOW5t6Ab5W" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">voting in federal elections</a>, which is =
+illegal, and then lying about it when applying for U=2ES=2E =
+citizenship=2E</li></ul></div></td></tr></table><table =
+class=3D"paragraph_block block-12" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 30px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 23px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;">
+<strong style=3D"box-sizing: border-box;">=F0=9F=87=BA=F0=9F=87=B8 AMERICA =
+AT 250: </strong>On April 18, 1775, two lanterns hung in the steeple of =
+Boston=E2=80=99s Old North Church signaled the movement of British troops, =
+providing early warning for the Patriots=2E While best known for its role =
+in the American Revolution, our senior reporter, Lawrence Wilson, explains =
+why <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcr=
+j/FFzEs4UMg/W3PaYdeVJc" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">the story of the Old North Church is the story =
+of America</a>=2E</p></div>
+</td></tr></table><table class=3D"image_block =
+block-13" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%; padding-top: =
+30px;" align=3D"center" width=3D"100%"><div style=3D"box-sizing: =
+border-box; max-width: 568px;"><img src=3D"https://braze-images=2Ecom/appbo=
+y/communication/assets/image_assets/images/69f81f4d09a0ce007f6b12b5/origina=
+l=2Ejpg?1777868620" style=3D"box-sizing: border-box; display: block; =
+height: auto; border: 0; width: 100%;" width=3D"568" alt title =
+height=3D"auto"></div></td></tr></table><table class=3D"paragraph_block =
+block-14" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 10px; padding-bottom: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Arial,Georgia,Serif; font-size: 12px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 16px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">A piece of wreckage of China Eastern =
+Airlines flight MU5735 after it crashed on the mountain in Tengxian County,=
+ Guangxi Province, China, on March 21, 2022=2E (Xinhua via =
+AP)</p></div></td></tr></table><table class=3D"paragraph_block block-15" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 5px; padding-bottom: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Arial,Georgia,Serif; font-size: 20px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 26px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;"><strong style=3D"box-sizing: =
+border-box;">WORLD</strong></p></div></td></tr></table><table =
+class=3D"list_block block-16" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word; color: =
+#3e3e3e; direction: ltr; font-family: Georgia,Georgia,Serif; font-size: =
+18px; font-weight: 400; letter-spacing: 0; line-height: 1=2E3; text-align: =
+left; mso-line-height-alt: 23px;" align=3D"left"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 5px; padding-bottom: 10px; padding-left: 10px; padding-right: =
+10px;"><div style=3D"box-sizing: border-box; margin-left: -20px;"><ul =
+style=3D"box-sizing: border-box; margin-top: 0; margin-bottom: 0; =
+list-style-type: disc;"><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+Newly disclosed U=2ES=2E investigative =
+records are shedding light on the final moments of China Eastern Airlines =
+Flight MU5735 in 2022, revealing <a href=3D"https://lists=2Etheepochtimes=
+=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/ezy5uOKH3W" style=3D"box-sizing:=
+ border-box; text-decoration: underline; color: #003965;">critical flight =
+data</a> that had not been made public in the four years since the deadly =
+crash=2E</li><li aria-level=3D"1" style=3D"box-sizing: border-box; Margin: =
+0 0 16px 0;">
+Three guests are dead as a suspected <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/baJJEe1xdS" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">hantavirus outbreak</a> spreads on board a =
+cruise ship currently in the Atlantic Ocean, while three others are ill, =
+according to the World Health Organization=2E&nbsp;</li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">
+Taiwanese President Lai Ching-te arrived in Eswatini, formerly known as =
+Swaziland, for a state visit, resuming a trip that had been initially =
+canceled because of <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/In=
+rjCwQRz/Jlid8tcrj/FFzEs4UMg/UxcO9pk12M" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">interference from =
+Beijing</a>=2E<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQR=
+z/Jlid8tcrj/FFzEs4UMg/UxcO9pk12M" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">&nbsp;</a></li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">
+China=E2=80=99s already-strained economy <a href=3D"https://lists=2Etheepoc=
+htimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/ziZUmvnNMd" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">faces mounting pressure</a> as the Iran war threatens to choke =
+export growth and suppress domestic demand, putting its 4=2E5 percent =
+growth target at risk, experts say=2E</li></ul></div></td></tr></table><tab=
+le class=3D"html_block block-17" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box;"><div style=3D"box-sizing: border-box; =
+font-family: Georgia,Georgia,Serif; text-align: center;" =
+align=3D"center"><table width=3D"100%" align=3D"center" =
+style=3D"box-sizing: border-box; width: 100%; max-width: 600px; padding: =
+50px 0px 10px 0px;">
+  <tr style=3D"box-sizing: border-box;">
+    <td style=3D"box-sizing: border-box; font-weight: 600; text-align: =
+center; font-size: 18px; font-family: Arial,Georgia,Serif; line-height: =
+1px; padding: 0px 0px 20px 0px; color: #3e3e3e;" align=3D"center"> =
+ADVERTISER'S NOTE: </td>
+  </tr>
+  <tr style=3D"box-sizing: border-box;">
+    <td align=3D"center" style=3D"box-sizing: border-box; padding: 0px 0px =
+10px 0px;">
+      <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/Inrj=
+CwQRz/Jlid8tcrj/FFzEs4UMg/lwRrsb5HqQ" target=3D"_blank" =
+style=3D"box-sizing: border-box;">
+        <img src=3D"https://img=2Etheepo=
+chtimes=2Ecom/assets/uploads/2026/04/30/id6019646-260504-et-iam=2Epng" =
+style=3D"box-sizing: border-box; display: block; width: 100%; max-width: =
+600px;">
+      </a>
+    </td>
+  </tr>
+  <tr style=3D"box-sizing: =
+border-box;">
+    <td width=3D"100%" align=3D"center" style=3D"box-sizing: =
+border-box; width: 100%; max-width: 600px; padding: 0px 10px 20px 10px;">
+      <div style=3D"box-sizing: border-box; color: #3e3e3e; font-family: =
+Arial,Georgia,Serif; font-size: 18px; font-weight: 400; letter-spacing: 0; =
+line-height: 130%; text-align: left;">
+
+For millions of Americans, abortion=
+ is not just a political issue =E2=80=93 it=E2=80=99s a moral one=2E
+<br style=3D"box-sizing: border-box;"><br style=3D"box-sizing: =
+border-box;">
+
+From the moment of conception, the right to life should be =
+protected at all costs=2E
+<br style=3D"box-sizing: border-box;"><br =
+style=3D"box-sizing: border-box;">
+
+For many, there is no debate=2E =
+Abortion is wrong, and every effort should be made to outlaw it=2E
+<br style=3D"box-sizing: border-box;"><br style=3D"box-sizing: =
+border-box;">
+
+Students for Life is conducting an urgent national poll to =
+gauge the enthusiasm of pro-lifers as the 2026 Midterms heat up=2E=20
+<br style=3D"box-sizing: border-box;"><br style=3D"box-sizing: =
+border-box;">
+
+[POLL] Is Abortion Murder? <a href=3D"https://lists=2Etheepo=
+chtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/lwRrsb5HqQ" =
+target=3D"_blank" style=3D"box-sizing: border-box; font-weight: 400; color:=
+ #003965; text-decoration: underline;">Answer here >></a>=2E
+    =20
+      </div>=20
+
+    </td>
+  </tr>
+</table></div></td></tr></table><table =
+class=3D"divider_block block-18" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; padding-top: 30px; padding-bottom: 10px;" =
+align=3D"center"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" width=3D"100%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"divider_inner" style=3D"box-sizing: border-box; =
+font-size: 1px; line-height: 1px; border-top: 6px solid #000;"><span =
+style=3D"box-sizing: border-box; word-break: break-word;">&#8202;</span></t=
+d></tr></table></td></tr></table><table class=3D"paragraph_block block-19" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 30px; padding-bottom: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Arial,Georgia,Serif; font-size: 20px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 26px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;"><strong style=3D"box-sizing: =
+border-box;">OPINION</strong></p></div></td></tr></table><table =
+class=3D"list_block block-20" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word; color: =
+#3e3e3e; direction: ltr; font-family: Georgia,Georgia,Serif; font-size: =
+18px; font-weight: 400; letter-spacing: 0; line-height: 1=2E3; text-align: =
+left; mso-line-height-alt: 23px;" align=3D"left"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 5px; padding-bottom: 10px; padding-left: 10px; padding-right: =
+10px;"><div style=3D"box-sizing: border-box; margin-left: -20px;"><ul =
+style=3D"box-sizing: border-box; margin-top: 0; margin-bottom: 0; =
+list-style-type: disc;"><li aria-level=3D"1" style=3D"box-sizing: =
+border-box; Margin: 0 0 16px 0;">
+Compassion Unbridled by Prudence and =
+Reason Is a Wrecking Ball=E2=80=94<em style=3D"box-sizing: border-box;">by =
+Jeff Minick </em>(<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/Inrj=
+CwQRz/Jlid8tcrj/FFzEs4UMg/EvQLeP0Von" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Read</a>)</li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">Iran=
+ Is Losing This War, and the Global Balance of Power Is =
+Shifting=E2=80=94<em style=3D"box-sizing: border-box;">by Victor Davis =
+Hanson </em>(<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz=
+/Jlid8tcrj/FFzEs4UMg/DStGRB8BZX" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Read</a>)</li><li =
+aria-level=3D"1" style=3D"box-sizing: border-box; Margin: 0 0 16px 0;">Why =
+Tech Giants Cannot Hide Behind Diplomacy=E2=80=94<em style=3D"box-sizing: =
+border-box;">by Dr=2E Can Sun </em>(<a href=3D"https://lists=2Etheepochtime=
+s=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/8Duv9ryg6H" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">Read</a>)</li></ul></div></td></tr></table><table =
+class=3D"image_block block-21" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%; padding-top: 30px;" =
+align=3D"center" width=3D"100%">
+<div style=3D"box-sizing: border-box; =
+max-width: 568px;"><img src=3D"https://braze-images=2Ecom/appboy/communicat=
+ion/assets/image_assets/images/69f81f420eb886007f57254b/original=2Ejpg?=
+1777868609" style=3D"box-sizing: border-box; display: block; height: auto; =
+border: 0; width: 100%;" width=3D"568" alt title height=3D"auto"></div></td=
+></tr></table><table class=3D"paragraph_block block-22" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Arial,Georgia,=
+Serif; font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 16px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;">People =
+attend the Cinco de Mayo parade in Saint Paul, Minnesota, on May 2, 2026=2E=
+ Cinco de Mayo commemorates Mexico's unlikely victory over the Second =
+French Empire at the Battle of Puebla in 1862=2E (Kerem Yucel / AFP via =
+Getty Images)</p>
+</div></td></tr></table><table class=3D"paragraph_block =
+block-23" width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+<strong style=3D"box-sizing: border-box;">=F0=9F=93=B8 America in Photos: =
+</strong>The Royals Visit US, Project HERO, and Kentucky Derby (<a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/G0td0jsk6l" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">Look</a>)</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">
+=F0=9F=92=B8 <strong style=3D"box-sizing: =
+border-box;">Money: </strong>Brokerage Account Versus IRA: Which One Do You=
+ Open First? (<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQR=
+z/Jlid8tcrj/FFzEs4UMg/UU2vwN9y77" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Read</a>)</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+=F0=9F=8E=AD <strong style=3D"box-sizing: border-box;">Culture: =
+</strong>They Grew Up on 15-Second Videos=2E Now They Sit Through 3-Hour =
+Operas (<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid=
+8tcrj/FFzEs4UMg/XFfAanvJP1" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Read</a>)</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">=F0=9F=8E=B5 <strong =
+style=3D"box-sizing: border-box;">Music:</strong> Mozart=E2=80=99s Sonata =
+In F (<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8t=
+crj/FFzEs4UMg/JIuDPASa11" style=3D"box-sizing: border-box; text-decoration:=
+ underline; color: #003965;">Listen</a>)</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0;">=F0=9F=93=8A (Sponsored) You=E2=80=99ve been selected! Will you=
+ please participate in the urgent national poll right away? [POLL] Is =
+Abortion Murder? <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjC=
+wQRz/Jlid8tcrj/FFzEs4UMg/AEQspb5bk2" target=3D"_blank" style=3D"box-sizing:=
+ border-box; text-decoration: underline; color: #003965;" =
+data-mce-attribute-name-1 data-mce-attribute-value-1 =
+rel=3D"noopener">Answer here &gt;&gt;</a></p></div></td></tr></table><table=
+ class=3D"paragraph_block block-24" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 30px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Arial,Georgia,=
+Serif; font-size: 20px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 26px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><strong =
+style=3D"box-sizing: border-box;">HEALTH</strong></p></div></td></tr></tabl=
+e><table class=3D"image_block block-25" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: =
+568px;"><img src=3D"https://braze-images=2Ecom/appboy/communication/assets/=
+image_assets/images/69f81f32a4a01b007f7da01c/original=2Ejpg?1777868594" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"568" alt title height=3D"auto"></div></td></tr></tab=
+le><table class=3D"paragraph_block block-26" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Arial,Georgia,=
+Serif; font-size: 12px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 16px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0;">(Illustration by Lumi Liu)</p></div></td></tr></table><table =
+class=3D"paragraph_block block-27" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 5px; =
+padding-bottom: 10px; padding-right: 10px;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 24px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 31px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0;">
+<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FF=
+zEs4UMg/CHvujCPwqY" target=3D"_self" style=3D"box-sizing: border-box; =
+text-decoration: none; color: #3e3e3e;"><strong style=3D"box-sizing: =
+border-box;">I Woke Up at 5 a=2Em=2E for 30 Days=2E Here=E2=80=99s What =
+Happened&nbsp;</strong></a></p></div></td></tr></table><table =
+class=3D"paragraph_block block-28" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 5px; =
+padding-bottom: 10px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+<strong style=3D"box-sizing: border-box;">It=E2=80=99s 4:53 a=2Em=2E on a =
+Monday in January=2E </strong>My<strong style=3D"box-sizing: border-box;"> =
+</strong>room in upstate New York is frigid; I dread opening my eyes, let =
+alone leaving my bed=2E The alarm hasn=E2=80=99t gone off, but I know =
+what=E2=80=99s coming=2E&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;"><strong style=3D"box-sizing: border-box;">I sit upright,=
+ drag a jacket over me, </strong>and reach for the bottle I set on the =
+table the night before=2E&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;"><strong style=3D"box-sizing: border-box;">Eighteen =
+ounces of water </strong>spiked with my favorite electrolytes, followed by =
+a cup of hot tea=2E This is the first of many small traps I=E2=80=99ve laid=
+ to outsmart the version of me that, in about four seconds, will want =
+nothing more than to disappear under the cozy blanket=2E</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;"><strong =
+style=3D"box-sizing: border-box;">But I don=E2=80=99t disappear, at least =
+not today=2E</strong></p><p style=3D"box-sizing: border-box; line-height: =
+inherit; margin: 0; margin-bottom: 0;">
+&nbsp;</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: 0;"><strong =
+style=3D"box-sizing: border-box;">That was day three of my 30-day =
+experiment </strong>of waking up at 5 a=2Em=2E By then, I=E2=80=99d already=
+ learned the first rule of early rising: Morning you is a different version=
+ than the one who set the alarm the night before=2E One is idealistic, the =
+other is guaranteed to hit snooze=2E Thus, you have to build systems to =
+outplay your drowsy self, because at the crack of dawn, you fall to the =
+bottom of your habits=2E</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;"><strong style=3D"box-sizing: border-box;">For me, my =
+systems included: </strong>phone far from the bed, water ready, and gym =
+clothes laid out=2E First, run on autopilot until you=E2=80=99re vertical, =
+then it=E2=80=99s somewhat downstream from there=2E</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;"><strong =
+style=3D"box-sizing: border-box;">If you leave anything to decision-making,=
+ </strong>you will end up choosing the pillow=2E Every time=2E</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;"><strong style=3D"box-sizing: =
+border-box;">Part of my reasoning was journalistic</strong>=2E I wanted to =
+test the 5 a=2Em=2E gospel that fills the productivity space; the promise =
+that if you just wake up earlier, life will have no choice but to bow at =
+your feet=2E (<a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQR=
+z/Jlid8tcrj/FFzEs4UMg/CHvujCPwqY" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">More</a>)</p></div></td></tr><=
+/table><table class=3D"image_block block-29" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%; padding-top: 40px; =
+padding-bottom: 30px;" align=3D"center" width=3D"100%"><div =
+class=3D"fullWidth" style=3D"box-sizing: border-box; max-width: 398px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/svLOpm6jfH" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/69f81ef442accb007ffb37ad/original=2Ejpg?1777868531" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"398" alt=3D"Today's Recipe" title=3D"Today's Recipe"=
+ height=3D"auto"></a></div></td></tr></table><table class=3D"heading_block =
+block-30" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%; padding-top: =
+30px; padding-bottom: 10px; padding-right: 10px;" align=3D"center" =
+width=3D"100%"><h3 style=3D"box-sizing: border-box; margin: 0; color: #000;=
+ direction: ltr; font-family: Arial,Georgia,Serif; font-size: 20px; =
+font-weight: 400; letter-spacing: normal; line-height: 1=2E2; text-align: =
+left; margin-top: 0; margin-bottom: 0; mso-line-height-alt: 24px;"><strong =
+style=3D"box-sizing: border-box;"><span class=3D"tinyMce-placeholder" =
+style=3D"box-sizing: border-box; word-break: break-word;">=F0=9F=8E=B2 =
+Games</span></strong></h3></td></tr></table><table class=3D"paragraph_block=
+ block-31" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 10px; padding-bottom: 30px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">
+<strong style=3D"box-sizing: =
+border-box;">Spot the Difference</strong> is our readers=E2=80=99 =
+favorite=2E <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/=
+Jlid8tcrj/FFzEs4UMg/FYjUgC18yHV" target=3D"_blank" style=3D"box-sizing: =
+border-box; text-decoration: underline; color: #003965;" =
+rel=3D"noopener">Play it here</a>=2E</p></div></td></tr></table><table =
+class=3D"image_block block-32" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%; padding-bottom: 20px;" =
+align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; =
+max-width: 568px;"><a href=3D"https://lists=2Etheepochtimes=2Ecom/links/Inr=
+jCwQRz/Jlid8tcrj/FFzEs4UMg/FYjUgC18yHV" target=3D"_blank" =
+style=3D"box-sizing: border-box;"><img src=3D"https://braze-images=2Ecom/ap=
+pboy/communication/assets/image_assets/images/6815f436ec0d5d0064a755ac/orig=
+inal=2Epng?1746269237" style=3D"box-sizing: border-box; display: block; =
+height: auto; border: 0; width: 100%;" width=3D"568" alt=3D"Play Spot the =
+Difference" title=3D"Play Spot the Difference" height=3D"auto"></a></div></=
+td></tr></table><table class=3D"paragraph_block block-33" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; =
+padding-bottom: 30px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: center; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0;">
+Play more games at <strong =
+style=3D"box-sizing: border-box;"><a href=3D"https://lists=2Etheepochtimes=
+=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/C4jspar0OX" target=3D"_self" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">Epoch Fun</a> =E2=9E=9E</strong></p></div></td></tr></table></td>=
+</tr></tbody></table></td></tr></tbody></table><table class=3D"row row-7" =
+align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; background-color: #fff;" =
+bgcolor=3D"#fff"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td style=3D"box-sizing: =
+border-box;"><table class=3D"row-content" align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #fff; border-radius: 0; color: #000; width: 600px; =
+margin: 0 auto;" width=3D"600" bgcolor=3D"#fff"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column =
+column-1" width=3D"33=2E333333333333336%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" =
+align=3D"left" valign=3D"top"><table class=3D"image_block block-1" =
+width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%;" =
+align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; =
+max-width: 180px;"><a href=3D"https://lists=2Etheepochtimes=2Ecom/links/Inr=
+jCwQRz/Jlid8tcrj/FFzEs4UMg/QzPgmwH0Z7" target=3D"_blank" =
+style=3D"box-sizing: border-box;"><img src=3D"https://braze-images=2Ecom/ap=
+pboy/communication/assets/image_assets/images/66f5c9bf134c1d0063fd1765/orig=
+inal=2Epng?1727383999" style=3D"box-sizing: border-box; display: block; =
+height: auto; border: 0; width: 100%;" width=3D"180" alt=3D"Play Word Wipe"=
+ title=3D"Play Word Wipe" height=3D"auto"></a></div></td></tr></table><tabl=
+e class=3D"image_block block-2" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 180px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/amiyJUUlwlt" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/66fadbe19110b901c637b56d/original=2Epng?1727716321" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"180" alt=3D"Play Sweet Shuffle" title=3D"Play Sweet =
+Shuffle" height=3D"auto"></a></div></td></tr></table></td><td =
+class=3D"column column-2" width=3D"33=2E333333333333336%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"image_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 180px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/iRaRXINmf8" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/66f5c9cc7e4a63006779edba/original=2Epng?1727384012" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"180" alt=3D"Play Freecell" title=3D"Play Freecell" =
+height=3D"auto"></a></div></td></tr></table><table class=3D"image_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; width: 100%;" =
+align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; =
+max-width: 180px;"><a href=3D"https://lists=2Etheepochtimes=2Ecom/links/Inr=
+jCwQRz/Jlid8tcrj/FFzEs4UMg/3jdhExKYHF" target=3D"_blank" =
+style=3D"box-sizing: border-box;"><img src=3D"https://braze-images=2Ecom/ap=
+pboy/communication/assets/image_assets/images/66fadbedf84fd60251dee815/orig=
+inal=2Epng?1727716333" style=3D"box-sizing: border-box; display: block; =
+height: auto; border: 0; width: 100%;" width=3D"180" alt=3D"Play Blossom =
+Word" title=3D"Play Blossom Word" height=3D"auto"></a></div></td></tr></tab=
+le></td><td class=3D"column column-3" width=3D"33=2E333333333333336%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"image_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 180px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/hEZEvsFdwT" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/66f5c9d563cc20006621f149/original=2Epng?1727384020" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"180" alt=3D"Play Today=E2=80=99s Hurdle" =
+title=3D"Play Today=E2=80=99s Hurdle" height=3D"auto"></a></div></td></tr><=
+/table><table class=3D"image_block block-2" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: =
+0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"center" =
+width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 180px;"><a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/ZbAdi6y9z57" target=3D"_blank" style=3D"box-sizing: border-box;"><img =
+src=3D"https://braze-images=2Ecom/appboy/communication/assets/image_assets/=
+images/66fadbf5e711df022223b9ab/original=2Epng?1727716341" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"180" alt=3D"Play Hidden Object" title=3D"Play Hidden=
+ Object" height=3D"auto"></a></div></td></tr></table></td></tr></tbody></ta=
+ble></td></tr></tbody></table><table class=3D"row row-8" align=3D"center" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; background-color: #fff;" bgcolor=3D"#fff"><tbody =
+style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td=
+ style=3D"box-sizing: border-box;"><table class=3D"row-content stack" =
+align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; background-color: #fff; border-radius: 0; color: =
+#000; width: 600px; margin: 0 auto;" width=3D"600" bgcolor=3D"#fff"><tbody =
+style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td=
+ class=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; padding-bottom: 30px; padding-left: 16px; padding-right: 16px; =
+padding-top: 15px; vertical-align: top;" align=3D"left" =
+valign=3D"top"><table class=3D"paragraph_block block-1" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; =
+padding-bottom: 20px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 18px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 23px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+=E2=99=A5=EF=B8=8F Support our mission and <a href=3D"https://lists=2Etheep=
+ochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/LEGioDzKN2F" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">donate</a>=2E</p><p style=3D"box-sizing: border-box; line-height:=
+ inherit; margin: 0; margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">=F0=9F=8E=A7 Prefer to listen? Get the Morning Brief <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/1YH656W8nI" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">podcast</a>=2E</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 0;">
+=F0=9F=92=AC <strong style=3D"box-sizing: =
+border-box;">Feedback?</strong> Reply to this email or write to <a =
+href=3D"mailto:ivanmb@epochtimes=2Enyc?subject=3DHi Ivan" target=3D"_self" =
+title=3D"ivanmb@epochtimes=2Enyc" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">ivanmb@epochtimes=2Enyc</a></p=
+><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">=F0=9F=91=8B New to =
+Morning Brief? <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQ=
+Rz/Jlid8tcrj/FFzEs4UMg/LZC8ybBmGo" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Subscribe</a>=2E</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">=F0=9F=92=A1 Got a news=
+ tip? Connect with us <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/=
+InrjCwQRz/Jlid8tcrj/FFzEs4UMg/auQa5OeR1e" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">confidentially</a>=2E</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+=E2=96=B6=EF=B8=8F <strong style=3D"box-sizing: border-box;">Follow</strong=
+> The Epoch Times on <a href=3D"https://lists=2Etheepochtimes=2Ecom/links/I=
+nrjCwQRz/Jlid8tcrj/FFzEs4UMg/4zpdBkVwSK" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">Facebook</a>, <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/BbeVj6p7Tlv" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">X</a>, <a href=3D"https://lists=2Etheepochtimes=
+=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/QSfhh6utaLW" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;">Instagram</a>, or <a href=3D"https://lists=2Etheepochtimes=2Ecom/=
+links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/vkkKxiu8cxZ" style=3D"box-sizing: =
+border-box; text-decoration: underline; color: #003965;">Truth Social</a>
+</p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">=F0=9F=93=AB <strong =
+style=3D"box-sizing: border-box;">Forward</strong> this email to a friend =
+and tell them to subscribe=2E (<a href=3D"https://lists=2Etheepochtimes=2Ec=
+om/links/InrjCwQRz/Jlid8tcrj/FFzEs4UMg/LZC8ybBmGo" style=3D"box-sizing: =
+border-box; text-decoration: underline; color: #003965;">Here</a>)</p><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">&nbsp;</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">
+=E2=98=95 <strong style=3D"box-sizing: border-box;">Show us your =
+love</strong> with coffee, mugs, stickers, and clothes=2E Check out <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/gbXdhelJUAe" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">the shop</a>=2E</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: =
+0;">&nbsp;</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0;">
+=F0=9F=92=BC <strong style=3D"box-sizing: border-box;">Own a =
+business?</strong> Reach millions of engaged readers by <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/5Cgizy3gcr" target=3D"_self" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;">advertising</a> in our =
+newsletters=2E</p></div></td></tr></table><table class=3D"paragraph_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; =
+padding-top: 10px; padding-left: 10px; padding-right: 10px;"><div =
+style=3D"box-sizing: border-box; color: #3e3e3e; direction: ltr; =
+font-family: Georgia,Georgia,Serif; font-size: 24px; font-weight: 400; =
+letter-spacing: 0; line-height: 1=2E3; text-align: left; =
+mso-line-height-alt: 31px;"><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 0;">Thanks for reading =
+=F0=9F=99=8F</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0;">Have a wonderful day!</p></div></td></tr></table><table =
+class=3D"paragraph_block block-3" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: =
+border-box; color: #3e3e3e; direction: ltr; font-family: Georgia,Georgia,=
+Serif; font-size: 18px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: left; mso-line-height-alt: 23px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0;">=E2=80=94Cathy He, Madalina Hubert, and Kenzi Li=2E</p></div></td></tr>=
+</table></td></tr></tbody></table></td></tr></tbody></table><table =
+class=3D"row row-9" align=3D"center" width=3D"100%" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+background-color: #f5f5f5;" bgcolor=3D"#f5f5f5"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td =
+style=3D"box-sizing: border-box;"><table class=3D"row-content stack" =
+align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; background-color: #f5f5f5; border-radius: 0; color: =
+#000; width: 600px; margin: 0 auto;" width=3D"600" bgcolor=3D"#f5f5f5"><tbo=
+dy style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"column column-1" width=3D"100%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-bottom: 16px; padding-top: =
+16px; vertical-align: top;" align=3D"left" valign=3D"top"><table =
+class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" =
+cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: =
+border-box; color: #2e2e2e; direction: ltr; font-family: Roboto,Georgia,=
+Serif; font-size: 14px; font-weight: 400; letter-spacing: 0; line-height: =
+1=2E3; text-align: center; mso-line-height-alt: 18px;"><p =
+style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 0;">Copyright =C2=A9 2026 The Epoch Times, All rights =
+reserved=2E&nbsp;</p><p style=3D"box-sizing: border-box; line-height: =
+inherit; margin: 0; margin-bottom: 0;">
+Our mailing address is: The Epoch =
+Times, 129 West 29th Street, Fl 8, New York, NY 10001 | <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/STeqUS4VPk" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #003965;">Contact Us</a></p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0;"><br style=3D"box-sizing: =
+border-box;">
+Our Morning Brief newsletter is one of the best ways to catch=
+ up with the news=2E Manage your email preferences <a =
+href=3D"https://lists=2Etheepochtimes=2Ecom/links/InrjCwQRz/Jlid8tcrj/FFzEs=
+4UMg/pbvY5Uj7wn" target=3D"_blank" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #003965;" data-mce-attribute-name-1 =
+data-mce-attribute-value-1 rel=3D"noopener">here</a> or unsubscribe from =
+Morning Brief <a href=3D"https://lists=2Etheepochtimes=2Ecom/subscription/J=
+lid8tcrj/unsubscribe/FFzEs4UMg?c=3DInrjCwQRz" target=3D"_blank" =
+style=3D"box-sizing: border-box; text-decoration: underline; color: =
+#003965;" data-mce-attribute-name-1 data-mce-attribute-value-1 =
+rel=3D"noopener">here</a>=2E
+</p></div></td></tr></table></td></tr></tbody>=
+</table></td></tr></tbody></table></td></tr></tbody></table><!-- End =
+--></body></html>
