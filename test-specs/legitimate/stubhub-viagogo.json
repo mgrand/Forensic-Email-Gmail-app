@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/StubHub and Viagogo issues could mean lost money.eml",
+  "_description": "TopClassActions newsletter about StubHub/Viagogo ticket issues — 'you may be eligible to take legal action' is victim-empowerment language, not a threat",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Threats & Intimidation"]
+    }
+  }
+}

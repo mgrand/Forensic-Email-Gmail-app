@@ -293,7 +293,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 537;
+var BUILD_NUMBER = 538;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -1133,7 +1133,12 @@ var _NEGATION_RE = /\b(?:never|not|don[´']t|do\s+not|won[´']t|will\s+not|can[�
 // phrases like "considered a debt collector", "attempt to collect a debt", and
 // "Fair Debt Collection" are legally required boilerplate in mortgage and
 // financial services emails, not threats.
-var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:[´']re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify)|(?:recover|restore)\s+your|cancel\s+the\s+\w*\s*delet|to\s+recover\s+your|considered\s+a\s+debt\s+collector|attempt\s+to\s+collect\s+a\s+debt|Fair\s+Debt\s+Collection)\b/i;
+//
+// Also matches eligibility/empowerment framing — phrases like "eligible to
+// take legal action" indicate the reader is being informed of their rights
+// as a potential victim (e.g. class-action newsletters), not threatened by
+// the sender.
+var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:[´']re|\s+are)\s+notifying|we\s+noticed|we\s+identified|we\s+are\s+informing|this\s+is\s+(?:a\s+)?(?:routine|standard|automated)|for\s+your\s+(?:records?|information)|fyi\b|please\s+be\s+(?:advised|informed)|as\s+a\s+(?:reminder|courtesy)|you\s+(?:may|can|should|could)\s+(?:also\s+)?(?:report|contact|notify)|(?:recover|restore)\s+your|cancel\s+the\s+\w*\s*delet|to\s+recover\s+your|considered\s+a\s+debt\s+collector|attempt\s+to\s+collect\s+a\s+debt|Fair\s+Debt\s+Collection|eligible\s+to)\b/i;
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //
