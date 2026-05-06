@@ -283,6 +283,7 @@ function _buildEmailData(msg, truncate) {
       // whether an email with no Authentication-Results passed through any
       // external mail server.
       receivedCount:     _countHeaders(headerSection, 'Received'),
+      receivedAll:       _getAllHeaders(headerSection, 'Received'),
       xReceivedCount:    _countHeaders(headerSection, 'X-Received'),
       dkimSignature:     _getFirstHeader(headerSection, 'DKIM-Signature'),
       xForwardedTo:      _getFirstHeader(headerSection, 'X-Forwarded-To'),

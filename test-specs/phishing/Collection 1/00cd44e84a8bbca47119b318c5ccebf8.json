@@ -1,0 +1,20 @@
+{
+  "email": "phishing/Collection 1/00cd44e84a8bbca47119b318c5ccebf8.eml",
+  "_description": "Forged sender — Message-ID from invitevantage.com, From domain attack.com, Received hop is bare IP",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Display Name Formatted as Email Address",
+          "description": "/actual sending address is b64b64@attack\\.com/"
+        },
+        {
+          "severity": "medium",
+          "category": "Message-ID Domain Mismatch",
+          "description": "/originates from invitevantage\\.com.*From address is on attack\\.com/"
+        }
+      ]
+    }
+  }
+}

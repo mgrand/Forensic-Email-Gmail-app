@@ -75,6 +75,7 @@ async function loadEmail(relativePath) {
       resentSender:        _getHeader(parsed, 'resent-sender'),
       // Routing-indicator headers — mirrors the fields added in Main.gs.
       receivedCount:     _countHeader(parsed, 'received'),
+      receivedAll:       _getAllHeaderRaw(rawStr, 'Received'),
       xReceivedCount:    _countHeader(parsed, 'x-received'),
       dkimSignature:     _getHeader(parsed, 'dkim-signature'),
       xForwardedTo:      _getHeader(parsed, 'x-forwarded-to'),

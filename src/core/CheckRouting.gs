@@ -526,6 +526,74 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
+  // Check 16: Message-ID domain disagrees with the sender's claimed identity
+  // on an unauthenticated email.
+  //
+  // Modern legitimate email almost always routes through a third-party mail
+  // service (Microsoft 365, Google Workspace, AWS SES, marketing ESPs, etc.),
+  // so a Message-ID host that differs from the From domain is by itself a
+  // weak signal — but those legitimate routes always carry Authentication-
+  // Results (DKIM/SPF/DMARC).  The combination of (a) Message-ID domain that
+  // does not align with From, Sender, or Return-Path AND (b) no
+  // Authentication-Results / ARC-Authentication-Results at all is the strong
+  // signal: a real MTA in the delivery path would have stamped auth headers,
+  // so their absence together with a routing disagreement points at a forged
+  // message generated outside any participating mail system.
+  var hasAuthResults16 = !!(headers.authResults || headers.arcAuthResults);
+  // Mirrors CheckAuth's "sender's own mailbox" suppression: a single
+  // Delivered-To matching the From address means the message sits in the
+  // sender's own mailbox and was composed locally — Message-ID will reflect
+  // the local mail client (e.g. mail.gmail.com), not the user's own domain.
+  var deliveredTo16 = (headers.deliveredTo || '').trim().toLowerCase();
+  var isSenderOwnMailbox16 = headers.deliveredToCount === 1 && deliveredTo16 === emailAddress;
+  // Mirrors CheckAuth's "directly imported" suppression: no Received and no
+  // Delivered-To headers means the email was inserted directly into the
+  // mailbox by a local app (e.g. SMS backup tool) and never transited an MTA.
+  var isDirectlyImported16 = (headers.receivedCount || 0) === 0 &&
+                              (headers.deliveredToCount || 0) === 0;
+  var messageIdRaw = (headers.messageIdValues && headers.messageIdValues[0]) || '';
+  var messageIdHost = '';
+  var msgIdAtIdx = messageIdRaw.lastIndexOf('@');
+  if (msgIdAtIdx !== -1) {
+    messageIdHost = messageIdRaw.substring(msgIdAtIdx + 1)
+                                .replace(/^[\s<]+|[\s>].*$/g, '')
+                                .toLowerCase()
+                                .trim();
+  }
+  if (!hasAuthResults16 && !isSenderOwnMailbox16 && !isDirectlyImported16 &&
+      messageIdHost && fromDomain) {
+    var msgIdReg = _registeredDomain(messageIdHost);
+    var fromReg  = _registeredDomain(fromDomain);
+    var senderRegC16 = '';
+    var rpRegC16     = '';
+    if (headers.sender) {
+      var _senderEmailC16 = (headers.sender.match(/<([^>]+)>/) || [null, headers.sender])[1].trim().toLowerCase();
+      senderRegC16 = _registeredDomain(_extractDomain(_senderEmailC16));
+    }
+    if (headers.returnPath && headers.returnPath.trim() !== '<>') {
+      var _rpEmailC16 = (headers.returnPath.match(/<([^>]+)>/) || [null, headers.returnPath])[1].trim().toLowerCase();
+      rpRegC16 = _registeredDomain(_extractDomain(_rpEmailC16));
+    }
+    var explainedByKnownRelay =
+      msgIdReg === fromReg ||
+      (senderRegC16 && senderRegC16 === msgIdReg) ||
+      (rpRegC16     && rpRegC16     === msgIdReg) ||
+      MARKETING_ESPS_SET[msgIdReg] ||
+      (senderRegC16 && MARKETING_ESPS_SET[senderRegC16]) ||
+      (rpRegC16     && MARKETING_ESPS_SET[rpRegC16]);
+    if (!explainedByKnownRelay) {
+      indicators.push({
+        module: 'Email Routing', severity: 'medium',
+        category: 'Message-ID Domain Mismatch',
+        description: 'The Message-ID for this email originates from ' + messageIdHost +
+                     ', but the From address is on ' + fromDomain + '. Legitimate ' +
+                     'professional emails typically show alignment between the Message-ID ' +
+                     'domain and the From domain — a mismatch suggests the message was ' +
+                     'forged or relayed through an unrelated system.'
+      });
+    }
+  }
+
   return indicators;
 }
 
