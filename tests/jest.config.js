@@ -5,9 +5,18 @@
 require('./setup/generate-tests')();
 
 module.exports = {
-  // Only the generated per-spec files are discovered by default.
-  // Run `npm test -- tests/specs/all-specs.test.js` for sequential debug mode.
-  testMatch: ['<rootDir>/specs/generated/**/*.test.js'],
+  // Two groups of tests run by default:
+  //   1. The generated per-spec files (one .test.js per JSON spec, distributed
+  //      across workers).  These are the data-driven module assertions.
+  //   2. Hand-written unit tests directly under tests/specs/ (analyzer
+  //      helpers, card builders, mocks, etc.).
+  // all-specs.test.js is excluded — it iterates every spec sequentially in a
+  // single worker for debug runs and is redundant with the generated files.
+  testMatch: [
+    '<rootDir>/specs/generated/**/*.test.js',
+    '<rootDir>/specs/*.test.js',
+  ],
+  testPathIgnorePatterns: ['/node_modules/', '/specs/all-specs\\.test\\.js$'],
 
   // Allow up to 30 seconds per test — mailparser can be slow on large .eml files.
   testTimeout: 30000,

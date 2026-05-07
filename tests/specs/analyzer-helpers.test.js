@@ -206,3 +206,150 @@ describe('checkTyposquatting() — hyphen brand trick', function () {
     expect(found.severity).toBe('high');
   });
 });
+
+// ---------------------------------------------------------------------------
+// _nbScore — prototype-property safety
+// ---------------------------------------------------------------------------
+//
+// Regression: weight tables defined as object literals inherit Object.prototype
+// methods.  A naive `weights[feature] !== undefined` guard returns the
+// inherited function for features such as "constructor" or "toString",
+// corrupting the score into a non-numeric string and bypassing downstream
+// threshold comparisons (NaN < threshold is false, so an inverted early-return
+// fails to fire).  See plan: legitimate Coinbase-layoffs newsletter triggered
+// all six Credential Harvesting categories because its body contained the
+// word "constructor".
+//
+describe('_nbScore() prototype-property safety', function () {
+  var ctx;
+
+  beforeEach(function () {
+    ctx = createAnalyzerContext();
+  });
+
+  test('returns 0 when features include Object.prototype property names against an empty weight table', function () {
+    var features = ['constructor', 'toString', 'valueOf', 'hasOwnProperty',
+                    'isPrototypeOf', 'propertyIsEnumerable', 'toLocaleString'];
+    expect(ctx._nbScore(features, {})).toBe(0);
+  });
+
+  test('returns a number (not a coerced string) for prototype-name features', function () {
+    var score = ctx._nbScore(['constructor'], {});
+    expect(typeof score).toBe('number');
+  });
+
+  test('ignores prototype methods when accumulating real weights', function () {
+    var weights = { phishy: 2.5 };
+    // 'constructor' must contribute 0; only 'phishy' counts.
+    expect(ctx._nbScore(['phishy', 'constructor', 'phishy'], weights)).toBe(5.0);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// PUBLIC_SUFFIXES_SET / EMBEDDED_SUFFIX_SKIP_SET — prototype-property safety
+// ---------------------------------------------------------------------------
+//
+// Domain labels are looked up in these sets directly (e.g.
+// PUBLIC_SUFFIXES_SET[label]).  A label that happens to share a name with an
+// Object.prototype property (most plausibly the real English word
+// "constructor") would otherwise resolve to the inherited function and be
+// misclassified as a known public suffix.
+//
+describe('SUFFIX sets: prototype-property safety', function () {
+  var ctx;
+
+  beforeEach(function () {
+    ctx = createAnalyzerContext();
+  });
+
+  test('PUBLIC_SUFFIXES_SET does not return Object.prototype.constructor', function () {
+    expect(ctx.PUBLIC_SUFFIXES_SET['constructor']).toBeUndefined();
+    expect(ctx.PUBLIC_SUFFIXES_SET['toString']).toBeUndefined();
+    expect(ctx.PUBLIC_SUFFIXES_SET['__proto__']).toBeUndefined();
+  });
+
+  test('PUBLIC_SUFFIXES_SET still recognizes legitimate suffixes', function () {
+    expect(ctx.PUBLIC_SUFFIXES_SET['com']).toBe(true);
+    expect(ctx.PUBLIC_SUFFIXES_SET['co.uk']).toBe(true);
+    expect(ctx.PUBLIC_SUFFIXES_SET['github.io']).toBe(true);
+  });
+
+  test('EMBEDDED_SUFFIX_SKIP_SET does not return Object.prototype.constructor', function () {
+    expect(ctx.EMBEDDED_SUFFIX_SKIP_SET['constructor']).toBeUndefined();
+    expect(ctx.EMBEDDED_SUFFIX_SKIP_SET['toString']).toBeUndefined();
+  });
+
+  test('EMBEDDED_SUFFIX_SKIP_SET still recognizes legitimate skip labels', function () {
+    expect(ctx.EMBEDDED_SUFFIX_SKIP_SET['app']).toBe(true);
+    expect(ctx.EMBEDDED_SUFFIX_SKIP_SET['cloud']).toBe(true);
+  });
+
+  test('EMAIL_CLICK_TRACKING_DOMAINS_SET does not return prototype methods', function () {
+    expect(ctx.EMAIL_CLICK_TRACKING_DOMAINS_SET['constructor']).toBeUndefined();
+    expect(ctx.EMAIL_CLICK_TRACKING_DOMAINS_SET['hasOwnProperty']).toBeUndefined();
+    // Spot-check a real entry still works.
+    expect(ctx.EMAIL_CLICK_TRACKING_DOMAINS_SET['amazonses.com']).toBe(true);
+  });
+
+  test('WELL_KNOWN_CONSUMER_DOMAINS_SET does not return prototype methods', function () {
+    expect(ctx.WELL_KNOWN_CONSUMER_DOMAINS_SET['constructor']).toBeUndefined();
+    expect(ctx.WELL_KNOWN_CONSUMER_DOMAINS_SET['valueOf']).toBeUndefined();
+    // Spot-check a real entry still works.
+    expect(ctx.WELL_KNOWN_CONSUMER_DOMAINS_SET['paypal.com']).toBe(true);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// _getTrueSuffix / _hasEmbeddedPublicSuffix — behavior on prototype-name labels
+// ---------------------------------------------------------------------------
+//
+// Before the SET hardening, a domain label of "constructor" would resolve to
+// Object.prototype.constructor (a truthy function), causing _getTrueSuffix to
+// classify it as a known suffix and _hasEmbeddedPublicSuffix to consult the
+// (also-poisoned) skip set.  With the sets prototype-free, "constructor" is
+// treated as just another unknown label.
+//
+describe('_getTrueSuffix() prototype-name labels', function () {
+  var ctx;
+
+  beforeEach(function () {
+    ctx = createAnalyzerContext();
+  });
+
+  test('does not treat "constructor" as a known suffix', function () {
+    // labels.length===2 takes the lastTwo branch (which has a dot — always
+    // safe).  This test exercises the labels.length===1 fallback so the
+    // single-label PUBLIC_SUFFIXES_SET[one] lookup is what decides the result.
+    // Either branch should still return 'constructor' — but only via the
+    // unknown-TLD fallback at the end of the function, never as a
+    // "recognised suffix".  The check here is a smoke test that the code
+    // does not throw and yields a sensible value.
+    expect(ctx._getTrueSuffix(['constructor'])).toBe('constructor');
+  });
+
+  test('still recognizes real two-part suffixes', function () {
+    expect(ctx._getTrueSuffix(['example', 'co', 'uk'])).toBe('co.uk');
+    expect(ctx._getTrueSuffix(['example', 'com'])).toBe('com');
+  });
+});
+
+describe('_hasEmbeddedPublicSuffix() prototype-name labels', function () {
+  var ctx;
+
+  beforeEach(function () {
+    ctx = createAnalyzerContext();
+  });
+
+  test('does not flag "constructor" as an embedded public suffix', function () {
+    // Without the SET hardening this would have visited the inner if-body
+    // because PUBLIC_SUFFIXES_SET['constructor'] was a truthy function.
+    expect(ctx._hasEmbeddedPublicSuffix(['evil', 'constructor', 'x'])).toBe(false);
+  });
+
+  test('still flags a real embedded suffix', function () {
+    // "co.uk" embedded mid-hostname: prefixLabels = ['login', 'co', 'uk', 'phishy']
+    // The pair 'co.uk' is a known ccSLD and 'uk' is preceded by another label,
+    // so the function should return true.
+    expect(ctx._hasEmbeddedPublicSuffix(['login', 'co', 'uk', 'phishy'])).toBe(true);
+  });
+});

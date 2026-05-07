@@ -1,0 +1,18 @@
+{
+  "email": "legitimate/Coinbase layoffs 📉, monitoring at scale 👀, take responsibility for AI 🤖  (1).eml",
+  "_description": "TLDR Dev newsletter — only Redirect Tracking URLs should fire; the word 'constructor' in the body must not poison the credential NB scores via Object.prototype lookup",
+  "modules": {
+    "auth":          { "noIndicators": true },
+    "routing":       { "noIndicators": true },
+    "typosquatting": { "noIndicators": true },
+    "links": {
+      "indicators": [
+        { "category": "Redirect Tracking URLs", "severity": "low" }
+      ]
+    },
+    "urgency":     { "noIndicators": true },
+    "credentials": { "noIndicators": true },
+    "attachments": { "noIndicators": true },
+    "html":        { "noIndicators": true }
+  }
+}

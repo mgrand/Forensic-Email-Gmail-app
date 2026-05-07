@@ -508,7 +508,11 @@ function _nbScore(features, weights, dedup) {
   var score = 0;
   for (var i = 0; i < features.length; i++) {
     var w = weights[features[i]];
-    if (w !== undefined) score += w;
+    // typeof w === 'number' (rather than w !== undefined) so that features
+    // sharing a name with an inherited Object.prototype property
+    // (e.g. "constructor", "toString") do not pull in the prototype function
+    // and corrupt the score into a non-numeric string.
+    if (typeof w === 'number') score += w;
   }
   return score;
 }

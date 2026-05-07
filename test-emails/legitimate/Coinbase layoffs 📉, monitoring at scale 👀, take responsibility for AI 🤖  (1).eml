@@ -1,0 +1,1453 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp3005287qtb;
+        Wed, 6 May 2026 04:29:29 -0700 (PDT)
+X-Received: by 2002:a05:6214:e84:b0:8b8:88a0:1061 with SMTP id 6a1803df08f44-8bc467e0d04mr38246126d6.36.1778066969047;
+        Wed, 06 May 2026 04:29:29 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778066969; cv=none;
+        d=google.com; s=arc-20240605;
+        b=b+OTZm+PUIuYiuO3tJdW5jpTG2vPSjjmpLDhlJBRTJhwPMJVPtg5loevg4GY8C+hyP
+         jvtWoTSuf9awkCa+0MCwdBKl/z5oNKijWTnPG6Gp/iE/ucytv1M9IR+dtNNGitbt7m56
+         o7iVUkT1JuFtH2LiVoWEl4wws7+MkcQiQVbbCbYBPiS48deQyQMSvix7gs01q8zWBwDP
+         BChubPMspPBPpFSzwYWtx7ac059sEe+952CtT9nZka5K4oaM4bH6H2R4S/5EdKpnouWN
+         vg7eg7hXNdjw0mh7R4XPARAnvmfXn/32ORgXYkRc9Y8aRFssOlbMJCfxaNRwQEbS+0//
+         wcSA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:mime-version:list-unsubscribe-post
+         :list-unsubscribe:subject:to:from:dkim-signature:dkim-signature;
+        bh=FciLuOWbngsWvUbldndgFOxdAgK/87nyl5vHflNpYqU=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=OldQ0WJ3AByjQV1fIOjukv40KlxDB95wOec5AJW0Tqf1fkKpgQnanXRVgI9tkWi/fL
+         LGIPUjM9Ms3KLUUlhlOOQHHes+/d+Nw976S7b0Bpo+UQq7g3eaCNa/DEQpJ206sQ4brx
+         X7bBN5cSjydJrUP3hfNku2l71hWoeObpcZVAtNZ+w3ku/4kJszgC4DtRy1cdmV2JLtQm
+         ZwYo8sBL3VIcxJD4RKcTRGDW0UgRVLKkVxR7Am3eaDz0/EjwJj9l+lF8kKgEqnFq1o+g
+         6B18LjObxQj1+FSW55QjCffG0zFVsyZqHIywZARIGVzENOsxdTr6pdcsSnwGcHNQN3u7
+         9Zrg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=G1Ix15bK;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=kHObS7Hh;
+       spf=pass (google.com: domain of 0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) smtp.mailfrom=0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+Return-Path: <0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com>
+Received: from a77-25.smtp-out.amazonses.com (a77-25.smtp-out.amazonses.com. [54.240.77.25])
+        by mx.google.com with ESMTPS id 6a1803df08f44-8b53bcfe226si225374906d6.257.2026.05.06.04.29.28
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 06 May 2026 04:29:29 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) client-ip=54.240.77.25;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=G1Ix15bK;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=kHObS7Hh;
+       spf=pass (google.com: domain of 0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) smtp.mailfrom=0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ygiuxamnxevikrd5dtfwanslhs6b24mt; d=tldrnewsletter.com;
+	t=1778066968;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type;
+	bh=o4mMV+9uxwQ3riuTOeBF4RLlTMPalzlroztX+PGMpJM=;
+	b=G1Ix15bKqLuz1H00uvejuksc+x0WOj3rKFIFZdbpkfYOTzvWeQtsz06giV+ILmyo
+	RDybm/x69LMU1sLxFIwRrpiN4zRZ3nVE74b/aBhVHSuiPPg/euuYy7PssV70KgmI7Rz
+	m8Ll2FLrXkZZF8u/De2RRE30+uHmfy9AVFpON7DQ=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1778066968;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type:Feedback-ID;
+	bh=o4mMV+9uxwQ3riuTOeBF4RLlTMPalzlroztX+PGMpJM=;
+	b=kHObS7HhHR53tPHim78UkOiDuSObKOtegqJ1CQw1zk1Ofvcy1dHZYDNc7stM9XX3
+	o7EdE9HcIoYfvGQmZbBQhfpwH7sHhsqn+5PV4mgP0rAGUdGc83X1LadpASOVIW4JizF
+	Pg3KdPR1ee52AuEurtupA7HB5jzFf40Ef73thryY=
+From: TLDR Dev <dan@tldrnewsletter.com>
+To: mgrand@markgrand.com
+Subject: Coinbase layoffs =?utf-8?Q?=F0=9F=93=89=2C?= monitoring at scale
+ =?utf-8?Q?=F0=9F=91=80=2C?= take responsibility for AI
+ =?utf-8?Q?=F0=9F=A4=96=C2=A0?=
+X-Entity-Ref-Id: 93082aef-4d05-432d-a3d9-cbfe439eff07
+X-EmailOctopus-Parent-Id: 92c36212-4926-11f1-acf9-eb9ffa584ee1
+X-EmailOctopus-Parent-Type-Id: campaign
+X-EmailOctopus-List-Id: e8d201ca-3e93-11ed-9a32-0241b9615763
+X-EmailOctopus-List-Contact-Id: db443a9d-4006-11ed-9a32-0241b9615763
+X-EmailOctopus-Started-Preparing-At: 2026-05-06T11:00:48+00:00
+X-EmailOctopus-Sent-At: 2026-05-06T11:29:28+00:00
+X-EmailOctopus-Team-Id: 66987ef2-4f4c-11e9-a3c9-06b79b628af2
+X-EmailOctopus-Version: 4
+List-Unsubscribe: <https://a.tldrnewsletter.com/unsubscribe?ep=1&l=e8d201ca-3e93-11ed-9a32-0241b9615763&lc=db443a9d-4006-11ed-9a32-0241b9615763&p=92c36212-4926-11f1-acf9-eb9ffa584ee1&pt=campaign&pv=4&spa=1778065248&t=1778066968&s=26f39f2c26c93b5ae36b13ec359f8c5bf5108008a047211a20cd35b130d7ffab>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-EmailOctopus-Ses-Configuration-Set-Name: emailoctopus-a9f7b12f74f3c968d9408897fb35539c
+MIME-Version: 1.0
+Date: Wed, 6 May 2026 11:29:28 +0000
+Message-ID: <0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000@email.amazonses.com>
+Content-Type: multipart/alternative; boundary=Ks053Ika
+Feedback-ID: ::1.us-east-1.Dj5/7DYmgk+n1sSGGXSQSLIthSjNQ0MGtV5Dro1Tr8U=:AmazonSES
+X-SES-Outgoing: 2026.05.06-54.240.77.25
+
+--Ks053Ika
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Coinbase is reducing its workforce by about 14% to navigate a down
+market=
+ and integrate the efficiency gains provided by
+AI=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0
+
+
+ Sign =
+Up [1] |Advertise [2]|View Online [3]=20
+
+=09=09TLDR=20
+
+=C2=A0TLDR DEV=
+ 2026-05-06
+
+=F0=9F=A7=91=E2=80=8D=F0=9F=92=BB=20
+
+ARTICLES & TUTORIA=
+LS
+
+ 10 TRILLION SAMPLES A DAY: SCALING BEYOND TRADITIONAL MONITORING=
+
+INFRA AT DATABRICKS (16 MINUTE READ) [4]=20
+
+ Databricks rearchitected=
+ its monitoring infrastructure to handle over
+10 trillion samples daily a=
+nd five billion active timeseries by
+transitioning to a customized timese=
+ries database called Pantheon,
+which has self-healing and efficient tiere=
+d storage. This new
+architecture also uses an advanced aggregation pipeli=
+ne to manage
+metric cardinality and a Lakehouse-native platform named Hyd=
+ra for
+high-cardinality troubleshooting and 50 times cheaper data storage=
+.=20
+
+ MONITORING RELIABLY AT SCALE (8 MINUTE READ) [5]=20
+
+ Reliable o=
+bservability at Airbnb requires running monitoring
+workloads on dedicated=
+, isolated clusters to prevent circular
+dependencies and maintain visibil=
+ity during production failures.
+Furthermore, Airbnb separated telemetry f=
+rom the standard service mesh
+and implemented a meta-monitoring layer wit=
+h a dead man's switch to
+make sure that the observability stack itself re=
+mains resilient
+against network outages and silent failures.=20
+
+ COMPU=
+TER USE IS 45X MORE EXPENSIVE THAN STRUCTURED APIS (9 MINUTE
+READ) [6] =
+
+
+ A benchmark study shows that AI agents using computer vision to
+na=
+vigate web interfaces are 45 times more expensive than those using
+struct=
+ured APIs, largely due to higher token consumption and
+performance varian=
+ce. While vision-based agents are still necessary
+for third-party softwar=
+e, auto-generating API surfaces for internal
+tools provides a far more ef=
+ficient and cost-effective deployment
+strategy.=20
+
+=F0=9F=A7=A0=20
+
+=
+OPINIONS & ADVICE
+
+ AI DIDN'T DELETE YOUR DATABASE, YOU DID (4 MINUTE R=
+EAD) [7]=20
+
+ The accidental deletion of a production database by an AI a=
+gent,
+which was blamed on technology, actually highlighted human oversigh=
+t
+and a flaw in the system's architecture (a destructive public-facing
+=
+API). Current AI models are unpredictable and must be viewed as
+assistant=
+s, requiring human accountability and a deep understanding of
+the code. =
+
+
+ WHEN EVERYONE HAS AI AND THE COMPANY STILL LEARNS NOTHING (9 MINUTE=
+
+READ) [8]=20
+
+ While many organizations gain individual productivity f=
+rom AI
+adoption, these gains often fail to translate into broader
+organ=
+izational learning because traditional corporate structures are
+too slow =
+to capture informal employee discoveries. Companies must
+shift from monit=
+oring basic token usage to tracking decision-making
+improvements, buildin=
+g feedback mechanisms that transform individual
+AI experiments into share=
+d organizational capabilities.=20
+
+=F0=9F=9A=80=20
+
+LAUNCHES & TOOLS
+=
+
+ STOP STITCHING DATABASES FOR AI AGENTS (SPONSOR) [9]=20
+
+ Oracle AI D=
+atabase acts as a unified memory core for agents [10].
+Vector search, rel=
+ational, JSON, and graph data live together so
+agents can reason over liv=
+e enterprise data without extra vector
+stores, pipelines, or synchronizat=
+ion jobs.=20
+SEE HOW DEVELOPERS BUILD AGENT MEMORY =E2=86=92 [11]=20
+
+ AG=
+ENTIC INBOX (GITHUB REPO) [12]=20
+
+ Agentic Inbox is a self-hosted email =
+client and AI assistant running
+on Cloudflare's serverless infrastructure=
+, using Durable Objects and
+R2 for storage to make sure communication dat=
+a and attachments remain
+under the user's direct control. The system incl=
+udes a built-in AI
+agent that generates draft replies requiring manual ap=
+proval.=20
+
+ AIRBYTE AGENTS (WEBSITE) [13]=20
+
+ Airbyte Agents is a dat=
+a and context layer for AI agents. It gives
+your agents real-time access =
+to business data through open-source,
+type-safe connectors, managed crede=
+ntials, and low-latency search.=20
+
+=F0=9F=8E=81=20
+
+MISCELLANEOUS
+=
+
+ BUILDING A LEANER AND FASTER COINBASE (7 MINUTE READ) [14]=20
+
+ Coinb=
+ase is reducing its workforce by about 14% to navigate a down
+market and =
+integrate the efficiency gains provided by AI. The
+organization plans to =
+flatten its structure to a maximum of five
+layers, requiring all leaders =
+to act as both managers and active
+individual contributors.=20
+
+ THE RE=
+AL COST OF REACT NATIVE ANIMATIONS: BENCHMARKING EVERY APPROACH
+(11 MINUT=
+E READ) [15]=20
+
+ Benchmarking various React Native animation libraries s=
+how that
+standard approaches often consume the frame budget through repet=
+itive
+shadow tree commits, leading to performance stutters. Native-driven=
+
+solutions eliminate this overhead by offloading animations to system
+r=
+ender servers, while worklet-based libraries are necessary for
+complex, g=
+esture-driven interactions.=20
+
+ ASYNC RUST NEVER LEFT THE MVP STATE (13 =
+MINUTE READ) [16]=20
+
+ Async Rust currently introduces binary bloat on mi=
+crocontrollers
+because compiler-generated state machines are not yet true=
+ zero-cost
+abstractions. A formal project goal and funding are being soug=
+ht to
+integrate compiler optimizations that collapse identical states and=
+
+remove unnecessary overhead, so that these abstractions can be brought=
+
+closer to their intended efficiency.=20
+
+=E2=9A=A1=20
+
+QUICK LINKS=
+
+
+ THREE INVERSE LAWS OF AI AND ROBOTICS (8 MINUTE READ) [17]=20
+
+ Th=
+e "Three Inverse Laws of Robotics" framework protects society from
+uncrit=
+ical acceptance of generative AI by prohibiting anthropomorphism
+and blin=
+d trust in machine output, asserting that humans must remain
+fully accoun=
+table for AI-driven outcomes.=20
+
+ GOOGLE CHROME SILENTLY INSTALLS A 4 GB=
+ AI MODEL ON YOUR DEVICE
+WITHOUT CONSENT (29 MINUTE READ) [18]=20
+
+ Goo=
+gle Chrome is reportedly installing the 4 GB Gemini Nano AI model
+on mill=
+ions of devices without user consent.=20
+
+ 10 LESSONS FOR AGENTIC CODING =
+(4 MINUTE READ) [19]=20
+
+ Devs should use AI for fast implementation and =
+automation while
+focusing their human expertise on testing, documentation=
+, and
+high-value architectural decisions.=20
+
+ CONSTRUCT WITH COLLABORA=
+TORS, CALL WITH WORK (2 MINUTE READ) [20]=20
+
+ Pass an object's stable, i=
+dentity-defining dependencies
+(collaborators) to its constructor and its =
+variable, per-operation
+parameters (work) to its methods.=20
+
+ ACCELERA=
+TING GEMMA 4: FASTER INFERENCE WITH MULTI-TOKEN PREDICTION
+DRAFTERS (6 MI=
+NUTE READ) [21]=20
+
+ New Multi-Token Prediction (MTP) drafters for Gemma =
+4 models use a
+speculative decoding architecture to achieve up to a 3x fa=
+ster
+inference for developers without any degradation in output quality o=
+r
+reasoning logic.=20
+
+Love TLDR? Tell your friends and get rewards!
+=
+
+ Share your referral link below with friends to get free TLDR swag!=20
+=
+
+ https://refer.tldr.tech/d152d89a/3 [22]=20
+
+=09=09 Track your referra=
+ls here. [23]=20
+
+Want to advertise in TLDR? =F0=9F=93=B0
+
+ If your c=
+ompany is interested in reaching an audience of web
+developers and engine=
+ering decision makers, you may want to ADVERTISE
+WITH US [24].=20
+
+Want=
+ to work at TLDR? =F0=9F=92=BC
+
+ APPLY HERE [25], CREATE YOUR OWN ROLE =
+[26] or send a friend's resume
+to jobs@tldr.tech and get $1k if we hire t=
+hem! TLDR is one of INC.'S
+BEST BOOTSTRAPPED BUSINESSES [27] of 2025.=20
+=
+
+ If you have any comments or feedback, just respond to this email!=20
+=
+
+Thanks for reading,=20
+Priyam Mohanty, Jenny Xu [28] & Ceora Ford=20
+
+=
+ Manage your subscriptions [29] to our other newsletters on tech,
+startup=
+s, and programming. Or if TLDR Dev isn't for you, please
+unsubscribe [30]=
+.=20
+
+=20
+
+Links:
+------
+[1] https://tldr.tech/dev?utm_source=3Dtld=
+rdev
+[2] https://advertise.tldr.tech/?utm_source=3Dtldrdev&utm_medium=3Dn=
+ewsletter&utm_campaign=3Dadvertisetopnav
+[3] https://a.tldrnewsletter.com=
+/web-version?ep=3D1&lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763&p=3D92c36212-=
+4926-11f1-acf9-eb9ffa584ee1&pt=3Dcampaign&t=3D1778066968&s=3D22d1c32bd5282c=
+c25252dba9b94db11195168d6d91c94bfbdeda0dab8673f070
+[4] https://www.databr=
+icks.com/blog/10-trillion-samples-day-scaling-beyond-traditional-monitoring=
+-infra-databricks?utm_source=3Dtldrdev
+[5] https://links.tldrnewsletter.c=
+om/Ovfv9R
+[6] https://reflex.dev/blog/computer-use-is-45x-more-expensive-=
+than-structured-apis/?utm_source=3Dtldrdev
+[7] https://idiallo.com/blog/a=
+i-didnt-delete-your-database-you-did?utm_source=3Dtldrdev
+[8] https://www=
+.robert-glaser.de/when-everyone-has-ai-and-the-company-still-learns-nothing=
+/?utm_source=3Dtldrdev
+[9] https://www.oracle.com/database/?source=3D:ad:=
+nw:op:eng:a_nas::RC_WWMK260212P00002:&SC=3D:ad:nw:op:eng:a_nas::RC_WWMK2602=
+12P00002:&utm_source=3Dtldrdev
+[10] https://www.oracle.com/database/?sour=
+ce=3D:ad:nw:op:eng:a_nas::RC_WWMK260212P00002:&SC=3D:ad:nw:op:eng:a_nas::RC=
+_WWMK260212P00002:
+[11] https://www.oracle.com/developer/resources/?sourc=
+e=3D:ad:nw:op:eng:a_nas::RC_WWMK260212P00002:&SC=3D:ad:nw:op:eng:a_nas::RC_=
+WWMK260212P00002:
+[12] https://github.com/cloudflare/agentic-inbox?utm_so=
+urce=3Dtldrdev
+[13] https://docs.airbyte.com/ai-agents/?utm_source=3Dtldr=
+dev
+[14] https://links.tldrnewsletter.com/8xbwSR
+[15] https://expo.dev/=
+blog/the-real-cost-of-react-native-animations-benchmarking-every-approach?u=
+tm_source=3Dtldrdev
+[16] https://tweedegolf.nl/en/blog/237/async-rust-nev=
+er-left-the-mvp-state?utm_source=3Dtldrdev
+[17] https://susam.net/inverse=
+-laws-of-robotics.html?utm_source=3Dtldrdev
+[18] https://www.thatprivacyg=
+uy.com/blog/chrome-silent-nano-install/?utm_source=3Dtldrdev
+[19] https:/=
+/www.dbreunig.com/2026/05/04/10-lessons-for-agentic-coding.html?utm_source=
+=3Dtldrdev
+[20] https://testing.googleblog.com/2026/05/construct-with-col=
+laborators-call-with.html?utm_source=3Dtldrdev
+[21] https://blog.google/i=
+nnovation-and-ai/technology/developers-tools/multi-token-prediction-gemma-4=
+/?utm_source=3Dtldrdev
+[22] https://refer.tldr.tech/d152d89a/3
+[23] htt=
+ps://hub.sparklp.co/sub_7864643ef457/3
+[24] https://advertise.tldr.tech/?=
+utm_source=3Dtldrdev&utm_medium=3Dnewsletter&utm_campaign=3Dadvertisecta
+=
+[25] https://jobs.ashbyhq.com/tldr.tech
+[26] https://jobs.ashbyhq.com/tld=
+r.tech/c227b917-a6a4-40ce-8950-d3e165357871
+[27] https://www.linkedin.com=
+/feed/update/urn:li:activity:7401699691039830016/
+[28] https://www.linked=
+in.com/in/xu-jenny/
+[29] https://tldr.tech/dev/manage?email=3Dmgrand%40ma=
+rkgrand.com
+[30] https://a.tldrnewsletter.com/unsubscribe?ep=3D1&l=3De8d2=
+01ca-3e93-11ed-9a32-0241b9615763&lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763&=
+p=3D92c36212-4926-11f1-acf9-eb9ffa584ee1&pt=3Dcampaign&pv=3D4&spa=3D1778065=
+248&t=3D1778066968&s=3D26f39f2c26c93b5ae36b13ec359f8c5bf5108008a047211a20cd=
+35b130d7ffab
+--Ks053Ika
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html charset=3DUTF-8"><meta charset=3D"UTF-8"><meta name=3D"v=
+iewport" content=3D"width=3Ddevice-width"><meta name=3D"x-apple-disable-mes=
+sage-reformatting"><title>TLDR Dev</title><meta name=3D"color-scheme" conte=
+nt=3D"light dark"><meta name=3D"supported-color-schemes" content=3D"light d=
+ark"><style type=3D"text/css">
+=09=09=09:root {
+=09=09=09=09color-scheme: light dark; supported-color-schemes: light dark;
+=09=09=09}
+=09=09=09
+=09=09=09*,
+=09=09=09*:after,
+=09=09=09*:before {
+=09=09=09=09-webkit-box-sizing: border-box; -moz-box-sizing: border-box; bo=
+x-sizing: border-box;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;
+=09=09=09}
+=09=09=09
+=09=09=09html,
+=09=09=09body,
+=09=09=09.document {
+=09=09=09=09width: 100% !important; height: 100% !important; margin: 0; pad=
+ding: 0;
+=09=09=09}
+=09=09=09
+=09=09=09body {
+=09=09=09=09-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: g=
+rayscale; text-rendering: optimizeLegibility;
+=09=09=09}
+=09=09=09
+=09=09=09div[style*=3D"margin: 16px 0"] {
+=09=09=09=09margin: 0 !important;
+=09=09=09}
+=09=09=09
+=09=09=09table,
+=09=09=09td {
+=09=09=09=09mso-table-lspace: 0pt; mso-table-rspace: 0pt;
+=09=09=09}
+=09=09=09
+=09=09=09table {
+=09=09=09=09border-spacing: 0; border-collapse: collapse; table-layout: fix=
+ed; margin: 0 auto;
+=09=09=09}
+=09=09=09
+=09=09=09img {
+=09=09=09=09-ms-interpolation-mode: bicubic; max-width: 100%; border: 0;
+=09=09=09}
+=09=09=09
+=09=09=09*[x-apple-data-detectors] {
+=09=09=09=09color: inherit !important; text-decoration: none !important;
+=09=09=09}
+=09=09=09
+=09=09=09.x-gmail-data-detectors,
+=09=09=09.x-gmail-data-detectors *,
+=09=09=09.aBn {
+=09=09=09=09border-bottom: 0 !important; cursor: default !important;
+=09=09=09}
+=09=09=09
+=09=09=09.btn {
+=09=09=09=09-webkit-transition: all 200ms ease; transition: all 200ms ease;
+=09=09=09}
+=09=09=09
+=09=09=09.btn:hover {
+=09=09=09=09background-color: #f67575; border-color: #f67575;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09font-family: Arial, Helvetica, sans-serif; font-size: 18px;
+=09=09=09}
+=09=09=09
+=09=09=09@media screen and (max-width: 600px) {
+=09=09=09=09.container {
+=09=09=09=09=09width: 100%; margin: auto;
+=09=09=09=09}
+=09=09=09=09.stack {
+=09=09=09=09=09display: block!important; width: 100%!important; max-width: =
+100%!important;
+=09=09=09=09}
+=09=09=09=09.btn {
+=09=09=09=09=09display: block; width: 100%; text-align: center;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09body,
+=09=09=09p,
+=09=09=09td,
+=09=09=09tr,
+=09=09=09.body,
+=09=09=09table,
+=09=09=09h1,
+=09=09=09h2,
+=09=09=09h3,
+=09=09=09h4,
+=09=09=09h5,
+=09=09=09h6,
+=09=09=09div,
+=09=09=09span {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09body,
+=09=09=09=09p,
+=09=09=09=09td,
+=09=09=09=09tr,
+=09=09=09=09.body,
+=09=09=09=09table,
+=09=09=09=09h1,
+=09=09=09=09h2,
+=09=09=09=09h3,
+=09=09=09=09h4,
+=09=09=09=09h5,
+=09=09=09=09h6,
+=09=09=09=09div,
+=09=09=09=09span {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09a {
+=09=09=09=09color: inherit !important; text-decoration: underline !importan=
+t;
+=09=09=09}
+
+=09=09</style><!--[if mso | ie]>
+=09=09<style type=3D"text/css">
+=09=09=09a {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09a {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09 </style>
+=09=09=09<![endif]--></head><body class=3D"">
+
+
+
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">Coinbase i=
+s reducing its workforce by about 14% to navigate a down market and integra=
+te the efficiency gains provided by AI&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C=
+&nbsp;</div>
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+<br>
+</div>
+
+<table align=3D"center" class=3D"document"><tbody><tr><td valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"container" width=3D"600"><tbody><tr class=3D"inner-body"><td>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr class=3D"header"><td bgcolor=3D"" class=3D"containe=
+r">
+
+<table width=3D"100%"><tbody><tr><td class=3D"container">
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"margin-top: 0px;" width=3D"100%"><tbody><tr><td style=
+=3D"padding: 0px;">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div style=3D"text-align: center;">
+<span style=3D"margin-right: 0px;"><a href=3D"https://tracking.tldrnewslett=
+er.com/CL0/https:%2F%2Ftldr.tech%2Fdev%3Futm_source=3Dtldrdev/1/0100019dfd0=
+ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/4jdSJsYfKvZGoqpEI_PXjBokf=
+WgeBrKT1YJNqXiQyb8=3D452" rel=3D"noopener noreferrer" target=3D"_blank"><sp=
+an>Sign Up</span></a>
+|<span style=3D"margin-right: 2px; margin-left: 2px;"><a href=3D"https://tr=
+acking.tldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_sour=
+ce=3Dtldrdev%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisetopnav/1/0=
+100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/q0RwqzR8iLBk2NH=
+5uSMPFN3-JOF-ewR17zwaYLMBsdU=3D452" rel=3D"noopener noreferrer" target=3D"_=
+blank"><span>Advertise</span></a></span>|<span style=3D"margin-left: 2px;">=
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.tldrnewsle=
+tter.com%2Fweb-version%3Fep=3D1%26lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763=
+%26p=3D92c36212-4926-11f1-acf9-eb9ffa584ee1%26pt=3Dcampaign%26t=3D177806696=
+8%26s=3D22d1c32bd5282cc25252dba9b94db11195168d6d91c94bfbdeda0dab8673f070/1/=
+0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/DJKh2QvyI8WQ8m=
+9u-RiZLk75EgTX7Wlifco5rxwsRls=3D452"><span>View Online</span></a></span>
+<br>
+</span></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"text-=
+align: center;"><span data-darkreader-inline-color=3D"" style=3D"--darkread=
+er-inline-color:#3db3ff; color: rgb(51, 175, 255) !important; font-size: 30=
+px;">T</span><span style=3D"font-size: 30px;"><span data-darkreader-inline-=
+color=3D"" style=3D"color: rgb(232, 192, 96) !important; --darkreader-inlin=
+e-color:#e8c163; font-size:30px;">L</span><span data-darkreader-inline-colo=
+r=3D"" style=3D"color: rgb(101, 195, 173) !important; --darkreader-inline-c=
+olor:#6ec7b2; font-size:30px;">D</span></span><span data-darkreader-inline-=
+color=3D"" style=3D"--darkreader-inline-color:#dd6e6e; color: rgb(220, 107,=
+ 107) !important; font-size: 30px;">R</span>
+<br>
+</td></tr></tbody></table>
+
+<br>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody><tr=
+><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0;=
+">
+<div style=3D"text-align: center;">
+
+<h1><strong>&nbsp;TLDR Dev <span id=3D"date">2026-05-06</span></strong></h1=
+>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody></t=
+body></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr bgcolor=3D""><td class=3D"container">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding: 0px;">
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=91=E2=80=8D=F0=9F=92=BB</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Articles &amp; Tutorials</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.databricks.com%2Fblog%2F10-trillion-samples-day-sca=
+ling-beyond-traditional-monitoring-infra-databricks%3Futm_source=3Dtldrdev/=
+1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/6Ah5F40c0Ld5=
+lPwTDZQyeKpN-4DLEk91zLX_LSIyhFs=3D452">
+                                    <span>
+                                        <strong>10 trillion samples a day: =
+Scaling beyond traditional monitoring infra at Databricks (16 minute read)<=
+/strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Databricks rearchitected its monitoring=
+ infrastructure to handle over 10 trillion samples daily and five billion a=
+ctive timeseries by transitioning to a customized timeseries database calle=
+d Pantheon, which has self-healing and efficient tiered storage. This new a=
+rchitecture also uses an advanced aggregation pipeline to manage metric car=
+dinality and a Lakehouse-native platform named Hydra for high-cardinality t=
+roubleshooting and 50 times cheaper data storage.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2FOvfv9R/1/0100019dfd0ccf3f-ab=
+646887-c637-4cd9-81e6-78aafa8c31d5-000000/YGSSajD1UT95gkptrVmBZ5cwc_h1wGLSF=
+gxWNj7rd_o=3D452">
+                                    <span>
+                                        <strong>Monitoring reliably at scal=
+e (8 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Reliable observability at Airbnb requir=
+es running monitoring workloads on dedicated, isolated clusters to prevent =
+circular dependencies and maintain visibility during production failures. F=
+urthermore, Airbnb separated telemetry from the standard service mesh and i=
+mplemented a meta-monitoring layer with a dead man's switch to make sure th=
+at the observability stack itself remains resilient against network outages=
+ and silent failures.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Freflex.dev%2Fblog%2Fcomputer-use-is-45x-more-expensive-=
+than-structured-apis%2F%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-=
+c637-4cd9-81e6-78aafa8c31d5-000000/JSLfxdEEYD92qNxCI3aGSwQPwIBr26DJp0zk-Fsj=
+NA0=3D452">
+                                    <span>
+                                        <strong>Computer use is 45x More Ex=
+pensive Than Structured APIs (9 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    A benchmark study shows that AI agents =
+using computer vision to navigate web interfaces are 45 times more expensiv=
+e than those using structured APIs, largely due to higher token consumption=
+ and performance variance. While vision-based agents are still necessary fo=
+r third-party software, auto-generating API surfaces for internal tools pro=
+vides a far more efficient and cost-effective deployment strategy.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=A0</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Opinions &amp; Advice</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fidiallo.com%2Fblog%2Fai-didnt-delete-your-database-you-=
+did%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aaf=
+a8c31d5-000000/vgMahRxiMVAIAB2wnmzVlUv1iEKXHLlNDDyxFnGMuhI=3D452">
+                                    <span>
+                                        <strong>AI didn't delete your datab=
+ase, you did (4 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    The accidental deletion of a production=
+ database by an AI agent, which was blamed on technology, actually highligh=
+ted human oversight and a flaw in the system's architecture (a destructive =
+public-facing API). Current AI models are unpredictable and must be viewed =
+as assistants, requiring human accountability and a deep understanding of t=
+he code.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.robert-glaser.de%2Fwhen-everyone-has-ai-and-the-com=
+pany-still-learns-nothing%2F%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab64=
+6887-c637-4cd9-81e6-78aafa8c31d5-000000/kxPU5KBNxHGsM9Qoe1HMHKeIgosETndtYRp=
+KQgVkx-E=3D452">
+                                    <span>
+                                        <strong>When everyone has AI and th=
+e company still learns nothing (9 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    While many organizations gain individua=
+l productivity from AI adoption, these gains often fail to translate into b=
+roader organizational learning because traditional corporate structures are=
+ too slow to capture informal employee discoveries. Companies must shift fr=
+om monitoring basic token usage to tracking decision-making improvements, b=
+uilding feedback mechanisms that transform individual AI experiments into s=
+hared organizational capabilities.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=9A=80</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Launches &amp; Tools</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.oracle.com%2Fdatabase%2F%3Fsource=3D:ad:nw:op:eng:a=
+_nas::RC_WWMK260212P00002:%26SC=3D:ad:nw:op:eng:a_nas::RC_WWMK260212P00002:=
+%26utm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c=
+31d5-000000/Ku_DrCZ2VLg-wQvpVTPM9gwYmi85ogzo10MMibOp-Cc=3D452">
+                                    <span>
+                                        <strong>Stop stitching databases fo=
+r AI agents (Sponsor)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Oracle AI Database acts as a <a href=3D=
+"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.oracle.com%2Fdatab=
+ase%2F%3Fsource=3D:ad:nw:op:eng:a_nas::RC_WWMK260212P00002:%26SC=3D:ad:nw:o=
+p:eng:a_nas::RC_WWMK260212P00002:/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e=
+6-78aafa8c31d5-000000/zi36NUg40k-oPjzCpqAjtL96l0YrhzORqH-eZMHuv1Q=3D452" re=
+l=3D"noopener noreferrer nofollow" target=3D"_blank"><span>unified memory c=
+ore for agents</span></a>. Vector search, relational, JSON, and graph data =
+live together so agents can reason over live enterprise data without extra =
+vector stores, pipelines, or synchronization jobs.
+<br><a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.orac=
+le.com%2Fdeveloper%2Fresources%2F%3Fsource=3D:ad:nw:op:eng:a_nas::RC_WWMK26=
+0212P00002:%26SC=3D:ad:nw:op:eng:a_nas::RC_WWMK260212P00002:/1/0100019dfd0c=
+cf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/XAP-wE2aq_uguiR_GAV7gr-Fl0=
+QQQh31bAXeTWW9TkI=3D452" rel=3D"noopener noreferrer nofollow" target=3D"_bl=
+ank"><span><strong>See how developers build agent memory =E2=86=92</strong>=
+</span></a>
+</span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgithub.com%2Fcloudflare%2Fagentic-inbox%3Futm_source=3D=
+tldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/FSn3=
+uBqQWbCnghrqfNe1TLKQDGD2qIyHCVfUOIrjOuc=3D452">
+                                    <span>
+                                        <strong>Agentic Inbox (GitHub Repo)=
+</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Agentic Inbox is a self-hosted email cl=
+ient and AI assistant running on Cloudflare's serverless infrastructure, us=
+ing Durable Objects and R2 for storage to make sure communication data and =
+attachments remain under the user's direct control. The system includes a b=
+uilt-in AI agent that generates draft replies requiring manual approval.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fdocs.airbyte.com%2Fai-agents%2F%3Futm_source=3Dtldrdev/=
+1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/SOWBsX14DFtO=
+A5o3z6l4zYPEGvxPWVTnCITVciL_dh4=3D452">
+                                    <span>
+                                        <strong>Airbyte Agents (Website)</s=
+trong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Airbyte Agents is a data and context la=
+yer for AI agents. It gives your agents real-time access to business data t=
+hrough open-source, type-safe connectors, managed credentials, and low-late=
+ncy search.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=8E=81</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><strong><h1>Miscellaneous</h1></strong><=
+/div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Flinks.tldrnewsletter.com%2F8xbwSR/1/0100019dfd0ccf3f-ab=
+646887-c637-4cd9-81e6-78aafa8c31d5-000000/xih9DEJdxIgrv0-uvOKToH8LGDqGS8AfM=
+sDho-Va0PQ=3D452">
+                                    <span>
+                                        <strong>Building a leaner and faste=
+r Coinbase (7 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Coinbase is reducing its workforce by a=
+bout 14% to navigate a down market and integrate the efficiency gains provi=
+ded by AI. The organization plans to flatten its structure to a maximum of =
+five layers, requiring all leaders to act as both managers and active indiv=
+idual contributors.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fexpo.dev%2Fblog%2Fthe-real-cost-of-react-native-animati=
+ons-benchmarking-every-approach%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-a=
+b646887-c637-4cd9-81e6-78aafa8c31d5-000000/-xidMBJRButCxyeHWzkchDU2UisxK5oJ=
+2bFy_25dzCE=3D452">
+                                    <span>
+                                        <strong>The real cost of React Nati=
+ve animations: benchmarking every approach (11 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Benchmarking various React Native anima=
+tion libraries show that standard approaches often consume the frame budget=
+ through repetitive shadow tree commits, leading to performance stutters. N=
+ative-driven solutions eliminate this overhead by offloading animations to =
+system render servers, while worklet-based libraries are necessary for comp=
+lex, gesture-driven interactions.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Ftweedegolf.nl%2Fen%2Fblog%2F237%2Fasync-rust-never-left=
+-the-mvp-state%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9=
+-81e6-78aafa8c31d5-000000/l_E5n1YTlPwz8oeClnPZdrXA60yxWfRYQB1O1CNHKJo=3D452=
+">
+                                    <span>
+                                        <strong>Async Rust never left the M=
+VP state (13 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Async Rust currently introduces binary =
+bloat on microcontrollers because compiler-generated state machines are not=
+ yet true zero-cost abstractions. A formal project goal and funding are bei=
+ng sought to integrate compiler optimizations that collapse identical state=
+s and remove unnecessary overhead, so that these abstractions can be brough=
+t closer to their intended efficiency.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=E2=9A=
+=A1</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Quick Links</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fsusam.net%2Finverse-laws-of-robotics.html%3Futm_source=
+=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/m=
+j7ZNWxOeUOYPu0QC7PsXFoK7ylwmd9lsH7kMLwEGro=3D452">
+                                    <span>
+                                        <strong>Three Inverse Laws of AI an=
+d Robotics (8 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    The "Three Inverse Laws of Robotics" fr=
+amework protects society from uncritical acceptance of generative AI by pro=
+hibiting anthropomorphism and blind trust in machine output, asserting that=
+ humans must remain fully accountable for AI-driven outcomes.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.thatprivacyguy.com%2Fblog%2Fchrome-silent-nano-inst=
+all%2F%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78=
+aafa8c31d5-000000/wrkguxVwBj-Yb51OO_nmhixf7vVzl--FrpvkjzVGfqQ=3D452">
+                                    <span>
+                                        <strong>Google Chrome silently inst=
+alls a 4 GB AI model on your device without consent (29 minute read)</stron=
+g>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Google Chrome is reportedly installing =
+the 4 GB Gemini Nano AI model on millions of devices without user consent.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.dbreunig.com%2F2026%2F05%2F04%2F10-lessons-for-agen=
+tic-coding.html%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab646887-c637-4cd=
+9-81e6-78aafa8c31d5-000000/Px93pzvPXRlbKSx0C8GgUGLSmIU34krn-pVOwyzoBp0=3D45=
+2">
+                                    <span>
+                                        <strong>10 Lessons for Agentic Codi=
+ng (4 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Devs should use AI for fast implementat=
+ion and automation while focusing their human expertise on testing, documen=
+tation, and high-value architectural decisions.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Ftesting.googleblog.com%2F2026%2F05%2Fconstruct-with-col=
+laborators-call-with.html%3Futm_source=3Dtldrdev/1/0100019dfd0ccf3f-ab64688=
+7-c637-4cd9-81e6-78aafa8c31d5-000000/2K67RgqxoFMT3sLKLua7R9_SL_bAgLWuiqcZg-=
+eOd2s=3D452">
+                                    <span>
+                                        <strong>Construct with Collaborator=
+s, Call with Work (2 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Pass an object's stable, identity-defin=
+ing dependencies (collaborators) to its constructor and its variable, per-o=
+peration parameters (work) to its methods.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fblog.google%2Finnovation-and-ai%2Ftechnology%2Fdevelope=
+rs-tools%2Fmulti-token-prediction-gemma-4%2F%3Futm_source=3Dtldrdev/1/01000=
+19dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/jhu2pN5Zyd-7cN1ip3r=
+QzTZO_0AsYMIBeHxSsenAKjs=3D452">
+                                    <span>
+                                        <strong>Accelerating Gemma 4: faste=
+r inference with multi-token prediction drafters (6 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    New Multi-Token Prediction (MTP) drafte=
+rs for Gemma 4 models use a speculative decoding architecture to achieve up=
+ to a 3x faster inference for developers without any degradation in output =
+quality or reasoning logic.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Love TLDR? Tell your friends and get rewards!
+</p>
+</td></tr>
+<tr><td class=3D"container" style=3D"padding: 0px 10px 15px;">
+<div class=3D"text-block">
+Share your referral link below with friends to get free TLDR swag!
+</div>
+</td></tr>
+<tr><td align=3D"left" style=3D"padding: 10px;">
+<div class=3D"text-block">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Frefer.tldr.t=
+ech%2Fd152d89a%2F3/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-=
+000000/vVRtypVPSrmaZSwHyiC-4LLZPHy1FSqxotvzvlccTbc=3D452" style=3D"color: #=
+464ba4; text-decoration: underline;">https://refer.tldr.tech/d152d89a/3</a>
+</div>
+</td></tr>
+<tr></tr>
+<tr><td align=3D"left" style=3D"padding:5px 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fhub.sparklp.=
+co%2Fsub_7864643ef457%2F3/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa=
+8c31d5-000000/Rg903CJ6R7m_vV-TuLN-W7X4A98HT-Bn0aSB9v-cgPk=3D452" style=3D"f=
+ont-size: 16px; line-height: 1.6;  padding: 10px 0; display: inline-block; =
+ text-decoration: underline;"><span style=3D"mso-text-raise:13pt; text-deco=
+ration: underline;">Track your referrals here.</span></a>
+</td></tr></tbody></table>
+
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to advertise in TLDR? =F0=9F=93=B0
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+If your company is interested in reaching an audience of web developers and=
+ engineering decision makers, you may want to <a href=3D"https://tracking.t=
+ldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_source=3Dtld=
+rdev%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisecta/1/0100019dfd0c=
+cf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/nutX4FXREqe300XhMpDmpvBhlr=
+2MM6j8U4WasigAOck=3D452"><strong><span>advertise with us</span></strong></a=
+>.
+</div>
+<br>
+
+<!-- New "Want to work at TLDR?" section -->
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to work at TLDR? =F0=9F=92=BC
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-00=
+0000/8eSjmD6dKP-RSHxUTXSyKPI671sFJi39YOPsZaN4_2o=3D452" rel=3D"noopener nor=
+eferrer" style=3D"color: #0000EE; text-decoration: underline;" target=3D"_b=
+lank"><strong>Apply here</strong></a>,
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech%2Fc227b917-a6a4-40ce-8950-d3e165357871/1/0100019dfd0ccf3f-=
+ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/tguKZVSVZ2E99KQJSbiQZzWjI2iNid7=
+pILLVoFvt6fU=3D452" rel=3D"noopener noreferrer" style=3D"color: #0000EE; te=
+xt-decoration: underline;" target=3D"_blank"><strong>create your own role</=
+strong></a> or send a friend's resume to <a href=3D"mailto:jobs@tldr.tech" =
+style=3D"color: #0000EE; text-decoration: underline;">jobs@tldr.tech</a> an=
+d get $1k if we hire them! TLDR is one of <a href=3D"https://tracking.tldrn=
+ewsletter.com/CL0/https:%2F%2Fwww.linkedin.com%2Ffeed%2Fupdate%2Furn:li:act=
+ivity:7401699691039830016%2F/1/0100019dfd0ccf3f-ab646887-c637-4cd9-81e6-78a=
+afa8c31d5-000000/MsgEUJOwoU08ZstE_KDKwTArLDB5L71SdTxZYcvrgo4=3D452" rel=3D"=
+noopener noreferrer" style=3D"color: #0000EE; text-decoration: underline;" =
+target=3D"_blank"><strong>Inc.'s Best Bootstrapped businesses</strong></a> =
+of 2025.
+</div>
+<br>
+
+<div class=3D"text-block">
+If you have any comments or feedback, just respond to this email!
+<br>
+<br> Thanks for reading,
+<br>
+<span>Priyam Mohanty</span>, <a href=3D"https://tracking.tldrnewsletter.com=
+/CL0/https:%2F%2Fwww.linkedin.com%2Fin%2Fxu-jenny%2F/1/0100019dfd0ccf3f-ab6=
+46887-c637-4cd9-81e6-78aafa8c31d5-000000/Z6eTE_2zvaXiX8TF7mqEYe0Wz9oU9LY2Kb=
+35Fx-9WWU=3D452"><span>Jenny Xu</span></a> &amp; <span>Ceora Ford</span>
+<br>
+<br>
+</div>
+<br>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div class=3D"text-block" id=3D"testing-id">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Ftldr.tech%2F=
+dev%2Fmanage%3Femail=3Dmgrand%2540markgrand.com/1/0100019dfd0ccf3f-ab646887=
+-c637-4cd9-81e6-78aafa8c31d5-000000/8foFz6F-cC2N3eItkpCWhQ8_iM-kSRol9nqkFSH=
+kFI8=3D452">Manage your subscriptions</a> to our other newsletters on tech,=
+ startups, and programming. Or if TLDR Dev isn't for you, please <a href=3D=
+"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.tldrnewsletter.com%2=
+Funsubscribe%3Fep=3D1%26l=3De8d201ca-3e93-11ed-9a32-0241b9615763%26lc=3Ddb4=
+43a9d-4006-11ed-9a32-0241b9615763%26p=3D92c36212-4926-11f1-acf9-eb9ffa584ee=
+1%26pt=3Dcampaign%26pv=3D4%26spa=3D1778065248%26t=3D1778066968%26s=3D26f39f=
+2c26c93b5ae36b13ec359f8c5bf5108008a047211a20cd35b130d7ffab/1/0100019dfd0ccf=
+3f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/ZMX1SwFUqN62pwVRQNIu8b7S000r=
+VHQibCIMKLOnQ20=3D452">unsubscribe</a>.
+<br>
+
+</div>
+</td></tr></tbody></table>
+
+
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+
+
+
+<img alt=3D"" src=3D"http://tracking.tldrnewsletter.com/CI0/0100019dfd0ccf3=
+f-ab646887-c637-4cd9-81e6-78aafa8c31d5-000000/vOpVyT-Q8KPfaT8dh7sGF9DmFcUBa=
+I3eJl_5y8Bpyes=3D452" style=3D"display: none; width: 1px; height: 1px;">
+</body></html>
+--Ks053Ika--

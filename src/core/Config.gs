@@ -648,7 +648,10 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
     // NationBuilder (political campaigns and civic organizations)
     'nationbuilder.com'
   ];
-  var set = {};
+  // Object.create(null) so a registered domain that happens to match an
+  // Object.prototype property name (e.g. a hypothetical "constructor.com")
+  // cannot resolve to the inherited function via prototype lookup.
+  var set = Object.create(null);
   s.forEach(function (v) { set[v] = true; });
   return set;
 }());
@@ -707,7 +710,8 @@ var WELL_KNOWN_CONSUMER_DOMAINS_SET = (function () {
     // ── Healthcare & Insurance ────────────────────────────────────────────
     'aetna.com', 'humana.com', 'cigna.com', 'anthem.com'
   ];
-  var set = {};
+  // Object.create(null) so prototype property names cannot bleed into lookups.
+  var set = Object.create(null);
   s.forEach(function (v) { set[v] = true; });
   return set;
 }());
@@ -790,7 +794,12 @@ var PUBLIC_SUFFIXES_SET = (function () {
     // ── 4. Hosting-platform effective TLDs ────────────────────────────────────
     'github.io', 'gitlab.io', 'vercel.app', 'netlify.app'
   ];
-  var set = {};
+  // Object.create(null) is critical here: PUBLIC_SUFFIXES_SET is queried with
+  // single domain labels (e.g. PUBLIC_SUFFIXES_SET[label]), and a label that
+  // happens to be an Object.prototype property name (most plausibly the real
+  // English word "constructor") would otherwise resolve to the inherited
+  // method and be misidentified as a public suffix.
+  var set = Object.create(null);
   s.forEach(function (v) { set[v] = true; });
   return set;
 }());
@@ -811,7 +820,8 @@ var EMBEDDED_SUFFIX_SKIP_SET = (function () {
     'info', 'name', 'pro',
     'online', 'store', 'tech', 'site', 'club', 'tv'
   ];
-  var set = {};
+  // Object.create(null) — same prototype-property concern as PUBLIC_SUFFIXES_SET.
+  var set = Object.create(null);
   s.forEach(function (v) { set[v] = true; });
   return set;
 }());
