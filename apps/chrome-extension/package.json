@@ -10,5 +10,8 @@
   },
   "devDependencies": {
     "esbuild": "^0.21.0"
+  },
+  "dependencies": {
+    "postal-mime": "^2.7.4"
   }
 }

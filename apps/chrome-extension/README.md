@@ -4,10 +4,10 @@ A Chrome Extension that runs the Forensic Email detection engine directly in you
 browser when you use Gmail. The same engine that powers the Google Workspace Add-on
 and CLI analyzes each email locally in the extension's service worker.
 
-**Current status:** Phase 2 — OAuth sign-in is wired up. The toolbar popup signs in
-with Google, displays the signed-in email address, and supports sign-out with cached-
-token reuse on subsequent clicks. Full analysis (Phase 3) and inline risk icons
-(Phase 5) are not yet implemented.
+**Current status:** Phase 3 — end-to-end analysis is wired up. Opening an email in
+Gmail triggers OAuth-authenticated Gmail API fetch → postal-mime parsing → full
+8-module detection engine → JSON result displayed in the right rail. Inline risk
+icons (Phase 5) and the full sidebar UI (Phase 4) are not yet implemented.
 
 ## Features (planned)
 
@@ -61,6 +61,9 @@ manifest.json          MV3 manifest
 background/
   service-worker.js    Service worker entry point and message router
   auth.js              chrome.identity OAuth helpers
+  gmail-api.js         Gmail REST API wrapper (messages.get, threads.get)
+  mime-parser.js       postal-mime wrapper — decodes raw base64url messages
+  analyze.js           emailData construction + analyzeEmailLocally call
 content/
   main.js              Content script — DOM injection entry point
   sidebar/

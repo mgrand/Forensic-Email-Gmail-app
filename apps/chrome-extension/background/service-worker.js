@@ -1,10 +1,32 @@
 'use strict';
 
 import { getAuthToken, fetchUserEmail, removeToken, getStatus } from './auth.js';
+import { fetchRawMessage, fetchLatestMessageId } from './gmail-api.js';
+import { analyzeMessage } from './analyze.js';
+
+// Load the detection engine into global scope. importScripts is synchronous,
+// so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
+// message handler fires. URL is resolved relative to the extension root.
+importScripts('core-bundle.js');
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
 });
+
+// Calls fn(token), retrying once after clearing a stale cached token on 401.
+async function withAuthRetry(fn) {
+  let token = await getAuthToken(false);
+  if (!token) throw new Error('Not signed in. Click the extension icon to sign in.');
+  try {
+    return await fn(token);
+  } catch (err) {
+    if (err.code !== 401) throw err;
+    await removeToken(token);
+    token = await getAuthToken(false);
+    if (!token) throw new Error('Session expired. Click the extension icon to sign in again.');
+    return fn(token);
+  }
+}
 
 async function handleMessage(message) {
   switch (message.type) {
@@ -19,13 +41,19 @@ async function handleMessage(message) {
 
     case 'SIGN_OUT': {
       let token;
-      try {
-        token = await getAuthToken(false);
-      } catch {
-        return { status: 'signed_out' };
-      }
+      try { token = await getAuthToken(false); } catch { /* already signed out */ }
       if (token) await removeToken(token);
       return { status: 'signed_out' };
+    }
+
+    case 'ANALYZE_MESSAGE': {
+      const { threadId, messageId: explicitMsgId } = message;
+      return withAuthRetry(async (token) => {
+        const msgId = explicitMsgId || await fetchLatestMessageId(threadId, token);
+        const raw   = await fetchRawMessage(msgId, token);
+        const result = await analyzeMessage(raw);
+        return { status: 'ok', result, messageId: msgId };
+      });
     }
 
     default:
