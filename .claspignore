@@ -8,6 +8,9 @@ tests/**
 test-emails/**
 test-specs/**
 
+# Chrome extension — separate surface, not deployed to Apps Script
+apps/**
+
 # Node.js artefacts
 node_modules/**
 

@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Forensic Email",
+  "version": "0.2.0",
+  "description": "Analyze Gmail messages for phishing and remove tracking pixels and redirect links.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon16.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "permissions": ["identity", "storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://gmail.googleapis.com/*"
+  ],
+  "content_scripts": [{
+    "matches": ["https://mail.google.com/*"],
+    "js": ["content/main.js"],
+    "css": ["content/sidebar/sidebar.css", "content/inline/inline-icons.css"],
+    "run_at": "document_idle"
+  }],
+  "oauth2": {
+    "client_id": "REPLACE_WITH_CLIENT_ID.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.readonly"]
+  },
+  "web_accessible_resources": [{
+    "resources": ["content/sidebar/sidebar.html"],
+    "matches": ["https://mail.google.com/*"]
+  }]
+}

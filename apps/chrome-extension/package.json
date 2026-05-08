@@ -1,0 +1,14 @@
+{
+  "name": "forensic-email-chrome-extension",
+  "version": "0.1.0",
+  "description": "Forensic Email Chrome Extension — Gmail phishing analysis in the browser.",
+  "type": "module",
+  "scripts": {
+    "build": "node build/build.mjs",
+    "watch": "node build/build.mjs --watch",
+    "package": "node build/build.mjs && cd dist && zip -r ../forensic-email.zip . && cd .."
+  },
+  "devDependencies": {
+    "esbuild": "^0.21.0"
+  }
+}

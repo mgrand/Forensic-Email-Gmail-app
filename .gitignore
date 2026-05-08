@@ -7,6 +7,10 @@
 # Node / CLASP dependencies
 node_modules/
 
+# Chrome extension build output
+apps/chrome-extension/dist/
+apps/chrome-extension/forensic-email.zip
+
 # Jest coverage output
 tests/coverage/
 
