@@ -82,10 +82,9 @@ function copyStatic() {
     join(extRoot, 'content', 'sidebar', 'sidebar.html'),
     join(dist, 'content', 'sidebar', 'sidebar.html')
   );
-  copyFileSync(
-    join(extRoot, 'content', 'sidebar', 'sidebar.css'),
-    join(dist, 'content', 'sidebar', 'sidebar.css')
-  );
+  // sidebar.css is bundled into content/main.js via esbuild's text loader
+  // (it lives inside the Shadow DOM, so the manifest's content_scripts.css
+  // is the wrong place for it — those styles would leak into Gmail).
   copyFileSync(
     join(extRoot, 'content', 'inline', 'inline-icons.css'),
     join(dist, 'content', 'inline', 'inline-icons.css')
@@ -106,6 +105,9 @@ const buildOptions = {
   format: 'iife',
   target: 'chrome120',
   logLevel: 'info',
+  // Allow JS modules to import .css files as plain strings (used by
+  // content/sidebar/sidebar.js to inject scoped styles into a Shadow DOM).
+  loader: { '.css': 'text' },
 };
 
 // ─── Build or watch ─────────────────────────────────────────────────────────

@@ -1,14 +1,7 @@
 'use strict';
 
-// Matches Gmail URL hashes that indicate a specific email/thread is open.
-// Handles patterns like #inbox/THREAD_ID, #label/NAME/THREAD_ID, etc.
-// Thread IDs are lowercase hex strings, typically 16 characters.
-const EMAIL_HASH_RE = /^#(?:[^/]+\/)+([0-9a-f]{8,})(?:[?&].*)?$/;
-
-function getOpenThreadId() {
-  const m = EMAIL_HASH_RE.exec(window.location.hash);
-  return m ? m[1] : null;
-}
+import { startStateDetector, onStateChange, STATE } from './state-detector.js';
+import { mountSidebar } from './sidebar/sidebar.js';
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -22,66 +15,52 @@ function sendMessage(msg) {
   });
 }
 
-// Finds or creates the result div inside Gmail's right rail.
-function getOrCreateResultDiv() {
-  let div = document.getElementById('fe-result');
-  if (div) return div;
-  const rail = document.querySelector('[role="complementary"]');
-  if (!rail) return null;
-  div = document.createElement('div');
-  div.id = 'fe-result';
-  div.style.cssText = [
-    'padding:8px',
-    'font-size:11px',
-    'font-family:monospace',
-    'white-space:pre-wrap',
-    'overflow-wrap:anywhere',
-    'max-height:60vh',
-    'overflow-y:auto',
-    'border-top:1px solid #e0e0e0',
-  ].join(';');
-  rail.prepend(div);
-  return div;
+let sidebarApi   = null;
+let currentThreadId = null;
+// Monotonically increasing token used to ignore stale analysis responses when
+// the user navigates between emails before the previous request returns.
+let analysisToken = 0;
+
+function ensureSidebar() {
+  if (!sidebarApi) sidebarApi = mountSidebar();
+  return sidebarApi;
 }
 
-let lastThreadId = null;
+async function analyzeAndShow(threadId) {
+  const sidebar = ensureSidebar();
+  sidebar.setLoading();
 
-async function analyzeCurrentEmail() {
-  const threadId = getOpenThreadId();
-
-  // Not an email view, or the same thread is already showing.
-  if (!threadId || threadId === lastThreadId) return;
-  lastThreadId = threadId;
-
-  const div = getOrCreateResultDiv();
-  if (div) div.textContent = 'Analyzing…';
-
+  const myToken = ++analysisToken;
   try {
     const response = await sendMessage({ type: 'ANALYZE_MESSAGE', threadId });
-    if (!div) return;
-    if (response.status === 'error') {
-      div.textContent = 'Error: ' + response.message;
+    if (myToken !== analysisToken) return;
+    if (!response) {
+      sidebar.setError('Empty response from analyzer.');
+    } else if (response.status === 'error') {
+      sidebar.setError(response.message || 'Analyzer reported an error.');
+    } else if (response.result) {
+      sidebar.setResult(response.result);
     } else {
-      div.textContent = JSON.stringify(response.result, null, 2);
+      sidebar.setError('Unexpected response from analyzer.');
     }
   } catch (err) {
-    if (div) div.textContent = 'Error: ' + err.message;
+    if (myToken !== analysisToken) return;
+    sidebar.setError(err.message);
   }
 }
 
-// Debounce DOM mutations — Gmail mutates aggressively during navigation.
-let debounceTimer = null;
-function scheduleCheck() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(analyzeCurrentEmail, 100);
-}
-
-const observer = new MutationObserver(scheduleCheck);
-observer.observe(document.body, { childList: true, subtree: true });
-
-// Also re-check on popstate/hashchange in case MutationObserver fires before
-// the hash has settled.
-window.addEventListener('hashchange', scheduleCheck);
+onStateChange(({ state, threadId }) => {
+  if (state === STATE.EMAIL_OPEN) {
+    if (threadId === currentThreadId) return;
+    currentThreadId = threadId;
+    analyzeAndShow(threadId);
+  } else {
+    // Cancel any in-flight analysis updates and hide the sidebar.
+    currentThreadId = null;
+    analysisToken++;
+    if (sidebarApi) sidebarApi.hide();
+  }
+});
 
 console.log('[Forensic Email] Content script loaded on:', window.location.href);
-analyzeCurrentEmail();
+startStateDetector();
