@@ -18,6 +18,7 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - [How it works](#how-it-works)
 - [Permissions](#permissions)
 - [Project structure](#project-structure)
+- [Chrome Extension](#chrome-extension)
 - [Limitations](#limitations)
 
 ---
@@ -467,6 +468,35 @@ tests/               Jest test runner and supporting libraries
                      cards-context.js — loads core/ + gmail-addon/Cards.gs + Settings.gs
                      main-context.js  — loads all src/ files for end-to-end trigger tests
   mocks/             card-service.js, gmail-app.js, properties-service.js, logger.js
+```
+
+---
+
+## Chrome Extension
+
+A Chrome Extension version of Forensic Email runs the same detection engine directly in your browser when you use Gmail on the web. It offers two capabilities the Google Workspace Add-on cannot:
+
+- **Inline risk icons** — a colored dot (gray LOW · yellow MEDIUM · orange HIGH · red CRITICAL) appears next to every conversation row in the Gmail inbox list, not just on the email currently open.
+- **Active DOM cleanup** — tracking pixels (1×1 images) are removed from the rendered email before they load, and redirect-tracker `href`s are rewritten to show the real destination.
+
+All analysis still runs locally — the extension's service worker calls the identical `analyzeEmailLocally()` entry point that the add-on and CLI use, against a message fetched via the Gmail REST API.
+
+### Building and installing
+
+```bash
+cd apps/chrome-extension
+npm install
+npm run build          # produces dist/
+# then: chrome://extensions → Developer mode → Load unpacked → select dist/
+```
+
+A one-time OAuth setup in Google Cloud Console is required to register a Chrome App client ID. See `apps/chrome-extension/README.md` for the full walkthrough.
+
+### Packaging
+
+```bash
+cd apps/chrome-extension
+npm run package        # builds dist/ and zips it to forensic-email.zip
 ```
 
 ---
