@@ -1,0 +1,12 @@
+{
+  "_description": "Costco order confirmation — emailtracking.email-messaging.com click-tracker must not trigger Anchor Text Mismatch; should emit Opaque Redirect Tracking URL instead",
+  "email": "legitimate/Your Costco.com Order Number 1283586495 is Confirmed..eml",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Opaque Redirect Tracking URL" }
+      ],
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}

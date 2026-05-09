@@ -293,7 +293,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 542;
+var BUILD_NUMBER = 543;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -646,7 +646,9 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
     // Salsa Labs (nonprofit / political advocacy platform)
     'salsalabs.org', 'salsalabs.com',
     // NationBuilder (political campaigns and civic organizations)
-    'nationbuilder.com'
+    'nationbuilder.com',
+    // email-messaging.com (ESP click-tracking domain used by Costco and others)
+    'email-messaging.com'
   ];
   // Object.create(null) so a registered domain that happens to match an
   // Object.prototype property name (e.g. a hypothetical "constructor.com")
