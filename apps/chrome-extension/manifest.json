@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Forensic Email",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Analyze Gmail messages for phishing and remove tracking pixels and redirect links.",
   "icons": {
     "16": "icons/icon16.png",

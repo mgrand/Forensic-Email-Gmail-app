@@ -179,17 +179,14 @@ function checkLinks(links, trustState) {
     //    Skip links already flagged as URL shorteners (separate, higher-severity check).
     //    Skip social sharing intents (e.g. twitter.com/intent, facebook.com/sharer).
     if (!isShortener && !_isSocialShareIntent(linkDomain, urlLower)) {
-      var afterHost = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
-      // Match embedded URLs with any mix of literal and percent-encoded colon/slashes:
-      //   https://...  https%3A%2F%2F...  https:%2F%2F...  https%3A//...
-      // Capture the target host so registered domains can be compared.
-      var embeddedMatch = afterHost.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
-      if (embeddedMatch) {
-        var targetHost = embeddedMatch[1];
+      // Delegate to the shared helper so the Chrome extension's link-rewriter.js
+      // uses the same extraction logic without duplicating the regex.
+      var redirectTarget = _extractRedirectTarget(url);
+      if (redirectTarget) {
         // Suppress when tracker and target share the same registered domain (eTLD+1)
         // — e.g. click.amazon.com → www.amazon.com is first-party, not a threat.
-        if (_registeredDomain(linkDomain) !== _registeredDomain(targetHost)) {
-          redirectTrackingLinks.push({ url: url, text: text, tracker: linkDomain, target: targetHost });
+        if (_registeredDomain(linkDomain) !== _registeredDomain(redirectTarget.host)) {
+          redirectTrackingLinks.push({ url: url, text: text, tracker: linkDomain, target: redirectTarget.host });
         }
       }
     }
@@ -489,4 +486,27 @@ function _isSocialShareIntent(domain, urlLower) {
     }
   }
   return false;
+}
+
+// Returns { host, url } when `url` is a redirect-tracker (i.e. its path/query
+// embeds a target HTTP(S) URL), or null otherwise.
+//   host — lowercase target hostname (for registered-domain comparison)
+//   url  — decoded, case-preserved target URL (ready to use as a new href)
+// Module-scope so the Chrome extension's link-rewriter.js can call it via the
+// core bundle without duplicating the regex.
+function _extractRedirectTarget(url) {
+  if (!url) return null;
+  var lower      = String(url).toLowerCase();
+  var afterHost  = lower.replace(/^https?:\/\/[^/?#:]+/, '');
+  // Match embedded URLs with any mix of literal and percent-encoded colon/slashes.
+  var m = afterHost.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
+  if (!m) return null;
+  // Re-extract from the original (case-preserved) URL so path/query characters
+  // keep their original casing after decoding.
+  var rawPrefix   = String(url).match(/^https?:\/\/[^/?#:]+/i);
+  if (!rawPrefix) return null;
+  var rawAfterHost = String(url).slice(rawPrefix[0].length);
+  var rawMatch    = rawAfterHost.match(/https?(?::|%3A|%3a)(?:\/\/|%2F%2F|%2f%2f)[^\s]+/);
+  var target      = rawMatch ? decodeURIComponent(rawMatch[0].replace(/&amp;/g, '&')) : null;
+  return { host: m[1], url: target };
 }

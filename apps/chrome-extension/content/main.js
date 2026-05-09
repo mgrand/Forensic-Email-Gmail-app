@@ -4,6 +4,7 @@ import { startStateDetector, onStateChange, STATE } from './state-detector.js';
 import { mountSidebar } from './sidebar/sidebar.js';
 import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
+import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -42,11 +43,16 @@ async function analyzeAndShow(threadId) {
       sidebar.setError(response.message || 'Analyzer reported an error.');
     } else if (response.result) {
       sidebar.setResult(response.result);
-      // Pixel removal runs after the result is displayed so risk indicators
-      // reflect the original email, not the cleaned version.
-      startPixelRemover((count) => {
-        sidebar.setModifications({ pixelsRemoved: count });
-      });
+      // Both modifiers run after the result is displayed so risk indicators
+      // reflect the original email, not the cleaned version. Local counters
+      // accumulate independently and are merged into a single sidebar update.
+      let modPixels = 0;
+      let modLinks  = 0;
+      function updateMods() {
+        sidebar.setModifications({ pixelsRemoved: modPixels, linksRewritten: modLinks });
+      }
+      startPixelRemover((count) => { modPixels = count; updateMods(); });
+      startLinkRewriter((count) => { modLinks  = count; updateMods(); });
     } else {
       sidebar.setError('Unexpected response from analyzer.');
     }
@@ -62,9 +68,11 @@ onStateChange(({ state, threadId }) => {
     if (threadId === currentThreadId) return;
     currentThreadId = threadId;
     stopPixelRemover();
+    stopLinkRewriter();
     analyzeAndShow(threadId);
   } else if (state === STATE.INBOX_LIST) {
     stopPixelRemover();
+    stopLinkRewriter();
     currentThreadId = null;
     analysisToken++;
     if (sidebarApi) sidebarApi.hide();
@@ -72,6 +80,7 @@ onStateChange(({ state, threadId }) => {
   } else {
     stopInlineIcons();
     stopPixelRemover();
+    stopLinkRewriter();
     currentThreadId = null;
     analysisToken++;
     if (sidebarApi) sidebarApi.hide();

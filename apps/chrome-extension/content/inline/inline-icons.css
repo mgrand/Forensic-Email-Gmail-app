@@ -16,6 +16,16 @@ td.fe-dot-cell {
   cursor: default;
 }
 
+/* Badge inserted after rewritten tracking-redirect links (Phase 7). */
+.fe-rewritten-badge {
+  font-size: 10px;
+  color: #1a73e8;
+  cursor: default;
+  margin-left: 2px;
+  vertical-align: super;
+  user-select: none;
+}
+
 @keyframes fe-pulse {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.25; }

@@ -287,21 +287,27 @@ export function mountSidebar() {
   // Creates or updates the Modifications section in the current result view.
   // Called after startPixelRemover reports removals — safe to call multiple
   // times as the count grows (e.g. lazy-rendered images removed over time).
-  function setModifications({ pixelsRemoved = 0 } = {}) {
-    if (pixelsRemoved <= 0) return;
+  // Creates or updates the Modifications section with the current removal counts.
+  // Safe to call multiple times as counts grow (lazy-rendered content, thread
+  // expansion). No-op when both counts are zero.
+  function setModifications({ pixelsRemoved = 0, linksRewritten = 0 } = {}) {
+    if (pixelsRemoved <= 0 && linksRewritten <= 0) return;
     let section = root.querySelector('.fe-modifications');
     if (!section) {
       section = el('div', { className: 'fe-modifications' });
       const legal = root.querySelector('.fe-legal');
       root.insertBefore(section, legal || null);
     }
-    const label = pixelsRemoved === 1
-      ? '1 tracking pixel removed'
-      : pixelsRemoved + ' tracking pixels removed';
-    section.replaceChildren(
-      el('div', { className: 'fe-section-title', text: 'Modifications' }),
-      el('div', { className: 'fe-mod-item', text: '🛡️ ' + label }),
-    );
+    const items = [el('div', { className: 'fe-section-title', text: 'Modifications' })];
+    if (pixelsRemoved > 0) {
+      const label = pixelsRemoved === 1 ? '1 tracking pixel removed' : pixelsRemoved + ' tracking pixels removed';
+      items.push(el('div', { className: 'fe-mod-item', text: '🛡️ ' + label }));
+    }
+    if (linksRewritten > 0) {
+      const label = linksRewritten === 1 ? '1 redirect link rewritten' : linksRewritten + ' redirect links rewritten';
+      items.push(el('div', { className: 'fe-mod-item', text: '✎ ' + label }));
+    }
+    section.replaceChildren(...items);
   }
 
   function show() { host.style.display = 'block'; }
