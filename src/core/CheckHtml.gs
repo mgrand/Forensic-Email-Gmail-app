@@ -1,5 +1,45 @@
 // CheckHtml.gs — Module 8: HTML Manipulation
 
+// Matches layout-spacer filenames that are NOT tracking pixels (F3 filter).
+// Module-scope so the Chrome extension's pixel-remover.js can use it via the
+// core bundle without duplicating the pattern.
+var SPACER_FILENAME_RE =
+  /^(?:spacer|blank|clear|transparent|empty|placeholder|dot)\.[a-z]{2,4}$/;
+
+// Returns true when imgAttrs (a plain {width, height, style, alt, src} object)
+// represents a 1×1 tracking pixel that passes all three false-positive filters.
+// Shared by checkHtmlManipulation (HTML tokenizer path) and the Chrome
+// extension's pixel-remover.js (live DOM path) so both surfaces stay in lockstep.
+function _isTrackingPixelAttrs(imgAttrs) {
+  // Primary gate: both HTML dimension attributes must equal 1 (leading zeros ok).
+  var w = (imgAttrs['width']  || '').trim();
+  var h = (imgAttrs['height'] || '').trim();
+  if (!(/^0*1$/.test(w) && /^0*1$/.test(h))) return false;
+
+  // [F1] CSS dimension override — inline style can expand a 1×1 attribute.
+  var styleVal  = (imgAttrs['style'] || '');
+  var cssWMatch = styleVal.match(/\bwidth\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
+  var cssHMatch = styleVal.match(/\bheight\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
+  if (cssWMatch && (cssWMatch[2] === '%' || parseFloat(cssWMatch[1]) > 1)) return false;
+  if (cssHMatch && (cssHMatch[2] === '%' || parseFloat(cssHMatch[1]) > 1)) return false;
+
+  // [F2] Meaningful alt text — real words indicate a described, visible image.
+  // Entity-decode before splitting so &nbsp; / &#8203; do not register as words.
+  var altText = (imgAttrs['alt'] || '')
+    .replace(/&(?:[a-zA-Z]{1,10}|#x?[\da-fA-F]{1,6});/g, ' ')
+    .trim();
+  if (altText && altText.split(/\s+/).some(function(word) { return word.length > 1; })) return false;
+
+  // [F3] Innocuous spacer filename — legitimate layout images, not beacons.
+  var src = (imgAttrs['src'] || '').toLowerCase().trim();
+  if (src && src.indexOf('data:') !== 0) {
+    var srcFilename = src.replace(/[?#].*$/, '').replace(/^.*[/\\]/, '');
+    if (SPACER_FILENAME_RE.test(srcFilename)) return false;
+  }
+
+  return true;
+}
+
 function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   trustState = trustState || {};
   var indicators = [];
@@ -305,9 +345,6 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   // it; it often describes the image) and should count against the
   // "image-only" heuristic to avoid false positives on emails that have good
   // image descriptions but little body text.
-  var SPACER_FILENAME_RE =
-    /^(?:spacer|blank|clear|transparent|empty|placeholder|dot)\.[a-z]{2,4}$/;
-
   var pixelCount = 0;
   var pixelImgs  = [];
   var imgCount   = 0;
@@ -324,32 +361,10 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
       altWords += alt.split(/\s+/).filter(function(w) { return w.length > 2; }).length;
     }
 
-    // [F] Tracking pixel: both width and height HTML attributes equal 1
-    var w = (imgAttrs['width']  || '').trim();
-    var h = (imgAttrs['height'] || '').trim();
-    if (!(/^0*1$/.test(w) && /^0*1$/.test(h))) return;
-
-    // [F1] CSS dimension override: if inline style specifies a width or height
-    // greater than 1 (or a percentage), the image renders at a non-trivial
-    // size and is a layout element, not a tracking pixel.
-    var styleVal  = (imgAttrs['style'] || '');
-    var cssWMatch = styleVal.match(/\bwidth\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
-    var cssHMatch = styleVal.match(/\bheight\s*:\s*(\d+(?:\.\d+)?)\s*(%|px|em|rem|pt|vw|vh|ch|ex)?/i);
-    if (cssWMatch && (cssWMatch[2] === '%' || parseFloat(cssWMatch[1]) > 1)) return;
-    if (cssHMatch && (cssHMatch[2] === '%' || parseFloat(cssHMatch[1]) > 1)) return;
-
-    // [F2] Meaningful alt text: any real words indicate a described, visible
-    // image. Real tracking pixels have empty or absent alt attributes.
-    var altText = (imgAttrs['alt'] || '').replace(ENTITY_RE, ' ').trim();
-    if (altText && altText.split(/\s+/).some(function(word) { return word.length > 1; })) return;
-
-    // [F3] Innocuous filename: well-known spacer image names used in
-    // table-based email layout. Skip data URIs (no filename to check).
-    var src = (imgAttrs['src'] || '').toLowerCase().trim();
-    if (src && src.indexOf('data:') !== 0) {
-      var srcFilename = src.replace(/[?#].*$/, '').replace(/^.*[/\\]/, '');
-      if (SPACER_FILENAME_RE.test(srcFilename)) return;
-    }
+    // [F] Delegate to the shared helper for the three false-positive filters
+    // (CSS override, alt text, spacer filename). The same function is used by
+    // the Chrome extension's pixel-remover.js so both surfaces stay in lockstep.
+    if (!_isTrackingPixelAttrs(imgAttrs)) return;
 
     pixelCount++;
     pixelImgs.push({ html: tok.raw });

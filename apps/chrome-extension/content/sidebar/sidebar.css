@@ -114,6 +114,16 @@
 .fe-badge-info        { color: #0277BD; }
 .fe-badge-allowlisted { color: #2E7D32; }
 
+.fe-modifications {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
+}
+.fe-mod-item {
+  color: #2E7D32;
+  font-size: 12px;
+}
+
 .fe-legal {
   margin-top: 12px;
   padding-top: 8px;

@@ -3,6 +3,7 @@
 import { getAuthToken, fetchUserEmail, removeToken, getStatus } from './auth.js';
 import { fetchRawMessage, fetchLatestMessageId } from './gmail-api.js';
 import { analyzeMessage } from './analyze.js';
+import { getCachedResults, setCachedResult, evictStaleEntries } from './cache.js';
 
 // Load the detection engine into global scope. importScripts is synchronous,
 // so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
@@ -11,6 +12,11 @@ importScripts('core-bundle.js');
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
+  evictStaleEntries().catch(() => {});
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  evictStaleEntries().catch(() => {});
 });
 
 // Calls fn(token), retrying once after clearing a stale cached token on 401.
@@ -53,6 +59,26 @@ async function handleMessage(message) {
         const raw   = await fetchRawMessage(msgId, token);
         const result = await analyzeMessage(raw);
         return { status: 'ok', result, messageId: msgId };
+      });
+    }
+
+    // Batch cache lookup — no auth required, returns immediately from storage.
+    case 'GET_CACHED_RESULTS': {
+      const results = await getCachedResults(message.threadIds || []);
+      return { status: 'ok', results };
+    }
+
+    // Cache-aware analysis for inbox-list inline icons.
+    case 'ANALYZE_THREAD': {
+      const { threadId } = message;
+      const cached = (await getCachedResults([threadId]))[threadId];
+      if (cached) return { status: 'ok', result: cached, cached: true };
+      return withAuthRetry(async (token) => {
+        const msgId  = await fetchLatestMessageId(threadId, token);
+        const raw    = await fetchRawMessage(msgId, token);
+        const result = await analyzeMessage(raw);
+        await setCachedResult(threadId, result);
+        return { status: 'ok', result, cached: false, messageId: msgId };
       });
     }
 

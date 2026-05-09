@@ -284,8 +284,28 @@ export function mountSidebar() {
     );
   }
 
+  // Creates or updates the Modifications section in the current result view.
+  // Called after startPixelRemover reports removals — safe to call multiple
+  // times as the count grows (e.g. lazy-rendered images removed over time).
+  function setModifications({ pixelsRemoved = 0 } = {}) {
+    if (pixelsRemoved <= 0) return;
+    let section = root.querySelector('.fe-modifications');
+    if (!section) {
+      section = el('div', { className: 'fe-modifications' });
+      const legal = root.querySelector('.fe-legal');
+      root.insertBefore(section, legal || null);
+    }
+    const label = pixelsRemoved === 1
+      ? '1 tracking pixel removed'
+      : pixelsRemoved + ' tracking pixels removed';
+    section.replaceChildren(
+      el('div', { className: 'fe-section-title', text: 'Modifications' }),
+      el('div', { className: 'fe-mod-item', text: '🛡️ ' + label }),
+    );
+  }
+
   function show() { host.style.display = 'block'; }
   function hide() { host.style.display = 'none'; }
 
-  return { show, hide, setLoading, setResult, setError };
+  return { show, hide, setLoading, setResult, setError, setModifications };
 }

@@ -2,6 +2,8 @@
 
 import { startStateDetector, onStateChange, STATE } from './state-detector.js';
 import { mountSidebar } from './sidebar/sidebar.js';
+import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
+import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -40,6 +42,11 @@ async function analyzeAndShow(threadId) {
       sidebar.setError(response.message || 'Analyzer reported an error.');
     } else if (response.result) {
       sidebar.setResult(response.result);
+      // Pixel removal runs after the result is displayed so risk indicators
+      // reflect the original email, not the cleaned version.
+      startPixelRemover((count) => {
+        sidebar.setModifications({ pixelsRemoved: count });
+      });
     } else {
       sidebar.setError('Unexpected response from analyzer.');
     }
@@ -51,11 +58,20 @@ async function analyzeAndShow(threadId) {
 
 onStateChange(({ state, threadId }) => {
   if (state === STATE.EMAIL_OPEN) {
+    stopInlineIcons();
     if (threadId === currentThreadId) return;
     currentThreadId = threadId;
+    stopPixelRemover();
     analyzeAndShow(threadId);
+  } else if (state === STATE.INBOX_LIST) {
+    stopPixelRemover();
+    currentThreadId = null;
+    analysisToken++;
+    if (sidebarApi) sidebarApi.hide();
+    startInlineIcons();
   } else {
-    // Cancel any in-flight analysis updates and hide the sidebar.
+    stopInlineIcons();
+    stopPixelRemover();
     currentThreadId = null;
     analysisToken++;
     if (sidebarApi) sidebarApi.hide();
