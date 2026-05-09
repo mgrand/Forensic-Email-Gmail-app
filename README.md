@@ -433,17 +433,18 @@ appsscript.json      Apps Script manifest — scopes, triggers, add-on config
 .clasp.json          CLASP config — scriptId and rootDir → ./src
 src/
   core/              Pure analysis engine — zero Apps Script API references
-    Config.gs          Shared constants, domain lists, pattern groups, and CONFIG thresholds
+    Config.gs          Shared constants, domain lists, pattern groups, CONFIG thresholds,
+                       DETECTION_MODULES registry, and TRUST_KEYS prefixes
     BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
     Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
     CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
     CheckRouting.gs    Module 2 — Email Routing
     CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-    CheckLinks.gs      Module 4 — Suspicious Links
+    CheckLinks.gs      Module 4 — Suspicious Links; exports _extractRedirectTarget()
     CheckUrgency.gs    Module 5 — Urgency & Threat Language
     CheckCredentials.gs  Module 6 — Credential Harvesting
     CheckAttachments.gs  Module 7 — Dangerous Attachments
-    CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
+    CheckHtml.gs       Module 8 — HTML Manipulation; exports _isTrackingPixelAttrs()
   gmail-addon/       Apps Script add-on — triggers, cards, settings, trust state I/O
     Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
     Cards.gs           All CardService card/widget builders
@@ -455,7 +456,44 @@ apps/
   cli/               Command-line analysis tool (Node.js, not pushed to Apps Script)
     forensic-email-cli.js  Analyzes a .eml file and prints a formatted threat report
     package.json
-icons/               Add-on icons (16×16, 48×48, 128×128)
+  chrome-extension/  Chrome Extension (Manifest V3) — Gmail analysis in the browser
+    manifest.json      MV3 manifest — permissions, oauth2 block, content scripts
+    background/
+      service-worker.js  Entry point and message router
+      auth.js            chrome.identity OAuth wrapper with 401-retry logic
+      gmail-api.js       Gmail REST API — messages.get (raw) + threads.get
+      mime-parser.js     postal-mime wrapper — decodes raw base64url messages
+      analyze.js         emailData construction + analyzeEmailLocally call
+      cache.js           chrome.storage.local result cache (30-day TTL, LRU-1000)
+    content/
+      main.js            Bootstraps state detection, sidebar, icons, modifiers,
+                         and storage-change listener for live settings propagation
+      state-detector.js  URL hash + MutationObserver state machine
+      sidebar/           Shadow DOM sidebar — setLoading / setResult / setError /
+                         setModifications / hide API
+      inline/            Inbox-list risk icons — batch cache lookup, queued analysis
+      modifier/
+        pixel-remover.js   Removes 1×1 tracking images from rendered email bodies;
+                           calls _isTrackingPixelAttrs() from core-bundle.js
+        link-rewriter.js   Rewrites redirect-tracker hrefs to real destinations;
+                           calls _extractRedirectTarget() from core-bundle.js
+    popup/             Toolbar popup — sign-in status, open options link
+    options/           Options page — module toggles, DOM mod toggle,
+                       trust list management, sign-out
+    shared/
+      settings.js        chrome.storage.sync wrapper for module toggles and DOM
+                         modification flag (mirrors gmail-addon/Settings.gs)
+      trust-state.js     chrome.storage.sync wrapper for trust state (mirrors
+                         gmail-addon/TrustState.gs); uses TRUST_KEYS from core-bundle.js
+    build/
+      build.mjs          esbuild script — concatenates src/core/*.gs into
+                         core-bundle.js; bundles and copies to dist/
+      package.mjs        Cross-platform zip packager → forensic-email.zip
+      test.mjs           Delegates npm test to the project-level Jest suite
+    store/
+      description.txt    Chrome Web Store listing description
+    dist/              Build output (gitignored) — load as unpacked extension
+icons/               Shared icons (16×16, 48×48, 128×128) — used by add-on and extension
 test-emails/         .eml fixture files used by the test suite (not pushed to Apps Script)
   phishing/          Known phishing and malicious email samples
   legitimate/        Known-good emails for false-positive regression tests
@@ -463,6 +501,8 @@ test-emails/         .eml fixture files used by the test suite (not pushed to Ap
 test-specs/          JSON spec files — one per test scenario (auto-discovered by Jest)
 tests/               Jest test runner and supporting libraries
   specs/             all-specs.test.js, cards.test.js, main.test.js, disclaimer.test.js
+    extension/       Chrome extension smoke tests — _isTrackingPixelAttrs,
+                     _extractRedirectTarget
   lib/               email-loader.js, spec-loader.js, matcher.js
   setup/             context.js — loads core/ files for module tests
                      cards-context.js — loads core/ + gmail-addon/Cards.gs + Settings.gs
