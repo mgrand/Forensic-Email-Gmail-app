@@ -5,7 +5,10 @@ import { mountSidebar } from './sidebar/sidebar.js';
 import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
-import { getDomModificationEnabled } from '../shared/settings.js';
+import { getDomModificationEnabled, DOM_MOD_KEY } from '../shared/settings.js';
+
+// DETECTION_MODULES and TRUST_KEYS are globals from core-bundle.js (content script).
+/* global DETECTION_MODULES, TRUST_KEYS */
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -89,6 +92,42 @@ onStateChange(({ state, threadId }) => {
     if (sidebarApi) sidebarApi.hide();
   }
 });
+
+// ─── Settings / trust propagation ───────────────────────────────────────────
+// When the options page changes module settings or trust state, re-analyze
+// the currently open email so the sidebar reflects the new configuration
+// without requiring the user to navigate away and back.
+{
+  const moduleKeys   = new Set(DETECTION_MODULES.map(m => m.key));
+  const trustPrefixes = Object.values(TRUST_KEYS);
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync') return;
+
+    let analysisAffected = false;
+    let domModDisabled   = false;
+
+    for (const k of Object.keys(changes)) {
+      if (moduleKeys.has(k)) {
+        analysisAffected = true;
+      } else if (trustPrefixes.some(p => k.startsWith(p))) {
+        analysisAffected = true;
+      } else if (k === DOM_MOD_KEY && changes[k].newValue === 'false') {
+        domModDisabled = true;
+      }
+    }
+
+    if (analysisAffected && currentThreadId !== null) {
+      stopPixelRemover();
+      stopLinkRewriter();
+      analyzeAndShow(currentThreadId);
+    } else if (domModDisabled && currentThreadId !== null) {
+      stopPixelRemover();
+      stopLinkRewriter();
+      if (sidebarApi) sidebarApi.setModifications({ pixelsRemoved: 0, linksRewritten: 0 });
+    }
+  });
+}
 
 console.log('[Forensic Email] Content script loaded on:', window.location.href);
 startStateDetector();
