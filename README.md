@@ -1,6 +1,11 @@
 # Forensic Email
 
-A Google Workspace Add-on that appears in Gmail's native sidebar panel and analyzes emails for security threats using a built-in rule-based detection engine. Open any email and get an instant risk assessment — no API key required, no data sent to external services.
+Forensic Email analyzes Gmail messages for phishing, impersonation, and social engineering using a built-in rule-based detection engine. It ships as two surfaces that share the same detection code:
+
+- A **Google Workspace Add-on** that appears in Gmail's native sidebar panel — no installation beyond the add-on itself, works on any device where you use Gmail.
+- A **Chrome Extension** that runs directly in your browser — adds inline risk icons on every inbox row and actively removes tracking pixels and rewrites redirect links as you read email.
+
+All analysis runs locally inside the add-on's Apps Script runtime or the extension's service worker. No email content is sent to any external service, and no API key is required.
 
 ---
 
@@ -25,12 +30,21 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 
 ## Features
 
-- **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
-- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail — such as a domain name — and decided that, for that particular value, the indicated risk is not actually a problem
+**Both surfaces**
+- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail and decided it is not a real threat for that value
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
-- **Module toggles** — enable or disable individual checks via ⚙ Settings
+- **Module toggles** — enable or disable individual checks in Settings
+- **No API key required** — analysis runs locally; no email content is transmitted to any external service
+
+**Google Workspace Add-on**
+- **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
 - **Full email analysis** — long emails are initially analyzed up to 10,000 characters; click "Analyze full email" to scan the complete body
-- **No API key required** — all analysis runs locally inside Apps Script; no email content leaves Google's infrastructure
+
+**Chrome Extension**
+- **Inline risk icons** — colored dot on every inbox row so you can spot suspicious messages before opening them
+- **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
+- **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
+- **Result cache** — analyzed results cached locally for 30 days; inbox icons reappear instantly on return visits
 
 ---
 
@@ -314,12 +328,13 @@ Use `/release` in Claude Code to be guided through steps 1–3 interactively.
 
 ## Testing
 
-The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are four categories of tests:
+The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are five categories of tests:
 
 - **Spec-driven module tests** (`all-specs.test.js`) run the detection modules against real `.eml` files. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
 - **Card-building tests** (`cards.test.js`) verify `buildResultCard`, `buildHomepageCard`, and `buildSettingsCard` render the correct widget structure, including indicator widgets, "View Elements"/"View Links" buttons, toggle switches, and status messages.
 - **Disclaimer tests** (`disclaimer.test.js`) verify the disclaimer section shows the correct text variant based on whether threat indicators were found.
 - **Main trigger tests** (`main.test.js`) verify `onGmailMessage`, `onHomepage`, `onSettings`, and `_extractLinks` — covering trigger wiring, link extraction, mailto/javascript skip rules, and the link cap.
+- **Chrome Extension smoke tests** (`specs/extension/core-globals.test.js`) verify that `_isTrackingPixelAttrs` and `_extractRedirectTarget` — the shared globals the extension content scripts call from `core-bundle.js` — behave correctly across all false-positive filter cases.
 
 ### Setup
 
@@ -418,11 +433,22 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 
 ## Permissions
 
+### Google Workspace Add-on
+
 | OAuth Scope | Reason |
 |---|---|
 | `gmail.addons.execute` | Required to run as a Gmail Add-on |
 | `gmail.readonly` | Read email subject, sender, body, headers, and attachments for analysis |
 | `calendar.readonly` | Required by the Google Workspace Add-ons platform |
+
+### Chrome Extension
+
+| Permission | Reason |
+|---|---|
+| `identity` | `chrome.identity` OAuth flow — requests a `gmail.readonly` token on first use |
+| `storage` | `chrome.storage.sync` for module settings and trust state; `chrome.storage.local` for the 30-day analysis cache |
+| Host permission: `https://mail.google.com/*` | Content scripts run on Gmail pages |
+| Host permission: `https://gmail.googleapis.com/*` | Service worker fetches raw messages via the Gmail REST API |
 
 ---
 
