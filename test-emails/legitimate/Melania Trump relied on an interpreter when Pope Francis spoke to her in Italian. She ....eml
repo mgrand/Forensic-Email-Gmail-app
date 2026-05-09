@@ -1,0 +1,1370 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:481a:b0:50f:aea5:c785 with SMTP id fb26csp1973200qtb;
+        Mon, 4 May 2026 14:03:54 -0700 (PDT)
+X-Received: by 2002:a05:620a:1a22:b0:8f2:a656:1d8c with SMTP id af79cd13be357-8fd17863e02mr1717330785a.38.1777928634609;
+        Mon, 04 May 2026 14:03:54 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1777928634; cv=none;
+        d=google.com; s=arc-20240605;
+        b=H27/hEuFx54tZVvj6i9Y6soLPPiC+ym+bDepdnAYl3tapb4ggxnc7rJDZCmqEs9uq2
+         8SUkMmfZoVDi7DOzj4CUNVVAuIHpxTzpIv/jLBE8NrZ09VJGgukQw68zZEhSJXqSCSyO
+         jdG39+ucQx2/IxmPVeQs0RZEKIMK9rwJsH84EvIQIBYs3857fo3kXPbgRF8CotPJdbH9
+         lS454OOQCWOW21X7PGj+SrJGOO+RZ2++I6sLEeUMxn6+Hryz0pXqQlPyCksfMQK0/SU0
+         ihj0pIapxt6PSoLTAPwIJekvRvSK0/p6/DpuomOrlYAKNXrS/zV9yHx4CZ02HCJ1LClx
+         2C5w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=message-id:date:list-unsubscribe:subject:to:from:mime-version
+         :dkim-signature;
+        bh=QhcXqU85tEZCQxQDRTp9Lbhmk458Y73oWL3ew2xza+o=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=b/DZY90qs1gB5DWE1naWJKEkqteSActy3BsNMotDbn4329YS3D9CD7x7FxvlmTKEbd
+         H24uCoyVifhgCRY6BqqW9z1nOXzHRHDx/zM6D+eX73XQd1vxLXuigP/dxrnhq8FwqIfH
+         aaPPTIg0sTPamgSzghF3yATYq7IYZBkvaltsFBmEJjqlvcauVh28ANwfzHL19aVi+gx/
+         1YWgZzaHn96tOOtCnrymrloLQRvDT+UsWoYdeEYesWDFijCDzS79X0DOVZlykcsuc4GP
+         KjhGXdLEbap6PNC/feF74FgWJY0vMhbXVpol2FjJKEoaUo24sY5Ncuwk0bulaA8QUCLG
+         reDA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@quora.com header.s=pigeon header.b=VHommEqB;
+       spf=pass (google.com: domain of noreply@quora.com designates 18.214.110.147 as permitted sender) smtp.mailfrom=noreply@quora.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=quora.com
+Return-Path: <noreply@quora.com>
+Received: from o52.pigeon.quora.com (o52.pigeon.quora.com. [18.214.110.147])
+        by mx.google.com with ESMTPS id af79cd13be357-8fc2938d427si1363023085a.124.2026.05.04.14.03.54
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 04 May 2026 14:03:54 -0700 (PDT)
+Received-SPF: pass (google.com: domain of noreply@quora.com designates 18.214.110.147 as permitted sender) client-ip=18.214.110.147;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@quora.com header.s=pigeon header.b=VHommEqB;
+       spf=pass (google.com: domain of noreply@quora.com designates 18.214.110.147 as permitted sender) smtp.mailfrom=noreply@quora.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=quora.com
+Received: 
+	by pigeon-at-10005 (OpenSMTPD) with ESMTP id 7ee3e861
+	for <mgrand@markgrand.com>;
+	Mon, 4 May 2026 21:03:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=quora.com; h=
+	content-type:mime-version:from:to:subject:list-unsubscribe:date
+	:message-id; s=pigeon; bh=QhcXqU85tEZCQxQDRTp9Lbhmk458Y73oWL3ew2
+	xza+o=; b=VHommEqBgFet+UPcwVirAprjm+HZRLb6rwZZN3mTQi4Bh9z0sGuyZE
+	d/hHqYV1p2aQiWLNd3s1HZmmZrmlQejfca3ydZL+jdatSBMeDBCYbPbAw0P29FjM
+	1+bATkc3w3QNEZyryp/E0mrYd7N8Gc2qJj8N0r9SVI8Y2z5Oc/SZBnn6Ioi8WjIc
+	AlMbO7r2PFsqyzSdxBXp8lql+PcehZ/gs+A2y6bwGWwGI4qjuWWgiI42QCy0fcY0
+	+OqLnhGWUhqf2MZS5yXEBGqRFHgJY2sJitPJlUmtWOHoBwySRr26r7rFRHyE+uln
+	w0DatrVhTNYN9Xa71PBZJVC1OMDwyAzA==
+Content-Type: multipart/alternative;
+ boundary="===============7856686127979898354=="
+MIME-Version: 1.0
+From: Quora Digest <english-personalized-digest@quora.com>
+To: mgrand@markgrand.com
+Subject: =?utf-8?q?Melania_Trump_relied_on_an_interpreter_when_Pope_Francis_spoke_to_?=
+ =?utf-8?q?her_in_Italian=2E_She_=2E=2E=2E?=
+List-Unsubscribe: <https://www.quora.com/email_optout/qemail_unsubscribe?email_track_id=e9a08d171b3c4ac38284b8cb5affbef9&ish=1&t=1777928633823356&token=73aec73a45cf3d2647a17a389443d68a1b150fc82f01fdd1a657061e8d821480c7aee53e9cc749a043d8046be5807ba5e942b7c209b14a8737dc2e6f913160c5&type=2&uid=82909522>
+X-CID: 0WqKj91VVvldI-hJICyU9k7arnN-zstb89Z7ZPb2O18vsrL12OIHTFZMxLt8BJXsfEr3Rsyb4tCjxJt36At-u_iOCo-rEZcSTr-BtkSF8Sb3JsMe7TMb7b8ki-XCdCz4_86VIOzcsh6dpMnC_FqM0wABAgA=
+Date: Mon, 04 May 2026 21:03:54 +0000
+Message-ID: <0WqKj91VVvldI-hJICyU9k7arnN-zstb89Z7ZPb2O18vsrL12OIHTFZMxLt8BJXsfEr3Rsyb4tCjxJt36At-u_iOCo-rEZcSTr-BtkSF8Sb3JsMe7TMb7b8ki-XCdCz4_86VIOzcsh6dpMnC_FqM0wABAgA=@t1.msgid.quoramail.com>
+X-SMTPAPI: =?utf-8?q?=7B=22unique=5Fargs=22=3A_=7B=22Message-ID=22=3A_=22=3C0WqKj91VVvl?=
+ =?utf-8?q?dI-hJICyU9k7arnN-zstb89Z7ZPb2O18vsrL12OIHTFZMxLt8BJXsfEr3Rsyb4tCj?=
+ =?utf-8?q?xJt36At-u=5FiOCo-rEZcSTr-BtkSF8Sb3JsMe7TMb7b8ki-XCdCz4=5F86VIOzcs?=
+ =?utf-8?q?h6dpMnC=5FFqM0wABAgA=3D=40t1=2Emsgid=2Equoramail=2Ecom=3E=22=2C_?=
+ =?utf-8?q?=22account=22=3A_=22digest=22=2C_=22email=5Ftype=22=3A_2=2C_=22ip?=
+ =?utf-8?q?=5Fpool=22=3A_=22main=22=2C_=22X-QMSG=22=3A_=229yJgUP5daeNIyuBp84?=
+ =?utf-8?q?DwZ0kDkfG0GemV5QUN5O6hUe4OkU3M=5Fzns-IyMCZzBVa=5F3tr0ZQj3X9u8K-wR?=
+ =?utf-8?q?jjiPnVrGx5KggVI2DI0mZNQsqTrC-DobpUnccSYoMm6HiwOoVI=5FQX-0NWkhr8w7?=
+ =?utf-8?q?nIlruf064Kn9xyqQ606XU0HHN5EVIYoDEqkeJPhR8xv1DaES0QwevetenKkZrWFmU?=
+ =?utf-8?q?x9hURfEHNVK9PGashxoYzj22rM76JJ0uaQ5led834lOgJF1mA93dMkvg2CrOXRT1k?=
+ =?utf-8?q?2zWmfdUxs0q8vLYx4EkVpumkiN1dIz2eZftBlDSJ7djoBC-4CbxqIpGp0-YIQe-5i?=
+ =?utf-8?q?Tw7vcJbPKnndv-1WbM8PEFSP8T7u8Twnu68SL7qC7QMN4rUbs8VGxfa3=5FyLemAv?=
+ =?utf-8?q?CVqzsuwRhFSKnLt5jW6tISJ8LDqps83CEjRkAGK2OAg1Q0xKoaGAlb7LtPijwZHGR?=
+ =?utf-8?q?kJ2h=5FKxa9c22QjIEIXUq6uThfP7VXwT3Zn3ZSNwE2g5rVAt88JhlfdDluX0fnAB?=
+ =?utf-8?q?cWgAPfZr0=5FN4JORN-HueGNKAATouV-3D2wquHaxIyxKaZ8mX9FNHLvo6ge-zodz?=
+ =?utf-8?q?y8L4sj2pbcicGZc5ViH5LNJxWzRmvYZUAAQIA=22=7D=2C_=22category=22=3A_?=
+ =?utf-8?q?=5B=22account=5Fdigest=22=2C_=22email=5Ftype=5F2=22=2C_=22ip=5Fpo?=
+ =?utf-8?q?ol=5Fmain=22=5D=2C_=22filters=22=3A_=7B=22bypass=5Flist=5Fmanagem?=
+ =?utf-8?q?ent=22=3A_=7B=22settings=22=3A_=7B=22enable=22=3A_1=7D=7D=7D=2C_?=
+ =?utf-8?q?=22ip=5Fpool=22=3A_=22main=22=7D?=
+X-QMSG: =?utf-8?q?9yJgUP5daeNIyuBp84DwZ0kDkfG0GemV5QUN5O6hUe4OkU3M=5Fzns-IyMCZzBVa?=
+ =?utf-8?q?=5F3tr0ZQj3X9u8K-wRjjiPnVrGx5KggVI2DI0mZNQsqTrC-DobpUnccSYoMm6Hiw?=
+ =?utf-8?q?OoVI=5FQX-0NWkhr8w7nIlruf064Kn9xyqQ606XU0HHN5EVIYoDEqkeJPhR8xv1Da?=
+ =?utf-8?q?ES0QwevetenKkZrWFmUx9hURfEHNVK9PGashxoYzj22rM76JJ0uaQ5led834lOgJF?=
+ =?utf-8?q?1mA93dMkvg2CrOXRT1k2zWmfdUxs0q8vLYx4EkVpumkiN1dIz2eZftBlDSJ7djoBC?=
+ =?utf-8?q?-4CbxqIpGp0-YIQe-5iTw7vcJbPKnndv-1WbM8PEFSP8T7u8Twnu68SL7qC7QMN4r?=
+ =?utf-8?q?Ubs8VGxfa3=5FyLemAvCVqzsuwRhFSKnLt5jW6tISJ8LDqps83CEjRkAGK2OAg1Q0?=
+ =?utf-8?q?xKoaGAlb7LtPijwZHGRkJ2h=5FKxa9c22QjIEIXUq6uThfP7VXwT3Zn3ZSNwE2g5r?=
+ =?utf-8?q?VAt88JhlfdDluX0fnABcWgAPfZr0=5FN4JORN-HueGNKAATouV-3D2wquHaxIyxKa?=
+ =?utf-8?q?Z8mX9FNHLvo6ge-zodzy8L4sj2pbcicGZc5ViH5LNJxWzRmvYZUAAQIA?=
+
+--===============7856686127979898354==
+Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+Top stories for Mark
+
+-----
+
+
+
+Melania Trump relied on an interpreter when Pope Francis spoke to her in It=
+alian. She needed a translator to talk with children at a French hospital. =
+She=E2=80=99s been here for nearly 30 years & can barely s...
+
+
+
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&al_pri=3D8&aoid=3Daj1=
+gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbe=
+f9&uid=3D93XZqkynOYB
+
+-----
+Question: What was a red flag that made you stop talking to a person immedi=
+ately?
+
+
+Answer from Meg Meltz
+
+
+I was pretty good friends with a guy at work named Bob. We=E2=80=99d have l=
+unch together sometimes and tell each about our lives, laugh at each other=
+=E2=80=99s jokes, stuff like that. But=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwyfDF8MzQ1MDM5OTMwIn0%3D&al_pri=3D8&aoid=3Dz=
+3QFNjlj6Dh&aoty=3D1&aty=3D4&cp=3D2&et=3D2&id=3De9a08d171b3c4ac38284b8cb5aff=
+bef9&uid=3D93XZqkynOYB
+-----
+Question: Are the Michelin tires sold at Costco really different from those=
+ at regular tire shops, or is it just a marketing thing?
+
+
+Answer from OpenBlueprint
+
+
+Try to price-match Costco=E2=80=99s Michelin tires at a local shop and you =
+will fail. Outside of warehouse clubs, those specific tire models technical=
+ly do not exist.
+However, the=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwzfDF8MTQ3Nzc0MzkwNTIxMTk4NCJ9&al_pri=3D8&ao=
+id=3D4GxDkC8Wqim&aoty=3D1&aty=3D4&cp=3D3&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB
+-----
+Question: Do bankers treat you differently if your bank account has a large=
+ balance?
+
+
+Answer from Arron T. Morgan
+
+
+This just happened to me recently, I decided to get a credit card to use in=
+ case of emergencys so I went to my bank and applied for a card, it was den=
+ied. When I asked why=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw0fDF8MTQ3Nzc0Mzg2MDg4OTI3NyJ9&al_pri=3D8&ao=
+id=3D8LPknCD8t8m&aoty=3D1&aty=3D4&cp=3D4&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB
+-----
+Question: What do doctors see when they look at a patient's body?
+
+
+Answer from Tara Sotelo
+
+
+Soooo....I'm a bowel and bladder nurse at the VA.  Basically...I've seen mo=
+re male genitalia than the average human.  Men, as you probably know, are v=
+ery sensitive about t=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw1fDF8MTgzNzcwMjAifQ%3D%3D&al_pri=3D8&aoid=
+=3Dzb2gIG8sW0y&aoty=3D1&aty=3D4&cp=3D5&et=3D2&id=3De9a08d171b3c4ac38284b8cb=
+5affbef9&uid=3D93XZqkynOYB
+-----
+A Russian Su-34 is Shot Down Over Ukraine
+
+Both pilots ejected, but fell behind Ukrainian lines.
+To save the 2 valuable pilots, Russian frontline commanders immediately ass=
+embled all available assets in the region, and within the hour, dozens ...
+
+
+
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D8&aoid=3D8Pj=
+rz2kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbe=
+f9&uid=3D93XZqkynOYB
+
+-----
+Question: Why do PhD holders in the UK often avoid using the "Dr" title soc=
+ially, and is it the same in other countries?
+
+
+Answer from James W. Hoover
+
+
+I think it=E2=80=99s fairly common everywhere in the English-speaking world=
+. I only use =E2=80=9CDr=E2=80=9D for documents exchanged between myself an=
+d other professors.
+
+One reason is that outsi=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw3fDF8MTQ3Nzc0MzkwMTQ5MTA3NiJ9&al_pri=3D8&ao=
+id=3DbVyGJSaE3cy&aoty=3D1&aty=3D4&cp=3D7&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB
+-----
+Question: What did they use for toilet paper in the Old West?
+
+
+Answer from William Black
+
+
+My dad used to tell this same joke all the time, I finally got to tell it d=
+uring COVID. A guy called Sears and said he wanted to order some toilet pap=
+er. The lady said =E2=80=9CYo=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw4fDF8MTQ3Nzc0MzY5NTUwMzg0NCJ9&al_pri=3D8&ao=
+id=3DoHmbTKPJDbi&aoty=3D1&aty=3D4&cp=3D8&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB
+-----
+Question: I just saw an illegal Puerto Rican server at a restaurant. As an =
+American, do I have the right to call ICE to deport him back to his country?
+
+
+Answer from Alison Oliver
+
+
+Let just imagine that this person was an immigrant for a minute. They are h=
+alf way through their application process for citizenship and just trying t=
+o make an honest livi=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw5fDF8MTQ3Nzc0MzkwMTMyNDA4NCJ9&al_pri=3D8&ao=
+id=3DFBBUHonKvWu&aoty=3D1&aty=3D4&cp=3D9&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB
+-----
+
+
+A few months ago, I had a colonoscopy after finding out I had polyps that n=
+eeded to be removed. I was sent to a colorectal surgeon, and during the che=
+ck, he noticed something that didn=E2=80=99t look normal, ...
+
+
+
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D8&ao=
+id=3Ddk83pLa934D&aoty=3D4&aty=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b=
+8cb5affbef9&uid=3D93XZqkynOYB
+
+-----
+Question: Is it true that death by inhaling nitrogen is really painless con=
+sidering U.S. plans to introduce using this gas for death sentence executio=
+ns and would you vote for its usage in this case?
+
+
+Answer from Terry Dinerman
+
+
+After 40 years in Industrial Safety, I can say with some authority, that af=
+ter reviewing dozens of fatality reports from exposure to Nitrogen Rich or =
+100% Nitrogen atmosph=20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMXwxfDE0Nzc3NDM3MzQyNTQzNzkifQ%3D%3D&al_pr=
+i=3D8&aoid=3D3E9Oswxz3Mq&aoty=3D1&aty=3D4&cp=3D11&et=3D2&id=3De9a08d171b3c4=
+ac38284b8cb5affbef9&uid=3D93XZqkynOYB
+-----
+Question: Do hotel maids appreciate when guests try to tidy up before leavi=
+ng, or does it just make their job harder?
+
+
+Answer from OpenBlueprint
+
+
+Hotel housekeepers have roughly 30 minutes to completely turn over a room. =
+Your polite impulse to tidy up before checkout might actually be slowing th=
+em down.
+Tasked with =20
+Read More: https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXN=
+oIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMnwxfDE0Nzc3NDM5MDM2OTUzODQifQ%3D%3D&al_pr=
+i=3D8&aoid=3DjaZsCACn3UB&aoty=3D1&aty=3D4&cp=3D12&et=3D2&id=3De9a08d171b3c4=
+ac38284b8cb5affbef9&uid=3D93XZqkynOYB
+-----
+
+-----
+
+To control which emails we send you, visit: https://www.quora.com/qemail/tc=
+?aoid&aoty=3D14&aty=3D4&cp=3D0&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9=
+&uid=3D93XZqkynOYB
+
+To unsubscribe from this type of email, visit: https://www.quora.com/email_=
+optout/qemail_unsubscribe?email_track_id=3De9a08d171b3c4ac38284b8cb5affbef9=
+&t=3D1777928633834272&token=3Dafba7d56cfd011eb8b83ab194c46721fe8d81e0bf5f8d=
+8b330a8f5d7f05bd1eb7853b07dc792aa54c78124ca0e615b4863223edd07f37ee864859de5=
+3f77e7c8&type=3D2&uid=3D82909522
+--===============7856686127979898354==
+Content-Type: text/html; charset="utf-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xml=
+ns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:v=3D"urn:schemas-mic=
+rosoft-com:vml"><head><title>Melania Trump relied on an interpreter when Po=
+pe Francis spoke to her in Italian. She ...</title><!--[if !mso]><!--><meta=
+ content=3D"IE=3Dedge" http-equiv=3D"X-UA-Compatible"><!--<![endif]--><meta=
+ content=3D"text/html; charset=3DUTF-8" http-equiv=3D"Content-Type"><meta c=
+ontent=3D"width=3Ddevice-width,initial-scale=3D1" name=3D"viewport"><style>=
+#outlook a { padding:0; }
+          body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-=
+size-adjust:100%; }
+          table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-tab=
+le-rspace:0pt; }
+          img { border:0;height:auto;line-height:100%; outline:none;text-de=
+coration:none;-ms-interpolation-mode:bicubic; }
+          p { display:block;margin:13px 0; }</style><!--[if mso]>
+        <noscript>
+        <xml>
+        <o:OfficeDocumentSettings>
+          <o:AllowPNG/>
+          <o:PixelsPerInch>96</o:PixelsPerInch>
+        </o:OfficeDocumentSettings>
+        </xml>
+        </noscript>
+        <![endif]--><!--[if lte mso 11]>
+        <style type=3D"text/css">
+          .mj-outlook-group-fix { width:100% !important; }
+        </style>
+        <![endif]--><style>@media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+      }</style><style media=3D"screen and (min-width:480px)">.moz-text-html=
+ .mj-column-per-100 { width:100% !important; max-width: 100%; }</style><sty=
+le>@media only screen and (max-width:480px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style></head><body style=3D"word-spacing:normal;"><div style=3D"disp=
+lay:none;font-size:1px;color:#ffffff;line-height:1px;max-height:0px;max-wid=
+th:0px;opacity:0;overflow:hidden;">Melania Trump relied on an interpreter w=
+hen Pope Francis spoke to her in Italian. She needed a translator to talk w=
+ith children at a French hospital. She=E2=80=99s been here for nearly 30 ye=
+ars & can =E2=80=A6</div><div style=3D"max-width: 525px; margin: 0 auto; te=
+xt-align: center; padding: 0 4px 16px;" class=3D"emailBody"><table style=3D=
+"width:100%;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" align=3D"center"><tbody><tr><td><!--[if mso | IE]><table align=3D=
+"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=
+=3D"presentation" style=3D"width:525px;" width=3D"525" ><tr><td style=3D"li=
+ne-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div=
+ style=3D"margin:0px auto;max-width:525px;"><table style=3D"width:100%;" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" align=
+=3D"center"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0px=
+;padding-bottom:24px;padding-top:16px;text-align:center;"><!--[if mso | IE]=
+><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0"><tr><td class=3D"centered-group-outlook" style=3D"width:525px;" ><![end=
+if]--><div style=3D"font-size: 0; line-height: 0; display: inline-block; wi=
+dth: 100%; direction: ltr; text-align: center;" class=3D"mj-column-per-100 =
+mj-outlook-group-fix centered-group"><!--[if mso | IE]><table border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" ><tr><td style=3D=
+"vertical-align:top;width:525px;" ><![endif]--><div style=3D"font-size:0px;=
+text-align:left;direction:ltr;display:inline-block;vertical-align:top;width=
+:100%;" class=3D"mj-column-per-100 mj-outlook-group-fix"><table style=3D"ve=
+rtical-align:top;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"font-size:0px;paddi=
+ng:0px;word-break:break-word;" align=3D"center" class=3D"of-contain"><table=
+ style=3D"border-collapse:collapse;border-spacing:0px;" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td style=3D=
+"width:1px;"><img alt height=3D"1" src=3D"https://www.quora.com/qemail/mark=
+_read?ct=3D1777928633796066&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&re=
+quest_id=3D685854831247747361&src=3D1&st=3D1777928633796066&stories=3D10_aj=
+1gIST7rKm%7C1_z3QFNjlj6Dh%7C1_4GxDkC8Wqim%7C1_8LPknCD8t8m%7C1_zb2gIG8sW0y%7=
+C10_8Pjrz2kNec2%7C1_bVyGJSaE3cy%7C1_oHmbTKPJDbi%7C1_FBBUHonKvWu%7C10_dk83pL=
+a934D%7C1_3E9Oswxz3Mq%7C1_jaZsCACn3UB&uid=3D93XZqkynOYB&v=3D0" style=3D"obj=
+ect-fit: contain; border: 0; display: block; outline: none; text-decoration=
+: none; height: 1px; width: 100%; font-size: 13px;" width=3D"1"></td></tr><=
+/tbody></table></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-br=
+eak:break-word;"><div style=3D"height:5px;line-height:5px;">=E2=80=8A</div>=
+</td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;=
+" align=3D"left"><table style=3D"color:#000000;font-family:system-ui, Segoe=
+ UI, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:100=
+%;border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"1=
+00%"><tr><td style=3D"float:left" width=3D"75%"><div style=3D"padding:0" di=
+r=3D"ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-we=
+ight: normal; font-size: 12px; line-height: 1.5; color: #171717; text-trans=
+form: uppercase; letter-spacing: -0.5px; text-align: left; margin: 0;">Top =
+stories for Mark</p></div></td><td style=3D"float:right"><a href=3D"https:/=
+/www.quora.com/qemail/tc?aoid&aoty=3D7&aty=3D4&cp=3D0&et=3D2&id=3De9a08d171=
+b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:underli=
+ne"><img alt=3D"Quora" height=3D"15.202702702702702" src=3D"http://qsf.fs.q=
+uoracdn.net/-4-images.logo.WordmarkLogo_592x200_4x.png-26-b469cd653dba282b.=
+png" style=3D"text-decoration:none;display:block;border:0;outline:none;widt=
+h:45px;height:15.202702702702702px;float:none;padding:0;margin:none" align=
+=3D"none" width=3D"45"></a></td></tr></table></td></tr><tr><td style=3D"fon=
+t-size:0px;padding:0px;padding-top:4px;padding-bottom:0px;word-break:break-=
+word;" align=3D"center"><p style=3D"border-top: solid 1px #dee0e1; font-siz=
+e: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><table align=3D"cent=
+er" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:so=
+lid 1px #dee0e1;font-size:1px;margin:0px auto;width:525px;" role=3D"present=
+ation" width=3D"525px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-=
+break:break-word;" align=3D"left"><div style=3D"font-family:system-ui, Sego=
+e UI, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:#3333=
+33;"><div><table><tr><td valign=3D"top"><div style=3D"padding:0;padding-bot=
+tom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-fa=
+mily: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.5; c=
+olor: #333333; text-align: left; margin: 0;"><a href=3D"https://www.quora.c=
+om/qemail/tc?aoid=3D83KQC1A7YVY&aoty=3D3&aty=3D4&cp=3D1&et=3D2&id=3De9a08d1=
+71b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: none=
+; color: inherit;"><span style=3D"color:#333333"><span style=3D"font-weight=
+:700">Evelyn</span></span></a><span>, Fighting for Democracy</span><span st=
+yle=3D"color:#636466"> =E2=80=A2 </span><a href=3D"https://www.quora.com/qe=
+mail/tc?aoid=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b3c=
+4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: none; col=
+or: inherit;"><span style=3D"color:#636466">Posted Mar 4</span></a></p></di=
+v></td></tr></table></div></div></td></tr><tr><td style=3D"font-size:0px;pa=
+dding:0px;word-break:break-word;" align=3D"left"><div style=3D"font-family:=
+system-ui, Segoe UI, sans-serif;font-size:16px;line-height:1.4;text-align:l=
+eft;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ=
+0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&a=
+l_pri=3D0&aoid=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b=
+3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none;col=
+or:#333333"><span style=3D"color:#333333"><img alt height=3D"auto" src=3D"h=
+ttps://qph.fs.quoracdn.net/main-qimg-ec224b69e9f9f410e5ca0427e2c06776" styl=
+e=3D"text-decoration:none;display:block;border:0;outline:none;max-height:10=
+0px;max-width:200px;float:right;padding:0;padding-left:4px;margin:auto" ali=
+gn=3D"right"><div style=3D"padding:0;padding-bottom:16px;display:inline" di=
+r=3D"ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-si=
+ze: 16px; line-height: 1.4; color: #333333; text-align: left; display: inli=
+ne; margin: 0;"><span>Melania Trump relied on an interpreter when Pope Fran=
+cis spoke to her in Italian. She needed a translator to talk with children =
+at a French hospital. She=E2=80=99s been here for nearly 30 years & can bar=
+el...</span></p></div><span> </span><div style=3D"padding:0;display:inline"=
+ dir=3D"ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font=
+-size: 16px; line-height: 1.6; color: #168de9; text-align: left; display: i=
+nline; margin: 0;">Read more =C2=BB</p></div></span></a></div></td></tr><tr=
+><td style=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D"le=
+ft"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:15p=
+x;line-height:1.6;text-align:left;color:#333333;"><div style=3D"padding-top=
+:8px"><table><tr><td><a href=3D"https://www.quora.com/qemail/tc?al_imp=3Dey=
+J0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&=
+al_pri=3D0&aoid=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171=
+b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:underli=
+ne"><img alt=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4=
+-ans_frontend_assets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" st=
+yle=3D"text-decoration:none;display:block;border:0;outline:none;height:20px=
+;float:none;padding:0;margin:auto" align=3D"none"></a></td><td style=3D"pad=
+ding-right:16px"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eX=
+BlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&al_p=
+ri=3D0&aoid=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b3c4=
+ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none"><div =
+style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=
+=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-hei=
+ght: 1.2; color: #636466; text-align: left; margin: 0;">10.2K</p></div></a>=
+</td><td><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMz=
+MsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&al_pri=3D0&a=
+oid=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b3c4ac38284b=
+8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:underline"><img alt=
+=3D"Comment" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_fronte=
+nd_assets.icons.comment_20_retina.png-26-4dbd4e9124f23bec.png" style=3D"tex=
+t-decoration:none;display:block;border:0;outline:none;height:20px;float:non=
+e;padding:0;margin:auto" align=3D"none"></a></td><td style=3D"padding-right=
+:16px"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMs=
+ICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxfDEwfDI0NDI5MTY3NyJ9&al_pri=3D0&aoi=
+d=3Daj1gIST7rKm&aoty=3D4&aty=3D4&cp=3D1&et=3D2&id=3De9a08d171b3c4ac38284b8c=
+b5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none"><div style=3D"p=
+adding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-f=
+amily: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; =
+color: #636466; text-align: left; margin: 0;">2.3K</p></div></a></td></tr><=
+/table></div></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;pad=
+ding-top:16px;padding-right:25%;padding-bottom:0px;padding-left:25%;word-br=
+eak:break-word;" align=3D"center"><p style=3D"border-top: solid 0.5px #dee0=
+e1; font-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><table a=
+lign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"b=
+order-top:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475px;" r=
+ole=3D"presentation" width=3D"475px" ><tr><td style=3D"height:0;line-height=
+:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwyfDF8MzQ1MDM5OTMwIn0%=
+3D&al_pri=3D1&aoid=3DjWeDefPhfRU&aoty=3D2&aty=3D4&cp=3D2&et=3D2&id=3De9a08d=
+171b3c4ac38284b8cb5affbef9&q_aid=3Dz3QFNjlj6Dh&uid=3D93XZqkynOYB" style=3D"=
+text-decoration: none; color: inherit;"><span style=3D"color:#333333"><span=
+>What was a red flag that made you stop talking to a person immediately?</s=
+pan></span></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;w=
+ord-break:break-word;" align=3D"left"><table style=3D"color:#000000;font-fa=
+mily:system-ui, Segoe UI, sans-serif;font-size:13px;line-height:22px;table-=
+layout:auto;width:100%;border:none;" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tr><td valign=3D"middle"><div style=3D"padding:0=
+;padding-bottom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p styl=
+e=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-he=
+ight: 1.2; color: #333333; text-align: left; margin: 0;"><span style=3D"fon=
+t-weight:700">Meg Meltz</span><span>, lives in Santa Fe, NM (1971-present)<=
+/span><span style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"https://ww=
+w.quora.com/qemail/tc?aoid=3Dz3QFNjlj6Dh&aoty=3D1&aty=3D4&cp=3D2&et=3D2&id=
+=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decora=
+tion: none; color: inherit;"><span style=3D"color:#636466">Answered March 1=
+8, 2022</span></a></p></div></td></tr></table></td></tr><tr><td style=3D"fo=
+nt-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div style=
+=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:16px;line-height:=
+1.6;text-align:left;color:#333333;"><a href=3D"https://www.quora.com/qemail=
+/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwyfDF8Mz=
+Q1MDM5OTMwIn0%3D&al_pri=3D0&aoid=3Dz3QFNjlj6Dh&aoty=3D1&aty=3D4&cp=3D2&et=
+=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text=
+-decoration:none;color:#333333"><span style=3D"color:#333333"><div style=3D=
+"padding:0;padding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pa=
+ss-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif=
+; font-size: 16px; line-height: 1.6; color: #333333; text-align: left; disp=
+lay: inline; margin: 0;"><span>I was pretty good friends with a guy at work=
+ named Bob. We=E2=80=99d have lunch together sometimes and tell each about =
+our lives, laugh at each other=E2=80=99s jokes, stuff like that. But ...</s=
+pan></p></div><span> </span><div style=3D"padding:0;display:inline" dir=3D"=
+ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 1=
+6px; line-height: 1.6; color: #168de9; text-align: left; display: inline; m=
+argin: 0;">Read more =C2=BB</p></div><mj-text align=3D"left" color=3D"#3333=
+33" css-class=3D"  " font-family=3D"system-ui, Segoe UI, sans-serif" font-s=
+ize=3D"15px" line-height=3D"1.6" padding=3D"0px"><div style=3D"padding-top:=
+8px"><table><tr><td><img alt=3D"Upvote" height=3D"20" src=3D"https://qsf.fs=
+.quoracdn.net/-4-ans_frontend_assets.icons.upvote_20_retina.png-26-3d9494ab=
+59c37e56.png" style=3D"text-decoration:none;display:block;border:0;outline:=
+none;height:20px;float:none;padding:0;margin:auto" align=3D"none"></td><td =
+style=3D"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"=
+text-pass-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, san=
+s-serif; font-size: 13px; line-height: 1.2; color: #636466; text-align: lef=
+t; margin: 0;">4.9K</p></div></td><td><img alt=3D"Comment" height=3D"20" sr=
+c=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.comment_20_re=
+tina.png-26-4dbd4e9124f23bec.png" style=3D"text-decoration:none;display:blo=
+ck;border:0;outline:none;height:20px;float:none;padding:0;margin:auto" alig=
+n=3D"none"></td><td style=3D"padding-right:16px"><div style=3D"padding:0" d=
+ir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: syst=
+em-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #636=
+466; text-align: left; margin: 0;">556</p></div></td></tr></table></div></m=
+j-text></span></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0p=
+x;padding-top:16px;padding-right:25%;padding-bottom:0px;padding-left:25%;wo=
+rd-break:break-word;" align=3D"center"><p style=3D"border-top: solid 0.5px =
+#dee0e1; font-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><ta=
+ble align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border-top:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475p=
+x;" role=3D"presentation" width=3D"475px" ><tr><td style=3D"height:0;line-h=
+eight:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwzfDF8MTQ3Nzc0MzkwNTIx=
+MTk4NCJ9&al_pri=3D1&aoid=3D9p9apzcMRn7&aoty=3D2&aty=3D4&cp=3D3&et=3D2&id=3D=
+e9a08d171b3c4ac38284b8cb5affbef9&q_aid=3D4GxDkC8Wqim&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span>Are the Michelin tires sold at Costco really different from those at=
+ regular tire shops, or is it just a marketing thing?</span></span></a></di=
+v></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:break-wor=
+d;" align=3D"left"><table style=3D"color:#000000;font-family:system-ui, Seg=
+oe UI, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:1=
+00%;border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%"><tr><td valign=3D"middle"><div style=3D"padding:0;padding-bottom:4px=
+" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: s=
+ystem-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #=
+333333; text-align: left; margin: 0;"><span style=3D"font-weight:700">OpenB=
+lueprint</span><span style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"h=
+ttps://www.quora.com/qemail/tc?aoid=3D4GxDkC8Wqim&aoty=3D1&aty=3D4&cp=3D3&e=
+t=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"tex=
+t-decoration: none; color: inherit;"><span style=3D"color:#636466">Answered=
+ April 16</span></a></p></div></td></tr></table></td></tr><tr><td style=3D"=
+font-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div style=
+=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:16px;line-height:=
+1.6;text-align:left;color:#333333;"><a href=3D"https://www.quora.com/qemail=
+/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwzfDF8MT=
+Q3Nzc0MzkwNTIxMTk4NCJ9&al_pri=3D0&aoid=3D4GxDkC8Wqim&aoty=3D1&aty=3D4&cp=3D=
+3&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"=
+text-decoration:none;color:#333333"><span style=3D"color:#333333"><img alt =
+height=3D"auto" src=3D"https://qph.fs.quoracdn.net/main-qimg-af321b043f8f4a=
+33a996ed7eaec417e0" style=3D"text-decoration:none;display:block;border:0;ou=
+tline:none;max-height:100px;max-width:200px;float:right;padding:0;padding-l=
+eft:4px;margin:auto" align=3D"right"><div style=3D"padding:0;padding-bottom=
+:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-to-links"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16px; line-h=
+eight: 1.6; color: #333333; text-align: left; display: inline; margin: 0;">=
+<span>Try to price-match Costco=E2=80=99s Michelin tires at a local shop an=
+d you will fail. Outside of warehouse clubs, those specific tire models tec=
+hnically do not exist.</span></p></div><span> </span><div style=3D"padding:=
+0;padding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-=
+to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-si=
+ze: 16px; line-height: 1.6; color: #333333; text-align: left; display: inli=
+ne; margin: 0;"><span>However, they ...</span></p></div><span> </span><div =
+style=3D"padding:0;display:inline" dir=3D"ltr"><p style=3D"font-family: sys=
+tem-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; color: #16=
+8de9; text-align: left; display: inline; margin: 0;">Read more =C2=BB</p></=
+div><mj-text align=3D"left" color=3D"#333333" css-class=3D"  " font-family=
+=3D"system-ui, Segoe UI, sans-serif" font-size=3D"15px" line-height=3D"1.6"=
+ padding=3D"0px"><div style=3D"padding-top:8px"><table><tr><td><img alt=3D"=
+Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_as=
+sets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"text-deco=
+ration:none;display:block;border:0;outline:none;height:20px;float:none;padd=
+ing:0;margin:auto" align=3D"none"></td><td style=3D"padding-right:16px"><di=
+v style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-h=
+eight: 1.2; color: #636466; text-align: left; margin: 0;">1.5K</p></div></t=
+d><td><img alt=3D"Comment" height=3D"20" src=3D"https://qsf.fs.quoracdn.net=
+/-4-ans_frontend_assets.icons.comment_20_retina.png-26-4dbd4e9124f23bec.png=
+" style=3D"text-decoration:none;display:block;border:0;outline:none;height:=
+20px;float:none;padding:0;margin:auto" align=3D"none"></td><td style=3D"pad=
+ding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-co=
+lor-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; fon=
+t-size: 13px; line-height: 1.2; color: #636466; text-align: left; margin: 0=
+;">128</p></div></td></tr></table></div></mj-text></span></a></div></td></t=
+r><tr><td style=3D"font-size:0px;padding:0px;padding-top:16px;padding-right=
+:25%;padding-bottom:0px;padding-left:25%;word-break:break-word;" align=3D"c=
+enter"><p style=3D"border-top: solid 0.5px #dee0e1; font-size: 1px; width: =
+100%; margin: 0;"></p><!--[if mso | IE]><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 0.5px #dee0=
+e1;font-size:1px;margin:0px auto;width:475px;" role=3D"presentation" width=
+=3D"475px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw0fDF8MTQ3Nzc0Mzg2MDg4=
+OTI3NyJ9&al_pri=3D1&aoid=3DLh1lc7SD1jm&aoty=3D2&aty=3D4&cp=3D4&et=3D2&id=3D=
+e9a08d171b3c4ac38284b8cb5affbef9&q_aid=3D8LPknCD8t8m&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span>Do bankers treat you differently if your bank account has a large ba=
+lance?</span></span></a></div></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;" align=3D"left"><table style=3D"color:#00000=
+0;font-family:system-ui, Segoe UI, sans-serif;font-size:13px;line-height:22=
+px;table-layout:auto;width:100%;border:none;" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" width=3D"100%"><tr><td valign=3D"middle"><div style=3D"=
+padding:0;padding-bottom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links=
+"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px=
+; line-height: 1.2; color: #333333; text-align: left; margin: 0;"><span sty=
+le=3D"font-weight:700">Arron T. Morgan</span><span>, studied Law</span><spa=
+n style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"https://www.quora.co=
+m/qemail/tc?aoid=3D8LPknCD8t8m&aoty=3D1&aty=3D4&cp=3D4&et=3D2&id=3De9a08d17=
+1b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: none;=
+ color: inherit;"><span style=3D"color:#636466">Answered May 22, 2025</span=
+></a></p></div></td></tr></table></td></tr><tr><td style=3D"font-size:0px;p=
+adding:0px;word-break:break-word;" align=3D"left"><div style=3D"font-family=
+:system-ui, Segoe UI, sans-serif;font-size:16px;line-height:1.6;text-align:=
+left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3Dey=
+J0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw0fDF8MTQ3Nzc0Mzg2MDg4O=
+TI3NyJ9&al_pri=3D0&aoid=3D8LPknCD8t8m&aoty=3D1&aty=3D4&cp=3D4&et=3D2&id=3De=
+9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration=
+:none;color:#333333"><span style=3D"color:#333333"><div style=3D"padding:0;=
+padding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-to=
+-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size=
+: 16px; line-height: 1.6; color: #333333; text-align: left; display: inline=
+; margin: 0;"><span>This just happened to me recently, I decided to get a c=
+redit card to use in case of emergencys so I went to my bank and applied fo=
+r a card, it was denied. When I asked why ...</span></p></div><span> </span=
+><div style=3D"padding:0;display:inline" dir=3D"ltr"><p style=3D"font-famil=
+y: system-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; colo=
+r: #168de9; text-align: left; display: inline; margin: 0;">Read more =C2=BB=
+</p></div><mj-text align=3D"left" color=3D"#333333" css-class=3D"  " font-f=
+amily=3D"system-ui, Segoe UI, sans-serif" font-size=3D"15px" line-height=3D=
+"1.6" padding=3D"0px"><div style=3D"padding-top:8px"><table><tr><td><img al=
+t=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_fronte=
+nd_assets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"text=
+-decoration:none;display:block;border:0;outline:none;height:20px;float:none=
+;padding:0;margin:auto" align=3D"none"></td><td style=3D"padding-right:16px=
+"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><=
+p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; l=
+ine-height: 1.2; color: #636466; text-align: left; margin: 0;">1.6K</p></di=
+v></td><td><img alt=3D"Comment" height=3D"20" src=3D"https://qsf.fs.quoracd=
+n.net/-4-ans_frontend_assets.icons.comment_20_retina.png-26-4dbd4e9124f23be=
+c.png" style=3D"text-decoration:none;display:block;border:0;outline:none;he=
+ight:20px;float:none;padding:0;margin:auto" align=3D"none"></td><td style=
+=3D"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-=
+pass-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-ser=
+if; font-size: 13px; line-height: 1.2; color: #636466; text-align: left; ma=
+rgin: 0;">214</p></div></td></tr></table></div></mj-text></span></a></div><=
+/td></tr><tr><td style=3D"font-size:0px;padding:0px;padding-top:16px;paddin=
+g-right:25%;padding-bottom:0px;padding-left:25%;word-break:break-word;" ali=
+gn=3D"center"><p style=3D"border-top: solid 0.5px #dee0e1; font-size: 1px; =
+width: 100%; margin: 0;"></p><!--[if mso | IE]><table align=3D"center" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 0.5p=
+x #dee0e1;font-size:1px;margin:0px auto;width:475px;" role=3D"presentation"=
+ width=3D"475px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw1fDF8MTgzNzcwMjAifQ%3=
+D%3D&al_pri=3D1&aoid=3DzaM6WMLniBA&aoty=3D2&aty=3D4&cp=3D5&et=3D2&id=3De9a0=
+8d171b3c4ac38284b8cb5affbef9&q_aid=3Dzb2gIG8sW0y&uid=3D93XZqkynOYB" style=
+=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"><=
+span>What do doctors see when they look at a patient's body?</span></span><=
+/a></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:br=
+eak-word;" align=3D"left"><table style=3D"color:#000000;font-family:system-=
+ui, Segoe UI, sans-serif;font-size:13px;line-height:22px;table-layout:auto;=
+width:100%;border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"100%"><tr><td valign=3D"middle"><div style=3D"padding:0;padding-bot=
+tom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-fa=
+mily: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; c=
+olor: #333333; text-align: left; margin: 0;"><span style=3D"font-weight:700=
+">Tara Sotelo</span><span>, RN@VA</span><span style=3D"color:#636466"> =E2=
+=80=A2 </span><a href=3D"https://www.quora.com/qemail/tc?aoid=3Dzb2gIG8sW0y=
+&aoty=3D1&aty=3D4&cp=3D5&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=
+=3D93XZqkynOYB" style=3D"text-decoration: none; color: inherit;"><span styl=
+e=3D"color:#636466">Answered January 5, 2016</span></a></p></div></td></tr>=
+</table></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:bre=
+ak-word;" align=3D"left"><div style=3D"font-family:system-ui, Segoe UI, san=
+s-serif;font-size:16px;line-height:1.6;text-align:left;color:#333333;"><a h=
+ref=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjo=
+gIjY4NTg1NDgzMTI0Nzc0NzM2MXw1fDF8MTgzNzcwMjAifQ%3D%3D&al_pri=3D0&aoid=3Dzb2=
+gIG8sW0y&aoty=3D1&aty=3D4&cp=3D5&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbe=
+f9&uid=3D93XZqkynOYB" style=3D"text-decoration:none;color:#333333"><span st=
+yle=3D"color:#333333"><div style=3D"padding:0;padding-bottom:16px;display:i=
+nline" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-fami=
+ly: system-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; col=
+or: #333333; text-align: left; display: inline; margin: 0;"><span>Soooo....=
+I'm a bowel and bladder nurse at the VA. Basically...I've seen more male ge=
+nitalia than the average human. Men, as you probably know, are very sensiti=
+ve about th...</span></p></div><span> </span><div style=3D"padding:0;displa=
+y:inline" dir=3D"ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-se=
+rif; font-size: 16px; line-height: 1.6; color: #168de9; text-align: left; d=
+isplay: inline; margin: 0;">Read more =C2=BB</p></div><mj-text align=3D"lef=
+t" color=3D"#333333" css-class=3D"  " font-family=3D"system-ui, Segoe UI, s=
+ans-serif" font-size=3D"15px" line-height=3D"1.6" padding=3D"0px"><div styl=
+e=3D"padding-top:8px"><table><tr><td><img alt=3D"Upvote" height=3D"20" src=
+=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.upvote_20_reti=
+na.png-26-3d9494ab59c37e56.png" style=3D"text-decoration:none;display:block=
+;border:0;outline:none;height:20px;float:none;padding:0;margin:auto" align=
+=3D"none"></td><td style=3D"padding-right:16px"><div style=3D"padding:0" di=
+r=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: syste=
+m-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #6364=
+66; text-align: left; margin: 0;">4.3K</p></div></td><td><img alt=3D"Commen=
+t" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.=
+icons.comment_20_retina.png-26-4dbd4e9124f23bec.png" style=3D"text-decorati=
+on:none;display:block;border:0;outline:none;height:20px;float:none;padding:=
+0;margin:auto" align=3D"none"></td><td style=3D"padding-right:16px"><div st=
+yle=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=
+=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-hei=
+ght: 1.2; color: #636466; text-align: left; margin: 0;">300</p></div></td><=
+/tr></table></div></mj-text></span></a></div></td></tr><tr><td style=3D"fon=
+t-size:0px;padding:0px;padding-top:16px;padding-right:25%;padding-bottom:0p=
+x;padding-left:25%;word-break:break-word;" align=3D"center"><p style=3D"bor=
+der-top: solid 0.5px #dee0e1; font-size: 1px; width: 100%; margin: 0;"></p>=
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 0.5px #dee0e1;font-size:1px;margi=
+n:0px auto;width:475px;" role=3D"presentation" width=3D"475px" ><tr><td sty=
+le=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9=
+&al_pri=3D0&aoid=3D8Pjrz2kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d17=
+1b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: none;=
+ color: inherit;"><span style=3D"color:#333333"><span>A Russian Su-34 is Sh=
+ot Down Over Ukraine</span></span></a></div></td></tr><tr><td style=3D"font=
+-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div style=3D"=
+font-family:system-ui, Segoe UI, sans-serif;font-size:15px;line-height:1.6;=
+text-align:left;color:#333333;"><div><table><tr><td valign=3D"top"><div sty=
+le=3D"padding:0;padding-bottom:4px" dir=3D"ltr" class=3D"text-pass-color-to=
+-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size=
+: 13px; line-height: 1.5; color: #333333; text-align: left; margin: 0;"><a =
+href=3D"https://www.quora.com/qemail/tc?aoid=3D4Xne3ET1TzU&aoty=3D3&aty=3D4=
+&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span style=3D"font-weight:700">Cycles</span></span></a><span>, lived in C=
+hina (1900-2000)</span><span style=3D"color:#636466"> =E2=80=A2 </span><a h=
+ref=3D"https://www.quora.com/qemail/tc?aoid=3D8Pjrz2kNec2&aoty=3D4&aty=3D4&=
+cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" styl=
+e=3D"text-decoration: none; color: inherit;"><span style=3D"color:#636466">=
+Updated Apr 26</span></a></p></div></td></tr></table></div></div></td></tr>=
+<tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D=
+"left"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:=
+16px;line-height:1.4;text-align:left;color:#333333;"><a href=3D"https://www=
+.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0N=
+zc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D0&aoid=3D8Pjrz2kNec2&aoty=3D4&aty=
+=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB"=
+ style=3D"text-decoration:none;color:#333333"><span style=3D"color:#333333"=
+><img alt height=3D"auto" src=3D"https://qph.fs.quoracdn.net/main-qimg-c408=
+5c0a39128ae99497bc1bb5f9eae9" style=3D"text-decoration:none;display:block;b=
+order:0;outline:none;max-height:100px;max-width:200px;float:right;padding:0=
+;padding-left:4px;margin:auto" align=3D"right"><div style=3D"padding:0;padd=
+ing-bottom:16px;display:inline" dir=3D"ltr"><p style=3D"font-family: system=
+-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.4; color: #33333=
+3; text-align: left; display: inline; margin: 0;"><span>Both pilots ejected=
+, but fell behind Ukrainian lines.</span></p></div><span> </span><div style=
+=3D"padding:0;padding-bottom:16px;display:inline" dir=3D"ltr"><p style=3D"f=
+ont-family: system-ui, Segoe UI, sans-serif; font-size: 16px; line-height: =
+1.4; color: #333333; text-align: left; display: inline; margin: 0;"><span>T=
+o save the 2 valuable pilots, Russian frontline commanders immediately asse=
+mbled all available assets in the region, and within the hour, dozen...</sp=
+an></p></div><span> </span><div style=3D"padding:0;display:inline" dir=3D"l=
+tr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16=
+px; line-height: 1.6; color: #168de9; text-align: left; display: inline; ma=
+rgin: 0;">Read more =C2=BB</p></div></span></a></div></td></tr><tr><td styl=
+e=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div =
+style=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:15px;line-he=
+ight:1.6;text-align:left;color:#333333;"><div style=3D"padding-top:8px"><ta=
+ble><tr><td><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjo=
+gMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D=
+0&aoid=3D8Pjrz2kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac382=
+84b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:underline"><img =
+alt=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_fron=
+tend_assets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"te=
+xt-decoration:none;display:block;border:0;outline:none;height:20px;float:no=
+ne;padding:0;margin:auto" align=3D"none"></a></td><td style=3D"padding-righ=
+t:16px"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzM=
+sICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D0&ao=
+id=3D8Pjrz2kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8=
+cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none"><div style=3D"=
+padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-=
+family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2;=
+ color: #636466; text-align: left; margin: 0;">3.2K</p></div></a></td><td><=
+a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNo=
+IjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D0&aoid=3D8Pjr=
+z2kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef=
+9&uid=3D93XZqkynOYB" style=3D"text-decoration:underline"><img alt=3D"Commen=
+t" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.=
+icons.comment_20_retina.png-26-4dbd4e9124f23bec.png" style=3D"text-decorati=
+on:none;display:block;border:0;outline:none;height:20px;float:none;padding:=
+0;margin:auto" align=3D"none"></a></td><td style=3D"padding-right:16px"><a =
+href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIj=
+ogIjY4NTg1NDgzMTI0Nzc0NzM2MXw2fDEwfDI0NjI5MzQ0NCJ9&al_pri=3D0&aoid=3D8Pjrz2=
+kNec2&aoty=3D4&aty=3D4&cp=3D6&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&=
+uid=3D93XZqkynOYB" style=3D"text-decoration:none"><div style=3D"padding:0" =
+dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: sys=
+tem-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #63=
+6466; text-align: left; margin: 0;">339</p></div></a></td></tr></table></di=
+v></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;padding-top:16=
+px;padding-right:25%;padding-bottom:0px;padding-left:25%;word-break:break-w=
+ord;" align=3D"center"><p style=3D"border-top: solid 0.5px #dee0e1; font-si=
+ze: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><table align=3D"cen=
+ter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:s=
+olid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475px;" role=3D"pres=
+entation" width=3D"475px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw3fDF8MTQ3Nzc0MzkwMTQ5=
+MTA3NiJ9&al_pri=3D1&aoid=3DbxoMjm3gGrh&aoty=3D2&aty=3D4&cp=3D7&et=3D2&id=3D=
+e9a08d171b3c4ac38284b8cb5affbef9&q_aid=3DbVyGJSaE3cy&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span>Why do PhD holders in the UK often avoid using the "Dr" title social=
+ly, and is it the same in other countries?</span></span></a></div></td></tr=
+><tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;" align=
+=3D"left"><table style=3D"color:#000000;font-family:system-ui, Segoe UI, sa=
+ns-serif;font-size:13px;line-height:22px;table-layout:auto;width:100%;borde=
+r:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%"><t=
+r><td valign=3D"middle"><div style=3D"padding:0;padding-bottom:4px" dir=3D"=
+ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: system-ui,=
+ Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #333333; t=
+ext-align: left; margin: 0;"><span style=3D"font-weight:700">James W. Hoove=
+r</span><span>, History Professor at Public Univ. in the U.S.</span><span s=
+tyle=3D"color:#636466"> =E2=80=A2 </span><a href=3D"https://www.quora.com/q=
+email/tc?aoid=3DbVyGJSaE3cy&aoty=3D1&aty=3D4&cp=3D7&et=3D2&id=3De9a08d171b3=
+c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: none; co=
+lor: inherit;"><span style=3D"color:#636466">Answered March 5</span></a></p=
+></div></td></tr></table></td></tr><tr><td style=3D"font-size:0px;padding:0=
+px;word-break:break-word;" align=3D"left"><div style=3D"font-family:system-=
+ui, Segoe UI, sans-serif;font-size:16px;line-height:1.6;text-align:left;col=
+or:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIj=
+ogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw3fDF8MTQ3Nzc0MzkwMTQ5MTA3NiJ9&=
+al_pri=3D0&aoid=3DbVyGJSaE3cy&aoty=3D1&aty=3D4&cp=3D7&et=3D2&id=3De9a08d171=
+b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none;co=
+lor:#333333"><span style=3D"color:#333333"><div style=3D"padding:0;padding-=
+bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-to-links">=
+<p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16px; =
+line-height: 1.6; color: #333333; text-align: left; display: inline; margin=
+: 0;"><span>I think it=E2=80=99s fairly common everywhere in the English-sp=
+eaking world. I only use =E2=80=9CDr=E2=80=9D for documents exchanged betwe=
+en myself and other professors.</span></p></div><span> </span><div style=3D=
+"padding:0;padding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pa=
+ss-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif=
+; font-size: 16px; line-height: 1.6; color: #333333; text-align: left; disp=
+lay: inline; margin: 0;"><span>One reason is that outside ...</span></p></d=
+iv><span> </span><div style=3D"padding:0;display:inline" dir=3D"ltr"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16px; line-h=
+eight: 1.6; color: #168de9; text-align: left; display: inline; margin: 0;">=
+Read more =C2=BB</p></div><mj-text align=3D"left" color=3D"#333333" css-cla=
+ss=3D"  " font-family=3D"system-ui, Segoe UI, sans-serif" font-size=3D"15px=
+" line-height=3D"1.6" padding=3D"0px"><div style=3D"padding-top:8px"><table=
+><tr><td><img alt=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.n=
+et/-4-ans_frontend_assets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.pn=
+g" style=3D"text-decoration:none;display:block;border:0;outline:none;height=
+:20px;float:none;padding:0;margin:auto" align=3D"none"></td><td style=3D"pa=
+dding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-c=
+olor-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; fo=
+nt-size: 13px; line-height: 1.2; color: #636466; text-align: left; margin: =
+0;">777</p></div></td><td><img alt=3D"Comment" height=3D"20" src=3D"https:/=
+/qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.comment_20_retina.png-26-=
+4dbd4e9124f23bec.png" style=3D"text-decoration:none;display:block;border:0;=
+outline:none;height:20px;float:none;padding:0;margin:auto" align=3D"none"><=
+/td><td style=3D"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" c=
+lass=3D"text-pass-color-to-links"><p style=3D"font-family: system-ui, Segoe=
+ UI, sans-serif; font-size: 13px; line-height: 1.2; color: #636466; text-al=
+ign: left; margin: 0;">171</p></div></td></tr></table></div></mj-text></spa=
+n></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;padding-to=
+p:16px;padding-right:25%;padding-bottom:0px;padding-left:25%;word-break:bre=
+ak-word;" align=3D"center"><p style=3D"border-top: solid 0.5px #dee0e1; fon=
+t-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><table align=3D=
+"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-t=
+op:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475px;" role=3D"=
+presentation" width=3D"475px" ><tr><td style=3D"height:0;line-height:0;"> &=
+nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw4fDF8MTQ3Nzc0MzY5NTUw=
+Mzg0NCJ9&al_pri=3D1&aoid=3DRirOLkB45mT&aoty=3D2&aty=3D4&cp=3D8&et=3D2&id=3D=
+e9a08d171b3c4ac38284b8cb5affbef9&q_aid=3DoHmbTKPJDbi&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span>What did they use for toilet paper in the Old West?</span></span></a=
+></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:brea=
+k-word;" align=3D"left"><table style=3D"color:#000000;font-family:system-ui=
+, Segoe UI, sans-serif;font-size:13px;line-height:22px;table-layout:auto;wi=
+dth:100%;border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wid=
+th=3D"100%"><tr><td valign=3D"middle"><div style=3D"padding:0;padding-botto=
+m:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-fami=
+ly: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; col=
+or: #333333; text-align: left; margin: 0;"><span style=3D"font-weight:700">=
+William Black</span><span>, former Soldier</span><span style=3D"color:#6364=
+66"> =E2=80=A2 </span><a href=3D"https://www.quora.com/qemail/tc?aoid=3DoHm=
+bTKPJDbi&aoty=3D1&aty=3D4&cp=3D8&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbe=
+f9&uid=3D93XZqkynOYB" style=3D"text-decoration: none; color: inherit;"><spa=
+n style=3D"color:#636466">Answered September 17, 2023</span></a></p></div><=
+/td></tr></table></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-=
+break:break-word;" align=3D"left"><div style=3D"font-family:system-ui, Sego=
+e UI, sans-serif;font-size:16px;line-height:1.6;text-align:left;color:#3333=
+33;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsIC=
+JoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw4fDF8MTQ3Nzc0MzY5NTUwMzg0NCJ9&al_pri=
+=3D0&aoid=3DoHmbTKPJDbi&aoty=3D1&aty=3D4&cp=3D8&et=3D2&id=3De9a08d171b3c4ac=
+38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none;color:#3=
+33333"><span style=3D"color:#333333"><div style=3D"padding:0;padding-bottom=
+:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-to-links"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16px; line-h=
+eight: 1.6; color: #333333; text-align: left; display: inline; margin: 0;">=
+<span>My dad used to tell this same joke all the time, I finally got to tel=
+l it during COVID. A guy called Sears and said he wanted to order some toil=
+et paper. The lady said =E2=80=9CYou...</span></p></div><span> </span><div =
+style=3D"padding:0;display:inline" dir=3D"ltr"><p style=3D"font-family: sys=
+tem-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; color: #16=
+8de9; text-align: left; display: inline; margin: 0;">Read more =C2=BB</p></=
+div><mj-text align=3D"left" color=3D"#333333" css-class=3D"  " font-family=
+=3D"system-ui, Segoe UI, sans-serif" font-size=3D"15px" line-height=3D"1.6"=
+ padding=3D"0px"><div style=3D"padding-top:8px"><table><tr><td><img alt=3D"=
+Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_as=
+sets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"text-deco=
+ration:none;display:block;border:0;outline:none;height:20px;float:none;padd=
+ing:0;margin:auto" align=3D"none"></td><td style=3D"padding-right:16px"><di=
+v style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-h=
+eight: 1.2; color: #636466; text-align: left; margin: 0;">5.5K</p></div></t=
+d><td><img alt=3D"Comment" height=3D"20" src=3D"https://qsf.fs.quoracdn.net=
+/-4-ans_frontend_assets.icons.comment_20_retina.png-26-4dbd4e9124f23bec.png=
+" style=3D"text-decoration:none;display:block;border:0;outline:none;height:=
+20px;float:none;padding:0;margin:auto" align=3D"none"></td><td style=3D"pad=
+ding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-co=
+lor-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; fon=
+t-size: 13px; line-height: 1.2; color: #636466; text-align: left; margin: 0=
+;">359</p></div></td></tr></table></div></mj-text></span></a></div></td></t=
+r><tr><td style=3D"font-size:0px;padding:0px;padding-top:16px;padding-right=
+:25%;padding-bottom:0px;padding-left:25%;word-break:break-word;" align=3D"c=
+enter"><p style=3D"border-top: solid 0.5px #dee0e1; font-size: 1px; width: =
+100%; margin: 0;"></p><!--[if mso | IE]><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid 0.5px #dee0=
+e1;font-size:1px;margin:0px auto;width:475px;" role=3D"presentation" width=
+=3D"475px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXw5fDF8MTQ3Nzc0MzkwMTMy=
+NDA4NCJ9&al_pri=3D1&aoid=3DXBB5yUMsi1a&aoty=3D2&aty=3D4&cp=3D9&et=3D2&id=3D=
+e9a08d171b3c4ac38284b8cb5affbef9&q_aid=3DFBBUHonKvWu&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration: none; color: inherit;"><span style=3D"color:#333333"=
+><span>I just saw an illegal Puerto Rican server at a restaurant. As an Ame=
+rican, do I have the right to call ICE to deport him back to his country?</=
+span></span></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;=
+word-break:break-word;" align=3D"left"><table style=3D"color:#000000;font-f=
+amily:system-ui, Segoe UI, sans-serif;font-size:13px;line-height:22px;table=
+-layout:auto;width:100%;border:none;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%"><tr><td valign=3D"middle"><div style=3D"padding:=
+0;padding-bottom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p sty=
+le=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; line-h=
+eight: 1.2; color: #333333; text-align: left; margin: 0;"><span style=3D"fo=
+nt-weight:700">Alison Oliver</span><span>, BA (Hons) History & Egyptology, =
+The Open University (2018)</span><span style=3D"color:#636466"> =E2=80=A2 <=
+/span><a href=3D"https://www.quora.com/qemail/tc?aoid=3DFBBUHonKvWu&aoty=3D=
+1&aty=3D4&cp=3D9&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqky=
+nOYB" style=3D"text-decoration: none; color: inherit;"><span style=3D"color=
+:#636466">Answered March 4</span></a></p></div></td></tr></table></td></tr>=
+<tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D=
+"left"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:=
+16px;line-height:1.6;text-align:left;color:#333333;"><a href=3D"https://www=
+.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0N=
+zc0NzM2MXw5fDF8MTQ3Nzc0MzkwMTMyNDA4NCJ9&al_pri=3D0&aoid=3DFBBUHonKvWu&aoty=
+=3D1&aty=3D4&cp=3D9&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZ=
+qkynOYB" style=3D"text-decoration:none;color:#333333"><span style=3D"color:=
+#333333"><div style=3D"padding:0;padding-bottom:16px;display:inline" dir=3D=
+"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: system-ui=
+, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; color: #333333; =
+text-align: left; display: inline; margin: 0;"><span>Let just imagine that =
+this person was an immigrant for a minute. They are half way through their =
+application process for citizenship and just trying to make an honest livin=
+...</span></p></div><span> </span><div style=3D"padding:0;display:inline" d=
+ir=3D"ltr"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-s=
+ize: 16px; line-height: 1.6; color: #168de9; text-align: left; display: inl=
+ine; margin: 0;">Read more =C2=BB</p></div><mj-text align=3D"left" color=3D=
+"#333333" css-class=3D"  " font-family=3D"system-ui, Segoe UI, sans-serif" =
+font-size=3D"15px" line-height=3D"1.6" padding=3D"0px"><div style=3D"paddin=
+g-top:8px"><table><tr><td><img alt=3D"Upvote" height=3D"20" src=3D"https://=
+qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.upvote_20_retina.png-26-3d=
+9494ab59c37e56.png" style=3D"text-decoration:none;display:block;border:0;ou=
+tline:none;height:20px;float:none;padding:0;margin:auto" align=3D"none"></t=
+d><td style=3D"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" cla=
+ss=3D"text-pass-color-to-links"><p style=3D"font-family: system-ui, Segoe U=
+I, sans-serif; font-size: 13px; line-height: 1.2; color: #636466; text-alig=
+n: left; margin: 0;">6.6K</p></div></td><td><img alt=3D"Comment" height=3D"=
+20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.comment=
+_20_retina.png-26-4dbd4e9124f23bec.png" style=3D"text-decoration:none;displ=
+ay:block;border:0;outline:none;height:20px;float:none;padding:0;margin:auto=
+" align=3D"none"></td><td style=3D"padding-right:16px"><div style=3D"paddin=
+g:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family=
+: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color=
+: #636466; text-align: left; margin: 0;">2.8K</p></div></td></tr></table></=
+div></mj-text></span></a></div></td></tr><tr><td style=3D"font-size:0px;pad=
+ding:0px;padding-top:16px;padding-right:25%;padding-bottom:0px;padding-left=
+:25%;word-break:break-word;" align=3D"center"><p style=3D"border-top: solid=
+ 0.5px #dee0e1; font-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | =
+IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" style=3D"border-top:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;wid=
+th:475px;" role=3D"presentation" width=3D"475px" ><tr><td style=3D"height:0=
+;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-=
+break:break-word;" align=3D"left"><div style=3D"font-family:system-ui, Sego=
+e UI, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:#3333=
+33;"><div><table><tr><td valign=3D"top"><div style=3D"padding:0;padding-bot=
+tom:4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-fa=
+mily: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.5; c=
+olor: #333333; text-align: left; margin: 0;"><a href=3D"https://www.quora.c=
+om/qemail/tc?aoid=3D35dr6WMZD57&aoty=3D3&aty=3D4&cp=3D10&et=3D2&id=3De9a08d=
+171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text-decoration: non=
+e; color: inherit;"><span style=3D"color:#333333"><span style=3D"font-weigh=
+t:700">Alina Pikulska</span></span></a><span>, Histology at Histology (2000=
+-present)</span><span style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"=
+https://www.quora.com/qemail/tc?aoid=3Ddk83pLa934D&aoty=3D4&aty=3D4&cp=3D10=
+&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"t=
+ext-decoration: none; color: inherit;"><span style=3D"color:#636466">Posted=
+ Apr 9</span></a></p></div></td></tr></table></div></div></td></tr><tr><td =
+style=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D"left"><=
+div style=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:16px;lin=
+e-height:1.4;text-align:left;color:#333333;"><a href=3D"https://www.quora.c=
+om/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2M=
+XwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D0&aoid=3Ddk83pLa934D&aoty=3D4&aty=
+=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB=
+" style=3D"text-decoration:none;color:#333333"><span style=3D"color:#333333=
+"><img alt height=3D"auto" src=3D"https://qph.fs.quoracdn.net/main-qimg-4d3=
+44b7b7427ff164e6e6cefb4981f0a" style=3D"text-decoration:none;display:block;=
+border:0;outline:none;max-height:100px;max-width:200px;float:right;padding:=
+0;padding-left:4px;margin:auto" align=3D"right"><div style=3D"padding:0;pad=
+ding-bottom:16px;display:inline" dir=3D"ltr"><p style=3D"font-family: syste=
+m-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.4; color: #3333=
+33; text-align: left; display: inline; margin: 0;"><span>A few months ago, =
+I had a colonoscopy after finding out I had polyps that needed to be remove=
+d. I was sent to a colorectal surgeon, and during the check, he noticed som=
+ething that didn=E2=80=99t look norma...</span></p></div><span> </span><div=
+ style=3D"padding:0;display:inline" dir=3D"ltr"><p style=3D"font-family: sy=
+stem-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; color: #1=
+68de9; text-align: left; display: inline; margin: 0;">Read more =C2=BB</p><=
+/div></span></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;=
+word-break:break-word;" align=3D"left"><div style=3D"font-family:system-ui,=
+ Segoe UI, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:=
+#333333;"><div style=3D"padding-top:8px"><table><tr><td><a href=3D"https://=
+www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMT=
+I0Nzc0NzM2MXwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D0&aoid=3Ddk83pLa934D&ao=
+ty=3D4&aty=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D9=
+3XZqkynOYB" style=3D"text-decoration:underline"><img alt=3D"Upvote" height=
+=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.upv=
+ote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"text-decoration:none;di=
+splay:block;border:0;outline:none;height:20px;float:none;padding:0;margin:a=
+uto" align=3D"none"></a></td><td style=3D"padding-right:16px"><a href=3D"ht=
+tps://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1=
+NDgzMTI0Nzc0NzM2MXwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D0&aoid=3Ddk83pLa9=
+34D&aoty=3D4&aty=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&u=
+id=3D93XZqkynOYB" style=3D"text-decoration:none"><div style=3D"padding:0" d=
+ir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: syst=
+em-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #636=
+466; text-align: left; margin: 0;">3K</p></div></a></td><td><a href=3D"http=
+s://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1ND=
+gzMTI0Nzc0NzM2MXwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D0&aoid=3Ddk83pLa934=
+D&aoty=3D4&aty=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=
+=3D93XZqkynOYB" style=3D"text-decoration:underline"><img alt=3D"Comment" he=
+ight=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons=
+.comment_20_retina.png-26-4dbd4e9124f23bec.png" style=3D"text-decoration:no=
+ne;display:block;border:0;outline:none;height:20px;float:none;padding:0;mar=
+gin:auto" align=3D"none"></a></td><td style=3D"padding-right:16px"><a href=
+=3D"https://www.quora.com/qemail/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIj=
+Y4NTg1NDgzMTI0Nzc0NzM2MXwxMHwxMHwyNDY0OTUzNTMifQ%3D%3D&al_pri=3D0&aoid=3Ddk=
+83pLa934D&aoty=3D4&aty=3D4&cp=3D10&et=3D2&id=3De9a08d171b3c4ac38284b8cb5aff=
+bef9&uid=3D93XZqkynOYB" style=3D"text-decoration:none"><div style=3D"paddin=
+g:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family=
+: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color=
+: #636466; text-align: left; margin: 0;">174</p></div></a></td></tr></table=
+></div></div></td></tr><tr><td style=3D"font-size:0px;padding:0px;padding-t=
+op:16px;padding-right:25%;padding-bottom:0px;padding-left:25%;word-break:br=
+eak-word;" align=3D"center"><p style=3D"border-top: solid 0.5px #dee0e1; fo=
+nt-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><table align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"borde=
+r-top:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475px;" role=
+=3D"presentation" width=3D"475px" ><tr><td style=3D"height:0;line-height:0;=
+"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMXwxfDE0Nzc3NDM3MzQy=
+NTQzNzkifQ%3D%3D&al_pri=3D1&aoid=3D8On76aa1UFA&aoty=3D2&aty=3D4&cp=3D11&et=
+=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&q_aid=3D3E9Oswxz3Mq&uid=3D93XZqk=
+ynOYB" style=3D"text-decoration: none; color: inherit;"><span style=3D"colo=
+r:#333333"><span>Is it true that death by inhaling nitrogen is really painl=
+ess considering U.S. plans to introduce using this gas for death sentence e=
+xecutions and would you vote for its usage in this case?</span></span></a><=
+/div></td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:break-=
+word;" align=3D"left"><table style=3D"color:#000000;font-family:system-ui, =
+Segoe UI, sans-serif;font-size:13px;line-height:22px;table-layout:auto;widt=
+h:100%;border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%"><tr><td valign=3D"middle"><div style=3D"padding:0;padding-bottom:=
+4px" dir=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family=
+: system-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color=
+: #333333; text-align: left; margin: 0;"><span style=3D"font-weight:700">Te=
+rry Dinerman</span><span>, Retired Ships Medical Officer - Public Health Of=
+ficer</span><span style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"http=
+s://www.quora.com/qemail/tc?aoid=3D3E9Oswxz3Mq&aoty=3D1&aty=3D4&cp=3D11&et=
+=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text=
+-decoration: none; color: inherit;"><span style=3D"color:#636466">Updated M=
+arch 9</span></a></p></div></td></tr></table></td></tr><tr><td style=3D"fon=
+t-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div style=3D=
+"font-family:system-ui, Segoe UI, sans-serif;font-size:16px;line-height:1.6=
+;text-align:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc=
+?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMXwxfDE0N=
+zc3NDM3MzQyNTQzNzkifQ%3D%3D&al_pri=3D0&aoid=3D3E9Oswxz3Mq&aoty=3D1&aty=3D4&=
+cp=3D11&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" sty=
+le=3D"text-decoration:none;color:#333333"><span style=3D"color:#333333"><di=
+v style=3D"padding:0;padding-bottom:16px;display:inline" dir=3D"ltr" class=
+=3D"text-pass-color-to-links"><p style=3D"font-family: system-ui, Segoe UI,=
+ sans-serif; font-size: 16px; line-height: 1.6; color: #333333; text-align:=
+ left; display: inline; margin: 0;"><span>After 40 years in Industrial Safe=
+ty, I can say with some authority, that after reviewing dozens of fatality =
+reports from exposure to Nitrogen Rich or 100% Nitrogen atmosphe...</span><=
+/p></div><span> </span><div style=3D"padding:0;display:inline" dir=3D"ltr">=
+<p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 16px; =
+line-height: 1.6; color: #168de9; text-align: left; display: inline; margin=
+: 0;">Read more =C2=BB</p></div><mj-text align=3D"left" color=3D"#333333" c=
+ss-class=3D"  " font-family=3D"system-ui, Segoe UI, sans-serif" font-size=
+=3D"15px" line-height=3D"1.6" padding=3D"0px"><div style=3D"padding-top:8px=
+"><table><tr><td><img alt=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.qu=
+oracdn.net/-4-ans_frontend_assets.icons.upvote_20_retina.png-26-3d9494ab59c=
+37e56.png" style=3D"text-decoration:none;display:block;border:0;outline:non=
+e;height:20px;float:none;padding:0;margin:auto" align=3D"none"></td><td sty=
+le=3D"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"tex=
+t-pass-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-s=
+erif; font-size: 13px; line-height: 1.2; color: #636466; text-align: left; =
+margin: 0;">6.2K</p></div></td><td><img alt=3D"Comment" height=3D"20" src=
+=3D"https://qsf.fs.quoracdn.net/-4-ans_frontend_assets.icons.comment_20_ret=
+ina.png-26-4dbd4e9124f23bec.png" style=3D"text-decoration:none;display:bloc=
+k;border:0;outline:none;height:20px;float:none;padding:0;margin:auto" align=
+=3D"none"></td><td style=3D"padding-right:16px"><div style=3D"padding:0" di=
+r=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: syste=
+m-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #6364=
+66; text-align: left; margin: 0;">1.1K</p></div></td></tr></table></div></m=
+j-text></span></a></div></td></tr><tr><td style=3D"font-size:0px;padding:0p=
+x;padding-top:16px;padding-right:25%;padding-bottom:0px;padding-left:25%;wo=
+rd-break:break-word;" align=3D"center"><p style=3D"border-top: solid 0.5px =
+#dee0e1; font-size: 1px; width: 100%; margin: 0;"></p><!--[if mso | IE]><ta=
+ble align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=
+=3D"border-top:solid 0.5px #dee0e1;font-size:1px;margin:0px auto;width:475p=
+x;" role=3D"presentation" width=3D"475px" ><tr><td style=3D"height:0;line-h=
+eight:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td style=3D"font-size:0px;padd=
+ing:0px;word-break:break-word;"><div style=3D"height:16px;line-height:16px;=
+">=E2=80=8A</div></td></tr><tr><td style=3D"font-size:0px;padding:0px;paddi=
+ng-bottom:8px;word-break:break-word;" align=3D"left" class=3D"text-pass-col=
+or-to-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font=
+-size:19px;font-weight:700;letter-spacing:-0.5px;line-height:1.4;text-align=
+:left;color:#333333;"><a href=3D"https://www.quora.com/qemail/tc?al_imp=3De=
+yJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMnwxfDE0Nzc3NDM5MDM2=
+OTUzODQifQ%3D%3D&al_pri=3D1&aoid=3DIvGrWRbPfbj&aoty=3D2&aty=3D4&cp=3D12&et=
+=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&q_aid=3DjaZsCACn3UB&uid=3D93XZqk=
+ynOYB" style=3D"text-decoration: none; color: inherit;"><span style=3D"colo=
+r:#333333"><span>Do hotel maids appreciate when guests try to tidy up befor=
+e leaving, or does it just make their job harder?</span></span></a></div></=
+td></tr><tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;" =
+align=3D"left"><table style=3D"color:#000000;font-family:system-ui, Segoe U=
+I, sans-serif;font-size:13px;line-height:22px;table-layout:auto;width:100%;=
+border:none;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100=
+%"><tr><td valign=3D"middle"><div style=3D"padding:0;padding-bottom:4px" di=
+r=3D"ltr" class=3D"text-pass-color-to-links"><p style=3D"font-family: syste=
+m-ui, Segoe UI, sans-serif; font-size: 13px; line-height: 1.2; color: #3333=
+33; text-align: left; margin: 0;"><span style=3D"font-weight:700">OpenBluep=
+rint</span><span style=3D"color:#636466"> =E2=80=A2 </span><a href=3D"https=
+://www.quora.com/qemail/tc?aoid=3DjaZsCACn3UB&aoty=3D1&aty=3D4&cp=3D12&et=
+=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"text=
+-decoration: none; color: inherit;"><span style=3D"color:#636466">Answered =
+March 30</span></a></p></div></td></tr></table></td></tr><tr><td style=3D"f=
+ont-size:0px;padding:0px;word-break:break-word;" align=3D"left"><div style=
+=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:16px;line-height:=
+1.6;text-align:left;color:#333333;"><a href=3D"https://www.quora.com/qemail=
+/tc?al_imp=3DeyJ0eXBlIjogMzMsICJoYXNoIjogIjY4NTg1NDgzMTI0Nzc0NzM2MXwxMnwxfD=
+E0Nzc3NDM5MDM2OTUzODQifQ%3D%3D&al_pri=3D0&aoid=3DjaZsCACn3UB&aoty=3D1&aty=
+=3D4&cp=3D12&et=3D2&id=3De9a08d171b3c4ac38284b8cb5affbef9&uid=3D93XZqkynOYB=
+" style=3D"text-decoration:none;color:#333333"><span style=3D"color:#333333=
+"><img alt height=3D"auto" src=3D"https://qph.fs.quoracdn.net/main-qimg-e23=
+466ecdde9e255f53ebcbf57df1987" style=3D"text-decoration:none;display:block;=
+border:0;outline:none;max-height:100px;max-width:200px;float:right;padding:=
+0;padding-left:4px;margin:auto" align=3D"right"><div style=3D"padding:0;pad=
+ding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pass-color-to-li=
+nks"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 1=
+6px; line-height: 1.6; color: #333333; text-align: left; display: inline; m=
+argin: 0;"><span>Hotel housekeepers have roughly 30 minutes to completely t=
+urn over a room. Your polite impulse to tidy up before checkout might actua=
+lly be slowing them down.</span></p></div><span> </span><div style=3D"paddi=
+ng:0;padding-bottom:16px;display:inline" dir=3D"ltr" class=3D"text-pass-col=
+or-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif; font=
+-size: 16px; line-height: 1.6; color: #333333; text-align: left; display: i=
+nline; margin: 0;"><span>Tasked with cl...</span></p></div><span> </span><d=
+iv style=3D"padding:0;display:inline" dir=3D"ltr"><p style=3D"font-family: =
+system-ui, Segoe UI, sans-serif; font-size: 16px; line-height: 1.6; color: =
+#168de9; text-align: left; display: inline; margin: 0;">Read more =C2=BB</p=
+></div><mj-text align=3D"left" color=3D"#333333" css-class=3D"  " font-fami=
+ly=3D"system-ui, Segoe UI, sans-serif" font-size=3D"15px" line-height=3D"1.=
+6" padding=3D"0px"><div style=3D"padding-top:8px"><table><tr><td><img alt=
+=3D"Upvote" height=3D"20" src=3D"https://qsf.fs.quoracdn.net/-4-ans_fronten=
+d_assets.icons.upvote_20_retina.png-26-3d9494ab59c37e56.png" style=3D"text-=
+decoration:none;display:block;border:0;outline:none;height:20px;float:none;=
+padding:0;margin:auto" align=3D"none"></td><td style=3D"padding-right:16px"=
+><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pass-color-to-links"><p=
+ style=3D"font-family: system-ui, Segoe UI, sans-serif; font-size: 13px; li=
+ne-height: 1.2; color: #636466; text-align: left; margin: 0;">1.2K</p></div=
+></td><td><img alt=3D"Comment" height=3D"20" src=3D"https://qsf.fs.quoracdn=
+.net/-4-ans_frontend_assets.icons.comment_20_retina.png-26-4dbd4e9124f23bec=
+.png" style=3D"text-decoration:none;display:block;border:0;outline:none;hei=
+ght:20px;float:none;padding:0;margin:auto" align=3D"none"></td><td style=3D=
+"padding-right:16px"><div style=3D"padding:0" dir=3D"ltr" class=3D"text-pas=
+s-color-to-links"><p style=3D"font-family: system-ui, Segoe UI, sans-serif;=
+ font-size: 13px; line-height: 1.2; color: #636466; text-align: left; margi=
+n: 0;">132</p></div></td></tr></table></div></mj-text></span></a></div></td=
+></tr><tr><td style=3D"font-size:0px;padding:0px;padding-top:32px;padding-b=
+ottom:32px;word-break:break-word;" align=3D"center" vertical-align=3D"middl=
+e"><table style=3D"border-collapse:separate;line-height:100%;" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"><tbody><tr><td s=
+tyle=3D"border:1px solid null;border-radius:25px;cursor:auto;height:50px;ms=
+o-padding-alt:8px 32px;background:#2e69ff;" align=3D"center" bgcolor=3D"#2e=
+69ff" role=3D"presentation" valign=3D"middle"><a href=3D"https://www.quora.=
+com/qemail/tc?aoid&aoty=3D7&aty=3D4&cp=3D0&et=3D2&id=3De9a08d171b3c4ac38284=
+b8cb5affbef9&uid=3D93XZqkynOYB" style=3D"display:inline-block;background:#2=
+e69ff;color:#ffffff;font-family:system-ui, Segoe UI, sans-serif;font-size:1=
+4px;font-weight:500;line-height:120%;margin:0;text-decoration:none;text-tra=
+nsform:none;padding:8px 32px;mso-padding-alt:0px;border-radius:25px;" targe=
+t=3D"_blank">Read more in your feed</a></td></tr></tbody></table></td></tr>=
+</tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--></div=
+><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table>=
+</div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></t=
+able><table style=3D"background:#ebf0ff;background-color:#ebf0ff;width:100%=
+;border-radius:3px;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" align=3D"center"><tbody><tr><td><!--[if mso | IE]><table =
+align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"=
+" role=3D"presentation" style=3D"width:525px;" width=3D"525" bgcolor=3D"#eb=
+f0ff" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:=
+exactly;"><![endif]--><div style=3D"margin:0px auto;border-radius:3px;max-w=
+idth:525px;"><table style=3D"width:100%;border-radius:3px;" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" align=3D"center"><t=
+body><tr><td style=3D"direction:ltr;font-size:0px;padding:24px;padding-bott=
+om:16px;padding-top:32px;text-align:center;"><!--[if mso | IE]><table role=
+=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td =
+class=3D"" style=3D"vertical-align:top;width:477px;" ><![endif]--><div styl=
+e=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;verti=
+cal-align:top;width:100%;" class=3D"mj-column-per-100 mj-outlook-group-fix"=
+><table style=3D"vertical-align:top;" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"fo=
+nt-size:0px;padding:0px;word-break:break-word;" align=3D"center"><div style=
+=3D"font-family:system-ui, Segoe UI, sans-serif;font-size:17px;font-weight:=
+700;line-height:1.4;text-align:center;color:#333333;">Never miss a story. D=
+esigned for readers on the go.</div></td></tr><tr><td style=3D"font-size:0p=
+x;padding:0px;word-break:break-word;"><div style=3D"height:16px;line-height=
+:16px;">=E2=80=8A</div></td></tr><table style=3D"text-align: center; margin=
+: 0 auto;" align=3D"center" class=3D"appDownloadLinks"><tr><td><table><tr><=
+td style=3D"text-align:center"><div style=3D"width:100%;display:inline-bloc=
+k"><a href=3D"https://www.quora.com/app?campaign=3Demail_footer_links_exper=
+iment&inject=3D1&landing_url=3Dhttps%3A%2F%2Fwww.quora.com%2Fqemail%2Ftc%3F=
+aoid%26aoty%3D7%26aty%3D4%26cp%3D0%26et%3D2%26id%3De9a08d171b3c4ac38284b8cb=
+5affbef9%26uid%3D93XZqkynOYB&source=3Ddigest&target=3Diphone"><img alt=3D"D=
+ownload on the App Store" height=3D"40" src=3D"https://qsf.fs.quoracdn.net/=
+-4-images.apple_app_store_badges.en.png-26-4e3b66753949d78b.png" style=3D"h=
+eight:40px;max-height:40px;margin-bottom:10px"></a><a href=3D"https://www.q=
+uora.com/app?campaign=3Demail_footer_links_experiment&inject=3D1&landing_ur=
+l=3Dhttps%3A%2F%2Fwww.quora.com%2Fqemail%2Ftc%3Faoid%26aoty%3D7%26aty%3D4%2=
+6cp%3D0%26et%3D2%26id%3De9a08d171b3c4ac38284b8cb5affbef9%26uid%3D93XZqkynOY=
+B&source=3Ddigest&target=3Dandroid"><img alt=3D"Get it on Google Play" heig=
+ht=3D"60" src=3D"https://play.google.com/intl/en_us/badges/images/generic/e=
+n_badge_web_generic.png" style=3D"height:60px;max-height:60px"></a></div></=
+td></tr></table></td></tr></table></tbody></table></div><!--[if mso | IE]><=
+/td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso | =
+IE]></td></tr></table><![endif]--></td></tr></tbody></table><table style=3D=
+"width:100%;" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" align=3D"center"><tbody><tr><td><!--[if mso | IE]><table align=3D=
+"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=
+=3D"presentation" style=3D"width:525px;" width=3D"525" ><tr><td style=3D"li=
+ne-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div=
+ style=3D"margin:0px auto;max-width:525px;"><table style=3D"width:100%;" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" align=
+=3D"center"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:24p=
+x;padding-left:0px;padding-right:0px;padding-top:0px;text-align:center;"><!=
+--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:525=
+px;" ><![endif]--><div style=3D"font-size:0px;text-align:left;direction:ltr=
+;display:inline-block;vertical-align:top;width:100%;" class=3D"mj-column-pe=
+r-100 mj-outlook-group-fix"><table style=3D"vertical-align:top;" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" role=3D"presentation"=
+><tbody><tr><td style=3D"font-size:0px;padding:0px;word-break:break-word;">=
+<div style=3D"height:64px;line-height:64px;">=E2=80=8A</div></td></tr><tr><=
+td style=3D"font-size:0px;padding:0px;padding-bottom:8px;word-break:break-w=
+ord;" align=3D"center" class=3D"text-pass-color-to-links"><div style=3D"fon=
+t-family:system-ui, Segoe UI, sans-serif;font-size:11px;line-height:1.6;tex=
+t-align:center;color:#939598;"><div style=3D"font-weight:bold">Missing out =
+on Quora emails? Be sure to add us to your primary inbox.</div></div></td><=
+/tr><tr><td style=3D"font-size:0px;padding:0px;padding-top:16px;padding-bot=
+tom:8px;word-break:break-word;" align=3D"center" class=3D"text-pass-color-t=
+o-links"><div style=3D"font-family:system-ui, Segoe UI, sans-serif;font-siz=
+e:11px;line-height:1.6;text-align:center;color:#939598;">This email was sen=
+t by Quora (605 Castro Street, Mountain View, CA 94041).<br>If you don't wa=
+nt to receive this type of email in the future, please <a href=3D"https://w=
+ww.quora.com/email_optout/qemail_unsubscribe?email_track_id=3De9a08d171b3c4=
+ac38284b8cb5affbef9&t=3D1777928633834272&token=3Dafba7d56cfd011eb8b83ab194c=
+46721fe8d81e0bf5f8d8b330a8f5d7f05bd1eb7853b07dc792aa54c78124ca0e615b4863223=
+edd07f37ee864859de53f77e7c8&type=3D2&uid=3D82909522" style=3D"text-decorati=
+on: underline; color: inherit;">unsubscribe</a>.</div></td></tr><tr><td sty=
+le=3D"font-size:0px;padding:0px;word-break:break-word;" align=3D"center" cl=
+ass=3D"text-pass-color-to-links"><div style=3D"font-family:system-ui, Segoe=
+ UI, sans-serif;font-size:11px;line-height:1.6;text-align:center;color:#939=
+598;"><a href=3D"https://www.quora.com" style=3D"text-decoration: underline=
+; color: inherit;">https://www.quora.com</a></div></td></tr></tbody></table=
+></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></=
+table></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbo=
+dy></table></div></body></html>
+--===============7856686127979898354==--
