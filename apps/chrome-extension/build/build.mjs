@@ -32,6 +32,7 @@ for (const dir of [
   join(dist, 'content', 'sidebar'),
   join(dist, 'content', 'inline'),
   join(dist, 'popup'),
+  join(dist, 'options'),
   join(dist, 'icons'),
 ]) {
   mkdirSync(dir, { recursive: true });
@@ -75,8 +76,10 @@ function copyStatic() {
     );
   }
 
-  copyFileSync(join(extRoot, 'popup', 'popup.html'), join(dist, 'popup', 'popup.html'));
-  copyFileSync(join(extRoot, 'popup', 'popup.css'),  join(dist, 'popup', 'popup.css'));
+  copyFileSync(join(extRoot, 'popup',   'popup.html'),   join(dist, 'popup',   'popup.html'));
+  copyFileSync(join(extRoot, 'popup',   'popup.css'),    join(dist, 'popup',   'popup.css'));
+  copyFileSync(join(extRoot, 'options', 'options.html'), join(dist, 'options', 'options.html'));
+  copyFileSync(join(extRoot, 'options', 'options.css'),  join(dist, 'options', 'options.css'));
 
   copyFileSync(
     join(extRoot, 'content', 'sidebar', 'sidebar.html'),
@@ -98,6 +101,7 @@ const buildOptions = {
     { in: join(extRoot, 'background', 'service-worker.js'), out: 'background/service-worker' },
     { in: join(extRoot, 'content',    'main.js'),           out: 'content/main' },
     { in: join(extRoot, 'popup',      'popup.js'),          out: 'popup/popup' },
+    { in: join(extRoot, 'options',    'options.js'),        out: 'options/options' },
   ],
   bundle: true,
   outdir: dist,

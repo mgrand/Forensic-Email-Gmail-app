@@ -5,6 +5,7 @@ import { mountSidebar } from './sidebar/sidebar.js';
 import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
+import { getDomModificationEnabled } from '../shared/settings.js';
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -46,13 +47,15 @@ async function analyzeAndShow(threadId) {
       // Both modifiers run after the result is displayed so risk indicators
       // reflect the original email, not the cleaned version. Local counters
       // accumulate independently and are merged into a single sidebar update.
-      let modPixels = 0;
-      let modLinks  = 0;
-      function updateMods() {
-        sidebar.setModifications({ pixelsRemoved: modPixels, linksRewritten: modLinks });
+      if (await getDomModificationEnabled()) {
+        let modPixels = 0;
+        let modLinks  = 0;
+        function updateMods() {
+          sidebar.setModifications({ pixelsRemoved: modPixels, linksRewritten: modLinks });
+        }
+        startPixelRemover((count) => { modPixels = count; updateMods(); });
+        startLinkRewriter((count) => { modLinks  = count; updateMods(); });
       }
-      startPixelRemover((count) => { modPixels = count; updateMods(); });
-      startLinkRewriter((count) => { modLinks  = count; updateMods(); });
     } else {
       sidebar.setError('Unexpected response from analyzer.');
     }
