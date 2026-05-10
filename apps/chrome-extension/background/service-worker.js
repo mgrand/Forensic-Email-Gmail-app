@@ -7,8 +7,10 @@ import { getCachedResults, setCachedResult, evictStaleEntries } from './cache.js
 
 // Load the detection engine into global scope. importScripts is synchronous,
 // so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
-// message handler fires. URL is resolved relative to the extension root.
-importScripts('core-bundle.js');
+// message handler fires. The path is resolved relative to the service worker's
+// own URL (background/), so we use chrome.runtime.getURL to get an absolute URL
+// that points at the extension root where core-bundle.js actually lives.
+importScripts(chrome.runtime.getURL('core-bundle.js'));
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
