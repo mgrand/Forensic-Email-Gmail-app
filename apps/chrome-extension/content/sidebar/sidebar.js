@@ -162,12 +162,22 @@ export function mountSidebar() {
   function clear() { root.replaceChildren(); }
 
   function renderHeader(subtitle) {
+    const closeBtn = el('button', {
+      className: 'fe-close',
+      type: 'button',
+      'aria-label': 'Close',
+      title: 'Close',
+      text: '×',
+    });
+    closeBtn.addEventListener('click', () => hide());
+
     return el('div', { className: 'fe-header' }, [
       el('img', { src: FORENSIC_EMAIL_ICON_URL, alt: '' }),
-      el('div', null, [
+      el('div', { className: 'fe-header-text' }, [
         el('div', { className: 'fe-title', text: 'Forensic Email' }),
         subtitle ? el('div', { className: 'fe-subtitle', text: subtitle }) : null,
       ]),
+      closeBtn,
     ]);
   }
 

@@ -32,6 +32,10 @@
   height: 24px;
   flex-shrink: 0;
 }
+.fe-header-text {
+  flex: 1;
+  min-width: 0;
+}
 .fe-title {
   font-size: 14px;
   font-weight: 600;
@@ -39,6 +43,21 @@
 .fe-subtitle {
   font-size: 11px;
   color: #5f6368;
+}
+.fe-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #5f6368;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.fe-close:hover {
+  color: #202124;
+  background: #f1f3f4;
 }
 
 .fe-section {
