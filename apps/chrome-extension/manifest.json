@@ -27,7 +27,7 @@
     "run_at": "document_idle"
   }],
   "oauth2": {
-    "client_id": "REPLACE_WITH_CLIENT_ID.apps.googleusercontent.com",
+    "client_id": "604598390897-5q7olplqhrpbdsoneb6tgki41e29jh3i.apps.googleusercontent.com",
     "scopes": ["https://www.googleapis.com/auth/gmail.readonly"]
   },
   "options_page": "options/options.html",
