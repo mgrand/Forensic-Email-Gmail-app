@@ -141,11 +141,14 @@ async function analyzeThread(threadId) {
 }
 
 // Walks every SEEN row and resets the ones whose dot has gone missing or is
-// still pulsing. Gmail re-renders rows on navigation back from an email and
-// strips our injected <td.fe-dot-cell>, but the SEEN_ATTR on the <tr> itself
-// survives — so without this sweep, processRows would skip those rows
-// permanently and they'd stay dot-less until a full page refresh. Rows whose
-// analysis is still in flight are left alone so the response can land.
+// still pulsing. Gmail re-uses <tr> DOM slots on navigation back from an
+// email and on inbox mutations like delete: it rebuilds tr.innerHTML for a
+// new thread, stripping our injected <td.fe-dot-cell>, but the SEEN_ATTR on
+// the <tr> itself survives — so without this sweep, processRows would skip
+// those rows permanently and they'd stay dot-less until a full page refresh.
+// Runs on every processRows pass to catch in-inbox mutations, not just on
+// startInlineIcons. Rows whose analysis is still in flight are left alone so
+// the response can land.
 function _resetIncompleteRows() {
   const rows = document.querySelectorAll('tr[' + SEEN_ATTR + ']');
   for (const row of rows) {
@@ -162,6 +165,8 @@ function _resetIncompleteRows() {
 
 async function processRows() {
   if (!active) return;
+
+  _resetIncompleteRows();
 
   const rows    = getThreadRows();
   const newRows = [];
