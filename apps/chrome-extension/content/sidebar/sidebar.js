@@ -11,6 +11,9 @@
 import sidebarCss from './sidebar.css';
 import { TRUST_SWITCH_DEFS, applyTrustToggle } from './trust-switch-defs.js';
 
+// CONFIG is a global from core-bundle.js (loaded as a separate content script).
+/* global CONFIG */
+
 const HOST_ID = 'fe-sidebar-host';
 
 const FORENSIC_EMAIL_ICON_URL =
@@ -228,7 +231,177 @@ export function mountSidebar() {
     return labelEl;
   }
 
-  function buildIndicatorEntry(ind) {
+  // Generic disclosure widget: a link-style button that toggles the visibility
+  // of the body underneath. Used for View Links / View Elements / etc.
+  function buildDetailToggle(label, contentNodes) {
+    const body = el('div', { className: 'fe-detail-body' });
+    body.hidden = true;
+    for (const node of contentNodes) body.append(node);
+
+    const toggle = el('button', {
+      className: 'fe-detail-toggle', type: 'button', text: label,
+    });
+    toggle.addEventListener('click', () => {
+      body.hidden = !body.hidden;
+    });
+
+    return el('div', { className: 'fe-detail' }, [toggle, body]);
+  }
+
+  // Renders a single link entry. Handles three shapes produced by the
+  // analyzer: legacy plain string, { url, text }, and the anchor-mismatch
+  // shape { display, actual, textDomain, urlDomain }.
+  function renderLink(link) {
+    if (typeof link === 'string') {
+      return el('div', { className: 'fe-detail-row' }, [
+        el('div', { className: 'fe-detail-value', text: link }),
+      ]);
+    }
+    if (link.url !== undefined) {
+      const nodes = [];
+      if (link.text && link.text !== link.url) {
+        nodes.push(
+          el('div', { className: 'fe-detail-label', text: 'Display text' }),
+          el('div', { className: 'fe-detail-value', text: link.text }),
+        );
+      }
+      nodes.push(
+        el('div', { className: 'fe-detail-label', text: 'URL' }),
+        el('div', { className: 'fe-detail-value', text: link.url }),
+      );
+      return el('div', { className: 'fe-detail-row' }, nodes);
+    }
+    return el('div', { className: 'fe-detail-row' }, [
+      el('div', { className: 'fe-detail-label', text: 'Displayed as' }),
+      el('div', {
+        className: 'fe-detail-value',
+        text: link.display || link.textDomain || '(unknown)',
+      }),
+      el('div', { className: 'fe-detail-label', text: 'Actual URL' }),
+      el('div', { className: 'fe-detail-value', text: link.actual || '(unknown)' }),
+    ]);
+  }
+
+  function renderHiddenSnippet(s, idx) {
+    const nodes = [
+      el('div', {
+        className: 'fe-detail-row-title',
+        text: 'Element ' + (idx + 1) + ' · <' + s.tag + '>',
+      }),
+      el('div', { className: 'fe-detail-label', text: 'style' }),
+      el('div', { className: 'fe-detail-value', text: s.style || '(none)' }),
+    ];
+    if (s.cls) {
+      nodes.push(
+        el('div', { className: 'fe-detail-label', text: 'class' }),
+        el('div', { className: 'fe-detail-value', text: s.cls }),
+      );
+    }
+    if (s.aria) {
+      nodes.push(
+        el('div', { className: 'fe-detail-label', text: 'aria-hidden' }),
+        el('div', {
+          className: 'fe-detail-value fe-detail-aria',
+          text: 'true — hidden from screen readers too',
+        }),
+      );
+    }
+    nodes.push(
+      el('div', { className: 'fe-detail-label', text: 'text content' }),
+      el('div', { className: 'fe-detail-value', text: s.text || '(empty)' }),
+    );
+    return el('div', { className: 'fe-detail-row' }, nodes);
+  }
+
+  function renderPixelImg(p, idx) {
+    return el('div', { className: 'fe-detail-row' }, [
+      el('div', { className: 'fe-detail-label', text: 'Image ' + (idx + 1) }),
+      el('div', {
+        className: 'fe-detail-value fe-detail-pre',
+        text: p.html || '(unavailable)',
+      }),
+    ]);
+  }
+
+  // Module Error indicators get a "Report this error" anchor that opens the
+  // user's mail client with the error pre-filled. Styled like a detail toggle
+  // but rendered as an <a> since it has no expandable body.
+  function buildReportErrorButton(ind) {
+    const url = 'mailto:' + CONFIG.SUPPORT_EMAIL +
+      '?subject=' + encodeURIComponent('Forensic Email – Module Error: ' + (ind.module || '')) +
+      '&body='    + encodeURIComponent(ind.errorDetail || '');
+    return el('a', {
+      className: 'fe-detail-toggle fe-detail-mailto',
+      href: url, text: 'Report this error',
+    });
+  }
+
+  function appendDetailButtons(entry, ind, detailData) {
+    const dd = detailData || {};
+
+    if (ind.module === 'HTML Manipulation' &&
+        (ind.category === 'Hidden Text' || ind.category === 'Possible Hidden Text')) {
+      const snippets = ind.category === 'Hidden Text'
+        ? (dd.hiddenSnippetsSuspicious || [])
+        : (dd.hiddenSnippetsAmbiguous  || []);
+      if (snippets.length > 0) {
+        entry.append(buildDetailToggle(
+          'View Elements',
+          snippets.map((s, i) => renderHiddenSnippet(s, i)),
+        ));
+      }
+    }
+
+    if (ind.module === 'HTML Manipulation' && ind.category === 'Tracking Pixels') {
+      const pixels = dd.pixelImgs || [];
+      if (pixels.length > 0) {
+        entry.append(buildDetailToggle(
+          'View IMG Elements',
+          pixels.map((p, i) => renderPixelImg(p, i)),
+        ));
+      }
+    }
+
+    if (ind.category === 'Module Error' && ind.errorDetail) {
+      entry.append(buildReportErrorButton(ind));
+    }
+
+    if (ind.module === 'Link Analysis') {
+      const links = (dd.linkIndicators || {})[ind.category] || [];
+      if (links.length > 0) {
+        entry.append(buildDetailToggle(
+          'View Links',
+          links.map(l => renderLink(l)),
+        ));
+      }
+    }
+
+    const isRecipientMismatch = ind.module === 'Email Routing' &&
+      (ind.category === 'Recipient Address Mismatch' ||
+       ind.category === 'Recipient Address Mismatch (trusted)');
+    if (isRecipientMismatch) {
+      const to = ind.toAddresses || [];
+      const cc = ind.ccAddresses || [];
+      if (to.length + cc.length > 1) {
+        const nodes = [];
+        if (to.length > 0) {
+          nodes.push(el('div', { className: 'fe-detail-row-title', text: 'To' }));
+          for (const addr of to) {
+            nodes.push(el('div', { className: 'fe-detail-value', text: addr }));
+          }
+        }
+        if (cc.length > 0) {
+          nodes.push(el('div', { className: 'fe-detail-row-title', text: 'Cc' }));
+          for (const addr of cc) {
+            nodes.push(el('div', { className: 'fe-detail-value', text: addr }));
+          }
+        }
+        entry.append(buildDetailToggle('View all addressees', nodes));
+      }
+    }
+  }
+
+  function buildIndicatorEntry(ind, detailData) {
     const moduleTag = ind.module ? '[' + ind.module + '] ' : '';
     const label     = moduleTag + formatCategory(ind.category);
     const sevKey    = (ind.severity || '').toLowerCase();
@@ -249,6 +422,8 @@ export function mountSidebar() {
       const sw = buildTrustSwitch(def, ind);
       if (sw) entry.append(sw);
     }
+
+    appendDetailButtons(entry, ind, detailData);
 
     return entry;
   }
@@ -309,7 +484,7 @@ export function mountSidebar() {
       );
     } else {
       for (const ind of indicators) {
-        indicatorsSection.append(buildIndicatorEntry(ind));
+        indicatorsSection.append(buildIndicatorEntry(ind, result.detailData));
       }
     }
 
