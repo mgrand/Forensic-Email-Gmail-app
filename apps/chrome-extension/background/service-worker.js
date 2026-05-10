@@ -93,6 +93,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   console.log('[Forensic Email] Service worker received message:', message.type);
   handleMessage(message)
     .then(sendResponse)
-    .catch(err => sendResponse({ status: 'error', message: err.message }));
+    .catch(err => {
+      console.error('[Forensic Email] handleMessage failed for', message.type, err);
+      sendResponse({ status: 'error', message: err.message });
+    });
   return true;
 });

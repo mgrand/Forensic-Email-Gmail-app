@@ -13,6 +13,9 @@ function showAuthState(authStatus) {
     userEmailEl.textContent = authStatus.email || '';
     signedInDiv.hidden  = false;
     signedOutDiv.hidden = true;
+  } else if (authStatus.status === 'error') {
+    showError(authStatus.message || 'unknown error');
+    signedOutDiv.hidden = false;
   } else {
     statusText.textContent = 'Not signed in.';
     signedInDiv.hidden  = true;
