@@ -556,7 +556,7 @@ npm run build          # produces dist/
 # then: chrome://extensions → Developer mode → Load unpacked → select dist/
 ```
 
-A one-time OAuth setup in Google Cloud Console is required to register a Chrome App client ID. See `apps/chrome-extension/README.md` for the full walkthrough.
+A one-time OAuth setup in Google Cloud Console is required to register a Chrome App client ID. See [apps/chrome-extension/README.md](apps/chrome-extension/README.md) for the full walkthrough.
 
 ### Packaging
 
