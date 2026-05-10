@@ -9,6 +9,7 @@
 // can be injected directly into the shadow root.
 
 import sidebarCss from './sidebar.css';
+import { TRUST_SWITCH_DEFS, applyTrustToggle } from './trust-switch-defs.js';
 
 const HOST_ID = 'fe-sidebar-host';
 
@@ -187,6 +188,46 @@ export function mountSidebar() {
     );
   }
 
+  function buildTrustSwitch(def, ind) {
+    const baseCategory = (ind.category || '').replace(/ \(trusted\)$/, '');
+    if (ind.module !== def.module || baseCategory !== def.category) return null;
+    if (!ind[def.keyField]) return null;
+    if (def.hiddenWhenField && ind[def.hiddenWhenField]) return null;
+
+    const isTrusted = def.selectedField
+      ? !!ind[def.selectedField]
+      : ind.category !== baseCategory; // category ended in ' (trusted)'
+
+    const labelEl = el('label', { className: 'fe-trust-switch' });
+    if (def.iconUrl) {
+      labelEl.append(el('img', {
+        src: def.iconUrl, alt: '', className: 'fe-trust-switch-icon',
+      }));
+    }
+    labelEl.append(el('span', {
+      className: 'fe-trust-switch-text', text: def.textFn(ind),
+    }));
+
+    const cb = el('input', {
+      type: 'checkbox', role: 'switch', className: 'fe-trust-switch-input',
+    });
+    if (isTrusted) cb.checked = true;
+    cb.addEventListener('change', () => {
+      cb.disabled = true;
+      applyTrustToggle(def, ind, cb.checked)
+        .catch(err => {
+          console.error('[Forensic Email] trust toggle failed:', err);
+          cb.checked = !cb.checked;
+          cb.disabled = false;
+        });
+      // On success, the storage.onChanged listener triggers a re-analysis
+      // that replaces this element entirely; no need to re-enable the input.
+    });
+    labelEl.append(cb);
+
+    return labelEl;
+  }
+
   function buildIndicatorEntry(ind) {
     const moduleTag = ind.module ? '[' + ind.module + '] ' : '';
     const label     = moduleTag + formatCategory(ind.category);
@@ -196,13 +237,20 @@ export function mountSidebar() {
       className: 'fe-badge',
     };
 
-    return el('div', { className: 'fe-indicator' }, [
+    const entry = el('div', { className: 'fe-indicator' }, [
       el('div', { className: 'fe-indicator-label', text: label }),
       el('p',   { className: 'fe-indicator-body' }, [
         el('span', { className: badge.className, text: badge.label }),
         document.createTextNode(' ' + (ind.description || '')),
       ]),
     ]);
+
+    for (const def of TRUST_SWITCH_DEFS) {
+      const sw = buildTrustSwitch(def, ind);
+      if (sw) entry.append(sw);
+    }
+
+    return entry;
   }
 
   function buildLegalSection(hasIndicators) {

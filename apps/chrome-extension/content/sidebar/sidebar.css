@@ -114,6 +114,32 @@
 .fe-badge-info        { color: #0277BD; }
 .fe-badge-allowlisted { color: #2E7D32; }
 
+.fe-trust-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.fe-trust-switch-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.fe-trust-switch-text {
+  flex: 1;
+}
+.fe-trust-switch-input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
 .fe-modifications {
   margin-top: 12px;
   padding-top: 8px;
