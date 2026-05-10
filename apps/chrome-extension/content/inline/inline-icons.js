@@ -42,15 +42,35 @@ function getThreadRows() {
   return main ? main.querySelectorAll('tr[role="row"]') : [];
 }
 
-// Thread IDs are lowercase hex strings. Gmail exposes them via data-thread-id
-// or encoded in anchor hrefs (#inbox/ID, #label/NAME/ID, etc.).
+// Thread IDs are lowercase hex strings. Gmail historically exposed them via
+// data-thread-id or encoded in anchor hrefs (#inbox/ID, #label/NAME/ID).
+// Current Gmail markup omits both and embeds an internal "thread-f:DECIMAL"
+// permanent ID inside a base64 blob in the row's jslog attribute. Convert
+// that decimal to lowercase hex — the form the Gmail REST API accepts.
 function extractThreadId(row) {
   const tid = row.getAttribute('data-thread-id');
   if (tid) return tid;
+
   const anchor = row.querySelector('a[href]');
-  if (!anchor) return null;
-  const m = (anchor.getAttribute('href') || '').match(/#(?:[^/]+\/)+([0-9a-f]{8,})$/);
-  return m ? m[1] : null;
+  if (anchor) {
+    const m = (anchor.getAttribute('href') || '').match(/#(?:[^/]+\/)+([0-9a-f]{8,})$/);
+    if (m) return m[1];
+  }
+
+  const jslog = row.getAttribute('jslog');
+  if (!jslog) return null;
+  const blob = jslog.match(/(?:^|; )1:([A-Za-z0-9+/=._-]+)/);
+  if (!blob) return null;
+  try {
+    let b64 = blob[1].replace(/\./g, '').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const decoded = atob(b64);
+    const dec = decoded.match(/thread-f:(\d+)/);
+    if (!dec) return null;
+    return BigInt(dec[1]).toString(16);
+  } catch {
+    return null;
+  }
 }
 
 // threadIds are hex — no CSS escaping needed for the attribute selector.
