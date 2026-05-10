@@ -1,0 +1,1673 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5d9c:b0:50f:aea5:c785 with SMTP id fu28csp826065qtb;
+        Sat, 9 May 2026 09:55:20 -0700 (PDT)
+X-Received: by 2002:a05:690e:484d:b0:656:ad5e:12ea with SMTP id 956f58d0204a3-65c79a23952mr12767162d50.64.1778345719943;
+        Sat, 09 May 2026 09:55:19 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778345719; cv=none;
+        d=google.com; s=arc-20240605;
+        b=cunHEdkyWKlXU4kNeSl8hAquWB22XcgDyG+EONhDJ96nmVjsQXGGuHeiXU0Lhpb2lZ
+         hcozHW9xZJk6SJ9mIu/WxX7UWjyT1Zrxz0zUzkoSIqbhiPxQJXhfRqjUYhQ9+tzQVUBC
+         EtbcjHzrvoIm1FIoIrK4h6Qp/V8xyCWXEsQHqY39hrcer1eX0ySo+VgIXsFamzHgpcBh
+         kaGXEEDUIevVf03q5/5V/9jmiJQ8JyeSqraabczfycKFws0HfRtMYF4Sc8k2lctlOye/
+         NX4IX+VovMXG27pa2aWgQpUEfMVNXz56WmwaV+dphuGrnT1wq7YDfIfo2mk0jLopaWOx
+         sHVg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=list-id:list-unsubscribe-post:list-unsubscribe:feedback-id:from
+         :subject:reply-to:mime-version:date:message-id:to:dkim-signature;
+        bh=DKbKV5RO9wOo+nc8FOst05rZJbAfyCRzb7QCNFnVIRc=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=T/pZVWqyvm9SmCTVJ7Br7QJEIBPJAfA8doPCCtgslnJ9kc3duolH/e+VzExngNd0Xe
+         XTi3PQWavWDlQmNWnIMTAnwsA4ftlb7gJtP6joRbD/ET2e7OGKlmhZuQUSqWwJY3gkFq
+         VefT1okMeQqxMeyHAf4CYCYDtPmvyUhxYFf5pMyXR1gIbjw3SP7jI9Q3EbK6a55Or/oT
+         LpaeSYLUswLXawHEVl1UqFzz9VH5yE6oh5ZJFZZ3lXbIXhdzXwBZAxETSkeUGQ718WHJ
+         CNcAzuG/G5rIPxoqaRzwMUPtxsJ/5cAfDZT+p0+QX3fR4zrQ2VEzgtTRyUjFF6YKaUK9
+         jaXA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mb.internationalliving.com header.s=2020-MTQtbXN5cy1zcA-2048 header.b=oKl1ylZ4;
+       spf=pass (google.com: domain of msprvs1=20589thtggyh-=bounces-1006-159@spmailtechnol.com designates 161.129.25.85 as permitted sender) smtp.mailfrom="msprvs1=20589ThtggYH-=bounces-1006-159@spmailtechnol.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mb.internationalliving.com
+Return-Path: <msprvs1=20589ThtggYH-=bounces-1006-159@spmailtechnol.com>
+Received: from mta25-85.14westmail.net (mta25-85.14westmail.net. [161.129.25.85])
+        by mx.google.com with ESMTPS id 956f58d0204a3-65d96a5dbf1si4157821d50.72.2026.05.09.09.55.19
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sat, 09 May 2026 09:55:19 -0700 (PDT)
+Received-SPF: pass (google.com: domain of msprvs1=20589thtggyh-=bounces-1006-159@spmailtechnol.com designates 161.129.25.85 as permitted sender) client-ip=161.129.25.85;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mb.internationalliving.com header.s=2020-MTQtbXN5cy1zcA-2048 header.b=oKl1ylZ4;
+       spf=pass (google.com: domain of msprvs1=20589thtggyh-=bounces-1006-159@spmailtechnol.com designates 161.129.25.85 as permitted sender) smtp.mailfrom="msprvs1=20589ThtggYH-=bounces-1006-159@spmailtechnol.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mb.internationalliving.com
+Return-Path: <msprvs1=20589ThtggYH-=bounces-1006-159@spmailtechnol.com>
+X-MSFBL: k/7JWbkd203qlOYEQ4TYA64A2UeA8mzW5hQRz5pt17M=|eyJjdXN0b21lcl9pZCI
+	6IjEwMDYiLCJyIjoibWdyYW5kQG1hcmtncmFuZC5jb20iLCJtZXNzYWdlX2lkIjo
+	iNjlmY2Y2NjZmZjY5ZWY0NTA3MDgiLCJ0ZW5hbnRfaWQiOiJzcGMiLCJzdWJhY2N
+	vdW50X2lkIjoiMTU5In0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mb.internationalliving.com; s=2020-MTQtbXN5cy1zcA-2048;
+	t=1778345718; i=@mb.internationalliving.com;
+	bh=DKbKV5RO9wOo+nc8FOst05rZJbAfyCRzb7QCNFnVIRc=;
+	h=To:Message-ID:Date:Content-Type:Subject:From:List-Unsubscribe:
+	 List-Unsubscribe-Post:From:To:Cc:Subject;
+	b=oKl1ylZ4IEvVyYslwjBiBkMdwLJNUUVGcShcucBgTLsE2ua2e3uaFUHGPtz6I0jWp
+	 vsTYEVMPPNoVaM4mubpedm5wyp7d3rZEjL1/opLSjLaMkR8pwdcGijpXxt3pBwWctA
+	 REouhr83ATQm7FKHPsdOiTkFFlth4TJKgCnpYaBHk4PHKSwMNU2S5x5/qmP+CoL/jJ
+	 Ux++XToM1JNNlhmxnQC2gDQw/e24Txb006la7liG7L+NMsb/vVK/hqFq3IBL0zlnn+
+	 EncErzHZEsdtX0zru3vnmXKTZzldMt5Y5+ETzslaY7O6OaZFo8LotDWgX1Y+MoEcyY
+	 Ph0Fgku33IY3A==
+Received: from [10.90.39.138] ([10.90.39.138])
+	by i-0e2ca24c444af8e9d.mta1vrest.sd.prd.sparkpost (ecelerity 5.2.0.75738 r(msys-ecelerity:tags/5.2.0.21)) with REST
+	id 80/78-63283-6F66FF96; Sat, 09 May 2026 16:55:18 +0000
+To: mgrand@markgrand.com
+Message-ID: <80.78.63283.6F66FF96@i-0e2ca24c444af8e9d.mta1vrest.sd.prd.sparkpost>
+Date: Sat, 09 May 2026 16:55:18 +0000
+Content-Type: multipart/alternative; boundary="_----/+BlN/EaZ3NdLtqnhpH9lA===_10/78-63283-6F66FF96"
+MIME-Version: 1.0
+X-Campaign-ID: 18006098
+X-Message-ID: 3dc2844a939c4b7c832da7b127c25f7d
+X-Feedback-ID: 23433049:18006098:112329:iterable
+Reply-To: webeditor@mb.internationalliving.com
+Subject: Thailand Gives Good Mall
+From: "International Living" <webeditor@mb.internationalliving.com>
+Feedback-ID: 23433049:18006098:112329:iterable
+List-Unsubscribe: <mailto:unsubscribe@unsub.spmta.com?subject=unsubscribe:t-KW9QP5VLpIC7nrYQU0jlP64EuDNyJ5kg1avZghrr8~|eyAicmNwdF90byI6ICJtZ3JhbmRAbWFya2dyYW5kLmNvbSIsICJ0ZW5hbnRfaWQiOiAic3BjIiwgImN1c3RvbWVyX2lkIjogIjEwMDYiLCAibWVzc2FnZV9pZCI6ICI2OWZjZjY2NmZmNjllZjQ1MDcwOCIsICJzdWJhY2NvdW50X2lkIjogIjE1OSIgfQ~~>,<https://unsubscribe.spmta.com/u/xvToYGXcSmLtlpZm0clrKA~~/AAAD7hA~/-a2rdK-VhZ3RZb911QHtJKMQboV6iSgvghVNYcoRikcXO4QMl73zYlySVA9n05OrQAptYkBRjofhtiKiauAaqw~~>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Id: <spc.1006.159.sparkpostmail.com>
+
+--_----/+BlN/EaZ3NdLtqnhpH9lA===_10/78-63283-6F66FF96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+
+From aquariums and luxury car showrooms to riverfront art exhibits, Bangkok=
+ has =0Aturned shopping malls into a national pastime.=0A=0A=0A=0A <https:/=
+/internationalliving.com/>=0A=0A=0A=0ADAILY POSTCARD | SATURDAY, MAY 9, 202=
+6=0A=0A=0A=E2=80=8A =0A=0A=0A=0A=0A=0A=0A A personal note from Jennifer Ste=
+vens =0A I noticed you haven't clicked one of my recent International Livin=
+g emails. =0AIf you'd still like to receive our latest stories, guidance, a=
+nd opportunities =0Afrom warm, welcoming, good-value places around the worl=
+d, just click below. =0A Yes, Keep Me Updated  =0A<https://www1.internation=
+alliving.com/sms/international-living-sms-signup.php> =0A=0A Dear Internati=
+onal Living reader, =0A=0AAmerican shopping malls are fading into memory=E2=
+=80=94while in Thailand, they=E2=80=99ve =0Aevolved into sprawling, high-en=
+ergy destinations.=0A=0A From aquariums and art exhibits to luxury car show=
+rooms, beachside concerts, =0Agourmet food halls, and unbeatable people-wat=
+ching, Thailand has transformed =0Athe humble mall into a full-day cultural=
+ experience.=0A=0AThe mall didn=E2=80=99t die=E2=80=94it moved overseas.=0A=
+=0A=0A=0AP.S. Time=E2=80=99s almost up=E2=80=A6 If you=E2=80=99ve ever drea=
+med of a slower, sunnier, more =0Aaffordable life overseas=E2=80=94today is=
+ your last chance to claim your free copy of=0ABlueprint for Your Escape <h=
+ttps://new.internationalliving.com/m2/37856>. This =0Aexclusive report reve=
+als where your dollars go furthest and your stress fades =0Afastest=E2=80=
+=94but it=E2=80=99s only available with this limited-time membership offer.=
+Grab it =0Abefore it=E2=80=99s gone. <https://new.internationalliving.com/m=
+2/37856> =0A=0A=0A=0A=0A=E2=80=8A=0A=0A=E2=80=8A=0A=0A=0A=0ARecommended Res=
+ource:=0A=0A=0AHad It Up to Here with What=E2=80=99s Happening at Home=3F  =
+=0A<https://new.internationalliving.com/m2/37856>=0A=0A=0A=0A=0A If=E2=80=
+=94like lots of folks today=E2=80=94you=E2=80=99re worried about the direct=
+ion the US is =0Ataking and think putting an escape plan in place might jus=
+t be prudent...we can =0Ahelp. We=E2=80=99ll give you a Blueprint=E2=80=94F=
+REE=E2=80=94with your discounted IL membership today.=0A=0ADetails Here=E2=
+=80=94Offer Ends Today! <https://new.internationalliving.com/m2/37856>=0A=
+=0A <https://new.internationalliving.com/m2/37856>=0A=0A=0A=0A=E2=80=8A =0A=
+=0A=0A=0AThailand Gives Good Mall=0A=0A=0ABy Bart Walters=0A=0A=0A=0A=0A=0A=
+During my last visit to the US in 2019, I felt a sense of loss. =0A=0A Prop=
+er shopping malls=E2=80=94once a cornerstone of American life=E2=80=94were =
+fading fast. =0AOf all the institutions I thought would last forever, malls=
+ ranked near the =0Atop. Americans love their retail therapy. It was hard t=
+o imagine everyone =0Atrading that instant gratification for sitting at hom=
+e, waiting for the Amazon =0Adude to arrive.=0A=0A=0A=0A=0A Then the pandem=
+ic came and, for many malls, sealed the deal. Those =0Aonce-glorious, glitz=
+y hubs of retail release and food-court fun became hollow =0Ashells. The ma=
+ll I grew up with=3F Boarded up and being converted into low-income =0Ahous=
+ing.=0A=0AWhere the Mall Still Thrives=0A=0A Fortunately, I live in Southea=
+st Asia, where malls are not just alive=E2=80=94they=E2=80=99re =0Athriving=
+ and mutating. Here, they=E2=80=99re as big as theme parks, and people happ=
+ily =0Aplan entire days around a mall trip.=0A=0AIn my Thai seaside town, w=
+e have two malls that would feel familiar to =0AAmericans=E2=80=94just turn=
+ed up a notch.=0A=0A Terminal 21 caters to tourists, built around a world-t=
+raveler theme. There=E2=80=99s =0Aa life-size jetliner parked out front, an=
+d each floor represents a different =0Aglobal city, complete with selfie st=
+ations. It=E2=80=99s a hit=E2=80=94especially with Chinese =0Atour groups.=
+=0A=0A Then there=E2=80=99s Central Festival=E2=80=94the =E2=80=9Clocals=E2=
+=80=99 mall.=E2=80=9D A six-floor shopping palace =0Aright on the beach, it=
+=E2=80=99s part of the Central Group=E2=80=99s empire, which spans every =
+=0Amajor city in Thailand. They have an uncanny ability to get the scale an=
+d =0Atenant mix just right. During high season, the mall hosts live music f=
+estivals =0Athat spill out from the courtyard onto the sand. It=E2=80=99s n=
+ot just shopping=E2=80=94it=E2=80=99s a =0Awaterfront entertainment extrava=
+ganza.=0A=0ABangkok: Mall Culture on Another Level=0A=0ABut if you really w=
+ant to see the pinnacle of mall culture, you have to go to =0ABangkok.=0A=
+=0A When my brother and sister visited a few years ago, I took them to Siam=
+ =0AParagon, then the city's newest and largest retail showcase. We started=
+ =0Aunderground at Sea Life Ocean World=E2=80=94one of Southeast Asia=E2=80=
+=99s largest aquariums, =0Awith more than 30,000 marine animals, an ocean t=
+unnel, and even glass-bottom =0Aboat rides. Kids will behave all week for a=
+ trip to Ocean World.=0A=0A From there, we moved up to the ground floor and=
+ found ourselves in a =0Asprawling food court with more than 700 dining opt=
+ions. You can enjoy Gordon =0ARamsay's Street Burger, then savor Michelin-s=
+tarred Thai cuisine at Khaan. On =0Ayour way home, grab a box of Krispy Kre=
+me donuts or browse their gourmet =0Asupermarket, which rivals anything in =
+the West.=0A=0A By the time we reached the floor featuring Rolls-Royce, Por=
+sche, and Maserati =0Adealerships, my sister stood frozen in the middle of =
+the auto pavilion, =0Aawestruck.=0A=0A=E2=80=9CWow,=E2=80=9D she said. =E2=
+=80=9CThailand sure gives good mall. I could hang out here all =0Aday.=E2=
+=80=9D=0A=0AThat=E2=80=99s exactly what many people do. On a Sunday afterno=
+on, they hop on the =0ASkytrain and step off directly into malls like The E=
+mporium, Central World, or =0ASiam Paragon=E2=80=94each with its own statio=
+n.=0A=0A=0A=0A <https://new.internationalliving.com/m2/37856>=0A=0AIconsiam=
+: the grandaddy of Thailand=E2=80=99s upscale malls.=0A=0A=0A You move seam=
+lessly from the cool, efficient train into a perfectly lit, =0Aair-conditio=
+ned world of shops, restaurants, cinemas, VR arcades, and more. =0AFamilies=
+, couples, teenagers in school uniforms=E2=80=94and yes, a few old guys lik=
+e =0Ame=E2=80=94spend hours wandering, eating, shopping, and just enjoying =
+the atmosphere.=0A=0A Over the past 25 years, I=E2=80=99ve watched Bangkok =
+evolve from an 8-million-person =0Aconcrete beehive=E2=80=94famous for its =
+wilting heat and gridlock traffic=E2=80=94into a =0Asprawling, connected me=
+gapolis of 16 million souls, seamlessly connected by =0Afast, modern public=
+ transportation.=0A=0AAnd as the city has grown more connected, its malls h=
+ave grown bigger, bolder, =0Aand more ambitious.=0A=0AThe Ultimate Mall Exp=
+erience=0A=0AThe granddaddy of them all is Iconsiam, perched on the banks o=
+f the Chao =0APhraya River. It looks like a giant spaceship from the planet=
+ =E2=80=9CRetailia=E2=80=9D landed =0Aand set up a colony.=0A=0A This isn=
+=E2=80=99t just a mall=E2=80=94it=E2=80=99s a full-scale mixed-use complex.=
+ Alongside its 5.6 =0Amillion square feet of retail space, you=E2=80=99ll f=
+ind a 3,000-seat auditorium, a =0Aheritage museum, a riverside park, two br=
+eathtaking luxury residence towers, =0Aand even its own Skytrain station.=
+=0A=0A On my first visit, I was lucky enough to catch the Van Gogh Alive ex=
+hibit=E2=80=94an =0Aimmersive digital art experience that plunged me into t=
+he world of the =0Aenigmatic Dutch painter. I returned the following summer=
+ for a Da Vinci =0Aexhibition. Both times, I found myself thinking, =E2=80=
+=9CIf the malls back home had =0Athis kind of stuff, maybe they=E2=80=99d s=
+till be around.=E2=80=9D=0A=0AIf you plan a visit to Iconsiam, come prepare=
+d. You=E2=80=99ll be entertained all =0Aday=E2=80=94and possibly half the n=
+ight.=0A=0AMore Than Just Shopping=0A=0AIn Thailand, malls are far more tha=
+n places to buy things. They=E2=80=99re social =0Ahubs, cultural venues, an=
+d community gathering spots.=0A=0A The last time I visited The Emporium=E2=
+=80=94my personal favorite=E2=80=94I caught a high =0Aschool jazz band play=
+ing in the courtyard, found myself caught up in the =0Aexcitement of an int=
+ernational dog show on the second floor, and took notes at =0Aa cooking dem=
+onstration by a well-known Thai chef in the food park.=0A=0AAnd the best pa=
+rt=3F Some of the best people-watching on the planet=E2=80=94and it =0Adidn=
+=E2=80=99t cost me a dime.=0A=0A Back in the US, the venerable shopping mal=
+l may be fading into memory. But =0Ahere in Thailand, malls live on=E2=80=
+=94bigger, livelier, and more imaginative than =0Aever.=0A=0ATurns out, the=
+ mall didn=E2=80=99t die. It just moved to a better neighborhood.=0A=0A=0A=
+=0A=0AEditor=E2=80=99s Note: If you want more sunshine, more freedom, and m=
+ore value for =0Ayour money overseas=E2=80=94you=E2=80=99re almost out of t=
+ime. Our expert-crafted report,=0ABlueprint for Your Escape <https://new.in=
+ternationalliving.com/m2/37856>, is =0AFREE with a special membership offer=
+ that expires TONIGHT. Don=E2=80=99t miss your =0Achance to grab this exclu=
+sive guide before it=E2=80=99s gone.=0A=0AGet your copy now=E2=80=94offer e=
+nds at midnight. =0A<https://new.internationalliving.com/m2/37856>=0A=0A=0A=
+=0A=0A=E2=80=8A=0A=0A=0A <https://new.internationalliving.com/m2/29569> =0A=
+=0A=0A=0A=E2=80=8A=0A=0A=0A=0ARecommended Resource:=0A=0A=0AYour Dream Cost=
+a Rica Retirement on $2,200 a Month =0A<https://new.internationalliving.com=
+/m2/35628>=0A=0A=0A=0A=0A If your dream retirement involves stunning beache=
+s=E2=80=A6 lush green mountains=E2=80=A6 a =0Aperfect year-round climate=E2=
+=80=A6 first-rate healthcare=E2=80=A6 incredible value for money =0A(a coup=
+le can livewell on $2,200 a month=E2=80=94including rent!)=E2=80=A6=0A=0A Y=
+ou=E2=80=99ll love what we have in store for you at the Fast Track Costa Ri=
+ca =0AConference <https://new.internationalliving.com/m2/35628> in July. =
+=0A=0ADetails here <https://new.internationalliving.com/m2/35628>.=0A=0A <h=
+ttps://new.internationalliving.com/m2/35628>=0A=0A=0A=0A=E2=80=8A =0A=0A=0A=
+=0A=0A=0A <https://internationalliving.com/best-time-to-visit-thailand/> =
+=0A=0ABest Time to Visit Thailand: How to Choose the Right Season for You =
+=0A<https://internationalliving.com/best-time-to-visit-thailand/>=0A=0A=0AB=
+y International Living=0A=0A=0A=0A=0A=E2=80=8A=0A=0A=0A <https://internatio=
+nalliving.com/media-center/>=0A=0A=0A=0A <https://www.facebook.com/Internat=
+ional.Living/>  =0A<https://twitter.com/inliving>  <https://www.instagram.c=
+om/internationalliving/>=0A <https://www.youtube.com/user/InternationalLivi=
+ng> =0A=0A Inbox too crowded=3F Don't worry=E2=80=94if you can't keep up wi=
+th our International =0ALiving Postcards every day, click here to switch to=
+ the Weekly Best of IL =0APostcards =0A<https://links.mb.internationallivin=
+g.com/s/eh/wIY6PfT49dM70wAtMgw9V-pBUgKXObucGC-ktNpmrtI8QCyyljvS3FV-Lxb5EmvH=
+echAjJxgGltfCUh52aLeVvlrlFb44_iPCpLx7RWWVT2DVg1EeCpfBgocrZrlpwRXehDZByumYbm=
+t_X_BcRcZ3BVvZUc7VRVzl-K8IK9edwjP6JG9fFXWsZ-DquIXqckKi-m7z3bV9KVT00mbkeONz2=
+3mTj-ueIhs3Ygc42_1RWjVLXdduwYSo-XhWjeimu59brNj6dyB2DyKzJEMN8VgyKTSP6U5S7TfW=
+xhiQxSvBejHJFQcJ8cndVMpOmJQpNyF5PTTy17mQZ1YJbxwpPdwpXnT_z6J9UjFgRir1McUyOAf=
+TDLBPxW2-0TwLQ5-_aADj0XA-JpE3OYzx53TNNc2v1_3HT9gTesQ-uXoa7wBV-Ce-PVXSs9xWQT=
+h_GF1u4_qryctMfcOmGtzSZNE0_Hw_cgVbzOwKJaL6M3E2yWNLesXAKhI_N82sFVXff5M13GEfz=
+NghwSfeAlgF13AjPeBn46Fqhfjq8jH7seGCURA_Bd_soizfPk5TvMikWo/rGafOGCN1tYmV1AlU=
+2wA39BdEF1iy2YQ/20>=0A instead. If you no longer wish to receiveIL Postcard=
+s, click here to =0Aunsubscribe =0A<https://links.mb.internationalliving.co=
+m/s/eh/wIY6PfT49dM70wAtMgw9V-pBUgKXObucGC-ktNpmrtI8QCyyljvS3FV-Lxb5EmvHechA=
+jJxgGltfCUh52aLeVvlrlFb44_iPCpLx7RWWVT2DVg1EeCpfBgocrZrlpwRXehDZByumYbmt_X_=
+BcRcZ3BVvZUc7VRVzl-K8IK9edwjP6JG9fFXWsZ-DquIXqckKi-m7z3bV9KVT00mbkeONz23mTj=
+-ueIhs3Ygc42_1RWjVLXdduwYSo-XhWjeimu59brNj6dyB2DyKzJEMN8VgyKTSP6U5S7TfWxhiQ=
+xSvBejHJFQcJ8cndVMpOmJQpNyF5PTTy17mQZ1YJbxwpPdwpXnT_z6J9UjFgRir1McUyOAfTDLB=
+PxW2-0TwLQ5-_aADj0XA-JpE3OYzx53TNNc2v1_3HT9gTesQ-uXoa7wBV-Ce-PVXSs9xWQTh_GF=
+1u4_qryctMfcOmGtzSZNE0_Hw_cgVbzOwKJaL6M3E2yWNLesXAKhI_N82sFVXff5M13GEfzNghw=
+SfeAlgF13AjPeBn46Fqhfjq8jH7seGCURA_Bd_soizfPk5TvMikWo/rGafOGCN1tYmV1AlU2wA3=
+9BdEF1iy2YQ/20>=0A.=0A=0AYour feedback is very important to us, so if you w=
+ould like to contact us with =0Aa question or comment,please click here =0A=
+<https://internationalliving.com/about-il/customer-service/>. =0A<https://i=
+nternationalliving.com/about-il/customer-service/>=0A=0A =C2=A9 2026 Intern=
+ational Living Publishing Ltd. All Rights Reserved. Protected by =0Acopyrig=
+ht laws of the United States and international treaties. This newsletter =
+=0Amay only be used pursuant to the subscription agreement and any reproduc=
+tion, =0Acopying, or redistribution (electronic or otherwise, including on =
+the world =0Awide web), in whole or in part, is strictly prohibited without=
+ the express =0Awritten permission of International Living, Woodlock House,=
+ Carrick Road, =0APortlaw, Co. Waterford, Ireland.=0A=0ARegistered in Irela=
+nd No. 285214=0AWebsite: www.internationalliving.com <https://international=
+living.com/>=0A=0A Nothing in this e-mail should be considered personalized=
+ advice. Although our =0Aemployees may answer your general customer service=
+ questions, they are not =0Alicensed under securities laws to address your =
+particular situation. No =0Acommunication by our employees to you should be=
+ deemed as personalized advice.=0A=0A NO-SPAM PLEDGE: We Value Your Privacy=
+. We will NEVER rent, sell, or give away =0Ayour e-mail address to anyone =
+for any reason. You can unsubscribe at any time. =0ARead theInternational L=
+iving Privacy Policy =0A<https://internationalliving.com/about-il/privacy-p=
+olicy/>.=0A=0AReference Number:
+--_----/+BlN/EaZ3NdLtqnhpH9lA===_10/78-63283-6F66FF96
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="UTF-8"
+
+<!DOCTYPE html><html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"u=
+rn:schemas-microsoft-com:office:office" lang=3D"en" style=3D"box-sizing: bo=
+rder-box;"><head><title></title><meta http-equiv=3D"Content-Type" content=
+=3D"text/html; charset=3Dutf-8"><meta name=3D"viewport" content=3D"width=3D=
+device-width,initial-scale=3D1"><!--[if mso]><xml><w:WordDocument xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word"><w:DontUseAdvancedTypographyRead=
+ingMail/></w:WordDocument> <o:OfficeDocumentSettings><o:PixelsPerInch>96</o=
+:PixelsPerInch><o:AllowPNG/></o:OfficeDocumentSettings></xml><![endif]--><s=
+tyle>*{box-sizing:border-box}body{margin:0;padding:0}a[x-apple-data-detecto=
+rs]{color:inherit!important;text-decoration:inherit!important}#MessageViewB=
+ody a{color:inherit;text-decoration:none}p{line-height:inherit}.desktop_hid=
+e,.desktop_hide table{mso-hide:all;display:none;max-height:0;overflow:hidde=
+n}.image_block img+div{display:none}sub,sup{font-size:75%;line-height:0}@me=
+dia(max-width:620px){.image_block div.fullWidth{max-width:100%!important}.r=
+ow-content{width:100%!important}.stack .column{width:100%;display:block}.mo=
+bile_hide{min-height:0;max-height:0;max-width:0;display:none;overflow:hidde=
+n;font-size:0}.desktop_hide,.desktop_hide table{display:table!important;max=
+-height:none!important}}</style><!--[if mso ]><style>sup,sub{font-size:100%=
+!important}sup{mso-text-raise:10%}sub{mso-text-raise:-10%}</style><![endif]=
+--></head><body class=3D"body" style=3D"box-sizing: border-box; margin: 0; =
+padding: 0; -webkit-text-size-adjust: none; text-size-adjust: none; backgro=
+und-color: #fff;">=0D=0A<div style=3D"color:transparent;visibility:hidden;o=
+pacity:0;font-size:0px;border:0;max-height:1px;width:1px;margin:0px;padding=
+:0px;border-width:0px!important;display:none!important;line-height:0px!impo=
+rtant;"><img border=3D"0" width=3D"1" height=3D"1" src=3D"https://post.spma=
+iltechnol.com/q/_7f8BSHXxSgvtF14SMP29Q~~/AAAD7hA~/2rlcHfkhE0QH1veC4o60c5vzs=
+7s6Qs94RXEVqwClc7ZOPx5ztbYCmwOW7wxYUOTPo5JVpkWjLH0otJhT5BwX5g~~" alt=3D""/>=
+</div>=0D=0A<span style=3D"color:transparent;visibility:hidden;display:none=
+;opacity:0;height:0;width:0;font-size:0;">From aquariums and luxury car sho=
+wrooms to riverfront art exhibits, Bangkok has turned shopping malls into a=
+ national pastime. </span><img src=3D"https://links.mb.internationalliving.=
+com/s/eo/kpthXZHYUiUN1EOCTHFPvFHxVyGpO7ZCCASqB9a6lr-YkBt9Xpw7ky3vrL26sb3vJk=
+m3bXAgojf0RzzHuBTZqcfGa8r90xcir4X8E8NVO0GDqh1X_Ui7cgsk-FTlSPta4EpvWf_uf8O6K=
+9hAy0rcEdn3uEWgwLqBoBFpb_Rv97iw26MdTZgWFtTpRHf_dXZOuCCiVc5ua404zdGJq_PIun0G=
+Xpt9II_HAZpI/eAiLH28tYZK4A3DGOoTSiqQ4kokRn0F1/20" style=3D"border:0;width:1=
+px;height:1px;border-width:0px!important;display:none!important;line-height=
+:0!important;" width=3D"1" height=3D"1"/><table class=3D"nl-container" widt=
+h=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspa=
+ce: 0; background-color: #fff;" bgcolor=3D"#fff"><tbody style=3D"box-sizing=
+: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizin=
+g: border-box;"><table class=3D"row row-1" align=3D"center" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tb=
+ody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"=
+><td style=3D"box-sizing: border-box;"><table class=3D"row-content stack" a=
+lign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table=
+-rspace: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbod=
+y style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><=
+td class=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box=
+; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: l=
+eft; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"=
+left" valign=3D"top"><table class=3D"image_block block-1" width=3D"100%" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr =
+style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: bo=
+rder-box; width: 100%;" align=3D"center" width=3D"100%"><div style=3D"box-s=
+izing: border-box; max-width: 600px;"><a href=3D"https://links.mb.internati=
+onalliving.com/s/c/qL0PF9yRhdDHZBCNdHFfZKRkwFnFuZu7em72nfz4Ps18gUrXnJeAZ4Sh=
+QDlEo6CxabqUCBqRZneOTSr_z7ZP_S7wzFfowRi6eosKgCQXoFQyOuknb8AeIq6PWgMXUT-ycSV=
+Y4sQawq90rbH0WQ6cuN7uCf7YhCZaWOtSu6ugwvmog-D9kyi6wNhbFVmDOyMEglFRDBqml5eNDj=
+UcVNyYiPvtS8cblFrqlL0jzfmrWPA2UAA6HQx_UQ6jqGktl7fZBe90xuAKovvtGtFfWtum8uERK=
+GxC5hzCRdBYW0JEw2kwMoreLZof49jKbOVI61qsb-dNfrKfm3TQaLBZ0O_WhpWTS_xX2MWA38aU=
+9VAYPAz8I5gey4wVnnEcbUzf9wfF5bLZWMkbYh74HERcqT9zBfGWgW1PZBBE2dt5PE4Zm80_QUZ=
+GRUcvHvSAbURdI9d9dIzQcz_rFAA4VogyG67u7wSiGPc5X9hMxcptwcRB4MMzaDb9wtJR2JVOKu=
+-CSJWkJq925hNjGUkWLKsJM670QupskfuBzIQEXq78B74KfjJS_Lbcc5trkCHfA1jsn0aetpY9D=
+jlyCJLgDxcgoEseRZa8FzQ9CTCqktpT6eJ9sMrJiqlv-F4WLR2VO2hTyJn-DEgrsAXPSNOUUbwY=
+5QBQYtCCVrUJ3dF7ieTSMKyzvDqTWGD1nPCvNeTEKF6oFi79LnHZPXzTtVfvOFeMqB7DzXIZM12=
+TjowJ9fq9BC4xhUEITPbQp29chV5H79PS-UC-M2K0-hccC-VtZrrzsFsibfAmyOFjn_aRopbj6h=
+usDmH8GgYJYhBkJ4PtIPmXX6ec0MEGTVHjBceYY0QLdPmeoZdX9F-JedQzkFLYEODZTsqRXauxZ=
+Xm0tyto0HO792gYoDxc1dwCV08t/gwrzDwQ7ClY05jxjuPL-eAPIukHnQsNj/20" target=3D"=
+_blank" style=3D"box-sizing: border-box;"><img src=3D"https://library.itera=
+ble.com/1762/25409/b134c5348669477f966a133b3173cc8e-Free-Banner.png" style=
+=3D"box-sizing: border-box; display: block; height: auto; border: 0; width:=
+ 100%;" width=3D"600" alt title height=3D"auto"></a></div></td></tr></table=
+></td></tr></tbody></table></td></tr></tbody></table><table class=3D"row ro=
+w-2" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table=
+-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-box;">=
+<tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border-box;"=
+><table class=3D"row-content stack" align=3D"center" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: borde=
+r-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; color: #=
+000; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizin=
+g: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column c=
+olumn-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: =
+0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom:=
+ 5px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"=
+><table class=3D"heading_block block-1" width=3D"100%" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: bor=
+der-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing=
+: border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; width: 10=
+0%;" align=3D"center" width=3D"100%"><h3 style=3D"box-sizing: border-box; m=
+argin: 0; color: #002c4e; direction: ltr; font-family: Arial,'Helvetica Neu=
+e',Helvetica,sans-serif; font-size: 12px; font-weight: 400; letter-spacing:=
+ normal; line-height: 1.2; text-align: left; margin-top: 0; margin-bottom: =
+0; mso-line-height-alt: 14px;"><strong style=3D"box-sizing: border-box;">DA=
+ILY POSTCARD &nbsp;| SATURDAY, MAY 9, 2026</strong></h3></td></tr></table><=
+table class=3D"divider_block block-2" width=3D"100%" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: borde=
+r-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" align=3D"center" style=3D"box-sizing: border=
+-box;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace:=
+ 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=
+=3D"divider_inner" style=3D"box-sizing: border-box; font-size: 1px; line-he=
+ight: 1px; border-top: 1px solid #c6c2c2;"><span style=3D"box-sizing: borde=
+r-box; word-break: break-word;">&#8202;</span></td></tr></table></td></tr><=
+/table></td></tr></tbody></table></td></tr></tbody></table> <table class=3D=
+"row row-3" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; ms=
+o-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border=
+-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: borde=
+r-box;"><table class=3D"row-content stack" align=3D"center" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing=
+: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; c=
+olor: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"bo=
+x-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"c=
+olumn column-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-l=
+space: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-=
+bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=
+=3D"top"><table class=3D"html_block block-1" width=3D"100%" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing=
+: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-s=
+izing: border-box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><di=
+v style=3D"box-sizing: border-box; font-family: Arial,'Helvetica Neue',Helv=
+etica,sans-serif; text-align: center;" align=3D"center"> <!-- Re-engagement=
+ block: has clicked before, but not in last 30 days --> <table role=3D"pres=
+entation" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" s=
+tyle=3D"width:100%; background-color:#ffffff;"> <tr> <td align=3D"center" s=
+tyle=3D"padding:16px 16px; font-family:Arial, Helvetica, sans-serif;"> <!--=
+[if mso]><table role=3D"presentation" width=3D"560" cellspacing=3D"0" cellp=
+adding=3D"0" border=3D"0"> <tr> <td><![endif]--> <table role=3D"presentatio=
+n" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"0" style=3D=
+"width:100%; max-width:560px; background-color:#ffffff; border:1px solid #e=
+3ded6; border-radius:10px; box-shadow:0 3px 12px rgba(0,0,0,0.06);"> <tr> <=
+td align=3D"center" style=3D"padding:34px 28px 30px 28px;"> <table role=3D"=
+presentation" width=3D"100%" cellspacing=3D"0" cellpadding=3D"0" border=3D"=
+0"> <tr> <td align=3D"center" style=3D"padding-bottom:16px;"> <table role=
+=3D"presentation" cellspacing=3D"0" cellpadding=3D"0" border=3D"0"> <tr> <t=
+d align=3D"center" style=3D"font-size:11px; line-height:14px; font-family:A=
+rial, Helvetica, sans-serif; color:#4b3b2a; font-weight:bold; letter-spacin=
+g:1.1px; text-transform:uppercase; background-color:#D4AF37; border-radius:=
+20px; padding:7px 14px;"> A personal note from Jennifer Stevens </td> </tr>=
+ </table> </td> </tr> <!-- <tr> <td align=3D"center" style=3D"font-size:24p=
+x; line-height:31px; font-family:Georgia, 'Times New Roman', Times, serif; =
+font-weight:bold; color:#1f1f1f; padding:0 0 13px 0; mso-line-height-rule:e=
+xactly;"> Do you still want to hear from me=3F </td> </tr> --> <tr> <td ali=
+gn=3D"center" style=3D"font-size:15px; line-height:24px; font-family:Arial,=
+ Helvetica, sans-serif; color:#4a4a4a; padding:0 0 24px 0; mso-line-height-=
+rule:exactly;"> I noticed you haven't clicked one of my recent <em>Internat=
+ional Living</em> emails. If you'd still like to receive our latest stories=
+, guidance, and opportunities from warm, welcoming, good-value places aroun=
+d the world, just click below. </td> </tr> <tr> <td align=3D"center" style=
+=3D"padding:0 0 22px 0;"> <!-- Bulletproof button for Outlook --> <!--[if m=
+so]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:s=
+chemas-microsoft-com:office:word" href=3D"https://links.mb.internationalliv=
+ing.com/s/c/2E6IsPx8R9IJZGVKwMGUXMWRvbYlX3m4O2L1xIEDXyC8aseSxiQIga8eKSWVddK=
+3MMrHQCiBVvP6jzC068MONZ3ZK7dOVowTyMBQRS5SgdPZSPL1cz-GbZrd6XGpJr-p0Dhog6AOYH=
+coKar7uKdMSlus4-f9ABQpJxKpKk9p_yH4m6ZKE5RqsbMz6uY1BcRJ5GfifThWGzEa4n5aF3gcI=
+SHbiKZh8qkYR57b0MzI_sv__Ex0yPSjSawhg-_Cy0WDxWZzTER0NSXAgMcPCvwh5RNX_Si623gH=
+oHnd30Z6NT0-DSyZoZTyR4TO7rGUNfmGjj6yiPEwNJmCQMTSXvtJBZ22hUzjMXhGE6i3ucL3IKU=
+9sRGn3RtzBvOASeKSXsdenvbPJ_iWBRV1_VMYNQ2M6Y-SNipWnxOMqD_JN_sQd2KaOLf-p6blav=
+ylNArPpwBU2C4MdabCS4NCjKElD8UAuc-aVHe6qTxRLRxnUp2sUw55GczTdMQrsk_lXfwygKfOz=
+Pa1goKhr1zmX0L7z558xc8FZHekomCTYyhjmFV1xbmRHJgCPWUxbD7MR-wSP8DIb9bYMGUclhuu=
+dkL-iTKSkQQagy7PG-iK7cpLPM4LCf1_zHYaCPx0UzEhsoxB5BYY-klFcXJbqJZt-CNJiXbcYt_=
+bpDlfyn87wSGZb4W_YlvpGlV5KhWGVqX1Yv9mAMnLFNwqXgZrwN3wR3QvaZ9dbRZxO0iTnEPT9b=
+OaoV00zmbzp3vdda7cPbxBOMKqRNS4OytW54X4veIbaKFNj9u_tOZlk6I8-xjnSUGVzl7ZSmd7h=
+f6qYE0evHfVa7HqkHhROvZfc7F448nOgCfJM3T1503OTcmkWrkKjuIgbTp9kUhoZQjgnDH_uRh1=
+2bkVCeaU09oeAHvUlA/7NhzASreIhjICLmGoD9moxd8MrQSzNFB/20" style=3D"height:46p=
+x; v-text-anchor:middle; width:210px;" arcsize=3D"12%" stroke=3D"f" fillcol=
+or=3D"#1f1f1f"> <w:anchorlock/> <center style=3D"color:#ffffff; font-family=
+:Arial, Helvetica, sans-serif; font-size:14px; font-weight:bold;"> Yes, Kee=
+p Me Updated </center> </v:roundrect><![endif]--> <!--[if !mso]><!-- --> <a=
+ href=3D"https://links.mb.internationalliving.com/s/c/HVShAM-inSGLt7ZVynEhG=
+tbKlp-AE3IIO_sMYSXmKDjEX2ZwYfUTDY6LsVbMgjMmkMQjiwDZO17yERz9fpH_HdZOBWy7rbk-=
+FtGewe2YWGJ8aE1wfbPdqdLfWQQKguwHI9Q9U-N9ZLSavZy1E0q85i7prcMGi1FwNTsgcWIPLeG=
+9_bp4shO4zJmux9GkPRdXoriHijIWMXD1JSnqLgn9ovZZUxmZ22wFUPsDYj7dYGwUnuElkYfgfL=
+twxMt6AbBQQ3AMSfLwfmf27EeWHyKfT0G9ps4QIw1FctFB9cBlR3vKb7dp1hoAbhv9faHz8LkQZ=
+lxzeYrpZc-w4xlZTBL6_a4Q-hwMQAR4dm41_gQLwrka9mW1KOOjuzMPllZ69wkaU4Xo91-TbkRa=
+G2JBME0i1pZy9p7Y-RyBG_qklCGBN_T88n_yPdaUhENa-hMC53F-TNXiaRrMMC8jyxz9Ag5vCri=
+2IXeXSxTRrkoK5dlSX4Fnx6llsljhrr1qEJ0xiGalMOgbXoF20sVN5MPXAVRQGcAfpFiNz174qM=
+sY_b8aMax9x8WovcC5kXhTiJ96vvGyAqpfzDVx6Rc2TmAVgQbcHQrM3PyzQCee3rdhAAI-SnxAx=
+TGBwQjJd8aC1IRvX42AfwOItF-8diCmkqW0e9xyVoMBvjYfiwMqAztiQGFITETtLrkpVzMHxUEU=
+9LoNWkf8KtzfvgDcWB1d5YHtXV9Ozn7E55s7tzsMO8Fzr8qBE9QMv_yqZrNv0oYy-zDkzPSWbD5=
+e2c_kDLGndwro8ofp6YQUd1UPr0drgSGWLZ9c-JRo6vwjzfKiCMeIiJe6cUq4_-EqxfSRxrAkvd=
+kcsCfnQrgzl8JhfLJ-FRyqgrCwyoG2L2Go4LVSy43aBDmp4ofLWfMEZFZaOFzU519g4SqNpAWwV=
+S3r9fG593GbmSHAbxzsRRE839yqwBWsutAtAA7A4PjxBeLMWlGy2HdYkA5LZiwYSFJ4c81kEpnF=
+SGYRMT-qNI8XMkN0FX6mDYUs8mE/I3C5depst9AMKp1gtN93nU72VcQ8tQzg/20" target=3D"=
+_blank" style=3D"background-color:#0F8B5F; border-radius:6px; color:#ffffff=
+; display:inline-block; font-family:Arial, Helvetica, sans-serif; font-size=
+:15px; font-weight:bold; line-height:46px; text-align:center; text-decorati=
+on:none; width:210px; -webkit-text-size-adjust:none;"> Yes, Keep Me Updated=
+ </a> <!--<![endif]--> </td> </tr> <!-- <tr> <td align=3D"center" style=3D"=
+font-size:12px; line-height:18px; font-family:Arial, Helvetica, sans-serif;=
+ color:#777777; padding-top:2px; mso-line-height-rule:exactly;"> One click =
+lets me know you'd like to stay on the list. </td> </tr> --> </table> </td>=
+ </tr> </table> <!--[if mso]></td> </tr> </table><![endif]--> </td> </tr> <=
+/table> </div></td></tr></table><table class=3D"paragraph_block block-2" wi=
+dth=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-r=
+space: 0; word-break: break-word;"><tr style=3D"box-sizing: border-box;"><t=
+d class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizing:=
+ border-box; color: #002c4e; direction: ltr; font-family: Arial,'Helvetica =
+Neue',Helvetica,sans-serif; font-size: 16px; font-weight: 400; letter-spaci=
+ng: 0; line-height: 1.4; text-align: left; mso-line-height-alt: 22px;"><p s=
+tyle=3D"box-sizing: border-box; line-height: inherit; margin: 0; margin-bot=
+tom: 16px;"> Dear <em style=3D"box-sizing: border-box;">International Livin=
+g</em> reader, </p><p style=3D"box-sizing: border-box; line-height: inherit=
+; margin: 0; margin-bottom: 16px;">American shopping malls are fading into =
+memory=E2=80=94while in Thailand, they=E2=80=99ve evolved into sprawling, h=
+igh-energy destinations.&nbsp;</p><p style=3D"box-sizing: border-box; line-=
+height: inherit; margin: 0; margin-bottom: 16px;"> From aquariums and art e=
+xhibits to luxury car showrooms, beachside concerts, gourmet food halls, an=
+d unbeatable people-watching, Thailand has transformed the humble mall into=
+ a full-day cultural experience.&nbsp;</p><p style=3D"box-sizing: border-bo=
+x; line-height: inherit; margin: 0;">The mall didn=E2=80=99t die=E2=80=94it=
+ moved overseas.</p></div></td></tr></table><table class=3D"image_block blo=
+ck-3" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso=
+-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" =
+style=3D"box-sizing: border-box; width: 100%;" align=3D"left" width=3D"100%=
+"><div class=3D"fullWidth" style=3D"box-sizing: border-box; max-width: 540p=
+x;"><img src=3D"https://library.iterable.com/1762/25409/13b415e7d13748bb832=
+9822beb48f37a-Jen-sig3_1.jpg" style=3D"box-sizing: border-box; display: blo=
+ck; height: auto; border: 0; width: 100%;" width=3D"540" alt title height=
+=3D"auto"></div></td></tr></table><table class=3D"paragraph_block block-4" =
+width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" role=3D"pr=
+esentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table=
+-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: border-box;">=
+<td class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizin=
+g: border-box; color: #002c4e; direction: ltr; font-family: Arial,'Helvetic=
+a Neue',Helvetica,sans-serif; font-size: 17px; font-weight: 400; letter-spa=
+cing: 0; line-height: 1.4; text-align: left; mso-line-height-alt: 24px;"><p=
+ style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"> <stron=
+g style=3D"box-sizing: border-box;">P.S. </strong>Time=E2=80=99s almost up=
+=E2=80=A6 If you=E2=80=99ve ever dreamed of a slower, sunnier, more afforda=
+ble life overseas=E2=80=94today is your last chance to claim your free copy=
+ of <strong style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.i=
+nternationalliving.com/s/c/cgfheMJPlUZy3e6R0sy-EzkRjNtC5oms2GiWfh_mHAh-Zczk=
+OSwK26OPpGdH-JoLzYguhSqdPdM3DGhFgAFlXoKpeOXOSTgbjrWvKd2RRcYoVN-JIQH-CIWHNZJ=
+4ppaEcZbr_TDEFjEp6J4qx5bYQYE7cEkghaB4DE5VKHv9A7DCCY3WZ0-q5xi5dDifzQbu0Y9zOY=
+Uh8SjS_pitjX8oG_NelYUvzndMfSzEA1X7T6KoQDAM6iI8To4gfU0eGW7d9U6LObtbRLdeY1kUR=
+spgPkaC0sWGWjr0npLp8yi5xzfemOG8bEvMV_84X_PkY0R6dCWJpgONIIiLzHbV8ASKgsssDWGA=
+LX_ab8wi-YJ8_INSKkPzWEx2GwZxSRHZPtMRWkNgyaXOJH9HUeOLlYULXesoXDndBqXxrk58Hiu=
+OjHsHYXvGGv4VpIHZcmDTVZRAE4LEQCzYGgHGIkJ9ktDtD9mfzCRE4JY-KBxHG8rzgVnmuvx7D4=
+hgdt8jfmPGaPCM3gyQAE6eFf9E2H-rnLcVaxzXFdqvSzhoVfunjG138TdA4MDzVZTUjU8xMNKim=
+qU-PcJ96dnP2jE74AfpG5jmiyA965LaracmUEXUCL5j_notN_4cuZ_Vw97tUXcp0kcU4eEoZxOv=
+vYPb6RRxLk5Pa2XFm3sdqtKL_zvlz-7APcUBYM6bzlarWIKthriA1VfJDJoFaDLQ-lIInN9qoBs=
+EkTlV0zOYljC2tXUAv-yNjpeSNj6ruNZUBq5sIiED5evBGb-Fe7KPGmKKOrdGmc-TDPGx3bvLBI=
+rjENqmx3v7CjECttbcthKaXu2OKUjXEUzb66hUy-a1FFmvcG80amRIVRT0gP07y2beDmNTkWOd3=
+Z7otgfkbnXAthwOC-7hG-TKnem4O8bYFmB-iI_E0ca2KDl2XbGFiBzjmzpom000YNGy/UzrY6NK=
+utdYTXchVNfxxAvmpcH4ISBC4/20" target=3D"_blank" style=3D"box-sizing: border=
+-box; text-decoration: underline; color: #008fad;" rel=3D"noopener"><em sty=
+le=3D"box-sizing: border-box;">Blueprint for Your Escape</em></a></strong>.=
+ This exclusive report reveals where your dollars go furthest and your stre=
+ss fades fastest=E2=80=94but it=E2=80=99s only available with this limited-=
+time membership offer. <a href=3D"https://links.mb.internationalliving.com/=
+s/c/gG8c5Z_mUExi24wLY6isJChJDf3-6jyhiKSqCDW2z8T9Xns5eOEC0EwbM2qMqHT8r6EMEl7=
+JREedE2dbIRVcAsdaLLcHgE6naHTB4AoQK_FhKvyqIYw22PP5J22wWySDsdnPYPccjZyKIJE3-m=
+IkU0m_4XmtIdLHXHKGfW2gEBUK3oUEek-nV1OXrkW4JxGlxfMeHOE32VvanCf5EQcuySEKR8YrB=
+vl6KgARq7z7RK9u9o8v3xLZbm-Zwh4YyAcBaDEkPhbk9bO7Oejdg06UtRa8soP_3UiS0dtQ1sR8=
+cqy81UkUf7V_9JazNZBu_VLHRDX1zHggTKIivSgfnLeDBzNAZyDBG-US9aPTBcTbDOtT17Fyu9P=
+Y3LnyZFoTG5m6AT1E_dCuVkGt5eTTmP8tbhU0ipd3EzhUQqIhzqfWAsBZJX7FxjRtTH-On0eRAW=
+RcbIu7Jks0WlSBg7OJ33b4y_6mj770HVwmvj-HL9hpV_m3tEWVLwpgqJivs1BwHMbompMKziGqC=
+b_Kx4VLDlGZXrzxiXf1u2hlOSRfyz0JqI-GJbyzjXTN50J6jERbSdTNlfwYSGfSPtXgqUJ4KnhJ=
+Ro14V9TmA5soTGpFdZG7B9YekL7ZyrBglfW7dw4meknD_Y3-D4I9I6Q7UxBfvQqhhl0JvP0q2K9=
+havsqc3apNL6kpy09elOPqtDU-CmXPed1AmbwBatySWXbZ3zhjn0Fq16RiB8q0PQr9UOu_cVE75=
+8cLJk4j7HJrsjXfT9oN3aI279s0I1qnfnIpxHNheH7BPg3GD9HPMZtSDntRy_QYppgXjtaNAdxP=
+SGuuROLZTjrkKXl-Gckb2ulXMSeu4yvQccj4bu_1jFUGkdvF-nOLM14jxW_zwMXovFj7qQ2daYJ=
+YM54f3a7rSCjKYkVkZxy6g4ZWfXbORiX9nwc6lAeGYw_/plQcV2YrOmCIAZfgKW32C8SpRPyRor=
+LT/20" target=3D"_blank" style=3D"box-sizing: border-box; text-decoration: =
+underline; color: #008fad;" rel=3D"noopener">Grab it before it=E2=80=99s go=
+ne.</a> </p></div></td></tr></table></td></tr></tbody></table></td></tr></t=
+body></table><table class=3D"row row-4" align=3D"center" width=3D"100%" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbo=
+dy style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;">=
+<td style=3D"box-sizing: border-box;"><table class=3D"row-content stack" al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-=
+rspace: 0; border-radius: 0; color: #000; width: 600px; margin: 0 auto;" wi=
+dth=3D"600"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizin=
+g: border-box;"><td class=3D"column column-1" width=3D"100%" style=3D"box-s=
+izing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 4=
+00; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-align=
+: top;" align=3D"left" valign=3D"top"><table class=3D"divider_block block-1=
+" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-tabl=
+e-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" align=
+=3D"center" style=3D"box-sizing: border-box;"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"bo=
+x-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=
+=3D"box-sizing: border-box;"><td class=3D"divider_inner" style=3D"box-sizin=
+g: border-box; font-size: 1px; line-height: 1px; border-top: 1px solid #c6c=
+2c2;"><span style=3D"box-sizing: border-box; word-break: break-word;">&#820=
+2;</span></td></tr></table></td></tr></table><table class=3D"divider_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; m=
+so-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad=
+" align=3D"center" style=3D"box-sizing: border-box;"><table border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" styl=
+e=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"> <t=
+r style=3D"box-sizing: border-box;"><td class=3D"divider_inner" style=3D"bo=
+x-sizing: border-box; font-size: 1px; line-height: 1px; border-top: 1px sol=
+id #c6c2c2;"><span style=3D"box-sizing: border-box; word-break: break-word;=
+">&#8202;</span></td></tr></table></td></tr></table></td></tr></tbody></tab=
+le></td></tr></tbody></table><table class=3D"row row-5" align=3D"center" wi=
+dth=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rs=
+pace: 0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing:=
+ border-box;"><td style=3D"box-sizing: border-box;"><table class=3D"row-con=
+tent stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace:=
+ 0; mso-table-rspace: 0; border-radius: 0; color: #000; width: 600px; margi=
+n: 0 auto;" width=3D"600"><tbody style=3D"box-sizing: border-box;"><tr styl=
+e=3D"box-sizing: border-box;"><td class=3D"column column-1" width=3D"100%" =
+style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; =
+font-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; =
+vertical-align: top;" align=3D"left" valign=3D"top"><table class=3D"text_bl=
+ock block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: =
+0; mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: b=
+order-box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><div style=
+=3D"box-sizing: border-box; font-family: sans-serif;"><div class style=3D"b=
+ox-sizing: border-box; font-size: 14px; font-family: Arial,'Helvetica Neue'=
+,Helvetica,sans-serif; mso-line-height-alt: 16.8px; color: #555; line-heigh=
+t: 1.2;"><p style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0; mso-line-height-alt: 16.8px;"><span style=3D"box-sizing: border-box; wor=
+d-break: break-word; font-size: 11px;">Recommended&nbsp;Resource:</span></p=
+></div></div></td></tr></table><table class=3D"heading_block block-2" width=
+=3D"100%" border=3D"0" cellpadding=3D"5" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspac=
+e: 0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box=
+-sizing: border-box; width: 100%;" align=3D"center" width=3D"100%"><h1 styl=
+e=3D"box-sizing: border-box; margin: 0; color: #555; direction: ltr; font-f=
+amily: Arial,'Helvetica Neue',Helvetica,sans-serif; font-size: 20px; font-w=
+eight: 700; letter-spacing: normal; line-height: 1.2; text-align: center; m=
+argin-top: 0; margin-bottom: 0; mso-line-height-alt: 24px;"> <a href=3D"htt=
+ps://links.mb.internationalliving.com/s/c/j_YQeXzSYA8wJ7TCCTfKXjdSMMyi3haMw=
+DQIU5CIO8Btp_IIIelaz19KNncUzgnd1UP7XZeI1qdVy5Rhbn_QbOPyezdzmYrkGQE8GteMJObB=
+Cqukzfh7x9g9e72mUoJvGoUlYQmi0F5vcPRVtUap1fRZNaFEkPdo7Obx8hbj71cIBrzqgtzNBL-=
+vyFS7gSsojJLuh8dliihg5rexcJY6cml_pPY5iZqNrG2AA8BgqBZrHh4UB2ttnAvYu6j601cUrG=
+C66KVqSoF4ltVzFVfgR9X-NZy-6hV6I4YRR_OCzkQjSCPEic9DpAvFGVkxTuI7fX-JXRU1l7yoB=
+X7pvTpNkxOr2FRgf7D07UO1bS28W4Ll-4JtURyffc548OT2PRbw_zCU3SOBKzJgNzMOpUBA7kLl=
+Ri6c2zwknb9wa9Uv1-K0zUnNYsxJckqz8xsaLLjZ-1WFiTqiOL7MPqOzucr2OhlbL-PEFKljfh5=
+A34A73kd-cb0uAdoV7WCEZZ0mKDcDugQi_WGLlZnvezqdSfF8UJoAN3wRcGpWb7Q-WPnyGDgGA7=
+mPthkgXhyLnnXF8OWhSmrGjhhe-OA0B6DPB3lNPBwXt-q0nN8I1dejTpy02L_VmLoFo5XULGGKy=
+Djp-tfcPLnxXCIx5w0E5VYPf5Mh9mnIn08E3MYX2GMs1xgbqk0mgJaPzpvw2k4Nn60mkeAWOxiB=
+EcGhVIB-O-NoBrcNStIgg17I_8zJ9pL4n6kfai2BcsP-IAFbtM5tNzqVmB0GLKealqz6-TPpJKl=
+tVmJaXgsG-c7QRPPtj4yHDR4tF3oih6tD3KzyIuA_V98mLthnQG7C8s5zf7F8_idfXWRj1RAd3q=
+Sy8Fu0Rp0KDOdi0W334XBbI22RKjUMZcnWGDX3OEuwpvbPmQCaPrnQvm_w0O3id9FZZlBG1F-yQ=
+9Dr9eSW/mXlyYPYT0Sb3hrClv9tUhfNaYVenSlrz/20" target=3D"_blank" style=3D"box=
+-sizing: border-box; text-decoration: underline; color: #008fad;" rel=3D"no=
+opener">Had It Up to Here with What=E2=80=99s Happening at Home=3F =C2=A0</=
+a></h1></td></tr></table></td></tr></tbody></table></td></tr></tbody></tabl=
+e><table class=3D"row row-6" align=3D"center" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizin=
+g: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"b=
+ox-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"=
+box-sizing: border-box;"><table class=3D"row-content stack" align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" st=
+yle=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; bo=
+rder-radius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><=
+tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box=
+;"><td class=3D"column column-1" width=3D"66.66666666666667%" style=3D"box-=
+sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: =
+400; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-alig=
+n: top;" align=3D"left" valign=3D"top"><table class=3D"paragraph_block bloc=
+k-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso=
+-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: border-=
+box;"><td class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px;=
+ padding-left: 10px; padding-right: 10px;"><div style=3D"box-sizing: border=
+-box; color: #002c4e; direction: ltr; font-family: Arial,'Helvetica Neue',H=
+elvetica,sans-serif; font-size: 16px; font-weight: 400; letter-spacing: 0; =
+line-height: 1.5; text-align: left; mso-line-height-alt: 24px;"><p style=3D=
+"box-sizing: border-box; line-height: inherit; margin: 0; margin-bottom: 16=
+px;"> If=E2=80=94like lots of folks today=E2=80=94you=E2=80=99re worried ab=
+out the direction the US is taking and think putting an escape plan in plac=
+e might just be prudent...we can help. We=E2=80=99ll give you a Blueprint=
+=E2=80=94FREE=E2=80=94with your discounted IL membership today.</p><p style=
+=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><strong style=
+=3D"box-sizing: border-box;"><a href=3D"https://links.mb.internationallivin=
+g.com/s/c/zNoFbZovl5dTj_5fokSz5EuKVQMIwITuMe7u3OlFxu7vld8inyt3v6NngHCWqMmoJ=
+Exr38fdmetkxHAOboGlNHfFS60w4AWNOlIFvG9yKqjc4LCQ6csYsKcXwgDSKlYi1KuqprbxHBFu=
+CuIK5hDX-poRZpIA8CE66Uj5exvPrLsL1QM1YMObjClBHCdtzVeiiTy8rpEjE73BLCnF1o2-CqH=
+ZxReaJPSRFNyZMR4RVLcemNdWlZc-qBvBm3-s6V3qs3nnO0P1bWCKIYt5OhEdEgOoHTAZCBpCS9=
+IOu96syENZ_lElYJEvM-w8sniXeuKK1ZAnf36p9I1c5iT4_RGGtV_Ba5vkpt4uH-ucg_3T2yN2u=
+4Jh7Fa-naaI_kP2qQiH0xqF4LsSdzxoBc8X0RXN-KnwaFn-AVtuUDT66Xk-3hzqpxS4DXg4VpsG=
+VfV1JL4KL1vT22FqI-EyyonHrKyqzoepSZ7sLJPBByUUlpzYiaVTblHB5z0x90phRFGjBwLu8-p=
+bd1wcEo6Zz4wA7qvfdXqvCJTWcka2gr-M3qaUDuBBiKEkF_VGT-XKn0DmLsxHOteQX6TeQ_zlX4=
+2vmlHKDHk44HySooXJLQg-RHY6p2ZRkRM05pLdTdU7-9IFki7PwB0vUFkbAYgnA4jEplk5Ds4fe=
+wtHDZc3JTSRG2QuWVilo8ZAohS9bKCTpmFbEStp3n-OIChwgk_SxpL-8nIgq6nfAn5CJCqO_Q_U=
+cDbSqPiLzkQ3BG9GISYt7J__yBAb-PWKCrZ92ojgAHlxrLI08hfss6TMIAkT_yoT4BMrC8usy8f=
+3-PIHZUGvBA6b9gw9PK57Qx8nHjSGig1L_JzfqTlxzgf3yDRIiyqM6HwidZ37Gx7K4XW_jOweXl=
+Y6iAKGdiA_0bftwLUpRAOT_uOpUYmvVR6ULHgGSr7gIzf5QoJl/Z7q9jd7wRoz00yNDvvWusNnm=
+IdorAhJz/20" target=3D"_blank" style=3D"box-sizing: border-box; text-decora=
+tion: underline; color: #008fad;" rel=3D"noopener">Details Here=E2=80=94Off=
+er Ends Today!</a></strong></p></div></td></tr></table></td><td class=3D"co=
+lumn column-2" width=3D"33.333333333333336%" style=3D"box-sizing: border-bo=
+x; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: =
+left; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D=
+"left" valign=3D"top"><table class=3D"image_block block-1" width=3D"100%" b=
+order=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr =
+style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: bo=
+rder-box; width: 100%;" align=3D"center" width=3D"100%"><div style=3D"box-s=
+izing: border-box; max-width: 200px;"> <a href=3D"https://links.mb.internat=
+ionalliving.com/s/c/wcs_07eW0boTosjaF8SWZuzhlqQd1O6dDGwLLKsuVeIyIXD8EbDsCrE=
+nWT7LPCHlTZxYaqAPJBFnbmHlJ-HLv6QGwwn2C_CiuOZ-r0C6tztTUG2a8xkNmfxJLx8rD5cGKY=
+eqapKXqfcJTKzhuFy9MUdcvvvzTiqm7kmjT-8BbVh9ez_lJFxTRHZFIqfsSkFbqUSBNV1w6jjFp=
+fXFSCWfdxI62zuxNspev3K5-h8ibisz2txAn3uIPxbcOdR-i1WRrM809nLCkhTbUmVDZUPTFKI2=
+hoY9c2mhWb5Q6deV99vfrVbxh8XVxSIelnzXIXL2uXrpHbXp-LixVbcL8gyyzF4mV5K-HaYrxr2=
+PccSL30IsNQZXu3lXPS6Bw4sla3g1DHHwWCsSF54coYSQ5T5vRXBEbAFhUVaZ7ziuEk8xzmtLrO=
+cwimfD17Taf55pwWPXEHfCX2D9fVkN0nG7zQs9hKlLTB5IstTZkfcG9vPD4NuvJQ5FnKuaCLb1N=
+NYSZ2EGbg6bmYHdLm6A7xH_aRXI2oCzxKf89QnPL_pJmB1hT1rCf7IwPMlDqvSRieqQBliSf4ya=
+pvmeud1a2JzvSgAHPexPJ23cB0lOOGtJOcxkl35c_bziVV6G0JhqnMLjCFhnpbXMj1p3vUwfuY1=
+S726BiakhHCIPkQVGkgpKcdBL6Qa_M7PRLdYrfiBqnxsCyn6mOS1kEOvSmm8EJu_Q0lVI4tdW6R=
+CW_VQxVOeyzyKK5NJVMiVzH442ZrPA8XgGO-bAMwl0fUOszV9fN7F4fSECs8af2MVV5Qf5URfgQ=
+7pZCOgAWLYoLcyO4rtLW0EEtTyRogoyd801uxizB5tfYIiN4lYpnJprSwxbbFmFJN0liBLZBdQb=
+QfJwjlyTQgaL0IKuekdZ1k7-6_fehqW6zEBgFXH2YWhSM6H_RlDvf6D13L1I/QqWxef2Jzh5Hve=
+xDeCkZpzH8Ub-1J4Oh/20" target=3D"_blank" style=3D"box-sizing: border-box;">=
+<img src=3D"https://library.iterable.com/1762/25409/190c2934268048ef881f675=
+6dec75853-istock-847115662-1.jpg" style=3D"box-sizing: border-box; display:=
+ block; height: auto; border: 0; width: 100%;" width=3D"200" alt title heig=
+ht=3D"auto"></a></div></td></tr></table></td></tr></tbody></table></td></tr=
+></tbody></table><table class=3D"row row-7" align=3D"center" width=3D"100%"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" sty=
+le=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><t=
+body style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;=
+"><td style=3D"box-sizing: border-box;"><table class=3D"row-content stack" =
+align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"p=
+resentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-tabl=
+e-rspace: 0; border-radius: 0; color: #000; width: 600px; margin: 0 auto;" =
+width=3D"600"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-siz=
+ing: border-box;"><td class=3D"column column-1" width=3D"100%" style=3D"box=
+-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight:=
+ 400; text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-ali=
+gn: top;" align=3D"left" valign=3D"top"><table class=3D"divider_block block=
+-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-ta=
+ble-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" ali=
+gn=3D"center" style=3D"box-sizing: border-box;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" style=3D"=
+box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr styl=
+e=3D"box-sizing: border-box;"><td class=3D"divider_inner" style=3D"box-sizi=
+ng: border-box; font-size: 1px; line-height: 1px; border-top: 1px solid #c6=
+c2c2;"><span style=3D"box-sizing: border-box; word-break: break-word;">&#82=
+02;</span></td></tr></table></td></tr> </table></td></tr></tbody></table></=
+td></tr></tbody></table><table class=3D"row row-8" align=3D"center" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspac=
+e: 0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: bo=
+rder-box;"><td style=3D"box-sizing: border-box;"><table class=3D"row-conten=
+t stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; border-radius: 0; color: #000; width: 600px; margin: =
+0 auto;" width=3D"600"><tbody style=3D"box-sizing: border-box;"><tr style=
+=3D"box-sizing: border-box;"><td class=3D"column column-1" width=3D"100%" s=
+tyle=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; f=
+ont-weight: 400; text-align: left; padding-bottom: 5px; padding-top: 5px; v=
+ertical-align: top;" align=3D"left" valign=3D"top"><table class=3D"heading_=
+block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace=
+: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=
+=3D"pad" style=3D"box-sizing: border-box; width: 100%;" align=3D"center" wi=
+dth=3D"100%"><h1 style=3D"box-sizing: border-box; margin: 0; color: #002c4e=
+; direction: ltr; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif;=
+ font-size: 24px; font-weight: 700; letter-spacing: normal; line-height: 1.=
+5; text-align: center; margin-top: 0; margin-bottom: 0; mso-line-height-alt=
+: 36px;">Thailand Gives Good Mall</h1></td></tr></table><table class=3D"tex=
+t_block block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lsp=
+ace: 0; mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizi=
+ng: border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; padding=
+-top: 5px; padding-bottom: 5px;"><div style=3D"box-sizing: border-box; font=
+-family: sans-serif;"><div class style=3D"box-sizing: border-box; font-size=
+: 14px; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; text-alig=
+n: center; mso-line-height-alt: 16.8px; color: #002c4e; line-height: 1.2;">=
+<p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; mso-li=
+ne-height-alt: 16.8px;">By Bart Walters</p></div></div></td></tr></table></=
+td></tr></tbody></table></td></tr></tbody></table><table class=3D"row row-9=
+" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-ls=
+pace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-box;"><tr=
+ style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border-box;"><t=
+able class=3D"row-content stack" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; color: #00=
+0; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column col=
+umn-1" width=3D"25%" style=3D"box-sizing: border-box; mso-table-lspace: 0; =
+mso-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5p=
+x; padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><t=
+able class=3D"image_block block-1" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: bo=
+rder-box;"><td class=3D"pad" style=3D"box-sizing: border-box; width: 100%;"=
+ align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; max-=
+width: 150px;"><img src=3D"https://library.iterable.com/1762/25409/fe21443d=
+325c40cdb4293ff6e1fee18e-BartWalters.png" style=3D"box-sizing: border-box; =
+display: block; height: auto; border: 0; width: 100%;" width=3D"150" alt ti=
+tle height=3D"auto"></div></td></tr></table></td><td class=3D"column column=
+-2" width=3D"75%" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso=
+-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5px; =
+padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><tabl=
+e class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word;"><tr=
+ style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: b=
+order-box; padding-top: 10px; padding-left: 10px; padding-right: 10px;"><di=
+v style=3D"box-sizing: border-box; color: #002c4e; direction: ltr; font-fam=
+ily: Arial,'Helvetica Neue',Helvetica,sans-serif; font-size: 17px; font-wei=
+ght: 400; letter-spacing: 0; line-height: 1.4; text-align: left; mso-line-h=
+eight-alt: 24px;"><p style=3D"box-sizing: border-box; line-height: inherit;=
+ margin: 0; margin-bottom: 16px;">During my last visit to the US in 2019, I=
+ felt a sense of loss.&nbsp;</p><p style=3D"box-sizing: border-box; line-he=
+ight: inherit; margin: 0;"> Proper shopping malls=E2=80=94once a cornerston=
+e of American life=E2=80=94were fading fast. Of all the institutions I thou=
+ght would last forever, malls ranked near the top. Americans love their ret=
+ail therapy. It was hard to imagine everyone trading that instant gratifica=
+tion for sitting at home, waiting for the Amazon dude to arrive.</p></div><=
+/td></tr></table></td></tr></tbody></table></td></tr></tbody></table><table=
+ class=3D"row row-10" align=3D"center" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: bord=
+er-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizi=
+ng: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-siz=
+ing: border-box;"><table class=3D"row-content stack" align=3D"center" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"=
+box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-ra=
+dius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody s=
+tyle=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td =
+class=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box; m=
+so-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left=
+; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"lef=
+t" valign=3D"top"><table class=3D"paragraph_block block-1" width=3D"100%" b=
+order=3D"0" cellpadding=3D"10" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; word=
+-break: break-word;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad=
+" style=3D"box-sizing: border-box;"><div style=3D"box-sizing: border-box; c=
+olor: #002c4e; direction: ltr; font-family: Arial,'Helvetica Neue',Helvetic=
+a,sans-serif; font-size: 17px; font-weight: 400; letter-spacing: 0; line-he=
+ight: 1.4; text-align: left; mso-line-height-alt: 24px;"><p style=3D"box-si=
+zing: border-box; line-height: inherit; margin: 0; margin-bottom: 16px;"> T=
+hen the pandemic came and, for many malls, sealed the deal. Those once-glor=
+ious, glitzy hubs of retail release and food-court fun became hollow shells=
+. The mall I grew up with=3F Boarded up and being converted into low-incom=
+e housing.</p><p style=3D"box-sizing: border-box; line-height: inherit; mar=
+gin: 0; margin-bottom: 16px;"><strong style=3D"box-sizing: border-box;">Whe=
+re the Mall Still Thrives</strong></p><p style=3D"box-sizing: border-box; l=
+ine-height: inherit; margin: 0; margin-bottom: 16px;"> Fortunately, I live =
+in Southeast Asia, where malls are not just alive=E2=80=94they=E2=80=99re t=
+hriving and mutating. Here, they=E2=80=99re as big as theme parks, and peop=
+le happily plan entire days around a mall trip.</p><p style=3D"box-sizing: =
+border-box; line-height: inherit; margin: 0; margin-bottom: 16px;">In my Th=
+ai seaside town, we have two malls that would feel familiar to Americans=E2=
+=80=94just turned up a notch.</p><p style=3D"box-sizing: border-box; line-h=
+eight: inherit; margin: 0; margin-bottom: 16px;"> Terminal 21 caters to tou=
+rists, built around a world-traveler theme. There=E2=80=99s a life-size jet=
+liner parked out front, and each floor represents a different global city, =
+complete with selfie stations. It=E2=80=99s a hit=E2=80=94especially with C=
+hinese tour groups.</p><p style=3D"box-sizing: border-box; line-height: inh=
+erit; margin: 0; margin-bottom: 16px;"> Then there=E2=80=99s Central Festiv=
+al=E2=80=94the =E2=80=9Clocals=E2=80=99 mall.=E2=80=9D A six-floor shopping=
+ palace right on the beach, it=E2=80=99s part of the Central Group=E2=80=99=
+s empire, which spans every major city in Thailand. They have an uncanny ab=
+ility to get the scale and tenant mix just right. During high season, the m=
+all hosts live music festivals that spill out from the courtyard onto the s=
+and. It=E2=80=99s not just shopping=E2=80=94it=E2=80=99s a waterfront enter=
+tainment extravaganza.</p><p style=3D"box-sizing: border-box; line-height: =
+inherit; margin: 0; margin-bottom: 16px;"> <strong style=3D"box-sizing: bor=
+der-box;">Bangkok: Mall Culture on Another Level</strong></p><p style=3D"bo=
+x-sizing: border-box; line-height: inherit; margin: 0; margin-bottom: 16px;=
+">But if you really want to see the pinnacle of mall culture, you have to g=
+o to Bangkok.</p><p style=3D"box-sizing: border-box; line-height: inherit; =
+margin: 0; margin-bottom: 16px;"> When my brother and sister visited a few =
+years ago, I took them to Siam Paragon, then the city's newest and largest =
+retail showcase. We started underground at Sea Life Ocean World=E2=80=94one=
+ of Southeast Asia=E2=80=99s largest aquariums, with more than 30,000 marin=
+e animals, an ocean tunnel, and even glass-bottom boat rides. Kids will beh=
+ave all week for a trip to Ocean World.&nbsp;</p><p style=3D"box-sizing: bo=
+rder-box; line-height: inherit; margin: 0; margin-bottom: 16px;"> From ther=
+e, we moved up to the ground floor and found ourselves in a sprawling food =
+court with more than 700 dining options. You can enjoy Gordon Ramsay's Stre=
+et Burger, then savor Michelin-starred Thai cuisine at Khaan. On your way h=
+ome, grab a box of Krispy Kreme donuts or browse their gourmet supermarket,=
+ which rivals anything in the West.</p><p style=3D"box-sizing: border-box; =
+line-height: inherit; margin: 0; margin-bottom: 16px;"> By the time we reac=
+hed the floor featuring Rolls-Royce, Porsche, and Maserati dealerships, my =
+sister stood frozen in the middle of the auto pavilion, awestruck.</p><p st=
+yle=3D"box-sizing: border-box; line-height: inherit; margin: 0; margin-bott=
+om: 16px;">=E2=80=9CWow,=E2=80=9D she said. =E2=80=9CThailand sure gives go=
+od mall. I could hang out here all day.=E2=80=9D</p><p style=3D"box-sizing:=
+ border-box; line-height: inherit; margin: 0;">That=E2=80=99s exactly what =
+many people do. On a Sunday afternoon, they hop on the Skytrain and step of=
+f directly into malls like The Emporium, Central World, or Siam Paragon=E2=
+=80=94each with its own station. </p></div></td></tr></table></td></tr></tb=
+ody></table></td></tr></tbody></table><table class=3D"row row-11" align=3D"=
+center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; ms=
+o-table-rspace: 0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"b=
+ox-sizing: border-box;"><td style=3D"box-sizing: border-box;"><table class=
+=3D"row-content stack" align=3D"center" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0; border-radius: 0; color: #000; width: 6=
+00px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing: border-box=
+;"><tr style=3D"box-sizing: border-box;"><td class=3D"column column-1" widt=
+h=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-=
+rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5px; padding=
+-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><table class=
+=3D"image_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;">=
+<td class=3D"pad" style=3D"box-sizing: border-box; width: 100%;" align=3D"c=
+enter" width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 600p=
+x;"><a href=3D"https://links.mb.internationalliving.com/s/c/REW45ug1VvoqwtR=
+8VUJtxQc2P83xLu6NSmL82petTg4Ft-N_jpAF2c_hoyu6h3JA37Ph4Evtz9iTeNW1OyUc6q6ekI=
+e0zWBEGOqaloCmZ-kiX9wEvsIPBTEgT7RLSvUkloymx5wphQRtLm-4-ZiESkNJLxpNJ1-Ibwqt0=
+YLpXz4SdKLu7iKVhvkXswPT3vqK3uBUptV_NgJu25Pu9s8C5eUXOYUouaFxRV08zuHqsoIqbzaw=
+LXKOCcK1Ffb-1hZGTjpCRaRv4uIzAukMBP5FxXVeAw76vJBeN4SQ1Erb0YqdtaBG3n5MOxAon0i=
+WCX5-dpVJmAWpJP9rIJ2a6jQFM-QlbbJR6mTm__OK65gl8ga3xIUtnsZ3XPVHxuIWDdFq2mulCM=
+WWNkMXIjxauVo7uLSVqEa3W_wNxJlfeGCGhjg9x9neS5Pvqw7rfef2IMeLOQaheTYFmyWqnYIb2=
+yDxLCxfh_QdeJvn8AIIPM-gTrB55KvHhuhyWgi9MVHRmw94tKZ6tFpawaqWNp5Hv0-hECIK1Adk=
+NdXFPsxeB0EgiftNcWIAS3FBUqJCUoyxz700j-CjU0bKphiK0XJ4PU0wqA5hFncQ6J3eemYT8LT=
+bwuTAwx4qYo4Y4Dp-V6KWJGqcEtAA2OVrYXJ7pZ4CQATNEU2u0IVyVa4gEvWwAiKua-dxvuRd1I=
+8FZCyu2OrT26OZo3CT3AlPAhqX81ZoMaG5_B6KU1c_lrnkmk3o-7VA_YfKDRTsrdkhIocIgV1Ua=
+ik996LHEuPQ9fjORwbAsAvMRpBYhlBBAYL4Lzvq4nQED7LFvYQzsTygVj9d3lRN0DkThQsfGxvn=
+FZiCQfHayAHR4n-8N8Qa6DobRWiRtc36aVXt9S_CkxJPaJKbBffBEeKiuyx5w_eyHvQCaPhFT_u=
+F04qWtHMx6m-ubsr9y45YsxDC/YCuooYIUU0bEajsUUptNMyW7kVj0tq98/20" target=3D"_b=
+lank" style=3D"box-sizing: border-box;"><img src=3D"https://library.iterabl=
+e.com/1762/25409/fb584eaf2edc41ec84bc19f569cb0f6d-htmousc.jpg" style=3D"box=
+-sizing: border-box; display: block; height: auto; border: 0; width: 100%;"=
+ width=3D"600" alt title height=3D"auto"></a></div></td></tr></table><table=
+ class=3D"text_block block-2" width=3D"100%" border=3D"0" cellpadding=3D"10=
+" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; =
+mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word;"><tr styl=
+e=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: border=
+-box;"><div style=3D"box-sizing: border-box; font-family: sans-serif;"><div=
+ class style=3D"box-sizing: border-box; font-size: 14px; font-family: Arial=
+,'Helvetica Neue',Helvetica,sans-serif; mso-line-height-alt: 16.8px; color:=
+ #555; line-height: 1.2;"><p style=3D"box-sizing: border-box; line-height: =
+inherit; margin: 0; font-size: 14px; text-align: center; mso-line-height-al=
+t: 16.8px;"><em style=3D"box-sizing: border-box;">Iconsiam: the grandaddy o=
+f Thailand=E2=80=99s upscale malls.</em></p></div></div></td></tr></table><=
+table class=3D"paragraph_block block-3" width=3D"100%" border=3D"0" cellpad=
+ding=3D"10" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: bo=
+rder-box; mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word;=
+"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizi=
+ng: border-box;"><div style=3D"box-sizing: border-box; color: #002c4e; dire=
+ction: ltr; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; font-=
+size: 17px; font-weight: 400; letter-spacing: 0; line-height: 1.4; text-ali=
+gn: left; mso-line-height-alt: 24px;"><p style=3D"box-sizing: border-box; l=
+ine-height: inherit; margin: 0; margin-bottom: 16px;"> You move seamlessly =
+from the cool, efficient train into a perfectly lit, air-conditioned world =
+of shops, restaurants, cinemas, VR arcades, and more. Families, couples, te=
+enagers in school uniforms=E2=80=94and yes, a few old guys like me=E2=80=94=
+spend hours wandering, eating, shopping, and just enjoying the atmosphere.<=
+/p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; mar=
+gin-bottom: 16px;"> Over the past 25 years, I=E2=80=99ve watched Bangkok ev=
+olve from an 8-million-person concrete beehive=E2=80=94famous for its wilti=
+ng heat and gridlock traffic=E2=80=94into a sprawling, connected megapolis =
+of 16 million souls, seamlessly connected by fast, modern public transporta=
+tion.</p><p style=3D"box-sizing: border-box; line-height: inherit; margin: =
+0; margin-bottom: 16px;">And as the city has grown more connected, its mall=
+s have grown bigger, bolder, and more ambitious.</p><p style=3D"box-sizing:=
+ border-box; line-height: inherit; margin: 0; margin-bottom: 16px;"><strong=
+ style=3D"box-sizing: border-box;">The Ultimate Mall Experience</strong></p=
+><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; margi=
+n-bottom: 16px;">The granddaddy of them all is Iconsiam, perched on the ban=
+ks of the Chao Phraya River. It looks like a giant spaceship from the plane=
+t =E2=80=9CRetailia=E2=80=9D landed and set up a colony.</p><p style=3D"box=
+-sizing: border-box; line-height: inherit; margin: 0; margin-bottom: 16px;"=
+> This isn=E2=80=99t just a mall=E2=80=94it=E2=80=99s a full-scale mixed-us=
+e complex. Alongside its 5.6 million square feet of retail space, you=E2=80=
+=99ll find a 3,000-seat auditorium, a heritage museum, a riverside park, tw=
+o breathtaking luxury residence towers, and even its own Skytrain station.<=
+/p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; mar=
+gin-bottom: 16px;"> On my first visit, I was lucky enough to catch the Van =
+Gogh Alive exhibit=E2=80=94an immersive digital art experience that plunged=
+ me into the world of the enigmatic Dutch painter. I returned the following=
+ summer for a Da Vinci exhibition. Both times, I found myself thinking, =E2=
+=80=9CIf the malls back home had this kind of stuff, maybe they=E2=80=99d s=
+till be around.=E2=80=9D</p><p style=3D"box-sizing: border-box; line-height=
+: inherit; margin: 0; margin-bottom: 16px;">If you plan a visit to Iconsiam=
+, come prepared. You=E2=80=99ll be entertained all day=E2=80=94and possibly=
+ half the night.</p> <p style=3D"box-sizing: border-box; line-height: inher=
+it; margin: 0; margin-bottom: 16px;"><strong style=3D"box-sizing: border-bo=
+x;">More Than Just Shopping</strong></p><p style=3D"box-sizing: border-box;=
+ line-height: inherit; margin: 0; margin-bottom: 16px;">In Thailand, malls =
+are far more than places to buy things. They=E2=80=99re social hubs, cultur=
+al venues, and community gathering spots.</p><p style=3D"box-sizing: border=
+-box; line-height: inherit; margin: 0; margin-bottom: 16px;"> The last time=
+ I visited The Emporium=E2=80=94my personal favorite=E2=80=94I caught a hig=
+h school jazz band playing in the courtyard, found myself caught up in the =
+excitement of an international dog show on the second floor, and took notes=
+ at a cooking demonstration by a well-known Thai chef in the food park.</p>=
+<p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; margin=
+-bottom: 16px;">And the best part=3F&nbsp; Some of the best people-watching=
+ on the planet=E2=80=94and it didn=E2=80=99t cost me a dime.</p><p style=3D=
+"box-sizing: border-box; line-height: inherit; margin: 0; margin-bottom: 16=
+px;"> Back in the US, the venerable shopping mall may be fading into memory=
+. But here in Thailand, malls live on=E2=80=94bigger, livelier, and more i=
+maginative than ever.</p><p style=3D"box-sizing: border-box; line-height: i=
+nherit; margin: 0;">Turns out, the mall didn=E2=80=99t die. It just moved t=
+o a better neighborhood.</p></div></td></tr></table></td></tr></tbody></tab=
+le></td></tr></tbody></table><table class=3D"row row-12" align=3D"center" w=
+idth=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-r=
+space: 0;"> <tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizin=
+g: border-box;"><td style=3D"box-sizing: border-box;"><table class=3D"row-c=
+ontent stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lsp=
+ace: 0; mso-table-rspace: 0; background-color: #f0faf9; border-radius: 0; c=
+olor: #000; width: 600px; margin: 0 auto;" width=3D"600" bgcolor=3D"#f0faf9=
+"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-=
+box;"><td class=3D"column column-1" width=3D"100%" style=3D"box-sizing: bor=
+der-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-a=
+lign: left; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" al=
+ign=3D"left" valign=3D"top"><table class=3D"paragraph_block block-1" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspac=
+e: 0; word-break: break-word;"><tr style=3D"box-sizing: border-box;"><td cl=
+ass=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; padding-lef=
+t: 10px; padding-right: 10px;"><div style=3D"box-sizing: border-box; color:=
+ #002c4e; direction: ltr; font-family: Arial,'Helvetica Neue',Helvetica,san=
+s-serif; font-size: 17px; font-weight: 400; letter-spacing: 0; line-height:=
+ 1.4; text-align: left; mso-line-height-alt: 24px;"><p style=3D"box-sizing:=
+ border-box; line-height: inherit; margin: 0; margin-bottom: 16px;"> <stron=
+g style=3D"box-sizing: border-box;">Editor=E2=80=99s Note:</strong> If you =
+want more sunshine, more freedom, and more value for your money overseas=E2=
+=80=94you=E2=80=99re almost out of time. Our expert-crafted report, <strong=
+ style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.internationa=
+lliving.com/s/c/8DBXiPnl-hLpYuc0q1QDsqqRe9BTtDnQwa0roKZAyCWjY_lAMFO8TJB2RKc=
+KvFmu2TQT-ndflR6HuBgvmoWPKBwgHzyAeduQ_pKKDyChbgSsUT_3sKvqtbk6rRsSX5qVmMRyul=
+4-sP8XCy4r8WCEMaPUjSFDuDshrNnxulVnfarYTz6r8qK554YYSXY5JwWN8u-c4-B3oLv2z9WrF=
+HmbVdqG4FIzCJPQ44RyDUkJn2KJbbikYxf6TU8uf7AeuVsXEjCwcc8HL-y7V0b9zLgabOMAk31j=
+kZJO_MjUdZYm0XQxYx9WDa9Fmdi3mS-2-fG6ZLdjf18sd9UHl-QlxJpj_l3ayHD1BxLptGpPmUZ=
+e265-U1ky5DuAl7kjnWeindD2fLWZEki3UHNp6-rnq1pCn1lV803Nl6S8RCvArON2Aah_xQsBAA=
+5d1ieSflQLYp4hTPDXgJWYPn3uWKBGY2SR3-69FR6ca-lhKfdpp8RwdSnBonJwjGKJcwXcsZZyP=
+UjoAVCJTIHAYjZXMXXzexzZmd56mvyPgvKh7fat_D0EOXDpfUsKiTj13301uKfrYMjVxROZ5JWU=
+hSKtU6W8gPmbMECmDnliDAisP1aCAZROEqBOocHWLgx1T-50iFV8cp25uDVQcdkdU0fjf8Crg7u=
+5uvm0ZKzCGM-xgNnmfm03MA2E9T_l09YgkSVX_VE-_rtqocuvE9b6Rbetil4Nztb3_sCfbpJ4kh=
+JQBgZxFVF1jpxLGs-nWs7zrvmVwXQY9lSGnUmDA39EdQfhII9CnBfZRWHA-hAl1UP6v0WpfApC6=
+33gHxrLjfJvKcd1BLqN0UwvjzejMeCPAN7J2hqyhhinIQNgRE1PDKE5zwsf32oFIZkNAfsHiY9s=
+W92mSxju-jPyQ4hSSjvkzVVD4pkuf0UtLLiz9ESQIhHLDXep4oh9uuEQ/UDoP9KSr4MWAkW6zrO=
+T8CI7osDoduerX/20" target=3D"_blank" style=3D"box-sizing: border-box; text-=
+decoration: underline; color: #008fad;" rel=3D"noopener"><em style=3D"box-s=
+izing: border-box;">Blueprint for Your Escape</em></a></strong>, is FREE wi=
+th a special membership offer that expires TONIGHT. Don=E2=80=99t miss your=
+ chance to grab this exclusive guide before it=E2=80=99s gone. </p><p style=
+=3D"box-sizing: border-box; line-height: inherit; margin: 0;"><a href=3D"ht=
+tps://links.mb.internationalliving.com/s/c/IoN_Agzna-oqmwB5gzmudmOGjDtkUrmg=
+FlUbXcLaiciiU2CA3hzFHpZAndD4x7nP3KDs91pDQMQVic3sVfTBxX9vsnZ0zxt3PfgH3Yo8CNy=
+vZxv3UOdg-EzGP3u8JJRYPcojvAA5tCaAD46ReNSmGgENIKanHgITy3YOsDuVcJ4QAxVAbor7V8=
+V28WcRC_X05kl8ukWIzuiAJ_wZToz9lGkmr9Xxrp0tbXWdltCqvdMbD_cqGdc2sWDAvkFrT2HnU=
+6BTLofdcflokSK4rdfsiJ3fqcCVBKhqtE9tnvDGTLWCoqYAWRrf3Rzcq-8dTtJ5_FSOrDSUAIuh=
+N5FHW-yzy9qn8iMg5ojXvf9xjm-9Uwguc5bFz_1jU5q8pR7OXZFeg65Ad02HjL6j6aoSSZyxJIO=
+TN_e-zhfX7HGEl7XMO4LSW7h5gLOaBfyMAbUym7dyTVROa-G8RmbqBUsx_4qEz8T6ifV2PTujhS=
+_GNGwwi2gCt_dy6Ty2FxivxsMXoV-2tUiCo771vCVk3_7KLEj8sUax6CtIhaVVTQWlKylbKASGE=
+5o2lribwjFIQDOYthgDJM3vIJ4uFe5umY5p28ukt5AFweQzQw8cCurcN-gsKb4eo5RjhWZsAsDm=
+F4UYAsLW4WdylreLp7ny7AlWC5RDBAXyQM7UWclJn6p2NCjaN2K3cNpI-YONnYK7zU9wdNqFpdJ=
+p3HZ7tkNafkED6pUtO4C_CbP7c5XulzPdDg9jYA349xm-E5aEZklgBtXGKHMp87B3bNsWjs6Hdp=
+D-QXjWmggxNcrEGV46sXQxmFBitW4suI8RrBknypKmivj22vqg19wC9w8oRRbpKIe-5rG4jYpMN=
+7dsRByKmV4sNmbptLzo-jKRyMVJMVydV1ZGIxN2pg8Z3I-W-UJNa4Tx6oEyzr-Oi36Glg12RNLI=
+zXZQpmeU/0B4J5t8ciiCV8uAhjutc1d60EpCvgd5R/20" target=3D"_blank" style=3D"bo=
+x-sizing: border-box; text-decoration: underline; color: #008fad;" rel=3D"n=
+oopener">Get your copy now=E2=80=94offer ends at midnight.</a></p></div></t=
+d></tr></table></td></tr></tbody></table></td></tr></tbody></table><table c=
+lass=3D"row row-13" align=3D"center" width=3D"100%" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border=
+-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing=
+: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizin=
+g: border-box;"><table class=3D"row-content stack" align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ox-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-rad=
+ius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody st=
+yle=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td c=
+lass=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box; ms=
+o-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left;=
+ padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left=
+" valign=3D"top"><table class=3D"divider_block block-1" width=3D"100%" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D=
+"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr sty=
+le=3D"box-sizing: border-box;"><td class=3D"pad" align=3D"center" style=3D"=
+box-sizing: border-box;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%" style=3D"box-sizing: border-box=
+; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: borde=
+r-box;"><td class=3D"divider_inner" style=3D"box-sizing: border-box; font-s=
+ize: 1px; line-height: 1px; border-top: 1px solid #c6c2c2;"><span style=3D"=
+box-sizing: border-box; word-break: break-word;">&#8202;</span></td></tr></=
+table></td></tr></table></td></tr></tbody></table></td></tr></tbody></table=
+><table class=3D"row row-14" align=3D"center" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizin=
+g: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"b=
+ox-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"=
+box-sizing: border-box;"><table class=3D"row-content stack" align=3D"center=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" st=
+yle=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; bo=
+rder-radius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><=
+tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box=
+;"><td class=3D"column column-1" width=3D"100%" style=3D"box-sizing: border=
+-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-alig=
+n: left; padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=
+=3D"left" valign=3D"top"><table class=3D"html_block block-1" width=3D"100%"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" sty=
+le=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><t=
+r style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: =
+border-box;"><div style=3D"box-sizing: border-box; font-family: Arial,'Helv=
+etica Neue',Helvetica,sans-serif; text-align: center;" align=3D"center"><di=
+v><a href=3D"https://links.mb.internationalliving.com/s/c/C1Fu8vDsXjpBwkpfW=
+X3iP1JZjwFMreMe4wPKCagSaj1zTjAPpRDVAiyJYTHHyebV8-K1ZdzaBrLpRvOgbG_NkbQTQTE8=
+FT0iUeNr_XUHgfoYBom70r-0w3WhAVTZ7-4JVKJ3aenT3iUB_VB6mrojiTl5wwgtLP7fGDG3azD=
+nhhK3VAwXV_6vpYN8nKhqS4yDiopXzEAIJPrCsxROfjk4Yf-SOryZLhqbDOFKCOpvIfhRUICWln=
+uHloxTj035jC1SZdx8cC6xzwoHgjfGJgLRsCmFeos_fp2sF_SE4H8AsbaDzhAtr294wjL2Ptshi=
+HJBCi0oONVVIXALeS8bex1TBjROKfBCB5ppwsN9ljffnijOrm_0F2CQmIKuS_GL4322xaoPQfCm=
+7YbH8KaiUX6mCynwfLAGRV7oZMssyQr_sziJOJ45FmPKv7R1gJr5cb9yaKl-HX69uK83K_nahZM=
+P39JCISoDtxRng4BcEGZGWkKT9Gogu4JOUSuGwShJLGed2U7fycNl1K3n-_tWYoUJGseS6bVq-z=
+xf8P00oGyF7-Up-MHTGPkprDPekh0Al1ji4gXSgV_LRXI_t6aknMJS4nZP83bDCia6yfKsurfU0=
+tAzkM4VnrqOAo50XRCCje6sS0cStAqw3I3146Bj8yldctnodREEQDbWRGZ2502ajzWQtj31J_Nf=
+w56CEFsuYGoZ8Ij0LhbjGmEGYrsaa6Q9i6jSqV-sP8JmJfdzX_3VHPfqumltcHmNeycdgAnxdsx=
+Xc0-viGwegKWpxtS3BtMV3YI-8UEV1_nt8_dI77nZf9BdbM-6EWg0aECSTT2QLhl-CvOcUACICg=
+StMHuJn48ezORlk2Yxg0SewaQ7Ytu1lOMDWf5-Q3PyGQ39XVGciZK-6h8hpY1XYK5zgLIDmkGgL=
+Sk1MPMIVcDm-uHA8_pZYQ/H72YyfLw20LGOQJmNj1Zrp7pm7N9QTgv/20" target=3D"new"><=
+img src=3D"https://library.iterable.com/1762/25409/37e86bff7cc641e3a192fa58=
+c0da84ef-image-12.png" width=3D"550" alt=3D""></a></div></div></td></tr></t=
+able></td></tr></tbody></table></td></tr></tbody> </table><table class=3D"r=
+ow row-15" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso=
+-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-=
+box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border=
+-box;"><table class=3D"row-content stack" align=3D"center" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing:=
+ border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; co=
+lor: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box=
+-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"co=
+lumn column-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-ls=
+pace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-b=
+ottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=
+=3D"top"><table class=3D"divider_block block-1" width=3D"100%" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-siz=
+ing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"bo=
+x-sizing: border-box;"><td class=3D"pad" align=3D"center" style=3D"box-sizi=
+ng: border-box;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" width=3D"100%" style=3D"box-sizing: border-box; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><=
+td class=3D"divider_inner" style=3D"box-sizing: border-box; font-size: 1px;=
+ line-height: 1px; border-top: 1px solid #c6c2c2;"><span style=3D"box-sizin=
+g: border-box; word-break: break-word;">&#8202;</span></td></tr></table></t=
+d></tr></table></td></tr></tbody></table></td></tr></tbody></table><table c=
+lass=3D"row row-16" align=3D"center" width=3D"100%" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border=
+-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing=
+: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizin=
+g: border-box;"><table class=3D"row-content stack" align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ox-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-rad=
+ius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody st=
+yle=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td c=
+lass=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box; ms=
+o-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left;=
+ padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left=
+" valign=3D"top"><table class=3D"text_block block-1" width=3D"100%" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ox-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; word-break=
+: break-word;"><tr style=3D"box-sizing: border-box;"><td class=3D"pad" styl=
+e=3D"box-sizing: border-box;"><div style=3D"box-sizing: border-box; font-fa=
+mily: sans-serif;"><div class style=3D"box-sizing: border-box; font-size: 1=
+4px; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; mso-line-hei=
+ght-alt: 16.8px; color: #555; line-height: 1.2;"><p style=3D"box-sizing: bo=
+rder-box; line-height: inherit; margin: 0; mso-line-height-alt: 16.8px;"><s=
+pan style=3D"box-sizing: border-box; word-break: break-word; font-size: 11p=
+x;">Recommended&nbsp;Resource:</span></p></div></div></td></tr></table><tab=
+le class=3D"heading_block block-2" width=3D"100%" border=3D"0" cellpadding=
+=3D"5" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: bo=
+rder-box;"><td class=3D"pad" style=3D"box-sizing: border-box; width: 100%;"=
+ align=3D"center" width=3D"100%"><h1 style=3D"box-sizing: border-box; margi=
+n: 0; color: #555; direction: ltr; font-family: Arial,'Helvetica Neue',Helv=
+etica,sans-serif; font-size: 19px; font-weight: 700; letter-spacing: normal=
+; line-height: 1.2; text-align: center; margin-top: 0; margin-bottom: 0; ms=
+o-line-height-alt: 23px;"> <a href=3D"https://links.mb.internationalliving.=
+com/s/c/0PSLLA0tRMGwMbGsYrTdDz-J04PDW2H0g87QlVXE-abWSn95FnUaiv-H6pLLmhJRIai=
+sv97gL2PiGHN-2nwqhBo7OwW8IkpqG7tEIUHv2ur5e4yq8KEBFU_O9Bzi7ro27qyem-5dl5g_Ux=
+35kh9I6dsoNjwMQskT6CHsr_o3HAywS8wnxdc7WcfDOW8-88SKt_Ut9eaBZc1_XGdHhEbDsnkbH=
+Mb9kwxFGAchvs0M_y41RzWLAs9aORAW3LgECjPFGVEYnppaXgTpZAko3iYEV0oxB8AxuNvXitdE=
+vUMkvZk1XDml3mw-bfpqLN8aX8zYBJkNoNuAUhaWdParIoViHIwIfwKmF1wwvlZip7w5EX8d5Fc=
+WTMheBIorVSfBoeiLlPD1mWSq0Vgcc-fA-ScjuHkZNoeO9FHSs-il30COqDhDiehfvouTZVebW4=
+vh-LAyi7Su1Rjg4khsksmlDQKe4-jtzMJG_SvdJ99Zca0D4GAVIXzoLOQQ4-tQCynPLUkHt1JPh=
+OI8cf_lrWgO0ChoDC5fQqzgqOGDuQAAEg7hHvVkxqb9X7uWcPGUlVSl4iNr-K3jNKg-50Pq8VfJ=
+9Z6ukzD_vjCqybXB8gl8JOyJf-ydm50pK00u2W1L3H5Q00Wy6OlNXkdatjugvWMEBXO50DQOcYu=
+st8CwQgwx-MLtGnfPyU5Wh-mUG7Z-SkfBmqB0dLxb7RBs1K6pxiLMKSepOda2huucxLqrcGgEPU=
+_YntpcztsQP0lmUhlxp1vGzADL6whxUMJ_Awd0IdC594YNsVpUeASi7Vuk_o-pf3nPRX3smXLDl=
+cI2241LQKEM-2DR3uNDb3YkBlwZ--otZQnfmdT9vT_FYQ53cMNe7UHbxU0oFqARC0R8_rwPbIOc=
+lnDGXZP4w2YB-0zOWOPRxpbCyR7f543rvvKyB5yiFiZrRiJ_uQ/PcH88Dvh6pZZxqJ3sXQtBDjx=
+wUrOHZyo/20" target=3D"_blank" style=3D"box-sizing: border-box; text-decora=
+tion: underline; color: #008fad;" rel=3D"noopener">Your Dream Costa Rica Re=
+tirement on $2,200 a Month</a></h1></td></tr></table></td></tr></tbody></ta=
+ble></td></tr></tbody></table><table class=3D"row row-17" align=3D"center" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-=
+rspace: 0;"><tbody style=3D"box-sizing: border-box;"><tr style=3D"box-sizin=
+g: border-box;"><td style=3D"box-sizing: border-box;"><table class=3D"row-c=
+ontent stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lsp=
+ace: 0; mso-table-rspace: 0; border-radius: 0; color: #000; width: 600px; m=
+argin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td class=3D"column column-1" width=3D"66=
+.66666666666667%" style=3D"box-sizing: border-box; mso-table-lspace: 0; ms=
+o-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5px;=
+ padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><tab=
+le class=3D"paragraph_block block-1" width=3D"100%" border=3D"0" cellpaddin=
+g=3D"10" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: borde=
+r-box; mso-table-lspace: 0; mso-table-rspace: 0; word-break: break-word;"><=
+tr style=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing:=
+ border-box;"><div style=3D"box-sizing: border-box; color: #002c4e; directi=
+on: ltr; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; font-siz=
+e: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.5; text-align:=
+ left; mso-line-height-alt: 24px;"><p style=3D"box-sizing: border-box; line=
+-height: inherit; margin: 0; margin-bottom: 16px;"> If your dream retiremen=
+t involves stunning beaches=E2=80=A6 lush green mountains=E2=80=A6 a perfec=
+t year-round climate=E2=80=A6 first-rate healthcare=E2=80=A6 incredible val=
+ue for money (a couple can live&nbsp;<em style=3D"box-sizing: border-box;">=
+well</em>&nbsp;on $2,200 a month=E2=80=94including rent!)=E2=80=A6</p><p st=
+yle=3D"box-sizing: border-box; line-height: inherit; margin: 0; margin-bott=
+om: 16px;"> You=E2=80=99ll love what we have in store for you at the&nbsp;<=
+strong style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.intern=
+ationalliving.com/s/c/ZlqTxpFU5mQCTJ7wH6XrCAxw4XFa2CHKzt8uB8BoHkYFRlSj9C-Aa=
+gE_n6BLJ7a0iMHpUw5PgRKXTUv4LahLQQsdpfmNNzq08xWiorEJJ0rbWiTZlruLvC-NllYqTSXa=
+-ltToAStZZzMQVuoEG68boVro0j41tF3Mb--Whb1latEk0pN2-xunOpxisvQaqB3Vi0HCCRjEo3=
+HegPCT2ESV1Re5aLfzyc6_Q3CdqJWRSXZHz_qdgN8d7Y0Xyg49EAZtLcCbfTFEt-WJ2zOZnQR__=
+qyBJ0dRc0ju7zpPwFgaEfKZGHzDZ5MQnmcxPb-b1EviYDQtKj56yxB-Za96dg40p6vrwNrEihKc=
+xvLXVky-8U3iwo4CWzlBv3BuCE_KKcOX8YrU2xs-Zk4NXKDyvNfJDCDdsWmEGY_cowKpA4KjWj-=
+lo_5DdsKYs0vLjioJkOIWNGwowUroSY6NFRFeiiFcqC7GbFBFAl2YBwmz6DkvDLVzhFEu3fmQ-c=
+vQsnWlAsI1elvCVlf2cP-iY_fOmFnx7nNXDybqgoGe_tpm6iXelDAsz6JmduYzxAFPA-gj6655U=
+Txr1ZNUjBjE7Z_umwFybDsiRmJEuLVYHwRUAtn8IbNp0lZTA5nYojNd7V7G19XYB5dR_pPA2X5X=
+aL3us-zE2RmB1f-BwP-2SCi6VZyruy918xtfXRfjmzoxT5PDe_CzjWSz4E__v2ikxx_qx7VXS3G=
+HVuxKxcc5WLZvLuuEU8qLfK8uUHaYlC6OLqtPPu_MsTI0zPCMFvY_V3KBTC0KEoTA7yyBg3Ustp=
+nXBuGcb2KfPPfCjTiO-skk3mZMd3TL-dz7wACPa56nLqcoxtxQ505jM3KxLl3r_T1r6OzHdZiRK=
+aJaZ5m8E8wfkE-9uG7fHKkX8ql6gpd8GAotZQSukjwGHoEZ-t-iBPd1WEpBp_AQw/3c9frPEfnD=
+oBSi_T2lJzwT3XTEYAqpqt/20" target=3D"_blank" rel=3D"noopener" style=3D"box-=
+sizing: border-box; text-decoration: underline; color: #008fad;"><em style=
+=3D"box-sizing: border-box;">Fast Track Costa Rica Conference</em></a></str=
+ong>&nbsp;in July.&nbsp;</p><p style=3D"box-sizing: border-box; line-height=
+: inherit; margin: 0;"><a href=3D"https://links.mb.internationalliving.com/=
+s/c/INVYZCHihanrGst_Wy5xjwzzK2gGYydOXR0ytgpGW0VnHhpGzbyNGCsp4Q9WGFyebJcreO5=
+XUJO3imi7D9L5fXbnkfXsWcH5ZjikWm2qjH_MJ-EKRUyDMXI2NE4i23AdLa3GZqdCnsMY-4uFN2=
+QR1LuebXCH9Re-aaKCtQbPAawVTbkbLHC63xOc161rV26EOaVlqvp_hFAVGdCbB-zRyDlelJK-d=
+JOq6HFdXA1wDMYn_tTtqnYWPP05xf3RNu1neQq6OZi7bH5lQAgBmjKBmzi5dNJoYP66tzW3Pn1V=
+pYW3bjbrL1SHN1FAQEGmuYAgQ3FwsHvcq1mChPEgm0-h6tcZvjlEyXvvdMQExPxlxxHNjkiqgWl=
+0BqWtO3bGzy7bS7GCN31cX0pBdDtjQbyD_WmwKuIyF-ob37ZIGFASwMUEN8V_pVyGVL0LsU8A81=
+L_vNRA-pL842ApnCewcNtDINzNGTVogvFMiqpTHMkrYjZFSc-cySulS0nY1HtpMJ8AbzjK1cPzU=
+06nkmPWFSDXunY81xRfilHvtfv5ZVaquAHkTh3yHnGTMl5s7U6H8r7BKU729-q6udn21TcKoPFR=
+sFPou6MRlRth8zFVNxl99sp85ruUnx6Xqa_SgatlX3VWoTzBzNqsZwUin7MBGx3EoglLP_50VDA=
+JPQAyrzoPHbxMudSBG05KiTJqmaFj4vcrOUGtpA3SI5gQrVuWinMDdDKIo0mMzS4LwThZzkUlPg=
+C_juyYCqdd6v7pAMgVpGcx31St0fmqVKMFXXsfgrxy-oET0Hjk9UpBrZO1zsMg5Sb8N4wzxojKW=
+_N9fBNEg-WsMoc1kfvPtkSsuXfQ4YC_yBhmC_F8g_fp3xjPiMg5pE4fgpZjyVTFdgGw0otbaCpy=
+Uc5Dn7nTc5BjjWMWWxV_ct2WmpOP4Ya7swsKOkTvX_mX-w/sEq_SYFjfT7qfDNxy8BN5pwmufar=
+P80o/20" target=3D"_blank" rel=3D"noopener" style=3D"box-sizing: border-box=
+; text-decoration: underline; color: #008fad;">Details here</a>.</p></div><=
+/td></tr></table> </td><td class=3D"column column-2" width=3D"33.3333333333=
+33336%" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-rsp=
+ace: 0; font-weight: 400; text-align: left; padding-bottom: 5px; padding-to=
+p: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><table class=3D=
+"image_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table=
+-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td=
+ class=3D"pad" style=3D"box-sizing: border-box; width: 100%;" align=3D"cent=
+er" width=3D"100%"><div style=3D"box-sizing: border-box; max-width: 180px;"=
+> <a href=3D"https://links.mb.internationalliving.com/s/c/VroMEroWb5AL4-EKt=
+EY7kOrGAxYZLcNX1-Dtzoq5hQQhmFgX-EoFGmQqBYVSUGxMb7VX5IswxVyGKU0pfgsQRUQq5NLk=
+vZYi01erLpSu5xyGnlOhasolDJ_tP5TiRvm3FXHsbqwbTWituz9_LXOag2TbNWVk_hMr42rHv3D=
+zLc331jaft9nWIb5mCDj6H77_otV-b_AUN5y9B9tvRRIJzfPAj-wYGiEuKAKuKFsiQ2R-9Oc4hH=
+weCodT-ClVotq9vpo1r7OP6KyPzDx93uXPukEeEoKZXJtS_383IAFxEbwvCO7B898jGpA6ZHSQj=
+T-kD6ojtEp-LqPJKCPslsF3rYETUdDK1Itl5NGRqpaNHtZ0tKumgzjQ-BlFtuwLk8cLvkuR7DOf=
+MV9YqnjWnPp_avfeyMNLwnMGMqRZLWGam8ncR7M4R39aAgIBGH3pMc5Ssnhe_bEplQ4OpTf4-KL=
+8z0UReOoiAQ24QkA53m4gioG2o0RUfHTzLwcuMGA8cN37sv4DMfT-6v1q5mNsekRHXGnmfTKAE6=
+WspM8U0MB6uaaJ6mPGxe5QqoXpNeR-CYIkor5N-bMIGJVsZTftnsiTLK7iDOqU6fVtU2Er4nMUV=
+wyjoVDHW2TJvLt5Kr5NpYZt31CHnPafCLhlll5ZOBkEmz1VZlOgNeIf79IGiKzF3DteE5HLwW0D=
+uuN6dwgrM65uh7m9LhYpKbKCEgU-buBK57JmU7fu7RZHSgNAXmzRhASZ-tJHeukL3lnnv_4C6UC=
+ZMyCxrgcza-eyoIYTRBZj10wXp0rCG-qg0M7gRjseQRJOgrQChvefdUgGHQggpf-k9Oh76yfNPc=
+b0DIRruq21YSNnny8LA4LGJYk5O5mcYQXKCcjkaPtD1PsnkGZfPAAAVVIy9D12x3E77X8NSUVNL=
+1lqU10g4qMjio6Il3xosC2kmQ/WSpsddvjeuug3Q7qNTSg3Hl-DtQzrhmQ/20" target=3D"_b=
+lank" style=3D"box-sizing: border-box;"><img src=3D"https://library.iterabl=
+e.com/1762/25409/6194cee1bfe24094b9c87ba5f2349ad7-istock-1142108303-1.jpg" =
+style=3D"box-sizing: border-box; display: block; height: auto; border: 0; w=
+idth: 100%;" width=3D"180" alt title height=3D"auto"></a></div></td></tr></=
+table></td></tr></tbody></table></td></tr></tbody></table><table class=3D"r=
+ow row-18" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso=
+-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-=
+box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border=
+-box;"><table class=3D"row-content stack" align=3D"center" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing:=
+ border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; co=
+lor: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box=
+-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"co=
+lumn column-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-ls=
+pace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-b=
+ottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=
+=3D"top"><table class=3D"divider_block block-1" width=3D"100%" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-siz=
+ing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"bo=
+x-sizing: border-box;"><td class=3D"pad" align=3D"center" style=3D"box-sizi=
+ng: border-box;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" width=3D"100%" style=3D"box-sizing: border-box; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><=
+td class=3D"divider_inner" style=3D"box-sizing: border-box; font-size: 1px;=
+ line-height: 1px; border-top: 1px solid #c6c2c2;"><span style=3D"box-sizin=
+g: border-box; word-break: break-word;">&#8202;</span></td></tr></table></t=
+d></tr> </table></td></tr></tbody></table></td></tr></tbody></table><table =
+class=3D"row row-19" align=3D"center" width=3D"100%" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: borde=
+r-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizin=
+g: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizi=
+ng: border-box;"><table class=3D"row-content stack" align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ox-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-rad=
+ius: 0; color: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody st=
+yle=3D"box-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td c=
+lass=3D"column column-1" width=3D"100%" style=3D"box-sizing: border-box; ms=
+o-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; text-align: left;=
+ padding-bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left=
+" valign=3D"top"><table class=3D"image_block block-1" width=3D"100%" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+ox-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=
+=3D"box-sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: border-=
+box; width: 100%;" align=3D"center" width=3D"100%"><div style=3D"box-sizing=
+: border-box; max-width: 600px;"><img src=3D"https://library.iterable.com/1=
+762/25409/b77f2f1375ab4d2c8483d8cd5602a7f9-recommended-reading-002.png" sty=
+le=3D"box-sizing: border-box; display: block; height: auto; border: 0; widt=
+h: 100%;" width=3D"600" alt title height=3D"auto"></div></td></tr></table><=
+/td></tr></tbody></table></td></tr></tbody></table><table class=3D"row row-=
+20" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-=
+lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-box;"><=
+tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border-box;">=
+<table class=3D"row-content stack" align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border=
+-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; color: #0=
+00; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing=
+: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column co=
+lumn-1" width=3D"25%" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5=
+px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><=
+table class=3D"image_block block-1" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: bo=
+rder-box;"><td class=3D"pad" style=3D"box-sizing: border-box; width: 100%;"=
+ align=3D"center" width=3D"100%"><div style=3D"box-sizing: border-box; max-=
+width: 150px;"><a href=3D"https://links.mb.internationalliving.com/s/c/cVqi=
+0xyZp61-FRFtkYpC-mcqMh39i9QnaZx9qssxilt5HnO5rqYAPmuRf_0WALKKJVR-OgZqWgZkEZm=
+au-Ta0m_rLV2lijp2OHUmoER6PXP4Vb-YJPB4hHK2EpqiiTO1CCtGgKnx6HRtFZZeLJtWG1UMSo=
+cR3J54TfmKMSoQLGt76j3UTFXkSMcN6okn0rlE7KU5JT1uzhqmEg_MAYKbPD2pFQ95pPQHVLfGF=
+CSpkdWjOzOn-JfARFyhl6cy9v18dUyelQBYpAo7V7IDa2IW_Q2KmHTbd6lyOdY7lJuoehR2jiro=
+TJPGGNgADXIXC-S0uASd-Lkatx0kBGSm-eJLiPqJXW41q71bFhJQJedzJJKUMd8w5LoDEVdeg1P=
+r9ozd8GwssxOlgkrho2NBDFCPhmgCANo1-I-Y0S7bU7EQlaZw3B7hKE2ugQGWCaiZ62Yfu0eU5a=
+1N7UzkM6bvUyRvk2BQNK06BsBNm2ExvL6TUrnlxL0214YifzXkBBxghlml7brf3e29mBBDBKJrt=
+wzC7c02_t3_Y9YFUhO1d9Ueyo1FpQwxW61HTnjOqK981OQWeg2_zVNIxy4jDE6QY8XmDXDRCduN=
+vQzvJFWYIUtfOdRwtKp4RE__fBmRKwUpm9AUpY6xRfeGAU4EGzYQakkGglaThQk1BRaB9Mgk54G=
+Wg2xcmmAbbbbU-spKTE7rT9lNuZDUjxZzNF5cAZ3cdpx-1wP0m6RCX3RWbYrKoQzIA18ocKnvth=
+7vfo5QqH3TZ1YCPBgYbaKVz5bp0fvd07gEYQbu_udfM-ScQvpfslBoMw0yke9TwqWJCIsdA2U-X=
+u0EUXKE2XetH50Vviz_Z5_bjJwdvh0Ip29NHKBGlUcrAIIioE7dGdf8kR7Bn5WvrOQFJvr5KMIg=
+v3TlosGal9o7EZGe1TJ4I7EWjlt-egJij3gJxBSmxoeC1K87Gd0ETDkVMux0nYaAUHMib7sD3y0=
+rDT5a/-MsTwQ2tk3qgvu9YQOvHpsP5H6Va2_6-/20" target=3D"_blank" style=3D"box-s=
+izing: border-box;"><img src=3D"https://internationalliving.com/_next/image=
+/=3Furl=3Dhttps%3A%2F%2Fimages.ctfassets.net%2Fwv75stsetqy3%2F1sVhEIN6OE4kO=
+oYIFrfQFG%2F103969c796edbc17f84edda7fa416ba4%2Fistock-2150427221_optimized.=
+jpg%3Fw%3D1800%26h%3D600%26q%3D60%26fit%3Dfill%26fm%3Dwebp&w=3D1920&q=3D60"=
+ style=3D"box-sizing: border-box; display: block; height: auto; border: 0; =
+width: 100%;" width=3D"150" alt title height=3D"auto"></a></div> </td></tr>=
+</table></td><td class=3D"column column-2" width=3D"75%" style=3D"box-sizin=
+g: border-box; mso-table-lspace: 0; mso-table-rspace: 0; font-weight: 400; =
+text-align: left; padding-bottom: 5px; padding-top: 5px; vertical-align: to=
+p;" align=3D"left" valign=3D"top"><table class=3D"paragraph_block block-1" =
+width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-table-=
+rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: border-box;"><=
+td class=3D"pad" style=3D"box-sizing: border-box; padding-top: 10px; paddin=
+g-left: 10px; padding-right: 10px;"><div style=3D"box-sizing: border-box; c=
+olor: #002c4e; direction: ltr; font-family: Arial,'Helvetica Neue',Helvetic=
+a,sans-serif; font-size: 16px; font-weight: 400; letter-spacing: 0; line-he=
+ight: 1.5; text-align: left; mso-line-height-alt: 24px;"><p style=3D"box-si=
+zing: border-box; line-height: inherit; margin: 0;"><strong style=3D"box-si=
+zing: border-box;"><a href=3D"https://links.mb.internationalliving.com/s/c/=
+W3LjcBkCD50cHMquN6dqiESfBDs3Dcoib9OAf21Ta8PR5yN_MqXBeyh_xcXpPPCLpjTwPag4x0f=
+Vw4lXoMndSbC2Ai_ijjJlhjilzgWLbCze70o4PNjV0nH-aFwRAok1CPCB1U_z6_rGSkkKsX4-yK=
+O-XbC8ZytFnkGs35oCK6h-6ssLrqJDUw6DUx0PWgg8Dlut9sSqPsqWAOi-_pv6NFScNVdq9y52o=
+CjYxd-B7khMFDp1kwB-2WbJ4ihdmSpYaoriLfkgtvPtMHcQPMmbnbqJmoi3YXgDDs3DQsXON-XY=
+y7BaZI6iZXKEp_eVWzmIs98JyNuRzNj5rRpEd-GqOe_sz4dOcY11d9vjzsYFPcOZfC8_eziSosm=
+ByG7TSUAlbUFdHNNaBeiV28AZoc37lSidj__Ef232Gl2ToQeRB4x1MTjqqpaBnd1z6acjgglMgB=
+TdMpYMJOW5TEQQ0-oQb5MdOgduHHErd7oOeUleEFzCBikUy0zn1K2eVjAbm3xQKpnGXh2cJmvbW=
+EDIGOn0J9IrvlKpkcEg3TXC7asQMYYgeeGUW4cSjMjh-cZ_5pgLIUAapQqPTnEnAmPaFHdRuPeT=
+6NjAy4E92s2ZY8tR_KnRMwme87HEqa0Em55ncAeB-0ARxhKre5XT-lycl3b39Nu6rHw-BcFBPOc=
+zJVnZdwtGkWTQNFnhPqouJctQCOT2KVNP8WUIatiLvhw8l1U123SmouDkpEkZTlOaqMqUEiTV6j=
+V9CCsp5Aml7192XEmZQ160OWCPLYKVOQOTddY8PUhxgiznu2b9m5tTfQNGJDprJgosvEsgJk6VW=
+Hfo4J7L1c1wfvu7ku-_o4cWy-G-bHtOHyVMxVVdE53uXX-suYsEx7WtlzRagXjPWPcF_ZaYCanf=
+C8Hyhn5toFQYieGzwthdS0VMyDJ_FPzMcHcboQc6glVhATbF9DUHv5iLs3c5LK81gsg_AZuXAsV=
+nxNjDrOA9/lQvfaKND-LO_kGz9kJb5Omn6PGES-lyo/20" target=3D"_blank" style=3D"b=
+ox-sizing: border-box; text-decoration: underline; color: #008fad;" rel=3D"=
+noopener">Best Time to Visit Thailand: How to Choose the Right Season for Y=
+ou</a></strong></p></div></td></tr></table><table class=3D"text_block block=
+-2" width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacing=3D"0" role=
+=3D"presentation" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso=
+-table-rspace: 0; word-break: break-word;"><tr style=3D"box-sizing: border-=
+box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box=
+-sizing: border-box; font-family: sans-serif;"><div class style=3D"box-sizi=
+ng: border-box; font-size: 14px; font-family: Arial,'Helvetica Neue',Helvet=
+ica,sans-serif; mso-line-height-alt: 16.8px; color: #555; line-height: 1.2;=
+"><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; font=
+-size: 14px; mso-line-height-alt: 16.8px;"><em style=3D"box-sizing: border-=
+box;">By International Living</em></p></div></div></td></tr></table> </td><=
+/tr></tbody></table></td></tr></tbody></table><table class=3D"row row-21" a=
+lign=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-lsp=
+ace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border-box;"><tr =
+style=3D"box-sizing: border-box;"><td style=3D"box-sizing: border-box;"><ta=
+ble class=3D"row-content stack" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-=
+box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; color: #00=
+0; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"box-sizing:=
+ border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"column col=
+umn-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: 0;=
+ mso-table-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5=
+px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><=
+table class=3D"divider_block block-1" width=3D"100%" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: borde=
+r-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: =
+border-box;"><td class=3D"pad" align=3D"center" style=3D"box-sizing: border=
+-box;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" width=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace:=
+ 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"><td class=
+=3D"divider_inner" style=3D"box-sizing: border-box; font-size: 1px; line-he=
+ight: 1px; border-top: 1px solid #c6c2c2;"><span style=3D"box-sizing: borde=
+r-box; word-break: break-word;">&#8202;</span></td></tr></table></td></tr><=
+/table></td></tr></tbody></table></td></tr></tbody></table><table class=3D"=
+row row-22" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; ms=
+o-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizing: border=
+-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-sizing: borde=
+r-box;"><table class=3D"row-content stack" align=3D"center" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing=
+: border-box; mso-table-lspace: 0; mso-table-rspace: 0; border-radius: 0; c=
+olor: #000; width: 600px; margin: 0 auto;" width=3D"600"><tbody style=3D"bo=
+x-sizing: border-box;"><tr style=3D"box-sizing: border-box;"><td class=3D"c=
+olumn column-1" width=3D"100%" style=3D"box-sizing: border-box; mso-table-l=
+space: 0; mso-table-rspace: 0; font-weight: 400; text-align: left; padding-=
+bottom: 5px; padding-top: 5px; vertical-align: top;" align=3D"left" valign=
+=3D"top"><table class=3D"image_block block-1" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizin=
+g: border-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-=
+sizing: border-box;"><td class=3D"pad" style=3D"box-sizing: border-box; wid=
+th: 100%;" align=3D"center" width=3D"100%"><div style=3D"box-sizing: border=
+-box; max-width: 600px;"><a href=3D"https://links.mb.internationalliving.co=
+m/s/c/nt-1Ns0sI5yE20cZpKFmW998gFDQrwY3wJpiVcL1GIEZHC44dNPepkUk8AMSMYrCDSSdi=
+X__RdY6uExiBUqRvBo-3Cfv4dSOrNaAdofwX9ZWa1hthD0UK81j1o-G4nhnvMfp96NAiRjUBKZf=
+s9hqnvlXx85z6ngdJdS7D5ZcJ6gC-cDudmypYebQaemN5wlnqp4u-HDGVZBCuTBaPt7R-RRat-j=
+_l3Q7eyMrGb1BEvC3k5RO8Pr_iQV-jn2FieeIoDWXROEzbs_M0jGhm2lyR5zjaPWxuZDdmJ4XC1=
+kq2DPOtnTpHPoVsEqZmuYw64V-rc3FAplcErPdCUPkjvEhdCF_XI7S4d0NXLlMfN2FmiLgLr__a=
+1CuLpZq3kSU2LkA2Y097PaPSbco6ingqSasvhVq_jgw6sGf5ai7KuDeK5yQ2tc2pCYu7swOh5Vo=
+LCTRlpaG1NYv_OgdvDSkkj3yOfZyYwX8bhXxDVtgh7s9tSVMCG-xIvQARvyWp6dqTncNtsWfIRX=
+4l--hrnRdb5AaVBYKYdJryCrEa59zu9b5HmGqCumdiwMFBDSIVfHIBHcukSGPTNioUrpTIVv66l=
+9lQckhGOTauiz9-ZFmS2bvTyTe7MjQC7EjWm2UH3GvdpT_Cu5DY7ZoOlco-w6lCdKBHGtT52RqK=
+-pbePutWG--EWIjtTLTr9PTVId4o8OmSuaJ4O-KRv8uWj5Vn-WQT7DwEn3P7EMgp8OCiiwZ4Ie5=
+3rBOW3Zxqos0CKvj4mhRCIQIhff5WkTwQ8uXbMtYiwrncnySocFNBY3CF_nzzMYXMG9VWDBwekn=
+uQy1BtOJWaGLp8YiA3wlLsVNAY3NEDhHOh-I82sCk52wnbSHyGUC-UJsqYBu49DLA0r6ws_cGbt=
+P3X0n2PaJgB0mAIsIBO1NkWW-gYbpp3npitT7n6LmPm1jj-5eQ/Kq9_SajpIBEWCrlz7DMeaC-r=
+y9lOcF2a/20" target=3D"_blank" style=3D"box-sizing: border-box;"><img src=
+=3D"https://www1.internationalliving.com/images/postcards/2018/Organisation=
+Image.jpg" style=3D"box-sizing: border-box; display: block; height: auto; b=
+order: 0; width: 100%;" width=3D"600" alt title height=3D"auto"></a></div><=
+/td></tr></table></td></tr></tbody></table></td></tr></tbody></table><table=
+ class=3D"row row-23" align=3D"center" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"box-sizing: bord=
+er-box; mso-table-lspace: 0; mso-table-rspace: 0;"><tbody style=3D"box-sizi=
+ng: border-box;"><tr style=3D"box-sizing: border-box;"><td style=3D"box-siz=
+ing: border-box;"><table class=3D"row-content stack" align=3D"center" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"=
+box-sizing: border-box; mso-table-lspace: 0; mso-table-rspace: 0; backgroun=
+d-color: #f0faf9; border-radius: 0; color: #000; width: 600px; margin: 0 au=
+to;" width=3D"600" bgcolor=3D"#f0faf9"><tbody style=3D"box-sizing: border-b=
+ox;"><tr style=3D"box-sizing: border-box;"><td class=3D"column column-1" wi=
+dth=3D"100%" style=3D"box-sizing: border-box; mso-table-lspace: 0; mso-tabl=
+e-rspace: 0; font-weight: 400; text-align: left; padding-bottom: 5px; paddi=
+ng-top: 5px; vertical-align: top;" align=3D"left" valign=3D"top"><table cla=
+ss=3D"html_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-t=
+able-lspace: 0; mso-table-rspace: 0;"><tr style=3D"box-sizing: border-box;"=
+><td class=3D"pad" style=3D"box-sizing: border-box;"><div style=3D"box-sizi=
+ng: border-box; font-family: Arial,'Helvetica Neue',Helvetica,sans-serif; t=
+ext-align: center;" align=3D"center"> <table align=3D"center" cellpadding=
+=3D"10" style=3D"box-sizing: border-box;"> <tr style=3D"box-sizing: border-=
+box;"> <td style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.in=
+ternationalliving.com/s/c/cKNQukM8LTRzIpfJxajDmc3a6Bd2Undd33S6crnOfOB0thXwo=
+qZITBfpST4UPccSYxEEq92mKJhtM_E3XA01ZbLteWlqaB_-pz8a7sPRIdLiG9io6YfZPSYWcNLG=
+Y4prhXr54ul1gwjAhu-ymCUxI-u5DMMIJJgiTXFNiTV1OvkwXYktiZ7Q2dDQOFVatbIN9_CUMIr=
+EOUFJo1EGMg_5X2uMncNwwyTxHX_HGylvRI2cimaAYwmVM5K-HO39XYLxxgouqtamw_C5790W4e=
+e__S8LXf_QEXojox7CDaLuMUs9GRGz2BfLmUeq82OITw2hAGPNJJUpYTP-9Z4qkJVMtmClpOQ9E=
+TAFRAbkLWZ4eUXbmy1-37LEbLQo4jyW9_UTYttFyq-t09cCWvL3yTdr3J2fllcFfqul2wxETp0-=
+i-KzgZMj9YN3mH28NF-Pg4Rw6acANl1YMeOElXMEKXw2Rhdbs9qUxGIaavFrZyER358aTnK3lMX=
+yNji9vZKwq5O7mEy_DeXh9d7wC2hneHtmMqWd59vumlHQwO5DofVwi9BVOijMRlOKkN32yLf7_T=
+aHcoVw1CwwMZbRq5Phb-6_hh2zr2pXe9navg7fymNicWEf1DAJsbt-WzBR-3oKtYtPqGkkDms8d=
+VsUdbrFv1B0QQcs7BFTj5IcUoyvJ7KkE160AgxsI6IQpapA31anr8CymBiKb68oAasNIL6rEDHF=
+maVNzWpKhF6NbnWnhxePmraZRfcvYSE9Od7TFHmKp4lleDXpBHHMd5h9nb3V-YlTUtFDE1VCe2A=
+nPZ0wKwqJbmIK4YbL4kQxuNq-963OL9rRHrV0lp2Iz2pAHPgMIX5z02WR_obZlnbVmulUuRzwSi=
+jbpLfNILpVvQnH1d5vQCXepsbkUb1W6zYOyCCjZN7u9R5QmBwiyHEooGLWhZINuxV_4eETW7c/P=
+p3eIYpFdaUDKtkGBilTdqOfKj-93TR9/20" style=3D"box-sizing: border-box;"><img =
+src=3D"https://inliving.s3.us-east-1.amazonaws.com/Images/2023/facebook-nav=
+y.png" width=3D"18" height=3D"28" style=3D"box-sizing: border-box;"></a></t=
+d> <td style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.intern=
+ationalliving.com/s/c/TpJNng3oVXRb7ssdjUbZwYfNV-T0t7OwWDzYd_M8-TlotQc9Ysui2=
+DLTj65wE-v_6X2a8Q6JpDeydReHyzd4ZuwUP0ui3FECMBHnpAy_YCBiJFcFnDfHMZLca584DVGm=
+Oy3j9ODjaev56z7nTng70HRmjZp_MuwZvSjiYlwjVMwuEMKedZu7cwq8eepey6PzJj0h5mUIn8w=
+Qhlgkfuiilau94V2UAPZ6L9GkdwzyxzYZ_Ox0LRfxGIf9wr5iYNrUVZFgjKrUT8rbdpR-bFYhZp=
+plhBrMHct-QCSH8rSQHB_ITiJmjl_N7eobyXoj7n7hj02hVArYWmRseKUIadQOFh6Hl4QB7N6gm=
+Sg-9a7q-beqTfftpI7V4XJd2dXNxJ0dbyFNb-IcNwwpX00GQ0-spkVfzoEJhU3v-3TW64kyB4ZQ=
+A7YvJNtfB8UWzxQauM1rKoqZ8Q5KcmUapBFNFtpkJp8_nDrI45qDDaGQZHM4S_22QsukGkaa8dG=
+jHDoURs9naJedS0DGTcCAOtY1SB6lgvFgJykXTMMEtrD7BOeneEq3b4wtB8n4g6k7ZOp6SoT-yc=
+TLUbjC48BRUDpYaA0dAh5WyqYm0EyJdItioZJWperTYFGrJ9SaEal5Jg6Ley1DxV7a-iGxgduAW=
+pgxYs5NnI1-cycFxeePVBDNkFKaQsG_eVryMG4677SzHHPfQM4M0QGjIQ2VCWsC6UE57KEAcYQe=
+e5-E5t0DSykgk8MGNAaaGcji9U19drXXF5jl5tb_mSgR_rahcP41e7Cc_1_Y73tP-nb1e5ueMkS=
+EET6tGIFdv9Nbe1mKKpLQO07aR4CFuDt0-2EDr6tW0qYmoqMa-EpJh-8X5QVQ59LJ2iJI3dpPdi=
+zSKCALW-HJptJNqAAU/R9F_6XwZcNKA7iKgwWWtogwh9bal56pj/20" style=3D"box-sizing=
+: border-box;"><img src=3D"https://inliving.s3.us-east-1.amazonaws.com/Imag=
+es/2023/X-navy.png" width=3D"28" height=3D"28" style=3D"box-sizing: border-=
+box;"></a></td> <td style=3D"box-sizing: border-box;"><a href=3D"https://li=
+nks.mb.internationalliving.com/s/c/7xfoxQjgrjVQMzpYNO-XTU2iqdcktmWrYk2wsWol=
+XWis0iXJTJCG5gV5nX7csyBGX6_8YZIGUk-lbHgWIG0lZXsQpWb62gbiu9BPUJXij2acMWE5ALd=
+qvG4OfjVRv8VwBSJQLFP_-a-n8POqJw8S085VUOv9H0efDwaOSC_aeFtdyMxiR4sJQ0K1zFs1dF=
+if5VJXqNBohczDbODgPWv1ds4KzeElAwaQ3846mk3MEQszkLXajV4zV0FbQAakYHcqHoS4NltrA=
+hBx4-3Pb9dH-W8XdpTXfA-8UnRhm86qgidE5tMmczjVh8UGIdVQy-N-ln1V69TkPq-RwzqTQ_xz=
+TmH05H-D_f65U_FGDY9P8JX6ZyHBt0uAHw8u60DbeK0NpPjdd-j_UZ22g_hMgAX9czGWnw6RIKK=
+NPxDHGsv2lRY7wjOnBUvxpIT4fHxkD5Ek-Dj6bBqGfT-MdTZQoIA2FkW3lu42bsZEuoPKunGBSd=
+c8GqLxdOulqpQqByyS8CJVVG5kgDNSDZCO-n-KLlRXE98byfV2J_-vTGPC8Qo1QZGu6-SvZW29F=
+c5r0N0NgQWUHKzpTFy3noUFQU_vtT3oBQ2_NEa_0FZayqVJeiSiVJ9iQXjzHXgwL4WYjfJ6uCUp=
+D4CfuuFkTRU_gnPz1J08Mdpf5XlGukcQGLl_iKJAedZPTSf5xeyv6sALUFapjFmmF4NRVquEkGf=
+SlUyIVUCHmot4smFh1HqQCQQdDxlrAnzrClkpSBBK_fWHmDoYBap2xm2qmnPiLnecF4e6TrTUNE=
+WkoNZxG8s8dH40EpgCBIWaSC1-WI9YJYYUa4lNC2GzKx98DCjOLTZBJmDfHvFXrY7YeCwm8fm2M=
+yhNJbFYQvVZ1ZKugksl5QSO0bm_ZvhQ5U2ch-_kDWNBAKGg9xWMQycl4WdbCUJXKCQdn1Acm0r6=
+jCQv_gw/vL7mzFW8w8Ji2I75LCGcTiQvlksgtTDD/20" style=3D"box-sizing: border-bo=
+x;"><img src=3D"https://inliving.s3.us-east-1.amazonaws.com/Images/2023/ins=
+tagram-navy.png" width=3D"28" height=3D"28" style=3D"box-sizing: border-box=
+;"></a></td> <td style=3D"box-sizing: border-box;"><a href=3D"https://links=
+.mb.internationalliving.com/s/c/a5kRCnwEjyrreIvOeu4xHUyF4azIU_y7SwKY1qWW0F=
+9OTX3Jrye2s2xkUM1huYoBE4MIurBq7ZFOsIX0XOB8Cp-k7zMpITTMQDOBVgM3eCDLdpW_uFRVi=
+m1KyOdn7RATdcQmlHSWFR_ca2qHLp8B00y9YYo3rHWNWyU3sbJiHUKCkvNSbPEtFoIHnJkGGTxB=
+tBQJlz_Jwfj-3jFmLMYMzboESaeEVAmu2pKMuOaNoCLEUM3Vf22fdFVZcDpn-leTQzdKr0SCBZt=
+igE34fXhkqx--nJpeJWAVhOBr1XLGjMtbeZa6R5VYow_rhczIS9asj25aoy0vu1X3JsCasP1jsJ=
+PBDDxT6TXtVFV65f_nqQPUr7pqxqLYEEc1cbRnUqypQHn702l_K7rcprFpr61NuuF_YnVpHDmeZ=
+EATFGhRk3qGED6Up6Uh_qMUMU9mDKoq4qo-I4Ll7o1l4vk8FwE9zY13w_FHH4Qr7uWvZorFMhqp=
+Cdy16wRNh9Vwirg9LBGSqaf-ESAS_sxiRkkXoo_CtIDhrk8BRgKuGc-P-Tyt1qAytw5UP4y5p9Y=
+j8PM7DBDliSn7NL-it5vdIzBgLpkNFU81w30SXrOGqRr2_kFDUOZkGsiIFuShhpIb7Dcc8MPtdQ=
+f0keTu0JjBvjJRVd-jbDhdpoZBVog3joaZBBX3v5OGOoYUUpnxCLkAXfsn0TQPiL7lLzyFasXIB=
+ZmsZ2ZBRSfB1HLKc9uSLcwaudJX5Voyah9jF1MzSQ2LFBQmgxJrlHV_Sqk81Xsyxgd3Pu-NX11Y=
+3iX6Ra9fZqPfHq1WQdR_7RLDpIBbCD4ONA5NmDmlWStkJOz-ImTOKOEB091C8fgvmg5LUxnhpir=
+dR9byHtqMsNxooYwRiwfOm2XJMZeFBK1VyAS2LEO47Wob_JP7uyxR52AzP9SfMDPhpOPchfCJ-T=
+HLKUARRydQ/xwFH6h3ilOcMGuBku0pzdBwELkPXaeJr/20" style=3D"box-sizing: border=
+-box;"><img src=3D"https://inliving.s3.us-east-1.amazonaws.com/Images/2023/=
+youtube-navy.png" width=3D"40" height=3D"28" style=3D"box-sizing: border-bo=
+x;"></a></td> </tr> </table></div></td></tr></table><table class=3D"paragra=
+ph_block block-2" width=3D"100%" border=3D"0" cellpadding=3D"10" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"box-sizing: border-box; mso-table-ls=
+pace: 0; mso-table-rspace: 0; word-break: break-word;"><tr style=3D"box-siz=
+ing: border-box;"><td class=3D"pad" style=3D"box-sizing: border-box;"><div =
+style=3D"box-sizing: border-box; color: #002c4e; direction: ltr; font-famil=
+y: Arial,'Helvetica Neue',Helvetica,sans-serif; font-size: 12px; font-weigh=
+t: 400; letter-spacing: 0; line-height: 1.4; text-align: left; mso-line-hei=
+ght-alt: 17px;"><p style=3D"box-sizing: border-box; line-height: inherit; m=
+argin: 0; margin-bottom: 16px;"> Inbox too crowded=3F Don't worry=E2=80=94i=
+f you can't keep up with our <em style=3D"box-sizing: border-box;"><strong =
+style=3D"box-sizing: border-box;">International Living Postcards</strong></=
+em> every day, click here to switch to the <a href=3D"https://links.mb.inte=
+rnationalliving.com/s/eh/ZJWyOcNempeeXmyn_RrAENIZxUNOdZORbXeDnzUQgnyEE1sQuO=
+P2lKV2RYD03moMU1pr_WgncDcBzZ-YWp5JpIWZzJmfPY_lOTmZhuWcooWrIMHKF_7jry7FyawNJ=
+Gb69-btIY4SGJZ8Tbli50v1ypHA4CJDWNE6iW7zqXHHK3b1W-LIeCer4raG8XfEETMP0WqoP6Sg=
+TXskdq61wl9rhyg_HzWOc7avnRz9iY289fjvxq2v0y6sdFNxHn8IV3bfSi98XrZTGMJq6G0oAf0=
+r2AB3JvNVxuGA_waTKJMbunG7tMd5-T3fvX4Igf_VpcbwGP5TWrSRh693hCD_UMi1_ZNXZbIa73=
+MCSAS4WfJlFkbGk5fb8egrxcR-wsZQU9_mwh5Jssvnpp95ZAvBbgL6Pqpbu5BLWN3GAsDuZFBp2=
+eTHVW6_K07ipeJUePOgHDjc6ifJHyoSg7aFjQr9rODoU9wNorpi6BR8FYm-IdKgrum75YXP5oy4=
+5JRiTrjE6px-GK69T8n3a26Bg4stwQrnR-LTXxyOb0FwXuWprm4zIVy0JVJPlZfKr5Z_tDsCXr-=
+lLhg34vieJcWhfgE0Yo1pm85SE-oR9cUcMNw-zmuJsBeKiLJtS2gu6Azo6FMmfevgoLj4ZOOkyv=
+roLGonhouQaYx6mSHA3eAz13JKiW8poSDCR0-huxrjzhhncX9dC5yxHyXwVtawH57Aj5rmizEFt=
+dY-kbk7ivM81EmaZcKlG_DrnuCgjFizHniV5F215CiP4pIBfXl_eG17jOfugDzHA7QOyi0kLTf2=
+UIgJfkijSGBnnG2zJjkxsvN1RHGezDNIqGjqxcwilRQKP-0dmStbwKHzTV6LwDO4iiez-2RfoUl=
+nUCSMS8TFHENonWAvZcemckHlM9K2LdBuNSuMV3cbeZGWk-AIA8xMBkbP_mPfXFhLyEF_QSVEq0=
+wgPS47yEzf01ZSIL32UmjcC1ZtMHCAPYpyBk9l_LlVPqUiWxoSveyVA_arug5FrjDVUk02372T4=
+a52OaTNkXskvNfLx9M7eRW7LqRlbC7SgHikhBnkW0mA6rUk63mHDlLB65x7XaLaQj_IviSZkp0M=
+kaXUwZUXOE1tKWqL3QFv847i9iH8e_SzJUlkw3IUJO4c8g4nANNywVjpf9hm2oOGnrT-qOAy/1z=
+-8Pnl8PgpTMZVfAHm4SzRhebLIe4Lp/20" target=3D"_self" style=3D"box-sizing: bo=
+rder-box; text-decoration: underline; color: #0068a5;">Weekly Best of <em s=
+tyle=3D"box-sizing: border-box;">IL</em> Postcards</a> instead. If you no l=
+onger wish to receive <em style=3D"box-sizing: border-box;"><strong style=
+=3D"box-sizing: border-box;">IL Postcards</strong></em><strong style=3D"box=
+-sizing: border-box;">, </strong><a href=3D"https://links.mb.internationall=
+iving.com/s/eh/hopTP2g4uC71tyB81tWP39SAG4DOZQNEwXH69dVFNY9kZOJulKyVZ-ZJY851=
+bCCmRvB6gAKlsvDOzYtJrDeAJz5cHo7l5D352tqfOq6GB6qcH1PU7fZ_yKIRQA-X20ysOPybgob=
+g02TbCBu6RgpYJYEOvhQzOTqc-3TXqfpbfdwPFVc099p9MpJnMpXxdg66Mgppt6C3TiTvRL7VUf=
+gGUFKjnIcU4Q-UgtVO7RSUNvbQ9Jr_gMnOsz1gikbY-AlARZrEYurZFi3lOQcOXlbDKB6btijNC=
+vnokuEZMCa5Iop__L6ubXbf1VsUG0n1CO3BJQV4vGPAqfrneWTrzcwOiOXXZkpASjteAGL9FaU3=
+L2opVDaIB2DSUyImyq69quUZvEUSiTCpcZFwGifWudAOq1TPK-LinrnADe5dC7C0sm1VPHhvrnx=
+ubH2ycyYrWw-FbpusZ_b5YN6GqV1UweP9NxcBgwzBPtMRViApVEknNyjZnvmYuNwSgn41ZV0cb5=
+qVCmAj_hXFwNdJUHRtk0KNIKcpEWJNROfe5zLpiCYlRKA1ug6C84izBmKhvOLOxCVNOf-_GPbz5=
+RfTokt6WzHxtab13nUYB8hwoww9ysWVca4tEBQD5QI_K6nnailgzBSwPtz5vj7mvq92denui6tt=
+1kHdxiY_ulttXQUZuir_iVBsX60L3NT13Q6fpOBW-kLguvtY6nApaxYkdAnkCdcUGBrhmA1NO_W=
+g5X8b7aJIbV-mY_b2_ApHLYqU537CYUrLnsxEP3Ft7Ce2iGicQPvLhSMajvb-EYhD0Dgkn0RVeA=
+uIK8PkjEeLuegNvPp0Is9X4bJDSSDt80OhffAt60O_0SdaWPBSr2D6_d_d-XSNzZuX6M91hG6Cw=
+pRPvbSQ052oPtBDBF-x6F90TDbmcpN_f7ey7IBIb5A30xW36JzZW3BvXJA_ExpneiR5CFe0Z6ZN=
+ggAL_IdK3QoL1xrA00ZtEc7a00CruXbTL6cBCPDI0td4KP3Uj8hwQZra31CvtegQpbJ4giCbbQg=
+geI2P-nxxK7Ay-XKF16vVfA9rrMJ7cVCy0_DJSRr22nwBO0gQtYZujy926xuUhFKbxBDJPKXePv=
+CWnFuc7qg3z-bRjEW8C-jVM-XN8kJ6s3L-KBoX9B9L-Szch3Orbhc5c55yNmUR/s6FDxjsi0HBm=
+CRqUfZwMnKhwsKt2qxlh/20" target=3D"_self" style=3D"box-sizing: border-box; =
+text-decoration: underline; color: #0068a5;">click here to unsubscribe</a>.=
+</p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; ma=
+rgin-bottom: 16px;"><strong style=3D"box-sizing: border-box;">Your feedback=
+ is very important to us, so if you would like to contact us with a questio=
+n or comment, </strong><a href=3D"https://links.mb.internationalliving.com/=
+s/c/ff4kjwlCiZGRjNdJygrbyEzzx-vNmyBcWN6jvH3GsIEDP9j9Srp5orkdDScvtceUyFLiGSd=
+4twh-L4_1YtVP49IbS9GDSz46RaW0ZnLdsedSN3mGql7WgynlNSbxKcXPABd3EJQD_Tpxqg6OFi=
+PvstL_IPntOlzjlNOMnwdAz5ZOH2PXWSBxGakMAqotm8aHsivyK9YWBTQ3dJVWqxXyaDm2jEIKS=
+Igm8mkjiDoJ6hwK4NnP-VjaDREtPiNV-8uNX_Y-THbPsC-WuKSirsDOTWeIRAfuhxGSIcKBWaAT=
+L0RKCqj85ZVEL1bdPM56PGP1-Cvgz4RjBQ37q87J1B-nY2I4ixidXp1dZx3w1ZqanKmOdiYw4qE=
+uEx4IAqU3JSNhc6-PV3TRGv3FdngTTm4DPYMZs41GxcHgsR407cp-WkQlsWLE5vo7gY1lK49aoa=
+rZDa31Rm0mUbIyzrwZQ7bVaQeAKomfg1DWE1_oqceCkT_iHSEvqG6tvw3mwQpsT2HDC0Zsy__gg=
+C31qOBX1vHwNiUDs0RxLMxLhfp-RRDIuVFs7iRxf-MNkWTocwxhiIoAOXAqVpGEZkuJ8OED9pWx=
+AR6g4EUuHlJOFfwOPHqLs9hCref4izmG8JabF8txbVRzMBbbwjgWYTvEU6rZ2HQRF0ItiHrhLdN=
+CZJ2EJYb1lcPY339JI_w4pSynSp-QEPZu8DQjh5eC9uervfEpmJ6oauAnKTrtOJC6W4dox_K0a3=
+lSLUogcCNydu6JcKG7tDagkOofnEzPHtxy91lmsxdMUEI3aljQv_WRJuMxI6360d6j165huGxuw=
+Ucf6h7J51AtL5IuXTi03_9Ixw-hFd-7gbSPVpv2X_EfqYTYHKuEPs0oJ0fpXgqzBsGtxW5q1qCK=
+rwqjtgqi9PM91p_SY2CWiq9wAA4b6zJh2S_Y9OdwzeGHu7SnG89ggRLwvSBcxKwsYyeuMF-oDOr=
+R58k_lBc/PTqw3tw-Ip3YfRa3CDL2-_MMFTwXGC9v/20" style=3D"box-sizing: border-b=
+ox; text-decoration: underline; color: #0068a5;">please click here</a><stro=
+ng style=3D"box-sizing: border-box;"><a href=3D"https://links.mb.internatio=
+nalliving.com/s/c/rITgPi4eu3JgrktgrTdZHimXuazKpRnVhzkI62woyU6uW58oW-zjR9MaV=
+VidaPh6697xPWw3gW0wjKFY-RmDG7j6NwefjZGBUd4ojdI7qAQ85TJ3kUozdlRrD_Yqsk3V4a9x=
+zP-qVN1DeAHRPT33-wKQNS2jk5ktlMc_p7vdH4H48PPv19-R9Lfseuh2ljDGXqmhqV2XZaZ4zeu=
+zHaH7g0GgAscrcTiCuk6PVOvRfkTthv-p3aQahCCCjhxy8XbVwejjlAGtOgV-54UPePSNylSB52=
+BAaBWsa1Ui6qUCy6fqZf8qs2ImNi9ECdYOUIZcoaD3Wk6C2sTzO2XbQXHnvEyrx5b_FUatdlTJF=
+EmswT1S-Bh2p41HSKlDW6TyvGBbHFsbJhyErjVx1MDlYl0AgOvC0SeLOzmbzhhUASCdDTfx_09o=
+t0pKSeR2-faDGFSFmjBcrBsM9EtmZQGzIVIOg_7oH4-st9o5dOZcf3cuLYw8cZgq0eB4O9AKRA9=
+s9GTAPsf3sytvWPUwfAb36OZd6jkZKPDqhkT5GCi2EYlfdjUzErgibdftNg2U9CmO4uoWcy6Cvc=
+HrW40j4USqil-NSH_Qj9BXbxZbegghqqX8htLlDvwSIVN-sVXj05lBgZG1-OIi3eumJcNCws1va=
+pw45ahYLG9N7TJaZKxlnQQwUi4xiwLGQDYYVia0l_G5zY_o8a-jIcfrxxt9H-i1iX7-UG2XrcT_=
+2nKrw5w1-WZUvR7SD239EbC-R91--W8RQ4OB_JJdRZUcz9k272pXo3Qy8xBPJ7m2ltbqG4GJmML=
+dYjxD6DyFfe-DEPg1sYsNPSWdhZi922aeDgeNnA0E0Bvu0qgxIWQbY1rS4ZERWk6oA0wbBrr5d_=
+sH2t2rAVKFSujdV-GKDknQzhXXj99ENfqQBLeUSJjllSDCkUZaxvvPNM-cLJh5ko_ZK-az1Rybc=
+EqyiZzDqzcQ9o-XwgkQS4A/OxV0CJm5D88Fe2Gr9zt_100muMRt0DSr/20" style=3D"box-si=
+zing: border-box; text-decoration: underline; color: #0068a5;">.</a></stron=
+g></p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0; =
+margin-bottom: 16px;"> =C2=A9 2026 <em style=3D"box-sizing: border-box;">In=
+ternational Living</em> Publishing Ltd. All Rights Reserved. Protected by c=
+opyright laws of the United States and international treaties. This newslet=
+ter may only be used pursuant to the subscription agreement and any reprodu=
+ction, copying, or redistribution (electronic or otherwise, including on th=
+e world wide web), in whole or in part, is strictly prohibited without the =
+express written permission of International Living, Woodlock House, Carrick=
+ Road, Portlaw, Co. Waterford, Ireland. </p><p style=3D"box-sizing: border-=
+box; line-height: inherit; margin: 0; margin-bottom: 16px;">Registered in I=
+reland No. 285214<br style=3D"box-sizing: border-box;">Website:&nbsp;<a hre=
+f=3D"https://links.mb.internationalliving.com/s/c/3f8H3HjY40whj0r405XJ3--6I=
+rZSEZ9gux9PLsGCLpyuOJzLzd_Yb7n_jNUU-Ckzuaie5RmkOL0BTijicFkpPMfJaqQoEjNk0n63=
+4YWar-tHkcdzIf1zv8PKu7TMH8vZp_oiNs_nXIctbn0zeZ3j0DNwAcwbxvHdLhYaLpTBP-Pxh-P=
+cgvL3oqU9JMgL3tKJgDZPYNf7X4bsd9aB0qR8UCuhbLBHvvNqH7vfbSCQLksRtjBmWpD3DUY8qs=
+0nxCI9D9FPo0X8SpQ6K4UbsOn53ptvhlL4UdmUmgzMT5OXdDWJSUjMAPnR2US_ak8ZyTIZTq8Wo=
+PHXvd2H9ufJ1E1XppA8dQWmz8sNZsDFOjBOI_yHb2vvA_RITQ_E4V5w4Q8q1EoZ8RzMZ8SdPRGW=
+P0GoRNMY97VuFMMTsVAz2xMqnyrdyKffFKcOYs0hpvdJAi0CF0Ip5p3JHADH9dOAEtveauemnWs=
+asYyk1J8n0WE0q_WSoEJUeHGC-WJgeWhSuBp8Xihx-S3W0VOIjmbWTp47my83FIRRhbIFnkScQO=
+QDuK4Ag8615D0g3ZDJze49k_8bwH1BqBk1_DF_Lszn5HuNeAz0JciN6LICY7Uf0J6rkji5I3qh7=
+KV0WsegxCM2yiTJOaMOUHAxUH9q3Aa467Rq5yF-usiamSK-BErAR5cp_3F0a2EQFXMLsDlbpaIf=
+4c5nqMXJ07XuOI5JuUQeIuz9znX7mU6ObIBi2LW4lYmeJk70io6Nvb1DhYQcQiCOPxQVHYHvD3b=
+8F3g917U1rK0KHRfMZR-YnVqND9utCVrs3oMXqThpfxSGB463rW-h553x4T3aj4UJ32zSiLMdQm=
+uGKK8JcFx36qFwMgZeSMWSFd7g76F5EMKIgj8NZAjZNtWMvVaBsV6AoP26Kw/5UF5KuEGv7CEfa=
+1fRFliGFUaPeO4oDE2/20" style=3D"box-sizing: border-box; text-decoration: un=
+derline; color: #0068a5;">www.internationalliving.com</a></p><p style=3D"bo=
+x-sizing: border-box; line-height: inherit; margin: 0; margin-bottom: 16px;=
+"> Nothing in this e-mail should be considered personalized advice. Althoug=
+h our employees may answer your general customer service questions, they ar=
+e not licensed under securities laws to address your particular situation. =
+No communication by our employees to you should be deemed as personalized a=
+dvice.</p><p style=3D"box-sizing: border-box; line-height: inherit; margin:=
+ 0; margin-bottom: 16px;"> NO-SPAM PLEDGE: We Value Your Privacy. We will N=
+EVER rent, sell, or give away your e-mail address to anyone for any reason.=
+ You can unsubscribe at any time. Read the <em style=3D"box-sizing: border-=
+box;">International Living</em>&nbsp;<a href=3D"https://links.mb.internatio=
+nalliving.com/s/c/a1FboGqqCisDAUkxwHLXIFBXm_WfRldzgd_Ez1g0qNHy6GL6gLXLDWFDK=
+a7ZswAlLdKFSUOmclRR5nhtiSVrRh6HUXVYT5__3AgKV7HPkGAzthqVPqN3m2bhBQTXtSLdCSx_=
+gGIVNrzpYalWYCXQUrW0uy8gkIeZKp8k4a_8bXA8uJ-ByrtUNekSziBMrJnJwW-2M-Su1qiKZe9=
+k_sN2CJ3FJ1bQ2TJq9bc5Tu0CRiS_G7Ji7PvcQE01QBKwnzu8wuUc4Qzujezz5nS2RQcHX41zKy=
+gfEeASSGe3s-w8paZtG2xrkUoY0ZWBN6Kokf6AC6WTmlXtuHhaQT_ECyaLE35QgfzqkcF4p8lM6=
+zUxZ2t3Lgvpt8OAh9ZCn9y0-nq1-y6mhs6x2ugDmJ4cz7VyCWB-NsZ2IvHpakYaM8m7RoPZx10C=
+oC5y9ThXQrqn9uW6GkzxA8QtyO7tIPU9uMotE9LgkQYjOxtGdw6ZGbk_QABoWGIWqIb1l2RGxcK=
+3OU2dITxAVmVP8rQaueGJVge5Tfo_0sOTdbb3t955FAAg1iNEQXlEEZLN__GAIG6cwfS2q8R-6y=
+G6gVrQZxrBNy1JzV1oegP3C268oiEMp9cQrciZKwI-3Wkf_WA4agkVzxtMbBdnJRkDN7bwcDPQH=
+KIpkV1-gWNSH5iOtTMsEjzaUSl4eQOcNjqFtp7jgxHLnYnY4DPW2jOPYLsjxSyb9EnSYMIn_NO8=
+p3oXNT9d03qOwU11yDodug2Sd6SCVXEutnXZLkCO8JzfZ32o90G9hQ9umWbBsmdwc0L7sIzryFB=
+THvYVZX7YgtOyAqcZUZkXVIwUj8gbh5h6PniWkE7OH7lpuURl2Pd4SV8zeqdabHaSvDguCUIYIv=
+sC3siXby9_g9ZdePdJZHqMKRJ17YmcpiV0W9pA0t3LqAY4G0E8og2OYZ2XTgIReOQvoedpsXnyN=
+SIRdSI92v57lpsfMw/hYYffjEPua4wun1QKF6sG9iAZSMqISqZ/20" style=3D"box-sizing:=
+ border-box; text-decoration: underline; color: #0068a5;">Privacy Policy</a=
+>.</p><p style=3D"box-sizing: border-box; line-height: inherit; margin: 0;"=
+>Reference Number: </p></div></td></tr></table></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr></tbody></table> <!-- End -->=0D=0A<img b=
+order=3D"0" width=3D"1" height=3D"1" alt=3D"" src=3D"https://post.spmailtec=
+hnol.com/q/zjXqB9zcMS1vSyljBbTpVg~~/AAAD7hA~/F7R3XOU8dVY90E1N98T27NKSc8bnCh=
+4ZdXt0JnsDW_Y2ezcjGoLu8aKxTAUAC9wsYA9eyz-nYIm7W7UuapBLxw~~">=0D=0A</body></=
+html>
+--_----/+BlN/EaZ3NdLtqnhpH9lA===_10/78-63283-6F66FF96--
+

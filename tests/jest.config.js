@@ -15,6 +15,7 @@ module.exports = {
   testMatch: [
     '<rootDir>/specs/generated/**/*.test.js',
     '<rootDir>/specs/*.test.js',
+    '<rootDir>/specs/extension/**/*.test.js',
   ],
   testPathIgnorePatterns: ['/node_modules/', '/specs/all-specs\\.test\\.js$'],
 

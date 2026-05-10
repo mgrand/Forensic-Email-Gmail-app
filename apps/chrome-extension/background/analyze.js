@@ -5,6 +5,8 @@
 /* global analyzeEmailLocally, CONFIG, _safeSubstring */
 
 import { parseRawMessage } from './mime-parser.js';
+import { getModuleSettings } from '../shared/settings.js';
+import { loadTrustState }    from '../shared/trust-state.js';
 
 // ─── Helpers ported from src/gmail-addon/Main.gs ────────────────────────────
 // These three functions are pure JS but live in Main.gs (which has Apps Script
@@ -167,12 +169,6 @@ export async function analyzeMessage(rawBase64url) {
     })),
   };
 
-  // Module settings and trust state are integrated in Phase 8–9.
-  // For now enable all modules and use empty trust state.
-  const mods = {
-    auth: true, routing: true, typosquatting: true, links: true,
-    urgency: true, credentials: true, attachments: true, html: true,
-  };
-
-  return analyzeEmailLocally(emailData, messageMock, mods, {});
+  const [mods, trustState] = await Promise.all([getModuleSettings(), loadTrustState()]);
+  return analyzeEmailLocally(emailData, messageMock, mods, trustState);
 }

@@ -1,0 +1,574 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5d9c:b0:50f:aea5:c785 with SMTP id fu28csp414339qtb;
+        Fri, 8 May 2026 15:36:43 -0700 (PDT)
+X-Received: by 2002:a05:620a:3197:b0:8cd:926f:6470 with SMTP id af79cd13be357-904d74bbfd2mr2317716185a.59.1778279803184;
+        Fri, 08 May 2026 15:36:43 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778279803; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WBwsjubDpbiIhrnMj+9PGpE5slUDWD4XXcy24BuXJBZnjAPx0tGgq7A0yh7oho/jyK
+         O7YiKAAbKtHQAc1F6p1tdOHcly3TkZBZHm1LpU9pZJ9A4V7Uzg5Cfolngt1nzJi8SVoJ
+         B+EogI9Ygu+9CA3w99t+XcuVeVEOFJcju7zjvo5EHHq5XQqgVU/w5NeAI/vnoGsyjPK0
+         ra9PDJmQLEC7qCz08LS1lwotnNL3jB1mZIoCsBL/cmcdQ3+nV0KDNEGOT4yz6ggX9L/B
+         JFuethsjBq5U2e5NJrZSlgWHi4A4Nd9SIqR/9+vrOsCPfWEH7vhLAETP7G4jLXI7Q1uy
+         B+Wg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:message-id:reply-to:mime-version
+         :list-help:date:subject:to:from:dkim-signature:dkim-signature;
+        bh=lLX5G4B2C8ytrG8uCu83M7aXEqV8gSuIcBRx+wRwszU=;
+        fh=f2En5Twst2a7ymbI0dX8cWVUJRGptGiMppClQQqFs6Q=;
+        b=FfIXO/WIk1D7jLtbZA2MEb/rkFkdNpgdDBJxuPcDOLUbqbpvnW/1Qbh4/rVbstnHiX
+         clTx3JYjk8Zb7OqL6bJFfmF7zmxJ/saLasQOSfQ+YJxqm/bzVHph5r+LEn1+v9ZSF+8B
+         sUSV4NybYoave5iGQWx6Dkw/tgom36gwssF4U2QbJVAwImi5LGrey3dWIClLGQhdbQqX
+         PncXdW7+nzNvxWTw1VGwFTtPOT7kVkFXsT5lyWp6+egiHo3Btbapq/Yny6YrfkMM5vOv
+         rYJYqwjw/Gq1RVondXG+Dxy/MsgNYDVEo52fKSNHW83UtI8SYy6QaZq/TBoYPfroNCwA
+         ovxA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@emcom.bankofamerica.com header.s=200608 header.b=B78B1Tj5;
+       dkim=pass header.i=@s5.y.mc.salesforce.com header.s=fbldkim5 header.b=Cg21qFao;
+       spf=pass (google.com: domain of bounce-ctqgpmo72foutaruvclk3hehxq.50113@bounce.emcom.bankofamerica.com designates 128.17.128.2 as permitted sender) smtp.mailfrom=bounce-CTQGPMO72FOUTARUVCLK3HEHXQ.50113@bounce.emcom.bankofamerica.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=bankofamerica.com
+Return-Path: <bounce-CTQGPMO72FOUTARUVCLK3HEHXQ.50113@bounce.emcom.bankofamerica.com>
+Received: from vq2.mta.exacttarget.com (vq2.mta.exacttarget.com. [128.17.128.2])
+        by mx.google.com with ESMTPS id af79cd13be357-902db23dc38si2070509385a.532.2026.05.08.15.36.42
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 08 May 2026 15:36:43 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-ctqgpmo72foutaruvclk3hehxq.50113@bounce.emcom.bankofamerica.com designates 128.17.128.2 as permitted sender) client-ip=128.17.128.2;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@emcom.bankofamerica.com header.s=200608 header.b=B78B1Tj5;
+       dkim=pass header.i=@s5.y.mc.salesforce.com header.s=fbldkim5 header.b=Cg21qFao;
+       spf=pass (google.com: domain of bounce-ctqgpmo72foutaruvclk3hehxq.50113@bounce.emcom.bankofamerica.com designates 128.17.128.2 as permitted sender) smtp.mailfrom=bounce-CTQGPMO72FOUTARUVCLK3HEHXQ.50113@bounce.emcom.bankofamerica.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=bankofamerica.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=200608; d=emcom.bankofamerica.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:
+ Content-Type:Content-Transfer-Encoding;
+ i=onlinebanking@emcom.bankofamerica.com;
+ bh=lLX5G4B2C8ytrG8uCu83M7aXEqV8gSuIcBRx+wRwszU=;
+ b=B78B1Tj5HJbuNHP/5BZ9QEcmCMClju2e77KDh3kMlzWYkdML12mONVN5t+nKdkZVX3MCnTG1HAoN
+   aFoYBjaR8KGi0jxyCSWRGv40Ek43Jj0Kf2weJiNgsSmZjq1CVb45Fe8BXtoKVciv/fawe4nt1JbP
+   drU/zNW/9ifmL9NLX5Y=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=fbldkim5; d=s5.y.mc.salesforce.com;
+ h=From:To:Subject:Date:List-Help:MIME-Version:Reply-To:Message-ID:
+ Content-Type:Content-Transfer-Encoding;
+ bh=lLX5G4B2C8ytrG8uCu83M7aXEqV8gSuIcBRx+wRwszU=;
+ b=Cg21qFaobUKeqMlqEWW07zCqMc1qMjn4fLS63PFw+c40XVQd0fCaW76/WZx+BqvvyQ6rumCbosir
+   sWISvs2KbjdtU8GfVqgEUwuuOBTvPuT1ty0im4En9NgFQIK2PfmKM/G30ctkT4th6zkf9t2GmCTi
+   MJYR3UiafFdnZozotq56JS7DVTN9TAQnorKgZ5F7WbFtTdv4zQraCHsW2wvXpwMdNQ7/WvUBN0L8
+   4S6KrniJyficaD3yzPCmeT/HpvoKzyaYHfQALKGQO53g7dnIQq0X+h69fWWrr20CMNexOIsh6WpP
+   w9L3IeD0sGn1NaszTvQ5KdnNC9vs8s9BM7QngA==
+Received: by vq2.mta.exacttarget.com id hvpink2fmd4k for <mgrand@markgrand.com>; Fri, 8 May 2026 22:36:42 +0000 (envelope-from <bounce-CTQGPMO72FOUTARUVCLK3HEHXQ.50113@bounce.emcom.bankofamerica.com>)
+From: "Bank of America" <onlinebanking@emcom.bankofamerica.com>
+To: <mgrand@markgrand.com>
+Subject: We received your consent to share your account info with Quicken (via Intuit)
+Date: Fri, 08 May 2026 16:36:42 -0600
+List-Help: <https://click.ealerts.bankofamerica.com/subscription_center.aspx?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtaWQiOiI1MjIwMDAxMDkiLCJzIjoiMTY3NzUzMDE0OCIsImxpZCI6IjE0NTgxNiIsImoiOiI4MjE2NzIxIiwiamIiOiI0NTUyMDciLCJkIjoiNTAxMTMifQ.lHMqNF4ctsFj5zWgcIC-mUfDan4ykeVg8LjqzdW7aLk>
+MIME-Version: 1.0
+X-SFMC-Stack: 5
+x-job: 522000109_8216721
+Reply-To: "" <reply-VUWNHLEMEPEUJKSQJ3FA3SPOBM.50113@ealerts.bankofamerica.com>
+Message-ID: <e6c63816-85f1-4c7f-9411-ae29e87826a6@las1s05mta5.xt.local>
+Content-Type: text/html;
+	charset="iso-8859-1"
+Content-Transfer-Encoding: 7bit
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+  
+ <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
+  
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+ <meta name="format-detection" content="telephone=no" />
+  
+ <style type="text/css">
+ /* CLIENT-SPECIFIC STYLES */
+ #outlook a{padding:0;} /* Force Outlook to provide a "view in browser" message */
+ .ReadMsgBody{width:100%;} .ExternalClass{width:100%;} /* Force Hotmail to display emails at full width */
+ .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;} /* Force Hotmail to display normal line spacing */
+ body, table, td, a{-webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;} /* Prevent WebKit and Windows mobile changing default text sizes */
+ table, td{mso-table-lspace:0pt; mso-table-rspace:0pt;} /* Remove spacing between tables in Outlook 2007 and up */
+ img{-ms-interpolation-mode:bicubic;} /* Allow smoother rendering of resized image in Internet Explorer */
+ /* RESET STYLES */
+ body{margin:0; padding:0;}
+ img{border:0; height:auto; line-height:100%; outline:none; text-decoration:none;}
+ table{border-collapse:collapse !important;}
+ body{height:100% !important; margin:0; padding:0; width:100% !important;color:#F5F5F5 !important;}
+ /* iOS BLUE LINKS */
+ .appleBody a {color:#68440a; text-decoration: none;}
+ .appleFooter a {color:#999999; text-decoration: none;}
+ ReadMsgBody{ width: 100%;}
+ .ExternalClass {width: 100%;}
+ .ExternalClass, .ExternalClass p, .ExternalClass span, .ExternalClass font, .ExternalClass td, .ExternalClass div {line-height: 100%;}
+ body {-webkit-text-size-adjust:100%; -ms-text-size-adjust:100%;margin:0 !important; padding:0 !important;}
+ p { margin: 1em 0;}
+ table td { border-collapse: collapse;}
+ img {outline:0;}
+ a img {border:none;}
+ p {margin: 1em 0;}
+ @-ms-viewport{ width: device-width;}
+ a[x-apple-data-detectors] {color: inherit !important;text-decoration: none !important;font-size: inherit !important;font-family: inherit !important; font-weight: inherit !important;line-height: inherit !important;}
+ @media only screen and (max-width: 480px) {
+ body[yahoo] .tbContainer { width:100% !important;}
+ body[yahoo] .tdMobHeaderImage { padding-top:30px !important;padding-bottom:0px !important;max-width:150px !important; max-height:43px !important;}
+ body[yahoo] .tdMobHeaderTopPadding30px { padding-top:30px !important;padding-bottom:0px !important; }
+ body[yahoo] .imgMobSize163x21 { max-width:163px !important; max-height:21px !important;}
+ body[yahoo] .imgMobSize280x58 { max-width:280px !important; max-height:58px !important;}
+ body[yahoo] .BofA_2019_228x23 { max-width:228px !important; max-height:23px !important; padding-left:84px; padding-right:64px}
+ body[yahoo] .BofA_2019_150x43New { max-width:150px !important; max-height:43px !important; padding-left:49px; padding-right:41px}
+ body[yahoo] .BofA_2019_227x50New { max-width:227px !important; max-height:50px !important; padding-left:49px; padding-right:41px}
+ body[yahoo] .BofA_2019_227x23New { max-width:227px !important; max-height:23px !important; padding-left:49px; padding-right:41px}
+ body[yahoo] .imgMobSize70x70 { width:70px !important; height:70px !important;}
+ body[yahoo] .imgMobSize44x44 { width:25.67px !important; height:44px !important;padding:41px 21.16px 42px 21.17px; !important}
+ body[yahoo] .imgMobSize28x28 { width:28px !important; height:28px !important;padding:3px 12px 4px 16px !important;}
+ body[yahoo] .tdMobAlertImage { padding-top:0px !important; padding-bottom:0px !important; }
+ body[yahoo] .tdMobZ1tbl { width:343px !important; display: block !important;}
+ body[yahoo] .tdMobZ1tbl1 { width:335px !important; display: block !important;padding-bottom:30px !important;}
+ body[yahoo] .tdMobZ1tbl2 { width:335px !important; display: block !important;padding-bottom:0px !important;}
+ body[yahoo] .tdMobZ1tbl3 { width:335px !important; display: block !important;padding-bottom:20px !important;}
+ body[yahoo] .tdMobTitle { display: block !important;font-size:28px !important;padding-bottom:30px !important;}
+ body[yahoo] .tdMobZ1BottomPadding30px { display: block !important;font-size:24px !important;padding-bottom:20px !important; padding-top:28px !important; padding-left:20px !important;padding-right:20px !important}
+body[yahoo] .tdMobZ1BottomPadding25px { display: block !important;font-size:24px !important; /*margin-bottom:23px !important;*/ width: 343px !important; /*height: 29px !important;*/ letter-spacing: 0.3px !important; line-height: 29px !important; text-align: center; text-decoration: none !important;}
+body[yahoo] .tdMobZ1 { display: block !important;font-size:24px !important;padding-bottom:0px !important; padding-top:30px !important; padding-left:20px !important;padding-right:20px !important}
+ body[yahoo] .tdMobZ1BottomNew { display: block !important;font-size:24px !important;padding-top:30px !important; padding-left:20px !important;padding-right:20px !important} 
+ body[yahoo] .tdMobZ2tbl { width:335px !important; align:center !important;}
+ body[yahoo] .tdMobZ2 { display: block !important; padding-left:45px !important;padding-right:20px !important}
+ body[yahoo] .tdMobZ2TopPadding18px { display: block !important;padding-top:18px !important;padding-left:45px !important;padding-right:20px !important}
+ body[yahoo] .tdMobZ2TopPadding30px { display: block !important;padding-top:30px !important;padding-left:45px !important;padding-right:20px !important}
+ body[yahoo] .tdMobTopPadding0px { display: block !important;padding-top:0px !important;padding-left:45px !important;padding-right:20px !important}
+ body[yahoo] .tdMobZ2tbllabel { display: block !important; font-size:16px !important; padding-bottom:12px !important; line-height:20px !important; text-align:left !important;}
+ body[yahoo] .tdMobZ2tbllabelinline { font-size:16px !important; padding-bottom:12px !important; padding-right:5px !important; line-height:20px !important; text-align:left !important;}
+ body[yahoo] .tdMobZ2tbllabel1 { display: block !important; font-size:16px !important; padding-bottom:12px !important; line-height:20px !important; text-align:left !important; margin-left:10px !important;}
+ body[yahoo] .tdMobZ2tbllabel2 { display: block !important; font-size:16px !important; line-height:22px !important; height:22px !important; text-align:left !important; width:131.16px !important; padding:12px 5.87px 12px 16px !important;}
+ body[yahoo] .tdMobZ2tbllabel3 { display: block !important; font-size:16px !important; padding-bottom:0px !important; line-height:20px !important; text-align:left !important; width:100% !important;}
+ body[yahoo] .tdMobZ2tbllabel3a { display: block !important; font-size:16px !important; padding-bottom:0px !important; line-height:20px !important; text-align:left !important; width:100% !important; padding-bottom:12px}
+ body[yahoo] .tdMobZ2tbllabel3a1 { display: block !important; font-size:16px !important; padding-bottom:0px !important; line-height:20px !important; text-align:left !important; width:100% !important; padding-bottom:30px}
+ body[yahoo] .tdMobZ2tblData { font-size:16px !important;line-height:20px !important; text-align:left !important;}
+ body[yahoo] .tdMobZ2tblData1 { font-size:16px !important;line-height:24px !important; text-align:left !important; padding-bottom:12px !important;}
+ body[yahoo] .tdMobZ2tblData2 { font-size:16px !important;line-height:24px !important; text-align:left !important; width:175px !important;}
+ body[yahoo] .tdMobZ2atblData2 { font-size:16px !important;line-height:22px !important; text-align:right !important; height:22px !important;width:173.97px !important; padding:12px 16px 12px 0px !important;}
+ body[yahoo] .tdMobZ2atblData2a { font-size:16px !important;line-height:24px !important; text-align:right !important; width:175px !important; padding-bottom:12px}
+ body[yahoo] .tdMobZ2atblData2a1 { font-size:16px !important;line-height:24px !important; text-align:right !important; width:175px !important; padding-bottom:30px}
+ body[yahoo] .tdMobZ2atblData2a2 { font-size:18px !important;line-height:22px !important; width:343px !important;height:110px !important; padding-bottom:20px !important;margin-top:20px !important;}
+ body[yahoo] .tdMobContentZ2Font { display: block !important;font-size:18px !important;} 
+ body[yahoo] .tdMobTitleDetails { display: block !important;font-size:18px !important; padding-bottom:30px !important;}
+ body[yahoo] .zone3-message-img1 { display:block !important; width: 30px !important;  height:30px !important;padding-top:0px !important;padding-bottom: 25px !important;padding-left:48px !important;}
+ body[yahoo] .zone3-message-body2 { display:block !important; padding-top:0px !important;padding-bottom: 30px !important;padding-left:15px !important;font-size:14px !important;line-height:18px !important;}
+  
+    body[yahoo] .tblMobZ5Content4new1 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:0px !important; padding-top:20px !important;   font-size:16px !important; line-height:20px !important;}
+    body[yahoo] .tblMobZ5Content4border { width:300px !important; text-align:left !important;border: 1px solid #979797  !important; align:center !important; padding-bottom:0px !important;   font-size:16px !important; padding-right:10px; !important;line-height:20px !important;}
+   body[yahoo] .zone3-message-body22 { width:335px !important; text-align:center !important;align:center !important; padding-bottom:0px !important; padding-top:20px !important; padding-left:0px !important; padding-right:0px !important;margin:0px !important;font-size:16px !important; line-height:20px !important;}
+       body[yahoo] .zone3-message-body23 { width:335px !important; text-align:center !important;align:center !important; padding-bottom:20px !important; padding-top:0px !important;   font-size:16px !important; line-height:20px !important;} 
+    body[yahoo] .zone3-message-img11 { display:block !important; width: 17px !important;  height:30px !important;padding-top:60px !important;padding-bottom: 25px !important;padding-left:18px !important;}
+    body[yahoo] .tblMobZ5new { width:335px !important;height:114px !important; text-align:center !important;align:center !important; padding-bottom:0px !important;}
+   
+    body[yahoo] .tdMobAlertImage33 { padding-top:60px !important; padding-bottom:0px !important;padding-left:30px !important;  }
+   
+    body[yahoo] .zone4-message-body1 { display:block !important; padding-top:0px !important;padding-bottom: 18px !important;padding-left:18px !important;font-size:16px !important;line-height:20px !important;padding-right:18px !important;}
+   
+ body[yahoo] .zone3-message-bodyNew { display:block !important; padding-top:0px !important;padding-bottom: 0px !important;padding-left:15px !important;font-size:14px !important;line-height:18px !important;}
+ body[yahoo] .tblMobZ3 { width:343px !important; min-width:343px!important; /*height:200px !important;*/ text-align:center !important;-webkit-border-radius: 12px; /*border-radius:12px !important;*/ border: 1px !important;box-shadow: 0 2px 20px 0 rgba(0,0,0,0.12);/*overflow: visible !important;padding-left:16px !important; padding-right:16px !important;*/border-collapse: separate !important;}
+ body[yahoo] .tblMobZ3New { width:343px !important; height:138px !important;text-align:center !important;align:center !important;border-radius:12px !important;border: 1px !important;padding:16px 20px 16px 0px !important;box-shadow: 0 2px 20px 0 rgba(0,0,0,0.12);}
+ body[yahoo] .tblMobZ3New1 { width:343px !important; /*padding-bottom:20px !important;*/}
+ body[yahoo] .tdMobButtonZ3Padding20 { font-size:20px !important; height:24px !important; width:123px !important; border-left:0px solid #012169 !important; border-right:0px solid #012169 !important; border-top:0px solid #012169 !important; border-bottom:0px solid #012169 !important; text-align:center !important; align:center !important;padding-bottom:24px !important;border-radius: 31.5px; !important;}
+ body[yahoo] .tdMobZ3TopPadding18px { display: block !important;padding-top:18px !important;}
+ body[yahoo] .tdMobZ3TopPadding30px { display: block !important;padding-top:30px !important;}
+ body[yahoo] .tdMobZ3 { display: block !important;padding-top:0px !important;}
+ body[yahoo] .tdMobBottomPadding30px { display: block !important;padding-bottom:30px !important;}
+body[yahoo] .tblMobZ3Content1 {font-size:14px !important; line-height:15px !important; text-align:right !important; font-family: SFNS Display !important; color: #000000; letter-spacing: -0.09px; height: 18px; width: 175px; padding:10px 16px 6px 0px !important;}
+ body[yahoo] .tblMobZ3Content1New { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:20px !important; }
+ body[yahoo] .tblMobZ3Content2 { font-size:23px !important; color: #000000;line-height:24px !important; text-align:left !important; letter-spacing: -0.55px !important;font-family: SFNS Display !important;height: 52px;width: 311px;}
+ body[yahoo] .tblMobZ3Content3 { font-size:14px !important; height: 16px; width: 156px; line-height:17px !important; text-align:left !important; padding-bottom:13px !important;color: #646464 !important;font-family: SFNS Display !important;letter-spacing: -0.09px !important;}
+ body[yahoo] .tblMobZ3Content31 { display: list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:12px !important;} 
+ body[yahoo] .tblMobZ3Content6 { display: list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:15px !important; padding-top:15px !important;}
+ body[yahoo] .tblMobZ3Content4 {font-size:16px !important; line-height:20px !important; text-align:left !important;color: #000000 !important;font-family: Connections !important;;letter-spacing: 0 !important; height:95px; width: 311px !important;}
+ body[yahoo] .tblMobZ3Content4New { display:list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:12px !important;}
+ body[yahoo] .tblMobZ3Content5 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important; }
+ body[yahoo] .tblMobZ3Content8 { display:list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:20px !important;}
+ body[yahoo] .tblMobZ3Content7 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:20px !important;}
+ body[yahoo] .tblMobZ3Content9 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:30px !important;}
+   body[yahoo] .tblMobZ3Content9New4 { display: block !important; font-size:12px !important; line-height:16px !important; text-align:left !important; padding-bottom:0px !important;}
+ body[yahoo] .tblMobZ3Content13 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important; padding-top:30px !important;}
+ body[yahoo] .tblMobZ3Content14 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:30px !important; padding-bottom:12px !important; }
+ body[yahoo] .tblMobZ3Content9New1 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:30px !important;}
+ body[yahoo] .tblMobZ3Content9New2 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:30px !important; padding-bottom:30px !important;}
+ body[yahoo] .tblMobZ3Content9New3 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:center !important; padding-top:30px !important; padding-bottom:30px!important;} 
+ body[yahoo] .tblMobZ3Content9center { display: block !important; font-size:16px !important; line-height:20px !important; text-align:center !important; padding-bottom:30px !important;}
+ body[yahoo] .tblMobZ3Content9Bottom { display: block !important; font-size:16px !important; line-height:22px !important; text-align:center !important; padding-bottom:10px !important;}
+    body[yahoo] .tblMobZ3Content9CenterNoPadding { display: block !important; font-size:16px !important; line-height:22px !important; text-align:center !important; padding-bottom:0px !important;}
+ body[yahoo] .tblMobZ3Content10 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:8px !important;padding-top:20px !important; }
+   body[yahoo] .tblMobZ3Content10_new { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:8px !important; }
+ body[yahoo] .tblMobZ3Content11 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-top:15px !important; padding-bottom:0px !important;}
+ body[yahoo] .tblMobZ3Content51 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:12px !important; padding-left:25px !important; }
+ body[yahoo] .tblMobZ3Content21 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:20px !important; padding-top:0px !important;}
+ body[yahoo] .tblMobZ3Content21New{ display: block !important; font-size:12px !important; line-height:16px !important; text-align:left !important; padding-bottom:20px !important; padding-top:0px !important;}
+   body[yahoo] .tblMobZ3Content21New1{ display: block !important; font-size:12px !important; line-height:16px !important; text-align:left !important; padding-bottom:0px !important; padding-top:0px !important;}
+   body[yahoo] .tblMobZ3Content22New{ display: block !important; font-size:12px !important; line-height:16px !important; text-align:left !important; padding-bottom:0px !important; padding-top:0px !important;}
+ body[yahoo] .tblMobZ3Content52 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important; padding-left:25px !important; }
+ body[yahoo] .bulletTopPadding { display:list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important; padding-top:12px !important;}
+ body[yahoo] .tblMobZ3Bulletpadding { display: block !important; padding-bottom:15px !important; colspan:2 !important;}
+ body[yahoo] .tblMobZ4 { width:335px !important;text-align:center !important;align:center !important;} 
+ body[yahoo] .tblMobZ4ButtonPadding { padding-bottom:30px !important; padding-top:30px !important;} 
+ body[yahoo] .tblMobZ4ButtonPadding1 { padding-bottom:0px !important; padding-top:18px !important;} 
+ body[yahoo] .tblMobZ4ButtonPadding2 { padding-bottom:0px !important; padding-top:30px !important;}
+ body[yahoo] .tdMobButtonZ4 { font-size:20px !important; line-height:45px !important; width:335px !important; border-left:0px solid #0052C2 !important; border-right:0px solid #0052C2 !important; border-top:0px solid #0052C2 !important; border-bottom:0px solid #0052C2 !important; text-align:center !important; align:center !important;}
+ body[yahoo] .tblMobZ5 { width:335px !important;text-align:center !important;align:center !important; padding-bottom:0px !important;}
+ body[yahoo] .tblMobZ5Content { width:335px !important; text-align:left !important;align:center !important; padding-bottom:20px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content1 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:10px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content2 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:50px !important; font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content3 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:30px !important; font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content4 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:0px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content5 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:40px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content6 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:30px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content7 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:40px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content8 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:15px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tdMobAltButtonZ4 { width:335px !important; text-align:left !important;align:center !important; font-size:16px !important; line-height:20px !important; padding-bottom:0px !important; padding-top:20px !important; font-family: Connections Light, Arial !important;}
+ body[yahoo] .tblMobFootnoteZ7 { display: block !important; width:335px !important;text-align:center !important;align:center !important;}
+ body[yahoo] .tdMobFootnoteZ7 { padding-top:20px !important;width:335px !important;font-size:11px !important;}
+ body[yahoo] .tdMobFootnoteZ72 { padding-top:30px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnoteZ72Left { padding-top:30px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important; text-align:left !important; margin:0px !important} 
+ body[yahoo] .tdMobFootnoteZ73 { padding-top:20px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnoteZ74 { padding-top:0px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnoteZ75 { padding-top:15px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnoteZ76 { padding-top:15px !important; Margin-left:0px !important; padding-bottom:0px !important; max-width:300px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnoteZ77 { padding-top:0px !important; padding-bottom:30px !important; width:335px !important;font-size:11px !important; line-height:13px !important;}
+ body[yahoo] .tdMobFootnotetopbottompadding0{ display: block !important; width:335px !important; font-size:16px !important; line-height:20px !important; text-align:center !important; padding-bottom:0px !important; padding-top:0px !important;}
+ body[yahoo] .tdMobFooter { font-size:11px !important;line-height:13px !important;}
+ body[yahoo] .tdMobFooter1 { font-size:11px !important;}
+ body[yahoo] .tdMobFooter2 { font-size:11px !important;line-height:16px !important;}
+ body[yahoo] .tdMobFooter3 { font-size:11px !important;line-height:13px !important; width:335px !important;}
+ body[yahoo] .tdMobFooter4 { font-size:11px !important; padding-bottom:30px !important;}
+ body[yahoo] .tdMobFooterTitle { font-size:15px !important; width:100% !important; max-width:100% !important; padding-bottom:20px !important;}
+ body[yahoo] .tdMobFooterContent { font-size:15px !important; width:100% !important; max-width:100% !important; padding-bottom:20px !important; padding-left:55px !important;}
+ body[yahoo] .tdMobFooterContent2 { font-size:15px !important; width:100% !important; max-width:100% !important;  padding-left:55px !important;}
+ body[yahoo] .tdMobFooterContent3 { font-size:15px !important; width:100% !important; max-width:100% !important; padding-bottom:20px !important; padding-left:75px !important;}
+ body[yahoo] .tdMobFooterContent3New { font-size:15px !important; width:100% !important; max-width:100% !important; padding-bottom:20px !important; padding-left:55px !important;}
+ body[yahoo] .tdMobFooterContent4 { font-size:15px !important; width:100% !important; max-width:100% !important;  padding-left:75px !important;}
+ body[yahoo] .tdMobFooterContent4New { font-size:15px !important; width:100% !important; max-width:100% !important;  padding-left:55px !important;}
+ body[yahoo] .imgMobContainerZ6 { width:40px !important; height:40px !important; padding-right:15px !important; }
+ body[yahoo] .imgMobContainerZ6New { width:40px !important; height:40px !important; padding-right:15px !important; margin-top:0px !important;}
+ body[yahoo] .imgMobContainerZ7 { width:30px !important; height:30px !important; padding-right:15px !important; }
+ body[yahoo] .tdMobHr { display: relative !important;width:335px !important; }
+ body[yahoo] .tdMobZ6 { display: block !important; width:100% !important;text-align:center !important;align:center !important; float:center !important;}
+ body[yahoo] .tblMobContainerTableZ6 { width:100% !important; text-align:center !important;align:center !important;} 
+ body[yahoo] .tdMobZ62 { display: block !important; width:335px !important;text-align:center !important;align:center !important; float:center !important;}
+ body[yahoo] .tblMobContainerTableZ62 { width:335px !important; text-align:center !important;align:center !important;} 
+ body[yahoo] .tdMobTopPadding40px { padding-top:40px !important;} 
+ body[yahoo] .tdMobContentHr { display: relative !important;}
+ body[yahoo] .tdDeskHr { display: none !important; }
+ body[yahoo] .tdDeskContentHr { /*display: block !important;*/}
+ body[yahoo] .tdDeskContentHrNew { display: block !important; width: 136.03px !important;}
+ body[yahoo] .tdMobContainerZ6description1 { width:100% !important; max-width:100% !important; }
+ body[yahoo] .tdMobContainerZ6description2 { width:100% !important; max-width:100% !important; }
+ body[yahoo] .tdMobZ3 { width:335px !important; max-width:100% !important; }
+ body[yahoo] .tdMobZ3New { width:343px !important; max-width:100% !important; }
+ body[yahoo] .tdMobButtonZ3 { font-size:20px !important; line-height:45px !important; width:320px !important; border-left:0px solid #0052C2 !important; border-right:0px solid #0052C2 !important; border-top:0px solid #0052C2 !important; border-bottom:0px solid #0052C2 !important; text-align:center !important; align:center !important;}
+ body[yahoo] .tdMobButtonZ3New { font-size:16px !important; height:24px !important;line-height:24px !important; width:123px !important; border-left:0px solid #012169 !important; border-right:0px solid #012169 !important; border-top:0px solid #012169 !important; border-bottom:0px solid #012169 !important; text-align:center !important;border-radius: 999px !important;}
+   body[yahoo] .tdMobButtonZ3New1 { padding-bottom:32px !important; padding-top:32px !important;}
+ body[yahoo] .tdMobButtonLabelZ3New { font-size:16px; color: #FFFFFF; font-family: Connections; font-weight: bold; letter-spacing: 0.57px; height: 14px !important; width: 99px !important; text-align: center; padding:7px 12px !important;}
+ body[yahoo] .imgDeskDisp { display:none !important; }
+ body[yahoo] .title-spacer { width:10px !important; align:top !important;}
+ body[yahoo] .footer-class { padding-left:45px !important; padding-right:45px !important; padding-top:40px !important;}
+ body[yahoo] .footer-class1 { padding-left:45px !important; padding-right:45px !important; padding-top: 50px !important;}
+ body[yahoo] .footer-class2 { padding-left:65px !important; padding-right:65px !important;}
+ body[yahoo] .bullet-list { padding-left:20px !important;}
+ body[yahoo] .zone2-data-table-Bamd18 table { width:56px !important;}
+ body[yahoo] .zone2-data-table-Bamd19 { width:56px !important; }
+ body[yahoo] .zone2-data-table-Bamd22{ padding-left:20px !important;}
+ body[yahoo] .zone2-data-table-Bamd29a table { width:42px !important;}
+ body[yahoo] .zone2-data-table-Bamd30 table { width:7px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd31  { width:42px !important; height:14px !important; font-size:11px !important; line-height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd1 { width:07px !important; height:7px !important;}
+ body[yahoo] .zone2-data-table-Bamd1a { width:03px !important; height:7px !important;}
+ body[yahoo] .zone2-data-table-Bamd1b img{ width:03px !important; height:7px !important;}
+ body[yahoo] .zone2-data-table-Bamd2 { width:49px !important; height:6px !important;}
+ body[yahoo] .zone2-data-table-Bamd2a img{ width:47px !important; height:6px !important;}
+ body[yahoo] .zone2-data-table-Bamd3a { width:14px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd4 { width:07px !important; height:42px !important;}
+ body[yahoo] .zone2-data-table-Bamd4a { width:03px !important; height:42px !important;} 
+ body[yahoo] .zone2-data-table-Bamd4c img{ width:07px !important; height:42px !important;}
+ body[yahoo] .zone2-data-table-Bamd4b img{ width:03px !important; height:42px !important;} 
+ body[yahoo] .zone2-data-table-Bamd5a { width:42px !important; height:42px !important;}
+ body[yahoo] .zone2-data-table-Bamd5 img { width:100% !important; height:100% !important;}
+ body[yahoo] .zone2-data-table-Bamd12 { width:7px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd12a img { width:7px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd14 { width:3px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd14a img{ width:3px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd17 { width:3px !important; height:72px !important;}
+ body[yahoo] .zone2-data-table-Bamd17a img { width:1px !important; height:72px !important;}
+ body[yahoo] .zone2-data-table-Bamd21 { width:3px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd21a img { width:3px !important; height:14px !important;}
+ body[yahoo] .zone2-data-table-Bamd24 { width:7px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd24a img{ width:7px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd28 {  width:42px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd28a img{ width:42px !important; height:07px !important;}
+ body[yahoo] .zone2-data-table-Bamd32a img{ width:3px !important; height:09px !important;}
+ body[yahoo] .zone2-data-table-Bamd32 { width:3px !important; height:09px !important;}
+ body[yahoo] .zone2-data-table-Bamd35 { width:56px !important; height:09px !important;}
+ body[yahoo] .zone2-data-table-Bamd35a img{ width:56px !important; height:09px !important;}
+ body[yahoo] .zone2-data-table-Bamd36 { width:7px !important; height:09px !important;}
+ body[yahoo] .zone2-data-table-Bamd36a img{ width:7px !important; height:09px !important;}
+ body[yahoo] .tblMobZ2Content { width:335px !important; text-align:left !important;align:center !important; padding-bottom:30px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tdMobZ5tblData-BA360 { font-size:16px !important;line-height:20px !important; text-align:left !important;}
+ body[yahoo] .tblMobZ5Content-BA360 {  text-align:left !important;align:center !important; padding-bottom:12px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content-BA360-zone1fontsize {  text-align:left !important;align:center !important; padding-bottom:12px !important;   font-size:24px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content-BA360-1 {  text-align:left !important;align:center !important; padding-bottom:10px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5Content-BA360-2 {  text-align:left !important;align:center !important; padding-bottom:20px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5aContent-BA360 {  text-align:right !important;align:center !important; padding-bottom:12px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5aContent-BA360-1 {  text-align:right !important;align:center !important; padding-bottom:10px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .tblMobZ5TopPadding-BA360 { padding-top:20px !important;}
+ body[yahoo] .tblMobZ3ButtonPadding-BA360 { padding-bottom:10px !important;}
+ body[yahoo] .zone1padding1 { display: block !important;font-size:24px !important;padding-bottom:30px !important; padding-top:0px !important; padding-left:0px !important;padding-right:0px !important;line-height:28px !important;}
+ body[yahoo] .zone1padding2 {display: block !important;font-size:24px !important;padding-bottom:0px !important; padding-top:30px !important; padding-left:0px !important;padding-right:0px !important;line-height:28px !important;}
+ body[yahoo] .tblMobZ3Content12 { display: list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:12px !important;}
+ body[yahoo] .tblMobZ3Content12a { display: list-item !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important;}
+ body[yahoo] .tdMobz1width { font-size:20px !important; height:30px !important; width:320px !important; border-left:0px solid #FFFFFF !important; border-right:0px solid #FFFFFF !important; border-top:0px solid #FFFFFF !important; border-bottom:0px solid #FFFFFF !important; text-align:center !important; align:center !important;}
+ body[yahoo] .tdMobTitleDetailsBottom0px { display: block !important;font-size:18px !important; padding-bottom:0px !important;}body[yahoo] .tdMobTitleDetailsBottom0px { display: block !important;font-size:18px !important; padding-bottom:0px !important;}
+ body[yahoo] .tdMobAlertIcon { display: block !important;width:335 !important; padding-top:30px !important; padding-bottom:0px !important; }
+ body[yahoo] .dataTableColumn1 { font-size:13px !important;padding-top:10px !important; padding-bottom:10px !important;}
+ body[yahoo] .dataTableColumn2 { font-size:16px !important;padding-bottom:10px !important;}
+ body[yahoo] .dataTableColumn2OneValue { font-size:16px !important;padding-top:10px !important; padding-bottom:10px !important;}
+ body[yahoo] .dataTableTotalVerbiage { padding-top:10px !important; padding-bottom:10px !important;padding-left:10px !important;}
+ body[yahoo] .dataTableTotalValue { padding-top:10px !important; padding-bottom:10px !important;padding-right:10px !important;}
+ body[yahoo] .tblMobZ2Content1 { width:335px !important; text-align:left !important;align:center !important; padding-bottom:0px !important;   font-size:16px !important; line-height:20px !important;}
+ body[yahoo] .BofA_2019_70x70 { max-width:70px !important; align:center !important; max-height:70px !important; padding-left:133px; padding-right:132px}
+ body[yahoo] .tblMobZ1topbottompadding30{ display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:30px !important; padding-top:30px !important;}
+ body[yahoo] .tblMobZ2Contenttoppadding0 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:30px !important;padding-top:0px !important; }
+ body[yahoo] .tblMobZ1topbottompadding0{ display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:0px !important; padding-top:0px !important;}
+ body[yahoo] .drop-down-data { display:block !important; width: 100% !important; float:left; clear:both;}
+ body[yahoo] .tblMobBrandingZ5 { display: block !important; text-align:center !important;align:center !important;padding-bottom:0px !important;}
+ body[yahoo] .imgMobBrandingZ5img { width:189px !important;height:14px !important;align:center !important;padding-bottom:50px !important;}
+ body[yahoo] .imgMobBrandingZ5 { max-width:189px !important; max-height:14px !important; padding-bottom:0px !important; padding-top:0px !important;}
+ body[yahoo] .title-spacer1 { width:95px !important; align:right !important;  }
+ body[yahoo] .tblMobZ1zone1padding{ display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:15px !important; padding-top:30px !important;}
+ body[yahoo] .tblMobZ1zone1padding1{ display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:15px !important; padding-top:15px !important;}
+ body[yahoo] .tblMobZ1zone1padding2{ display: block !important; font-size:16px !important; line-height:20px !important; text-align:left !important; padding-bottom:15px !important; padding-top:0px !important;}
+ body[yahoo] .tdMobFootnoteZ72Left { padding-top:30px !important; padding-bottom:0px !important; width:335px !important;font-size:11px !important; line-height:13px !important; text-align:left !important;}
+ body[yahoo] .tdMobFootnoteZ72Left2 { padding-top:30px !important; padding-bottom:10px !important; width:335px !important;font-size:11px !important; line-height:13px !important; text-align:left !important;}
+ body[yahoo] .zone3-message-body3 { display:block !important; padding-top:0px !important;padding-bottom: 0px !important;padding-left:15px !important;font-size:14px !important;line-height:18px !important;}
+ body[yahoo] .bamd-spacer { width:4px !important; height:119px !important;}
+ body[yahoo] .bamd-spacerimg img { width:4px !important; height:119px !important;}
+ body[yahoo] .tblMobZ3Content9Right { font-size:16px !important;line-height:24px !important; text-align:right !important; padding-bottom:30px !important;}
+ body[yahoo] .tdMobZ2tblDataRight { font-size:16px !important;line-height:20px !important; text-align:right !important;}
+ body[yahoo] .zone3-message-body3 { display:block !important; padding-top:0px !important;padding-bottom: 10px !important;padding-left:15px !important;font-size:14px !important;line-height:18px !important;}
+ body[yahoo] .tdMobBottomPadding40px { padding-bottom:40px !important;}
+ body[yahoo] .tdMobTopPadding0px { padding-top:0px !important;}
+ body[yahoo] .tdMobZ2tbl2 { width:275px !important; align:center !important;}
+ body[yahoo] .tdwidth { width:125px !important; } 
+ }
+ body[yahoo] .tblMobZ3Content9center1 { display: block !important; font-size:16px !important; line-height:20px !important; text-align:center !important;  padding: 20px 0px 0px 60px; !important;padding-top:0px !important;}
+ @media only screen and (max-width: 640px) {
+ body[yahoo] .tbContainer { width:100% !important; }
+ }
+ @media only screen and (min-width: 481px) {
+ body[yahoo] .imgMobDisp { display:none !important; }
+ body[yahoo] .tblMobZ3Desktop{border-radius: 15px;border: 1px;border-spacing: 0;/*padding-top: 20px;padding-bottom: 20px;padding-left: 100px; padding-right: 100px;*/}
+ </style> 
+</head>
+ 
+<body bgcolor="#FAFAFA" text="#000000" style="background:#FAFAFA; background-color: #FAFAFA; color: #000000; margin: 0px; padding:0px; -webkit-text-size-adjust:none;" yahoo="fix">
+<table width="100%" border="0" cellpadding="0" cellspacing="0" align="center" bgcolor="#FAFAFA" >
+ <tr>
+  <td align="center">
+  <table cellspacing="0" cellpadding="0" border="0" width="600" class="tbContainer" align="center">
+   <tr>
+    <td>
+    <table cellspacing="0" cellpadding="0" border="0" bordercolor="#000000" bgcolor="#FAFAFA" width="100%" style="width:100%!important">
+     <!-- Zone 00 - Bofa Image Header - Begins -->
+      
+
+     <tr>
+      <td align="center" valign="top">
+      <table cellpadding="0" cellspacing="0" border="0" mcdisabled-bordercolor="" width="100%" mcdisabled-bgcolor="">
+       <tr>
+        <td valign="top" align="center">
+        <table width="100%" bgcolor="#FAFAFA" border="0" mcdisabled-bordercolor="" cellpadding="0" cellspacing="0">
+         <tr>
+          <td class="tdMobHeaderImage" style="text-align:center;padding-top:30px;padding-bottom:0px;padding-left:10px;margin:0px;valign:top;">
+          <img class="BofA_2019_227x23New" id="image-top-bofa" src="https://www.bankofamerica.com/content/images/ContextualSiteGraphics/Merchant/headers/BOA_Logo_desktop.png" border="0" alt="Brand Logo" height="23px" width="227px">
+          </td>           
+         </tr>
+          <tr>
+            <td align="bottom" style="text-align: center; color: rgb(0, 0, 0); font-size: 36px;padding-top:32px;"></td>
+          </tr>
+        </table>
+        </td>
+       </tr>
+      </table>
+      </td>
+     </tr>
+     <!-- Zone 00 - Bofa Image Header - Ends-->
+     <tr>
+      <td align="center" valign="top">
+      <table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"> 
+
+
+<table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table width="100%" align="center" class="tblMobZ3New1" bordercolor="" border="0" cellspacing="0" cellpadding="0" role="presentation">
+  <!-- Zone1 - Begins-->
+  <tr>
+    <td class="tdMobAlertImage" style="margin: 0px; text-align: center; padding-top: 20px; padding-bottom: 0px; valign: top;">
+      <img class="imgMobSize70x70" id="image-Zone1" alt="" src="https://www.bankofamerica.com/content/images/ContextualSiteGraphics/alerts/lock-icon-go-paperless-darkblue-desktop.png" border="0">
+    </td>
+  </tr>
+  <tr>
+     
+    <!-- tdMobZ1BottomNew-->
+    <td class="tdMobZ1BottomPadding30px" valign="top" align="top" style="font-size:24px; font-family: Connections, arial; color:#000000; padding-bottom:40px;padding-top:40px; float:center; text-align:center; valign: top;">
+      We received your consent to share your account info with Quicken (via Intuit)
+    </td>
+  </tr>  
+  <!-- Zone1 - Ends-->
+  <!--horizontal line begins mob view-->
+  <tr>
+    <td class="tdMobHr" style="padding-top: 0px; padding-bottom: 0px; display: none; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;">
+      <table style="background-color: rgb(255, 255, 255); mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" border="0" cellspacing="0" cellpadding="0">
+        <tr>
+          <td width="335px" height="1" class="tdMobContentHr" style="height: 1px; font-size: 1px; display: none; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" bgcolor="#d3d3d3" colspan="2">
+          </td>
+        </tr>
+      </table>
+    </td>
+    <td class="tdMobHr" style="padding-top: 0px; padding-bottom: 0px; display: none; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;">
+    </td>
+  </tr>
+  <tr>
+    <td class="tdMobHr" style="padding-top: 0px; padding-bottom: 0px; display: none; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" colspan="2">
+    </td>
+    <td>
+    </td>
+  </tr>
+  <!--horizontal line mob view  ends-->
+  <!--horizontal line begins desktop view-->
+  <tr>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td class="tdDeskHr" style="padding-top: 0px; padding-bottom: 0px; display: block; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" colspan="2">
+    </td>
+  </tr>
+  <tr>
+    <td width="100%" height="1" class="tdDeskContentHr" style="height: 1px; font-size: 1px; display: block; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" bgcolor="#d3d3d3" colspan="2">
+    </td>
+  </tr>
+  <tr>
+    <td class="tdDeskHr" style="padding-top: 0px; padding-bottom: 40px; display: block; mso-table-lspace: 0pt; mso-table-rspace: 0pt; mso-hide: all;" colspan="2">
+    </td>
+
+</tr>
+<tr>
+    <td class="tdMobZ3TopPadding30px">
+    </td>
+
+</tr>
+</table>
+
+<!--testing ends-->
+<!-- Zone 2 Table Begins --> 
+<table width="100%" class="tblMobZ3 tblMobZ3Desktop" align="center" bgcolor="#ffffff" cellspacing="0" cellpadding="0" valign="bottom" table-layout="fixed" style="box-shadow: 0 2px 20px 0 rgba(0,0,0,0.12); border-radius:12px; -webkit-appearance: none; margin-top:0px; position: relative;border-collapse:separate !important;height:73px !important"> 
+<tr>
+     <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections;font-size: 16px;font-weight: normal;">
+   We received your consent to share your account information with  Quicken (via Intuit) on May 08, 2026.
+   </td> 
+  </tr> 
+  <tr> 
+     <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+Your consent to share data automatically expires 365 days after your most recent consent.
+ </td> 
+  </tr> 
+    <tr> 
+    <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+You can prevent expiration of your consents by visiting the third-party app or site and re-consenting before the expiration date.
+ </td> 
+  </tr> 
+      <tr> 
+   <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+To view and manage your active third-party consents, log in to the Bank of America website you typically use to manage your accounts, then search for Third-Party Access.
+ </td> 
+  </tr> 
+  <tr> 
+    <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+Because your security is our top priority, we've improved the way your info is shared with third-party aggregators by eliminating the need for third parties to store and use your login credentials to use their service.
+ </td> 
+  </tr> 
+    <tr> 
+     <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+Use of your account info is governed by your agreement with Quicken (via Intuit).
+ </td> 
+  </tr> 
+  <!-- Zone 2 Data table - Ends --> 
+  <tr> 
+    <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+If you think you're receiving this message in error, call us immediately.
+   </td> 
+  </tr>   
+  <tr> 
+    <td valign="center" style="text-align: left;color: rgb(0, 0, 0);line-height: 20px;height: 22px;padding: 12px 16px 8px 16px;font-family: Connections, arial;font-size: 16px;font-weight: normal;">
+      <b>Bank of America has no control over and is not responsible for how Quicken (via Intuit) uses or shares your information.</b>
+   </td> 
+  </tr>  
+</table> 
+ 
+<table cellpadding="0" cellspacing="0" width="100%" role="presentation" style="min-width: 100%; " class="stylingblock-content-wrapper"><tr><td class="stylingblock-content-wrapper camarker-inner"><table align="center" border="0" width="100%">
+<tr>
+
+  <td style="padding:20px 55px 0px 55px">
+ </td></tr></table><table align="center" border="0" width="100%">
+  <tr>
+   <td class="tdMobFooter2" width="" valign="bottom" align="top" style="font-size:13px; font-family: Connections; font-weight:normal; color:#666666;padding-left:0px; padding-right:0px; padding-bottom:20px; padding-top:0px; line-height:18px;float:center; text-align:center; valign:top;">
+   This email box isn't monitored. Please don't reply to this email.
+   </td>
+  </tr>
+  <tr>
+   <td class="tdMobFooter2" width="" valign="bottom" align="top" style="font-size:13px; font-family: Connections; font-weight:normal; color:#666666;padding-left:60px; padding-right:40px; padding-bottom:20px; padding-top:0px; float:center; text-align:center; valign:top;line-height:18px;">
+  This is a servicing email from Bank of America Corporation. Please note that you may receive service emails in accordance with your relationship service agreements with us, whether or not you elect to receive promotional email.
+   </td>
+  </tr>
+  <tr>
+   <td class="tdMobFooter2" width="" valign="bottom" align="top" style="padding:30px 0px 30px 30px;font-size:13px; font-family: Connections; font-weight:normal; color:#666666;padding-left:60px; padding-right:40px; padding-bottom:15px; padding-top:0px; float:center; text-align:center; valign:top;line-height:18px;">
+  For your protection, we won't ask you to email personal or sensitive information, such as your Social Security or account number. If you get an email that looks suspicious or you are not the intended recipient of this email, don't click on any links. Instead, forward to abuse@bankofamerica.com then delete it.
+   </td>
+  </tr>
+  <tr>
+   <td>
+   <table align="center" border="0">
+    <tr>
+     <td class="tdMobFooter2New" style="font-family: Connections; font-weight:normal; text-align:left; font-size:13px; color:#0052C2; padding-bottom:15px; line-height:18px; padding-left:20px; padding-right:20px;">
+     <a href="https://www.bankofamerica.com/privacy/consumer-privacy-notice.go" name="privacy_notice" style="text-decoration:none;color:#0052C2" aria-label="Privacy Notice">Your Privacy and Security</a><span style="color:#000000;"></span>
+     </td>
+    
+    </tr>
+   </table>
+   </td>
+  </tr>
+ 
+  <tr>
+   <td>
+   <table width="300" align="center" border="0">
+    <tr>
+     <td class="tdMobFooter2" width="" valign="bottom" align="top" style="line-height:16px; font-size:13px; font-family: Connections; font-weight:lighter; color:#666666;padding-left:0px; padding-right:0px; padding-bottom:20px; padding-top:0px; float:center; text-align:center; valign:top;">
+     &copy; 2026 Bank of America Corporation.
+     </td>
+    </tr>
+   </table>
+   </td>
+  </tr>
+ </table>
+ 
+
+  </td></tr></table> 
+</td></tr></table>
+
+ </td></tr></table></td>
+     </tr>
+    </table>
+    </td>
+   </tr>
+  </table>
+  </td>
+ </tr>
+</table>
+<img src="https://click.ealerts.bankofamerica.com/open.aspx?A5IIPL3SSRTUFGQGHEA3MG4WWA.50113&bmt=0" width="1" height="1" alt="">
+</body>
+</html>

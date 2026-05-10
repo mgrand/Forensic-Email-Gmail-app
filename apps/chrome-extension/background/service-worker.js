@@ -3,14 +3,22 @@
 import { getAuthToken, fetchUserEmail, removeToken, getStatus } from './auth.js';
 import { fetchRawMessage, fetchLatestMessageId } from './gmail-api.js';
 import { analyzeMessage } from './analyze.js';
+import { getCachedResults, setCachedResult, evictStaleEntries } from './cache.js';
 
 // Load the detection engine into global scope. importScripts is synchronous,
 // so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
-// message handler fires. URL is resolved relative to the extension root.
-importScripts('core-bundle.js');
+// message handler fires. The path is resolved relative to the service worker's
+// own URL (background/), so we use chrome.runtime.getURL to get an absolute URL
+// that points at the extension root where core-bundle.js actually lives.
+importScripts(chrome.runtime.getURL('core-bundle.js'));
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
+  evictStaleEntries().catch(() => {});
+});
+
+chrome.runtime.onStartup.addListener(() => {
+  evictStaleEntries().catch(() => {});
 });
 
 // Calls fn(token), retrying once after clearing a stale cached token on 401.
@@ -56,6 +64,26 @@ async function handleMessage(message) {
       });
     }
 
+    // Batch cache lookup — no auth required, returns immediately from storage.
+    case 'GET_CACHED_RESULTS': {
+      const results = await getCachedResults(message.threadIds || []);
+      return { status: 'ok', results };
+    }
+
+    // Cache-aware analysis for inbox-list inline icons.
+    case 'ANALYZE_THREAD': {
+      const { threadId } = message;
+      const cached = (await getCachedResults([threadId]))[threadId];
+      if (cached) return { status: 'ok', result: cached, cached: true };
+      return withAuthRetry(async (token) => {
+        const msgId  = await fetchLatestMessageId(threadId, token);
+        const raw    = await fetchRawMessage(msgId, token);
+        const result = await analyzeMessage(raw);
+        await setCachedResult(threadId, result);
+        return { status: 'ok', result, cached: false, messageId: msgId };
+      });
+    }
+
     default:
       return { status: 'ok' };
   }
@@ -65,6 +93,9 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   console.log('[Forensic Email] Service worker received message:', message.type);
   handleMessage(message)
     .then(sendResponse)
-    .catch(err => sendResponse({ status: 'error', message: err.message }));
+    .catch(err => {
+      console.error('[Forensic Email] handleMessage failed for', message.type, err);
+      sendResponse({ status: 'error', message: err.message });
+    });
   return true;
 });

@@ -1,10 +1,263 @@
-/* Phase 1 placeholder — full scoped sidebar styles added in Phase 4. */
-#fe-sidebar-placeholder {
-  padding: 8px 12px;
-  background: #f0f4ff;
-  border-left: 3px solid #4285f4;
-  font-family: sans-serif;
+/* Sidebar styles — applied inside a Shadow DOM root so Gmail's CSS does not
+ * leak into the sidebar and the sidebar's CSS does not leak into Gmail.
+ * Bundled into sidebar.js as a text import by esbuild. */
+
+:host {
+  display: block;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
   font-size: 13px;
-  color: #333;
-  border-radius: 2px;
+  color: #202124;
+  line-height: 1.45;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+
+.fe-root {
+  padding: 12px;
+  background: #ffffff;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.fe-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: -12px -12px 8px;
+  padding: 10px 12px;
+  background: #f1f3f4;
+  border-radius: 4px 4px 0 0;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
+}
+.fe-header img {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+.fe-header-text {
+  flex: 1;
+  min-width: 0;
+}
+.fe-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+.fe-subtitle {
+  font-size: 11px;
+  color: #5f6368;
+}
+.fe-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #5f6368;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.fe-close:hover {
+  color: #202124;
+  background: #f1f3f4;
+}
+
+.fe-section {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
+}
+.fe-section-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.fe-risk            { font-size: 14px; margin: 4px 0; }
+.fe-risk-low-clean  { color: #2E7D32; font-weight: 600; }
+.fe-risk-low        { color: #B8860B; }
+.fe-risk-medium     { color: #CC6600; font-weight: 600; }
+.fe-risk-high       { color: #CC0000; font-weight: 600; }
+.fe-risk-critical   { color: #8B0000; font-weight: 600; }
+
+.fe-summary {
+  margin: 4px 0 0;
+  color: #3c4043;
+}
+
+.fe-status {
+  margin: 8px 0;
+  color: #5f6368;
+  font-style: italic;
+}
+
+.fe-error {
+  margin: 8px 0;
+  padding: 8px;
+  border-radius: 4px;
+  background: #fce8e6;
+  color: #b00020;
+  word-break: break-word;
+}
+
+.fe-empty {
+  color: #5f6368;
+  font-style: italic;
+}
+
+.fe-indicator {
+  padding: 8px 0;
+  border-top: 1px solid #e8eaed;
+}
+.fe-indicator:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+.fe-indicator-label {
+  font-size: 11px;
+  color: #5f6368;
+  margin-bottom: 2px;
+}
+.fe-indicator-body {
+  margin: 0;
+  word-break: break-word;
+}
+
+.fe-badge {
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+  margin-right: 4px;
+}
+.fe-badge-low         { color: #B8860B; }
+.fe-badge-medium      { color: #CC6600; }
+.fe-badge-high        { color: #CC0000; }
+.fe-badge-critical    { color: #8B0000; }
+.fe-badge-info        { color: #0277BD; }
+.fe-badge-allowlisted { color: #2E7D32; }
+
+.fe-trust-switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+.fe-trust-switch-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.fe-trust-switch-text {
+  flex: 1;
+}
+.fe-trust-switch-input {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.fe-detail {
+  margin-top: 6px;
+}
+.fe-detail-toggle {
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  display: inline-block;
+  text-decoration: none;
+}
+.fe-detail-toggle:hover {
+  text-decoration: underline;
+}
+.fe-detail-mailto {
+  display: inline-block;
+  margin-top: 6px;
+}
+.fe-detail-body {
+  margin-top: 6px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.fe-detail-body[hidden] {
+  display: none !important;
+}
+.fe-detail-row {
+  padding: 6px 0;
+  border-top: 1px solid #e8eaed;
+}
+.fe-detail-row:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+.fe-detail-row-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.fe-detail-label {
+  font-size: 11px;
+  color: #5f6368;
+  margin-top: 4px;
+}
+.fe-detail-value {
+  word-break: break-word;
+}
+.fe-detail-aria {
+  color: #b00020;
+  font-weight: 600;
+}
+.fe-detail-pre {
+  font-family: 'Roboto Mono', Consolas, Menlo, monospace;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.fe-modifications {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
+}
+.fe-mod-item {
+  color: #2E7D32;
+  font-size: 12px;
+}
+
+.fe-legal {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #e8eaed;
+  font-size: 11px;
+  color: #5f6368;
+}
+.fe-legal-toggle {
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+.fe-legal-toggle:hover {
+  text-decoration: underline;
+}
+.fe-legal-body {
+  margin-top: 8px;
+  white-space: pre-wrap;
+}
+.fe-legal-body[hidden] {
+  display: none !important;
 }

@@ -242,7 +242,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'submit_your_password':  4.0,
     'supply_your_password':  4.0,
     // Novel phrasing
-    'login_credentials':    3.0,
+    'login_credentials':    2.5,  // lowered from 3.0 — bare bigram must not fire alone
     'account_credentials':  2.5,
     'your_credentials':     2.0,
     // Re-entry flows are security confirmations, not credential harvesting
@@ -251,6 +251,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'will_never':          -3.0,
     'never_ask':           -3.0,
     'will_not_ask':        -3.0,  // trigram
+    'wont_ask':            -3.0,  // contracted form of "will not ask" after apostrophe stripping
     'not_ask_you':         -2.5,  // trigram
     'do_not_ask':          -2.5,
     'not_ask':             -2.0,
@@ -288,6 +289,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'will_never':            -3.0,
     'never_ask':             -3.0,
     'will_not_ask':          -3.0,
+    'wont_ask':              -3.0,  // contracted form after apostrophe stripping
     'not_ask_you':           -2.5,
     'do_not_ask':            -2.5,
     'not_ask':               -2.0,
@@ -311,6 +313,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Negation suppressors
     'will_never':         -3.0,
     'never_ask':          -3.0,
+    'wont_ask':           -3.0,  // contracted form after apostrophe stripping
     'do_not_ask':         -2.5,
     'not_ask':            -2.0,
     'will_not':           -1.5,
@@ -340,6 +343,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Negation suppressors
     'will_never':        -3.0,
     'never_ask':         -3.0,
+    'wont_ask':          -3.0,  // contracted form after apostrophe stripping
     'do_not_ask':        -2.5,
     'not_ask':           -2.0,
   },
@@ -358,6 +362,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Negation suppressors
     'will_never':       -3.0,
     'never_ask':        -3.0,
+    'wont_ask':         -3.0,  // contracted form after apostrophe stripping
     'do_not_ask':       -2.5,
     'not_ask':          -2.0,
     'will_not':         -1.5,
@@ -382,6 +387,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     // Negation suppressors
     'will_never':           -3.0,
     'never_ask':            -3.0,
+    'wont_ask':             -3.0,  // contracted form after apostrophe stripping
     'do_not_ask':           -2.5,
     'not_ask':              -2.0,
     'will_not':             -1.5,

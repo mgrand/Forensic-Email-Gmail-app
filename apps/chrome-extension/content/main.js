@@ -1,14 +1,14 @@
 'use strict';
 
-// Matches Gmail URL hashes that indicate a specific email/thread is open.
-// Handles patterns like #inbox/THREAD_ID, #label/NAME/THREAD_ID, etc.
-// Thread IDs are lowercase hex strings, typically 16 characters.
-const EMAIL_HASH_RE = /^#(?:[^/]+\/)+([0-9a-f]{8,})(?:[?&].*)?$/;
+import { startStateDetector, onStateChange, STATE } from './state-detector.js';
+import { mountSidebar } from './sidebar/sidebar.js';
+import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
+import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
+import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
+import { getDomModificationEnabled, DOM_MOD_KEY } from '../shared/settings.js';
 
-function getOpenThreadId() {
-  const m = EMAIL_HASH_RE.exec(window.location.hash);
-  return m ? m[1] : null;
-}
+// DETECTION_MODULES and TRUST_KEYS are globals from core-bundle.js (content script).
+/* global DETECTION_MODULES, TRUST_KEYS */
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -22,66 +22,112 @@ function sendMessage(msg) {
   });
 }
 
-// Finds or creates the result div inside Gmail's right rail.
-function getOrCreateResultDiv() {
-  let div = document.getElementById('fe-result');
-  if (div) return div;
-  const rail = document.querySelector('[role="complementary"]');
-  if (!rail) return null;
-  div = document.createElement('div');
-  div.id = 'fe-result';
-  div.style.cssText = [
-    'padding:8px',
-    'font-size:11px',
-    'font-family:monospace',
-    'white-space:pre-wrap',
-    'overflow-wrap:anywhere',
-    'max-height:60vh',
-    'overflow-y:auto',
-    'border-top:1px solid #e0e0e0',
-  ].join(';');
-  rail.prepend(div);
-  return div;
+let sidebarApi   = null;
+let currentThreadId = null;
+// Monotonically increasing token used to ignore stale analysis responses when
+// the user navigates between emails before the previous request returns.
+let analysisToken = 0;
+
+function ensureSidebar() {
+  if (!sidebarApi) sidebarApi = mountSidebar();
+  return sidebarApi;
 }
 
-let lastThreadId = null;
+async function analyzeAndShow(threadId) {
+  const sidebar = ensureSidebar();
+  sidebar.setLoading();
 
-async function analyzeCurrentEmail() {
-  const threadId = getOpenThreadId();
-
-  // Not an email view, or the same thread is already showing.
-  if (!threadId || threadId === lastThreadId) return;
-  lastThreadId = threadId;
-
-  const div = getOrCreateResultDiv();
-  if (div) div.textContent = 'Analyzing…';
-
+  const myToken = ++analysisToken;
   try {
     const response = await sendMessage({ type: 'ANALYZE_MESSAGE', threadId });
-    if (!div) return;
-    if (response.status === 'error') {
-      div.textContent = 'Error: ' + response.message;
+    if (myToken !== analysisToken) return;
+    if (!response) {
+      sidebar.setError('Empty response from analyzer.');
+    } else if (response.status === 'error') {
+      sidebar.setError(response.message || 'Analyzer reported an error.');
+    } else if (response.result) {
+      sidebar.setResult(response.result);
+      // Both modifiers run after the result is displayed so risk indicators
+      // reflect the original email, not the cleaned version. Local counters
+      // accumulate independently and are merged into a single sidebar update.
+      if (await getDomModificationEnabled()) {
+        let modPixels = 0;
+        let modLinks  = 0;
+        function updateMods() {
+          sidebar.setModifications({ pixelsRemoved: modPixels, linksRewritten: modLinks });
+        }
+        startPixelRemover((count) => { modPixels = count; updateMods(); });
+        startLinkRewriter((count) => { modLinks  = count; updateMods(); });
+      }
     } else {
-      div.textContent = JSON.stringify(response.result, null, 2);
+      sidebar.setError('Unexpected response from analyzer.');
     }
   } catch (err) {
-    if (div) div.textContent = 'Error: ' + err.message;
+    if (myToken !== analysisToken) return;
+    sidebar.setError(err.message);
   }
 }
 
-// Debounce DOM mutations — Gmail mutates aggressively during navigation.
-let debounceTimer = null;
-function scheduleCheck() {
-  clearTimeout(debounceTimer);
-  debounceTimer = setTimeout(analyzeCurrentEmail, 100);
+onStateChange(({ state, threadId }) => {
+  if (state === STATE.EMAIL_OPEN) {
+    stopInlineIcons();
+    if (threadId === currentThreadId) return;
+    currentThreadId = threadId;
+    stopPixelRemover();
+    stopLinkRewriter();
+    analyzeAndShow(threadId);
+  } else if (state === STATE.INBOX_LIST) {
+    stopPixelRemover();
+    stopLinkRewriter();
+    currentThreadId = null;
+    analysisToken++;
+    if (sidebarApi) sidebarApi.hide();
+    startInlineIcons();
+  } else {
+    stopInlineIcons();
+    stopPixelRemover();
+    stopLinkRewriter();
+    currentThreadId = null;
+    analysisToken++;
+    if (sidebarApi) sidebarApi.hide();
+  }
+});
+
+// ─── Settings / trust propagation ───────────────────────────────────────────
+// When the options page changes module settings or trust state, re-analyze
+// the currently open email so the sidebar reflects the new configuration
+// without requiring the user to navigate away and back.
+{
+  const moduleKeys   = new Set(DETECTION_MODULES.map(m => m.key));
+  const trustPrefixes = Object.values(TRUST_KEYS);
+
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync') return;
+
+    let analysisAffected = false;
+    let domModDisabled   = false;
+
+    for (const k of Object.keys(changes)) {
+      if (moduleKeys.has(k)) {
+        analysisAffected = true;
+      } else if (trustPrefixes.some(p => k.startsWith(p))) {
+        analysisAffected = true;
+      } else if (k === DOM_MOD_KEY && changes[k].newValue === 'false') {
+        domModDisabled = true;
+      }
+    }
+
+    if (analysisAffected && currentThreadId !== null) {
+      stopPixelRemover();
+      stopLinkRewriter();
+      analyzeAndShow(currentThreadId);
+    } else if (domModDisabled && currentThreadId !== null) {
+      stopPixelRemover();
+      stopLinkRewriter();
+      if (sidebarApi) sidebarApi.setModifications({ pixelsRemoved: 0, linksRewritten: 0 });
+    }
+  });
 }
 
-const observer = new MutationObserver(scheduleCheck);
-observer.observe(document.body, { childList: true, subtree: true });
-
-// Also re-check on popstate/hashchange in case MutationObserver fires before
-// the hash has settled.
-window.addEventListener('hashchange', scheduleCheck);
-
 console.log('[Forensic Email] Content script loaded on:', window.location.href);
-analyzeCurrentEmail();
+startStateDetector();

@@ -1,1 +1,37 @@
-/* Phase 5 placeholder — inline risk icon styles added in Phase 5. */
+/* Colored risk dots injected into Gmail thread-list rows by inline-icons.js. */
+
+td.fe-dot-cell {
+  width: 12px;
+  padding: 0 4px;
+  vertical-align: middle;
+  text-align: center;
+}
+
+.fe-risk-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: default;
+}
+
+/* Badge inserted after rewritten tracking-redirect links (Phase 7). */
+.fe-rewritten-badge {
+  font-size: 10px;
+  color: #1a73e8;
+  cursor: default;
+  margin-left: 2px;
+  vertical-align: super;
+  user-select: none;
+}
+
+@keyframes fe-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.25; }
+}
+
+.fe-risk-dot-analyzing {
+  background: #bdbdbd;
+  animation: fe-pulse 1.2s ease-in-out infinite;
+}

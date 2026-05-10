@@ -1,0 +1,9 @@
+{
+  "_description": "Bank of America consent-to-share notification — no credential indicators expected",
+  "email": "legitimate/We received your consent to share your account info with Quicken (via Intuit).eml",
+  "modules": {
+    "credentials": {
+      "noIndicators": true
+    }
+  }
+}

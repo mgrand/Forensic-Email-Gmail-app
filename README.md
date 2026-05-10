@@ -1,6 +1,11 @@
 # Forensic Email
 
-A Google Workspace Add-on that appears in Gmail's native sidebar panel and analyzes emails for security threats using a built-in rule-based detection engine. Open any email and get an instant risk assessment — no API key required, no data sent to external services.
+Forensic Email analyzes Gmail messages for phishing, impersonation, and social engineering using a built-in rule-based detection engine. It ships as two surfaces that share the same detection code:
+
+- A **Google Workspace Add-on** that appears in Gmail's native sidebar panel — no installation beyond the add-on itself, works on any device where you use Gmail.
+- A **Chrome Extension** that runs directly in your browser — adds inline risk icons on every inbox row and actively removes tracking pixels and rewrites redirect links as you read email.
+
+All analysis runs locally inside the add-on's Apps Script runtime or the extension's service worker. No email content is sent to any external service, and no API key is required.
 
 ---
 
@@ -18,18 +23,28 @@ A Google Workspace Add-on that appears in Gmail's native sidebar panel and analy
 - [How it works](#how-it-works)
 - [Permissions](#permissions)
 - [Project structure](#project-structure)
+- [Chrome Extension](#chrome-extension)
 - [Limitations](#limitations)
 
 ---
 
 ## Features
 
-- **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
-- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail — such as a domain name — and decided that, for that particular value, the indicated risk is not actually a problem
+**Both surfaces**
+- **Risk rating** — every email is scored LOW, MEDIUM, HIGH, or CRITICAL; individual indicators can be marked ALLOWLISTED when the user has reviewed a specific detail and decided it is not a real threat for that value
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
-- **Module toggles** — enable or disable individual checks via ⚙ Settings
+- **Module toggles** — enable or disable individual checks in Settings
+- **No API key required** — analysis runs locally; no email content is transmitted to any external service
+
+**Google Workspace Add-on**
+- **Native Gmail sidebar** — appears alongside Calendar, Tasks, and Keep in Gmail's right-hand panel
 - **Full email analysis** — long emails are initially analyzed up to 10,000 characters; click "Analyze full email" to scan the complete body
-- **No API key required** — all analysis runs locally inside Apps Script; no email content leaves Google's infrastructure
+
+**Chrome Extension**
+- **Inline risk icons** — colored dot on every inbox row so you can spot suspicious messages before opening them
+- **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
+- **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
+- **Result cache** — analyzed results cached locally for 30 days; inbox icons reappear instantly on return visits
 
 ---
 
@@ -313,12 +328,13 @@ Use `/release` in Claude Code to be guided through steps 1–3 interactively.
 
 ## Testing
 
-The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are four categories of tests:
+The test suite runs source files inside a Node.js vm sandbox with mocked Google APIs using Jest. There are five categories of tests:
 
 - **Spec-driven module tests** (`all-specs.test.js`) run the detection modules against real `.eml` files. Each test is driven by a JSON spec file that declares which email to load and what each module is expected to find. The spec files are auto-discovered — adding a new test requires only a new `.eml` file and a new `.json` spec.
 - **Card-building tests** (`cards.test.js`) verify `buildResultCard`, `buildHomepageCard`, and `buildSettingsCard` render the correct widget structure, including indicator widgets, "View Elements"/"View Links" buttons, toggle switches, and status messages.
 - **Disclaimer tests** (`disclaimer.test.js`) verify the disclaimer section shows the correct text variant based on whether threat indicators were found.
 - **Main trigger tests** (`main.test.js`) verify `onGmailMessage`, `onHomepage`, `onSettings`, and `_extractLinks` — covering trigger wiring, link extraction, mailto/javascript skip rules, and the link cap.
+- **Chrome Extension smoke tests** (`specs/extension/core-globals.test.js`) verify that `_isTrackingPixelAttrs` and `_extractRedirectTarget` — the shared globals the extension content scripts call from `core-bundle.js` — behave correctly across all false-positive filter cases.
 
 ### Setup
 
@@ -417,11 +433,22 @@ Module settings (on/off toggles) are stored with `PropertiesService.getUserPrope
 
 ## Permissions
 
+### Google Workspace Add-on
+
 | OAuth Scope | Reason |
 |---|---|
 | `gmail.addons.execute` | Required to run as a Gmail Add-on |
 | `gmail.readonly` | Read email subject, sender, body, headers, and attachments for analysis |
 | `calendar.readonly` | Required by the Google Workspace Add-ons platform |
+
+### Chrome Extension
+
+| Permission | Reason |
+|---|---|
+| `identity` | `chrome.identity` OAuth flow — requests a `gmail.readonly` token on first use |
+| `storage` | `chrome.storage.sync` for module settings and trust state; `chrome.storage.local` for the 30-day analysis cache |
+| Host permission: `https://mail.google.com/*` | Content scripts run on Gmail pages |
+| Host permission: `https://gmail.googleapis.com/*` | Service worker fetches raw messages via the Gmail REST API |
 
 ---
 
@@ -432,17 +459,18 @@ appsscript.json      Apps Script manifest — scopes, triggers, add-on config
 .clasp.json          CLASP config — scriptId and rootDir → ./src
 src/
   core/              Pure analysis engine — zero Apps Script API references
-    Config.gs          Shared constants, domain lists, pattern groups, and CONFIG thresholds
+    Config.gs          Shared constants, domain lists, pattern groups, CONFIG thresholds,
+                       DETECTION_MODULES registry, and TRUST_KEYS prefixes
     BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
     Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
     CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
     CheckRouting.gs    Module 2 — Email Routing
     CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-    CheckLinks.gs      Module 4 — Suspicious Links
+    CheckLinks.gs      Module 4 — Suspicious Links; exports _extractRedirectTarget()
     CheckUrgency.gs    Module 5 — Urgency & Threat Language
     CheckCredentials.gs  Module 6 — Credential Harvesting
     CheckAttachments.gs  Module 7 — Dangerous Attachments
-    CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
+    CheckHtml.gs       Module 8 — HTML Manipulation; exports _isTrackingPixelAttrs()
   gmail-addon/       Apps Script add-on — triggers, cards, settings, trust state I/O
     Main.gs            Trigger handlers: onGmailMessage, onHomepage, onSettings
     Cards.gs           All CardService card/widget builders
@@ -454,7 +482,44 @@ apps/
   cli/               Command-line analysis tool (Node.js, not pushed to Apps Script)
     forensic-email-cli.js  Analyzes a .eml file and prints a formatted threat report
     package.json
-icons/               Add-on icons (16×16, 48×48, 128×128)
+  chrome-extension/  Chrome Extension (Manifest V3) — Gmail analysis in the browser
+    manifest.json      MV3 manifest — permissions, oauth2 block, content scripts
+    background/
+      service-worker.js  Entry point and message router
+      auth.js            chrome.identity OAuth wrapper with 401-retry logic
+      gmail-api.js       Gmail REST API — messages.get (raw) + threads.get
+      mime-parser.js     postal-mime wrapper — decodes raw base64url messages
+      analyze.js         emailData construction + analyzeEmailLocally call
+      cache.js           chrome.storage.local result cache (30-day TTL, LRU-1000)
+    content/
+      main.js            Bootstraps state detection, sidebar, icons, modifiers,
+                         and storage-change listener for live settings propagation
+      state-detector.js  URL hash + MutationObserver state machine
+      sidebar/           Shadow DOM sidebar — setLoading / setResult / setError /
+                         setModifications / hide API
+      inline/            Inbox-list risk icons — batch cache lookup, queued analysis
+      modifier/
+        pixel-remover.js   Removes 1×1 tracking images from rendered email bodies;
+                           calls _isTrackingPixelAttrs() from core-bundle.js
+        link-rewriter.js   Rewrites redirect-tracker hrefs to real destinations;
+                           calls _extractRedirectTarget() from core-bundle.js
+    popup/             Toolbar popup — sign-in status, open options link
+    options/           Options page — module toggles, DOM mod toggle,
+                       trust list management, sign-out
+    shared/
+      settings.js        chrome.storage.sync wrapper for module toggles and DOM
+                         modification flag (mirrors gmail-addon/Settings.gs)
+      trust-state.js     chrome.storage.sync wrapper for trust state (mirrors
+                         gmail-addon/TrustState.gs); uses TRUST_KEYS from core-bundle.js
+    build/
+      build.mjs          esbuild script — concatenates src/core/*.gs into
+                         core-bundle.js; bundles and copies to dist/
+      package.mjs        Cross-platform zip packager → forensic-email.zip
+      test.mjs           Delegates npm test to the project-level Jest suite
+    store/
+      description.txt    Chrome Web Store listing description
+    dist/              Build output (gitignored) — load as unpacked extension
+icons/               Shared icons (16×16, 48×48, 128×128) — used by add-on and extension
 test-emails/         .eml fixture files used by the test suite (not pushed to Apps Script)
   phishing/          Known phishing and malicious email samples
   legitimate/        Known-good emails for false-positive regression tests
@@ -462,11 +527,42 @@ test-emails/         .eml fixture files used by the test suite (not pushed to Ap
 test-specs/          JSON spec files — one per test scenario (auto-discovered by Jest)
 tests/               Jest test runner and supporting libraries
   specs/             all-specs.test.js, cards.test.js, main.test.js, disclaimer.test.js
+    extension/       Chrome extension smoke tests — _isTrackingPixelAttrs,
+                     _extractRedirectTarget
   lib/               email-loader.js, spec-loader.js, matcher.js
   setup/             context.js — loads core/ files for module tests
                      cards-context.js — loads core/ + gmail-addon/Cards.gs + Settings.gs
                      main-context.js  — loads all src/ files for end-to-end trigger tests
   mocks/             card-service.js, gmail-app.js, properties-service.js, logger.js
+```
+
+---
+
+## Chrome Extension
+
+A Chrome Extension version of Forensic Email runs the same detection engine directly in your browser when you use Gmail on the web. It offers two capabilities the Google Workspace Add-on cannot:
+
+- **Inline risk icons** — a colored dot (gray LOW · yellow MEDIUM · orange HIGH · red CRITICAL) appears next to every conversation row in the Gmail inbox list, not just on the email currently open.
+- **Active DOM cleanup** — tracking pixels (1×1 images) are removed from the rendered email before they load, and redirect-tracker `href`s are rewritten to show the real destination.
+
+All analysis still runs locally — the extension's service worker calls the identical `analyzeEmailLocally()` entry point that the add-on and CLI use, against a message fetched via the Gmail REST API.
+
+### Building and installing
+
+```bash
+cd apps/chrome-extension
+npm install
+npm run build          # produces dist/
+# then: chrome://extensions → Developer mode → Load unpacked → select dist/
+```
+
+A one-time OAuth setup in Google Cloud Console is required to register a Chrome App client ID. See [apps/chrome-extension/README.md](apps/chrome-extension/README.md) for the full walkthrough.
+
+### Packaging
+
+```bash
+cd apps/chrome-extension
+npm run package        # builds dist/ and zips it to forensic-email.zip
 ```
 
 ---

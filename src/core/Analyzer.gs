@@ -52,42 +52,46 @@ function analyzeEmailLocally(emailData, message, mods, trustState) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 function _aggregateRisk(indicators) {
-  // 'allowlisted' and 'info' are tracked for completeness but intentionally
-  // excluded from the roll-up logic. Allowlisted indicators have been reviewed
-  // by the user and confirmed as not a threat. Info indicators are purely
-  // informational observations that carry no risk signal on their own.
-  var counts = { critical: 0, high: 0, medium: 0, low: 0, info: 0, allowlisted: 0 };
+  // 'allowlisted' and 'info' are excluded from the roll-up: allowlisted items
+  // have been reviewed by the user; info items carry no risk signal.
+  var criticalCount = 0;
+  var highCount     = 0;
+  var mediumCount   = 0;
+  var highSum       = 0;
+  var mediumSum     = 0;
+  var lowSum        = 0;
+
   indicators.forEach(function(ind) {
     var s = (ind.severity || 'low').toLowerCase();
-    if (counts.hasOwnProperty(s)) counts[s]++;
+    if (s === 'allowlisted' || s === 'info') return;
+
+    // Look up the per-category weight; unlisted categories default to 1.0.
+    var weight = INDICATOR_WEIGHTS.hasOwnProperty(ind.category)
+      ? INDICATOR_WEIGHTS[ind.category]
+      : 1.0;
+
+    if (s === 'critical') {
+      criticalCount++;
+    } else if (s === 'high') {
+      highCount++;
+      highSum += weight;
+    } else if (s === 'medium') {
+      mediumCount++;
+      mediumSum += weight;
+    } else if (s === 'low') {
+      lowSum += weight;
+    }
   });
 
-  // SPF Warning, DKIM Missing, and DMARC Not Configured are weak standalone
-  // signals that commonly appear together on legitimate but minimally configured
-  // domains. Treat the entire group as a single medium indicator toward the HIGH
-  // threshold, regardless of how many of the three are present.
-  var weakAuthCount = indicators.filter(function(ind) {
-    return (ind.severity || 'low').toLowerCase() === 'medium' &&
-           WEAK_AUTH_CATEGORIES.indexOf(ind.category) !== -1;
-  }).length;
-  var effectiveMedium = weakAuthCount > 0
-    ? (counts.medium - weakAuthCount) + 1
-    : counts.medium;
-
-  // 'Hidden Text' and 'Possible Hidden Text' are two descriptions of the same
-  // underlying signal (concealed content). Treat the whole group as a single low
-  // indicator so that having both does not double-count toward the low >= 3 threshold.
-  var hiddenTextCount = indicators.filter(function(ind) {
-    return (ind.severity || 'low').toLowerCase() === 'low' &&
-           HIDDEN_TEXT_CATEGORIES.indexOf(ind.category) !== -1;
-  }).length;
-  var effectiveLow = hiddenTextCount > 1
-    ? (counts.low - hiddenTextCount) + 1
-    : counts.low;
-
-  if (counts.critical > 0 || counts.high >= 3) return 'CRITICAL';
-  if (counts.high > 0 || effectiveMedium >= 3)  return 'HIGH';
-  if (counts.medium > 0 || effectiveLow >= 3)   return 'MEDIUM';
+  // A single critical indicator always produces CRITICAL.
+  // Accumulated high indicators escalate to CRITICAL when their weighted sum
+  // reaches the threshold (≥ 3 full-weight highs, or more of reduced-weight ones).
+  // A single high indicator always produces at least HIGH; accumulated medium
+  // indicators escalate to HIGH at the threshold.  And so on down the chain.
+  var T = CONFIG.RISK_ESCALATION_THRESHOLD;
+  if (criticalCount > 0 || highSum   >= T) return 'CRITICAL';
+  if (highCount     > 0 || mediumSum >= T) return 'HIGH';
+  if (mediumCount   > 0 || lowSum    >= T) return 'MEDIUM';
   return 'LOW';
 }
 

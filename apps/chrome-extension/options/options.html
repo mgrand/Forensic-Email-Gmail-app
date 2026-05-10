@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Forensic Email — Options</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <h1>Forensic Email</h1>
+
+  <section id="section-modules">
+    <h2>Detection Modules</h2>
+    <div id="module-list"></div>
+    <button id="save-modules">Save</button>
+  </section>
+
+  <section id="section-dom-mod">
+    <h2>DOM Modifications</h2>
+    <label class="fe-toggle">
+      <input type="checkbox" id="dom-mod-toggle">
+      <span class="fe-toggle-text">
+        <span class="fe-toggle-label">Remove tracking pixels and rewrite redirect links</span>
+        <span class="fe-toggle-hint">Cleans up email bodies while viewing — does not affect the analysis results.</span>
+      </span>
+    </label>
+  </section>
+
+  <section id="section-trust">
+    <h2>Trusted Items</h2>
+    <p id="trust-empty" class="fe-empty">No trusted items yet. Trust decisions made while analyzing emails appear here.</p>
+    <ul id="trust-list"></ul>
+  </section>
+
+  <section id="section-account">
+    <h2>Account</h2>
+    <button id="sign-out">Sign out</button>
+  </section>
+
+  <div id="status"></div>
+
+  <!-- core-bundle.js must load first so DETECTION_MODULES and TRUST_KEYS are globals -->
+  <script src="../core-bundle.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

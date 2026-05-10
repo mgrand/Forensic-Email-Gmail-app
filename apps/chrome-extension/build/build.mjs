@@ -32,6 +32,7 @@ for (const dir of [
   join(dist, 'content', 'sidebar'),
   join(dist, 'content', 'inline'),
   join(dist, 'popup'),
+  join(dist, 'options'),
   join(dist, 'icons'),
 ]) {
   mkdirSync(dir, { recursive: true });
@@ -75,17 +76,18 @@ function copyStatic() {
     );
   }
 
-  copyFileSync(join(extRoot, 'popup', 'popup.html'), join(dist, 'popup', 'popup.html'));
-  copyFileSync(join(extRoot, 'popup', 'popup.css'),  join(dist, 'popup', 'popup.css'));
+  copyFileSync(join(extRoot, 'popup',   'popup.html'),   join(dist, 'popup',   'popup.html'));
+  copyFileSync(join(extRoot, 'popup',   'popup.css'),    join(dist, 'popup',   'popup.css'));
+  copyFileSync(join(extRoot, 'options', 'options.html'), join(dist, 'options', 'options.html'));
+  copyFileSync(join(extRoot, 'options', 'options.css'),  join(dist, 'options', 'options.css'));
 
   copyFileSync(
     join(extRoot, 'content', 'sidebar', 'sidebar.html'),
     join(dist, 'content', 'sidebar', 'sidebar.html')
   );
-  copyFileSync(
-    join(extRoot, 'content', 'sidebar', 'sidebar.css'),
-    join(dist, 'content', 'sidebar', 'sidebar.css')
-  );
+  // sidebar.css is bundled into content/main.js via esbuild's text loader
+  // (it lives inside the Shadow DOM, so the manifest's content_scripts.css
+  // is the wrong place for it — those styles would leak into Gmail).
   copyFileSync(
     join(extRoot, 'content', 'inline', 'inline-icons.css'),
     join(dist, 'content', 'inline', 'inline-icons.css')
@@ -99,6 +101,7 @@ const buildOptions = {
     { in: join(extRoot, 'background', 'service-worker.js'), out: 'background/service-worker' },
     { in: join(extRoot, 'content',    'main.js'),           out: 'content/main' },
     { in: join(extRoot, 'popup',      'popup.js'),          out: 'popup/popup' },
+    { in: join(extRoot, 'options',    'options.js'),        out: 'options/options' },
   ],
   bundle: true,
   outdir: dist,
@@ -106,6 +109,9 @@ const buildOptions = {
   format: 'iife',
   target: 'chrome120',
   logLevel: 'info',
+  // Allow JS modules to import .css files as plain strings (used by
+  // content/sidebar/sidebar.js to inject scoped styles into a Shadow DOM).
+  loader: { '.css': 'text' },
 };
 
 // ─── Build or watch ─────────────────────────────────────────────────────────
