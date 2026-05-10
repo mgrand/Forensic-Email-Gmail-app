@@ -221,7 +221,15 @@ var CONFIG = {
   // Email address to which module error reports are sent when a user clicks
   // the "Report this error" button on a Module Error indicator. Pre-filled
   // into the mailto: link constructed by the card builder.
-  SUPPORT_EMAIL: 'forensic-email@markgrand.com'
+  SUPPORT_EMAIL: 'forensic-email@markgrand.com',
+
+  // Weighted-sum threshold for severity escalation in _aggregateRisk().
+  // When the sum of INDICATOR_WEIGHTS values for indicators at one severity
+  // level reaches this value, the overall risk rating escalates to the next
+  // level (low → MEDIUM, medium → HIGH, high → CRITICAL).  With all weights
+  // at their default of 1.0 this is equivalent to the old "3 indicators"
+  // rule; lower-weight indicators require more occurrences to cross it.
+  RISK_ESCALATION_THRESHOLD: 3.0
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -233,16 +241,63 @@ var CONFIG = {
 var SEVERITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowlisted: 5 };
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Risk-aggregation category groups
+// Risk-escalation weights
 // ─────────────────────────────────────────────────────────────────────────────
 
-// Weak authentication categories that are grouped as a single medium signal
-// toward the HIGH threshold in _aggregateRisk().
-var WEAK_AUTH_CATEGORIES = ['SPF Warning', 'DKIM Missing', 'DMARC Not Configured'];
+// Per-category weights used by _aggregateRisk() when computing the weighted
+// sum that determines whether accumulated indicators of one severity level
+// escalate the overall rating to the next level.  A weighted sum ≥
+// CONFIG.RISK_ESCALATION_THRESHOLD triggers escalation.
+//
+// Categories not listed here default to 1.0.  Weights below 1.0 reflect that
+// the indicator appears frequently in legitimate email and therefore carries
+// less diagnostic weight on its own.
+var INDICATOR_WEIGHTS = {
+  // ── Low severity ────────────────────────────────────────────────────────────
+  // Very common in commercial email; almost every marketing message triggers these.
+  'Tracking Pixels':               0.25,
+  'Redirect Tracking URLs':        0.30,
+  'Opaque Redirect Tracking URL':  0.30,
+  'Opaque Marketing Platform Sender': 0.30,
+  // Common in legacy or ESP-delivered content; not inherently malicious.
+  'Unencrypted HTTP Links':        0.40,
+  'Possible Hidden Text':          0.40,  // ambiguous — layout/preheader more likely
+  'Mass Marketing':                0.40,
+  // Unusual but not rare in legitimate forwarding or bulk-mail setups.
+  'Forwarded via Free Email Provider': 0.50,
+  'BCC Recipient':                 0.50,
+  'Hidden Text':                   0.50,
+  'Weak Urgency Signals':          0.50,  // explicitly weak; common in marketing
+  // Slightly stronger signals but still common in benign contexts.
+  'Archive File':                  0.60,
+  'Machine-Generated Sender Address': 0.60,
+  'Excessive Subdomains':          0.70,
 
-// Hidden-text categories that are grouped as a single low signal toward the
-// low >= 3 threshold in _aggregateRisk().
-var HIDDEN_TEXT_CATEGORIES = ['Hidden Text', 'Possible Hidden Text'];
+  // ── Medium severity ──────────────────────────────────────────────────────────
+  // Weak standalone auth signals; many legitimate but minimally configured domains lack these.
+  'SPF Warning':                   0.50,
+  'DKIM Missing':                  0.50,
+  'DMARC Not Configured':          0.50,
+  // Common in legitimate security-notification and ESP-routed email.
+  'Fear / Security Alert':         0.60,
+  'Message-ID Domain Mismatch':    0.60,
+  // More suspicious, but still plausible in legitimate contexts.
+  'DKIM Unaligned Signing Domain': 0.70,
+  'Signature Name Mismatch':       0.70,
+  'Undisclosed Recipients':        0.70,
+  'URL Shorteners':                0.70,
+  'No Authentication Headers':     0.80,
+  // Highly specific to spam / phishing.
+  'Word Salad / Bayesian Poisoning': 0.90,
+  'Macro-Enabled Document':        0.90,
+  'Homograph / Punycode Domains':  0.90,
+  'Pharmaceutical Spam':           0.90,
+
+  // ── High severity ────────────────────────────────────────────────────────────
+  // Could appear in legitimate transaction-confirmation email.
+  'Phone Number in Subject Line':  0.80
+  // All other high-severity indicators default to 1.0.
+};
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Trust property key prefixes
@@ -293,7 +348,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 552;
+var BUILD_NUMBER = 553;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

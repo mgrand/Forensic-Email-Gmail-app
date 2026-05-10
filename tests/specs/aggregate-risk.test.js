@@ -5,18 +5,24 @@
  *
  * Unit tests for _aggregateRisk() in Analyzer.gs.
  *
+ * Risk escalation uses a weighted sum: each indicator contributes its
+ * INDICATOR_WEIGHTS value (default 1.0) to its severity level's running
+ * total.  When a level's weighted sum reaches CONFIG.RISK_ESCALATION_THRESHOLD
+ * (3.0) it escalates to the next level.  A single indicator of any severity
+ * still immediately produces at least that severity's rating.
+ *
  * Covers:
  *   - Baseline behavior (no weak-auth indicators)
  *   - Each weak-auth indicator alone (SPF Warning, DKIM Missing, DMARC Not Configured)
  *   - All three pairs of weak-auth indicators
- *   - All three weak-auth indicators together (table case 1)
- *   - All three + 1 other medium (table case 2)
- *   - All three + 2 other mediums (table case 3)
- *   - Single weak-auth + 2 other mediums (table case 4)
- *   - Single weak-auth alone (table case 5)
+ *   - All three weak-auth indicators together
+ *   - All three + 1 other medium
+ *   - All three + 2 other mediums (reaches HIGH via weighted sum)
+ *   - Single weak-auth + 2 other mediums (does NOT reach HIGH — sum < 3.0)
+ *   - Single weak-auth alone
  *   - Weak-auth mixed with high / critical indicators
  *   - Allowlisted weak-auth indicators (excluded from roll-up)
- *   - Hidden Text + Possible Hidden Text grouping (counted as 1 low toward threshold)
+ *   - Hidden Text / Possible Hidden Text weights (each has its own weight < 1.0)
  */
 
 const { createAnalyzerContext } = require('../setup/context');
@@ -62,12 +68,13 @@ describe('_aggregateRisk()', function () {
       ])).toBe('LOW');
     });
 
-    test('3 lows → MEDIUM', function () {
+    test('3 lows (weighted sum 1.35) → LOW', function () {
+      // Archive File(0.6) + Tracking Pixels(0.25) + Hidden Text(0.5) = 1.35 < 3.0
       expect(ctx._aggregateRisk([
         ind('low', 'Archive File'),
         ind('low', 'Tracking Pixels'),
         ind('low', 'Hidden Text'),
-      ])).toBe('MEDIUM');
+      ])).toBe('LOW');
     });
 
     test('1 non-auth medium → MEDIUM', function () {
@@ -81,12 +88,13 @@ describe('_aggregateRisk()', function () {
       ])).toBe('MEDIUM');
     });
 
-    test('3 non-auth mediums → HIGH', function () {
+    test('3 non-auth mediums (weighted sum 2.7) → MEDIUM', function () {
+      // Urgency Tactics(1.0) + URL Shorteners(0.7) + Reply-To Mismatch(1.0) = 2.7 < 3.0
       expect(ctx._aggregateRisk([
         ind('medium', OTHER),
         ind('medium', 'URL Shorteners'),
         ind('medium', 'Reply-To Mismatch'),
-      ])).toBe('HIGH');
+      ])).toBe('MEDIUM');
     });
 
     test('1 high → HIGH', function () {
@@ -185,7 +193,8 @@ describe('_aggregateRisk()', function () {
 
   describe('all three weak-auth + other medium indicators', function () {
 
-    test('all three + 1 other medium → MEDIUM (table case 2, effectiveMedium = 2)', function () {
+    test('all three + 1 other medium → MEDIUM (weighted sum 2.5)', function () {
+      // SPF(0.5) + DKIM(0.5) + DMARC(0.5) + Urgency Tactics(1.0) = 2.5 < 3.0
       expect(ctx._aggregateRisk([
         ind('medium', SPF),
         ind('medium', DKIM),
@@ -194,7 +203,8 @@ describe('_aggregateRisk()', function () {
       ])).toBe('MEDIUM');
     });
 
-    test('all three + 2 other mediums → HIGH (table case 3, effectiveMedium = 3)', function () {
+    test('all three + 2 other mediums → HIGH (weighted sum 3.2)', function () {
+      // SPF(0.5) + DKIM(0.5) + DMARC(0.5) + Urgency Tactics(1.0) + URL Shorteners(0.7) = 3.2 ≥ 3.0
       expect(ctx._aggregateRisk([
         ind('medium', SPF),
         ind('medium', DKIM),
@@ -206,35 +216,39 @@ describe('_aggregateRisk()', function () {
 
   });
 
-  // ── Weak-auth: single indicator + other mediums (table case 4) ───────────
+  // ── Weak-auth: single indicator + other mediums ───────────────────────────
 
   describe('single weak-auth + other medium indicators', function () {
 
-    test('SPF Warning + 2 other mediums → HIGH (table case 4, effectiveMedium = 3)', function () {
+    test('SPF Warning + 2 other mediums → MEDIUM (weighted sum 2.2)', function () {
+      // SPF(0.5) + Urgency Tactics(1.0) + URL Shorteners(0.7) = 2.2 < 3.0
       expect(ctx._aggregateRisk([
         ind('medium', SPF),
         ind('medium', OTHER),
         ind('medium', 'URL Shorteners'),
-      ])).toBe('HIGH');
+      ])).toBe('MEDIUM');
     });
 
-    test('DKIM Missing + 2 other mediums → HIGH (effectiveMedium = 3)', function () {
+    test('DKIM Missing + 2 other mediums → MEDIUM (weighted sum 2.2)', function () {
+      // DKIM(0.5) + Urgency Tactics(1.0) + URL Shorteners(0.7) = 2.2 < 3.0
       expect(ctx._aggregateRisk([
         ind('medium', DKIM),
         ind('medium', OTHER),
         ind('medium', 'URL Shorteners'),
-      ])).toBe('HIGH');
+      ])).toBe('MEDIUM');
     });
 
-    test('DMARC Not Configured + 2 other mediums → HIGH (effectiveMedium = 3)', function () {
+    test('DMARC Not Configured + 2 other mediums → MEDIUM (weighted sum 2.2)', function () {
+      // DMARC(0.5) + Urgency Tactics(1.0) + URL Shorteners(0.7) = 2.2 < 3.0
       expect(ctx._aggregateRisk([
         ind('medium', DMARC),
         ind('medium', OTHER),
         ind('medium', 'URL Shorteners'),
-      ])).toBe('HIGH');
+      ])).toBe('MEDIUM');
     });
 
-    test('SPF Warning + 1 other medium → MEDIUM (effectiveMedium = 2)', function () {
+    test('SPF Warning + 1 other medium → MEDIUM (weighted sum 1.5)', function () {
+      // SPF(0.5) + Urgency Tactics(1.0) = 1.5; 2 mediums present so mediumCount > 0
       expect(ctx._aggregateRisk([
         ind('medium', SPF),
         ind('medium', OTHER),
@@ -267,30 +281,32 @@ describe('_aggregateRisk()', function () {
 
   });
 
-  // ── Hidden Text / Possible Hidden Text grouping ───────────────────────────
+  // ── Hidden Text / Possible Hidden Text weights ────────────────────────────
   //
-  // Both categories describe the same underlying signal (concealed content).
-  // When both are present they count as 1 low indicator, not 2, so they cannot
-  // tip a 1-low email to MEDIUM on their own.
+  // Both categories have reduced weights (Hidden Text: 0.5, Possible Hidden
+  // Text: 0.4) because they appear frequently in legitimate commercial email.
+  // Even in combination with other common low-weight indicators they rarely
+  // reach the 3.0 escalation threshold.
 
-  describe('hidden-text grouping (Hidden Text + Possible Hidden Text = 1 low)', function () {
+  describe('hidden-text weights (Hidden Text 0.5, Possible Hidden Text 0.4)', function () {
 
-    test('Hidden Text alone → LOW', function () {
+    test('Hidden Text alone → LOW (0.5)', function () {
       expect(ctx._aggregateRisk([ind('low', 'Hidden Text')])).toBe('LOW');
     });
 
-    test('Possible Hidden Text alone → LOW', function () {
+    test('Possible Hidden Text alone → LOW (0.4)', function () {
       expect(ctx._aggregateRisk([ind('low', 'Possible Hidden Text')])).toBe('LOW');
     });
 
-    test('Hidden Text + Possible Hidden Text → LOW (group counts as 1, not 2)', function () {
+    test('Hidden Text + Possible Hidden Text → LOW (0.9)', function () {
       expect(ctx._aggregateRisk([
         ind('low', 'Hidden Text'),
         ind('low', 'Possible Hidden Text'),
       ])).toBe('LOW');
     });
 
-    test('Hidden Text + Possible Hidden Text + 1 other low → LOW (effectiveLow = 2)', function () {
+    test('Hidden Text + Possible Hidden Text + Tracking Pixels → LOW (1.15)', function () {
+      // 0.5 + 0.4 + 0.25 = 1.15 < 3.0
       expect(ctx._aggregateRisk([
         ind('low', 'Hidden Text'),
         ind('low', 'Possible Hidden Text'),
@@ -298,29 +314,32 @@ describe('_aggregateRisk()', function () {
       ])).toBe('LOW');
     });
 
-    test('Hidden Text + Possible Hidden Text + 2 other lows → MEDIUM (effectiveLow = 3)', function () {
+    test('Hidden Text + Possible Hidden Text + Tracking Pixels + Archive File → LOW (1.75)', function () {
+      // 0.5 + 0.4 + 0.25 + 0.6 = 1.75 < 3.0
       expect(ctx._aggregateRisk([
         ind('low', 'Hidden Text'),
         ind('low', 'Possible Hidden Text'),
         ind('low', 'Tracking Pixels'),
         ind('low', 'Archive File'),
-      ])).toBe('MEDIUM');
+      ])).toBe('LOW');
     });
 
-    test('Hidden Text alone + 2 other lows → MEDIUM (single instance counts normally)', function () {
+    test('Hidden Text + Tracking Pixels + Archive File → LOW (1.35)', function () {
+      // 0.5 + 0.25 + 0.6 = 1.35 < 3.0
       expect(ctx._aggregateRisk([
         ind('low', 'Hidden Text'),
         ind('low', 'Tracking Pixels'),
         ind('low', 'Archive File'),
-      ])).toBe('MEDIUM');
+      ])).toBe('LOW');
     });
 
-    test('Possible Hidden Text alone + 2 other lows → MEDIUM (single instance counts normally)', function () {
+    test('Possible Hidden Text + Tracking Pixels + Archive File → LOW (1.25)', function () {
+      // 0.4 + 0.25 + 0.6 = 1.25 < 3.0
       expect(ctx._aggregateRisk([
         ind('low', 'Possible Hidden Text'),
         ind('low', 'Tracking Pixels'),
         ind('low', 'Archive File'),
-      ])).toBe('MEDIUM');
+      ])).toBe('LOW');
     });
 
   });
@@ -346,7 +365,9 @@ describe('_aggregateRisk()', function () {
       ])).toBe('MEDIUM');
     });
 
-    test('all three allowlisted + 3 other mediums → HIGH (allowlisted do not reduce other counts)', function () {
+    test('all three allowlisted + 3 other mediums → MEDIUM (allowlisted excluded; weighted sum 2.7)', function () {
+      // Allowlisted indicators contribute nothing. Urgency Tactics(1.0) + URL Shorteners(0.7)
+      // + Reply-To Mismatch(1.0) = 2.7 < 3.0, so result stays MEDIUM.
       expect(ctx._aggregateRisk([
         ind('allowlisted', SPF),
         ind('allowlisted', DKIM),
@@ -354,7 +375,7 @@ describe('_aggregateRisk()', function () {
         ind('medium', OTHER),
         ind('medium', 'URL Shorteners'),
         ind('medium', 'Reply-To Mismatch'),
-      ])).toBe('HIGH');
+      ])).toBe('MEDIUM');
     });
 
   });

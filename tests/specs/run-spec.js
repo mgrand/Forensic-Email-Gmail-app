@@ -189,5 +189,26 @@ module.exports = function runSpec(specFilePath) {
         }
       }); // describe module
     }); // forEach module key
+
+    // Optional top-level risk-rating assertion: runs analyzeEmailLocally with
+    // all modules enabled and verifies the aggregated risk rating.
+    if (spec.riskRating) {
+      test('overall risk rating is ' + spec.riskRating, function () {
+        var ctx  = createAnalyzerContext();
+        var mods = {
+          auth: true, routing: true, typosquatting: true, links: true,
+          urgency: true, credentials: true, attachments: true, html: true
+        };
+        var trustState = buildTrustState(spec.userProperties);
+        var result = ctx.analyzeEmailLocally(emailData, msgMock, mods, trustState);
+        if (result.riskRating !== spec.riskRating) {
+          throw new Error(
+            'Expected risk rating "' + spec.riskRating + '" but got "' + result.riskRating + '".\n' +
+            'Indicators:\n' + JSON.stringify(result.indicators, null, 2)
+          );
+        }
+      });
+    }
+
   }); // describe spec
 };
