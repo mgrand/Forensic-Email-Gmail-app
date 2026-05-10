@@ -429,20 +429,30 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   var saladRaw;
   if (htmlBody) {
     // Block-level and table-cell closing tags mark paragraph boundaries.
-    // <br> is an inline line break — treat it as a space so that <br>-separated
-    // text (e.g. Bayesian poisoning injected directly into <body> without block
-    // structure) stays in one paragraph rather than fragmenting into many tiny
-    // ones. The HTML source often has a literal newline after each <br> tag;
-    // replacing <br> with \n would compound that into \n\n (a paragraph break),
-    // which would incorrectly split the poisoning text into short fragments that
-    // each fall below the minimum word count.
+    // HTML comments are stripped first (before tag removal) because a comment
+    // containing inner HTML tags (e.g. a <a href="..."> inside <!--...-->) is
+    // not fully removed by the generic <[^>]+> pass — the pass stops at the
+    // first > inside the comment, leaking the remaining text as phantom content.
+    // Stripping comments early prevents this leakage and avoids comment content
+    // (e.g. duplicate policy text encoded as a conditional comment) from
+    // inflating paragraph word counts or skewing lexical statistics.
+    //
+    // Two consecutive <br> tags (with only whitespace between them) mark a
+    // paragraph boundary regardless of whether the email source contains a
+    // literal newline between them. A single <br> is an inline line break —
+    // treat it as a space so that <br>-separated text (e.g. Bayesian poisoning
+    // injected directly into <body> without block structure) stays in one
+    // paragraph rather than fragmenting into many tiny ones that each fall
+    // below the minimum word count.
     saladRaw = htmlBody
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
       // Strip textarea tags without substituting whitespace so their contents
       // flow into the surrounding paragraph rather than forming isolated fragments.
       .replace(/<\/?textarea\b[^>]*>/gi, '')
       .replace(/<\/(?:p|div|td|th|li|blockquote|h[1-6]|section|article|header|footer|main)\b[^>]*>/gi, '\n\n')
+      .replace(/(?:<br\b[^>]*>\s*){2,}/gi, '\n\n')
       .replace(/<br\b[^>]*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ');
   } else {

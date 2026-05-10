@@ -1,0 +1,10 @@
+{
+  "email": "legitimate/Your Flight Receipt - MARK DAVID GRAND 29AUG26.eml",
+  "_description": "Delta Air Lines flight receipt — Canadian bilingual policy text (English + French) with HTML comment duplicate must not trigger Word Salad",
+  "modules": {
+    "auth": { "noIndicators": true },
+    "html": {
+      "absentCategories": ["Word Salad / Bayesian Poisoning"]
+    }
+  }
+}
