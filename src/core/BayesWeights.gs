@@ -120,8 +120,12 @@ var BAYES_PRIZE_SCAM_WEIGHTS = {
   // Award / journalism contexts — "Nobel Peace Prize winner" or "Nobel Prize winner"
   // in news digests triggers prize_winner (2.5) + prize (2.0) + winner (1.5) = 6.0;
   // these suppressors bring the score below the strong threshold.
-  'peace_prize':   -4.0,  // Nobel Peace Prize — award context, never scam language
-  'nobel_prize':   -4.0,  // Nobel Prize — award context, never scam language
+  'peace_prize':    -4.0,  // Nobel Peace Prize — award context, never scam language
+  'nobel_prize':    -4.0,  // Nobel Prize — award context, never scam language
+  'pulitzer_prize': -4.0,  // Pulitzer Prize — journalism award, never scam language
+  // Sports / news-digest context — "NBA draft lottery" triggers lottery (2.5) +
+  // winner (1.5) = 4.0 when a separate sports item mentions a pick or game winner.
+  'draft_lottery':  -3.0,  // sports draft context — never prize/lottery scam language
 
   // Legitimate-sweepstakes regulatory disclosures (FTC-required) — scammers
   // omit these because they undermine the "you've already won" deception
