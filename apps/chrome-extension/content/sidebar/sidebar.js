@@ -114,33 +114,22 @@ function formatCategory(cat) {
   return cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function findRail() {
-  return document.querySelector('[role="complementary"]');
-}
-
 function attachHost(host) {
-  const rail = findRail();
-  if (rail) {
-    rail.prepend(host);
-    host.dataset.feMode = 'rail';
-    host.style.cssText = 'display:block; margin:0; padding:0;';
-  } else {
-    host.dataset.feMode = 'fixed';
-    host.style.cssText = [
-      'display:block',
-      'position:fixed',
-      'top:80px',
-      'right:8px',
-      'width:320px',
-      'max-height:calc(100vh - 100px)',
-      'overflow-y:auto',
-      'z-index:2147483600',
-      'background:#fff',
-      'box-shadow:0 2px 8px rgba(0,0,0,0.2)',
-      'border-radius:4px',
-    ].join(';');
-    document.body.appendChild(host);
-  }
+  host.dataset.feMode = 'fixed';
+  host.style.cssText = [
+    'display:block',
+    'position:fixed',
+    'top:80px',
+    'right:8px',
+    'width:320px',
+    'max-height:calc(100vh - 100px)',
+    'overflow-y:auto',
+    'z-index:2147483600',
+    'background:#fff',
+    'box-shadow:0 2px 8px rgba(0,0,0,0.2)',
+    'border-radius:4px',
+  ].join(';');
+  document.body.appendChild(host);
 }
 
 export function mountSidebar() {
