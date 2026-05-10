@@ -161,6 +161,60 @@ export function mountSidebar() {
 
   function clear() { root.replaceChildren(); }
 
+  function clamp(v, lo, hi) {
+    return Math.max(lo, Math.min(hi, v));
+  }
+
+  // Wires pointer-event drag handling between the host element (the fixed
+  // div in document.body) and a handle inside the Shadow DOM. The host is
+  // re-anchored from right-edge to left-edge on the first drag so the math
+  // stays simple. At least 40 px of the sidebar is kept on-screen so a
+  // dragged sidebar can never disappear off the viewport entirely.
+  function makeDraggable(hostEl, handle) {
+    let dragging  = false;
+    let startX    = 0, startY    = 0;
+    let startTop  = 0, startLeft = 0;
+
+    handle.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      if (e.target.closest('.fe-close')) return;
+
+      const r = hostEl.getBoundingClientRect();
+      startTop  = r.top;
+      startLeft = r.left;
+      startX    = e.clientX;
+      startY    = e.clientY;
+
+      hostEl.style.left  = startLeft + 'px';
+      hostEl.style.top   = startTop  + 'px';
+      hostEl.style.right = 'auto';
+
+      dragging = true;
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+
+    handle.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const w  = hostEl.offsetWidth;
+      const minVisible = 40;
+      const newLeft = clamp(startLeft + dx, minVisible - w, window.innerWidth - minVisible);
+      const newTop  = clamp(startTop  + dy, 0, window.innerHeight - minVisible);
+      hostEl.style.left = newLeft + 'px';
+      hostEl.style.top  = newTop  + 'px';
+    });
+
+    function endDrag(e) {
+      if (!dragging) return;
+      dragging = false;
+      try { handle.releasePointerCapture(e.pointerId); } catch { /* already released */ }
+    }
+    handle.addEventListener('pointerup',     endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+  }
+
   function renderHeader(subtitle) {
     const closeBtn = el('button', {
       className: 'fe-close',
@@ -185,20 +239,24 @@ export function mountSidebar() {
     ensureAttached();
     show();
     clear();
+    const header = renderHeader('Analyzing…');
     root.append(
-      renderHeader('Analyzing…'),
+      header,
       el('div', { className: 'fe-status', text: 'Analyzing email…' }),
     );
+    makeDraggable(host, header);
   }
 
   function setError(message) {
     ensureAttached();
     show();
     clear();
+    const header = renderHeader('Error');
     root.append(
-      renderHeader('Error'),
+      header,
       el('div', { className: 'fe-error', text: message || 'Unknown error.' }),
     );
+    makeDraggable(host, header);
   }
 
   function buildTrustSwitch(def, ind) {
@@ -498,12 +556,14 @@ export function mountSidebar() {
       }
     }
 
+    const header = renderHeader(subtitle);
     root.append(
-      renderHeader(subtitle),
+      header,
       riskSection,
       indicatorsSection,
       buildLegalSection(indicators.length > 0),
     );
+    makeDraggable(host, header);
   }
 
   // Creates or updates the Modifications section in the current result view.

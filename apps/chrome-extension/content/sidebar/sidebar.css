@@ -25,7 +25,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 4px;
+  margin: -12px -12px 8px;
+  padding: 10px 12px;
+  background: #f1f3f4;
+  border-radius: 4px 4px 0 0;
+  cursor: move;
+  user-select: none;
+  touch-action: none;
 }
 .fe-header img {
   width: 24px;
