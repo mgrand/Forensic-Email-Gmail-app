@@ -20,6 +20,7 @@ let observer      = null;
 let debounceTimer = null;
 const pendingQueue = []; // thread IDs awaiting analysis
 let inFlight      = 0;
+const inFlightSet = new Set();  // thread IDs currently being analyzed
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -121,6 +122,7 @@ async function drainQueue() {
 }
 
 async function analyzeThread(threadId) {
+  inFlightSet.add(threadId);
   try {
     const response = await sendMessage({ type: 'ANALYZE_THREAD', threadId });
     const row = findRow(threadId);
@@ -133,6 +135,28 @@ async function analyzeThread(threadId) {
   } catch {
     const row = findRow(threadId);
     if (row) clearDotCell(row);
+  } finally {
+    inFlightSet.delete(threadId);
+  }
+}
+
+// Walks every SEEN row and resets the ones whose dot has gone missing or is
+// still pulsing. Gmail re-renders rows on navigation back from an email and
+// strips our injected <td.fe-dot-cell>, but the SEEN_ATTR on the <tr> itself
+// survives — so without this sweep, processRows would skip those rows
+// permanently and they'd stay dot-less until a full page refresh. Rows whose
+// analysis is still in flight are left alone so the response can land.
+function _resetIncompleteRows() {
+  const rows = document.querySelectorAll('tr[' + SEEN_ATTR + ']');
+  for (const row of rows) {
+    const tid = row.getAttribute(SEEN_ATTR);
+    if (inFlightSet.has(tid)) continue;
+    const dot = row.querySelector('.fe-risk-dot');
+    const isComplete = dot && !dot.classList.contains('fe-risk-dot-analyzing');
+    if (!isComplete) {
+      row.removeAttribute(SEEN_ATTR);
+      clearDotCell(row);
+    }
   }
 }
 
@@ -186,6 +210,7 @@ function scheduleProcess() {
 
 export function startInlineIcons() {
   active = true;
+  _resetIncompleteRows();
   processRows();
 
   if (!observer) {
@@ -194,9 +219,9 @@ export function startInlineIcons() {
   }
 }
 
-// Pauses processing when the user navigates away from the inbox list.
-// Dots already rendered are left in place; Gmail replaces row elements when
-// switching folders, so SEEN_ATTR markers are naturally cleaned up.
+// Pauses processing when the user navigates away from the inbox list. Dots
+// already rendered are left in place; rows that were never analyzed are
+// recovered on the next startInlineIcons via _resetIncompleteRows.
 export function stopInlineIcons() {
   active = false;
   pendingQueue.length = 0;
