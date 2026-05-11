@@ -479,6 +479,11 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
   var saladParas = saladSource.split(/\n[ \t]*\n+/);
   for (var pi = 0; pi < saladParas.length; pi++) {
+    // RFC 3676 defines "-- " (two dashes, one space) as the email signature
+    // separator. Paragraphs beginning with this marker are author-chosen
+    // biographical or contact text, not injected Bayesian poisoning. Stop
+    // analysis here — everything from the signature onward is legitimate.
+    if (/^\s*-- /.test(saladParas[pi])) break;
     var sigs = _wordSaladSignals(saladParas[pi]);
     if (!sigs || sigs.contentCount < CONFIG.WORD_SALAD_MIN_WORDS) continue;
     if (_wordSaladVotes(sigs) >= CONFIG.WORD_SALAD_MIN_VOTES) {
