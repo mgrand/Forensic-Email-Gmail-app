@@ -53,6 +53,12 @@ var BAYES_URGENCY_TACTICS_WEIGHTS = {
   'receipt':      -0.8,
   'sincerely':    -0.5,
   'regards':      -0.3,
+  // "within 24 hours prior to" is scheduling language in booking/appointment
+  // confirmations (e.g. "access instructions sent within 24 hours prior to your
+  // stay"), not urgency language.  The negative trigram cancels the positive
+  // within_24_hours weight so the indicator only fires when a plain deadline
+  // framing ("verify within 24 hours") appears without a preceding qualifier.
+  '24_hours_prior': -2.5,
 };
 
 // ─────────────────────────────────────────────────────────────────────────────

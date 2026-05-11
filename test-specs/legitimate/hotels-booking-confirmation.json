@@ -1,0 +1,9 @@
+{
+  "email": "legitimate/Hotel Your Apartment Clifton House sent you a message.eml",
+  "_description": "Hotels.com booking confirmation — 'within 24 hours prior to your stay' is scheduling language, not urgency; must not trigger Urgency Tactics",
+  "modules": {
+    "urgency": {
+      "absentCategories": ["Urgency Tactics"]
+    }
+  }
+}

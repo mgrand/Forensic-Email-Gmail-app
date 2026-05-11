@@ -1,0 +1,1433 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5d9c:b0:50f:aea5:c785 with SMTP id fu28csp1530389qtb;
+        Sun, 10 May 2026 19:08:28 -0700 (PDT)
+X-Received: by 2002:a05:620a:1989:b0:8ef:b8ea:ef2b with SMTP id af79cd13be357-909102449c3mr1073553585a.29.1778465308220;
+        Sun, 10 May 2026 19:08:28 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778465308; cv=none;
+        d=google.com; s=arc-20240605;
+        b=IHjlg0Zpjs7USu3VF4P4FB0XxI3+ZUf6UsCF9epSGRMJbGZNk2WmfFJPuNOPLmLhND
+         Q5Q8tnuyZktcKiSI+aSlSdrY9FjuR9KdfIJCo1kt5pSFS66pXGwHLWknuwNIXdzWDlH8
+         fi1gKQer21LgDZofleByIAwl0M/TqgM7BFe/bPpqwULxd6tQNRUooCw8F6Iwp5Cg/gDp
+         PjmNJ3HHjr6pU1WQkJHvA0de3dbFi9Lal4eN27x7GbqxL9UM7tUdf5eYhtTGFvX+z1Bj
+         0EyZPR/7njemvgQ1EjpU7bmM79RNcR0x0J6urQO7Tm4oSoRPlbLcnou9SzVLLn4F6uDT
+         DhMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:from:subject:mime-version:date:sender:dkim-signature:message-id;
+        bh=YYyoKpeDy10edf7Lb/CVpjyum9J+pujZxdcMf/dkSvc=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=IjM4Wrs3gdc0MrgCA0pDHJDB7bMr025Ex3sgLVHPqlPQ08uhBKyreDe3m+azGXg+Xo
+         e7/XgqEhSUyiPvr/DMEl9Qj/DNGIKBUkwa9VKSCz5MRG8dIF4pt9IzEB+Wxl0lldXumZ
+         MWt4SarcIQts3uMZ+G4durEKWpSbAihwseBssXbN2WglDgD9eWXoUDat1VxtIMHameXk
+         VqJ4313xm8ZVM/kIaExpM4MonC63jmVKjz9P+0f2Bfd5Gz5uoMD+79PO3nuj/79ZIFsi
+         6Yd32/FmAILt0qjJCAjG5e1ZofDkBI0DlVQ6afrmJUxaCskv51mO/5waPaAl62lNsEL7
+         Koow==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@chat.hotels.com header.s=smtp header.b=fC7jUU7Z;
+       spf=pass (google.com: domain of bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com designates 204.220.183.8 as permitted sender) smtp.mailfrom="bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=chat.hotels.com
+Return-Path: <bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com>
+Received: from k8.k3ae2098.use4.send.mailgun.net (k8.k3ae2098.use4.send.mailgun.net. [204.220.183.8])
+        by mx.google.com with UTF8SMTPS id af79cd13be357-907b8f96e3csi936622785a.0.2026.05.10.19.08.27
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 10 May 2026 19:08:28 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com designates 204.220.183.8 as permitted sender) client-ip=204.220.183.8;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@chat.hotels.com header.s=smtp header.b=fC7jUU7Z;
+       spf=pass (google.com: domain of bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com designates 204.220.183.8 as permitted sender) smtp.mailfrom="bounce+394e08.477189-mgrand=markgrand.com@chat.hotels.com";
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=chat.hotels.com
+Message-ID: <6a013a1c.050a0220.37cff6.6091SMTPIN_ADDED_BROKEN@mx.google.com>
+X-Google-Original-Message-ID: <1778465306932.cid.f16cd6bc-8d7a-4615-a10a-a8c746b26f51@chat.hotels.com>>
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=chat.hotels.com; q=dns/txt; s=smtp; t=1778465306; x=1778472506;
+ h=Message-Id: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: Sender: Sender;
+ bh=YYyoKpeDy10edf7Lb/CVpjyum9J+pujZxdcMf/dkSvc=;
+ b=fC7jUU7ZltQob95H/IMUxa22EKAC4FDRCswU5pqExLzmS4m1eSggWuyaHCYHRzusFGhnmgKJlBXAgTn9DTckqRiW9L5zwnCxGcjm6y5RuZizOzW8oCI59Uajkk5gKoJEnptTeVhs73IHgbSSl9o8eq5vma7nrmT91CJJQP1dWBs=
+X-Mailgun-Sid: WyJhZWQ4NyIsIm1ncmFuZEBtYXJrZ3JhbmQuY29tIiwiNDc3MTg5Il0=
+Received: by 79c5783f1d2285166602ca5c6380b3be5129563789a59fd199ddc27721eaec8c with HTTP
+ id 6a013a1a01378b18bafe4c1c; Mon, 11 May 2026 02:08:26 GMT
+X-Mailgun-Sending-Ip: 204.220.183.8
+Sender: reservations_v2_htwm0f81@chat.hotels.com
+Date: Mon, 11 May 2026 02:08:26 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="ed80a3ddbe98de892056c593ffd8c05eafc67afdba164c7bc2f1acd237f8"
+Subject: Hotel Your Apartment Clifton House sent you a message
+From: Hotels reservations <reservations_v2_htwm0f81@chat.hotels.com>
+To: mgrand@markgrand.com
+
+--ed80a3ddbe98de892056c593ffd8c05eafc67afdba164c7bc2f1acd237f8
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www=
+=2Ew3.org/TR/xhtml1/DTD/xhtml1-transit=
+ional.dtd"> <html xmlns=3D"http://www.w=
+3.org/1999/xhtml"xmlns:v=3D"urn:schemas-microsoft-com:vml"xmlns:o=3D"urn:sc=
+hemas-microsoft-com:office:office"> <head> <!--[if gte mso 9]>
+<xml>
+  <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+</xml>
+<![endif]--> <meta http-equiv=3D"Content-Type"content=3D"text/html; charset=
+=3DUTF-8"> <meta name=3D"viewport"content=3D"width=3Ddevice-width,initial-s=
+cale=3D1"> <meta name=3D"x-apple-disable-message-reformatting"> <!--[if !ms=
+o]><!--><meta http-equiv=3D"X-UA-Compatible"content=3D"IE=3Dedge"><!--<![en=
+dif]--> <title></title> <style type=3D"text/css">@media only screen and (mi=
+n-width:620px){.u-row{width:600px!important}.u-row .u-col{vertical-align:to=
+p}.u-row .u-col-33p33{width:199.98px!important}.u-row .u-col-50{width:300px=
+!important}.u-row .u-col-100{width:600px!important}}@media (max-width:620px=
+){.u-row-container{max-width:100%!important;padding-left:0!important;paddin=
+g-right:0!important}.u-row .u-col{min-width:320px!important;max-width:100%!=
+important;display:block!important}.u-row{width:100%!important}.u-col{width:=
+100%!important}.u-col>div{margin:0 auto}}body{margin:0;padding:0}table,td,t=
+r{vertical-align:top;border-collapse:collapse}p{margin:0}.ie-container tabl=
+e,.mso-container table{table-layout:fixed}*{line-height:inherit}a[x-apple-d=
+ata-detectors=3Dtrue]{color:inherit!important;text-decoration:none!importan=
+t}table,td{color:#000}#u_body a{color:inherit;text-decoration:underline}@me=
+dia (max-width:480px){#u_content_text_2 .v-font-size{font-size:19px!importa=
+nt}#u_content_text_50 .v-text-align{text-align:left!important}}</style>=20
+<script>(window.BOOMR_mq=3Dwindow.BOOMR_mq||[]).push(["addVar",{"rua.upush"=
+:"false","rua.cpush":"false","rua.upre":"false","rua.cpre":"false","rua.upr=
+l":"false","rua.cprl":"false","rua.cprf":"false","rua.trans":"","rua.cook":=
+"false","rua.ims":"false","rua.ufprl":"false","rua.cfprl":"false","rua.isux=
+p":"false","rua.texp":"norulematch","rua.ceh":"false","rua.ueh":"false","ru=
+a.ieh.st":"0"}]);</script>
+                                <script>!function(a){var e=3D"https://s.go-=
+mpulse.net/boomerang/",t=3D"addEventListener";if(""=3D=3D"True")a.BOOMR_con=
+fig=3Da.BOOMR_config||{},a.BOOMR_config.PageParams=3Da.BOOMR_config.PagePar=
+ams||{},a.BOOMR_config.PageParams.pci=3D!0,e=3D"https://s2.go-mpulse.net/bo=
+omerang/";if(window.BOOMR_API_key=3D"PWKT9-MTBJP-FRGTU-6QGN8-MBLAC",functio=
+n(){function n(e){a.BOOMR_onload=3De&&e.timeStamp||(new Date).getTime()}if(=
+!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=3Da.BOOMR||{}=
+,a.BOOMR.snippetExecuted=3D!0;var i,_,o,r=3Ddocument.createElement("iframe"=
+);if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n)=
+;r.src=3D"javascript:void(0)",r.title=3D"",r.role=3D"presentation",(r.frame=
+Element||r).style.cssText=3D"width:0;height:0;border:0;display:none;",o=3Dd=
+ocument.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);tr=
+y{_=3Dr.contentWindow.document}catch(O){i=3Ddocument.domain,r.src=3D"javasc=
+ript:var d=3Ddocument.open();d.domain=3D'"+i+"';void(0);",_=3Dr.contentWind=
+ow.document}_.open()._l=3Dfunction(){var a=3Dthis.createElement("script");i=
+f(i)this.domain=3Di;a.id=3D"boomr-if-as",a.src=3De+"PWKT9-MTBJP-FRGTU-6QGN8=
+-MBLAC",BOOMR_lstart=3D(new Date).getTime(),this.body.appendChild(a)},_.wri=
+te("<bo"+'dy onload=3D"document._l();">'),_.close()}}(),"".length>0)if(a&&"=
+performance"in a&&a.performance&&"function"=3D=3Dtypeof a.performance.setRe=
+sourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!functio=
+n(){if(BOOMR=3Da.BOOMR||{},BOOMR.plugins=3DBOOMR.plugins||{},!BOOMR.plugins=
+=2EAK){var e=3D""=3D=3D"true"?1:0,t=3D"",n=
+=3D"elnnrcvydozja2qbhimq-f-92f55d83=
+8-clientnsv4-s.akamaihd.net",i=3D"false"=3D=3D"true"?2:1,_=3D{"ak.v":"41","=
+ak.cp":"1704178","ak.ai":parseInt("1200671",10),"ak.ol":"0","ak.cr":8,"ak.i=
+pv":4,"ak.proto":"http/1.1","ak.rid":"73c7e6c5","ak.r":51264,"ak.a2":e,"ak.=
+m":"x","ak.n":"essl","ak.cport":45802,"ak.gh":"23.46.208.106","ak.quicv":""=
+,"ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bb=
+r","ak.t":"1778465305","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ=3D=3DMcn3/Gdx/x10v6+=
+E9+pHlsjqbQ4wEoFsFHz93FZGV+A7K1OQny3wQxNZbpQxewrcfjnyQNh20QDseV6oSn6dzMZ1yC=
+2Xh8Egprmdh6Ybg2DZ5fLU/sJLXck8Rx4vVctvFsY/7BKxqQJc2k9SFyfMv2GZZasJmBi+/mKdw=
+8bvfT2X3S6JjXqPuai6tLVLfLEs57Hi7dN7dksoh0oqp3prfRvkWIZGvKJO4BO5QrfN9fLcNxGD=
+08bWWqDHXEEA5Dcaapla0FnMSgLG74YBu9g2AB1zHQSUrmeB84cP+cwF4cO3od5zzEs+T2zT7Kt=
+zdw2J0qr+o9cSnr7fdzWGSFtGdUHea/Gka94HufMnifi9cTETrFDSL3N2q0fpo8j2aPAxtb+yc/=
+tRyF3f3OJfT8l8zQwl4gtHd3G1Xx2QB/OqTHo=3D","ak.pv":"21","ak.dpoabenc":"","ak=
+=2Etf":i};if(""!=3D=3Dt)_["ak.ruds"]=3Dt=
+;var o=3D{i:!1,av:function(e){var t=
+=3D"http.initiator";if(e&&(!e[t]||"spa_hard"=3D=3D=3De[t]))_["ak.feo"]=3Dvo=
+id 0!=3D=3Da.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=3D["ak.cp=
+ort","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","a=
+k.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];B=
+OOMR.removeVar(a)}};BOOMR.plugins.AK=3D{akVars:_,akDNSPreFetchDomain:n,init=
+:function(){if(!o.i){var a=3DBOOMR.subscribe;a("before_beacon",o.av,null,nu=
+ll),a("onbeacon",o.rv,null,null),o.i=3D!0}return this},is_complete:function=
+(){return!0}}}}()}(window);</script></head> <body class=3D"clean-body u_bod=
+y"style=3D"margin:0;padding:0;-webkit-text-size-adjust:100%;background-colo=
+r:#fff;color:#000"> <!--[if IE]><div class=3D"ie-container"><![endif]--> <!=
+--[if mso]><div class=3D"mso-container"><![endif]--> <table id=3D"u_body"st=
+yle=3D"border-collapse:collapse;table-layout:fixed;border-spacing:0;mso-tab=
+le-lspace:0;mso-table-rspace:0;vertical-align:top;min-width:320px;Margin:0 =
+auto;background-color:#fff;width:100%"cellpadding=3D"0"cellspacing=3D"0"> <=
+tbody> <tr style=3D"vertical-align:top"> <td style=3D"word-break:break-word=
+;border-collapse:collapse!important;vertical-align:top"> <!--[if (mso)|(IE)=
+]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><t=
+r><td align=3D"center" style=3D"background-color: #ffffff;"><![endif]--> <d=
+iv class=3D"u-row-container"style=3D"padding:0;background-color:#f9fafb"> <=
+div class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;o=
+verflow-wrap:break-word;word-wrap:break-word;word-break:break-word;backgrou=
+nd-color:transparent"> <div style=3D"border-collapse:collapse;display:table=
+;width:100%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]>=
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr>=
+<td style=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"><tab=
+le cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;">=
+<tr style=3D"background-color: transparent;"><![endif]--> <!--[if (mso)|(IE=
+)]><td align=3D"center" width=3D"600" style=3D"background-color: #e8a899;wi=
+dth: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px =
+solid transparent;border-right: 0px solid transparent;border-bottom: 0px so=
+lid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-=
+radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-100"sty=
+le=3D"max-width:320px;min-width:600px;display:table-cell;vertical-align:top=
+"> <div style=3D"background-color:#e8a899;height:100%;width:100%!important;=
+border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!ms=
+o)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;padding:0;bo=
+rder-top:0 solid transparent;border-left:0 solid transparent;border-right:0=
+ solid transparent;border-bottom:0 solid transparent;border-radius:0;-webki=
+t-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"fo=
+nt-family:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellsp=
+acing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-w=
+rap:break-word;word-break:break-word;padding:24px;font-family:helvetica,san=
+s-serif"align=3D"left"> <table width=3D"100%"cellpadding=3D"0"cellspacing=
+=3D"0"border=3D"0"> <tr> <td class=3D"v-text-align"style=3D"padding-right:0=
+;padding-left:0"align=3D"center"> <a href=3D"https://track.pstmrk.it/3s/www=
+=2Eyourapartment.com%2F%3Futm_source%3D=
+Drop%2520in%26utm_medium%3Dtransaction=
+al%2520email%26utm_campaign%3DBristol/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a=
+7d3-7947a58a6f16/1/Zbqgg3FAMT" target=3D"_blank" > <img align=3D"center"bor=
+der=3D"0"src=3D"https://london.yourapartment.cdn.di-staff.com/campaigns/ema=
+ils/images/1750713927-logo-black.png"alt=3D""title=3D""style=3D"outline:0;t=
+ext-decoration:none;-ms-interpolation-mode:bicubic;clear:both;display:inlin=
+e-block!important;border:none;height:auto;float:none;width:50%;max-width:27=
+6px"width=3D"276"> </a> </td> </tr> </table> </td> </tr> </tbody> </table> =
+<!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (ms=
+o)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></tab=
+le><![endif]--> </div> </div> </div> <div class=3D"u-row-container"style=3D=
+"padding:0;background-color:#f9fafb"> <div class=3D"u-row"style=3D"margin:0=
+ auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wrap:br=
+eak-word;word-break:break-word;background-color:transparent"> <div style=3D=
+"border-collapse:collapse;display:table;width:100%;height:100%;background-c=
+olor:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background=
+-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: trans=
+parent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600=
+" style=3D"background-color: #ffffff;width: 600px;padding: 0px;border-top: =
+0px solid transparent;border-left: 0px solid transparent;border-right: 0px =
+solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-=
+webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endi=
+f]--> <div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600p=
+x;display:table-cell;vertical-align:top"> <div style=3D"background-color:#f=
+ff;height:100%;width:100%!important;border-radius:0;-webkit-border-radius:0=
+;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing=
+:border-box;height:100%;padding:0;border-top:0 solid transparent;border-lef=
+t:0 solid transparent;border-right:0 solid transparent;border-bottom:0 soli=
+d transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"=
+><!--<![endif]--> <table id=3D"u_content_text_2"style=3D"font-family:helvet=
+ica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=
+=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;w=
+ord-break:break-word;padding:25px 10px 10px;font-family:helvetica,sans-seri=
+f"align=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-fami=
+ly:arial,helvetica,sans-serif;font-size:24px;font-weight:400;color:#000;lin=
+e-height:140%;text-align:center;word-wrap:break-word"> <p style=3D"line-hei=
+ght:140%"><strong>Your Reservation Is Confirmed</strong></p> </div> </td> <=
+/tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </=
+div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr>=
+</table></td></tr></table><![endif]--> </div> </div> </div> <div class=3D"u=
+-row-container"style=3D"padding:0;background-color:#f9fafb"> <div class=3D"=
+u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:=
+break-word;word-wrap:break-word;word-break:break-word;background-color:#fff=
+"> <div style=3D"border-collapse:collapse;display:table;width:100%;height:1=
+00%;background-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%=
+" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding=
+: 0px;background-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"backgro=
+und-color: #ffffff;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" =
+width=3D"600" style=3D"width: 600px;padding: 0px 30px;border-top: 0px solid=
+ transparent;border-left: 0px solid transparent;border-right: 0px solid tra=
+nsparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-bo=
+rder-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <di=
+v class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600px;display=
+:table-cell;vertical-align:top"> <div style=3D"height:100%;width:100%!impor=
+tant;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if=
+ (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;padding=
+:0 30px;border-top:0 solid transparent;border-left:0 solid transparent;bord=
+er-right:0 solid transparent;border-bottom:0 solid transparent;border-radiu=
+s:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <table s=
+tyle=3D"font-family:helvetica,sans-serif"role=3D"presentation"cellpadding=
+=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=
+=3D"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family=
+:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-align v-font-siz=
+e"style=3D"font-family:arial,helvetica,sans-serif;font-size:16px;font-weigh=
+t:400;color:#000;line-height:150%;text-align:center;word-wrap:break-word"> =
+<p style=3D"line-height:150%">Hi Mark,</p> <p style=3D"line-height:150%">=
+=C2=A0</p> <p style=3D"line-height:150%"><p>
+    <span style=3D"background-color:transparent;color:#000000;font-size:11p=
+t;">Thanks for booking your stay at Your Apartment. We hope you're just as =
+excited as we are.</span>
+</p>
+<p>
+    =C2=A0
+</p>
+<p>
+    <span style=3D"background-color:transparent;color:#000000;font-family:'=
+Red Hat Display',sans-serif;font-size:11pt;">To receive your access instruc=
+tions (which will be sent within 24 hours prior to your stay), you must fir=
+st complete the online check in below.</span>
+</p>
+<p>
+    =C2=A0
+</p></p> <p style=3D"line-height:150%"><br><strong>:</strong></p> <p style=
+=3D"line-height:150%">=C2=A0</p> <p style=3D"line-height:150%">https://your=
+apartment-bristol.web.app?id=3DTKNugPw0weY7PoCVwJaXlRhLSFByewQD&reservation=
+_id=3D11379&guest_id=3D25537</p> <p style=3D"line-height:150%">=C2=A0</p> <=
+p style=3D"line-height:150%">(Please copy-paste link in browser if not clic=
+kable)</p> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!-->=
+</div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> =
+<!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> </div> </di=
+v> </div> <div class=3D"u-row-container"style=3D"padding:0;background-color=
+:#f9fafb"> <div class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-w=
+idth:600px;overflow-wrap:break-word;word-wrap:break-word;word-break:break-w=
+ord;background-color:#fff"> <div style=3D"border-collapse:collapse;display:=
+table;width:100%;height:100%;background-color:transparent"> <!--[if (mso)|(=
+IE)]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"=
+><tr><td style=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"=
+><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600=
+px;"><tr style=3D"background-color: #ffffff;"><![endif]--> <!--[if (mso)|(I=
+E)]><td align=3D"center" width=3D"600" style=3D"width: 600px;padding: 0px 3=
+0px;border-top: 0px solid transparent;border-left: 0px solid transparent;bo=
+rder-right: 0px solid transparent;border-bottom: 0px solid transparent;bord=
+er-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320p=
+x;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"hei=
+ght:100%;width:100%!important;border-radius:0;-webkit-border-radius:0;-moz-=
+border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:borde=
+r-box;height:100%;padding:0 30px;border-top:0 solid transparent;border-left=
+:0 solid transparent;border-right:0 solid transparent;border-bottom:0 solid=
+ transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0">=
+<!--<![endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"p=
+resentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <=
+tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;pad=
+ding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-=
+text-align v-font-size"style=3D"font-family:arial,helvetica,sans-serif;font=
+-size:16px;font-weight:400;color:#000;line-height:150%;text-align:center;wo=
+rd-wrap:break-word"> <p style=3D"line-height:150%">Address: <span style=3D"=
+text-decoration:underline;line-height:24px">Your Apartment, 4 Tyndall's Par=
+k Rd, Clifton, Bristol, BS8 1PG</span></p> </div> </td> </tr> </tbody> </ta=
+ble> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[i=
+f (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr>=
+</table><![endif]--> </div> </div> </div> <div class=3D"u-row-container"sty=
+le=3D"padding:0;background-color:#f8f8f8"> <div class=3D"u-row"style=3D"mar=
+gin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wr=
+ap:break-word;word-break:break-word;background-color:transparent"> <div sty=
+le=3D"border-collapse:collapse;display:table;width:100%;height:100%;backgro=
+und-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpaddi=
+ng=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;backg=
+round-color: #f8f8f8;" align=3D"center"><table cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: =
+transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=
+=3D"300" style=3D"background-color: #ffffff;width: 300px;padding: 15px 0px =
+0px;border-top: 0px solid transparent;border-left: 0px solid transparent;bo=
+rder-right: 0px solid transparent;border-bottom: 0px solid transparent;bord=
+er-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-50"style=3D"max-width:320px=
+;min-width:300px;display:table-cell;vertical-align:top"> <div style=3D"back=
+ground-color:#fff;height:100%;width:100%!important;border-radius:0;-webkit-=
+border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div styl=
+e=3D"box-sizing:border-box;height:100%;padding:15px 0 0;border-top:0 solid =
+transparent;border-left:0 solid transparent;border-right:0 solid transparen=
+t;border-bottom:0 solid transparent;border-radius:0;-webkit-border-radius:0=
+;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family:helveti=
+ca,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=
+=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;w=
+ord-break:break-word;padding:10px;font-family:helvetica,sans-serif"align=3D=
+"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:arial,h=
+elvetica,sans-serif;font-size:16px;line-height:140%;text-align:left;word-wr=
+ap:break-word"> <p style=3D"line-height:140%">Confirmation Number: 79721</p=
+> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!-=
+-<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (=
+mso)|(IE)]><td align=3D"center" width=3D"300" style=3D"background-color: #f=
+fffff;width: 300px;padding: 15px 0px 0px;border-top: 0px solid transparent;=
+border-left: 0px solid transparent;border-right: 0px solid transparent;bord=
+er-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: =
+0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-=
+col u-col-50"style=3D"max-width:320px;min-width:300px;display:table-cell;ve=
+rtical-align:top"> <div style=3D"background-color:#fff;height:100%;width:10=
+0%!important;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0">=
+ <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%=
+;padding:15px 0 0;border-top:0 solid transparent;border-left:0 solid transp=
+arent;border-right:0 solid transparent;border-bottom:0 solid transparent;bo=
+rder-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--=
+> <table id=3D"u_content_text_50"style=3D"font-family:helvetica,sans-serif"=
+role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=
+=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break=
+-word;padding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div cl=
+ass=3D"v-text-align v-font-size"style=3D"font-family:arial,helvetica,sans-s=
+erif;font-size:16px;line-height:140%;text-align:right;word-wrap:break-word"=
+> <p style=3D"line-height:140%">05-09-2026</p> </div> </td> </tr> </tbody> =
+</table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!=
+--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td><=
+/tr></table><![endif]--> </div> </div> </div> <div class=3D"u-row-container=
+"style=3D"padding:0;background-color:#f8f8f8"> <div class=3D"u-row"style=3D=
+"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;wor=
+d-wrap:break-word;word-break:break-word;background-color:transparent"> <div=
+ style=3D"border-collapse:collapse;display:table;width:100%;height:100%;bac=
+kground-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;b=
+ackground-color: #f8f8f8;" align=3D"center"><table cellpadding=3D"0" cellsp=
+acing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-col=
+or: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" wid=
+th=3D"600" style=3D"background-color: #ffffff;width: 600px;padding: 15px 0p=
+x 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;=
+border-right: 0px solid transparent;border-bottom: 0px solid transparent;bo=
+rder-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" vali=
+gn=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:32=
+0px;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"b=
+ackground-color:#fff;height:100%;width:100%!important;border-radius:0;-webk=
+it-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div s=
+tyle=3D"box-sizing:border-box;height:100%;padding:15px 0 0;border-top:0 sol=
+id transparent;border-left:0 solid transparent;border-right:0 solid transpa=
+rent;border-bottom:0 solid transparent;border-radius:0;-webkit-border-radiu=
+s:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family:helv=
+etica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"wid=
+th=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word=
+;word-break:break-word;padding:10px;font-family:helvetica,sans-serif"align=
+=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:aria=
+l,helvetica,sans-serif;font-size:16px;line-height:140%;text-align:left;word=
+-wrap:break-word"> <p style=3D"line-height:140%">Confirmation Number: 79721=
+, Arrival Date: 30-08-2026, Departure Date: 05-09-2026, Requested Category:=
+ Clifton House - Single Studio, Adults: 1, Children: 0, Rate: Best Availabl=
+e Flexible Rate, Extras: , Amount: =C2=A3 432.59</p> </div> </td> </tr> </t=
+body> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </d=
+iv> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table>=
+</td></tr></table><![endif]--> </div> </div> </div> <div class=3D"u-row-con=
+tainer"style=3D"padding:0;background-color:#f9fafb"> <div class=3D"u-row"st=
+yle=3D"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-wo=
+rd;word-wrap:break-word;word-break:break-word;background-color:transparent"=
+> <div style=3D"border-collapse:collapse;display:table;width:100%;height:10=
+0%;background-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%"=
+ cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding:=
+ 0px;background-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"backgrou=
+nd-color: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"cente=
+r" width=3D"600" style=3D"background-color: #ffffff;width: 600px;padding: 0=
+px;border-top: 0px solid transparent;border-left: 0px solid transparent;bor=
+der-right: 0px solid transparent;border-bottom: 0px solid transparent;borde=
+r-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320p=
+x;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"bac=
+kground-color:#fff;height:100%;width:100%!important;border-radius:0;-webkit=
+-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div sty=
+le=3D"box-sizing:border-box;height:100%;padding:0;border-top:0 solid transp=
+arent;border-left:0 solid transparent;border-right:0 solid transparent;bord=
+er-bottom:0 solid transparent;border-radius:0;-webkit-border-radius:0;-moz-=
+border-radius:0"><!--<![endif]--> <table style=3D"font-family:helvetica,san=
+s-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100=
+%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-bre=
+ak:break-word;padding:10px;font-family:helvetica,sans-serif"align=3D"left">=
+ <table height=3D"0px"align=3D"center"border=3D"0"cellpadding=3D"0"cellspac=
+ing=3D"0"width=3D"100%"style=3D"border-collapse:collapse;table-layout:fixed=
+;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;=
+border-top:1px solid #bbb;-ms-text-size-adjust:100%;-webkit-text-size-adjus=
+t:100%"> <tbody> <tr style=3D"vertical-align:top"> <td style=3D"word-break:=
+break-word;border-collapse:collapse!important;vertical-align:top;font-size:=
+0;line-height:0;mso-line-height-rule:exactly;-ms-text-size-adjust:100%;-web=
+kit-text-size-adjust:100%"> <span>=C2=A0</span> </td> </tr> </tbody> </tabl=
+e> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![en=
+dif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(=
+IE)]></tr></table></td></tr></table><![endif]--> </div> </div> </div> <div =
+class=3D"u-row-container"style=3D"padding:0;background-color:#f9fafb"> <div=
+ class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;over=
+flow-wrap:break-word;word-wrap:break-word;word-break:break-word;background-=
+color:#fff"> <div style=3D"border-collapse:collapse;display:table;width:100=
+%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]><table wid=
+th=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=
+=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"><table cellpa=
+dding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=
+=3D"background-color: #ffffff;"><![endif]--> <!--[if (mso)|(IE)]><td align=
+=3D"center" width=3D"600" style=3D"width: 600px;padding: 0px 30px;border-to=
+p: 0px solid transparent;border-left: 0px solid transparent;border-right: 0=
+px solid transparent;border-bottom: 0px solid transparent;border-radius: 0p=
+x;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![e=
+ndif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:6=
+00px;display:table-cell;vertical-align:top"> <div style=3D"height:100%;widt=
+h:100%!important;border-radius:0;-webkit-border-radius:0;-moz-border-radius=
+:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:=
+100%;padding:0 30px;border-top:0 solid transparent;border-left:0 solid tran=
+sparent;border-right:0 solid transparent;border-bottom:0 solid transparent;=
+border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]=
+--> <table style=3D"font-family:helvetica,sans-serif"role=3D"presentation"c=
+ellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <=
+td style=3D"overflow-wrap:break-word;word-break:break-word;padding:25px;fon=
+t-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-align v-=
+font-size"style=3D"font-family:arial,helvetica,sans-serif;font-size:16px;fo=
+nt-weight:400;color:#000;line-height:150%;text-align:center;word-wrap:break=
+-word"> <p style=3D"line-height:150%"><br><br><strong>:</strong><br><br>htt=
+ps://yourapartment-bristol.web.app?id=3DTKNugPw0weY7PoCVwJaXlRhLSFByewQD&re=
+servation_id=3D11379&guest_id=3D25537&route=3Daddons<br><br>(Please copy-pa=
+ste link in browser if not clickable)</p> </div> </td> </tr> </tbody> </tab=
+le> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if=
+ (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr><=
+/table><![endif]--> </div> </div> </div> <div class=3D"u-row-container"styl=
+e=3D"padding:0;background-color:#f9fafb"> <div class=3D"u-row"style=3D"marg=
+in:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wra=
+p:break-word;word-break:break-word;background-color:#fff"> <div style=3D"bo=
+rder-collapse:collapse;display:table;width:100%;height:100%;background-colo=
+r:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-co=
+lor: #f9fafb;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: #ffffff;=
+"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600" style=
+=3D"width: 600px;padding: 0px 30px;border-top: 0px solid transparent;border=
+-left: 0px solid transparent;border-right: 0px solid transparent;border-bot=
+tom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -=
+moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-=
+col-100"style=3D"max-width:320px;min-width:600px;display:table-cell;vertica=
+l-align:top"> <div style=3D"height:100%;width:100%!important;border-radius:=
+0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--=
+><div style=3D"box-sizing:border-box;height:100%;padding:0 30px;border-top:=
+0 solid transparent;border-left:0 solid transparent;border-right:0 solid tr=
+ansparent;border-bottom:0 solid transparent;border-radius:0;-webkit-border-=
+radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family=
+:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"=
+0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break=
+-word;word-break:break-word;padding:25px;font-family:helvetica,sans-serif"a=
+lign=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:=
+arial,helvetica,sans-serif;font-size:16px;font-weight:400;color:#000;line-h=
+eight:150%;text-align:center;word-wrap:break-word"> <p style=3D"line-height=
+:150%">Best regards,=C2=A0</p> <p style=3D"line-height:150%"><strong>Team Y=
+our Apartment</strong></p> </div> </td> </tr> </tbody> </table> <!--[if (!m=
+so)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></=
+td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif=
+]--> </div> </div> </div> <div class=3D"u-row-container"style=3D"padding:0;=
+background-color:#f8f8f8"> <div class=3D"u-row"style=3D"margin:0 auto;min-w=
+idth:320px;max-width:600px;overflow-wrap:break-word;word-wrap:break-word;wo=
+rd-break:break-word;background-color:transparent"> <div style=3D"border-col=
+lapse:collapse;display:table;width:100%;height:100%;background-color:transp=
+arent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: #f8=
+f8f8;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"width:600px;"><tr style=3D"background-color: transparent;">=
+<![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600" style=
+=3D"background-color: #e8a899;width: 600px;padding: 0px;border-top: 0px sol=
+id transparent;border-left: 0px solid transparent;border-right: 0px solid t=
+ransparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-=
+border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <=
+div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600px;displ=
+ay:table-cell;vertical-align:top"> <div style=3D"background-color:#e8a899;h=
+eight:100%;width:100%!important;border-radius:0;-webkit-border-radius:0;-mo=
+z-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:bor=
+der-box;height:100%;padding:0;border-top:0 solid transparent;border-left:0 =
+solid transparent;border-right:0 solid transparent;border-bottom:0 solid tr=
+ansparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!-=
+-<![endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"pres=
+entation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbo=
+dy> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;paddin=
+g:24px;font-family:helvetica,sans-serif"align=3D"left"> <table width=3D"100=
+%"cellpadding=3D"0"cellspacing=3D"0"border=3D"0"> <tr> <td class=3D"v-text-=
+align"style=3D"padding-right:0;padding-left:0"align=3D"center"> <a href=3D"=
+https://track.pstmrk.it/3s/www.yourapartment.com%2F%3Futm_source%3DDrop%252=
+0in%26utm_medium%3Dtransactional%2520email%26utm_campaign%3DBristol/_IwHAQ/=
+oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/1/Zbqgg3FAMT" target=3D"_bla=
+nk" > <img align=3D"center"border=3D"0"src=3D"https://london.yourapartment.=
+cdn.di-staff.com/campaigns/emails/images/1750713927-logo-black.png"alt=3D""=
+title=3D""style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:bi=
+cubic;clear:both;display:inline-block!important;border:none;height:auto;flo=
+at:none;width:50%;max-width:276px"width=3D"276"> </a> </td> </tr> </table> =
+</td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif=
+]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)=
+]></tr></table></td></tr></table><![endif]--> </div> </div> </div> <div cla=
+ss=3D"u-row-container"style=3D"padding:0;background-color:#f8f8f8"> <div cl=
+ass=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;overflo=
+w-wrap:break-word;word-wrap:break-word;word-break:break-word;background-col=
+or:transparent"> <div style=3D"border-collapse:collapse;display:table;width=
+:100%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]><table=
+ width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td st=
+yle=3D"padding: 0px;background-color: #f8f8f8;" align=3D"center"><table cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr st=
+yle=3D"background-color: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td=
+ align=3D"center" width=3D"600" style=3D"background-color: #e8a899;width: 6=
+00px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid =
+transparent;border-right: 0px solid transparent;border-bottom: 0px solid tr=
+ansparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius=
+: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"=
+max-width:320px;min-width:600px;display:table-cell;vertical-align:top"> <di=
+v style=3D"background-color:#e8a899;height:100%;width:100%!important;border=
+-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!I=
+E)]><!--><div style=3D"box-sizing:border-box;height:100%;padding:0;border-t=
+op:0 solid transparent;border-left:0 solid transparent;border-right:0 solid=
+ transparent;border-bottom:0 solid transparent;border-radius:0;-webkit-bord=
+er-radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-fam=
+ily:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=
+=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:b=
+reak-word;word-break:break-word;padding:10px;font-family:helvetica,sans-ser=
+if"align=3D"left"> <div align=3D"center"> <div style=3D"display:table;max-w=
+idth:227px"> <!--[if (mso)|(IE)]><table width=3D"227" cellpadding=3D"0" cel=
+lspacing=3D"0" border=3D"0"><tr><td style=3D"border-collapse:collapse;" ali=
+gn=3D"center"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"border-collapse:collapse; mso-table-lspace: 0pt;mso-tabl=
+e-rspace: 0pt; width:227px;"><tr><![endif]--> <!--[if (mso)|(IE)]><td width=
+=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"top"><![endif]=
+--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"wi=
+dth=3D"32"height=3D"32"style=3D"width:32px!important;height:32px!important;=
+display:inline-block;border-collapse:collapse;table-layout:fixed;border-spa=
+cing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;margin-righ=
+t:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D"center"valign=
+=3D"middle"style=3D"word-break:break-word;border-collapse:collapse!importan=
+t;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/www.instagram.=
+com%2Fyourapartmentuk/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16=
+/2/5ScaLgGVdF" title=3D"Instagram" target=3D"_blank"> <img src=3D"https://c=
+dn.tools.unlayer.com/social/icons/circle-white/instagram.png"alt=3D"Instagr=
+am"title=3D"Instagram"width=3D"32"style=3D"outline:0;text-decoration:none;-=
+ms-interpolation-mode:bicubic;clear:both;display:block!important;border:non=
+e;height:auto;float:none;max-width:32px!important"> </a> </td></tr> </tbody=
+></table> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]><td wid=
+th=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"top"><![endi=
+f]--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"=
+width=3D"32"height=3D"32"style=3D"width:32px!important;height:32px!importan=
+t;display:inline-block;border-collapse:collapse;table-layout:fixed;border-s=
+pacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;margin-ri=
+ght:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D"center"vali=
+gn=3D"middle"style=3D"word-break:break-word;border-collapse:collapse!import=
+ant;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/www.linkedin=
+=2Ecom%2Fcompany%2Fyour-apartment-uk%2F=
+/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a=
+7d3-7947a58a6f16/3/yLx8sGmf8X" title=3D"LinkedIn" target=3D"_blank"> <img s=
+rc=3D"https://cdn.tools.unlayer.com/social/icons/circle-white/linkedin.png"=
+alt=3D"LinkedIn"title=3D"LinkedIn"width=3D"32"style=3D"outline:0;text-decor=
+ation:none;-ms-interpolation-mode:bicubic;clear:both;display:block!importan=
+t;border:none;height:auto;float:none;max-width:32px!important"> </a> </td><=
+/tr> </tbody></table> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(=
+IE)]><td width=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"=
+top"><![endif]--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellp=
+adding=3D"0"width=3D"32"height=3D"32"style=3D"width:32px!important;height:3=
+2px!important;display:inline-block;border-collapse:collapse;table-layout:fi=
+xed;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:t=
+op;margin-right:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D=
+"center"valign=3D"middle"style=3D"word-break:break-word;border-collapse:col=
+lapse!important;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/=
+twitter.com%2FYourApartment_%2F/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-79=
+47a58a6f16/4/exB4_7Ncgk" title=3D"X" target=3D"_blank"> <img src=3D"https:/=
+/cdn.tools.unlayer.com/social/icons/circle-white/x.png"alt=3D"X"title=3D"X"=
+width=3D"32"style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:=
+bicubic;clear:both;display:block!important;border:none;height:auto;float:no=
+ne;max-width:32px!important"> </a> </td></tr> </tbody></table> <!--[if (mso=
+)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]><td width=3D"32" style=3D"wid=
+th:32px; padding-right: 0px;" valign=3D"top"><![endif]--> <table align=3D"c=
+enter"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"width=3D"32"height=3D"3=
+2"style=3D"width:32px!important;height:32px!important;display:inline-block;=
+border-collapse:collapse;table-layout:fixed;border-spacing:0;mso-table-lspa=
+ce:0;mso-table-rspace:0;vertical-align:top;margin-right:0"> <tbody><tr styl=
+e=3D"vertical-align:top"><td align=3D"center"valign=3D"middle"style=3D"word=
+-break:break-word;border-collapse:collapse!important;vertical-align:top"> <=
+a href=3D"https://track.pstmrk.it/3s/www.facebook.com%2Fyourapartmentuk1%2F=
+/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/5/75VnRlFEak" title=
+=3D"Facebook" target=3D"_blank"> <img src=3D"https://cdn.tools.unlayer.com/=
+social/icons/circle-white/facebook.png"alt=3D"Facebook"title=3D"Facebook"wi=
+dth=3D"32"style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:bi=
+cubic;clear:both;display:block!important;border:none;height:auto;float:none=
+;max-width:32px!important"> </a> </td></tr> </tbody></table> <!--[if (mso)|=
+(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table>=
+<![endif]--> </div> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!I=
+E)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![e=
+ndif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> </=
+div> </div> </div> <div class=3D"u-row-container"style=3D"padding:0;backgro=
+und-color:#f9fafb"> <div class=3D"u-row"style=3D"margin:0 auto;min-width:32=
+0px;max-width:600px;overflow-wrap:break-word;word-wrap:break-word;word-brea=
+k:break-word;background-color:transparent"> <div style=3D"border-collapse:c=
+ollapse;display:table;width:100%;height:100%;background-color:transparent">=
+ <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: #f9fafb;" =
+align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" st=
+yle=3D"width:600px;"><tr style=3D"background-color: transparent;"><![endif]=
+--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"200" style=3D"backgro=
+und-color: #e8a899;width: 200px;padding: 15px;border-top: 0px solid transpa=
+rent;border-left: 0px solid transparent;border-right: 0px solid transparent=
+;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-rad=
+ius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=
+=3D"u-col u-col-33p33"style=3D"max-width:320px;min-width:200px;display:tabl=
+e-cell;vertical-align:top"> <div style=3D"background-color:#e8a899;height:1=
+00%;width:100%!important;border-radius:0;-webkit-border-radius:0;-moz-borde=
+r-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box=
+;height:100%;padding:15px;border-top:0 solid transparent;border-left:0 soli=
+d transparent;border-right:0 solid transparent;border-bottom:0 solid transp=
+arent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![=
+endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"presenta=
+tion"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> =
+<tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;padding:10=
+px;font-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-al=
+ign v-font-size"style=3D"font-family:arial,helvetica,sans-serif;font-size:1=
+6px;color:#fff;line-height:140%;text-align:center;word-wrap:break-word"> <p=
+ style=3D"line-height:140%"><span style=3D"color:#fff;line-height:22.4px"><=
+a rel=3D"noopener" href=3D"https://track.pstmrk.it/3s/www.yourapartment.com=
+%2F%3Futm_source%3DDrop%2520in%26utm_medium%3Dtransactional%2520email%26utm=
+_campaign%3DBristol/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/1=
+/Zbqgg3FAMT" target=3D"_blank" style=3D"color:#fff"><span style=3D"text-dec=
+oration:underline;line-height:22.4px">Our Website</span></a></span></p> </d=
+iv> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![e=
+ndif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|=
+(IE)]><td align=3D"center" width=3D"200" style=3D"background-color: #e8a899=
+;width: 200px;padding: 15px;border-top: 0px solid transparent;border-left: =
+0px solid transparent;border-right: 0px solid transparent;border-bottom: 0p=
+x solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-bor=
+der-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-33p=
+33"style=3D"max-width:320px;min-width:200px;display:table-cell;vertical-ali=
+gn:top"> <div style=3D"background-color:#e8a899;height:100%;width:100%!impo=
+rtant;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[i=
+f (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;paddin=
+g:15px;border-top:0 solid transparent;border-left:0 solid transparent;borde=
+r-right:0 solid transparent;border-bottom:0 solid transparent;border-radius=
+:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <!--[if (=
+!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]>=
+</td><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"200" st=
+yle=3D"background-color: #e8a899;width: 200px;padding: 15px;border-top: 0px=
+ solid transparent;border-left: 0px solid transparent;border-right: 0px sol=
+id transparent;border-bottom: 0px solid transparent;border-radius: 0px;-web=
+kit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]-=
+-> <div class=3D"u-col u-col-33p33"style=3D"max-width:320px;min-width:200px=
+;display:table-cell;vertical-align:top"> <div style=3D"background-color:#e8=
+a899;height:100%;width:100%!important;border-radius:0;-webkit-border-radius=
+:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizi=
+ng:border-box;height:100%;padding:15px;border-top:0 solid transparent;borde=
+r-left:0 solid transparent;border-right:0 solid transparent;border-bottom:0=
+ solid transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radi=
+us:0"><!--<![endif]--> <table style=3D"font-family:helvetica,sans-serif"rol=
+e=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D=
+"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-wo=
+rd;padding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div class=
+=3D"v-text-align v-font-size"style=3D"font-family:arial,helvetica,sans-seri=
+f;font-size:16px;color:#fff;line-height:140%;text-align:center;word-wrap:br=
+eak-word"> <p style=3D"line-height:140%"><a rel=3D"noopener" href=3D"tel:44=
+1173018444" target=3D"_blank"><span style=3D"line-height:22.4px">+44 117 30=
+18 444</span></a></p> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(=
+!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><!=
+[endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> =
+</div> </div> </div> <!--[if (mso)|(IE)]></td></tr></table><![endif]--> </t=
+d> </tr> </tbody> </table> <!--[if mso]></div><![endif]--> <!--[if IE]></di=
+v><![endif]--> <img id=3D"di-pxi" style=3D"opacity:0;" src=3D"https://brist=
+ol.ya.di-staff.com/webhooks/tracking/email/1bee0c8b1b3c4f3ca563e81e60999b17=
+" /> <img src=3D"https://ea.pstmrk.it/open?m=3Dv3_1.Mk_O9-I4wXhnTSImLHav9g.=
+p8RiHDVSk4CJ3dbFYX5pXmELjoZoj54Sogz6On7EKHW0aB2Uj36y5OePvntQI4qjL7EImVdZDDL=
+iRoKMCT5G293zCaa5uQRYtGwEeqVUlq3M54-m16lhwgbWP-oBSpHTNEMWDj-pS5zagHv-OVREVf=
+cTk8dT_tNY--kn_Cshwhj6pGFXpKc5DnjxuSbET2ewW6YvZUqjCXy66Y7Zzwg-JLat-s52UMgze=
+3LKfTy82l_ug-btvr6OmbdrhQRXw5VvfjwIW0v4htALBlT8CpkJ0lKsdYkkF7zV3LloE-PFJXmm=
+V0pssvju5zah90KEDsT3FOagE5niG3jZRT1G-w9fTPNENPv9cEIQRLiN6q_I8r2dKNdhAOVjPA0=
+_wWqFbN7cdMa_gdsh8Sc9sdRT2PGkcXGLvq_23wShai9Y_Y7cIZJkr1WX7ENO3eUvWw1AOVzEEL=
+kafNo846fgG0bSf699Tb3PuVnEq8RoiQBVSsMm1-bp1oGH_ABB1FBiLe44JHEN5OJvsC1NmATHt=
+ykoEaw3F-YD5JGbJrINMgnnqsQ_KSSmP8ftz1WZLrx9vElj-ox6" width=3D"1" height=3D"=
+1" border=3D"0" alt=3D"" /></body> </html>
+
+--ed80a3ddbe98de892056c593ffd8c05eafc67afdba164c7bc2f1acd237f8
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html> <head> <meta http-equiv=3D'Content-Type' content=3D'text/html; chars=
+et=3DUTF-8'> <title> Mark Grand, Your Apartment Clifton House sent you a me=
+ssage </title> </head> <body style=3D'font-size: 17px;color: #000;font-fami=
+ly:helvetica;margin:0px;background-color: #ffffff;'> <div> <div style=3D'ba=
+ckground-color:#ffffff;'> <span style=3D'background-color:#ffffff;' lang=3D=
+'en-US'> <div> <table width=3D'600' border=3D'0' cellspacing=3D'0' cellpadd=
+ing=3D'0' style=3D'margin: auto; width:600px;'> <!-- LOGO --> <tr> <td bgco=
+lor=3D'#FFFFFF' align=3D'center' width=3D'600' style=3D'width:100%; max-wid=
+th: 600px; height: auto; background: #FFFFFF;border-left: 1px solid #e2e1e1=
+; border-right: 1px solid #e2e1e1;border-top: 1px solid #e2e1e1;'>  <table =
+style=3D'background-color:#FFFFFF;' width=3D'100%'> <tr> <td>   <img height=
+=3D'60px' style=3D'padding: 10px 10px 10px 10px;' src=3D'https://c.travel-a=
+ssets.com/epc/pc-conversations-static-assets/images/Hotels_Rgb.png'/> </td>=
+ </tr>  </table> </td> </tr> <!-- EXTRA COLORED LINE FOR LOGO -->  <!-- END=
+ LOGO --> <!-- HEADER --> <tr> <td bgcolor=3D'#eef1f3' style=3D'padding:15p=
+x 0px 10px 20px;text-align: left; border-left: 1px solid #e2e1e1; border-ri=
+ght: 1px solid #e2e1e1;'> <p style=3D'font-family: Arial, Helvetica, sans-s=
+erif;font-size: 17px;color:#6B696B;margin: 0 10px 2px 7px;'>      Your Apar=
+tment Clifton House sent you a message:   </p> </td> </tr> <!-- END HEADER =
+--> <!-- MESSAGE BODY --> <tr> <td bgcolor=3D'#eef1f3' style=3D'padding: 10=
+px 20px 5px 20px; text-align: left; border-left: 1px solid #e2e1e1; border-=
+right: 1px solid #e2e1e1;'> <div style=3D'font-family:helvetica;background-=
+color:#ffffff;border-radius:4px;margin:4px 0px 12px 7px;padding: 14px 14px'=
+> <!--Adding rounded corners (won't show up everywhere)--> <table width=3D'=
+100%' cellspacing=3D'0' cellpadding=3D'0' style=3D'width:100%;background-co=
+lor:white; -webkit-border-radius: 3px; -moz-border-radius: 3px; border-radi=
+us: 3px;'> <tbody>   <tr> <td> <div> <div> <font face=3D'Times New Roman,se=
+rif' size=3D'3'> <span> <font face=3D'Arial,sans-serif' size=3D'2' color=3D=
+'#000000'> <span style=3D'font-size:16px;'><!DOCTYPE HTML PUBLIC "-//W3C//D=
+TD XHTML 1.0 Transitional //EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-tra=
+nsitional.dtd"> <html xmlns=3D"http://www.w3.org/1999/xhtml"xmlns:v=3D"urn:=
+schemas-microsoft-com:vml"xmlns:o=3D"urn:schemas-microsoft-com:office:offic=
+e"> <head> <!--[if gte mso 9]>
+<xml>
+  <o:OfficeDocumentSettings>
+    <o:AllowPNG/>
+    <o:PixelsPerInch>96</o:PixelsPerInch>
+  </o:OfficeDocumentSettings>
+</xml>
+<![endif]--> <meta http-equiv=3D"Content-Type"content=3D"text/html; charset=
+=3DUTF-8"> <meta name=3D"viewport"content=3D"width=3Ddevice-width,initial-s=
+cale=3D1"> <meta name=3D"x-apple-disable-message-reformatting"> <!--[if !ms=
+o]><!--><meta http-equiv=3D"X-UA-Compatible"content=3D"IE=3Dedge"><!--<![en=
+dif]--> <title></title> <style type=3D"text/css">@media only screen and (mi=
+n-width:620px){.u-row{width:600px!important}.u-row .u-col{vertical-align:to=
+p}.u-row .u-col-33p33{width:199.98px!important}.u-row .u-col-50{width:300px=
+!important}.u-row .u-col-100{width:600px!important}}@media (max-width:620px=
+){.u-row-container{max-width:100%!important;padding-left:0!important;paddin=
+g-right:0!important}.u-row .u-col{min-width:320px!important;max-width:100%!=
+important;display:block!important}.u-row{width:100%!important}.u-col{width:=
+100%!important}.u-col>div{margin:0 auto}}body{margin:0;padding:0}table,td,t=
+r{vertical-align:top;border-collapse:collapse}p{margin:0}.ie-container tabl=
+e,.mso-container table{table-layout:fixed}*{line-height:inherit}a[x-apple-d=
+ata-detectors=3Dtrue]{color:inherit!important;text-decoration:none!importan=
+t}table,td{color:#000}#u_body a{color:inherit;text-decoration:underline}@me=
+dia (max-width:480px){#u_content_text_2 .v-font-size{font-size:19px!importa=
+nt}#u_content_text_50 .v-text-align{text-align:left!important}}</style>=20
+<script>(window.BOOMR_mq=3Dwindow.BOOMR_mq||[]).push(["addVar",{"rua.upush"=
+:"false","rua.cpush":"false","rua.upre":"false","rua.cpre":"false","rua.upr=
+l":"false","rua.cprl":"false","rua.cprf":"false","rua.trans":"","rua.cook":=
+"false","rua.ims":"false","rua.ufprl":"false","rua.cfprl":"false","rua.isux=
+p":"false","rua.texp":"norulematch","rua.ceh":"false","rua.ueh":"false","ru=
+a.ieh.st":"0"}]);</script>
+                                <script>!function(a){var e=3D"https://s.go-=
+mpulse.net/boomerang/",t=3D"addEventListener";if(""=3D=3D"True")a.BOOMR_con=
+fig=3Da.BOOMR_config||{},a.BOOMR_config.PageParams=3Da.BOOMR_config.PagePar=
+ams||{},a.BOOMR_config.PageParams.pci=3D!0,e=3D"https://s2.go-mpulse.net/bo=
+omerang/";if(window.BOOMR_API_key=3D"PWKT9-MTBJP-FRGTU-6QGN8-MBLAC",functio=
+n(){function n(e){a.BOOMR_onload=3De&&e.timeStamp||(new Date).getTime()}if(=
+!a.BOOMR||!a.BOOMR.version&&!a.BOOMR.snippetExecuted){a.BOOMR=3Da.BOOMR||{}=
+,a.BOOMR.snippetExecuted=3D!0;var i,_,o,r=3Ddocument.createElement("iframe"=
+);if(a[t])a[t]("load",n,!1);else if(a.attachEvent)a.attachEvent("onload",n)=
+;r.src=3D"javascript:void(0)",r.title=3D"",r.role=3D"presentation",(r.frame=
+Element||r).style.cssText=3D"width:0;height:0;border:0;display:none;",o=3Dd=
+ocument.getElementsByTagName("script")[0],o.parentNode.insertBefore(r,o);tr=
+y{_=3Dr.contentWindow.document}catch(O){i=3Ddocument.domain,r.src=3D"javasc=
+ript:var d=3Ddocument.open();d.domain=3D'"+i+"';void(0);",_=3Dr.contentWind=
+ow.document}_.open()._l=3Dfunction(){var a=3Dthis.createElement("script");i=
+f(i)this.domain=3Di;a.id=3D"boomr-if-as",a.src=3De+"PWKT9-MTBJP-FRGTU-6QGN8=
+-MBLAC",BOOMR_lstart=3D(new Date).getTime(),this.body.appendChild(a)},_.wri=
+te("<bo"+'dy onload=3D"document._l();">'),_.close()}}(),"".length>0)if(a&&"=
+performance"in a&&a.performance&&"function"=3D=3Dtypeof a.performance.setRe=
+sourceTimingBufferSize)a.performance.setResourceTimingBufferSize();!functio=
+n(){if(BOOMR=3Da.BOOMR||{},BOOMR.plugins=3DBOOMR.plugins||{},!BOOMR.plugins=
+=2EAK){var e=3D""=3D=3D"true"?1:0,t=3D"",n=
+=3D"elnnrcvydozja2qbhimq-f-92f55d83=
+8-clientnsv4-s.akamaihd.net",i=3D"false"=3D=3D"true"?2:1,_=3D{"ak.v":"41","=
+ak.cp":"1704178","ak.ai":parseInt("1200671",10),"ak.ol":"0","ak.cr":8,"ak.i=
+pv":4,"ak.proto":"http/1.1","ak.rid":"73c7e6c5","ak.r":51264,"ak.a2":e,"ak.=
+m":"x","ak.n":"essl","ak.cport":45802,"ak.gh":"23.46.208.106","ak.quicv":""=
+,"ak.tlsv":"tls1.3","ak.0rtt":"","ak.0rtt.ed":"","ak.csrc":"-","ak.acc":"bb=
+r","ak.t":"1778465305","ak.ak":"hOBiQwZUYzCg5VSAfCLimQ=3D=3DMcn3/Gdx/x10v6+=
+E9+pHlsjqbQ4wEoFsFHz93FZGV+A7K1OQny3wQxNZbpQxewrcfjnyQNh20QDseV6oSn6dzMZ1yC=
+2Xh8Egprmdh6Ybg2DZ5fLU/sJLXck8Rx4vVctvFsY/7BKxqQJc2k9SFyfMv2GZZasJmBi+/mKdw=
+8bvfT2X3S6JjXqPuai6tLVLfLEs57Hi7dN7dksoh0oqp3prfRvkWIZGvKJO4BO5QrfN9fLcNxGD=
+08bWWqDHXEEA5Dcaapla0FnMSgLG74YBu9g2AB1zHQSUrmeB84cP+cwF4cO3od5zzEs+T2zT7Kt=
+zdw2J0qr+o9cSnr7fdzWGSFtGdUHea/Gka94HufMnifi9cTETrFDSL3N2q0fpo8j2aPAxtb+yc/=
+tRyF3f3OJfT8l8zQwl4gtHd3G1Xx2QB/OqTHo=3D","ak.pv":"21","ak.dpoabenc":"","ak=
+=2Etf":i};if(""!=3D=3Dt)_["ak.ruds"]=3Dt=
+;var o=3D{i:!1,av:function(e){var t=
+=3D"http.initiator";if(e&&(!e[t]||"spa_hard"=3D=3D=3De[t]))_["ak.feo"]=3Dvo=
+id 0!=3D=3Da.aFeoApplied?1:0,BOOMR.addVar(_)},rv:function(){var a=3D["ak.cp=
+ort","ak.cr","ak.csrc","ak.gh","ak.ipv","ak.m","ak.n","ak.ol","ak.proto","a=
+k.quicv","ak.tlsv","ak.0rtt","ak.0rtt.ed","ak.r","ak.acc","ak.t","ak.tf"];B=
+OOMR.removeVar(a)}};BOOMR.plugins.AK=3D{akVars:_,akDNSPreFetchDomain:n,init=
+:function(){if(!o.i){var a=3DBOOMR.subscribe;a("before_beacon",o.av,null,nu=
+ll),a("onbeacon",o.rv,null,null),o.i=3D!0}return this},is_complete:function=
+(){return!0}}}}()}(window);</script></head> <body class=3D"clean-body u_bod=
+y"style=3D"margin:0;padding:0;-webkit-text-size-adjust:100%;background-colo=
+r:#fff;color:#000"> <!--[if IE]><div class=3D"ie-container"><![endif]--> <!=
+--[if mso]><div class=3D"mso-container"><![endif]--> <table id=3D"u_body"st=
+yle=3D"border-collapse:collapse;table-layout:fixed;border-spacing:0;mso-tab=
+le-lspace:0;mso-table-rspace:0;vertical-align:top;min-width:320px;Margin:0 =
+auto;background-color:#fff;width:100%"cellpadding=3D"0"cellspacing=3D"0"> <=
+tbody> <tr style=3D"vertical-align:top"> <td style=3D"word-break:break-word=
+;border-collapse:collapse!important;vertical-align:top"> <!--[if (mso)|(IE)=
+]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><t=
+r><td align=3D"center" style=3D"background-color: #ffffff;"><![endif]--> <d=
+iv class=3D"u-row-container"style=3D"padding:0;background-color:#f9fafb"> <=
+div class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;o=
+verflow-wrap:break-word;word-wrap:break-word;word-break:break-word;backgrou=
+nd-color:transparent"> <div style=3D"border-collapse:collapse;display:table=
+;width:100%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]>=
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr>=
+<td style=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"><tab=
+le cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;">=
+<tr style=3D"background-color: transparent;"><![endif]--> <!--[if (mso)|(IE=
+)]><td align=3D"center" width=3D"600" style=3D"background-color: #e8a899;wi=
+dth: 600px;padding: 0px;border-top: 0px solid transparent;border-left: 0px =
+solid transparent;border-right: 0px solid transparent;border-bottom: 0px so=
+lid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-=
+radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-100"sty=
+le=3D"max-width:320px;min-width:600px;display:table-cell;vertical-align:top=
+"> <div style=3D"background-color:#e8a899;height:100%;width:100%!important;=
+border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!ms=
+o)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;padding:0;bo=
+rder-top:0 solid transparent;border-left:0 solid transparent;border-right:0=
+ solid transparent;border-bottom:0 solid transparent;border-radius:0;-webki=
+t-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"fo=
+nt-family:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellsp=
+acing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-w=
+rap:break-word;word-break:break-word;padding:24px;font-family:helvetica,san=
+s-serif"align=3D"left"> <table width=3D"100%"cellpadding=3D"0"cellspacing=
+=3D"0"border=3D"0"> <tr> <td class=3D"v-text-align"style=3D"padding-right:0=
+;padding-left:0"align=3D"center"> <a href=3D"https://track.pstmrk.it/3s/www=
+=2Eyourapartment.com%2F%3Futm_source%3D=
+Drop%2520in%26utm_medium%3Dtransaction=
+al%2520email%26utm_campaign%3DBristol/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a=
+7d3-7947a58a6f16/1/Zbqgg3FAMT" target=3D"_blank" > <img align=3D"center"bor=
+der=3D"0"src=3D"https://london.yourapartment.cdn.di-staff.com/campaigns/ema=
+ils/images/1750713927-logo-black.png"alt=3D""title=3D""style=3D"outline:0;t=
+ext-decoration:none;-ms-interpolation-mode:bicubic;clear:both;display:inlin=
+e-block!important;border:none;height:auto;float:none;width:50%;max-width:27=
+6px"width=3D"276"> </a> </td> </tr> </table> </td> </tr> </tbody> </table> =
+<!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (ms=
+o)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></tab=
+le><![endif]--> </div> </div> </div> <div class=3D"u-row-container"style=3D=
+"padding:0;background-color:#f9fafb"> <div class=3D"u-row"style=3D"margin:0=
+ auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wrap:br=
+eak-word;word-break:break-word;background-color:transparent"> <div style=3D=
+"border-collapse:collapse;display:table;width:100%;height:100%;background-c=
+olor:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background=
+-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"=
+0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: trans=
+parent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600=
+" style=3D"background-color: #ffffff;width: 600px;padding: 0px;border-top: =
+0px solid transparent;border-left: 0px solid transparent;border-right: 0px =
+solid transparent;border-bottom: 0px solid transparent;border-radius: 0px;-=
+webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endi=
+f]--> <div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600p=
+x;display:table-cell;vertical-align:top"> <div style=3D"background-color:#f=
+ff;height:100%;width:100%!important;border-radius:0;-webkit-border-radius:0=
+;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing=
+:border-box;height:100%;padding:0;border-top:0 solid transparent;border-lef=
+t:0 solid transparent;border-right:0 solid transparent;border-bottom:0 soli=
+d transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"=
+><!--<![endif]--> <table id=3D"u_content_text_2"style=3D"font-family:helvet=
+ica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=
+=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;w=
+ord-break:break-word;padding:25px 10px 10px;font-family:helvetica,sans-seri=
+f"align=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-fami=
+ly:arial,helvetica,sans-serif;font-size:24px;font-weight:400;color:#000;lin=
+e-height:140%;text-align:center;word-wrap:break-word"> <p style=3D"line-hei=
+ght:140%"><strong>Your Reservation Is Confirmed</strong></p> </div> </td> <=
+/tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </=
+div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr>=
+</table></td></tr></table><![endif]--> </div> </div> </div> <div class=3D"u=
+-row-container"style=3D"padding:0;background-color:#f9fafb"> <div class=3D"=
+u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:=
+break-word;word-wrap:break-word;word-break:break-word;background-color:#fff=
+"> <div style=3D"border-collapse:collapse;display:table;width:100%;height:1=
+00%;background-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%=
+" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding=
+: 0px;background-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"backgro=
+und-color: #ffffff;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" =
+width=3D"600" style=3D"width: 600px;padding: 0px 30px;border-top: 0px solid=
+ transparent;border-left: 0px solid transparent;border-right: 0px solid tra=
+nsparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-bo=
+rder-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <di=
+v class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600px;display=
+:table-cell;vertical-align:top"> <div style=3D"height:100%;width:100%!impor=
+tant;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if=
+ (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;padding=
+:0 30px;border-top:0 solid transparent;border-left:0 solid transparent;bord=
+er-right:0 solid transparent;border-bottom:0 solid transparent;border-radiu=
+s:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <table s=
+tyle=3D"font-family:helvetica,sans-serif"role=3D"presentation"cellpadding=
+=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=
+=3D"overflow-wrap:break-word;word-break:break-word;padding:10px;font-family=
+:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-align v-font-siz=
+e"style=3D"font-family:arial,helvetica,sans-serif;font-size:16px;font-weigh=
+t:400;color:#000;line-height:150%;text-align:center;word-wrap:break-word"> =
+<p style=3D"line-height:150%">Hi Mark,</p> <p style=3D"line-height:150%">=
+=C2=A0</p> <p style=3D"line-height:150%"><p>
+    <span style=3D"background-color:transparent;color:#000000;font-size:11p=
+t;">Thanks for booking your stay at Your Apartment. We hope you're just as =
+excited as we are.</span>
+</p>
+<p>
+    =C2=A0
+</p>
+<p>
+    <span style=3D"background-color:transparent;color:#000000;font-family:'=
+Red Hat Display',sans-serif;font-size:11pt;">To receive your access instruc=
+tions (which will be sent within 24 hours prior to your stay), you must fir=
+st complete the online check in below.</span>
+</p>
+<p>
+    =C2=A0
+</p></p> <p style=3D"line-height:150%"><br><strong>:</strong></p> <p style=
+=3D"line-height:150%">=C2=A0</p> <p style=3D"line-height:150%">https://your=
+apartment-bristol.web.app?id=3DTKNugPw0weY7PoCVwJaXlRhLSFByewQD&reservation=
+_id=3D11379&guest_id=3D25537</p> <p style=3D"line-height:150%">=C2=A0</p> <=
+p style=3D"line-height:150%">(Please copy-paste link in browser if not clic=
+kable)</p> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!-->=
+</div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> =
+<!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> </div> </di=
+v> </div> <div class=3D"u-row-container"style=3D"padding:0;background-color=
+:#f9fafb"> <div class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-w=
+idth:600px;overflow-wrap:break-word;word-wrap:break-word;word-break:break-w=
+ord;background-color:#fff"> <div style=3D"border-collapse:collapse;display:=
+table;width:100%;height:100%;background-color:transparent"> <!--[if (mso)|(=
+IE)]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"=
+><tr><td style=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"=
+><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600=
+px;"><tr style=3D"background-color: #ffffff;"><![endif]--> <!--[if (mso)|(I=
+E)]><td align=3D"center" width=3D"600" style=3D"width: 600px;padding: 0px 3=
+0px;border-top: 0px solid transparent;border-left: 0px solid transparent;bo=
+rder-right: 0px solid transparent;border-bottom: 0px solid transparent;bord=
+er-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320p=
+x;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"hei=
+ght:100%;width:100%!important;border-radius:0;-webkit-border-radius:0;-moz-=
+border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:borde=
+r-box;height:100%;padding:0 30px;border-top:0 solid transparent;border-left=
+:0 solid transparent;border-right:0 solid transparent;border-bottom:0 solid=
+ transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0">=
+<!--<![endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"p=
+resentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <=
+tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;pad=
+ding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-=
+text-align v-font-size"style=3D"font-family:arial,helvetica,sans-serif;font=
+-size:16px;font-weight:400;color:#000;line-height:150%;text-align:center;wo=
+rd-wrap:break-word"> <p style=3D"line-height:150%">Address: <span style=3D"=
+text-decoration:underline;line-height:24px">Your Apartment, 4 Tyndall's Par=
+k Rd, Clifton, Bristol, BS8 1PG</span></p> </div> </td> </tr> </tbody> </ta=
+ble> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[i=
+f (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr>=
+</table><![endif]--> </div> </div> </div> <div class=3D"u-row-container"sty=
+le=3D"padding:0;background-color:#f8f8f8"> <div class=3D"u-row"style=3D"mar=
+gin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wr=
+ap:break-word;word-break:break-word;background-color:transparent"> <div sty=
+le=3D"border-collapse:collapse;display:table;width:100%;height:100%;backgro=
+und-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpaddi=
+ng=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;backg=
+round-color: #f8f8f8;" align=3D"center"><table cellpadding=3D"0" cellspacin=
+g=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: =
+transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=
+=3D"300" style=3D"background-color: #ffffff;width: 300px;padding: 15px 0px =
+0px;border-top: 0px solid transparent;border-left: 0px solid transparent;bo=
+rder-right: 0px solid transparent;border-bottom: 0px solid transparent;bord=
+er-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-50"style=3D"max-width:320px=
+;min-width:300px;display:table-cell;vertical-align:top"> <div style=3D"back=
+ground-color:#fff;height:100%;width:100%!important;border-radius:0;-webkit-=
+border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div styl=
+e=3D"box-sizing:border-box;height:100%;padding:15px 0 0;border-top:0 solid =
+transparent;border-left:0 solid transparent;border-right:0 solid transparen=
+t;border-bottom:0 solid transparent;border-radius:0;-webkit-border-radius:0=
+;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family:helveti=
+ca,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=
+=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;w=
+ord-break:break-word;padding:10px;font-family:helvetica,sans-serif"align=3D=
+"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:arial,h=
+elvetica,sans-serif;font-size:16px;line-height:140%;text-align:left;word-wr=
+ap:break-word"> <p style=3D"line-height:140%">Confirmation Number: 79721</p=
+> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!-=
+-<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (=
+mso)|(IE)]><td align=3D"center" width=3D"300" style=3D"background-color: #f=
+fffff;width: 300px;padding: 15px 0px 0px;border-top: 0px solid transparent;=
+border-left: 0px solid transparent;border-right: 0px solid transparent;bord=
+er-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: =
+0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-=
+col u-col-50"style=3D"max-width:320px;min-width:300px;display:table-cell;ve=
+rtical-align:top"> <div style=3D"background-color:#fff;height:100%;width:10=
+0%!important;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0">=
+ <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%=
+;padding:15px 0 0;border-top:0 solid transparent;border-left:0 solid transp=
+arent;border-right:0 solid transparent;border-bottom:0 solid transparent;bo=
+rder-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--=
+> <table id=3D"u_content_text_50"style=3D"font-family:helvetica,sans-serif"=
+role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=
+=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break=
+-word;padding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div cl=
+ass=3D"v-text-align v-font-size"style=3D"font-family:arial,helvetica,sans-s=
+erif;font-size:16px;line-height:140%;text-align:right;word-wrap:break-word"=
+> <p style=3D"line-height:140%">05-09-2026</p> </div> </td> </tr> </tbody> =
+</table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!=
+--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td><=
+/tr></table><![endif]--> </div> </div> </div> <div class=3D"u-row-container=
+"style=3D"padding:0;background-color:#f8f8f8"> <div class=3D"u-row"style=3D=
+"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;wor=
+d-wrap:break-word;word-break:break-word;background-color:transparent"> <div=
+ style=3D"border-collapse:collapse;display:table;width:100%;height:100%;bac=
+kground-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellp=
+adding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;b=
+ackground-color: #f8f8f8;" align=3D"center"><table cellpadding=3D"0" cellsp=
+acing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"background-col=
+or: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" wid=
+th=3D"600" style=3D"background-color: #ffffff;width: 600px;padding: 15px 0p=
+x 0px;border-top: 0px solid transparent;border-left: 0px solid transparent;=
+border-right: 0px solid transparent;border-bottom: 0px solid transparent;bo=
+rder-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" vali=
+gn=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:32=
+0px;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"b=
+ackground-color:#fff;height:100%;width:100%!important;border-radius:0;-webk=
+it-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div s=
+tyle=3D"box-sizing:border-box;height:100%;padding:15px 0 0;border-top:0 sol=
+id transparent;border-left:0 solid transparent;border-right:0 solid transpa=
+rent;border-bottom:0 solid transparent;border-radius:0;-webkit-border-radiu=
+s:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family:helv=
+etica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"wid=
+th=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word=
+;word-break:break-word;padding:10px;font-family:helvetica,sans-serif"align=
+=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:aria=
+l,helvetica,sans-serif;font-size:16px;line-height:140%;text-align:left;word=
+-wrap:break-word"> <p style=3D"line-height:140%">Confirmation Number: 79721=
+, Arrival Date: 30-08-2026, Departure Date: 05-09-2026, Requested Category:=
+ Clifton House - Single Studio, Adults: 1, Children: 0, Rate: Best Availabl=
+e Flexible Rate, Extras: , Amount: =C2=A3 432.59</p> </div> </td> </tr> </t=
+body> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </d=
+iv> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table>=
+</td></tr></table><![endif]--> </div> </div> </div> <div class=3D"u-row-con=
+tainer"style=3D"padding:0;background-color:#f9fafb"> <div class=3D"u-row"st=
+yle=3D"margin:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-wo=
+rd;word-wrap:break-word;word-break:break-word;background-color:transparent"=
+> <div style=3D"border-collapse:collapse;display:table;width:100%;height:10=
+0%;background-color:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%"=
+ cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding:=
+ 0px;background-color: #f9fafb;" align=3D"center"><table cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=3D"backgrou=
+nd-color: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"cente=
+r" width=3D"600" style=3D"background-color: #ffffff;width: 600px;padding: 0=
+px;border-top: 0px solid transparent;border-left: 0px solid transparent;bor=
+der-right: 0px solid transparent;border-bottom: 0px solid transparent;borde=
+r-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=
+=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320p=
+x;min-width:600px;display:table-cell;vertical-align:top"> <div style=3D"bac=
+kground-color:#fff;height:100%;width:100%!important;border-radius:0;-webkit=
+-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div sty=
+le=3D"box-sizing:border-box;height:100%;padding:0;border-top:0 solid transp=
+arent;border-left:0 solid transparent;border-right:0 solid transparent;bord=
+er-bottom:0 solid transparent;border-radius:0;-webkit-border-radius:0;-moz-=
+border-radius:0"><!--<![endif]--> <table style=3D"font-family:helvetica,san=
+s-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100=
+%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-bre=
+ak:break-word;padding:10px;font-family:helvetica,sans-serif"align=3D"left">=
+ <table height=3D"0px"align=3D"center"border=3D"0"cellpadding=3D"0"cellspac=
+ing=3D"0"width=3D"100%"style=3D"border-collapse:collapse;table-layout:fixed=
+;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;=
+border-top:1px solid #bbb;-ms-text-size-adjust:100%;-webkit-text-size-adjus=
+t:100%"> <tbody> <tr style=3D"vertical-align:top"> <td style=3D"word-break:=
+break-word;border-collapse:collapse!important;vertical-align:top;font-size:=
+0;line-height:0;mso-line-height-rule:exactly;-ms-text-size-adjust:100%;-web=
+kit-text-size-adjust:100%"> <span>=C2=A0</span> </td> </tr> </tbody> </tabl=
+e> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![en=
+dif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(=
+IE)]></tr></table></td></tr></table><![endif]--> </div> </div> </div> <div =
+class=3D"u-row-container"style=3D"padding:0;background-color:#f9fafb"> <div=
+ class=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;over=
+flow-wrap:break-word;word-wrap:break-word;word-break:break-word;background-=
+color:#fff"> <div style=3D"border-collapse:collapse;display:table;width:100=
+%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]><table wid=
+th=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td style=
+=3D"padding: 0px;background-color: #f9fafb;" align=3D"center"><table cellpa=
+dding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr style=
+=3D"background-color: #ffffff;"><![endif]--> <!--[if (mso)|(IE)]><td align=
+=3D"center" width=3D"600" style=3D"width: 600px;padding: 0px 30px;border-to=
+p: 0px solid transparent;border-left: 0px solid transparent;border-right: 0=
+px solid transparent;border-bottom: 0px solid transparent;border-radius: 0p=
+x;-webkit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![e=
+ndif]--> <div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:6=
+00px;display:table-cell;vertical-align:top"> <div style=3D"height:100%;widt=
+h:100%!important;border-radius:0;-webkit-border-radius:0;-moz-border-radius=
+:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:=
+100%;padding:0 30px;border-top:0 solid transparent;border-left:0 solid tran=
+sparent;border-right:0 solid transparent;border-bottom:0 solid transparent;=
+border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]=
+--> <table style=3D"font-family:helvetica,sans-serif"role=3D"presentation"c=
+ellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <=
+td style=3D"overflow-wrap:break-word;word-break:break-word;padding:25px;fon=
+t-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-align v-=
+font-size"style=3D"font-family:arial,helvetica,sans-serif;font-size:16px;fo=
+nt-weight:400;color:#000;line-height:150%;text-align:center;word-wrap:break=
+-word"> <p style=3D"line-height:150%"><br><br><strong>:</strong><br><br>htt=
+ps://yourapartment-bristol.web.app?id=3DTKNugPw0weY7PoCVwJaXlRhLSFByewQD&re=
+servation_id=3D11379&guest_id=3D25537&route=3Daddons<br><br>(Please copy-pa=
+ste link in browser if not clickable)</p> </div> </td> </tr> </tbody> </tab=
+le> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if=
+ (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr><=
+/table><![endif]--> </div> </div> </div> <div class=3D"u-row-container"styl=
+e=3D"padding:0;background-color:#f9fafb"> <div class=3D"u-row"style=3D"marg=
+in:0 auto;min-width:320px;max-width:600px;overflow-wrap:break-word;word-wra=
+p:break-word;word-break:break-word;background-color:#fff"> <div style=3D"bo=
+rder-collapse:collapse;display:table;width:100%;height:100%;background-colo=
+r:transparent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0"=
+ cellspacing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-co=
+lor: #f9fafb;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" =
+border=3D"0" style=3D"width:600px;"><tr style=3D"background-color: #ffffff;=
+"><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600" style=
+=3D"width: 600px;padding: 0px 30px;border-top: 0px solid transparent;border=
+-left: 0px solid transparent;border-right: 0px solid transparent;border-bot=
+tom: 0px solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -=
+moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-=
+col-100"style=3D"max-width:320px;min-width:600px;display:table-cell;vertica=
+l-align:top"> <div style=3D"height:100%;width:100%!important;border-radius:=
+0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--=
+><div style=3D"box-sizing:border-box;height:100%;padding:0 30px;border-top:=
+0 solid transparent;border-left:0 solid transparent;border-right:0 solid tr=
+ansparent;border-bottom:0 solid transparent;border-radius:0;-webkit-border-=
+radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-family=
+:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=3D"=
+0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:break=
+-word;word-break:break-word;padding:25px;font-family:helvetica,sans-serif"a=
+lign=3D"left"> <div class=3D"v-text-align v-font-size"style=3D"font-family:=
+arial,helvetica,sans-serif;font-size:16px;font-weight:400;color:#000;line-h=
+eight:150%;text-align:center;word-wrap:break-word"> <p style=3D"line-height=
+:150%">Best regards,=C2=A0</p> <p style=3D"line-height:150%"><strong>Team Y=
+our Apartment</strong></p> </div> </td> </tr> </tbody> </table> <!--[if (!m=
+so)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></=
+td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif=
+]--> </div> </div> </div> <div class=3D"u-row-container"style=3D"padding:0;=
+background-color:#f8f8f8"> <div class=3D"u-row"style=3D"margin:0 auto;min-w=
+idth:320px;max-width:600px;overflow-wrap:break-word;word-wrap:break-word;wo=
+rd-break:break-word;background-color:transparent"> <div style=3D"border-col=
+lapse:collapse;display:table;width:100%;height:100%;background-color:transp=
+arent"> <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0" cellspa=
+cing=3D"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: #f8=
+f8f8;" align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" style=3D"width:600px;"><tr style=3D"background-color: transparent;">=
+<![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"600" style=
+=3D"background-color: #e8a899;width: 600px;padding: 0px;border-top: 0px sol=
+id transparent;border-left: 0px solid transparent;border-right: 0px solid t=
+ransparent;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-=
+border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <=
+div class=3D"u-col u-col-100"style=3D"max-width:320px;min-width:600px;displ=
+ay:table-cell;vertical-align:top"> <div style=3D"background-color:#e8a899;h=
+eight:100%;width:100%!important;border-radius:0;-webkit-border-radius:0;-mo=
+z-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:bor=
+der-box;height:100%;padding:0;border-top:0 solid transparent;border-left:0 =
+solid transparent;border-right:0 solid transparent;border-bottom:0 solid tr=
+ansparent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!-=
+-<![endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"pres=
+entation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbo=
+dy> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;paddin=
+g:24px;font-family:helvetica,sans-serif"align=3D"left"> <table width=3D"100=
+%"cellpadding=3D"0"cellspacing=3D"0"border=3D"0"> <tr> <td class=3D"v-text-=
+align"style=3D"padding-right:0;padding-left:0"align=3D"center"> <a href=3D"=
+https://track.pstmrk.it/3s/www.yourapartment.com%2F%3Futm_source%3DDrop%252=
+0in%26utm_medium%3Dtransactional%2520email%26utm_campaign%3DBristol/_IwHAQ/=
+oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/1/Zbqgg3FAMT" target=3D"_bla=
+nk" > <img align=3D"center"border=3D"0"src=3D"https://london.yourapartment.=
+cdn.di-staff.com/campaigns/emails/images/1750713927-logo-black.png"alt=3D""=
+title=3D""style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:bi=
+cubic;clear:both;display:inline-block!important;border:none;height:auto;flo=
+at:none;width:50%;max-width:276px"width=3D"276"> </a> </td> </tr> </table> =
+</td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![endif=
+]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)=
+]></tr></table></td></tr></table><![endif]--> </div> </div> </div> <div cla=
+ss=3D"u-row-container"style=3D"padding:0;background-color:#f8f8f8"> <div cl=
+ass=3D"u-row"style=3D"margin:0 auto;min-width:320px;max-width:600px;overflo=
+w-wrap:break-word;word-wrap:break-word;word-break:break-word;background-col=
+or:transparent"> <div style=3D"border-collapse:collapse;display:table;width=
+:100%;height:100%;background-color:transparent"> <!--[if (mso)|(IE)]><table=
+ width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0"><tr><td st=
+yle=3D"padding: 0px;background-color: #f8f8f8;" align=3D"center"><table cel=
+lpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:600px;"><tr st=
+yle=3D"background-color: transparent;"><![endif]--> <!--[if (mso)|(IE)]><td=
+ align=3D"center" width=3D"600" style=3D"background-color: #e8a899;width: 6=
+00px;padding: 0px;border-top: 0px solid transparent;border-left: 0px solid =
+transparent;border-right: 0px solid transparent;border-bottom: 0px solid tr=
+ansparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-border-radius=
+: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-100"style=3D"=
+max-width:320px;min-width:600px;display:table-cell;vertical-align:top"> <di=
+v style=3D"background-color:#e8a899;height:100%;width:100%!important;border=
+-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[if (!mso)&(!I=
+E)]><!--><div style=3D"box-sizing:border-box;height:100%;padding:0;border-t=
+op:0 solid transparent;border-left:0 solid transparent;border-right:0 solid=
+ transparent;border-bottom:0 solid transparent;border-radius:0;-webkit-bord=
+er-radius:0;-moz-border-radius:0"><!--<![endif]--> <table style=3D"font-fam=
+ily:helvetica,sans-serif"role=3D"presentation"cellpadding=3D"0"cellspacing=
+=3D"0"width=3D"100%"border=3D"0"> <tbody> <tr> <td style=3D"overflow-wrap:b=
+reak-word;word-break:break-word;padding:10px;font-family:helvetica,sans-ser=
+if"align=3D"left"> <div align=3D"center"> <div style=3D"display:table;max-w=
+idth:227px"> <!--[if (mso)|(IE)]><table width=3D"227" cellpadding=3D"0" cel=
+lspacing=3D"0" border=3D"0"><tr><td style=3D"border-collapse:collapse;" ali=
+gn=3D"center"><table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" bor=
+der=3D"0" style=3D"border-collapse:collapse; mso-table-lspace: 0pt;mso-tabl=
+e-rspace: 0pt; width:227px;"><tr><![endif]--> <!--[if (mso)|(IE)]><td width=
+=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"top"><![endif]=
+--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"wi=
+dth=3D"32"height=3D"32"style=3D"width:32px!important;height:32px!important;=
+display:inline-block;border-collapse:collapse;table-layout:fixed;border-spa=
+cing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;margin-righ=
+t:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D"center"valign=
+=3D"middle"style=3D"word-break:break-word;border-collapse:collapse!importan=
+t;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/www.instagram.=
+com%2Fyourapartmentuk/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16=
+/2/5ScaLgGVdF" title=3D"Instagram" target=3D"_blank"> <img src=3D"https://c=
+dn.tools.unlayer.com/social/icons/circle-white/instagram.png"alt=3D"Instagr=
+am"title=3D"Instagram"width=3D"32"style=3D"outline:0;text-decoration:none;-=
+ms-interpolation-mode:bicubic;clear:both;display:block!important;border:non=
+e;height:auto;float:none;max-width:32px!important"> </a> </td></tr> </tbody=
+></table> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]><td wid=
+th=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"top"><![endi=
+f]--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"=
+width=3D"32"height=3D"32"style=3D"width:32px!important;height:32px!importan=
+t;display:inline-block;border-collapse:collapse;table-layout:fixed;border-s=
+pacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:top;margin-ri=
+ght:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D"center"vali=
+gn=3D"middle"style=3D"word-break:break-word;border-collapse:collapse!import=
+ant;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/www.linkedin=
+=2Ecom%2Fcompany%2Fyour-apartment-uk%2F=
+/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a=
+7d3-7947a58a6f16/3/yLx8sGmf8X" title=3D"LinkedIn" target=3D"_blank"> <img s=
+rc=3D"https://cdn.tools.unlayer.com/social/icons/circle-white/linkedin.png"=
+alt=3D"LinkedIn"title=3D"LinkedIn"width=3D"32"style=3D"outline:0;text-decor=
+ation:none;-ms-interpolation-mode:bicubic;clear:both;display:block!importan=
+t;border:none;height:auto;float:none;max-width:32px!important"> </a> </td><=
+/tr> </tbody></table> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|(=
+IE)]><td width=3D"32" style=3D"width:32px; padding-right: 25px;" valign=3D"=
+top"><![endif]--> <table align=3D"center"border=3D"0"cellspacing=3D"0"cellp=
+adding=3D"0"width=3D"32"height=3D"32"style=3D"width:32px!important;height:3=
+2px!important;display:inline-block;border-collapse:collapse;table-layout:fi=
+xed;border-spacing:0;mso-table-lspace:0;mso-table-rspace:0;vertical-align:t=
+op;margin-right:25px"> <tbody><tr style=3D"vertical-align:top"><td align=3D=
+"center"valign=3D"middle"style=3D"word-break:break-word;border-collapse:col=
+lapse!important;vertical-align:top"> <a href=3D"https://track.pstmrk.it/3s/=
+twitter.com%2FYourApartment_%2F/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-79=
+47a58a6f16/4/exB4_7Ncgk" title=3D"X" target=3D"_blank"> <img src=3D"https:/=
+/cdn.tools.unlayer.com/social/icons/circle-white/x.png"alt=3D"X"title=3D"X"=
+width=3D"32"style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:=
+bicubic;clear:both;display:block!important;border:none;height:auto;float:no=
+ne;max-width:32px!important"> </a> </td></tr> </tbody></table> <!--[if (mso=
+)|(IE)]></td><![endif]--> <!--[if (mso)|(IE)]><td width=3D"32" style=3D"wid=
+th:32px; padding-right: 0px;" valign=3D"top"><![endif]--> <table align=3D"c=
+enter"border=3D"0"cellspacing=3D"0"cellpadding=3D"0"width=3D"32"height=3D"3=
+2"style=3D"width:32px!important;height:32px!important;display:inline-block;=
+border-collapse:collapse;table-layout:fixed;border-spacing:0;mso-table-lspa=
+ce:0;mso-table-rspace:0;vertical-align:top;margin-right:0"> <tbody><tr styl=
+e=3D"vertical-align:top"><td align=3D"center"valign=3D"middle"style=3D"word=
+-break:break-word;border-collapse:collapse!important;vertical-align:top"> <=
+a href=3D"https://track.pstmrk.it/3s/www.facebook.com%2Fyourapartmentuk1%2F=
+/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/5/75VnRlFEak" title=
+=3D"Facebook" target=3D"_blank"> <img src=3D"https://cdn.tools.unlayer.com/=
+social/icons/circle-white/facebook.png"alt=3D"Facebook"title=3D"Facebook"wi=
+dth=3D"32"style=3D"outline:0;text-decoration:none;-ms-interpolation-mode:bi=
+cubic;clear:both;display:block!important;border:none;height:auto;float:none=
+;max-width:32px!important"> </a> </td></tr> </tbody></table> <!--[if (mso)|=
+(IE)]></td><![endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table>=
+<![endif]--> </div> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(!I=
+E)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><![e=
+ndif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> </=
+div> </div> </div> <div class=3D"u-row-container"style=3D"padding:0;backgro=
+und-color:#f9fafb"> <div class=3D"u-row"style=3D"margin:0 auto;min-width:32=
+0px;max-width:600px;overflow-wrap:break-word;word-wrap:break-word;word-brea=
+k:break-word;background-color:transparent"> <div style=3D"border-collapse:c=
+ollapse;display:table;width:100%;height:100%;background-color:transparent">=
+ <!--[if (mso)|(IE)]><table width=3D"100%" cellpadding=3D"0" cellspacing=3D=
+"0" border=3D"0"><tr><td style=3D"padding: 0px;background-color: #f9fafb;" =
+align=3D"center"><table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" st=
+yle=3D"width:600px;"><tr style=3D"background-color: transparent;"><![endif]=
+--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"200" style=3D"backgro=
+und-color: #e8a899;width: 200px;padding: 15px;border-top: 0px solid transpa=
+rent;border-left: 0px solid transparent;border-right: 0px solid transparent=
+;border-bottom: 0px solid transparent;border-radius: 0px;-webkit-border-rad=
+ius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]--> <div class=
+=3D"u-col u-col-33p33"style=3D"max-width:320px;min-width:200px;display:tabl=
+e-cell;vertical-align:top"> <div style=3D"background-color:#e8a899;height:1=
+00%;width:100%!important;border-radius:0;-webkit-border-radius:0;-moz-borde=
+r-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box=
+;height:100%;padding:15px;border-top:0 solid transparent;border-left:0 soli=
+d transparent;border-right:0 solid transparent;border-bottom:0 solid transp=
+arent;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![=
+endif]--> <table style=3D"font-family:helvetica,sans-serif"role=3D"presenta=
+tion"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D"0"> <tbody> =
+<tr> <td style=3D"overflow-wrap:break-word;word-break:break-word;padding:10=
+px;font-family:helvetica,sans-serif"align=3D"left"> <div class=3D"v-text-al=
+ign v-font-size"style=3D"font-family:arial,helvetica,sans-serif;font-size:1=
+6px;color:#fff;line-height:140%;text-align:center;word-wrap:break-word"> <p=
+ style=3D"line-height:140%"><span style=3D"color:#fff;line-height:22.4px"><=
+a rel=3D"noopener" href=3D"https://track.pstmrk.it/3s/www.yourapartment.com=
+%2F%3Futm_source%3DDrop%2520in%26utm_medium%3Dtransactional%2520email%26utm=
+_campaign%3DBristol/_IwHAQ/oUbFAQ/AQ/efdd6990-552a-419d-a7d3-7947a58a6f16/1=
+/Zbqgg3FAMT" target=3D"_blank" style=3D"color:#fff"><span style=3D"text-dec=
+oration:underline;line-height:22.4px">Our Website</span></a></span></p> </d=
+iv> </td> </tr> </tbody> </table> <!--[if (!mso)&(!IE)]><!--></div><!--<![e=
+ndif]--> </div> </div> <!--[if (mso)|(IE)]></td><![endif]--> <!--[if (mso)|=
+(IE)]><td align=3D"center" width=3D"200" style=3D"background-color: #e8a899=
+;width: 200px;padding: 15px;border-top: 0px solid transparent;border-left: =
+0px solid transparent;border-right: 0px solid transparent;border-bottom: 0p=
+x solid transparent;border-radius: 0px;-webkit-border-radius: 0px; -moz-bor=
+der-radius: 0px;" valign=3D"top"><![endif]--> <div class=3D"u-col u-col-33p=
+33"style=3D"max-width:320px;min-width:200px;display:table-cell;vertical-ali=
+gn:top"> <div style=3D"background-color:#e8a899;height:100%;width:100%!impo=
+rtant;border-radius:0;-webkit-border-radius:0;-moz-border-radius:0"> <!--[i=
+f (!mso)&(!IE)]><!--><div style=3D"box-sizing:border-box;height:100%;paddin=
+g:15px;border-top:0 solid transparent;border-left:0 solid transparent;borde=
+r-right:0 solid transparent;border-bottom:0 solid transparent;border-radius=
+:0;-webkit-border-radius:0;-moz-border-radius:0"><!--<![endif]--> <!--[if (=
+!mso)&(!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]>=
+</td><![endif]--> <!--[if (mso)|(IE)]><td align=3D"center" width=3D"200" st=
+yle=3D"background-color: #e8a899;width: 200px;padding: 15px;border-top: 0px=
+ solid transparent;border-left: 0px solid transparent;border-right: 0px sol=
+id transparent;border-bottom: 0px solid transparent;border-radius: 0px;-web=
+kit-border-radius: 0px; -moz-border-radius: 0px;" valign=3D"top"><![endif]-=
+-> <div class=3D"u-col u-col-33p33"style=3D"max-width:320px;min-width:200px=
+;display:table-cell;vertical-align:top"> <div style=3D"background-color:#e8=
+a899;height:100%;width:100%!important;border-radius:0;-webkit-border-radius=
+:0;-moz-border-radius:0"> <!--[if (!mso)&(!IE)]><!--><div style=3D"box-sizi=
+ng:border-box;height:100%;padding:15px;border-top:0 solid transparent;borde=
+r-left:0 solid transparent;border-right:0 solid transparent;border-bottom:0=
+ solid transparent;border-radius:0;-webkit-border-radius:0;-moz-border-radi=
+us:0"><!--<![endif]--> <table style=3D"font-family:helvetica,sans-serif"rol=
+e=3D"presentation"cellpadding=3D"0"cellspacing=3D"0"width=3D"100%"border=3D=
+"0"> <tbody> <tr> <td style=3D"overflow-wrap:break-word;word-break:break-wo=
+rd;padding:10px;font-family:helvetica,sans-serif"align=3D"left"> <div class=
+=3D"v-text-align v-font-size"style=3D"font-family:arial,helvetica,sans-seri=
+f;font-size:16px;color:#fff;line-height:140%;text-align:center;word-wrap:br=
+eak-word"> <p style=3D"line-height:140%"><a rel=3D"noopener" href=3D"tel:44=
+1173018444" target=3D"_blank"><span style=3D"line-height:22.4px">+44 117 30=
+18 444</span></a></p> </div> </td> </tr> </tbody> </table> <!--[if (!mso)&(=
+!IE)]><!--></div><!--<![endif]--> </div> </div> <!--[if (mso)|(IE)]></td><!=
+[endif]--> <!--[if (mso)|(IE)]></tr></table></td></tr></table><![endif]--> =
+</div> </div> </div> <!--[if (mso)|(IE)]></td></tr></table><![endif]--> </t=
+d> </tr> </tbody> </table> <!--[if mso]></div><![endif]--> <!--[if IE]></di=
+v><![endif]--> <img id=3D"di-pxi" style=3D"opacity:0;" src=3D"https://brist=
+ol.ya.di-staff.com/webhooks/tracking/email/1bee0c8b1b3c4f3ca563e81e60999b17=
+" /> <img src=3D"https://ea.pstmrk.it/open?m=3Dv3_1.Mk_O9-I4wXhnTSImLHav9g.=
+p8RiHDVSk4CJ3dbFYX5pXmELjoZoj54Sogz6On7EKHW0aB2Uj36y5OePvntQI4qjL7EImVdZDDL=
+iRoKMCT5G293zCaa5uQRYtGwEeqVUlq3M54-m16lhwgbWP-oBSpHTNEMWDj-pS5zagHv-OVREVf=
+cTk8dT_tNY--kn_Cshwhj6pGFXpKc5DnjxuSbET2ewW6YvZUqjCXy66Y7Zzwg-JLat-s52UMgze=
+3LKfTy82l_ug-btvr6OmbdrhQRXw5VvfjwIW0v4htALBlT8CpkJ0lKsdYkkF7zV3LloE-PFJXmm=
+V0pssvju5zah90KEDsT3FOagE5niG3jZRT1G-w9fTPNENPv9cEIQRLiN6q_I8r2dKNdhAOVjPA0=
+_wWqFbN7cdMa_gdsh8Sc9sdRT2PGkcXGLvq_23wShai9Y_Y7cIZJkr1WX7ENO3eUvWw1AOVzEEL=
+kafNo846fgG0bSf699Tb3PuVnEq8RoiQBVSsMm1-bp1oGH_ABB1FBiLe44JHEN5OJvsC1NmATHt=
+ykoEaw3F-YD5JGbJrINMgnnqsQ_KSSmP8ftz1WZLrx9vElj-ox6" width=3D"1" height=3D"=
+1" border=3D"0" alt=3D"" /><img width=3D"1" height=3D"1" alt=3D"" src=3D"ht=
+tp://email.chat.hotels.com/o/eJxMysEOgyAMgOGnkRuEamnhwMOUFqfZnAkze_4lnnb7k_=
+-zisyQi-sVmDNSWiK5rS5ZYldtWRI3w1QQNHaxnhS5dHH7ny_LHHS3sAKpUVOfjcUjQfICUbxkZ=
+aQ205pgwqibXGE7r_76BD0PN-rxGPK2CeMh43n3Pb51_gUAAP__hPAuAg"></body> </html>
+</span> </font> </span> </font> </div> </div> </td> </tr>  </tbody> </table=
+> </div> </td> </tr> <!-- END MESSAGE BODY --> <!-- REVIEWS LINKS -->  <!--=
+ END REVIEWS LINKS --> <!-- TIP BLOCK --> <tr> <td bgcolor=3D'#eef1f3' styl=
+e=3D'padding: 0px 5px 5px 20px; text-align: left; border-left: 1px solid #e=
+2e1e1; border-right: 1px solid #e2e1e1;'> <!-- Tip --> <div class=3D'messag=
+e' style=3D'margin: 5px 0px;color: #6B696B ;'> <table cellspacing=3D'0' cel=
+lpadding=3D'5' align=3D'left'> <tbody> <tr> <td> <img src=3D'https://c.trav=
+el-assets.com/epc/pc-conversations-static-assets/images/lock_logo.png' styl=
+e=3D'width: 15px; height: auto' alt=3D'lock'> </td> <td> <div style=3D'colo=
+r: #6B696B;font-size: 13px;font-family:helvetica;'> Stay secure! Never prov=
+ide credit card information in a message or on a website after completing y=
+our Hotels.com booking. Don't make any electronic payments outside of our p=
+latform. </div> </td> </tr> </tbody> </table> </div> </td> </tr> <!-- END T=
+IP BLOCK --> <!-- BUTTON --> <tr> <td bgcolor=3D'#eef1f3' style=3D'padding:=
+ 5px 0px 5px 20px; text-align: left; border-left: 1px solid #e2e1e1; border=
+-right: 1px solid #e2e1e1;'> <div> <table cellspacing=3D'10' cellpadding=3D=
+'0' align=3D'left'> <tbody> <tr>   <td bgcolor=3D'#FFCA00' align=3D'center'=
+ style=3D'border-radius: 3px;-moz-border-radius: 3px;-webkit-border-radius:=
+ 3px;border: 1px solid;border-image-source: linear-gradient(180deg, #D3A825=
+ 100%, #A7861B 100%);border-image-width: 0px;padding: 10px 15px;box-shadow:=
+ 0px 1px 0px 0px #a7861b;'> <a href=3D'https://www.hotels.com/inbox/chats/f=
+16cd6bc-8d7a-4615-a10a-a8c746b26f51' style=3D'text-decoration:none; font-fa=
+mily:Arial; font-size:13px; color:#3D3100; display:block; font-weight:bold;=
+' target=3D'_blank' alias=3D'Button left'> Reply </a> </td>   </tr> </tbody=
+> </table> </div> </td> </tr> <!-- END BUTTON --> <!-- MUTE CONVERSATION --=
+> <tr> <td bgcolor=3D'#eef1f3' style=3D'padding: 5px 20px 0px 20px; text-al=
+ign: left; border-left: 1px solid #e2e1e1; border-right: 1px solid #e2e1e1;=
+'> <div> <table border=3D'0' cellspacing=3D'10' cellpadding=3D'0' width=3D'=
+100%'> <tr> <td> <div style=3D'color: #6B696B;font-size: 13px;font-family:h=
+elvetica;'>   </div> </td> </tr> </table> </div> </td> </tr> <!--END MUTE C=
+ONVERSATION -->  <!-- LEGAL DISCLAIMER --> <tr> <td bgcolor=3D'#eef1f3' sty=
+le=3D'padding: 5px 20px 0px 20px; text-align: left; border-left: 1px solid =
+#e2e1e1; border-right: 1px solid #e2e1e1;'> <div> <table border=3D'0' cells=
+pacing=3D'10' cellpadding=3D'0' width=3D'100%'> <tr> <td> <div style=3D'col=
+or: #6B696B;font-size: 13px;font-family:helvetica;'> When you reply to this=
+ message, Hotels.com replaces your email address with an internal one to pr=
+otect your identity and to facilitate the transmission of this message. Hot=
+els.com filters messages for training and quality purposes but also to iden=
+tify any potential violation of our Terms and Conditions. </div> </td> </tr=
+> </table> </div> </td> </tr> <!-- END LEGAL DISCLAIMER --> <!-- FOOTER -->=
+ <tr> <td bgcolor=3D'#eef1f3' style=3D'padding: 0px 20px 10px 20px; text-al=
+ign: left; border-left: 1px solid #e2e1e1; border-right: 1px solid #e2e1e1;=
+border-bottom: 1px solid #e2e1e1;'> <div> <table border=3D'0' cellspacing=
+=3D'10' cellpadding=3D'0' width=3D'100%'> <tr> <td> <div style=3D'color: #6=
+B696B;font-size: 13px;font-family:helvetica;'> You are receiving this messa=
+ge from the hotel as part of your current booking on  Hotels.com.  </div> <=
+/td> </tr> </table> </div> </td> </tr> <!-- END FOOTER --> </table> <div st=
+yle=3D'margin:0;'> <font face=3D'Times New Roman,serif' size=3D'3'><span st=
+yle=3D'font-size:12pt;'> </span></font> </div> </div> </span> </div> </div>=
+ </body> </html>
+--ed80a3ddbe98de892056c593ffd8c05eafc67afdba164c7bc2f1acd237f8--
