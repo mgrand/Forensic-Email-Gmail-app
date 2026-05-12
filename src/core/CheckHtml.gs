@@ -459,6 +459,16 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
     // injected directly into <body> without block structure) stays in one
     // paragraph rather than fragmenting into many tiny ones that each fall
     // below the minimum word count.
+    //
+    // RFC 3676 §4.5 — within a <br>-separated run, lines that contain only
+    // `>` quote markers (rendered as `&gt;` after HTML escaping) and
+    // whitespace separate one quoted paragraph from the next.  Promote them
+    // to a paragraph boundary by converting <br>QUOTE-ONLY<br> sequences to
+    // <br><br>, which is then caught by the consecutive-<br> rule below.
+    // This way each quoted paragraph is evaluated for word salad on its own
+    // rather than being aggregated with the rest of the quoted thread.  The
+    // content of quoted lines themselves is preserved, just split into the
+    // appropriate paragraphs.
     saladRaw = htmlBody
       .replace(/<style[\s\S]*?<\/style>/gi, '')
       .replace(/<script[\s\S]*?<\/script>/gi, '')
@@ -467,6 +477,10 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
       // flow into the surrounding paragraph rather than forming isolated fragments.
       .replace(/<\/?textarea\b[^>]*>/gi, '')
       .replace(/<\/(?:p|div|td|th|li|blockquote|h[1-6]|section|article|header|footer|main)\b[^>]*>/gi, '\n\n')
+      .replace(
+        /(<br\b[^>]*>)(?:[ \t]*(?:>|&gt;)(?:[ \t]*(?:>|&gt;))*[ \t]*<br\b[^>]*>)+/gi,
+        '$1<br>'
+      )
       .replace(/(?:<br\b[^>]*>\s*){2,}/gi, '\n\n')
       .replace(/<br\b[^>]*>/gi, ' ')
       .replace(/<[^>]+>/g, ' ');
@@ -477,6 +491,18 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
   // them. Keep newlines so paragraph splitting still works.
   var saladSource = saladRaw
     .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
+
+  // RFC 3676 §4.5 — plain-text fallback equivalent of the <br>-based quote
+  // strip above.  When the body has native \n newlines (no HTML wrapping),
+  // any line containing only `>` quote markers and whitespace collapses to
+  // an empty line so the \n[ \t]*\n+ paragraph split treats each quoted
+  // paragraph independently.  Without this, the trailing-space `> `
+  // separators between quoted paragraphs are not blank, the entire quoted
+  // thread collapses into a single 200+ word paragraph, and the cross-topic
+  // vocabulary diversity of the accumulated thread can trip the
+  // three-signal vote.
+  saladSource = saladSource.replace(/^[ \t]*(?:>|&gt;)(?:[ \t]*(?:>|&gt;))*[ \t]*$/gm, '');
+
   var saladParas = saladSource.split(/\n[ \t]*\n+/);
   for (var pi = 0; pi < saladParas.length; pi++) {
     // RFC 3676 defines "-- " (two dashes, one space) as the email signature

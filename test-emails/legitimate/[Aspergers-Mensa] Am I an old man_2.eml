@@ -1,0 +1,190 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5d9c:b0:50f:aea5:c785 with SMTP id fu28csp1811862qtb;
+        Mon, 11 May 2026 06:57:01 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AFNElJ8X8n2OYg5PfAie7o9Cp2gBi/vXIpjPA6AX5DISksMJMcL0Mt6mrUIXtjeBvI3Tr5/RuJQPmSU=@markgrand.com
+X-Received: by 2002:a05:690c:f13:b0:7bd:4792:66f0 with SMTP id 00721157ae682-7bdf5f24c83mr260658307b3.46.1778507821014;
+        Mon, 11 May 2026 06:57:01 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1778507821; cv=none;
+        d=google.com; s=arc-20240605;
+        b=gl27wMIRo90RoIPkya+AhHReLAtB5T1odZOUEhstxoR4YBE2+Lzc09rap2fvazgz5X
+         cpSyqGmYpeyvnrh1DNIfsTd/bhapxxgnmPLSeGlJqzK8LWscTZF6z0dGCq2wpcS9th0x
+         MRY4jB3jwNpsflQ3R/wv7AvknrgKi9q8lwRsbPEtYDxCnJDr2NR2gYIBrkX+cgNUcJk0
+         Bgeh3LpryhzQFCCmW5CQL3zbfdb7OARNET7HmJ0buurUjn7lFUwPQrthVkSPbcACNfoQ
+         5YmSB0WtwZL6HxHNMN9nulkYZbIyFwcX0gPjRNIc+7I1jnj1yuZhk9+5DvGI57meejOV
+         ym1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:list-unsubscribe:list-unsubscribe-post
+         :reply-to:resent-from:resent-date:delivered-to:mailing-list:list-id
+         :sender:list-help:list-subscribe:precedence:message-id:in-reply-to
+         :to:references:date:subject:mime-version:from:dkim-signature;
+        bh=NnE/OpU3McvyKopCuWijPPAvM8XjwPNQ5CG0Ahe2Kwc=;
+        fh=Hn+wVslksvpFl6llnYyyeiLf0z+w9Zy/1HzDG2g7Xeg=;
+        b=b2sv+P6Q4OP6fSPLv5JcWbMeXTywc+rRZeTjbozcJhg5519C8SaZdhEXwsbU3nfxhC
+         AUJnW3XURW0pr0AeDeSuH3jlAOhvu2FCzpARQmSBQrKp61eymPM/dLIj1f5LI3lFUMap
+         aocErSPvGO4C9b9w1U+YwcN3jvffUgac8QeFo404thzqgzNTiCZ1STV0sYmW/b2dn0ki
+         h6IvLnRiBA2OFnXqp+lrGCvkGlqVFHkqaTqdXefcgFkU4Lk86xvNhHAq3OlrGFaswPFN
+         whx3JxiMRMNuOZXZ27J1Qi3aohsHsRPoXjP19HHpJEf5+SaQKBfgOgd2N89GlW/g9M4O
+         KRRA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@groups.io header.s=groups1 header.b=QOreZxdh;
+       spf=pass (google.com: domain of bounce+9281+32683+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) smtp.mailfrom=bounce+9281+32683+10101147+14634124@groups.io;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=groups.io
+Return-Path: <bounce+9281+32683+10101147+14634124@groups.io>
+Received: from mail07.groups.io (mail07.groups.io. [173.255.243.56])
+        by mx.google.com with ESMTPS id 00721157ae682-7bd71594208si276760217b3.139.2026.05.11.06.57.00
+        for <mgrand@markgrand.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 11 May 2026 06:57:01 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+9281+32683+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) client-ip=173.255.243.56;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@groups.io header.s=groups1 header.b=QOreZxdh;
+       spf=pass (google.com: domain of bounce+9281+32683+10101147+14634124@groups.io designates 173.255.243.56 as permitted sender) smtp.mailfrom=bounce+9281+32683+10101147+14634124@groups.io;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=groups.io
+DKIM-Signature: a=rsa-sha256; bh=NnE/OpU3McvyKopCuWijPPAvM8XjwPNQ5CG0Ahe2Kwc=;
+ c=relaxed/relaxed; d=groups.io;
+ h=From:Subject:Date:Message-ID:To:Cc:In-Reply-To:References:Reply-To:Sender:List-Id:List-Post:List-Subscribe:List-Unsubscribe:List-Help:MIME-Version:Content-Type:Content-Transfer-Encoding;
+ s=groups1; t=1778507820; v=1; x=1778767020;
+ b=QOreZxdhYZ9IsGtorQ9Oi9cUMcI+0alqDjzj5FivhYzLK/nsIsctb5AlI+fTP7sXm+64w+Fh
+ Ko4cpl+qFqy0+U/eKpktrRnHYyHAYQW1NkWUn+BXXMQpGpqAa4QTPvm45IYeSn5ffE8GqJLwwWg
+ dr87juUcUMsI0RJAICnfGK8aH6/TG7n2IalGohj5AkSIGxcyeRCJhRS8z6ygGTUf9ZNutNS/Po9
+ +9z08rpMM8FyB6zwXvNlZDQsnmoQ9GfqK9ORBah/yBXyC8pxGQZzd+MOVPcavePeeMtM0xNbiKH
+ BkJthGETwIN5oD7YfTpawOod13GNvi1gurQwW1VInIY+Q==
+X-Received: by 127.0.0.2 with SMTP id QkTYYY10102482xPyaHiey1WL; Mon, 11 May 2026 06:57:00 -0700
+X-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+ by mx.groups.io with SMTP id smtpd.msgproc02-g2.50857.1778507819866559611
+ for <main@aspergers-mensa.groups.io>;
+ Mon, 11 May 2026 06:57:00 -0700
+X-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-50d87610513so42750271cf.3
+        for <main@aspergers-mensa.groups.io>; Mon, 11 May 2026 06:56:59 -0700 (PDT)
+X-Gm-Message-State: csck6YdoTnmHs6tox5ThjCSsx10101147AA=
+X-Gm-Gg: Acq92OH/g4ZrOSrKcpks4lirIPLN3omEgszF+3pgNLX7eUIljEj6+x2tMV/5t4Xvap1
+	aab0NwslMq+LTPLy3a3RjFx4ZlTYHIT+l5qVpltjqGtdUBilc3YwCt77cZ0X0SOPBtEGk5lkO/Y
+	MhOIHxc9KOHRrP0EjzLrwqQP4z7UHYSpbooJp2xEVHD8QYn49WabOdCddsU6NduDVuvEFuWkdJN
+	3w83thnKe3vCneFEJOqqptROirrCLVkQhkZ/Y4hD26wb0u51kEGxfYqR+A6PXRaJWGuFS/PWG4U
+	1J305ksyNUM9YxtvD3PKaGP9Cd278uGXL/sJkpj0xVwCAx9EaQGEGUIDHRZdgFN0YhN9cFP0S4y
+	JpCDHAQW6LtcJNTVlElSrRFIrd8s1AN+7mRBIm3VCTn+uJ4/04SJEl6oC0QttIYETtzpidXJGBn
+	QW7p6L5mQjPSIZ8HoLexb88ZHAQC7JaHVnhekXk9bh
+X-Received: by 2002:ac8:6f0d:0:b0:50d:efc1:841d with SMTP id d75a77b69052e-51461e4a8demr337096661cf.23.1778507818488;
+        Mon, 11 May 2026 06:56:58 -0700 (PDT)
+X-Received: from smtpclient.apple ([46.110.200.50])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5148e655d65sm92173311cf.8.2026.05.11.06.56.57
+        for <main@aspergers-mensa.groups.io>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 11 May 2026 06:56:58 -0700 (PDT)
+From: "Amanda via groups.io" <lacy925=gmail.com@groups.io>
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
+Subject: Re: [Aspergers-Mensa] Am I an old man?
+Date: Mon, 11 May 2026 08:56:56 -0500
+References: <CAPzP1F8V6dn60-eRu06e8si8w4novdrMLyJXHapThyqh2K8R8w@mail.gmail.com>
+ <8E815532-E1A4-40A1-AA54-83EBC87EDD8F@me.com>
+ <654048690.374609.1778437145310@mail.yahoo.com>
+ <7F2F46CD-7335-44B4-816E-B8446669B539@WereWoolf.org>
+ <B18C88E9-86F2-4A6B-A0EB-F9E6FABE05CC@gmail.com>
+ <25A3B2A3-AD1B-4EC8-84FB-64BEC43C33C1@WereWoolf.org>
+To: "main@aspergers-mensa.groups.io" <main@Aspergers-Mensa.groups.io>
+In-Reply-To: <25A3B2A3-AD1B-4EC8-84FB-64BEC43C33C1@WereWoolf.org>
+Message-Id: <AD9C8D28-8834-4962-A782-133EDFC27331@gmail.com>
+Precedence: Bulk
+List-Subscribe: <mailto:main+subscribe@Aspergers-Mensa.groups.io>
+List-Help: <mailto:main+help@Aspergers-Mensa.groups.io>
+Sender: main@Aspergers-Mensa.groups.io
+List-Id: <main.Aspergers-Mensa.groups.io>
+Mailing-List: list main@Aspergers-Mensa.groups.io; contact main+owner@Aspergers-Mensa.groups.io
+Delivered-To: mailing list main@Aspergers-Mensa.groups.io
+Resent-Date: Mon, 11 May 2026 06:57:00 -0700
+Resent-From: lacy925@gmail.com
+Reply-To: main@Aspergers-Mensa.groups.io
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://Aspergers-Mensa.groups.io/g/main/leave/14634124/10101147/821432284/plugh>
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Laurence wrote: "I assume that your preference for a low-noise environment =
+is your way to avoid trauma."
+
+This is exactly right. High noise leads to sensory fragmentation (i.e. bein=
+g unable to parse what's going on around me), which leads to trauma. I've r=
+ecovered from such trauma in the past and am avoiding it in the future.
+
+> On May 10, 2026, at 5:35=E2=80=AFPM, Lawrence via groups.io <lawrence=3Dw=
+erewoolf.org@groups.io> wrote:
+>=20
+>=20
+>> On 10 May 2026, at 22:37, Amanda wrote:
+>>=20
+>> ...
+>> I've spent the past several years in a marriage that's now ending. ...
+>=20
+> I am sorry to hear that. I remember when you were with him and then got m=
+arried. I was hoping that it would continue to be good for you.
+>=20
+> I have probably mentioned before that a long time ago I was surprised whe=
+n several of the friends that my parents had got divorced when I had assume=
+d that they were happy with each other. Others stayed together and in some =
+of those cases I often wondered why. We can never tell how those situations=
+ are going to work out for other people when, from the outside, they seem t=
+o be working well. That was when I realised that the main cause of divorce =
+is marriage which is probably a rather cynical way of looking at it. A long=
+ time ago I decided that the =E2=80=9Cnormal=E2=80=9D lifestyle of marriage=
+ would be unlikely to work for me so I have always remained single.
+>=20
+>> ...
+>> The current conflict is that my divorce has re-opened my social life to =
+the scrutiny of my family, who are interpreting my preference for a low-noi=
+se environment as a symptom of trauma. ...
+>=20
+> I have also found that friends and relatives have been unable to understa=
+nd my chosen lifestyle which works for me even if it would not work for the=
+m. They eventually gave up on trying to =E2=80=9Chelp=E2=80=9D me. I assume=
+ that your preference for a low-noise environment is your way to avoid trau=
+ma.
+>=20
+>> ... My mom perceives my choice to focus on my PhD research as an isolati=
+ng routine rather than a high-performance career path because she can't see=
+ the back-end connections I maintain through my professional and academic n=
+etworks.
+>=20
+> I did not go for a PhD as it would have been difficult as I live on a sma=
+ll island which is near the north coast of France. I was able to get a coup=
+le of degrees without leaving home by studying with the Open University by =
+correspondence courses.
+>=20
+>> ...
+>> Another significant point of friction right now is the expectation of tr=
+avel, particularly international travel for academia. ...
+>=20
+> I have enjoyed some travel but I would want to do it again. In 1989 and i=
+n 1998 I spent time in the USA and in Canada. I was mostly staying with fri=
+ends and relatives. It was a good experience at the time but not relaxing.
+>=20
+> You seem to be well able to take care of yourself and to avoid the advice=
+ of others who think they are helping you. I hope that everything continues=
+ to go well for you.
+>=20
+> Lawrence
+>=20
+>=20
+>=20
+>=20
+>=20
+>=20
+>=20
+>=20
+>=20
+>=20
+
+
+
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+Groups.io Links: You receive all messages sent to this group.
+View/Reply Online (#32683): https://Aspergers-Mensa.groups.io/g/main/messag=
+e/32683
+Mute This Topic: https://groups.io/mt/119240597/10101147
+Group Owner: main+owner@Aspergers-Mensa.groups.io
+Unsubscribe: https://Aspergers-Mensa.groups.io/g/main/leave/14634124/101011=
+47/821432284/xyzzy [mgrand@markgrand.com]
+-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-=3D-
+
+
