@@ -10,7 +10,7 @@ const MAX_CONCURRENT = 4;
 // Risk level → dot background color (mirrors add-on severity palette).
 const RISK_COLOR = {
   LOW:      '#4caf50',
-  MEDIUM:   '#ff9800',
+  MEDIUM:   '#ffc107',
   HIGH:     '#ff5722',
   CRITICAL: '#f44336',
 };
@@ -21,6 +21,37 @@ let debounceTimer = null;
 const pendingQueue = []; // thread IDs awaiting analysis
 let inFlight      = 0;
 const inFlightSet = new Set();  // thread IDs currently being analyzed
+
+let onDotClick           = null;  // callback registered by main.js
+let clickListenerAttached = false;
+
+// Registers a callback invoked when the user clicks a dot cell. The callback
+// receives (threadId, cellEl); main.js uses this to pop the sidebar with the
+// thread's risk analysis without opening the email.
+export function setOnDotClick(cb) {
+  onDotClick = cb;
+}
+
+// Suppresses Gmail's row-click handlers on the dot cell (Gmail listens on
+// mousedown/mouseup as well as click) and forwards completed clicks to the
+// registered callback. Skips cells whose dot hasn't been rendered yet — those
+// rows are still SEEN but have no risk data to show.
+function handleDotPointer(e) {
+  const cell = e.target.closest('td.fe-dot-cell');
+  if (!cell) return;
+  if (!active) return;
+  if (!cell.querySelector('.fe-risk-dot')) return;
+
+  e.stopPropagation();
+  if (e.type !== 'click') return;
+  e.preventDefault();
+
+  const row = cell.closest('tr');
+  if (!row) return;
+  const threadId = row.getAttribute(SEEN_ATTR);
+  if (!threadId) return;
+  if (onDotClick) onDotClick(threadId, cell);
+}
 
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
@@ -221,6 +252,15 @@ export function startInlineIcons() {
   if (!observer) {
     observer = new MutationObserver(scheduleProcess);
     observer.observe(document.body, { childList: true, subtree: true });
+  }
+  // Capture-phase listeners on document so we intercept dot clicks before Gmail
+  // sees them. Attached once at module load; the active-flag guard inside
+  // handleDotPointer makes it a no-op when paused.
+  if (!clickListenerAttached) {
+    document.addEventListener('mousedown', handleDotPointer, true);
+    document.addEventListener('mouseup',   handleDotPointer, true);
+    document.addEventListener('click',     handleDotPointer, true);
+    clickListenerAttached = true;
   }
 }
 

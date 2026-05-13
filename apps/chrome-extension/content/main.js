@@ -2,7 +2,7 @@
 
 import { startStateDetector, onStateChange, STATE } from './state-detector.js';
 import { mountSidebar } from './sidebar/sidebar.js';
-import { startInlineIcons, stopInlineIcons } from './inline/inline-icons.js';
+import { startInlineIcons, stopInlineIcons, setOnDotClick } from './inline/inline-icons.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
 import { getDomModificationEnabled, DOM_MOD_KEY } from '../shared/settings.js';
@@ -68,9 +68,42 @@ async function analyzeAndShow(threadId) {
   }
 }
 
+// Inbox-list dot click — pops the sidebar with the clicked thread's analysis
+// without opening the email. ANALYZE_THREAD is cache-first, so previously
+// scored threads render instantly. currentThreadId is deliberately NOT set
+// here: the trust-toggle storage listener uses it to drive analyzeAndShow,
+// which starts the pixel/link modifiers — wrong for an email that isn't open.
+setOnDotClick(async (threadId, cellEl) => {
+  const sidebar = ensureSidebar();
+  sidebar.setMode('inbox-list', { anchorEl: cellEl });
+  sidebar.setLoading();
+
+  const myToken = ++analysisToken;
+  try {
+    const response = await sendMessage({ type: 'ANALYZE_THREAD', threadId });
+    if (myToken !== analysisToken) return;
+    if (!response) {
+      sidebar.setError('Empty response from analyzer.');
+    } else if (response.status === 'error') {
+      sidebar.setError(response.message || 'Analyzer reported an error.');
+    } else if (response.result) {
+      sidebar.setResult(response.result);
+    } else {
+      sidebar.setError('Unexpected response from analyzer.');
+    }
+  } catch (err) {
+    if (myToken !== analysisToken) return;
+    sidebar.setError(err.message);
+  }
+});
+
 onStateChange(({ state, threadId }) => {
   if (state === STATE.EMAIL_OPEN) {
     stopInlineIcons();
+    // Snap the sidebar back to its top-right placement before the
+    // currentThreadId guard so that opening the same thread that was just
+    // inspected via an inbox-dot click still re-anchors correctly.
+    if (sidebarApi) sidebarApi.setMode('email-open');
     if (threadId === currentThreadId) return;
     currentThreadId = threadId;
     stopPixelRemover();

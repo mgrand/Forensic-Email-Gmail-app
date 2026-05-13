@@ -118,23 +118,21 @@ function formatCategory(cat) {
   return cat.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function attachHost(host) {
-  host.dataset.feMode = 'fixed';
-  host.style.cssText = [
-    'display:block',
-    'position:fixed',
-    'top:80px',
-    'right:8px',
-    'width:320px',
-    'max-height:calc(100vh - 100px)',
-    'overflow-y:auto',
-    'z-index:2147483600',
-    'background:#fff',
-    'box-shadow:0 2px 8px rgba(0,0,0,0.2)',
-    'border-radius:4px',
-  ].join(';');
-  document.body.appendChild(host);
-}
+// Width must match the value embedded in BASE_HOST_STYLE; setMode('inbox-list')
+// uses it when clamping the computed left coordinate to the viewport.
+const SIDEBAR_WIDTH = 320;
+
+const BASE_HOST_STYLE = [
+  'display:block',
+  'position:fixed',
+  'width:' + SIDEBAR_WIDTH + 'px',
+  'max-height:calc(100vh - 100px)',
+  'overflow-y:auto',
+  'z-index:2147483600',
+  'background:#fff',
+  'box-shadow:0 2px 8px rgba(0,0,0,0.2)',
+  'border-radius:4px',
+].join(';');
 
 export function mountSidebar() {
   // Remove a previous host (e.g. on script reload) so we don't stack copies.
@@ -143,7 +141,35 @@ export function mountSidebar() {
 
   const host = document.createElement('div');
   host.id = HOST_ID;
-  attachHost(host);
+
+  // currentMode controls the canonical positioning re-applied whenever the
+  // host has to be re-inserted into the document. 'email-open' is the default
+  // top-right placement; 'inbox-list' anchors to inboxAnchorLeft just right of
+  // the clicked dot column; 'free' means the user has dragged the sidebar so
+  // ensureAttached() must not fight the dragged position.
+  let currentMode     = 'email-open';
+  let inboxAnchorLeft = 0;
+
+  function applyModeStyle() {
+    let positionStyle;
+    if (currentMode === 'inbox-list') {
+      positionStyle = 'top:80px;left:' + inboxAnchorLeft + 'px;right:auto';
+    } else if (currentMode === 'free') {
+      // Position is whatever the user dragged it to — already on host.style.
+      positionStyle = '';
+    } else {
+      positionStyle = 'top:80px;right:8px;left:auto';
+    }
+    host.style.cssText = BASE_HOST_STYLE +
+      (positionStyle ? ';' + positionStyle : '');
+  }
+
+  function attachHost() {
+    applyModeStyle();
+    document.body.appendChild(host);
+  }
+
+  attachHost();
 
   const shadow = host.attachShadow({ mode: 'open' });
 
@@ -156,7 +182,25 @@ export function mountSidebar() {
 
   function ensureAttached() {
     if (host.isConnected) return;
-    attachHost(host);
+    attachHost();
+  }
+
+  // Computes "just right of the dot cell" left coordinate, clamped so the
+  // sidebar can't overflow the viewport. Used by setMode('inbox-list').
+  function computeInboxAnchorLeft(anchorEl) {
+    const rect = anchorEl.getBoundingClientRect();
+    const desired = rect.right + 8;
+    const maxLeft = Math.max(0, window.innerWidth - SIDEBAR_WIDTH - 8);
+    return Math.min(desired, maxLeft);
+  }
+
+  function setMode(mode, options) {
+    if (mode === 'inbox-list') {
+      const anchorEl = options && options.anchorEl;
+      if (anchorEl) inboxAnchorLeft = computeInboxAnchorLeft(anchorEl);
+    }
+    currentMode = mode;
+    applyModeStyle();
   }
 
   function clear() { root.replaceChildren(); }
@@ -188,6 +232,11 @@ export function mountSidebar() {
       hostEl.style.left  = startLeft + 'px';
       hostEl.style.top   = startTop  + 'px';
       hostEl.style.right = 'auto';
+
+      // Drop into 'free' positioning so ensureAttached() does not snap the
+      // sidebar back to the canonical email-open/inbox-list placement while
+      // the user is dragging or after they've parked it.
+      currentMode = 'free';
 
       dragging = true;
       handle.setPointerCapture(e.pointerId);
@@ -595,5 +644,5 @@ export function mountSidebar() {
   function show() { host.style.display = 'block'; }
   function hide() { host.style.display = 'none'; }
 
-  return { show, hide, setLoading, setResult, setError, setModifications };
+  return { show, hide, setLoading, setResult, setError, setModifications, setMode };
 }
