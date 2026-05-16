@@ -143,11 +143,12 @@ function checkLinks(links, trustState) {
           // text names the final destination, not the tracker.  For example,
           // google.com/url?q=https://pizzaathens.com displayed as "pizzaathens.com"
           // is accurate — the mismatch is intentional and already flagged by step 7.
-          var afterHostForAnchor = urlLower.replace(/^https?:\/\/[^/?#:]+/, '');
-          var embeddedForAnchor  = afterHostForAnchor.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
+          // Delegate to _extractRedirectTarget so both scheme-prefixed embeds and
+          // bare-host trackers (BARE_HOST_REDIRECT_TRACKERS) are recognized.
+          var anchorRedirectTarget = _extractRedirectTarget(url);
           var isRedirectToTextDomain = false;
-          if (embeddedForAnchor) {
-            var embeddedRoot = embeddedForAnchor[1].toLowerCase().split('.').slice(-2).join('.').replace(/^www\./, '');
+          if (anchorRedirectTarget) {
+            var embeddedRoot = anchorRedirectTarget.host.toLowerCase().split('.').slice(-2).join('.').replace(/^www\./, '');
             isRedirectToTextDomain = (embeddedRoot === normTextRoot);
           }
           if (!isRedirectToTextDomain) {
@@ -500,13 +501,34 @@ function _extractRedirectTarget(url) {
   var afterHost  = lower.replace(/^https?:\/\/[^/?#:]+/, '');
   // Match embedded URLs with any mix of literal and percent-encoded colon/slashes.
   var m = afterHost.match(/https?(?::|%3a)(?:\/\/|%2f%2f)([^/?#&\s%]+)/i);
-  if (!m) return null;
-  // Re-extract from the original (case-preserved) URL so path/query characters
-  // keep their original casing after decoding.
-  var rawPrefix   = String(url).match(/^https?:\/\/[^/?#:]+/i);
-  if (!rawPrefix) return null;
-  var rawAfterHost = String(url).slice(rawPrefix[0].length);
-  var rawMatch    = rawAfterHost.match(/https?(?::|%3A|%3a)(?:\/\/|%2F%2F|%2f%2f)[^\s]+/);
-  var target      = rawMatch ? decodeURIComponent(rawMatch[0].replace(/&amp;/g, '&')) : null;
-  return { host: m[1], url: target };
+  if (m) {
+    // Re-extract from the original (case-preserved) URL so path/query characters
+    // keep their original casing after decoding.
+    var rawPrefix   = String(url).match(/^https?:\/\/[^/?#:]+/i);
+    if (!rawPrefix) return null;
+    var rawAfterHost = String(url).slice(rawPrefix[0].length);
+    var rawMatch    = rawAfterHost.match(/https?(?::|%3A|%3a)(?:\/\/|%2F%2F|%2f%2f)[^\s]+/);
+    var target      = rawMatch ? decodeURIComponent(rawMatch[0].replace(/&amp;/g, '&')) : null;
+    return { host: m[1], url: target };
+  }
+
+  // Fall through to bare-host-in-path trackers (e.g. Postmark) — these embed
+  // the destination hostname as a path segment without an http(s):// prefix.
+  var hostMatch = lower.match(/^https?:\/\/([^/?#:]+)/);
+  if (!hostMatch) return null;
+  var linkHost = hostMatch[1];
+  for (var i = 0; i < BARE_HOST_REDIRECT_TRACKERS.length; i++) {
+    var entry = BARE_HOST_REDIRECT_TRACKERS[i];
+    if (linkHost !== entry.domain) continue;
+    var rawPath = String(url).slice(hostMatch[0].length).split(/[?#]/)[0];
+    var segments = rawPath.split('/').filter(function (s) { return s.length > 0; });
+    if (segments.length <= entry.hostSegment) return null;
+    var seg = segments[entry.hostSegment];
+    var decoded;
+    try { decoded = decodeURIComponent(seg); } catch (e) { decoded = seg; }
+    var host = decoded.split('/')[0];
+    if (host.indexOf('.') === -1 || /\s/.test(host)) return null;
+    return { host: host.toLowerCase(), url: decoded };
+  }
+  return null;
 }

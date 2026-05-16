@@ -348,7 +348,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 572;
+var BUILD_NUMBER = 573;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
@@ -712,6 +712,17 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
   s.forEach(function (v) { set[v] = true; });
   return set;
 }());
+
+// BARE_HOST_REDIRECT_TRACKERS — ESP click trackers that embed the destination
+// host as a bare path segment (no http(s):// scheme prefix).  Each entry maps a
+// full tracker hostname to the 0-indexed position of the destination host within
+// the non-empty path segments.  Used by _extractRedirectTarget() so these links
+// are flagged as Redirect Tracking URLs (and the anchor-text-mismatch check is
+// suppressed) the same way that scheme-prefixed embeds are.
+var BARE_HOST_REDIRECT_TRACKERS = [
+  // Postmark — /<type>/<dest-host>/.*
+  { domain: 'track.pstmrk.it', hostSegment: 1 }
+];
 
 // WELL_KNOWN_CONSUMER_DOMAINS_SET — eTLD+1 domains of major consumer-facing
 // brands that actively send newsletters.  Used by the mailto: anchor-text

@@ -1,0 +1,185 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:ac8:42c1:0:b0:50f:aea5:c785 with SMTP id g1csp1596757qtm;
+        Wed, 22 Apr 2026 10:31:40 -0700 (PDT)
+X-Received: by 2002:a05:622a:4ccc:b0:50f:b17d:7e53 with SMTP id d75a77b69052e-50fb17d809fmr132126541cf.47.1776879100682;
+        Wed, 22 Apr 2026 10:31:40 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1776879100; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Nr44l0oa8GCMFNA5Su88gTDMQYSabBRNTvZVsWNuGcKFFt5WWjTIcppUySS56HkVMZ
+         pyR2HYgHZ5KXnem4kHcxijCbmzb1H7DTgh301KRBHSIyrELy2mtMOAFgNEkYxG2RxaVG
+         Bct/UyQPu4ZzsNliicrzOPYZ0Tbw1ysD9jfcIQhGGaHLNEjEexVTp2pNjrhbMtYrL5hv
+         T3ciNKR22giw56hKkNy4Lg6Tm0kmWsYVOqFQS/Ef65k2M5JYjdby38v7SN+Ap/mL0xG0
+         kgmNQTR+tUWmp9Tu0zEbL/QLmCGR5Y7CTlUfuIiMGIKgMcpSTMUtCqnJFb6FFvQIwPCi
+         DYBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=content-transfer-encoding:mime-version:feedback-id:to:message-id
+         :subject:date:from:dkim-signature:dkim-signature;
+        bh=a20j5Ghpm/qfyVGUqap8GjFZnNbd88ODezPm7xktPho=;
+        fh=0Y7KQZNTw5o9N/PL21xGmVS6f9S3Au703lVG1S5Qo+U=;
+        b=lpkQRbN9RjdCeUPfpugNgb7DaijSLIRZdLM3YHiebPkfNdr+LjpPFgkhKOtuti7kjU
+         FV5IhasyuDhVMJwwxYVdSPIkMhhsQCS6958cm1LuRT2pLPfV2pSCwT3GEdrSSo7HrsKL
+         m92s7OHIWbcrocC+k60q02SKCXAqOtVRfZbIld6JjGSBg53qUQmmCzaFx5QXNZxXnsXB
+         mQZ9DD0/1dldXoDB89jHiG1O3H2i6L/w67oXgPW+xj5sskfirJ887n40s/eCsfUQtp9G
+         8BIvA+Q4OsOW8I4vRhzF19CYEJU3tRkAiidioO4/OjlqJAQlTldduxw/NuKy+L5F/Nhk
+         h2vA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=JTS8Rtrw;
+       dkim=pass header.i=@altusdental.com header.s=20250624195750pm header.b=fTfTZuy1;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.altusdental.com designates 50.31.156.117 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.altusdental.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=altusdental.com
+Return-Path: <pm_bounces@pm-bounces.altusdental.com>
+Received: from sc-ord-mta117.mtasv.net (sc-ord-mta117.mtasv.net. [50.31.156.117])
+        by mx.google.com with ESMTPS id d75a77b69052e-50e395036desi242780261cf.305.2026.04.22.10.31.40
+        for <MGRAND@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 22 Apr 2026 10:31:40 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pm_bounces@pm-bounces.altusdental.com designates 50.31.156.117 as permitted sender) client-ip=50.31.156.117;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@pm.mtasv.net header.s=pm20250806 header.b=JTS8Rtrw;
+       dkim=pass header.i=@altusdental.com header.s=20250624195750pm header.b=fTfTZuy1;
+       spf=pass (google.com: domain of pm_bounces@pm-bounces.altusdental.com designates 50.31.156.117 as permitted sender) smtp.mailfrom=pm_bounces@pm-bounces.altusdental.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=altusdental.com
+X-KumoRef: eyJfQF8iOiJcXF8vIiwicmVjaXBpZW50IjoiTUdSQU5EQG1hcmtncmFuZC5jb20ifQ==
+DKIM-Signature: v=1; a=rsa-sha256; d=pm.mtasv.net; s=pm20250806; c=relaxed/relaxed;
+	bh=a20j5Ghpm/qfyVGUqap8GjFZnNbd88ODezPm7xktPho=;
+	h=from:to:subject:date:mime-version:content-type:sender:cc:date:message-id;
+	t=1776879100; x=1777483900;
+	b=JTS8RtrwKf3DNuXLqo1UquGrNp1pYTHfQXJSAy7cFwZ8MrAL+Aw4vZXNcZ0QfijJb4rb3NfPQ
+	qd1J7kS1rW+w2VGE862Le/YsABJYfyBADiKEdVdOU47R6FklNr30TU+3vCQuHuUZbtcLhik6n7S
+	cGXrX6vfkUo7G0Lprmz0NL6JVyPq9JL4ySvErTa/zy9U3Idr7puibQVnH/Rzq0HVQlBx0LeAKFU
+	azJIIjTaxUZETbTvTZ3f+loIVio9wSIZwyoO41HKkIM6yEFYxq1UZhHzwbI4s6F0FRhOoKN5m/m
+	5iOa9hroVFdEGYhBNotkZonGUaAlvz4J46qi/003OjCA==;
+Received: from ip-172-26-11-65.us-east-2.compute.internal (172.26.11.65)
+  by production-pmta-useast2.internal.postmarkapp.com (KumoMTA 10.97.243.171) 
+  with ESMTP id 1f6b1f003e7111f1928b027fff4fff53 for <MGRAND@markgrand.com>;
+  Wed, 22 Apr 2026 17:31:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=altusdental.com; s=20250624195750pm;
+	c=relaxed/relaxed; i=do_not_reply@altusdental.com; t=1776879100;
+	x=1777051900;
+	h=date:date:from:from:message-id:reply-to:sender:subject:subject:to:to:cc:
+	feedback-id:mime-version:content-type:content-transfer-encoding;
+	bh=a20j5Ghpm/qfyVGUqap8GjFZnNbd88ODezPm7xktPho=;
+	b=fTfTZuy1AWlTy4hqB+YQ5F7lBmfw+TRv/Jj0JFWkqALyUinVBLU01BwyhTbSumuoNsN3bCYOVCX
+	hkCfHgdGO4VUMXCPcsp5iZXa8Xz1gKvaX+CNs5fyHd/mhFWnP158pJ2QAL0rAhKnDqeojg4iXR8Mp
+	Z0EB+B7BhDT4JeMW4k0=
+From: Altus Dental <do_not_reply@altusdental.com>
+Date: Wed, 22 Apr 2026 17:31:40 +0000
+Subject: EOB Available for Viewing
+Message-Id: <11f4e05f-f098-4bfd-92e0-ebca64770714@mtasv.net>
+To: MGRAND@MARKGRAND.COM
+Feedback-ID: s15895546-_:s15895546:a177065:postmark
+X-Complaints-To: abuse@postmarkapp.com
+X-Job: 177065_15895546
+X-PM-Message-Id: 11f4e05f-f098-4bfd-92e0-ebca64770714
+X-PM-RCPT: |bTB8MTc3MDY1fDE1ODk1NTQ2fE1HUkFOREBNQVJLR1JBTkQuQ09N|
+X-PM-Message-Options: v1;1.Jm9TmtWHlkoOlQQq5JYZyg.XnQYEKg_EhDartALOMavA3BaMWuxsSMKY4bkSGJbF6RfDdswjmj4XluQmZzj8IZUh-EqNZxyR7ecoIvXRlsBzs99AuCxDNaOg_D48vuBROGhE04l81qU74oz9sDqNXYnh_yQtrzVb39CExkqTirQOKvBay1UcUccRNCRniwX3X3sn-lf3QDLapSfQRHqw1Cx
+MIME-Version: 1.0
+X-virtual-MTA: ord-50-31-156-117
+X-PM-MTA-Pool: transactional-1
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<body bgcolor=3D"#EEEEEE">
+    <table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+        <tr>
+            <td align=3D"center">
+                <table width=3D"675" border=3D"0" cellspacing=3D"0" cellpad=
+ding=3D"2" bgcolor=3D"#CCCCCC">
+                    <tr>
+                        <td>
+                            <table width=3D"100%" border=3D"0" cellspacing=3D=
+"0" cellpadding=3D"0" bgcolor=3D"#FFFFFF">
+                                <tr>
+                                    <td width=3D"339" style=3D"padding-top:=
+ 10px; padding-left: 10px;"><a href=3D"https://track.pstmrk.it/3s/www.altus=
+dental.com/_ovy/XN-EAQ/AQ/11f4e05f-f098-4bfd-92e0-ebca64770714/1/KCLptcrXCR=
+">
+                                        <img src=3D"https://www.altusdental=
+.com/images/AltusDentalLogo-Email.jpg" alt=3D"Altus Dental" width=3D"195" h=
+eight=3D"55" /></a></td>
+                                    <td width=3D"332" align=3D"right" valig=
+n=3D"middle" style=3D"padding-right: 20px; font-family: 'Century Gothic',  =
+Helvetica, Arial, sans-serif;"><a style=3D"text-decoration: none; color: #0=
+080b2;" href=3D"https://track.pstmrk.it/3s/www.altusdental.com/_ovy/XN-EAQ/=
+AQ/11f4e05f-f098-4bfd-92e0-ebca64770714/1/KCLptcrXCR">www.altusdental.com</=
+a></td>
+                                </tr>
+                                <tr>
+                                    <td colspan=3D"3" style=3D"padding-left=
+: 10px; padding-right: 10px; padding-top: 25px; font-family: Helvetica, Ari=
+al, sans-serif; padding-bottom: 15px;">
+                                    <p>
+    <strong>Notice: Your Explanation of Benefits is Ready</strong>
+</p>
+<p>
+    Dear Mark:
+</p>
+<p>
+    We send an Explanation of Benefits (EOB) that shows how we processed a =
+claim every time there is a visit to the dentist. An EOB is not a bill - it=
+ shows how we paid the dentist.
+</p>
+<p>
+    The EOB showing a recent dental claim is now ready to view. If the clai=
+m is for a member over the age of 18, they must log into their own account.
+</p>
+<p>
+    Log in to the account <a href=3D"https://track.pstmrk.it/3s/www.altusde=
+ntal.com%2FMember/_ovy/XN-EAQ/AQ/11f4e05f-f098-4bfd-92e0-ebca64770714/2/aGX=
+fLCjVXv">here</a>. Click the &ldquo;Benefit and Claims Information&rdquo; t=
+ab in the left menu.
+</p>
+<p>
+    If you are unhappy with a decision we made about a claim, you have the =
+right to appeal. Click the &ldquo;Consumer Rights & Appeals&rdquo; tab in t=
+he left menu to learn more about filing an appeal.
+</p>
+<p>
+    If you need help, contact <a href=3D"mailto:customerservice@altusdental=
+.com">customerservice@altusdental.com</a> or call 1-877-223-0588.
+</p>
+<p>
+    Thank you for choosing Altus Dental.<br />
+</p>
+<p>
+    Sincerely,
+</p>
+<p>
+    <em>Altus Dental Customer Service</em>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+    =20
+<tr>
+    <td align=3D"left" style=3D"padding-left: 10px; padding-right: 10px; pa=
+dding-top: 15px; font-family: Arial, Helvetica, sans-serif; font-size: 10pt=
+; color: #333; padding-bottom: 15px;">
+        <p>
+            If you feel you've received this message in error, please conta=
+ct =20
+          Altus Dental immediately at 1-877-223-0588.
+        </p>
+        <p>
+            <strong>Please do not reply to this email.=20
+            It is automatically generated from an unattended mailbox. </str=
+ong>
+        </p>
+    </td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<img src=3D"https://ea.pstmrk.it/open?m=3Dv3_1.Cq662A9ov6PHzJQ8_s8k5w.tQENe=
+3xLP_r3H4VNslX3jhzAhq8x4cp0-vUevXotJmmmVmhUrenBWvbjmO_80O3_SVkFafLB-eyyi3Fq=
+icrUptlg-0kd6dlB2-oXxZFU24hy5IEvjXpayFIaRrPLRAzsAYyRPMHKkcFseJZ2vv8rJDCRLxE=
+nQ2irKO0zrVZIkLIQZg43oc-GYZOEKlOgz8XrZ74RLKbeLZTOY0oNHcXDNgM9ySDg6dmnbUzhQZ=
+BnCoCdkPHLZH1EFjaQshEpRAtltc52hFCvPdECYs5FEiA_9jV2dulyqepJJW_udTiKt_JEU9grn=
+Bi5Xfv8tgFWY_6ZiP7h_MrXCcHxSm_XKqi5vl6clqW3OU1KAVfEgckzNGH5-Ne3_ougcfisOlDK=
+SQmyVLtoDpE2gg10G6hnlpvx92lPb-1j1Fu7d2C6wfLx-XO9V5cpawz0WVEZitoJQP7zEoF6ssP=
+3ECAniv00JkWMBoH--i8QsiajA-Jiro3xFzWaWK0Tehyf4cTVzfrcSjkJ" width=3D"1" heig=
+ht=3D"1" border=3D"0" alt=3D"" /></body>

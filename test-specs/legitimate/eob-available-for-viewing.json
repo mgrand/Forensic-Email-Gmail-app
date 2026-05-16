@@ -1,0 +1,12 @@
+{
+  "_description": "Altus Dental EOB notification — track.pstmrk.it (Postmark) embeds the destination host as a bare path segment; must not trigger Anchor Text Mismatch and must flag Redirect Tracking URLs",
+  "email": "legitimate/EOB Available for Viewing.eml",
+  "modules": {
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Redirect Tracking URLs", "description": "/www\\.altusdental\\.com\\nare routed through track\\.pstmrk\\.it/" }
+      ],
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}

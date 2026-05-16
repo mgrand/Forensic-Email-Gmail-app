@@ -16,5 +16,10 @@ Perform a release of Forensic Email to Apps Script.
 2. Run `git push` to push the new commits to the remote get repo.
 3. Use `/clasp-push` to upload the latest source to Apps Script (handles
    authentication failures automatically).
-4. Report the new `BUILD_NUMBER` value read from `src/core/Config.gs` and confirm
-   that the push completed without errors.
+4. Build the Chrome extension by running `npm run build` in
+   `apps/chrome-extension/`. The build output goes to
+   `apps/chrome-extension/dist/` (gitignored). Treat any non-zero exit or
+   esbuild error as a release failure.
+5. Report the new `BUILD_NUMBER` value read from `src/core/Config.gs` and confirm
+   that both the clasp push and the Chrome extension build completed without
+   errors.
