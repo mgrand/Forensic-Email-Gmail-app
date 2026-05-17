@@ -36,12 +36,30 @@ button {
   cursor: pointer;
 }
 
+/* The button { display: block } rule above wins over the user-agent
+ * [hidden] { display: none } rule by specificity, so #action-btn would
+ * render as an empty blue bar whenever its hidden attribute was set.
+ * Restore the hidden-attribute behavior explicitly. */
+button[hidden] {
+  display: none;
+}
+
 #sign-in-btn {
   background: #1a73e8;
   color: #fff;
 }
 
 #sign-in-btn:hover {
+  background: #1557b0;
+}
+
+#action-btn {
+  background: #1a73e8;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+#action-btn:hover {
   background: #1557b0;
 }
 

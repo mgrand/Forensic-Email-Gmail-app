@@ -1,11 +1,14 @@
 'use strict';
 
+import { decideActionButton } from './action-button-logic.cjs';
+
 const statusText   = document.getElementById('status-text');
 const signedInDiv  = document.getElementById('signed-in');
 const signedOutDiv = document.getElementById('signed-out');
 const userEmailEl  = document.getElementById('user-email');
 const signInBtn    = document.getElementById('sign-in-btn');
 const signOutBtn   = document.getElementById('sign-out-btn');
+const actionBtn    = document.getElementById('action-btn');
 
 function showAuthState(authStatus) {
   if (authStatus.status === 'signed_in') {
@@ -13,13 +16,17 @@ function showAuthState(authStatus) {
     userEmailEl.textContent = authStatus.email || '';
     signedInDiv.hidden  = false;
     signedOutDiv.hidden = true;
+    updateActionButton().catch(err =>
+      console.warn('[Forensic Email] updateActionButton failed:', err));
   } else if (authStatus.status === 'error') {
     showError(authStatus.message || 'unknown error');
     signedOutDiv.hidden = false;
+    hideActionButton();
   } else {
     statusText.textContent = 'Not signed in.';
     signedInDiv.hidden  = true;
     signedOutDiv.hidden = false;
+    hideActionButton();
   }
 }
 
@@ -27,6 +34,14 @@ function showError(msg) {
   statusText.textContent = 'Error: ' + msg;
   signedInDiv.hidden  = true;
   signedOutDiv.hidden = true;
+  hideActionButton();
+}
+
+function hideActionButton() {
+  actionBtn.hidden = true;
+  actionBtn.textContent = '';
+  delete actionBtn.dataset.action;
+  delete actionBtn.dataset.threadId;
 }
 
 function sendMessage(type) {
@@ -41,6 +56,60 @@ function sendMessage(type) {
   });
 }
 
+function sendTabMessage(tabId, message) {
+  return new Promise((resolve, reject) => {
+    chrome.tabs.sendMessage(tabId, message, (response) => {
+      if (chrome.runtime.lastError) {
+        reject(new Error(chrome.runtime.lastError.message));
+      } else {
+        resolve(response);
+      }
+    });
+  });
+}
+
+async function updateActionButton() {
+  hideActionButton();
+
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const isGmailTab = !!(tab && tab.url && tab.url.startsWith('https://mail.google.com/'));
+
+  let viewState = null;
+  if (isGmailTab) {
+    try {
+      viewState = await sendTabMessage(tab.id, { type: 'GET_VIEW_STATE' });
+    } catch {
+      // Content script not loaded into this tab yet — fail closed.
+      viewState = null;
+    }
+  }
+
+  const decision = decideActionButton({
+    authStatus:     'signed_in',
+    isGmailTab,
+    viewState,
+    sidebarVisible: !!(viewState && viewState.sidebarVisible),
+  });
+
+  if (!decision) return;
+
+  actionBtn.textContent = decision.label;
+  actionBtn.dataset.action = decision.action;
+  if (decision.threadId) actionBtn.dataset.threadId = decision.threadId;
+  actionBtn.hidden = false;
+  actionBtn.dataset.tabId = String(tab.id);
+}
+
+actionBtn.addEventListener('click', () => {
+  const action   = actionBtn.dataset.action;
+  const threadId = actionBtn.dataset.threadId || null;
+  const tabId    = Number(actionBtn.dataset.tabId);
+  if (!action || !Number.isFinite(tabId)) return;
+  sendTabMessage(tabId, { type: action, threadId })
+    .catch(err => console.warn('[Forensic Email] action send failed:', err))
+    .finally(() => window.close());
+});
+
 sendMessage('GET_STATUS')
   .then(showAuthState)
   .catch(err => showError(err.message));
@@ -49,6 +118,7 @@ signInBtn.addEventListener('click', () => {
   statusText.textContent = 'Signing in…';
   signedInDiv.hidden  = true;
   signedOutDiv.hidden = true;
+  hideActionButton();
   sendMessage('SIGN_IN')
     .then(showAuthState)
     .catch(err => showError(err.message));
@@ -58,6 +128,7 @@ signOutBtn.addEventListener('click', () => {
   statusText.textContent = 'Signing out…';
   signedInDiv.hidden  = true;
   signedOutDiv.hidden = true;
+  hideActionButton();
   sendMessage('SIGN_OUT')
     .then(showAuthState)
     .catch(err => showError(err.message));

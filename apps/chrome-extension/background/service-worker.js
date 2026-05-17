@@ -3,7 +3,7 @@
 import { getAuthToken, fetchUserEmail, removeToken, getStatus } from './auth.js';
 import { fetchRawMessage, fetchLatestMessageId } from './gmail-api.js';
 import { analyzeMessage } from './analyze.js';
-import { getCachedResults, setCachedResult, evictStaleEntries } from './cache.js';
+import { getCachedResults, setCachedResult, evictStaleEntries, clearAllCachedEntries } from './cache.js';
 
 // Load the detection engine into global scope. importScripts is synchronous,
 // so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
@@ -68,6 +68,13 @@ async function handleMessage(message) {
     case 'GET_CACHED_RESULTS': {
       const results = await getCachedResults(message.threadIds || []);
       return { status: 'ok', results };
+    }
+
+    // Wipes every fe_cache_* entry. Triggered by the popup "Refresh" action
+    // so subsequent dot computations recompute from a fresh Gmail fetch.
+    case 'CLEAR_CACHE_ALL': {
+      const cleared = await clearAllCachedEntries();
+      return { status: 'ok', cleared };
     }
 
     // Cache-aware analysis for inbox-list inline icons.

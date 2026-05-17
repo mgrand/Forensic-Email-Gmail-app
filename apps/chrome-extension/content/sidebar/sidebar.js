@@ -643,6 +643,7 @@ export function mountSidebar() {
 
   function show() { host.style.display = 'block'; }
   function hide() { host.style.display = 'none'; }
+  function isVisible() { return host.isConnected && host.style.display !== 'none'; }
 
-  return { show, hide, setLoading, setResult, setError, setModifications, setMode };
+  return { show, hide, setLoading, setResult, setError, setModifications, setMode, isVisible };
 }

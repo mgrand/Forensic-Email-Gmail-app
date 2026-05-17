@@ -1,6 +1,7 @@
 'use strict';
 
-const CACHE_PREFIX = 'fe_cache_';
+import { clearAllCachedEntriesFrom, CACHE_PREFIX } from './cache-clear.cjs';
+
 const MAX_AGE_MS   = 30 * 24 * 60 * 60 * 1000; // 30 days
 const MAX_ENTRIES  = 1000;
 
@@ -50,4 +51,10 @@ export async function evictStaleEntries() {
   }
 
   if (dead.length > 0) await chrome.storage.local.remove(dead);
+}
+
+// Removes every fe_cache_* entry from chrome.storage.local. Invoked by the
+// service worker on a 'CLEAR_CACHE_ALL' message (popup "Refresh" action).
+export async function clearAllCachedEntries() {
+  return clearAllCachedEntriesFrom(chrome.storage.local);
 }

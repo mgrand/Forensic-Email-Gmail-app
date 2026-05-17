@@ -128,3 +128,10 @@ export function onStateChange(listener) {
   }
   return () => listeners.delete(listener);
 }
+
+// Synchronous snapshot for callers (e.g. the popup-message handler) that need
+// the current view state without subscribing to changes. Returns the last
+// emitted state, which may be null before the first detection pass completes.
+export function getCurrentState() {
+  return { state: lastState, threadId: lastThreadId };
+}

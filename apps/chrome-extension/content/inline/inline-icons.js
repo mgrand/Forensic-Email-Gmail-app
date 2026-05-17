@@ -272,3 +272,18 @@ export function stopInlineIcons() {
   pendingQueue.length = 0;
   clearTimeout(debounceTimer);
 }
+
+// Strips SEEN_ATTR + dot cells from every row and re-runs processRows so the
+// inbox is re-analyzed from scratch. Used by the popup's "Refresh" action
+// after the background cache has been wiped — without this sweep, the rows
+// would still carry SEEN_ATTR and processRows would skip them.
+export function resetAllRowsAndReprocess() {
+  if (!active) return;
+  pendingQueue.length = 0;
+  inFlightSet.clear();
+  for (const row of document.querySelectorAll('tr[' + SEEN_ATTR + ']')) {
+    row.removeAttribute(SEEN_ATTR);
+    clearDotCell(row);
+  }
+  processRows();
+}

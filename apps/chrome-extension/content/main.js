@@ -1,11 +1,14 @@
 'use strict';
 
-import { startStateDetector, onStateChange, STATE } from './state-detector.js';
+import { startStateDetector, onStateChange, STATE, getCurrentState } from './state-detector.js';
 import { mountSidebar } from './sidebar/sidebar.js';
-import { startInlineIcons, stopInlineIcons, setOnDotClick } from './inline/inline-icons.js';
+import {
+  startInlineIcons, stopInlineIcons, setOnDotClick, resetAllRowsAndReprocess,
+} from './inline/inline-icons.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
 import { getDomModificationEnabled, DOM_MOD_KEY } from '../shared/settings.js';
+import { handlePopupMessage } from './popup-message-handler.cjs';
 
 // DETECTION_MODULES and TRUST_KEYS are globals from core-bundle.js (content script).
 /* global DETECTION_MODULES, TRUST_KEYS */
@@ -161,6 +164,26 @@ onStateChange(({ state, threadId }) => {
     }
   });
 }
+
+// ─── Popup-originated messages (popup → content script) ────────────────────
+// The popup uses chrome.tabs.sendMessage to drive context-aware actions.
+// Returning true keeps the channel open so the async reply lands.
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  const result = handlePopupMessage(message, {
+    getViewState:     getCurrentState,
+    isSidebarVisible: () => !!sidebarApi && sidebarApi.isVisible(),
+    refreshInbox: async () => {
+      await sendMessage({ type: 'CLEAR_CACHE_ALL' });
+      resetAllRowsAndReprocess();
+    },
+    showRiskAssessment: (threadId) => analyzeAndShow(threadId || currentThreadId),
+  });
+  if (result === null) return false;
+  Promise.resolve(result)
+    .then(sendResponse)
+    .catch(err => sendResponse({ status: 'error', message: err.message }));
+  return true;
+});
 
 console.log('[Forensic Email] Content script loaded on:', window.location.href);
 startStateDetector();
