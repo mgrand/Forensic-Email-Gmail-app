@@ -71,3 +71,12 @@ button[hidden] {
 #sign-out-btn:hover {
   background: #e0e0e0;
 }
+
+#version-info {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+  font-size: 11px;
+  color: #888;
+  text-align: center;
+}

@@ -64,6 +64,21 @@ function buildCoreBundle() {
   writeFileSync(join(dist, 'core-bundle.js'), header + parts.join('\n'));
 }
 
+// ─── Version / build metadata ───────────────────────────────────────────────
+// Extracts VERSION and BUILD_NUMBER from src/core/Config.gs so esbuild can
+// inline them as compile-time constants in popup.js. Keeps Config.gs as the
+// single source of truth (the homepage card reads the same values at runtime).
+
+function readBuildMetadata() {
+  const configSrc = readFileSync(join(projRoot, 'src/core/Config.gs'), 'utf8');
+  const versionMatch = configSrc.match(/var\s+VERSION\s*=\s*'([^']*)'/);
+  const buildMatch   = configSrc.match(/var\s+BUILD_NUMBER\s*=\s*(\d+)/);
+  if (!versionMatch || !buildMatch) {
+    throw new Error('Could not extract VERSION / BUILD_NUMBER from src/core/Config.gs');
+  }
+  return { version: versionMatch[1], buildNumber: Number(buildMatch[1]) };
+}
+
 // ─── Static asset copy ──────────────────────────────────────────────────────
 
 function copyStatic() {
@@ -96,6 +111,8 @@ function copyStatic() {
 
 // ─── esbuild entry points ───────────────────────────────────────────────────
 
+const { version, buildNumber } = readBuildMetadata();
+
 const buildOptions = {
   entryPoints: [
     { in: join(extRoot, 'background', 'service-worker.js'), out: 'background/service-worker' },
@@ -112,6 +129,10 @@ const buildOptions = {
   // Allow JS modules to import .css files as plain strings (used by
   // content/sidebar/sidebar.js to inject scoped styles into a Shadow DOM).
   loader: { '.css': 'text' },
+  define: {
+    __VERSION__:      JSON.stringify(version),
+    __BUILD_NUMBER__: JSON.stringify(String(buildNumber)),
+  },
 };
 
 // ─── Build or watch ─────────────────────────────────────────────────────────
