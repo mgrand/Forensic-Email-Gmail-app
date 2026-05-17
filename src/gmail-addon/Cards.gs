@@ -127,14 +127,14 @@ function buildResultCard(result) {
   // separator above Threat Indicators to produce a double line at the bottom.
   var riskSection = CardService.newCardSection()
     .addWidget(
-      CardService.newTextParagraph().setText('<b>Risk Assessment</b>')
+      CardService.newTextParagraph().setText('<font size="+1"><b>Risk Assessment</b></font>')
     )
     .addWidget(
       CardService.newTextParagraph()
-        .setText(_formatRiskRating(riskRating, result.indicators) + ' risk')
+        .setText('<font size="+1">' + _formatRiskRating(riskRating, result.indicators) + ' risk</font>')
     )
     .addWidget(
-      CardService.newTextParagraph().setText(summary)
+      CardService.newTextParagraph().setText('<font size="+1">' + summary + '</font>')
     );
 
   if (result.wasTruncated) {
