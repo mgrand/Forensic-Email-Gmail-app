@@ -1,0 +1,15 @@
+{
+  "email": "phishing/Collection 1/00e451ac0ffcd971443f0ef50a07de0d.eml",
+  "_description": "Message-ID host `xrrdg` reused as the local-part of body contact email xrrdg@walla.com while From claims to be on visa.com",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "high",
+          "category": "Message-ID Host in Body Email",
+          "description": "/xrrdg@walla\\.com/"
+        }
+      ]
+    }
+  }
+}
