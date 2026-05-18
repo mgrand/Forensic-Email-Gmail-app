@@ -492,10 +492,10 @@ apps/
       analyze.js         emailData construction + analyzeEmailLocally call
       cache.js           chrome.storage.local result cache (30-day TTL, LRU-1000)
     content/
-      main.js            Bootstraps state detection, sidebar, icons, modifiers,
+      main.js            Bootstraps state detection, risk assessment pop-up card, icons, modifiers,
                          and storage-change listener for live settings propagation
       state-detector.js  URL hash + MutationObserver state machine
-      sidebar/           Shadow DOM sidebar — setLoading / setResult / setError /
+      sidebar/           Shadow DOM risk assessment pop-up card — setLoading / setResult / setError /
                          setModifications / hide API
       inline/            Inbox-list risk icons — batch cache lookup, queued analysis
       modifier/

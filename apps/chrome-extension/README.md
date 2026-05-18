@@ -5,7 +5,7 @@ A Chrome Extension that runs the Forensic Email detection engine directly in you
 ## Features
 
 - **Inline risk icons** — colored dot on every conversation row in the inbox list (● green LOW, ● yellow MEDIUM, ● orange HIGH, ● crimson red CRITICAL)
-- **Sidebar analysis** — full 8-module risk report in a Shadow DOM panel when you open an email
+- **Risk assessment pop-up card** — full 8-module risk report in a Shadow DOM panel when you open an email
 - **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
 - **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
 - **Module toggles** — enable or disable each of the 8 detection modules via the Options page
@@ -84,12 +84,12 @@ background/
   analyze.js           emailData construction + analyzeEmailLocally call
   cache.js             chrome.storage.local result cache (30-day TTL, LRU-1000)
 content/
-  main.js              Bootstraps state detection, sidebar, icons, modifiers,
+  main.js              Bootstraps state detection, risk assessment pop-up card, icons, modifiers,
                        and storage-change listener for settings propagation
   state-detector.js    URL hash + MutationObserver — raises EMAIL_OPEN /
                        INBOX_LIST / OTHER state events
   sidebar/
-    sidebar.js         Mounts Shadow DOM sidebar; setLoading / setResult /
+    sidebar.js         Mounts Shadow DOM risk assessment pop-up card; setLoading / setResult /
                        setError / setModifications / hide API
     sidebar.css        Shadow-DOM scoped styles
     sidebar.html       Static HTML template (web-accessible resource)
@@ -152,11 +152,11 @@ Run these steps in a fresh Chrome profile after each release build:
 2. Open `mail.google.com`. Confirm the Forensic Email toolbar icon appears and the popup shows "Not signed in".
 3. Click **Sign in** and complete the OAuth flow. Confirm the popup shows your Gmail address.
 4. Open a known-phishing email. Verify:
-   - The sidebar appears with a risk rating and indicator list.
+   - The risk assessment pop-up card appears with a risk rating and indicator list.
    - Tracking pixels (`<img width="1" height="1">`) are absent from the rendered email (check DevTools Elements panel).
    - Redirect-tracker links show a ✎ badge; hovering reveals the rewritten `href`.
 5. Return to the inbox. Confirm a colored risk dot appears on the row for the email you just analyzed. Unanalyzed rows show a pulsing gray dot while analysis runs.
-6. Open the **Options** page. Toggle off one detection module, then reopen the phishing email. Confirm the corresponding indicators no longer appear in the sidebar (re-analysis is automatic).
-7. In the Options page, remove a trusted item (if any). Confirm the sidebar re-analyzes instantly.
-8. Toggle **DOM Modifications** off while viewing the phishing email. Confirm the sidebar's "tracking pixels removed / links rewritten" counts clear immediately.
+6. Open the **Options** page. Toggle off one detection module, then reopen the phishing email. Confirm the corresponding indicators no longer appear in the risk assessment pop-up card (re-analysis is automatic).
+7. In the Options page, remove a trusted item (if any). Confirm the risk assessment pop-up card re-analyzes instantly.
+8. Toggle **DOM Modifications** off while viewing the phishing email. Confirm the risk assessment pop-up card's "tracking pixels removed / links rewritten" counts clear immediately.
 9. Click **Sign out** in the Options page. Confirm the next email analysis prompts for re-authentication.

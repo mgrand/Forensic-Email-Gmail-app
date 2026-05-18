@@ -20,7 +20,7 @@ Design decisions already confirmed by the user:
 | Decision         | Choice                                                  |
 |------------------|---------------------------------------------------------|
 | Platform         | Chrome Extension, Manifest V3                           |
-| UI when email open | Sidebar panel (mirrors the add-on look)               |
+| UI when email open | Risk assessment pop-up card (mirrors the add-on look) |
 | UI in inbox list | Inline risk icon per conversation row                   |
 | Tracking pixels  | Remove `<img>` element from DOM                         |
 | Redirect links   | Rewrite `href` to extracted destination URL             |
@@ -56,7 +56,7 @@ Design decisions already confirmed by the user:
 The detection engine is bundled into the service worker (not the content
 script) because (a) the engine is pure JS and runs anywhere, and (b) keeping
 it out of every page load is more efficient. The content script only handles
-DOM detection, sidebar rendering, inline-icon injection, pixel removal, and
+DOM detection, risk assessment pop-up card rendering, inline-icon injection, pixel removal, and
 link rewriting.
 
 ## File layout
@@ -76,7 +76,7 @@ apps/chrome-extension/
     state-detector.js              Detects "inbox list" vs "email open" via
                                    URL hash + MutationObserver
     sidebar/
-      sidebar.js                   Builds and updates the sidebar
+      sidebar.js                   Builds and updates the risk assessment pop-up card
       sidebar.css                  Shadow-DOM scoped styles
       sidebar.html                 Static template
     inline/
@@ -172,7 +172,7 @@ When an email is open, the content script:
    changed. The badge is opt-out via the options page.
 
 The pixel-remover and link-rewriter both run *after* analysis completes,
-so the user-facing risk indicators in the sidebar reflect the email as it
+so the user-facing risk indicators in the risk assessment pop-up card reflect the email as it
 arrived, not the cleaned version.
 
 ## Inbox list view
@@ -197,13 +197,13 @@ arrived, not the cleaned version.
 Caching: each entry stores `{ result, analyzedAt }`, keyed by message ID.
 Entries older than 30 days are evicted on extension startup.
 
-## Sidebar
+## Risk assessment pop-up card
 
-When the state is `email-open`, the sidebar:
+When the state is `email-open`, the risk assessment pop-up card:
 
 1. Mounts a Shadow DOM root inside Gmail's right rail (or as a fixed
    panel on the right edge if Gmail's layout changes break the rail).
-   Shadow DOM isolates Gmail's CSS from the sidebar's CSS.
+   Shadow DOM isolates Gmail's CSS from the risk assessment pop-up card's CSS.
 2. Reads the message ID from the URL fragment, requests analysis from
    the service worker, and renders the result.
 3. Mirrors the structure of `buildResultCard()` in
@@ -214,7 +214,7 @@ When the state is `email-open`, the sidebar:
    service worker when a trust state changes (the trust mutation
    functions in `shared/trust-state.js` notify the active tab).
 
-The sidebar markup is a simple HTML template, not CardService — so it
+The risk assessment pop-up card markup is a simple HTML template, not CardService — so it
 is more flexible visually than the add-on. Severity colors and icons
 match the add-on for consistency.
 
@@ -261,10 +261,10 @@ polish.
 
 | Phase | Goal                                                              |
 |-------|-------------------------------------------------------------------|
-| 1     | Skeleton: manifest, service worker, content script, esbuild build, unpacked install loads on Gmail and shows a placeholder sidebar |
+| 1     | Skeleton: manifest, service worker, content script, esbuild build, unpacked install loads on Gmail and shows a placeholder risk assessment pop-up card |
 | 2     | OAuth via `chrome.identity`; popup "Sign in" works; service worker can call `messages.get` for a hard-coded ID and log the response |
-| 3     | MIME parsing + `emailData` construction; bundle `src/core/*.gs`; service worker runs `analyzeEmailLocally` end-to-end; sidebar renders the result for the currently open email |
-| 4     | URL hash + MutationObserver state detection; sidebar updates as the user navigates between emails and the inbox list |
+| 3     | MIME parsing + `emailData` construction; bundle `src/core/*.gs`; service worker runs `analyzeEmailLocally` end-to-end; risk assessment pop-up card renders the result for the currently open email |
+| 4     | URL hash + MutationObserver state detection; risk assessment pop-up card updates as the user navigates between emails and the inbox list |
 | 5     | Inline risk icons in the inbox list, backed by `chrome.storage.local` cache and rate-limited background analysis |
 | 6     | Tracking-pixel DOM removal (uses the same filters as `CheckHtml.gs`) |
 | 7     | Redirect-link `href` rewriting (uses the same patterns as `CheckLinks.gs`) |
@@ -495,7 +495,7 @@ function isTrackingPixel(img) {
 ```
 
 Walk every email body root and call `img.remove()` for matches. Track
-removals so the sidebar can show "N tracking pixels removed".
+removals so the risk assessment pop-up card can show "N tracking pixels removed".
 
 ### Redirect-link rewriting — extract a reusable helper
 
@@ -640,8 +640,8 @@ decodes, parses, builds `emailData`, calls `analyzeEmailLocally(...)`,
 returns the result. Content script reads URL hash, requests analysis,
 JSON.stringify result into a placeholder div in the right rail.
 
-**Phase 4 — State detector + sidebar UI.** State detector raises
-events. Replace the placeholder div with proper sidebar HTML that
+**Phase 4 — State detector + risk assessment pop-up card UI.** State detector raises
+events. Replace the placeholder div with proper risk assessment pop-up card HTML that
 mirrors the add-on result card structure. Re-runs analysis when the
 URL hash changes. Add Shadow DOM to isolate styles.
 
@@ -652,7 +652,7 @@ with TTL eviction on startup (max 30 days, max 1000 entries by LRU).
 
 **Phase 6 — Pixel removal.** `pixel-remover.js` walks each `div.a3s`
 and removes 1×1 images that pass the three filters. Tracks counts
-for a sidebar badge. MutationObserver re-applies as Gmail lazy-renders
+for a risk assessment pop-up card badge. MutationObserver re-applies as Gmail lazy-renders
 content. Toggleable via options page.
 
 **Phase 7 — Link rewriting.** Extract `_extractRedirectTarget` helper
@@ -707,7 +707,7 @@ Functional, executed in a fresh Chrome profile:
    email address.
 5. Open a known-phishing test email (one of the existing
    `test-emails/phishing/*.eml`, sent to a test inbox). Verify:
-   - Sidebar appears with the same risk rating and indicators as the
+   - Risk assessment pop-up card appears with the same risk rating and indicators as the
      existing add-on for that fixture.
    - Tracking pixels are gone from the rendered email (use DevTools to
      confirm `<img width="1" height="1">` elements are removed).
