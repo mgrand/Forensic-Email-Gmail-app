@@ -8,9 +8,9 @@
 // Runs *after* analysis completes so the sidebar's risk indicators reflect the
 // original, unmodified email.
 //
-// Both globals are injected by core-bundle.js, which is listed before this
+// All three globals are injected by core-bundle.js, which is listed before this
 // script in manifest.json's content_scripts.
-/* global _extractRedirectTarget, _registeredDomain */
+/* global _extractRedirectTarget, _registeredDomain, _isSocialShareIntent */
 
 const SCANNED = 'data-fe-link-scanned';
 
@@ -30,6 +30,11 @@ function rewriteLinksIn(container) {
     try { hostname = new URL(href).hostname; } catch { continue; }
     // Suppress first-party redirects (e.g. click.amazon.com → www.amazon.com).
     if (_registeredDomain(hostname) === _registeredDomain(target.host)) continue;
+    // Suppress intentional social-share intents (Twitter /intent/, Facebook
+    // /dialog/share, etc.) — they embed a target URL by design, not as a
+    // tracking redirect. CheckLinks skips these for the same reason, so the
+    // rewriter and the indicator list stay consistent.
+    if (_isSocialShareIntent(hostname.toLowerCase(), href.toLowerCase())) continue;
 
     a.dataset.feOriginalHref = href;
     a.href = target.url;

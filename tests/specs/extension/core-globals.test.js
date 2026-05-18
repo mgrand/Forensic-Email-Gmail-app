@@ -1,14 +1,17 @@
 'use strict';
 
-// Smoke tests for the two core-bundle globals that the Chrome extension
-// content scripts call directly: _isTrackingPixelAttrs (pixel-remover.js)
-// and _extractRedirectTarget (link-rewriter.js).
+// Smoke tests for the core-bundle globals that the Chrome extension
+// content scripts call directly:
+//   _isTrackingPixelAttrs   — pixel-remover.js
+//   _extractRedirectTarget  — link-rewriter.js
+//   _isSocialShareIntent    — link-rewriter.js (suppress share-intent rewrites)
+//   _registeredDomain       — link-rewriter.js (suppress first-party rewrites)
 //
 // These functions are extracted to module scope in CheckHtml.gs and
-// CheckLinks.gs respectively so the extension can reuse them without
-// duplicating detection logic. These tests verify they behave correctly
-// as globals in a plain vm context — the same way core-bundle.js exposes
-// them in the extension's service worker and content scripts.
+// CheckLinks.gs so the extension can reuse them without duplicating
+// detection logic. These tests verify they behave correctly as globals
+// in a plain vm context — the same way core-bundle.js exposes them in
+// the extension's service worker and content scripts.
 
 const { createAnalyzerContext } = require('../../setup/context');
 
@@ -151,5 +154,110 @@ describe('_extractRedirectTarget', () => {
     );
     expect(result).not.toBeNull();
     expect(result.host).toMatch(/real-dest\.example\.org/);
+  });
+});
+
+// ─── _isSocialShareIntent ─────────────────────────────────────────────────────
+// Used by link-rewriter.js to avoid rewriting Facebook/Twitter/etc. share
+// dialogs. These URLs embed a destination by design — the user is meant to
+// see and post it — so they must not be treated as tracking redirects, even
+// though _extractRedirectTarget recognizes the embedded URL.
+
+describe('_isSocialShareIntent', () => {
+  test('recognizes a Twitter intent/tweet URL', () => {
+    expect(ctx._isSocialShareIntent(
+      'twitter.com',
+      'https://twitter.com/intent/tweet?url=https%3a%2f%2fexample.com'
+    )).toBe(true);
+  });
+
+  test('recognizes an X.com intent URL', () => {
+    expect(ctx._isSocialShareIntent(
+      'x.com',
+      'https://x.com/intent/post?text=hello'
+    )).toBe(true);
+  });
+
+  test('recognizes a Facebook /dialog/share URL', () => {
+    expect(ctx._isSocialShareIntent(
+      'www.facebook.com',
+      'https://www.facebook.com/dialog/share?app_id=123&href=https%3a%2f%2fexample.com'
+    )).toBe(true);
+  });
+
+  test('recognizes facebook.com/sharer', () => {
+    expect(ctx._isSocialShareIntent(
+      'www.facebook.com',
+      'https://www.facebook.com/sharer.php?u=https%3a%2f%2fexample.com'
+    )).toBe(true);
+  });
+
+  test('recognizes LinkedIn /shareArticle', () => {
+    expect(ctx._isSocialShareIntent(
+      'www.linkedin.com',
+      'https://www.linkedin.com/sharearticle?url=https%3a%2f%2fexample.com'
+    )).toBe(true);
+  });
+
+  test('rejects a generic tracker domain even with /intent/ in path', () => {
+    expect(ctx._isSocialShareIntent(
+      'click.tracker.com',
+      'https://click.tracker.com/intent/r?url=https%3a%2f%2fevil.com'
+    )).toBe(false);
+  });
+
+  test('rejects Twitter URL that is not a share intent', () => {
+    expect(ctx._isSocialShareIntent(
+      'twitter.com',
+      'https://twitter.com/someuser/status/12345'
+    )).toBe(false);
+  });
+
+  test('rejects Facebook URL that is not a share endpoint', () => {
+    expect(ctx._isSocialShareIntent(
+      'www.facebook.com',
+      'https://www.facebook.com/pages/example'
+    )).toBe(false);
+  });
+});
+
+// ─── Combined rewriter decision ───────────────────────────────────────────────
+// Mirrors the guard chain inside link-rewriter.js's rewriteLinksIn(): a link
+// is rewritten only when _extractRedirectTarget finds a target AND it is
+// neither a first-party redirect nor a social-share intent. These tests pin
+// the contract that the three globals together produce the expected verdict.
+
+describe('link-rewriter guard chain', () => {
+  function shouldRewrite(href) {
+    const target = ctx._extractRedirectTarget(href);
+    if (!target || !target.url) return false;
+    const hostname = new URL(href).hostname;
+    if (ctx._registeredDomain(hostname) === ctx._registeredDomain(target.host)) return false;
+    if (ctx._isSocialShareIntent(hostname.toLowerCase(), href.toLowerCase())) return false;
+    return true;
+  }
+
+  test('rewrites a cross-domain redirect tracker', () => {
+    expect(shouldRewrite('https://click.tracker.com/r?url=https://evil.com/phish')).toBe(true);
+  });
+
+  test('skips a first-party redirect (same registered domain)', () => {
+    expect(shouldRewrite('https://click.amazon.com/r?url=https://www.amazon.com/deal')).toBe(false);
+  });
+
+  test('skips a Twitter share intent', () => {
+    expect(shouldRewrite(
+      'https://twitter.com/intent/tweet?url=https%3A%2F%2Ffinance.arcamax.com%2Fdoonesbury'
+    )).toBe(false);
+  });
+
+  test('skips a Facebook /dialog/share intent', () => {
+    expect(shouldRewrite(
+      'https://www.facebook.com/dialog/share?app_id=1&href=https%3A%2F%2Ffinance.arcamax.com%2Fdoonesbury'
+    )).toBe(false);
+  });
+
+  test('skips a plain non-redirect link', () => {
+    expect(shouldRewrite('https://example.com/about')).toBe(false);
   });
 });

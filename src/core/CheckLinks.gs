@@ -473,7 +473,7 @@ var _SOCIAL_SHARE_PATTERNS = [
   { domain: 'facebook.com', path: '/sharer' },
   { domain: 'facebook.com', path: '/share.php' },
   { domain: 'facebook.com', path: '/dialog/share' },
-  { domain: 'linkedin.com', path: '/shareArticle' },
+  { domain: 'linkedin.com', path: '/sharearticle' },
   { domain: 'pinterest.com', path: '/pin/create' },
   { domain: 'reddit.com',   path: '/submit' }
 ];
