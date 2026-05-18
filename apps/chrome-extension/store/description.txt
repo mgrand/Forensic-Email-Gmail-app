@@ -1,18 +1,18 @@
-Forensic Email analyzes every Gmail message for phishing, impersonation, and social engineering — directly in your browser. No API key required. No email content leaves your machine.
+Forensic Email protects you from phishing in Gmail. It scans every message you read for impersonation, social engineering, and tracking — directly in your browser. No API key. No email content leaves your machine.
 
-─── HOW IT WORKS ───────────────────────────────────────────────────────────────
 
-When you open an email, Forensic Email fetches the raw message via the Gmail API, parses it locally in the extension's service worker, and runs eight independent detection modules across the full message (headers, body, HTML, links, and attachments). The result appears in a sidebar panel alongside the email.
+HOW IT WORKS
 
-In the inbox list view, a colored risk dot appears next to each conversation so you can spot suspicious messages before opening them.
+Forensic Email fetches messages before you open them via the Gmail API. It parses each message locally, and then runs eight independent detection modules across the headers, body, HTML, links, and attachments. The resulting risk assessment appears as a color coded dot next to each conversation in the inbox list so you can spot suspicious messages before opening them, with a textual explanation available in a pop-up card.
 
-─── 8 DETECTION MODULES ────────────────────────────────────────────────────────
 
-Email Authentication — Checks SPF, DKIM, and DMARC results, duplicate singleton headers, multiple From addresses, and third-party relay signing.
+EIGHT DETECTION MODULES
 
-Email Routing — Detects display name spoofing, Reply-To mismatch, recipient address mismatch, header injection, null bytes, forwarding tricks, undisclosed recipients, and machine-generated sender addresses.
+Email Authentication — Checks SPF, DKIM, and DMARC results, duplicate headers, multiple From addresses, and third-party relay signing.
 
-Typosquatting — Compares the sender domain against 25+ commonly impersonated brands using Levenshtein distance, Unicode homoglyph detection, brand-as-subdomain tricks, and hyphenated variants.
+Email Routing — Detects display name spoofing, Reply-To mismatch, recipient address mismatch, header injection, undisclosed recipients, and machine-generated sender addresses.
+
+Typosquatting — Compares the sender domain against 25+ commonly impersonated brands using edit distance, Unicode homoglyph detection, brand-as-subdomain tricks, and hyphenated variants.
 
 Suspicious Links — Checks for IP-address links, URL shorteners, punycode domains, invisible Unicode in URLs, anchor text mismatch, excessive subdomains, redirect trackers, and percent-encoded hostnames.
 
@@ -24,36 +24,36 @@ Dangerous Attachments — Flags high-risk file types, double-extension tricks, m
 
 HTML Manipulation — Detects hidden text, 1×1 tracking pixels, image-only emails, Unicode confusable characters in body text, and word-salad Bayesian poisoning.
 
-─── ACTIVE PROTECTION ──────────────────────────────────────────────────────────
 
-When you read an email, Forensic Email also cleans up the rendered message:
+ACTIVE PROTECTION
 
-• Tracking pixel removal — 1×1 images used to notify senders when you open their email are silently removed from the DOM before they load.
+Before an email is displayed, Forensic Email also cleans up the rendered message:
 
-• Redirect link rewriting — Links that route through tracking redirect services are rewritten to point directly to their real destination. A small ✎ badge marks every rewritten link.
+Tracking pixel removal — 1×1 images used to notify senders when you open their email are silently removed before they load.
 
-─── INBOX RISK ICONS ───────────────────────────────────────────────────────────
+Redirect link rewriting — Links that route through tracking redirect services are rewritten to point directly to their real destination. A small badge marks every rewritten link.
+
+
+INBOX RISK ICONS
 
 A colored risk dot appears next to each conversation row in the inbox list:
-  ● Gray — LOW risk
-  ● Yellow — MEDIUM risk
-  ● Orange — HIGH risk
-  ● Red — CRITICAL risk
+  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#4caf50;"></span> Green — LOW risk
+  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#ffc107;"></span> Yellow — MEDIUM risk
+  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#ff5722;"></span> Orange — HIGH risk
+  <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#dc143c;"></span> Crimson red — CRITICAL risk
 
 Previously analyzed messages show their cached result instantly. New messages are analyzed in the background with a pulsing dot while the request is in flight.
 
-─── PRIVACY ─────────────────────────────────────────────────────────────────────
 
-All analysis runs locally in the extension's service worker. No email content is sent to any Forensic Email server. The only outbound request is to the Gmail API (googleapis.com) to fetch the message you are currently reading.
+PRIVACY
+
+All analysis runs locally in your browser. No email content is sent to any Forensic Email server. The only outbound request is to the Gmail API to fetch the message you are currently reading.
 
 The extension requests one OAuth scope: gmail.readonly. It reads messages; it does not send, modify, or delete anything.
 
-─── SETTINGS ────────────────────────────────────────────────────────────────────
+
+SETTINGS
 
 Each of the eight detection modules can be toggled independently in the Options page. Tracking pixel removal and link rewriting can be disabled without affecting analysis.
 
-Trust decisions made while reading an email (e.g. marking a specific domain as known-legitimate) are stored locally and persist across sessions.
-
-─── SAME ENGINE AS THE GOOGLE WORKSPACE ADD-ON ──────────────────────────────────
-
-The Chrome extension runs the identical detection engine as the Forensic Email Google Workspace Add-on. Both surfaces share the same src/core/ codebase — the add-on, the Chrome extension, and the command-line tool are all powered by the same logic.
+Trust decisions made while reading an email (for example, marking a specific domain as known-legitimate) are stored locally and persist across sessions.
