@@ -542,7 +542,7 @@ tests/               Jest test runner and supporting libraries
 
 A Chrome Extension version of Forensic Email runs the same detection engine directly in your browser when you use Gmail on the web. It offers two capabilities the Google Workspace Add-on cannot:
 
-- **Inline risk icons** — a colored dot (gray LOW · yellow MEDIUM · orange HIGH · red CRITICAL) appears next to every conversation row in the Gmail inbox list, not just on the email currently open.
+- **Inline risk icons** — a colored dot (green LOW · yellow MEDIUM · orange HIGH · crimson red CRITICAL) appears next to every conversation row in the Gmail inbox list, not just on the email currently open.
 - **Active DOM cleanup** — tracking pixels (1×1 images) are removed from the rendered email before they load, and redirect-tracker `href`s are rewritten to show the real destination.
 
 All analysis still runs locally — the extension's service worker calls the identical `analyzeEmailLocally()` entry point that the add-on and CLI use, against a message fetched via the Gmail REST API.

@@ -12,7 +12,7 @@ const RISK_COLOR = {
   LOW:      '#4caf50',
   MEDIUM:   '#ffc107',
   HIGH:     '#ff5722',
-  CRITICAL: '#f44336',
+  CRITICAL: '#dc143c',
 };
 
 let active        = false;

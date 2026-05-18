@@ -4,7 +4,7 @@ A Chrome Extension that runs the Forensic Email detection engine directly in you
 
 ## Features
 
-- **Inline risk icons** — colored dot on every conversation row in the inbox list (● gray LOW, ● yellow MEDIUM, ● orange HIGH, ● red CRITICAL)
+- **Inline risk icons** — colored dot on every conversation row in the inbox list (● green LOW, ● yellow MEDIUM, ● orange HIGH, ● crimson red CRITICAL)
 - **Sidebar analysis** — full 8-module risk report in a Shadow DOM panel when you open an email
 - **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
 - **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
