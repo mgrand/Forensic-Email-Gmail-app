@@ -3,22 +3,42 @@
 import { getAuthToken, fetchUserEmail, removeToken, getStatus } from './auth.js';
 import { fetchRawMessage, fetchLatestMessageId } from './gmail-api.js';
 import { analyzeMessage } from './analyze.js';
-import { getCachedResults, setCachedResult, evictStaleEntries, clearAllCachedEntries } from './cache.js';
+import { getCachedResults, setCachedResult, evictStaleEntries, clearAllCachedEntries, refreshTrustHash } from './cache.js';
 
 // Load the detection engine into global scope. importScripts is synchronous,
 // so analyzeEmailLocally, CONFIG, and _safeSubstring are available before any
 // message handler fires. The path is resolved relative to the service worker's
 // own URL (background/), so we use chrome.runtime.getURL to get an absolute URL
 // that points at the extension root where core-bundle.js actually lives.
+/* global TRUST_KEYS */
 importScripts(chrome.runtime.getURL('core-bundle.js'));
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
   evictStaleEntries().catch(() => {});
+  refreshTrustHash().catch(() => {});
 });
 
 chrome.runtime.onStartup.addListener(() => {
   evictStaleEntries().catch(() => {});
+  refreshTrustHash().catch(() => {});
+});
+
+// Recompute the trust hash whenever any trust entry in chrome.storage.sync
+// changes. This is the single chokepoint that catches every trust mutation
+// (options-page removals, sidebar toggles, Reply-To cascade writes) — they all
+// ultimately land in sync storage and trigger this listener. The hash lives in
+// chrome.storage.local; each device computes its own copy from the synced
+// trust entries, so cross-device behavior is automatic.
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area !== 'sync') return;
+  const trustPrefixes = Object.values(TRUST_KEYS);
+  for (const key of Object.keys(changes)) {
+    if (trustPrefixes.some(p => key.startsWith(p))) {
+      refreshTrustHash().catch(() => {});
+      return;
+    }
+  }
 });
 
 // Calls fn(token), retrying once after clearing a stale cached token on 401.

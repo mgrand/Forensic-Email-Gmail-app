@@ -57,3 +57,32 @@ export async function getTrustEntries() {
 export async function removeTrustEntry(prefix, value) {
   await chrome.storage.sync.remove(prefix + value);
 }
+
+// 64-bit FNV-1a hash of the current trust state. Used by the cache layer to
+// invalidate cached risk assessments whenever the user changes a trust entry.
+// Content-addressed: a no-op round-trip (e.g. toggling a switch off and on)
+// produces the same digest, so the cache stays valid.
+const FNV_OFFSET = 0xcbf29ce484222325n;
+const FNV_PRIME  = 0x100000001b3n;
+const FNV_MASK64 = 0xffffffffffffffffn;
+
+function fnv1a64Hex(str) {
+  let hash = FNV_OFFSET;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash ^ BigInt(str.charCodeAt(i))) * FNV_PRIME) & FNV_MASK64;
+  }
+  return hash.toString(16).padStart(16, '0');
+}
+
+export async function computeTrustHash() {
+  const all      = await chrome.storage.sync.get(null);
+  const prefixes = Object.values(TRUST_KEYS);
+  const keys     = [];
+  for (const [k, v] of Object.entries(all)) {
+    if (v !== 'true') continue;
+    if (prefixes.some(p => k.startsWith(p))) keys.push(k);
+  }
+  keys.sort();
+  const canonical = keys.map(k => k + '=' + all[k]).join('\n');
+  return fnv1a64Hex(canonical);
+}
