@@ -365,7 +365,6 @@ function _normalizeQuoteChars(text) {
  * Extracts href + anchor text from an HTML email body.
  * Skips javascript: and anchor-only (#) links. mailto: links are included
  * for anchor-text mismatch analysis in checkLinks().
- * Capped at CONFIG.MAX_LINKS links to keep processing manageable.
  *
  * @param {string} html
  * @returns {{ href: string, text: string }[]}
@@ -374,7 +373,7 @@ function _extractLinks(html) {
   var links = [];
   var re = /<a(?:[^>"']|"[^"]*"|'[^']*')+href=(?:"([^"#][^"]*)"|'([^'#][^']*)')(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a>/gi;
   var m;
-  while ((m = re.exec(html)) !== null && links.length < CONFIG.MAX_LINKS) {
+  while ((m = re.exec(html)) !== null) {
     var href = m[1] || m[2];
     if (href.indexOf('javascript:') === 0) continue;
     var text = m[3]

@@ -155,17 +155,6 @@ describe('_extractLinks()', function () {
     expect(links[0].href).toBe('https://real.com');
   });
 
-  test('caps links at CONFIG.MAX_LINKS', function () {
-    var ctx = createMainContext();
-    var parts = [];
-    for (var i = 0; i < 40; i++) {
-      parts.push('<a href="https://example.com/' + i + '">Link ' + i + '</a>');
-    }
-    var links = ctx._extractLinks(parts.join(''));
-
-    expect(links).toHaveLength(ctx.CONFIG.MAX_LINKS);
-  });
-
   test('truncates anchor text at CONFIG.ANCHOR_TEXT_MAX_LENGTH', function () {
     var ctx = createMainContext();
     var longText = 'A'.repeat(200);

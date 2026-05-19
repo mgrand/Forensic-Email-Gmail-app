@@ -49,13 +49,13 @@ function _plainBodyWithoutAltText(html) {
   return _normalizeQuoteChars(result.join('').replace(/\s+/g, ' ').trim());
 }
 
-// Port of _extractLinks from Main.gs. Uses CONFIG.MAX_LINKS,
-// CONFIG.ANCHOR_TEXT_MAX_LENGTH, and _safeSubstring from the core bundle.
+// Port of _extractLinks from Main.gs. Uses CONFIG.ANCHOR_TEXT_MAX_LENGTH
+// and _safeSubstring from the core bundle.
 function _extractLinks(html) {
   var links = [];
   var re = /<a(?:[^>"']|"[^"]*"|'[^']*')+href=(?:"([^"#][^"]*)"|'([^'#][^']*)')(?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a>/gi;
   var m;
-  while ((m = re.exec(html)) !== null && links.length < CONFIG.MAX_LINKS) {
+  while ((m = re.exec(html)) !== null) {
     var href = m[1] || m[2];
     if (href.indexOf('javascript:') === 0) continue;
     var text = m[3]

@@ -10,11 +10,6 @@ var CONFIG = {
   // execution limits.
   BODY_MAX_LENGTH: 10000,
 
-  // Maximum number of hyperlinks to extract from the HTML body for link
-  // analysis. Emails with more links than this are capped to prevent
-  // excessive processing time on newsletter-style emails.
-  MAX_LINKS: 30,
-
   // Maximum length of anchor text extracted from each <a> tag. Longer text
   // is truncated to keep link data compact in memory and in the detail card.
   ANCHOR_TEXT_MAX_LENGTH: 100,
@@ -348,7 +343,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 587;
+var BUILD_NUMBER = 588;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys
