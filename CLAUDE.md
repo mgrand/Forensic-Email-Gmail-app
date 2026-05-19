@@ -36,6 +36,10 @@ clasp push
 bash install-hooks.sh
 ```
 
+## Chrome extension signing key
+
+The Chrome extension's signing key (the `.pem` that derives the extension ID) is **not** stored in this repo. It lives at `g:\My Drive\Forensic Email\extension-key.pem`. Losing or replacing this key would change the extension ID and break update delivery to existing installs — never commit it, and never regenerate it without a deliberate decision to publish under a new ID.
+
 ## README table of contents
 
 `README.md` contains a table of contents with anchor links to each section. When adding, removing, or renaming a section heading in the README, update the table of contents to match.
