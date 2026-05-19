@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Forensic Email",
   "version": "0.9.0",
-  "description": "Phishing protection for Gmail. Flags threats in an inbox sidebar, strips tracking pixels, and unmasks redirect links.",
+  "description": "Phishing protection for Gmail. Flags threats with risk dots and a pop-up card, strips tracking pixels, and unmasks redirect links.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwkFwoq3OAFkm+YULYMskXacmN/FDHMaabaOYjAexKcmjZx5fQbCpKrk2KvlkG/sfdyBS2dWxOW4cHxRANqxT4xKYOm4xRT7CcMXvqmbZUrCahjzJoMdbnoawYEGCsL/YvAhb0P8izzWfWIRb5VYt1IiMTOOqvbqMYPWLP/MBIKoflzfZuxVgBxhoUvgUzrLpDjHUQkznjSr8Evpf3tuhtAw3WgKuZO2xbtBBTk3TXVvIs9R53iaozC3/2eG3WLHejENY+0pZ454kfETcj4VLwQazky8osyEA/XfB6cjBMCzT1TkQgFpkT4j1X40gynueP0hn0FVKz9K6TrTZOEFwUwIDAQAB",
   "icons": {
     "16": "icons/icon16.png",
