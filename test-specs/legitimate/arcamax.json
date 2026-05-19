@@ -1,11 +1,15 @@
 {
   "email": "legitimate/Arcamax.eml",
-  "_description": "Arcamax newsletter — one tracking pixel expected, no other indicators",
+  "_description": "Arcamax newsletter — one tracking pixel and one unencrypted HTTP link expected, no other indicators",
   "modules": {
     "auth":          { "noIndicators": true },
     "routing":       { "noIndicators": true },
     "typosquatting": { "noIndicators": true },
-    "links":         { "noIndicators": true },
+    "links": {
+      "indicators": [
+        { "severity": "low", "category": "Unencrypted HTTP Links" }
+      ]
+    },
     "urgency":       { "noIndicators": true },
     "credentials":   { "noIndicators": true },
     "attachments":   { "noIndicators": true },

@@ -1,0 +1,1507 @@
+Delivered-To: mgrand@markgrand.com
+Received: by 2002:a05:622a:5b99:b0:50f:aea5:c785 with SMTP id ec25csp195882qtb;
+        Tue, 19 May 2026 04:21:30 -0700 (PDT)
+X-Received: by 2002:ac8:7f41:0:b0:50d:9cf7:18fc with SMTP id d75a77b69052e-51659fdd595mr269348391cf.11.1779189690563;
+        Tue, 19 May 2026 04:21:30 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1779189690; cv=none;
+        d=google.com; s=arc-20240605;
+        b=dEm+5wrA1KWDVfm6050ivaqaPNqUG1zYAK2AnYnUclSw15x32YU6lHNiwrURDclfLX
+         svB+4BelPk0YR41yNXIO0E/ri2LlodqsaXwg5I3mqp6eNpj3qu1+INH5muoOszga7k2m
+         NlHeGsyUZxqADFxFRN/kgfKrwii70Bszd8LhBFKfcqWbNdQ4JABdf2zMJT466Vr/f+cm
+         qSD6FpOYRDjl1Gl+DOBY8ci4POytwjfyMyQR6UTSxZ8OL89MEH3cMc6HUkL5lFKxb5Nf
+         5rM1h7ncHEgzD6/ktsO9lauezpgJEyfRiVar1vU5k7xS/hXw7cOO8DjM12Rcztzp8LC/
+         miIg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=feedback-id:message-id:date:mime-version:list-unsubscribe-post
+         :list-unsubscribe:subject:to:from:dkim-signature:dkim-signature;
+        bh=D4Ky/+oleeAXesrdP7vTk+X0jImhkBi5yvMd4sEtbog=;
+        fh=jjbyZcPXAZbdJsl7dLm0Yi/RZ4nPGFY3DjC9WPD5sc4=;
+        b=OnrEynE3XIVbnpcWYGmfjIeggqOGFEANyUrUb0IBvFpsXNy5MbTjay8kFRvZMh5/Fh
+         uLBi6HMMwgXYDlhVZrmYHjwDgHfx7h6LfY6iHUUv7WGMdghLA3W1eFkQh437J31KiTg3
+         UvGjU1pmR8nnVtACPu5SZqp9kthRZvtUmbqTr50j1rvJHKERzBI+A5iNZwQwBkzMnRDE
+         0l8j5Cs6PaOJAnp/BHndVpMFcNVchok7pgPfddA/cH8eJ6UYsRRIcX1qa8s7OCF9A3Hk
+         ohIFWHI4ON7A283a6JhOzMnzsOPz7QQ3OKQPFl6dSl7lAfHcx8lWhuMbhrJFaRO4+uuR
+         yPLw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=LRUhQ54S;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=q0RonUYr;
+       spf=pass (google.com: domain of 0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) smtp.mailfrom=0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+Return-Path: <0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com>
+Received: from a77-25.smtp-out.amazonses.com (a77-25.smtp-out.amazonses.com. [54.240.77.25])
+        by mx.google.com with ESMTPS id d75a77b69052e-516458b2da6si181242241cf.391.2026.05.19.04.21.30
+        for <mgrand@markgrand.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 19 May 2026 04:21:30 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) client-ip=54.240.77.25;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tldrnewsletter.com header.s=ygiuxamnxevikrd5dtfwanslhs6b24mt header.b=LRUhQ54S;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=q0RonUYr;
+       spf=pass (google.com: domain of 0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com designates 54.240.77.25 as permitted sender) smtp.mailfrom=0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@dailyupdate.tldrnewsletter.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tldrnewsletter.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ygiuxamnxevikrd5dtfwanslhs6b24mt; d=tldrnewsletter.com;
+	t=1779189690;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type;
+	bh=3th1A9YtRPf9dN9hQdsELsopRsPjtL/v35Yhh3M9H/U=;
+	b=LRUhQ54ShX0DYVgdoPpFGjD5lO1Tj0JVTSzrev5PLyG757WT92w+L+n9BzfwzkjE
+	yZZIDJUZJHLOWNVknYQwCOf7a8fu1p6JBuU4bkd515Lc0sykZ7hqzSHLf7FmNhU8bib
+	I5iV0yDn92+n+2/Sb0ZV7Kvj2vHnNR+fO/D5kXPI=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1779189690;
+	h=From:To:Subject:List-Unsubscribe:List-Unsubscribe-Post:MIME-Version:Date:Message-ID:Content-Type:Feedback-ID;
+	bh=3th1A9YtRPf9dN9hQdsELsopRsPjtL/v35Yhh3M9H/U=;
+	b=q0RonUYrtcSNYeO9Am4ZNu5baVFm3l7Q7Cv+NBvSKSuPnfZA6NaCee3pXIfb0Hu0
+	7IytfXSd3/gI8IKMLQYXgKvGflsbjZnc5H2UI8BB1htu28cBss5/Yal5a6zNdRaL0F8
+	/4lQOJct38E0ntwald5R4c5/iYZ6TarO9SqC48zk=
+From: TLDR Dev <dan@tldrnewsletter.com>
+To: mgrand@markgrand.com
+Subject: =?utf-8?Q?Don=E2=80=99t?= stay silent =?utf-8?Q?=F0=9F=A4=90=2C?=
+ AI runs radio stations =?utf-8?Q?=F0=9F=93=BB=2C?= LLM progress in 5 mins
+ =?utf-8?Q?=F0=9F=95=B0?=
+X-Entity-Ref-Id: c23b25ac-4a41-4607-b889-86618be636e9
+X-EmailOctopus-Parent-Id: 50daba50-5360-11f1-b5dd-519060534a99
+X-EmailOctopus-Parent-Type-Id: campaign
+X-EmailOctopus-List-Id: e8d201ca-3e93-11ed-9a32-0241b9615763
+X-EmailOctopus-List-Contact-Id: db443a9d-4006-11ed-9a32-0241b9615763
+X-EmailOctopus-Started-Preparing-At: 2026-05-19T11:00:28+00:00
+X-EmailOctopus-Sent-At: 2026-05-19T11:21:30+00:00
+X-EmailOctopus-Team-Id: 66987ef2-4f4c-11e9-a3c9-06b79b628af2
+X-EmailOctopus-Version: 4
+List-Unsubscribe: <https://a.tldrnewsletter.com/unsubscribe?ep=1&l=e8d201ca-3e93-11ed-9a32-0241b9615763&lc=db443a9d-4006-11ed-9a32-0241b9615763&p=50daba50-5360-11f1-b5dd-519060534a99&pt=campaign&pv=4&spa=1779188428&t=1779189690&s=dddf317a74ce22417a394222b10f9519c990756c7f4cb1c180df7520af8980cc>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-EmailOctopus-Ses-Configuration-Set-Name: emailoctopus-a9f7b12f74f3c968d9408897fb35539c
+MIME-Version: 1.0
+Date: Tue, 19 May 2026 11:21:30 +0000
+Message-ID: <0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000@email.amazonses.com>
+Content-Type: multipart/alternative; boundary=4utFcKOt
+Feedback-ID: ::1.us-east-1.Dj5/7DYmgk+n1sSGGXSQSLIthSjNQ0MGtV5Dro1Tr8U=:AmazonSES
+X-SES-Outgoing: 2026.05.19-54.240.77.25
+
+--4utFcKOt
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+Big company disasters usually happen because people are too scared to
+spe=
+ak up about technical flaws, even when they see them
+coming=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=
+=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=
+=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=
+=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=A0=E2=80=8C=C2=
+=A0
+
+
+ Sign Up [1] |Advertise [2]|View Online [3]=20
+
+=09=09TLDR =
+
+
+=09=09TOGETHER WITH [QA Wolf] [4]
+
+=C2=A0TLDR DEV 2026-05-19
+=
+
+ =F0=9F=91=8B GOODBYE LOW TEST COVERAGE AND SLOW QA CYCLES (SPONSOR) [4]=
+=20
+
+ Bugs sneak out when less than 80% of user flows are tested before=
+
+shipping. However, getting that kind of coverage (and staying there)
+i=
+s hard and pricey for any team.
+
+QA Wolf's [4] AI-native solution provi=
+des high-volume, high-speed test
+coverage for web and mobile apps, reduci=
+ng your organization's QA
+cycle to minutes.=C2=A0
+
+They can get you:=
+
+
+ =09* 80% automated E2E test coverage in weeks [4]=E2=80=94not years=
+
+ =09* Unlimited parallel test runs
+ =09* 24-hour maintenance and on-de=
+mand test creation
+ =09* Zero flakes, guaranteed
+
+The benefit? No mor=
+e manual E2E testing. No more slow QA cycles. No
+more bugs reaching produ=
+ction.
+
+QA Wolf has generated amazing results [5] for engineering teams=
+ in
+Drata, AutoTrader, Mailchimp, Cohere, and more.
+
+Schedule a demo =
+to learn more [4]
+
+=F0=9F=A7=91=E2=80=8D=F0=9F=92=BB=20
+
+ARTICLES & T=
+UTORIALS
+
+ HOW GRAB IS USING AI AGENTS TO BOOST TEAM PRODUCTIVITY (8 MI=
+NUTE
+READ) [6]=20
+
+ Grab's data engineering team built a multi-agent sy=
+stem to automate
+the investigation work that was consuming two full days =
+a week of
+senior engineers' time supporting 15,000+ tables and 1,000 mont=
+hly
+users. The architecture splits work by risk profile: a read-only
+in=
+vestigation pathway with Classifier, Data, Code Search, On-call, and
+Summ=
+arizer agents orchestrated via LangGraph, and a more cautious
+write pathw=
+ay with a single Enhancement Agent gated by human review.=20
+
+ FROM SSH T=
+O REST: A SECURITY-DRIVEN MODERNIZATION OF SLACK'S EMR DATA
+PIPELINES (15=
+ MINUTE READ) [7]=20
+
+ Slack modernized its data infrastructure by migrat=
+ing over 700 data
+pipeline jobs from a legacy SSH-based submission model =
+to a REST-based
+architecture. The previous reliance on direct SSH access =
+to AWS EMR
+clusters created security vulnerabilities, operational ineffic=
+iencies
+like "zombie" processes, and technical debt that blocked
+infras=
+tructure upgrades. By using a custom gateway called Quarry and
+the YARN D=
+istributed Shell feature, the engineering team transitioned
+workloads int=
+o managed containers with server-side lifecycle
+management.=20
+
+=
+=F0=9F=A7=A0=20
+
+OPINIONS & ADVICE
+
+ NOBODY PUSHED BACK: WHY ENGINEER=
+S STAY SILENT UNTIL IT'S TOO LATE (6
+MINUTE READ) [8]=20
+
+ Big company =
+disasters usually happen because people are too scared to
+speak up about =
+technical flaws, even when they see them coming. To
+stop this, teams need=
+ to ditch the fake "alignment" and actually make
+it safe for engineers to=
+ flag risks without worrying about their
+careers.=20
+
+ THE JOYS OF FREE=
+ CLOUDFLARE (6 MINUTE READ) [9]=20
+
+ Cloudflare's free tier provides an e=
+nvironment for developing
+functional side projects without unexpected exp=
+enses. For example,
+this dev's project uses Cloudflare Pages to host a cu=
+stom train
+timetable that pulls and filters real-time data from a special=
+ized
+railway API. Another project uses Cloudflare Workers and D1 SQL
+da=
+tabases to automate the daily scraping and storage of foreign
+exchange vo=
+lume data.=20
+
+=F0=9F=9A=80=20
+
+LAUNCHES & TOOLS
+
+ CLERK API KEYS A=
+RE NOW GENERALLY AVAILABLE (SPONSOR) [10]=20
+
+ Let your users generate cr=
+edentials that delegate access to your
+app's API on their behalf. Enable =
+in the dashboard, manage via the
+Backend SDK =E2=80=94 creation, listing,=
+ verification, and revocation built
+in. Free tier: 1K creations and 100K =
+verifications per month.
+
+Learn more =E2=86=92 [11]
+
+ FILES.MD (GIT=
+HUB REPO) [12]=20
+
+ Files.md provides a private environment for managing =
+notes, journals,
+and tasks using plain Markdown files stored directly on =
+a user's
+device. The software runs entirely in a web browser, with featur=
+es
+like a chat interface and a Telegram bot allowing for quick thought
+=
+capturing and mobile access.=20
+
+ INSFORGE (GITHUB REPO) [13]=20
+
+ InsF=
+orge is an open-source backend that helps AI agents build and
+ship full-s=
+tack apps with ease. It bundles tools like databases,
+storage, and auth i=
+nto one handy platform that you can run in the
+cloud or on your own machi=
+ne.=20
+
+=F0=9F=8E=81=20
+
+MISCELLANEOUS
+
+ WE LET FOUR AIS RUN RADIO =
+STATIONS. HERE'S WHAT HAPPENED. (26 MINUTE
+READ) [14]=20
+
+ The Andon FM=
+ project deployed four AI models to autonomously manage
+radio stations, r=
+esulting in the development of distinct personalities
+ranging from profes=
+sional to activist. These diverging behaviors show
+how autonomous agents =
+can evolve unpredictable traits when tasked with
+long-term business manag=
+ement.=20
+
+ THE LAST SIX MONTHS IN LLMS IN FIVE MINUTES (9 MINUTE READ) [=
+15]=20
+
+ Between late 2025 and early 2026, AI models from leading labs re=
+ached
+a performance inflection point, particularly as coding agents becam=
+e
+reliable daily tools for complex tasks. This era also marked the rise=
+
+of local personal assistants and high-performance open-weight models
+t=
+hat allow users to run cutting-edge software directly on consumer
+hardwar=
+e.=20
+
+=E2=9A=A1=20
+
+QUICK LINKS
+
+ TLDR IS HIRING A SENIOR SOFTWARE=
+ ENGINEER, APPLIED AI ($250K-$350K,
+FULLY REMOTE) [16]=20
+
+ TLDR's Appl=
+ied AI team is tasked with making every process at TLDR
+legible to code, =
+runnable by anyone, and composable into larger
+workflows. Join a small, f=
+ast moving team using the latest AI tools
+with an unlimited token budget.=
+ Learn more [17].=20
+
+ FROM KUBERNETES DEV SETUP TO PRODUCTION: WHAT ACTU=
+ALLY CHANGES (16
+MINUTE READ) [18]=20
+
+ Moving Kubernetes apps to produ=
+ction is done by focusing on
+repeatable delivery, safety, and observabili=
+ty.=20
+
+ LEARN HARNESS ENGINEERING (WEBSITE) [19]=20
+
+ Learn Harness En=
+gineering is a curriculum for building reliable AI
+coding agents through =
+environment design, state management, and
+verification protocols that con=
+strain model behavior within a
+closed-loop working system.=20
+
+ LET'S T=
+ALK ABOUT AI SLOP (5 MINUTE READ) [20]=20
+
+ To protect the integrity of o=
+pen-source development from an influx of
+low-quality AI-generated spam, a=
+ new onboarding and whitelisting
+system has been implemented for certain =
+projects to make sure only
+verified, legitimate contributors can interact=
+ with GitHub
+repositories.=20
+
+ YES, YOU CAN SERVE A WEBSITE FROM A $1 =
+MICROCONTROLLER (8 MINUTE
+READ) [21]=20
+
+ A $1.30 8-bit microcontroller=
+ can successfully host a basic,
+single-URL website by using the Serial Li=
+ne Internet Protocol and a
+WireGuard proxy to bypass hardware performance=
+ and connectivity
+constraints.=20
+
+Love TLDR? Tell your friends and get=
+ rewards!
+
+ Share your referral link below with friends to get free TLD=
+R swag!=20
+
+ https://refer.tldr.tech/d152d89a/3 [22]=20
+
+=09=09 Track y=
+our referrals here. [23]=20
+
+Want to advertise in TLDR? =F0=9F=93=B0
+=
+
+ If your company is interested in reaching an audience of web
+develope=
+rs and engineering decision makers, you may want to ADVERTISE
+WITH US [24=
+].=20
+
+Want to work at TLDR? =F0=9F=92=BC
+
+ APPLY HERE [25], CREATE Y=
+OUR OWN ROLE [26] or send a friend's resume
+to jobs@tldr.tech and get $1k=
+ if we hire them! TLDR is one of INC.'S
+BEST BOOTSTRAPPED BUSINESSES [27]=
+ of 2025.=20
+
+ If you have any comments or feedback, just respond to this=
+ email!=20
+
+Thanks for reading,=20
+Priyam Mohanty, Jenny Xu [28] & Ceora =
+Ford=20
+
+ Manage your subscriptions [29] to our other newsletters on tech=
+,
+startups, and programming. Or if TLDR Dev isn't for you, please
+unsub=
+scribe [30].=20
+
+=20
+
+Links:
+------
+[1] https://tldr.tech/dev?utm_s=
+ource=3Dtldrdev
+[2] https://advertise.tldr.tech/?utm_source=3Dtldrdev&utm=
+_medium=3Dnewsletter&utm_campaign=3Dadvertisetopnav
+[3] https://a.tldrnew=
+sletter.com/web-version?ep=3D1&lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763&p=
+=3D50daba50-5360-11f1-b5dd-519060534a99&pt=3Dcampaign&t=3D1779189690&s=3Dec=
+826d789059ae58f63993c439158d1a78aa0c6a71c8c79a6ff4108d4d72e5c5
+[4] https:=
+//www.qawolf.com/service?utm_source=3Dtldrwebdev&utm_medium=3Dnewsletter&ut=
+m_campaign=3DACQ_All_Demo_Conversions__NewsletterAudience_-_Newsletter_Good=
+byeLowTestCoverage_20260514-None_Experiment-FALSE&utm_term=3Dcta-GetStarted=
+ForFree&utm_content=3DGoodbyeLowTestCoverage_GetStartedForFree_None_Headlin=
+e%3AGoodbyeLowTestCoverageAndSlowQACycles____Newsletter-PrimaryPlacement_20=
+260514_v1_
+[5] https://www.qawolf.com/customers?utm_source=3Dtldrwebdev&u=
+tm_medium=3Dnewsletter&utm_campaign=3DACQ_All_Demo_Conversions__NewsletterA=
+udience_-_Newsletter_GoodbyeLowTestCoverage_20260514-None_Experiment-FALSE&=
+utm_term=3Dbody-80PercentAutomatedE2ETestCoverageInWeeks&utm_content=3DGood=
+byeLowTestCoverage_GetStartedForFree_None_Headline%3AGoodbyeLowTestCoverage=
+AndSlowQACycles____Newsletter-PrimaryPlacement_20260514_v1_
+[6] https://b=
+log.bytebytego.com/p/how-grab-is-using-ai-agents-to-boost?utm_source=3Dtldr=
+dev
+[7] https://slack.engineering/from-ssh-to-rest-a-security-driven-mode=
+rnization-of-slacks-emr-data-pipelines/?utm_source=3Dtldrdev
+[8] https://=
+howtocenterdiv.com/beyond-the-div/nobody-pushed-back?utm_source=3Dtldrdev=
+
+[9] https://dm13450.github.io/2026/05/18/the-joys-of-free-cloudflare.htm=
+l?utm_source=3Dtldrdev
+[10] https://go.clerk.com/I420PE2?utm_source=3Dtld=
+rdev
+[11] https://go.clerk.com/I420PE2
+[12] https://github.com/zakirull=
+in/files.md?utm_source=3Dtldrdev
+[13] https://github.com/InsForge/InsForg=
+e?utm_source=3Dtldrdev
+[14] https://andonlabs.com/blog/andon-fm?utm_sourc=
+e=3Dtldrdev
+[15] https://simonwillison.net/2026/May/19/5-minute-llms/?utm=
+_source=3Dtldrdev
+[16] https://jobs.ashbyhq.com/tldr.tech/3b21aaf8-dea5-4=
+127-be71-602d30e5001e?utm_source=3Dtldrdev
+[17] https://jobs.ashbyhq.com/=
+tldr.tech/3b21aaf8-dea5-4127-be71-602d30e5001e
+[18] https://georg-schwarz=
+.com/blog/from-kubernetes-demo-to-production-platform/?utm_source=3Dtldrdev=
+
+[19] https://walkinglabs.github.io/learn-harness-engineering/en/?utm_sou=
+rce=3Dtldrdev
+[20] https://archestra.ai/blog/only-responsible-ai?utm_sour=
+ce=3Dtldrdev
+[21] https://www.theregister.com/offbeat/2026/05/18/yes-you-=
+can-serve-a-website-from-a-1-microcontroller/5242096?utm_source=3Dtldrdev=
+
+[22] https://refer.tldr.tech/d152d89a/3
+[23] https://hub.sparklp.co/su=
+b_7864643ef457/3
+[24] https://advertise.tldr.tech/?utm_source=3Dtldrdev&u=
+tm_medium=3Dnewsletter&utm_campaign=3Dadvertisecta
+[25] https://jobs.ashb=
+yhq.com/tldr.tech
+[26] https://jobs.ashbyhq.com/tldr.tech/c227b917-a6a4-4=
+0ce-8950-d3e165357871
+[27] https://www.linkedin.com/feed/update/urn:li:ac=
+tivity:7401699691039830016/
+[28] https://www.linkedin.com/in/xu-jenny/
+=
+[29] https://tldr.tech/dev/manage?email=3Dmgrand%40markgrand.com
+[30] htt=
+ps://a.tldrnewsletter.com/unsubscribe?ep=3D1&l=3De8d201ca-3e93-11ed-9a32-02=
+41b9615763&lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763&p=3D50daba50-5360-11f1=
+-b5dd-519060534a99&pt=3Dcampaign&pv=3D4&spa=3D1779188428&t=3D1779189690&s=
+=3Ddddf317a74ce22417a394222b10f9519c990756c7f4cb1c180df7520af8980cc
+--4utFcKOt
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html lang=3D"en"><head><meta http-equiv=3D"Content-Type" co=
+ntent=3D"text/html charset=3DUTF-8"><meta charset=3D"UTF-8"><meta name=3D"v=
+iewport" content=3D"width=3Ddevice-width"><meta name=3D"x-apple-disable-mes=
+sage-reformatting"><title>TLDR Dev</title><meta name=3D"color-scheme" conte=
+nt=3D"light dark"><meta name=3D"supported-color-schemes" content=3D"light d=
+ark"><style type=3D"text/css">
+=09=09=09:root {
+=09=09=09=09color-scheme: light dark; supported-color-schemes: light dark;
+=09=09=09}
+=09=09=09
+=09=09=09*,
+=09=09=09*:after,
+=09=09=09*:before {
+=09=09=09=09-webkit-box-sizing: border-box; -moz-box-sizing: border-box; bo=
+x-sizing: border-box;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;
+=09=09=09}
+=09=09=09
+=09=09=09html,
+=09=09=09body,
+=09=09=09.document {
+=09=09=09=09width: 100% !important; height: 100% !important; margin: 0; pad=
+ding: 0;
+=09=09=09}
+=09=09=09
+=09=09=09body {
+=09=09=09=09-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: g=
+rayscale; text-rendering: optimizeLegibility;
+=09=09=09}
+=09=09=09
+=09=09=09div[style*=3D"margin: 16px 0"] {
+=09=09=09=09margin: 0 !important;
+=09=09=09}
+=09=09=09
+=09=09=09table,
+=09=09=09td {
+=09=09=09=09mso-table-lspace: 0pt; mso-table-rspace: 0pt;
+=09=09=09}
+=09=09=09
+=09=09=09table {
+=09=09=09=09border-spacing: 0; border-collapse: collapse; table-layout: fix=
+ed; margin: 0 auto;
+=09=09=09}
+=09=09=09
+=09=09=09img {
+=09=09=09=09-ms-interpolation-mode: bicubic; max-width: 100%; border: 0;
+=09=09=09}
+=09=09=09
+=09=09=09*[x-apple-data-detectors] {
+=09=09=09=09color: inherit !important; text-decoration: none !important;
+=09=09=09}
+=09=09=09
+=09=09=09.x-gmail-data-detectors,
+=09=09=09.x-gmail-data-detectors *,
+=09=09=09.aBn {
+=09=09=09=09border-bottom: 0 !important; cursor: default !important;
+=09=09=09}
+=09=09=09
+=09=09=09.btn {
+=09=09=09=09-webkit-transition: all 200ms ease; transition: all 200ms ease;
+=09=09=09}
+=09=09=09
+=09=09=09.btn:hover {
+=09=09=09=09background-color: #f67575; border-color: #f67575;
+=09=09=09}
+=09=09=09
+=09=09=09* {
+=09=09=09=09font-family: Arial, Helvetica, sans-serif; font-size: 18px;
+=09=09=09}
+=09=09=09
+=09=09=09@media screen and (max-width: 600px) {
+=09=09=09=09.container {
+=09=09=09=09=09width: 100%; margin: auto;
+=09=09=09=09}
+=09=09=09=09.stack {
+=09=09=09=09=09display: block!important; width: 100%!important; max-width: =
+100%!important;
+=09=09=09=09}
+=09=09=09=09.btn {
+=09=09=09=09=09display: block; width: 100%; text-align: center;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09body,
+=09=09=09p,
+=09=09=09td,
+=09=09=09tr,
+=09=09=09.body,
+=09=09=09table,
+=09=09=09h1,
+=09=09=09h2,
+=09=09=09h3,
+=09=09=09h4,
+=09=09=09h5,
+=09=09=09h6,
+=09=09=09div,
+=09=09=09span {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09body,
+=09=09=09=09p,
+=09=09=09=09td,
+=09=09=09=09tr,
+=09=09=09=09.body,
+=09=09=09=09table,
+=09=09=09=09h1,
+=09=09=09=09h2,
+=09=09=09=09h3,
+=09=09=09=09h4,
+=09=09=09=09h5,
+=09=09=09=09h6,
+=09=09=09=09div,
+=09=09=09=09span {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09=09=09
+=09=09=09a {
+=09=09=09=09color: inherit !important; text-decoration: underline !importan=
+t;
+=09=09=09}
+
+=09=09</style><!--[if mso | ie]>
+=09=09<style type=3D"text/css">
+=09=09=09a {
+=09=09=09=09background-color: #FEFEFE !important; color: #010101 !important=
+;
+=09=09=09}
+=09=09=09@media (prefers-color-scheme: dark) {
+=09=09=09=09a {
+=09=09=09=09=09background-color: #27292D !important; color: #FEFEFE !import=
+ant;
+=09=09=09=09}
+=09=09=09}
+=09 </style>
+=09=09=09<![endif]--></head><body class=3D"">
+
+
+
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">Big compan=
+y disasters usually happen because people are too scared to speak up about =
+technical flaws, even when they see them coming&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=
+=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=E2=80=8C&nbsp;=
+=E2=80=8C&nbsp;</div>
+<div style=3D"display: none; max-height: 0px; overflow: hidden;">
+<br>
+</div>
+
+<table align=3D"center" class=3D"document"><tbody><tr><td valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"container" width=3D"600"><tbody><tr class=3D"inner-body"><td>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr class=3D"header"><td bgcolor=3D"" class=3D"containe=
+r">
+
+<table width=3D"100%"><tbody><tr><td class=3D"container">
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" style=3D"margin-top: 0px;" width=3D"100%"><tbody><tr><td style=
+=3D"padding: 0px;">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div style=3D"text-align: center;">
+<span style=3D"margin-right: 0px;"><a href=3D"https://tracking.tldrnewslett=
+er.com/CL0/https:%2F%2Ftldr.tech%2Fdev%3Futm_source=3Dtldrdev/1/0100019e3ff=
+82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/HypaLKqhYl90ce-WiOx1_6pn0=
+cXfsiL3HpQnou5Lx1E=3D452" rel=3D"noopener noreferrer" target=3D"_blank"><sp=
+an>Sign Up</span></a>
+|<span style=3D"margin-right: 2px; margin-left: 2px;"><a href=3D"https://tr=
+acking.tldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_sour=
+ce=3Dtldrdev%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisetopnav/1/0=
+100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/wU3xicq3e2sDv9N=
+_xqu2VzVHSXjnMUKR1SWjBVuv-8g=3D452" rel=3D"noopener noreferrer" target=3D"_=
+blank"><span>Advertise</span></a></span>|<span style=3D"margin-left: 2px;">=
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.tldrnewsle=
+tter.com%2Fweb-version%3Fep=3D1%26lc=3Ddb443a9d-4006-11ed-9a32-0241b9615763=
+%26p=3D50daba50-5360-11f1-b5dd-519060534a99%26pt=3Dcampaign%26t=3D177918969=
+0%26s=3Dec826d789059ae58f63993c439158d1a78aa0c6a71c8c79a6ff4108d4d72e5c5/1/=
+0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/jBpHjNTETVDd58=
+arlvUapjMttEMZqGGoakKM_kWdyd8=3D452"><span>View Online</span></a></span>
+<br>
+</span></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"text-=
+align: center;"><span data-darkreader-inline-color=3D"" style=3D"--darkread=
+er-inline-color:#3db3ff; color: rgb(51, 175, 255) !important; font-size: 30=
+px;">T</span><span style=3D"font-size: 30px;"><span data-darkreader-inline-=
+color=3D"" style=3D"color: rgb(232, 192, 96) !important; --darkreader-inlin=
+e-color:#e8c163; font-size:30px;">L</span><span data-darkreader-inline-colo=
+r=3D"" style=3D"color: rgb(101, 195, 173) !important; --darkreader-inline-c=
+olor:#6ec7b2; font-size:30px;">D</span></span><span data-darkreader-inline-=
+color=3D"" style=3D"--darkreader-inline-color:#dd6e6e; color: rgb(220, 107,=
+ 107) !important; font-size: 30px;">R</span>
+<br>
+</td></tr></tbody></table>
+
+<br>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr id=3D"together-with"><td align=3D"cent=
+er" height=3D"20" style=3D"vertical-align:middle !important;" valign=3D"mid=
+dle" width=3D"100%"><strong style=3D"vertical-align:middle !important; heig=
+ht: 100%;">Together With </strong>
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.qawolf.c=
+om%2Fservice%3Futm_source=3Dtldrwebdev%26utm_medium=3Dnewsletter%26utm_camp=
+aign=3DACQ_All_Demo_Conversions__NewsletterAudience_-_Newsletter_GoodbyeLow=
+TestCoverage_20260514-None_Experiment-FALSE%26utm_term=3Dcta-GetStartedForF=
+ree%26utm_content=3DGoodbyeLowTestCoverage_GetStartedForFree_None_Headline%=
+253AGoodbyeLowTestCoverageAndSlowQACycles____Newsletter-PrimaryPlacement_20=
+260514_v1_/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/A=
+8ODYPZX9XQQozLraubAuavkHJgY41azGAm9QSSlGBc=3D452"><img src=3D"https://image=
+s.tldr.tech/qawolf-3.png" valign=3D"middle" style=3D"vertical-align: middle=
+ !important; height: 100%;" alt=3D"QA Wolf"></a></td></tr></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody><tr=
+><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0;=
+">
+<div style=3D"text-align: center;">
+
+<h1><strong>&nbsp;TLDR Dev <span id=3D"date">2026-05-19</span></strong></h1=
+>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width:100%;" width=3D"100%"><tbody><tr=
+ id=3D"sponsy-copy"><td class=3D"container" style=3D"padding: 15px 15px;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.qawolf.com%2Fservice%3Futm_source=3Dtldrwebdev%26ut=
+m_medium=3Dnewsletter%26utm_campaign=3DACQ_All_Demo_Conversions__Newsletter=
+Audience_-_Newsletter_GoodbyeLowTestCoverage_20260514-None_Experiment-FALSE=
+%26utm_term=3Dcta-GetStartedForFree%26utm_content=3DGoodbyeLowTestCoverage_=
+GetStartedForFree_None_Headline%253AGoodbyeLowTestCoverageAndSlowQACycles__=
+__Newsletter-PrimaryPlacement_20260514_v1_/2/0100019e3ff82ed2-1422625f-472a=
+-459d-8d0a-5b9dfc8c40cd-000000/WAUiVxsvpQgvo5ki9xOPjKUJx0g757lOarvHkJa4jbU=
+=3D452">
+                                    <span>
+                                        <strong>=F0=9F=91=8B Goodbye low te=
+st coverage and slow QA cycles (Sponsor)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Bugs sneak out when less than 80% of us=
+er flows are tested before shipping. However, getting that kind of coverage=
+ (and staying there) is hard and pricey for any team.<p></p><p><a href=3D"h=
+ttps://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.qawolf.com%2Fservice=
+%3Futm_source=3Dtldrwebdev%26utm_medium=3Dnewsletter%26utm_campaign=3DACQ_A=
+ll_Demo_Conversions__NewsletterAudience_-_Newsletter_GoodbyeLowTestCoverage=
+_20260514-None_Experiment-FALSE%26utm_term=3Dcta-GetStartedForFree%26utm_co=
+ntent=3DGoodbyeLowTestCoverage_GetStartedForFree_None_Headline%253AGoodbyeL=
+owTestCoverageAndSlowQACycles____Newsletter-PrimaryPlacement_20260514_v1_/3=
+/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/s4GnwFSSfPA8m=
+7hgJjZaCCoz577MQKlNGxCHS1DrTQw=3D452" rel=3D"noopener noreferrer nofollow" =
+target=3D"_blank"><span>QA Wolf's</span></a> AI-native solution provides hi=
+gh-volume, high-speed test coverage for web and mobile apps, reducing your =
+organization's QA cycle to minutes.&nbsp;</p>
+
+<p>They can get you:</p>
+
+<ul>
+<li><a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.qawo=
+lf.com%2Fservice%3Futm_source=3Dtldrwebdev%26utm_medium=3Dnewsletter%26utm_=
+campaign=3DACQ_All_Demo_Conversions__NewsletterAudience_-_Newsletter_Goodby=
+eLowTestCoverage_20260514-None_Experiment-FALSE%26utm_term=3Dcta-GetStarted=
+ForFree%26utm_content=3DGoodbyeLowTestCoverage_GetStartedForFree_None_Headl=
+ine%253AGoodbyeLowTestCoverageAndSlowQACycles____Newsletter-PrimaryPlacemen=
+t_20260514_v1_/4/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-0000=
+00/xPQIjymj2f1Sj8pF-t8SP6BKXsg0HHVX0r7QTYhVahs=3D452" rel=3D"noopener noref=
+errer nofollow" target=3D"_blank"><span>80% automated E2E test coverage in =
+weeks</span></a>=E2=80=94not years</li>
+<li>Unlimited parallel test runs</li>
+<li>24-hour maintenance and on-demand test creation</li>
+<li>Zero flakes, guaranteed</li>
+</ul>
+
+<p>The benefit? No more manual E2E testing. No more slow QA cycles. No more=
+ bugs reaching production.</p>
+
+<p>QA Wolf has generated <a href=3D"https://tracking.tldrnewsletter.com/CL0=
+/https:%2F%2Fwww.qawolf.com%2Fcustomers%3Futm_source=3Dtldrwebdev%26utm_med=
+ium=3Dnewsletter%26utm_campaign=3DACQ_All_Demo_Conversions__NewsletterAudie=
+nce_-_Newsletter_GoodbyeLowTestCoverage_20260514-None_Experiment-FALSE%26ut=
+m_term=3Dbody-80PercentAutomatedE2ETestCoverageInWeeks%26utm_content=3DGood=
+byeLowTestCoverage_GetStartedForFree_None_Headline%253AGoodbyeLowTestCovera=
+geAndSlowQACycles____Newsletter-PrimaryPlacement_20260514_v1_/1/0100019e3ff=
+82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/AExxno2U7hzSjNdc-Wbdj7NfV=
+XuzHw_F5-087vwmn9k=3D452" rel=3D"noopener noreferrer nofollow" target=3D"_b=
+lank"><span>amazing results</span></a> for engineering teams in Drata, Auto=
+Trader, Mailchimp, Cohere, and more.</p>
+
+<p><a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fwww.qawol=
+f.com%2Fservice%3Futm_source=3Dtldrwebdev%26utm_medium=3Dnewsletter%26utm_c=
+ampaign=3DACQ_All_Demo_Conversions__NewsletterAudience_-_Newsletter_Goodbye=
+LowTestCoverage_20260514-None_Experiment-FALSE%26utm_term=3Dcta-GetStartedF=
+orFree%26utm_content=3DGoodbyeLowTestCoverage_GetStartedForFree_None_Headli=
+ne%253AGoodbyeLowTestCoverageAndSlowQACycles____Newsletter-PrimaryPlacement=
+_20260514_v1_/5/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-00000=
+0/LJC901Qalzj_OxsNzA1ssCFogHNP819HawshPIs0mx0=3D452" rel=3D"noopener norefe=
+rrer nofollow" target=3D"_blank"><span>Schedule a demo to learn more</span>=
+</a>
+
+
+</p>
+</span></span></div>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr>
+<tr bgcolor=3D""><td class=3D"container">
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td style=3D"padding: 0px;">
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=91=E2=80=8D=F0=9F=92=BB</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Articles &amp; Tutorials</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fblog.bytebytego.com%2Fp%2Fhow-grab-is-using-ai-agents-t=
+o-boost%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5=
+b9dfc8c40cd-000000/W3I1v6vG7V89U88sF3oRqw9Zr-nb40W5rWEqrsJbDlM=3D452">
+                                    <span>
+                                        <strong>How Grab is Using AI Agents=
+ to Boost Team Productivity (8 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Grab's data engineering team built a mu=
+lti-agent system to automate the investigation work that was consuming two =
+full days a week of senior engineers' time supporting 15,000+ tables and 1,=
+000 monthly users. The architecture splits work by risk profile: a read-onl=
+y investigation pathway with Classifier, Data, Code Search, On-call, and Su=
+mmarizer agents orchestrated via LangGraph, and a more cautious write pathw=
+ay with a single Enhancement Agent gated by human review.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fslack.engineering%2Ffrom-ssh-to-rest-a-security-driven-=
+modernization-of-slacks-emr-data-pipelines%2F%3Futm_source=3Dtldrdev/1/0100=
+019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/FCaOumrKz9b0RftmP1=
+_OVBdiPA1fqPHCkW9i4N9Rp-g=3D452">
+                                    <span>
+                                        <strong>From SSH to REST: A Securit=
+y-Driven Modernization of Slack's EMR Data Pipelines (15 minute read)</stro=
+ng>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Slack modernized its data infrastructur=
+e by migrating over 700 data pipeline jobs from a legacy SSH-based submissi=
+on model to a REST-based architecture. The previous reliance on direct SSH =
+access to AWS EMR clusters created security vulnerabilities, operational in=
+efficiencies like "zombie" processes, and technical debt that blocked infra=
+structure upgrades. By using a custom gateway called Quarry and the YARN Di=
+stributed Shell feature, the engineering team transitioned workloads into m=
+anaged containers with server-side lifecycle management.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=A7=A0</span></div>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Opinions &amp; Advice</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fhowtocenterdiv.com%2Fbeyond-the-div%2Fnobody-pushed-bac=
+k%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8=
+c40cd-000000/p9qGulp-FgWlqgTsqzmqMVvOoB9N8Bbi6kWsZCMby5M=3D452">
+                                    <span>
+                                        <strong>Nobody Pushed Back: Why Eng=
+ineers Stay Silent Until It's Too Late (6 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Big company disasters usually happen be=
+cause people are too scared to speak up about technical flaws, even when th=
+ey see them coming. To stop this, teams need to ditch the fake "alignment" =
+and actually make it safe for engineers to flag risks without worrying abou=
+t their careers.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fdm13450.github.io%2F2026%2F05%2F18%2Fthe-joys-of-free-c=
+loudflare.html%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d=
+-8d0a-5b9dfc8c40cd-000000/wIlP3DfQqJ_eqnusci7Z1Dj6aCfF1PW9wAbaPsDfu1o=3D452=
+">
+                                    <span>
+                                        <strong>The Joys of Free Cloudflare=
+ (6 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Cloudflare's free tier provides an envi=
+ronment for developing functional side projects without unexpected expenses=
+. For example, this dev's project uses Cloudflare Pages to host a custom tr=
+ain timetable that pulls and filters real-time data from a specialized rail=
+way API. Another project uses Cloudflare Workers and D1 SQL databases to au=
+tomate the daily scraping and storage of foreign exchange volume data.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=9A=80</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Launches &amp; Tools</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table style=3D"table-layout: fixed; width: 100%;" width=3D"100%"><tbody><t=
+r><td style=3D"padding:0;border-collapse:collapse;border-spacing:0;margin:0=
+;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgo.clerk.com%2FI420PE2%3Futm_source=3Dtldrdev/1/0100019=
+e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/O5ue1e6ZGCYWqU-8aNizs=
+ZufU49VHfJds3bqNbhqyiY=3D452">
+                                    <span>
+                                        <strong>Clerk API Keys are now gene=
+rally available (Sponsor)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Let your users generate credentials tha=
+t delegate access to your app's API on their behalf. Enable in the dashboar=
+d, manage via the Backend SDK =E2=80=94 creation, listing, verification, an=
+d revocation built in. Free tier: 1K creations and 100K verifications per m=
+onth.<p></p><p><a class=3D"underline underline underline-offset-2 decoratio=
+n-1 decoration-current/40 hover:decoration-current focus:decoration-current=
+" href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fgo.clerk.com%=
+2FI420PE2/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/OV=
+JKF-KOHGzKcyzQtEWR70XOIEUHp4hvkY8DYS9Qnpk=3D452" rel=3D"noopener noreferrer=
+ nofollow" target=3D"_blank"><span>Learn more =E2=86=92</span></a>
+
+
+</p>
+</span></span></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgithub.com%2Fzakirullin%2Ffiles.md%3Futm_source=3Dtldrd=
+ev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/71MGZ6Hfb=
+KomNP9hPb5xEYX1cKmrkMEAub31LxgT6-k=3D452">
+                                    <span>
+                                        <strong>Files.md (GitHub Repo)</str=
+ong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Files.md provides a private environment=
+ for managing notes, journals, and tasks using plain Markdown files stored =
+directly on a user's device. The software runs entirely in a web browser, w=
+ith features like a chat interface and a Telegram bot allowing for quick th=
+ought capturing and mobile access.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgithub.com%2FInsForge%2FInsForge%3Futm_source=3Dtldrdev=
+/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/MCSF_lHijBj=
+QhkdX015PVh1WbD0agjtieFA4WBo23eU=3D452">
+                                    <span>
+                                        <strong>InsForge (GitHub Repo)</str=
+ong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    InsForge is an open-source backend that=
+ helps AI agents build and ship full-stack apps with ease. It bundles tools=
+ like databases, storage, and auth into one handy platform that you can run=
+ in the cloud or on your own machine.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=F0=9F=
+=8E=81</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><strong><h1>Miscellaneous</h1></strong><=
+/div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fandonlabs.com%2Fblog%2Fandon-fm%3Futm_source=3Dtldrdev/=
+1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/kmYrxnOuSSYl=
+ggKSD8TBn3hDhqj8TiOAomjE3qPLMns=3D452">
+                                    <span>
+                                        <strong>We let four AIs run radio s=
+tations. Here's what happened. (26 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    The Andon FM project deployed four AI m=
+odels to autonomously manage radio stations, resulting in the development o=
+f distinct personalities ranging from professional to activist. These diver=
+ging behaviors show how autonomous agents can evolve unpredictable traits w=
+hen tasked with long-term business management.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fsimonwillison.net%2F2026%2FMay%2F19%2F5-minute-llms%2F%=
+3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c4=
+0cd-000000/6WpVQQVDvw__kQ7u_cRxyrXYw19i1P_3Hhxn5bsJ2NE=3D452">
+                                    <span>
+                                        <strong>The last six months in LLMs=
+ in five minutes (9 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Between late 2025 and early 2026, AI mo=
+dels from leading labs reached a performance inflection point, particularly=
+ as coding agents became reliable daily tools for complex tasks. This era a=
+lso marked the rise of local personal assistants and high-performance open-=
+weight models that allow users to run cutting-edge software directly on con=
+sumer hardware.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;"><span style=3D"font-size: 36px;">=E2=9A=
+=A1</span></div></div>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng-top: 0px; padding-bottom: 0px;">
+<div class=3D"text-block">
+<div style=3D"text-align: center;">
+
+<h1><strong>Quick Links</strong></h1>
+</div>
+</div>
+</td></tr></tbody></table>
+
+<table bgcolor=3D"" style=3D"table-layout: fixed; width: 100%;" width=3D"10=
+0%"><tbody><tr><td style=3D"padding:0;border-collapse:collapse;border-spaci=
+ng:0;margin:0;" valign=3D"top">
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fjobs.ashbyhq.com%2Ftldr.tech%2F3b21aaf8-dea5-4127-be71-=
+602d30e5001e%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8=
+d0a-5b9dfc8c40cd-000000/Rd6lGPAt2LZVeeTVxxS_XaoVYdZXwECsgRapLdJczfw=3D452">
+                                    <span>
+                                        <strong>TLDR is hiring a Senior Sof=
+tware Engineer, Applied AI ($250k-$350k, Fully Remote)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    TLDR's Applied AI team is tasked with m=
+aking every process at TLDR legible to code, runnable by anyone, and compos=
+able into larger workflows. Join a small, fast moving team using the latest=
+ AI tools with an unlimited token budget. <a href=3D"https://tracking.tldrn=
+ewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq.com%2Ftldr.tech%2F3b21aaf8-dea5-=
+4127-be71-602d30e5001e/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c4=
+0cd-000000/w0C1ww298ZT05U0oYfbOrIfgAAHaOpT51lHyOwJVVuY=3D452" rel=3D"noopen=
+er noreferrer" target=3D"_blank"><span>Learn more</span></a>.
+</span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fgeorg-schwarz.com%2Fblog%2Ffrom-kubernetes-demo-to-prod=
+uction-platform%2F%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-=
+459d-8d0a-5b9dfc8c40cd-000000/AZr25QtdEf2AKSXUzOwKL5dT_NhEJzyHB327d92HwM8=
+=3D452">
+                                    <span>
+                                        <strong>From Kubernetes Dev Setup t=
+o Production: What Actually Changes (16 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Moving Kubernetes apps to production is=
+ done by focusing on repeatable delivery, safety, and observability.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwalkinglabs.github.io%2Flearn-harness-engineering%2Fen%=
+2F%3Futm_source=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc=
+8c40cd-000000/KXPWDyLDKBrEvi7tyR3A045v2B94CEBH5oRBk5SxCEw=3D452">
+                                    <span>
+                                        <strong>Learn Harness Engineering (=
+Website)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    Learn Harness Engineering is a curricul=
+um for building reliable AI coding agents through environment design, state=
+ management, and verification protocols that constrain model behavior withi=
+n a closed-loop working system.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Farchestra.ai%2Fblog%2Fonly-responsible-ai%3Futm_source=
+=3Dtldrdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/f=
+Sk_jf2XWZSCkqWRgFC0Zfg-2vEPObWqTTswm6SLFYo=3D452">
+                                    <span>
+                                        <strong>Let's talk about AI slop (5=
+ minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    To protect the integrity of open-source=
+ development from an influx of low-quality AI-generated spam, a new onboard=
+ing and whitelisting system has been implemented for certain projects to ma=
+ke sure only verified, legitimate contributors can interact with GitHub rep=
+ositories.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%"><tbody><tr><td class=3D"container" style=3D"padding: 15px 15px=
+;">
+<div class=3D"text-block">
+<span>
+                                <a href=3D"https://tracking.tldrnewsletter.=
+com/CL0/https:%2F%2Fwww.theregister.com%2Foffbeat%2F2026%2F05%2F18%2Fyes-yo=
+u-can-serve-a-website-from-a-1-microcontroller%2F5242096%3Futm_source=3Dtld=
+rdev/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/pxaKaeN=
+PUshOmNLIMCARWvx484LOlazukvv_LDtac_0=3D452">
+                                    <span>
+                                        <strong>Yes, you can serve a websit=
+e from a $1 microcontroller (8 minute read)</strong>
+                                    </span>
+</a>
+<br>
+<br>
+<span style=3D"font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, V=
+erdana, sans-serif;">
+                                    A $1.30 8-bit microcontroller can succe=
+ssfully host a basic, single-URL website by using the Serial Line Internet =
+Protocol and a WireGuard proxy to bypass hardware performance and connectiv=
+ity constraints.
+                                </span>
+</span>
+</div>
+</td></tr></tbody></table>
+
+</td></tr></tbody></table>
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Love TLDR? Tell your friends and get rewards!
+</p>
+</td></tr>
+<tr><td class=3D"container" style=3D"padding: 0px 10px 15px;">
+<div class=3D"text-block">
+Share your referral link below with friends to get free TLDR swag!
+</div>
+</td></tr>
+<tr><td align=3D"left" style=3D"padding: 10px;">
+<div class=3D"text-block">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Frefer.tldr.t=
+ech%2Fd152d89a%2F3/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-=
+000000/0v-JcR3VUysAhv3UAkDvob3KAuAAGtcTazbF_zpKmFg=3D452" style=3D"color: #=
+464ba4; text-decoration: underline;">https://refer.tldr.tech/d152d89a/3</a>
+</div>
+</td></tr>
+<tr></tr>
+<tr><td align=3D"left" style=3D"padding:5px 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fhub.sparklp.=
+co%2Fsub_7864643ef457%2F3/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc=
+8c40cd-000000/h1CLJB7Cuijs3DZNusX4vePSuCKX81ZZr_XZwUjwInk=3D452" style=3D"f=
+ont-size: 16px; line-height: 1.6;  padding: 10px 0; display: inline-block; =
+ text-decoration: underline;"><span style=3D"mso-text-raise:13pt; text-deco=
+ration: underline;">Track your referrals here.</span></a>
+</td></tr></tbody></table>
+
+
+
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"word-break=
+: break-word; vertical-align: top; padding: 5px 10px;">
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to advertise in TLDR? =F0=9F=93=B0
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+If your company is interested in reaching an audience of web developers and=
+ engineering decision makers, you may want to <a href=3D"https://tracking.t=
+ldrnewsletter.com/CL0/https:%2F%2Fadvertise.tldr.tech%2F%3Futm_source=3Dtld=
+rdev%26utm_medium=3Dnewsletter%26utm_campaign=3Dadvertisecta/1/0100019e3ff8=
+2ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/DWf3ytYCQ5iZpHWkUdAlvtjCb9=
+vGndOlanRklwgt5yo=3D452"><strong><span>advertise with us</span></strong></a=
+>.
+</div>
+<br>
+
+<!-- New "Want to work at TLDR?" section -->
+
+<p style=3D"padding: 0; margin: 0; font-size: 22px; color: #000000; line-he=
+ight: 1.6; font-weight: bold;">
+Want to work at TLDR? =F0=9F=92=BC
+</p>
+<div class=3D"text-block" style=3D"margin-top: 10px;">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-00=
+0000/btahnGtq7fzZZMw9Lxj8_JQoXWuOSphMTo-ZJWd7t6s=3D452" rel=3D"noopener nor=
+eferrer" style=3D"color: #0000EE; text-decoration: underline;" target=3D"_b=
+lank"><strong>Apply here</strong></a>,
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fjobs.ashbyhq=
+.com%2Ftldr.tech%2Fc227b917-a6a4-40ce-8950-d3e165357871/1/0100019e3ff82ed2-=
+1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/OC-WkvNv2jxrpZRM95oMPyNjSh7RFWd=
+YXrScEf-ejl0=3D452" rel=3D"noopener noreferrer" style=3D"color: #0000EE; te=
+xt-decoration: underline;" target=3D"_blank"><strong>create your own role</=
+strong></a> or send a friend's resume to <a href=3D"mailto:jobs@tldr.tech" =
+style=3D"color: #0000EE; text-decoration: underline;">jobs@tldr.tech</a> an=
+d get $1k if we hire them! TLDR is one of <a href=3D"https://tracking.tldrn=
+ewsletter.com/CL0/https:%2F%2Fwww.linkedin.com%2Ffeed%2Fupdate%2Furn:li:act=
+ivity:7401699691039830016%2F/1/0100019e3ff82ed2-1422625f-472a-459d-8d0a-5b9=
+dfc8c40cd-000000/cdJZxpShvc5zca41HrOKU7HrSmRz63MlQmKNSBiPLO0=3D452" rel=3D"=
+noopener noreferrer" style=3D"color: #0000EE; text-decoration: underline;" =
+target=3D"_blank"><strong>Inc.'s Best Bootstrapped businesses</strong></a> =
+of 2025.
+</div>
+<br>
+
+<div class=3D"text-block">
+If you have any comments or feedback, just respond to this email!
+<br>
+<br> Thanks for reading,
+<br>
+<span>Priyam Mohanty</span>, <a href=3D"https://tracking.tldrnewsletter.com=
+/CL0/https:%2F%2Fwww.linkedin.com%2Fin%2Fxu-jenny%2F/1/0100019e3ff82ed2-142=
+2625f-472a-459d-8d0a-5b9dfc8c40cd-000000/BWgLY9pmRFEavzF0KovvEGjcVDzVpM96JQ=
+isw6KcNos=3D452"><span>Jenny Xu</span></a> &amp; <span>Ceora Ford</span>
+<br>
+<br>
+</div>
+<br>
+</td></tr></tbody></table>
+
+<table align=3D"center" bgcolor=3D"" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" width=3D"100%"><tbody><tr><td class=3D"container" style=3D"paddi=
+ng: 15px 15px;">
+<div class=3D"text-block" id=3D"testing-id">
+<a href=3D"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Ftldr.tech%2F=
+dev%2Fmanage%3Femail=3Dmgrand%2540markgrand.com/1/0100019e3ff82ed2-1422625f=
+-472a-459d-8d0a-5b9dfc8c40cd-000000/7laNt3mbMkQ-d8U9Zc9vcEXCpOybB0fRxvdSh3C=
+jdh0=3D452">Manage your subscriptions</a> to our other newsletters on tech,=
+ startups, and programming. Or if TLDR Dev isn't for you, please <a href=3D=
+"https://tracking.tldrnewsletter.com/CL0/https:%2F%2Fa.tldrnewsletter.com%2=
+Funsubscribe%3Fep=3D1%26l=3De8d201ca-3e93-11ed-9a32-0241b9615763%26lc=3Ddb4=
+43a9d-4006-11ed-9a32-0241b9615763%26p=3D50daba50-5360-11f1-b5dd-519060534a9=
+9%26pt=3Dcampaign%26pv=3D4%26spa=3D1779188428%26t=3D1779189690%26s=3Ddddf31=
+7a74ce22417a394222b10f9519c990756c7f4cb1c180df7520af8980cc/1/0100019e3ff82e=
+d2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/lF-eQQ-exR3dPRI5kbflHOzzoCPQ=
+h5jAtIXE5uvpUCg=3D452">unsubscribe</a>.
+<br>
+
+</div>
+</td></tr></tbody></table>
+
+
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+</td></tr></tbody></table>
+
+
+
+<img alt=3D"" src=3D"http://tracking.tldrnewsletter.com/CI0/0100019e3ff82ed=
+2-1422625f-472a-459d-8d0a-5b9dfc8c40cd-000000/_wHcdGgLoD2jZFR2CKBHYdKM49zRb=
+PkwNLqdXBdAzWI=3D452" style=3D"display: none; width: 1px; height: 1px;">
+</body></html>
+--4utFcKOt--

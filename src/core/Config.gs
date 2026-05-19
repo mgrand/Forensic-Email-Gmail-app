@@ -343,7 +343,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 588;
+var BUILD_NUMBER = 589;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

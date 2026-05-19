@@ -223,13 +223,13 @@ function _normalizeQuoteChars(text) {
 /**
  * Replicates the _extractLinks() logic from Main.gs so that emailData.links
  * is populated the same way the production code populates it.
- * Capped at 30 links; skips mailto: and javascript: hrefs.
+ * Skips mailto: and javascript: hrefs.
  */
 function _extractLinks(html) {
   var links = [];
   var re = /<a(?:[^>"']|"[^"]*"|'[^']*')+href=["']([^"'#][^"']*)["'](?:[^>"']|"[^"]*"|'[^']*')*>([\s\S]*?)<\/a>/gi;
   var m;
-  while ((m = re.exec(html)) !== null && links.length < 30) {
+  while ((m = re.exec(html)) !== null) {
     var href = m[1];
     if (href.indexOf('javascript:') === 0) continue;
     var text = m[2]
