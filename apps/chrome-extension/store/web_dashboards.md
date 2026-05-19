@@ -100,14 +100,12 @@ Restricted-scope verification requires an **unlisted YouTube video** demonstrati
 
 Link the video in the verification submission form.
 
-### Privacy policy hosting
+### Privacy policy
 
-The privacy policy at `privacy-policy.md` in this repo must be hosted at a public URL before verification. Easiest path: add a `/privacy` page on the existing Google Site at <https://forensic-email.markgrand.com>. The resulting URL goes in:
+The privacy policy is hosted at <https://forensic-email.markgrand.com/privacy-policy>. Paste this URL into:
 
 - The Chrome Web Store listing's *Privacy policy* field.
 - The Cloud Console consent screen's *Application privacy policy URL* field.
-
-Before publishing, update `privacy-policy.md` so it covers the Chrome extension (not only the Workspace Add-on) and replace the `[Contact email or address]` placeholder with a real address.
 
 ### Possible security assessment
 
