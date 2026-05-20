@@ -1,4 +1,4 @@
-Perform a release of Forensic Email to Apps Script.
+Perform a release of Forensic Email.
 
 1. Run `git status` to check for uncommitted changes.
    - If there are staged or modified files, create a commit using the

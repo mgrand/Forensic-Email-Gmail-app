@@ -8,32 +8,40 @@ Always use American English (USA) spelling in all code, comments, documentation,
 
 ## Project Overview
 
-**Forensic Email** is a Google Workspace Add-on that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely inside Apps Script — no external API calls, no API key required. It appears as a native card in Gmail's right-hand sidebar panel. Code is written in Apps Script (`.gs` files) and managed locally with CLASP.
+**Forensic Email** is a Chrome extension that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely in the extension's service worker — no external API calls, no API key required. It shows inline risk dots on every inbox row and a pop-up "risk assessment card" alongside any open email. The detection engine is plain JavaScript (`.gs` files under `src/core/`); the browser surface lives under `apps/chrome-extension/`.
 
-**Website:** https://forensic-email.markgrand.com/home — the public-facing Google Sites website for the add-on. Use this as context for user-facing copy, feature descriptions, and marketing language.
+**Website:** https://forensic-email.markgrand.com/home — the public-facing Google Sites website. Use this as context for user-facing copy, feature descriptions, and marketing language.
 
 ## Dev commands
 
 ```bash
-clasp push          # upload local src/*.gs + appsscript.json to Apps Script
-clasp pull          # download remote changes back to local files
-clasp logs          # stream Stackdriver execution logs
-clasp open-script   # open the Apps Script project in the browser editor
+# Chrome extension build (from apps/chrome-extension/):
+npm install        # first time only
+npm run build      # esbuild → apps/chrome-extension/dist/
+npm run watch      # rebuild on file changes
+npm run package    # build + zip for Chrome Web Store
+
+# Tests (from tests/):
+npm install        # first time only
+npm test           # full Jest suite
+
+# CLI smoke test (from repo root):
+node apps/cli/forensic-email-cli.js <path-to-email.eml>
 ```
 
-After `clasp push`, refresh Gmail to see changes (no re-deployment needed for test deployments).
+After `npm run build`, reload the extension at `chrome://extensions` to pick up changes.
 
 ## First-time setup
 
 ```bash
-npm install -g @google/clasp
-clasp login
-clasp create --type addon --title "Forensic Email"
-# paste the printed scriptId into .clasp.json
-clasp push
-# In script.google.com: Deploy → Test deployments → install in Gmail
-# Install the pre-commit hook (increments BUILD_NUMBER on every commit)
-bash install-hooks.sh
+# Build the extension once so dist/ exists:
+cd apps/chrome-extension && npm install && npm run build
+
+# Install the pre-commit hook (increments BUILD_NUMBER on every commit):
+cd ../.. && bash install-hooks.sh
+
+# Load the unpacked extension at chrome://extensions → "Load unpacked"
+# → select apps/chrome-extension/dist/
 ```
 
 ## Chrome extension signing key
@@ -46,15 +54,13 @@ The Chrome extension's signing key (the `.pem` that derives the extension ID) is
 
 ## Icons
 
-Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/`. The `logoUrl` in `appsscript.json` points to the 128×128 icon served from this GitHub repo's `main` branch. Do not overwrite the custom icons.
+Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/` (also mirrored into `apps/chrome-extension/icons/` at build time). Do not overwrite the custom icons.
 
 ## Architecture
 
 ```
-appsscript.json      Manifest — OAuth scopes, contextual trigger, universal action, homepage trigger
-.clasp.json          CLASP config — scriptId placeholder + rootDir → ./src
 src/
-  core/              Pure analysis engine — zero Apps Script API references
+  core/              Pure analysis engine — plain JavaScript, no DOM or chrome.* references
     Config.gs          Shared constants, domain/pattern lists, and CONFIG thresholds object
     BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
     Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
@@ -66,57 +72,44 @@ src/
     CheckCredentials.gs  Module 6 — Credential Harvesting
     CheckAttachments.gs  Module 7 — Dangerous Attachments
     CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
-  gmail-addon/       Apps Script-specific triggers and UI — references CardService, GmailApp, PropertiesService
-    Main.gs            Trigger entry points (see below)
-    Cards.gs           All CardService card/widget builders
-    Settings.gs        getModuleSettings() / saveModuleSettings() via PropertiesService
-    TrustActions.gs    Trust-toggle action handlers
-    TrustState.gs      loadTrustState() / persistDetailData() — bridges UserProperties and the core
+
 apps/
-  cli/               Command-line analyzer (Node.js, no Apps Script dependency)
+  chrome-extension/  Browser surface — service worker, content scripts, popup, options page
+    background/        Service worker entry points (Gmail REST fetch, OAuth, cache, analyzer glue)
+    content/           Injected into mail.google.com — state detector, inline dots, sidebar, modifiers
+    shared/            Cross-context utilities (settings, trust state)
+    popup/             Toolbar popup (sign-in, refresh, show-risk-assessment)
+    options/           Module-toggle + trust state UI
+    build/             esbuild scripts → dist/
+  cli/               Command-line analyzer (Node.js, no extension dependency)
     forensic-email-cli.js
-icons/               128×128 icon referenced in appsscript.json logoUrl
-test-emails/         .eml fixture files (excluded from clasp push by .claspignore)
+
+icons/               16×16 / 48×48 / 128×128 brand icons
+test-emails/         .eml fixture files
 test-specs/          JSON spec files — one per test scenario, auto-discovered by Jest
 tests/               Jest test runner and supporting libraries
 ```
 
-Apps Script loads all `.gs` files in `src/` into a single global namespace — no import/export needed. The split is purely for navigability; load order does not matter at runtime. `src/core/` files contain **zero** Apps Script API references — they are pure JavaScript that runs identically in Node.js and Apps Script. For tests, `context.js` loads files in dependency order: `core/Config.gs` → `core/Analyzer.gs` → `core/Check*.gs`.
+The `.gs` extension on `src/core/` files is historical — they are pure JavaScript that runs identically in Node.js (CLI + tests) and in the extension's service worker (via the bundled `core-bundle.js`). For tests, `tests/setup/context.js` loads files in dependency order: `core/Config.gs` → `core/BayesWeights.gs` → `core/Analyzer.gs` → `core/Check*.gs`.
 
-### Trigger functions (Main.gs)
-
-| Function | Trigger | Purpose |
-|---|---|---|
-| `onGmailMessage(e)` | Contextual trigger | Fires when user opens an email; runs all enabled detection modules immediately and returns the result card |
-| `onHomepage(e)` | Gmail homepage trigger | Fires when the add-on panel is opened outside an email context |
-| `onSettings(e)` | Universal action | Always accessible from ⋮ menu; pushes the settings card |
-
-`homepageTrigger` is registered under `addOns.gmail` (inside the `gmail` block). This gives the homepage and contextual result card independent navigation stacks, so Gmail re-invokes `onHomepage` each time the user returns to the no-email-selected state — ensuring the Statistics section always reflects the latest scan data. The trade-off is that Gmail injects Cancel/View stack-switching buttons on the homepage card that cannot be removed or styled through the Card API.
-
-### Data flow
+### Data flow (Chrome extension)
 
 ```
-User opens email → onGmailMessage(e)
-  → GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)
-  → GmailApp.getMessageById(e.gmail.messageId)
-  → reads subject, from, date, plainBody, htmlBody, links, headers
-  → getModuleSettings()      [reads mod_* keys from UserProperties]
-  → loadTrustState()         [reads trust-related UserProperties → structured trustState object]
-  → analyzeEmailLocally(emailData, msg, mods, trustState)
-      → checkAuthentication()       — SPF / DKIM / DMARC headers
-      → checkEmailRouting()         — display name, Reply-To, and recipient address checks
-      → checkTyposquatting()        — lookalike sender domain
-      → checkLinks()                — IP links, shorteners, anchor mismatch
-      → checkUrgencyLanguage()      — pressure tactics and threats
-      → checkCredentialHarvesting() — requests for sensitive data
-      → checkAttachments()          — dangerous file types
-      → checkHtmlManipulation()     — hidden text and tracking pixels
+User opens email → content/state-detector.js detects #label/.../THREAD_ID
+  → content/main.js sends { type: 'ANALYZE_MESSAGE', threadId } to the service worker
+  → background/service-worker.js → background/gmail-api.js fetches raw RFC 822 via gmail.users.messages.get
+  → background/analyze.js parses MIME (postal-mime), builds emailData, loads settings + trust state
+  → analyzeEmailLocally(emailData, msg, mods, trustState) — the same entry point the CLI uses
+      → checkAuthentication() / checkEmailRouting() / checkTyposquatting()
+      → checkLinks() / checkUrgencyLanguage() / checkCredentialHarvesting()
+      → checkAttachments() / checkHtmlManipulation()
   → aggregateRisk(indicators) → riskRating
-  → persistDetailData(result.detailData)  [writes fe_* keys to UserProperties for detail cards]
-  → buildResultCard(result) → Gmail sidebar updated
+  → response cached in chrome.storage.local keyed by threadId
+  → content/sidebar/sidebar.js renders the risk assessment card
 
-User clicks ⚙ Settings → onSettings(e)
-  → buildSettingsCard()  [8 module-toggle switches + Save → saveModuleSettings()]
+User opens the inbox list → content/inline/inline-icons.js
+  → for each row: cache lookup, or queue an ANALYZE_THREAD background job
+  → renders a colored risk dot (4-concurrent queue)
 ```
 
 ### Result schema (from analyzeEmailLocally)
@@ -142,27 +135,24 @@ User clicks ⚙ Settings → onSettings(e)
 }
 ```
 
-Risk roll-up logic in `aggregateRisk()`:
+Risk roll-up logic in `_aggregateRisk()`:
 - Any `critical`, or 3+ `high` → CRITICAL
 - Any `high`, or 3+ `medium` → HIGH
 - Any `medium`, or 3+ `low` → MEDIUM
 - Otherwise → LOW
 - `allowlisted` indicators are excluded from risk roll-up entirely — the user has reviewed a specific detail (e.g. a domain name) and decided that, for that particular value, the indicated risk is not actually a problem
 
-### Module toggle system
+### Module toggle + trust state
 
-`PropertiesService.getUserProperties()` stores one key per module as `"true"` or `"false"`. Default is enabled when no value has been stored. Keys: `mod_auth`, `mod_routing`, `mod_typosquatting`, `mod_links`, `mod_urgency`, `mod_credentials`, `mod_attachments`, `mod_html`.
-
-Trust state (allowlisted domains, senders, etc.) is also stored in `UserProperties` under the `TRUST_KEYS.*` prefixes defined in `Config.gs`. `gmail-addon/TrustState.gs` reads all trust keys at analysis time (via `loadTrustState()`) and converts them to the structured `trustState` object that the `src/core/` Check modules accept as a parameter. The `src/core/` files contain **no** `PropertiesService` references — trust decisions flow in as plain JavaScript objects.
+Module enablement and trust state are persisted in `chrome.storage.sync` (per Google account, synced across the user's Chrome installs). `apps/chrome-extension/shared/settings.js` and `shared/trust-state.js` read these keys and convert them to the structured `mods` and `trustState` objects that `analyzeEmailLocally` accepts. `src/core/` files contain **no** `chrome.*` references — trust decisions flow in as plain JavaScript objects.
 
 ### CONFIG thresholds (Config.gs)
 
-All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`. Each constant has a full-sentence comment explaining its purpose. Key values:
+All tunable magic numbers are centralized in the `CONFIG` object in `Config.gs`. Each constant has a full-sentence comment explaining its purpose. Key values:
 
 | Constant | Value | Used by |
 |---|---|---|
-| `BODY_MAX_LENGTH` | 10000 | Main.gs — plain-text body truncation |
-| `ANCHOR_TEXT_MAX_LENGTH` | 100 | Main.gs — anchor text truncation |
+| `ANCHOR_TEXT_MAX_LENGTH` | 100 | Chrome extension link extraction — anchor text truncation |
 | `NEGATION_WINDOW` | 80 | CheckCredentials.gs — lookback chars for negation guard |
 | `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.gs — min domain base length for Levenshtein |
 | `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.gs — max edit distance |
@@ -178,11 +168,9 @@ All tunable magic numbers are centralised in the `CONFIG` object in `Config.gs`.
 
 ### Key implementation notes
 
-- `GmailApp.setCurrentMessageAccessToken(e.gmail.accessToken)` must be called before any `GmailApp.getMessageById()` call — the token is message-scoped.
-- `PropertiesService.getUserProperties()` is per-user and persists until explicitly deleted — correct for per-account module preferences.
-- CardService has no free-form HTML or CSS. Severity and risk levels are conveyed via label text. `setCollapsible(true)` keeps long indicator lists manageable.
-- Apps Script execution limit is 6 minutes; local analysis of a typical email completes in well under one second.
-- **Returning to the result card after a confirmation flow:** when a handler pops a pushed card (e.g. a trust-confirmation card) and the result card beneath it must reflect updated data, chain `.popCard().updateCard(buildResultCard(result).build())` in a single `newNavigation()`. A bare `.popCard()` reveals the old card unchanged; `.updateCard()` alone replaces the current card without popping first. The chain is required to both dismiss the top card and refresh the one below it.
+- The Chrome extension's `gmail.users.messages.get?format=raw` returns the full RFC 822 message — `apps/chrome-extension/background/mime-parser.js` (wrapping `postal-mime`) decodes it into headers + parts before the analyzer runs.
+- `chrome.storage.sync` is per-Google-account and synced across the user's Chrome installs; `chrome.storage.local` is per-device and used for the per-threadId result cache.
+- Cached results are invalidated on any trust-state change (see the storage listener in `content/main.js`).
 
 #### Naive Bayes detection (`BayesWeights.gs`)
 
@@ -219,15 +207,11 @@ Several techniques prevent legitimate HTML conventions from triggering hidden-te
 
 ## Testing
 
-The test suite uses Jest to run source files inside a Node.js `vm` sandbox with mocked Google APIs.
+The test suite uses Jest to run source files inside a Node.js `vm` sandbox. `src/core/` files are pure JavaScript with no external dependencies, so no Google API mocks are needed — trust state is passed directly to check functions.
 
-**Spec-driven module tests** (`all-specs.test.js`) run detection modules against real `.eml` files. Each JSON spec file declares which email to load and what each module is expected to produce. The Jest entry point auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
+**Spec-driven module tests** (`all-specs.test.js` plus per-spec generated files) run detection modules against real `.eml` files. Each JSON spec file declares which email to load and what each module is expected to produce. The Jest entry point auto-discovers all spec files under `test-specs/` — adding a test requires no changes to the test runner.
 
-**Card-building tests** (`cards.test.js`) verify `buildResultCard`, `buildHomepageCard`, and `buildSettingsCard` render the correct widget structure, including indicator widgets, "View Elements"/"View Links" buttons, toggle switches, and status messages.
-
-**Disclaimer tests** (`disclaimer.test.js`) run `Cards.gs` inside a vm sandbox with a recording `CardService` mock. The mock captures every fluent builder call (`setHeader`, `addWidget`, `setText`, etc.) into inspectable underscore-prefixed properties (`_header`, `_widgets`, `_text`, etc.) so tests can assert on the resulting card structure.
-
-**Main trigger tests** (`main.test.js`) verify `onGmailMessage`, `onHomepage`, `onSettings`, and `_extractLinks` end-to-end, using `main-context.js` which loads all source files into a single vm context with full mocks.
+**Chrome-extension unit tests** under `tests/specs/extension/` cover popup logic, the popup-message handler, the state detector, the cache-clear flow, and the redirect-link rewriter / analyzer cross-check.
 
 ### Directory layout
 
@@ -240,21 +224,16 @@ test-specs/          JSON spec files — one per test scenario
 tests/
   specs/
     all-specs.test.js    Single Jest entry point — auto-discovers all test-specs/**/*.json
-    cards.test.js        Tests for buildResultCard, buildHomepageCard, buildSettingsCard
-    main.test.js         Tests for onGmailMessage, onHomepage, onSettings, _extractLinks
-    disclaimer.test.js   Verifies disclaimer section presence and correct text variant
+    extension/           Chrome-extension unit tests
+    ...                  Other hand-written unit tests (analyzer helpers, matchers, etc.)
   lib/
     email-loader.js      Parses .eml via mailparser; builds emailData + msgMock
     spec-loader.js       Recursively finds all .json files under test-specs/
     matcher.js           matchIndicators() — compares expected vs actual with regex support
   setup/
-    context.js           createAnalyzerContext() — loads core/*.gs; no PropertiesService/GmailApp mock needed
-    cards-context.js     createCardsContext() — loads core/Config.gs + core/Analyzer.gs + gmail-addon/{Settings,Cards,TrustActions}.gs
-    main-context.js      createMainContext() — loads all src/**/*.gs for end-to-end trigger tests
+    context.js           createAnalyzerContext() — loads core/*.gs into a vm sandbox
+    generate-tests.js    Pre-generates one .test.js per spec for Jest parallelism
   mocks/
-    card-service.js      Recording CardService mock — fluent builders store data for inspection
-    gmail-app.js         GmailApp stub
-    properties-service.js  In-memory UserProperties store (fresh per context)
     logger.js            Logger.log → console.log
   package.json
   jest.config.js
@@ -304,7 +283,7 @@ This prevents the repo from reaching a state where a spec references an `.eml` f
 - `"email"` — path to the .eml fixture relative to `test-emails/`
 - `"_description"` — optional label shown in Jest output
 - `"modules"` — map of module key → assertion object (see below)
-- `"userProperties"` — optional map of `PropertiesService` key → value strings pre-loaded into the mock UserProperties store before each module runs. Use this to simulate trust state (e.g. `"trustedReplyTo.a.com b.com": "true"`) so that allowlisted indicator variants can be tested.
+- `"trustState"` — optional pre-built trust state object passed directly to check functions, to test allowlisted-indicator variants.
 
 **Assertion options per module entry:**
 - `"noIndicators": true` — assert zero indicators returned

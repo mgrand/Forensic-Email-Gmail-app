@@ -1,9 +1,15 @@
 # Forensic Email — Terraform Configuration
 
 This directory contains Terraform configuration that provisions the Google Cloud
-Platform infrastructure required to run Forensic Email as a Gmail add-on in test
-mode. It does **not** deploy the Apps Script code itself — that is handled by
-CLASP (see [Post-apply steps](#4-post-apply-steps-clasp)).
+Platform infrastructure required for Forensic Email's OAuth flow — primarily the
+OAuth consent screen and the Gmail API enablement that the Chrome extension's
+`gmail.readonly` sign-in depends on.
+
+> **Note:** Earlier revisions of this configuration also targeted a Gmail
+> Workspace Add-on (deployed via CLASP). The add-on has been removed; some of
+> the post-apply steps below still reference CLASP and should be ignored. The
+> GCP resources (project, API enablement, OAuth consent screen brand, test-user
+> list) remain required for the Chrome extension and are unchanged.
 
 ## Table of contents
 

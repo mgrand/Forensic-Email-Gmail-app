@@ -577,9 +577,6 @@ export function mountSidebar() {
       return av - bv;
     });
 
-    const subtitle = result.wasTruncated
-      ? 'Analysis of first portion of email'
-      : 'Analysis complete';
     const risk = formatRiskRating(result.riskRating, indicators);
 
     const riskSection = el('div', { className: 'fe-section' }, [
@@ -605,7 +602,7 @@ export function mountSidebar() {
       }
     }
 
-    const header = renderHeader(subtitle);
+    const header = renderHeader();
     root.append(
       header,
       riskSection,

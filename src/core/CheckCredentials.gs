@@ -25,7 +25,7 @@
 /**
  * Scans the plain-text body for language requesting sensitive credentials.
  *
- * @param {string} body - Plain-text email body (max CONFIG.BODY_MAX_LENGTH chars).
+ * @param {string} body - Plain-text email body.
  * @returns {Array} indicators
  */
 function checkCredentialHarvesting(body) {

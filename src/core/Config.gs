@@ -5,11 +5,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 var CONFIG = {
-  // Maximum number of characters to read from the email plain-text body.
-  // Longer bodies are truncated to keep analysis fast and within Apps Script
-  // execution limits.
-  BODY_MAX_LENGTH: 10000,
-
   // Maximum length of anchor text extracted from each <a> tag. Longer text
   // is truncated to keep link data compact in memory and in the detail card.
   ANCHOR_TEXT_MAX_LENGTH: 100,
@@ -343,7 +338,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 592;
+var BUILD_NUMBER = 593;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // UserProperties keys

@@ -100,13 +100,8 @@ function buildEmailData(parsed) {
   const plainText = parsed.text   || '';
   const htmlBody  = parsed.html   || '';
 
-  const body = _normalizeQuoteChars(
-    _safeSubstring(plainText, CONFIG.BODY_MAX_LENGTH)
-  );
-  const bodyForUrgency = _safeSubstring(
-    _plainBodyWithoutAltText(htmlBody),
-    CONFIG.BODY_MAX_LENGTH
-  );
+  const body = _normalizeQuoteChars(plainText);
+  const bodyForUrgency = _plainBodyWithoutAltText(htmlBody);
 
   const fromRaw = parsed.from;
   const fromObj = Array.isArray(fromRaw) ? fromRaw[0] : fromRaw;
@@ -124,7 +119,6 @@ function buildEmailData(parsed) {
     bodyForUrgency,
     htmlBody,
     links:          _extractLinks(htmlBody),
-    wasTruncated:   plainText.length > CONFIG.BODY_MAX_LENGTH,
     headers: {
       authResults:         getHeader(hdrs, 'Authentication-Results'),
       arcAuthResults:      getHeader(hdrs, 'ARC-Authentication-Results'),
