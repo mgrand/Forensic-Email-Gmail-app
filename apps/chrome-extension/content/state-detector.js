@@ -65,6 +65,17 @@ function findOpenThreadHexId() {
 function detectState() {
   const hash = window.location.hash;
 
+  // LIST_HASH_RE is tested first because EMAIL_HASH_RE matches any
+  // "prefix/suffix" hash whose suffix is 8+ characters from [A-Za-z0-9_-],
+  // which includes label/category hashes like #label/MyMonthlyReports or
+  // #category/promotions.  LIST_HASH_RE only matches single-segment list
+  // hashes (label/NAME, no trailing thread ID), so it correctly rejects the
+  // open-email forms (label/NAME/THREAD_ID, etc.), letting EMAIL_HASH_RE
+  // handle those on the next branch.
+  if (LIST_HASH_RE.test(hash) && document.querySelector('tr.zA, tr[role="row"]')) {
+    return { state: STATE.INBOX_LIST, threadId: null };
+  }
+
   if (EMAIL_HASH_RE.test(hash)) {
     // The plan calls out: "Don't trust the URL hash alone for 'email open' —
     // Gmail sometimes shows a thread overlay without changing the URL."
@@ -77,10 +88,6 @@ function detectState() {
       if (threadId) return { state: STATE.EMAIL_OPEN, threadId };
     }
     return { state: STATE.OTHER, threadId: null };
-  }
-
-  if (LIST_HASH_RE.test(hash) && document.querySelector('tr.zA, tr[role="row"]')) {
-    return { state: STATE.INBOX_LIST, threadId: null };
   }
 
   return { state: STATE.OTHER, threadId: null };
