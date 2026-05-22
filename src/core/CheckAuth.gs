@@ -66,7 +66,17 @@ function checkAuthentication(headers, from) {
     });
   }
 
-  var authStr = ((headers.authResults || '') + ' ' + (headers.arcAuthResults || '')).toLowerCase();
+  var arStr  = (headers.authResults    || '').toLowerCase();
+  var arcStr = (headers.arcAuthResults || '').toLowerCase();
+
+  // Evaluate the final-hop Authentication-Results and the upstream
+  // ARC-Authentication-Results independently. Merging them lets a verdict
+  // recorded by an upstream relay (commonly `dkim=none` on outbound mail
+  // captured before the sender's MTA signed the message) override a
+  // final-hop `dkim=pass`, falsely raising the DKIM Missing indicator on
+  // legitimately-signed mail. A `pass` reported in either header is enough
+  // to treat the protocol as having passed.
+  function _seenInAuth(re) { return re.test(arStr) || re.test(arcStr); }
 
   if (!headers.authResults && !headers.arcAuthResults) {
     // Suppression case 1 — sender's own mailbox (sent mail).
@@ -130,14 +140,15 @@ function checkAuthentication(headers, from) {
   }
 
   // SPF
-  if (/spf=fail/.test(authStr)) {
+  if (_seenInAuth(/spf=fail/)) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'SPF Failure',
       description: 'SPF check failed — the server that sent this email is not permitted to send on behalf of this domain. This strongly suggests the sender address is forged.'
     });
-  } else if (/spf=(softfail|neutral|none)/.test(authStr)) {
-    var spfResult = (authStr.match(/spf=(softfail|neutral|none)/) || [])[1] || '';
+  } else if (!_seenInAuth(/spf=pass/) && _seenInAuth(/spf=(softfail|neutral|none)/)) {
+    var _spfWarnRe = /spf=(softfail|neutral|none)/;
+    var spfResult = ((arStr.match(_spfWarnRe) || arcStr.match(_spfWarnRe)) || [])[1] || '';
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'SPF Warning',
@@ -146,19 +157,19 @@ function checkAuthentication(headers, from) {
   }
 
   // DKIM
-  if (/dkim=fail/.test(authStr)) {
+  if (_seenInAuth(/dkim=fail/)) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'DKIM Failure',
       description: 'DKIM signature check failed — the digital signature that proves this email came from the claimed domain is invalid. The email may have been altered or sent by an impostor.'
     });
-  } else if (/dkim=none/.test(authStr)) {
+  } else if (!_seenInAuth(/dkim=pass/) && _seenInAuth(/dkim=none/)) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DKIM Missing',
       description: 'No DKIM signature was found. The sender\'s domain does not digitally sign its outgoing mail, so there is no way to verify this email came from them and wasn\'t altered.'
     });
-  } else if (/dkim=pass/.test(authStr) && !/dmarc=pass/.test(authStr)) {
+  } else if (_seenInAuth(/dkim=pass/) && !_seenInAuth(/dmarc=pass/)) {
     // One or more DKIM signatures passed, but DMARC did not independently verify
     // alignment.  Check whether any passing signature was issued by the same
     // registered domain as the From address.  If every passing signature comes
@@ -166,11 +177,15 @@ function checkAuthentication(headers, from) {
     // mail relay — not by the sender's own infrastructure.
     // Suppressed when dmarc=pass because DMARC verifies alignment independently,
     // making the third-party signature benign.
+    // The signing-domain scan still runs on the concatenated string because we
+    // want to consider any header.d=/header.i= recorded against a passing DKIM
+    // signature regardless of which header carried it.
     var fromRegistered = _registeredDomain(_extractDomain(from || ''));
     var dkimPassRe     = /dkim=pass[^;]*?header\.(?:i|d)=@?([\w.\-]+)/gi;
     var dm;
     var signingDomains = [];
-    while ((dm = dkimPassRe.exec(authStr)) !== null) {
+    var dkimScanStr    = arStr + ' ' + arcStr;
+    while ((dm = dkimPassRe.exec(dkimScanStr)) !== null) {
       var rd = _registeredDomain(dm[1]);
       if (signingDomains.indexOf(rd) === -1) signingDomains.push(rd);
     }
@@ -188,13 +203,13 @@ function checkAuthentication(headers, from) {
   }
 
   // DMARC
-  if (/dmarc=fail/.test(authStr)) {
+  if (_seenInAuth(/dmarc=fail/)) {
     indicators.push({
       module: 'Authentication', severity: 'high',
       category: 'DMARC Failure',
       description: 'DMARC check failed — this email violates the sender domain\'s own rules about which emails should be trusted. The domain owner has indicated this type of email should be rejected.'
     });
-  } else if (/dmarc=none/.test(authStr)) {
+  } else if (!_seenInAuth(/dmarc=pass/) && _seenInAuth(/dmarc=none/)) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DMARC Not Configured',
@@ -206,7 +221,7 @@ function checkAuthentication(headers, from) {
   var hasSpfFail = indicators.some(function(i) { return i.category === 'SPF Failure'; });
   var hasDkimFail = indicators.some(function(i) { return i.category === 'DKIM Failure'; });
   var hasDmarcFail = indicators.some(function(i) { return i.category === 'DMARC Failure'; });
-  var hasDmarcReject = /dmarc=fail\s*\([^)]*p=reject/i.test(authStr);
+  var hasDmarcReject = _seenInAuth(/dmarc=fail\s*\([^)]*p=reject/);
 
   if (hasSpfFail && hasDkimFail && hasDmarcFail && hasDmarcReject) {
     indicators.push({

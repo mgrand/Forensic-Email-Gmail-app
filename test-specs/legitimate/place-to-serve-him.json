@@ -1,0 +1,10 @@
+{
+  "email": "legitimate/Place to serve him.eml",
+  "_description": "Outbound outlook.com email: Authentication-Results reports dkim=pass but ARC-Authentication-Results from an upstream Microsoft hop reports dkim=none. Auth module must not raise DKIM Missing.",
+  "modules": {
+    "auth": {
+      "noIndicators": true,
+      "absentCategories": ["DKIM Missing", "DKIM Failure", "DKIM Unaligned Signing Domain"]
+    }
+  }
+}
