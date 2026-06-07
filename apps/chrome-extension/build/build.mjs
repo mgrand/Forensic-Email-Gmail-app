@@ -82,12 +82,11 @@ function readBuildMetadata() {
 // ─── Static asset copy ──────────────────────────────────────────────────────
 
 function copyStatic() {
-  // Strip the `key` field — the Chrome Web Store rejects uploads containing it
-  // (the Store assigns its own public key). Source manifest keeps `key` so the
-  // dev unpacked install retains a stable extension ID for OAuth.
-  const manifest = JSON.parse(readFileSync(join(extRoot, 'manifest.json'), 'utf8'));
-  delete manifest.key;
-  writeFileSync(join(dist, 'manifest.json'), JSON.stringify(manifest, null, 2));
+  // Keep the `key` field in dist/manifest.json so the unpacked dev install gets
+  // a stable extension ID (matches the ID registered with the OAuth client).
+  // package.mjs strips `key` just before zipping for the Chrome Web Store,
+  // which rejects uploads containing it.
+  copyFileSync(join(extRoot, 'manifest.json'), join(dist, 'manifest.json'));
 
   for (const size of ['16', '48', '128']) {
     copyFileSync(

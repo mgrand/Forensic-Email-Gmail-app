@@ -63,6 +63,16 @@ button[hidden] {
   background: #1557b0;
 }
 
+#options-btn {
+  background: #f1f3f4;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+#options-btn:hover {
+  background: #e0e0e0;
+}
+
 #sign-out-btn {
   background: #f1f3f4;
   color: #333;

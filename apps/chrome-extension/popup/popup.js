@@ -8,6 +8,7 @@ const signedOutDiv = document.getElementById('signed-out');
 const userEmailEl  = document.getElementById('user-email');
 const signInBtn    = document.getElementById('sign-in-btn');
 const signOutBtn   = document.getElementById('sign-out-btn');
+const optionsBtn   = document.getElementById('options-btn');
 const actionBtn    = document.getElementById('action-btn');
 const versionInfo  = document.getElementById('version-info');
 
@@ -119,14 +120,55 @@ sendMessage('GET_STATUS')
   .then(showAuthState)
   .catch(err => showError(err.message));
 
+// Sign-in must not depend on the SIGN_IN sendMessage round-trip. In MV3, the
+// service worker can be suspended mid-flow while chrome.identity.getAuthToken
+// is waiting on the user, and the response sometimes never reaches the popup
+// even when the token is granted successfully. Instead we fire SIGN_IN and
+// poll GET_STATUS until the token shows up in Chrome's identity cache.
+const SIGN_IN_POLL_INTERVAL_MS = 1000;
+const SIGN_IN_POLL_TIMEOUT_MS  = 60000;
+let signInPollTimer = null;
+
+function stopSignInPolling() {
+  if (signInPollTimer !== null) {
+    clearInterval(signInPollTimer);
+    signInPollTimer = null;
+  }
+}
+
 signInBtn.addEventListener('click', () => {
   statusText.textContent = 'Signing in…';
   signedInDiv.hidden  = true;
   signedOutDiv.hidden = true;
   hideActionButton();
-  sendMessage('SIGN_IN')
-    .then(showAuthState)
-    .catch(err => showError(err.message));
+
+  // Fire-and-forget — the response may never arrive, and that's fine.
+  sendMessage('SIGN_IN').catch(err =>
+    console.warn('[Forensic Email] SIGN_IN sendMessage failed:', err));
+
+  stopSignInPolling();
+  const startedAt = Date.now();
+  signInPollTimer = setInterval(() => {
+    if (Date.now() - startedAt > SIGN_IN_POLL_TIMEOUT_MS) {
+      stopSignInPolling();
+      showError("Sign-in didn't complete — please try again.");
+      signedOutDiv.hidden = false;
+      return;
+    }
+    sendMessage('GET_STATUS')
+      .then(authStatus => {
+        if (authStatus && authStatus.status === 'signed_in') {
+          stopSignInPolling();
+          showAuthState(authStatus);
+        }
+      })
+      .catch(() => { /* keep polling */ });
+  }, SIGN_IN_POLL_INTERVAL_MS);
+});
+
+optionsBtn.addEventListener('click', () => {
+  chrome.runtime.openOptionsPage();
+  window.close();
 });
 
 signOutBtn.addEventListener('click', () => {
