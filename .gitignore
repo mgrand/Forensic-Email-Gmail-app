@@ -10,6 +10,10 @@ node_modules/
 # Chrome extension build output
 apps/chrome-extension/dist/
 apps/chrome-extension/forensic-email.zip
+# Chrome's "Pack extension" output when run against dist/ — the .pem is a
+# private key; the real signing key lives at g:\My Drive\Forensic Email\.
+apps/chrome-extension/dist.crx
+apps/chrome-extension/dist.pem
 
 # Jest coverage output
 tests/coverage/
