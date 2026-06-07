@@ -104,20 +104,6 @@ function showStatus(msg, isError = false) {
   setTimeout(() => { el.textContent = ''; el.className = ''; }, 3000);
 }
 
-// ─── Sign out ─────────────────────────────────────────────────────────────────
-
-function signOut() {
-  chrome.identity.getAuthToken({ interactive: false }, (token) => {
-    if (chrome.runtime.lastError || !token) {
-      showStatus('Already signed out.');
-      return;
-    }
-    chrome.identity.removeCachedAuthToken({ token }, () => {
-      showStatus('Signed out.');
-    });
-  });
-}
-
 // ─── Init ────────────────────────────────────────────────────────────────────
 
 async function init() {
@@ -143,9 +129,6 @@ async function init() {
 
   // Trust list
   await renderTrust();
-
-  // Sign out
-  document.getElementById('sign-out').addEventListener('click', signOut);
 }
 
 document.addEventListener('DOMContentLoaded', init);

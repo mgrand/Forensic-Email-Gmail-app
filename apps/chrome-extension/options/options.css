@@ -85,15 +85,6 @@ button {
   background: #1557b0;
 }
 
-#sign-out {
-  background: #f1f3f4;
-  color: #333;
-}
-
-#sign-out:hover {
-  background: #e0e0e0;
-}
-
 /* Trust list */
 .fe-empty {
   color: #5f6368;
