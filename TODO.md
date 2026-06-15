@@ -12,8 +12,8 @@ production requires Google verification (~4–8 weeks). See
 
 - [x] Fix 1 — align OAuth client Item ID and manifest `key` to the Web Store
       extension ID (`mnpkjckk…`); sign-in verified locally on the published ID.
-- [ ] Tidy authorized domains on the consent screen — remove `google.com` (unused;
-      may prompt a reviewer question). Keep `markgrand.com`; `forensic-email.com` optional.
+- [x] Tidy authorized domains on the consent screen — removed `google.com`.
+      Kept `markgrand.com` and `forensic-email.com`.
 - [ ] Record the demo video following `store/demo-video-script.md` (must show install
       with version number, consent screen with `gmail.readonly`, grant, working risk card).
 - [ ] Upload the video to YouTube as **Unlisted**.
