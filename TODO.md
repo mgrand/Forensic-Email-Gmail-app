@@ -10,6 +10,8 @@ production requires Google verification (~4–8 weeks). See
 `apps/chrome-extension/store/web_dashboards.md` and
 `apps/chrome-extension/store/demo-video-script.md`.
 
+- [x] Fix 1 — align OAuth client Item ID and manifest `key` to the Web Store
+      extension ID (`mnpkjckk…`); sign-in verified locally on the published ID.
 - [ ] Tidy authorized domains on the consent screen — remove `google.com` (unused;
       may prompt a reviewer question). Keep `markgrand.com`; `forensic-email.com` optional.
 - [ ] Record the demo video following `store/demo-video-script.md` (must show install
