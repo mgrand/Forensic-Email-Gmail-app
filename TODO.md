@@ -1,5 +1,31 @@
 # TODO
 
+## Chrome Web Store Approval (Fix 2 — OAuth restricted-scope verification)
+
+Store submission was rejected because the reviewer couldn't sign in. Fix 1 (OAuth
+Item ID / manifest key alignment to `mnpkjckk…`) is done. Fix 2 below is the
+remaining blocker: the consent screen is External + Testing, so only allowlisted
+test users can sign in. `gmail.readonly` is a restricted scope, so going to
+production requires Google verification (~4–8 weeks). See
+`apps/chrome-extension/store/web_dashboards.md` and
+`apps/chrome-extension/store/demo-video-script.md`.
+
+- [ ] Tidy authorized domains on the consent screen — remove `google.com` (unused;
+      may prompt a reviewer question). Keep `markgrand.com`; `forensic-email.com` optional.
+- [ ] Record the demo video following `store/demo-video-script.md` (must show install
+      with version number, consent screen with `gmail.readonly`, grant, working risk card).
+- [ ] Upload the video to YouTube as **Unlisted**.
+- [ ] Publish the OAuth consent screen to production ("In production").
+- [ ] Submit for restricted-scope verification — attach the scope justification
+      (from `web_dashboards.md`) and the demo video link.
+- [ ] Respond promptly to Google's verification emails; be ready to argue against a
+      CASA security assessment using the on-device / no-transmission rationale.
+- [ ] After Google marks the scope **Verified**: bump `version` in `manifest.json`
+      (`0.9.0` → next), run `npm run package`.
+- [ ] Resubmit to the Chrome Web Store with the video link and a note explaining the
+      prior "Access blocked" was due to the unverified Testing-status consent screen,
+      now resolved.
+
 ## Before Beta Release
 - [ ] Reword "No Authentication Headers" indicator — needs an explanation that will make sense to a layman
 - [ ] Reword "DKIM Missing" indicator — needs clarification
