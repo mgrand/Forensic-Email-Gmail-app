@@ -14,9 +14,9 @@ production requires Google verification (~4–8 weeks). See
       extension ID (`mnpkjckk…`); sign-in verified locally on the published ID.
 - [x] Tidy authorized domains on the consent screen — removed `google.com`.
       Kept `markgrand.com` and `forensic-email.com`.
-- [ ] Record the demo video following `store/demo-video-script.md` (must show install
+- [x] Record the demo video following `store/demo-video-script.md` (must show install
       with version number, consent screen with `gmail.readonly`, grant, working risk card).
-- [ ] Upload the video to YouTube as **Unlisted**.
+- [x] Upload the video to YouTube as **Unlisted**.
 - [ ] Publish the OAuth consent screen to production ("In production").
 - [ ] Submit for restricted-scope verification — attach the scope justification
       (from `web_dashboards.md`) and the demo video link.
