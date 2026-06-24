@@ -17,8 +17,10 @@ production requires Google verification (~4–8 weeks). See
 - [x] Record the demo video following `store/demo-video-script.md` (must show install
       with version number, consent screen with `gmail.readonly`, grant, working risk card).
 - [x] Upload the video to YouTube as **Unlisted**.
-- [ ] Publish the OAuth consent screen to production ("In production").
-- [ ] Submit for restricted-scope verification — attach the scope justification
+- [x] Remove the leftover `gmail.addons.current.message.*` add-on scopes; only
+      `gmail.readonly` remains on the consent screen.
+- [x] Publish the OAuth consent screen to production ("In production").
+- [x] Submit for restricted-scope verification — attached the scope justification
       (from `web_dashboards.md`) and the demo video link.
 - [ ] Respond promptly to Google's verification emails; be ready to argue against a
       CASA security assessment using the on-device / no-transmission rationale.
