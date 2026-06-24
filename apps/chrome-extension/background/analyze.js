@@ -8,9 +8,10 @@ import { parseRawMessage } from './mime-parser.js';
 import { getModuleSettings } from '../shared/settings.js';
 import { loadTrustState }    from '../shared/trust-state.js';
 
-// ─── Helpers ported from src/gmail-addon/Main.gs ────────────────────────────
-// These three functions are pure JS but live in Main.gs (which has Apps Script
-// API references and therefore cannot be included in the core bundle).
+// ─── Message-text normalization helpers ─────────────────────────────────────
+// These three functions are pure JS but are kept here, outside the core bundle,
+// because they operate on the parsed MIME message rather than the analyzer's
+// emailData input.
 
 function _normalizeQuoteChars(text) {
   if (!text) return text;

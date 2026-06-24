@@ -1,10 +1,7 @@
 # Claude Code local settings (commands/ is tracked — only exclude local overrides)
 .claude/settings.local.json
 
-# CLASP OAuth credentials (created by clasp login)
-.clasprc.json
-
-# Node / CLASP dependencies
+# Node dependencies
 node_modules/
 
 # Chrome extension build output

@@ -1,6 +1,6 @@
 # Forensic Email — Chrome Extension
 
-A Chrome Extension that runs the Forensic Email detection engine directly in your browser when you use Gmail. The same engine that powers the Google Workspace Add-on and CLI analyzes each email locally in the extension's service worker — no API key required, no email content sent to any external service.
+A Chrome Extension that runs the Forensic Email detection engine directly in your browser when you use Gmail. The same engine that powers the CLI analyzes each email locally in the extension's service worker — no API key required, no email content sent to any external service.
 
 ## Features
 

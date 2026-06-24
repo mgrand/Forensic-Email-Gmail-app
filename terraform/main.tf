@@ -43,8 +43,8 @@ resource "google_project" "forensic_email" {
   project_id      = var.project_id
   billing_account = var.billing_account
 
-  # Prevent accidental project deletion — this would also delete the linked
-  # Apps Script project and all its deployments.
+  # Prevent accidental project deletion — this would tear down the OAuth
+  # consent screen and API enablement the extension depends on.
   lifecycle {
     prevent_destroy = true
   }

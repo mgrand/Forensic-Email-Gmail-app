@@ -3,9 +3,9 @@
 /**
  * Logger stub.
  *
- * Apps Script's Logger.log() is forwarded to console.log() so that any
- * diagnostic logging inside Analyzer.gs is visible during test runs without
- * causing a ReferenceError.
+ * The core modules call Logger.log() for diagnostics. This stub forwards it to
+ * console.log() so that logging inside Analyzer.gs is visible during test runs
+ * without causing a ReferenceError.
  */
 function create() {
   return {

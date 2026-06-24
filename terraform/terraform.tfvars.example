@@ -19,13 +19,10 @@ support_email = "you@example.com"
 # Developer contact reported to Google for policy compliance.
 developer_email = "you@example.com"
 
-# Google Accounts that may install the add-on while in Testing status.
-# Remove a user from this list to revoke their test access on next apply.
+# Google Accounts that may sign in while the consent screen is in Testing
+# status. Add these manually under APIs & Services → OAuth consent screen →
+# Test users (the API that automated this was shut down March 19, 2026).
 test_user_emails = [
   "tester1@example.com",
   "tester2@example.com",
 ]
-
-# Apps Script project ID from .clasp.json — leave as-is unless you have
-# re-created the Apps Script project.
-apps_script_id = "1qLitJLe1f-o-2vLRBME0c8iTIzVWkOtKpUunq5fRuT_rldSu2s7v9j8H"

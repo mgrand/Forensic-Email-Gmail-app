@@ -2,25 +2,14 @@
 # Google API enablement
 # ---------------------------------------------------------------------------
 # All APIs that Forensic Email requires. Disabling an API on destroy is set
-# to false to avoid breaking the linked Apps Script project if you ever
-# run `terraform destroy` for a config-only change.
+# to false so a `terraform destroy` for a config-only change does not turn
+# off an API the running extension still depends on.
 
 locals {
   required_apis = toset([
-    # Core Apps Script runtime — required to push, deploy, and execute add-ons.
-    "script.googleapis.com",
-
-    # Gmail message access — backs the gmail.readonly and
-    # gmail.addons.execute OAuth scopes declared in appsscript.json.
+    # Gmail message access — backs the gmail.readonly OAuth scope the Chrome
+    # extension uses to fetch the raw content of the message being viewed.
     "gmail.googleapis.com",
-
-    # Google Drive — Apps Script runtime requires Drive access for project
-    # file storage even when the add-on itself does not use Drive directly.
-    "drive.googleapis.com",
-
-    # Google Workspace Add-ons API — required to register and manage the
-    # add-on deployment programmatically (used by Apps Script / CLASP).
-    "gsuiteaddons.googleapis.com",
 
     # IAP — must be enabled to create the OAuth brand (consent screen) via
     # the google_iap_brand Terraform resource below.

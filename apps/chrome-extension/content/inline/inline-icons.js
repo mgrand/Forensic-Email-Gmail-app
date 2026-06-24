@@ -7,7 +7,7 @@
 const SEEN_ATTR    = 'data-fe-seen';   // value = threadId, marks rows already processed
 const MAX_CONCURRENT = 4;
 
-// Risk level → dot background color (mirrors add-on severity palette).
+// Risk level → dot background color (mirrors the severity palette).
 const RISK_COLOR = {
   LOW:      '#4caf50',
   MEDIUM:   '#ffc107',

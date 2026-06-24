@@ -1,11 +1,6 @@
 output "project_id" {
-  description = "GCP project ID where the add-on APIs and OAuth consent screen are configured."
+  description = "GCP project ID where the Gmail API and OAuth consent screen are configured."
   value       = local.project_id
-}
-
-output "apps_script_id" {
-  description = "Apps Script project ID from variables (not managed by Terraform). Use this with CLASP commands."
-  value       = var.apps_script_id
 }
 
 output "oauth_brand_name" {
@@ -19,33 +14,19 @@ output "enabled_apis" {
 }
 
 output "next_steps" {
-  description = "Manual steps required after terraform apply to complete the test deployment."
+  description = "Manual steps required after terraform apply to finish OAuth setup."
   value       = <<-EOT
 
     ── Post-apply steps ───────────────────────────────────────────────────
 
-    1. Link the Apps Script project to this GCP project (one-time, in the
-       Apps Script editor):
-         script.google.com → Project Settings → Google Cloud Platform project
-         → Change project → enter: ${local.project_id}
-
-    2. Push the add-on source to Apps Script:
-         cd .. && clasp push
-
-    3. Add test users manually (cannot be automated — the IAP OAuth Admin
+    1. Add test users manually (cannot be automated — the IAP OAuth Admin
        API that supported this was shut down March 19, 2026):
          GCP Console → APIs & Services → OAuth consent screen → Test users
          → Add the email addresses from var.test_user_emails
 
-    4. Create a test deployment in the Apps Script editor:
-         Deploy → Test deployments → Install
-
-       Each test user must repeat step 4 in their own Gmail account to
-       install the sidebar add-on.
-
-    5. Verify in Gmail:
-         Open Gmail → right-hand sidebar → Forensic Email icon should appear.
-         Open any email to trigger onGmailMessage and see the result card.
+    2. Confirm the OAuth client for the Chrome extension exists and its
+       Item ID matches the published extension ID:
+         GCP Console → APIs & Services → Credentials → OAuth 2.0 Client IDs
 
     ── Promoting to production ────────────────────────────────────────────
 
@@ -53,8 +34,9 @@ output "next_steps" {
     consent screen status from Testing → In production in the Cloud Console:
       APIs & Services → OAuth consent screen → PUBLISH APP
 
-    Then submit the add-on for Google Workspace Marketplace review. Terraform
-    does not manage the Marketplace listing.
+    Because gmail.readonly is a restricted scope, submit the consent screen
+    for Google OAuth verification (scope justification + demo video).
+    Terraform does not manage the verification submission.
 
   EOT
 }

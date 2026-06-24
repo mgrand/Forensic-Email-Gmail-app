@@ -1,8 +1,7 @@
 # test-emails
 
 Raw `.eml` email files used as fixtures for the Forensic Email module
-test suite.  These files are **never pushed to Apps Script** (excluded via
-`.claspignore`).
+test suite.
 
 ## How to obtain email files
 

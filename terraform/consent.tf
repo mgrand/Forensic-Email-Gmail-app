@@ -31,8 +31,8 @@ resource "google_iap_brand" "forensic_email" {
   # Support email displayed to users on the OAuth authorization prompt.
   support_email = var.support_email
 
-  # Application name shown on the OAuth authorization prompt. This must
-  # match or be recognizable as the add-on name in appsscript.json.
+  # Application name shown on the OAuth authorization prompt. This should
+  # match the extension name shown in the Chrome Web Store listing.
   application_title = var.project_name
 
   project = data.google_project.forensic_email.number

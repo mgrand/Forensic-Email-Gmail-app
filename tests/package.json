@@ -1,7 +1,7 @@
 {
   "name": "forensic-email-tests",
   "version": "1.0.0",
-  "description": "Test suite for Forensic Email Gmail Add-on analysis modules",
+  "description": "Test suite for Forensic Email analysis modules",
   "private": true,
   "scripts": {
     "test": "jest",

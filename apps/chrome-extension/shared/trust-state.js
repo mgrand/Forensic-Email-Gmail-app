@@ -20,8 +20,7 @@ const TRUST_META = {
 };
 
 // Reads all chrome.storage.sync entries and builds the trustState object
-// expected by analyzeEmailLocally(). Shape mirrors loadTrustState() in
-// src/gmail-addon/TrustState.gs.
+// expected by analyzeEmailLocally().
 export async function loadTrustState() {
   const all = await chrome.storage.sync.get(null);
   const ts  = {};

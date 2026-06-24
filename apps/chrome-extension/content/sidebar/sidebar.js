@@ -1,9 +1,8 @@
 'use strict';
 
 // Mounts a sidebar inside a Shadow DOM root and exposes show / hide /
-// setLoading / setResult / setError methods.  The sidebar mirrors the
-// structure of buildResultCard() in src/gmail-addon/Cards.gs: header,
-// risk-rating section, threat-indicator list, legal notice.
+// setLoading / setResult / setError methods.  The card is structured as:
+// header, risk-rating section, threat-indicator list, legal notice.
 //
 // CSS is bundled into the JS at build time via esbuild's text loader so it
 // can be injected directly into the shadow root.

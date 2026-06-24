@@ -1,8 +1,7 @@
 # test-specs
 
 JSON files that define what the Forensic Email analysis modules are
-expected to produce when run against a specific email.  These files are
-**never pushed to Apps Script** (excluded via `.claspignore`).
+expected to produce when run against a specific email.
 
 The Jest file `tests/specs/all-specs.test.js` recursively discovers
 every `.json` file in this directory and turns each one into a Jest

@@ -1,8 +1,7 @@
 'use strict';
 
-// Per-indicator trust-switch definitions — JS mirror of TRUST_SWITCH_DEFS in
-// src/gmail-addon/Cards.gs.  Each entry describes one toggle that may appear
-// next to a matching indicator in the sidebar.
+// Per-indicator trust-switch definitions. Each entry describes one toggle that
+// may appear next to a matching indicator in the sidebar.
 //
 // Fields:
 //   module          — indicator.module string to match
