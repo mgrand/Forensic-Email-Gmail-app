@@ -74,7 +74,7 @@ var CONFIG = {
 
   // Maximum characters stored for the style attribute, class attribute,
   // and visible text content of each hidden-element snippet saved for
-  // the "View Elements" detail card. Keeps UserProperties storage compact.
+  // the "View Elements" detail card. Keeps the stored snippet compact.
   SNIPPET_STYLE_MAX: 300,
   SNIPPET_CLASS_MAX: 100,
   SNIPPET_TEXT_MAX:  250,
@@ -293,8 +293,8 @@ var INDICATOR_WEIGHTS = {
 // Trust property key prefixes
 // ─────────────────────────────────────────────────────────────────────────────
 
-// All UserProperties key prefixes used for trust-switch state. Centralised
-// here so that Check modules, Cards.gs, and TrustActions.gs reference the
+// All storage key prefixes used for trust-switch state. Centralized here so
+// that the Check modules and the extension's trust-state loader reference the
 // same strings.
 var TRUST_KEYS = {
   MISMATCH:           'trustedMismatch.',
@@ -316,7 +316,7 @@ var TRUST_KEYS = {
 // Single source of truth for all detection modules.  Used by:
 //   - analyzeEmailLocally() — module label for _runModule
 //   - getModuleSettings() / saveModuleSettings() — property key
-//   - buildSettingsCard() — label and hint text
+//   - the options page — label and hint text
 //   - _buildSummary() — human-readable module names
 var DETECTION_MODULES = [
   { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks',                            summaryLabel: 'authentication' },
@@ -338,115 +338,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 605;
-
-// ─────────────────────────────────────────────────────────────────────────────
-// UserProperties keys
-// ─────────────────────────────────────────────────────────────────────────────
-
-// Key used to store per-user scan statistics (lastScanTime, todayScanCount,
-// totalScanCount) as a JSON string in UserProperties.
-var PROP_STATISTICS = 'statistics';
-
-// Key used to store the full result of the most recent email analysis as a
-// JSON string.  Read by trust/untrust card actions to rebuild the result card
-// without re-running the analysis.
-var PROP_LAST_RESULT = 'fe_last_result';
-
-// Key used to store the user's preferred timezone (an IANA timezone string)
-// in UserProperties.  Empty string means "use Session.getScriptTimeZone()".
-var PROP_USER_TIMEZONE = 'user_timezone';
-
-// Timezone options shown in the Settings card dropdown.
-// label — display name shown in the UI
-// value — IANA timezone identifier passed to Utilities.formatDate
-var TIMEZONE_OPTIONS = [
-  { label: 'UTC',                                              value: 'UTC' },
-
-  // Americas — west to east
-  { label: 'American Samoa (Pago Pago) UTC−11',               value: 'Pacific/Pago_Pago' },
-  { label: 'Niue UTC−11',                                      value: 'Pacific/Niue' },
-  { label: 'Cook Islands (Rarotonga) UTC−10',                  value: 'Pacific/Rarotonga' },
-  { label: 'Hawaii (Honolulu) UTC−10',                         value: 'Pacific/Honolulu' },
-  { label: 'Alaska (Anchorage) UTC−9',                         value: 'America/Anchorage' },
-  { label: 'Pitcairn Islands UTC−8',                           value: 'Pacific/Pitcairn' },
-  { label: 'Pacific — US & Canada UTC−8',                      value: 'America/Los_Angeles' },
-  { label: 'Arizona — no DST (Phoenix) UTC−7',                 value: 'America/Phoenix' },
-  { label: 'Mountain — US & Canada UTC−7',                     value: 'America/Denver' },
-  { label: 'Central — US & Canada UTC−6',                      value: 'America/Chicago' },
-  { label: 'Saskatchewan — no DST UTC−6',                      value: 'America/Regina' },
-  { label: 'Belize UTC−6',                                     value: 'America/Belize' },
-  { label: 'Eastern — US & Canada UTC−5',                      value: 'America/New_York' },
-  { label: 'Bahamas (Nassau) UTC−5',                           value: 'America/Nassau' },
-  { label: 'Jamaica & Cayman Islands UTC−5',                   value: 'America/Jamaica' },
-  { label: 'Newfoundland (St. John\'s) UTC−3:30',              value: 'America/St_Johns' },
-  { label: 'Atlantic Canada (Halifax) UTC−4',                  value: 'America/Halifax' },
-  { label: 'Bermuda UTC−4',                                    value: 'Atlantic/Bermuda' },
-  { label: 'Puerto Rico & Virgin Islands UTC−4',               value: 'America/Puerto_Rico' },
-  { label: 'Eastern Caribbean UTC−4',                          value: 'America/Port_of_Spain' },
-  { label: 'Barbados UTC−4',                                   value: 'America/Barbados' },
-  { label: 'Guyana UTC−4',                                     value: 'America/Guyana' },
-  { label: 'Falkland Islands UTC−3',                           value: 'Atlantic/Stanley' },
-  { label: 'Brazil — East (São Paulo) UTC−3',                  value: 'America/Sao_Paulo' },
-
-  // Europe
-  { label: 'UK (London) UTC+0',                                value: 'Europe/London' },
-  { label: 'Ireland (Dublin) UTC+0',                           value: 'Europe/Dublin' },
-  { label: 'Gibraltar UTC+1',                                  value: 'Europe/Gibraltar' },
-  { label: 'Malta UTC+1',                                      value: 'Europe/Malta' },
-  { label: 'Central Europe (Paris / Berlin) UTC+1',            value: 'Europe/Paris' },
-  { label: 'Eastern Europe (Helsinki) UTC+2',                  value: 'Europe/Helsinki' },
-  { label: 'Cyprus (Nicosia) UTC+2',                           value: 'Asia/Nicosia' },
-  { label: 'Israel (Jerusalem) UTC+2',                         value: 'Asia/Jerusalem' },
-
-  // Africa
-  { label: 'West Africa UTC+0',                                value: 'Africa/Accra' },
-  { label: 'Nigeria & Cameroon (Lagos) UTC+1',                 value: 'Africa/Lagos' },
-  { label: 'Namibia (Windhoek) UTC+2',                         value: 'Africa/Windhoek' },
-  { label: 'Southern Africa UTC+2',                            value: 'Africa/Johannesburg' },
-  { label: 'East Africa (Nairobi) UTC+3',                      value: 'Africa/Nairobi' },
-  { label: 'South Sudan (Juba) UTC+3',                         value: 'Africa/Juba' },
-
-  // Indian Ocean & Gulf
-  { label: 'Gulf (Dubai) UTC+4',                               value: 'Asia/Dubai' },
-  { label: 'Seychelles (Mahé) UTC+4',                          value: 'Indian/Mahe' },
-  { label: 'Mauritius UTC+4',                                  value: 'Indian/Mauritius' },
-
-  // Asia
-  { label: 'Pakistan (Karachi) UTC+5',                         value: 'Asia/Karachi' },
-  { label: 'India (Kolkata) UTC+5:30',                         value: 'Asia/Kolkata' },
-  { label: 'Sri Lanka (Colombo) UTC+5:30',                     value: 'Asia/Colombo' },
-  { label: 'China (Shanghai) UTC+8',                           value: 'Asia/Shanghai' },
-  { label: 'Singapore & Malaysia UTC+8',                       value: 'Asia/Singapore' },
-  { label: 'Philippines (Manila) UTC+8',                       value: 'Asia/Manila' },
-  { label: 'Hong Kong UTC+8',                                  value: 'Asia/Hong_Kong' },
-  { label: 'Japan & Korea (Tokyo) UTC+9',                      value: 'Asia/Tokyo' },
-
-  // Australia
-  { label: 'Australia — Western (Perth) UTC+8',                value: 'Australia/Perth' },
-  { label: 'Australia — Central NT (Darwin) UTC+9:30',         value: 'Australia/Darwin' },
-  { label: 'Australia — Central (Adelaide) UTC+9:30',          value: 'Australia/Adelaide' },
-  { label: 'Australia — Queensland (Brisbane) UTC+10',         value: 'Australia/Brisbane' },
-  { label: 'Australia — Eastern (Sydney) UTC+10',              value: 'Australia/Sydney' },
-
-  // Pacific
-  { label: 'Palau UTC+9',                                      value: 'Pacific/Palau' },
-  { label: 'Guam & N. Mariana Islands UTC+10',                 value: 'Pacific/Guam' },
-  { label: 'Papua New Guinea UTC+10',                          value: 'Pacific/Port_Moresby' },
-  { label: 'Micronesia (Pohnpei) UTC+11',                      value: 'Pacific/Pohnpei' },
-  { label: 'Solomon Islands (Honiara) UTC+11',                 value: 'Pacific/Guadalcanal' },
-  { label: 'Fiji UTC+12',                                      value: 'Pacific/Fiji' },
-  { label: 'Kiribati — Gilbert Islands UTC+12',                value: 'Pacific/Tarawa' },
-  { label: 'Marshall Islands (Majuro) UTC+12',                 value: 'Pacific/Majuro' },
-  { label: 'Nauru UTC+12',                                     value: 'Pacific/Nauru' },
-  { label: 'Tuvalu (Funafuti) UTC+12',                         value: 'Pacific/Funafuti' },
-  { label: 'New Zealand (Auckland) UTC+12',                    value: 'Pacific/Auckland' },
-  { label: 'New Zealand — Chatham Islands UTC+12:45',          value: 'Pacific/Chatham' },
-  { label: 'Tonga (Tongatapu) UTC+13',                         value: 'Pacific/Tongatapu' },
-  { label: 'Samoa (Apia) UTC+13',                              value: 'Pacific/Apia' },
-  { label: 'Tokelau (Fakaofo) UTC+13',                         value: 'Pacific/Fakaofo' },
-  { label: 'Kiribati — Line Islands UTC+14',                   value: 'Pacific/Kiritimati' }
-];
+var BUILD_NUMBER = 606;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
