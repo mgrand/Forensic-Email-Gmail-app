@@ -338,7 +338,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 608;
+var BUILD_NUMBER = 609;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
