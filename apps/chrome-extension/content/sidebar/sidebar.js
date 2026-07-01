@@ -9,6 +9,7 @@
 
 import sidebarCss from './sidebar.css';
 import { TRUST_SWITCH_DEFS, applyTrustToggle } from './trust-switch-defs.js';
+import { computePositionStyle, computeMaxHeightStyle } from './sidebar-position.cjs';
 
 // CONFIG is a global from core-bundle.js (loaded as a separate content script).
 /* global CONFIG */
@@ -121,11 +122,12 @@ function formatCategory(cat) {
 // uses it when clamping the computed left coordinate to the viewport.
 const SIDEBAR_WIDTH = 320;
 
+// max-height is appended per-mode by applyModeStyle() so the bottom
+// margin tracks the mode-specific top offset (see sidebar-position.cjs).
 const BASE_HOST_STYLE = [
   'display:block',
   'position:fixed',
   'width:' + SIDEBAR_WIDTH + 'px',
-  'max-height:calc(100vh - 100px)',
   'overflow-y:auto',
   'z-index:2147483600',
   'background:#fff',
@@ -150,17 +152,15 @@ export function mountSidebar() {
   let inboxAnchorLeft = 0;
 
   function applyModeStyle() {
-    let positionStyle;
-    if (currentMode === 'inbox-list') {
-      positionStyle = 'top:80px;left:' + inboxAnchorLeft + 'px;right:auto';
-    } else if (currentMode === 'free') {
-      // Position is whatever the user dragged it to — already on host.style.
-      positionStyle = '';
-    } else {
-      positionStyle = 'top:80px;right:8px;left:auto';
-    }
-    host.style.cssText = BASE_HOST_STYLE +
-      (positionStyle ? ';' + positionStyle : '');
+    const positionStyle  = computePositionStyle({
+      mode:            currentMode,
+      inboxAnchorLeft: inboxAnchorLeft,
+    });
+    const maxHeightStyle = computeMaxHeightStyle(currentMode);
+    const extras         = [positionStyle, maxHeightStyle]
+      .filter(Boolean)
+      .join(';');
+    host.style.cssText = BASE_HOST_STYLE + (extras ? ';' + extras : '');
   }
 
   function attachHost() {
