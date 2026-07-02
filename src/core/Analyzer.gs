@@ -244,16 +244,6 @@ function _findBrand(text) {
   return null;
 }
 
-// Returns the first brand name found anywhere in text as a substring, or null.
-// Use this for condensed identifiers like stripped email local-parts where
-// punctuation has been removed (e.g. "paypalsecurity" → "paypal").
-function _findBrandSubstring(text) {
-  for (var i = 0; i < KNOWN_BRANDS.length; i++) {
-    if (text.indexOf(KNOWN_BRANDS[i]) !== -1) return KNOWN_BRANDS[i];
-  }
-  return null;
-}
-
 // Returns the first brand name that appears as a prefix of text, or null.
 // Use this for stripped email local-parts: a brand name at the very start
 // strongly implies impersonation (e.g. "paypalsecurity" → "paypal"), whereas
@@ -385,19 +375,6 @@ function _runModuleWithDetail(name, fn, indicators, detailData) {
       errorDetail: name + ' threw: ' + e.toString()
     });
   }
-}
-
-// Returns true if a negation signal (_NEGATION_RE) appears within windowSize
-// characters immediately before matchIndex in body.  A negation signal indicates
-// that the matched credential term is being mentioned in a protective or warning
-// context rather than as an actual solicitation (e.g. "We will never ask for your
-// SSN").  The window is kept short (default CONFIG.NEGATION_WINDOW chars — roughly
-// one sentence) to avoid suppressing genuine requests that happen to follow an
-// unrelated negation.
-function _isNegatedInContext(body, matchIndex, windowSize) {
-  var start  = Math.max(0, matchIndex - windowSize);
-  var window = body.substring(start, matchIndex);
-  return _NEGATION_RE.test(window);
 }
 
 // Returns true if an informational or passive-notification framing phrase

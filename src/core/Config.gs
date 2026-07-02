@@ -9,10 +9,10 @@ var CONFIG = {
   // is truncated to keep link data compact in memory and in the detail card.
   ANCHOR_TEXT_MAX_LENGTH: 100,
 
-  // Number of characters to look back from a credential-pattern match when
-  // checking for negation signals ("never", "don't", etc.). Kept short
-  // (~one sentence) so that distant negations in unrelated clauses don't
-  // accidentally suppress legitimate matches.
+  // Half-width (in characters) of the window scanned around a threat-pattern
+  // match by _isInformationalContext() when suppressing threats that appear in
+  // passive-notification or advisory framing. Kept short (~one sentence) so a
+  // distant advisory clause cannot suppress a genuinely coercive one nearby.
   NEGATION_WINDOW: 80,
 
   // Minimum number of unsuppressed weak urgency pattern matches (summed across
@@ -335,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 611;
+var BUILD_NUMBER = 612;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
@@ -773,31 +773,24 @@ var EMBEDDED_SUFFIX_SKIP_SET = (function () {
   return set;
 }());
 
-// TEXT_DOMAIN_RE — regex that detects a bare domain name in anchor text.
-// Built from PUBLIC_SUFFIXES_SET so the two stay in sync automatically.
-// Keys are sorted longest-first so multi-label suffixes (e.g. co.uk) are tried
-// before their component TLDs (e.g. uk), preventing a partial match that would
-// leave the leading label out of the capture group.
-// (?<!@) prevents matching the domain portion of an email address (e.g.
-// "Unsubscribe user@domain.com") — the @ prefix identifies it as an address,
-// not a bare domain the user is expected to navigate to.
-var TEXT_DOMAIN_RE = (function () {
+// TEXT_DOMAIN_RE — detects a bare domain name in anchor text.
+// TEXT_EMAIL_RE  — captures the domain of an email address in anchor text
+//                  (e.g. "paypal.com" from "support@paypal.com").
+//
+// Both are built from PUBLIC_SUFFIXES_SET so the TLD list stays in sync.
+// Suffixes are sorted longest-first so multi-label suffixes (e.g. co.uk) are
+// tried before their component TLDs (e.g. uk), preventing a partial match that
+// would leave the leading label out of the capture group.
+// TEXT_DOMAIN_RE's leading (?<!@) prevents matching the domain portion of an
+// email address; TEXT_EMAIL_RE's leading @ requires one.
+var TEXT_DOMAIN_RE, TEXT_EMAIL_RE;
+(function () {
   var suffixes = Object.keys(PUBLIC_SUFFIXES_SET)
     .sort(function (a, b) { return b.length - a.length; })
     .map(function (s) { return s.replace(/\./g, '\\.'); });
-  return new RegExp('(?<!@)\\b((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
-}());
-
-// TEXT_EMAIL_RE — matches the domain of an email address appearing in anchor text
-// (e.g. captures "paypal.com" from "support@paypal.com").  Used by the mailto:
-// anchor-text mismatch check to compare the visible email domain against the
-// mailto: destination domain.  Shares the same TLD list as TEXT_DOMAIN_RE so
-// both stay in sync automatically.
-var TEXT_EMAIL_RE = (function () {
-  var suffixes = Object.keys(PUBLIC_SUFFIXES_SET)
-    .sort(function (a, b) { return b.length - a.length; })
-    .map(function (s) { return s.replace(/\./g, '\\.'); });
-  return new RegExp('@((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b', 'i');
+  var body = '((?:[\\w-]+\\.)+(?:' + suffixes.join('|') + '))\\b';
+  TEXT_DOMAIN_RE = new RegExp('(?<!@)\\b' + body, 'i');
+  TEXT_EMAIL_RE  = new RegExp('@'          + body, 'i');
 }());
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1064,11 +1057,6 @@ var UNICODE_CONFUSABLES = {
   '\uFF5A': 'z'   // ｚ  FULLWIDTH LATIN SMALL LETTER Z
 };
 
-// _NEGATION_RE — matches words and phrases that negate an apparent credential
-// request, indicating the surrounding text is a warning rather than a solicitation.
-// Used by _isNegatedInContext() as a second line of defence after pattern matching.
-var _NEGATION_RE = /\b(?:never|not|don[´']t|do\s+not|won[´']t|will\s+not|can[´']t|cannot|shouldn[´']t|should\s+not)\b/i;
-
 // URGENCY_INFORMATIONAL_RE — matches passive or notification framing indicating
 // that the surrounding urgency phrase describes an event being reported to the
 // user, rather than coercing them to act.  Used by _isInformationalContext() to
@@ -1099,18 +1087,14 @@ var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:[´']re|\s+a
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //
-// Each entry defines one indicator category.  Patterns in the same entry are tested
-// in order; the first match wins.  Two strategies keep false-positive rates low:
-//
-//   1. Verb-anchored patterns: most patterns require an explicit request verb
-//      (enter, provide, send, share, submit, confirm, verify, input, give, supply,
-//      update, type) in the same clause as the credential term.  This prevents bare
-//      mentions in security-awareness text ("your SSN is protected") from matching.
-//
-//   2. Negation guard: checkCredentialHarvesting() calls _isNegatedInContext() after
-//      every match.  If a negation signal (never, not, won't, …) appears within
-//      CONFIG.NEGATION_WINDOW characters before the match the indicator is suppressed,
-//      catching protective phrasing such as "We will never ask for your SSN or ATM PIN".
+// Detection is Naive-Bayes based (see BAYES_CREDENTIAL_WEIGHTS in BayesWeights.gs);
+// these regexes are used only by checkCredentialHarvesting() to pull a matched
+// example phrase into the indicator description after NB fires.  Patterns are
+// verb-anchored (enter, provide, send, share, submit, confirm, verify, input,
+// give, supply, update, type) so that bare mentions in security-awareness text
+// ("your SSN is protected") do not surface as example matches.  Negation
+// suppression is handled inside the NB weight tables via large negative
+// bigrams such as "will_never" and "never_ask", not by a separate lookback.
 var CREDENTIAL_CHECKS = [
   {
     category: 'Password',

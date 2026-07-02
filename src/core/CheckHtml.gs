@@ -1,8 +1,6 @@
 // CheckHtml.gs — Module 8: HTML Manipulation
 
 // Matches layout-spacer filenames that are NOT tracking pixels (F3 filter).
-// Module-scope so the Chrome extension's pixel-remover.js can use it via the
-// core bundle without duplicating the pattern.
 var SPACER_FILENAME_RE =
   /^(?:spacer|blank|clear|transparent|empty|placeholder|dot)\.[a-z]{2,4}$/;
 

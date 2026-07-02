@@ -611,9 +611,6 @@ export function mountSidebar() {
     makeDraggable(host, header);
   }
 
-  // Creates or updates the Modifications section in the current result view.
-  // Called after startPixelRemover reports removals — safe to call multiple
-  // times as the count grows (e.g. lazy-rendered images removed over time).
   // Creates or updates the Modifications section with the current removal counts.
   // Safe to call multiple times as counts grow (lazy-rendered content, thread
   // expansion). No-op when both counts are zero.

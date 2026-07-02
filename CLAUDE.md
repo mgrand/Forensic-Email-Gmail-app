@@ -153,7 +153,7 @@ All tunable magic numbers are centralized in the `CONFIG` object in `Config.gs`.
 | Constant | Value | Used by |
 |---|---|---|
 | `ANCHOR_TEXT_MAX_LENGTH` | 100 | Chrome extension link extraction — anchor text truncation |
-| `NEGATION_WINDOW` | 80 | CheckCredentials.gs — lookback chars for negation guard |
+| `NEGATION_WINDOW` | 80 | CheckUrgency.gs — window width passed to `_isInformationalContext` around threat-pattern matches |
 | `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.gs — min domain base length for Levenshtein |
 | `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.gs — max edit distance |
 | `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.gs — prefix labels count to flag |
