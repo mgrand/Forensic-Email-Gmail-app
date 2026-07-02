@@ -114,7 +114,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
       if (bccAddresses.indexOf(deliveredTo) !== -1) {
         indicators.push({
           module: 'Email Routing',
-          severity: 'low',
+          severity: 'info',
           category: 'BCC Recipient',
           description: 'Your address (' + deliveredTo +
             ') appears in this email\'s Bcc header rather than the To or Cc' +
@@ -345,7 +345,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
   if (marketingEspDomain) {
     indicators.push({
       module: 'Email Routing',
-      severity: 'low',
+      severity: 'info',
       category: 'Mass Marketing',
       description: 'This email was submitted through ' + marketingEspDomain +
                    ', a commercial email marketing platform, on behalf of ' +

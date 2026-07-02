@@ -245,17 +245,14 @@ var SEVERITY_ORDER = { critical: 0, high: 1, medium: 2, low: 3, info: 4, allowli
 var INDICATOR_WEIGHTS = {
   // ── Low severity ────────────────────────────────────────────────────────────
   // Very common in commercial email; almost every marketing message triggers these.
-  'Tracking Pixels':               0.25,
   'Redirect Tracking URLs':        0.30,
   'Opaque Redirect Tracking URL':  0.30,
   'Opaque Marketing Platform Sender': 0.30,
   // Common in legacy or ESP-delivered content; not inherently malicious.
   'Unencrypted HTTP Links':        0.40,
   'Possible Hidden Text':          0.40,  // ambiguous — layout/preheader more likely
-  'Mass Marketing':                0.40,
   // Unusual but not rare in legitimate forwarding or bulk-mail setups.
   'Forwarded via Free Email Provider': 0.50,
-  'BCC Recipient':                 0.50,
   'Hidden Text':                   0.50,
   'Weak Urgency Signals':          0.50,  // explicitly weak; common in marketing
   // Slightly stronger signals but still common in benign contexts.
@@ -338,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 610;
+var BUILD_NUMBER = 611;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection

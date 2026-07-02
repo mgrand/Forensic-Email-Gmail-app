@@ -29,7 +29,7 @@
     },
     "html": {
       "indicators": [
-        { "severity": "low", "category": "Tracking Pixels" }
+        { "severity": "info", "category": "Tracking Pixels" }
       ]
     }
   }

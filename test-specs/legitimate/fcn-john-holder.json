@@ -4,7 +4,7 @@
   "modules": {
     "html": {
       "indicators": [
-        { "severity": "low", "description": "pixel image" }
+        { "severity": "info", "description": "pixel image" }
       ]
     }
   }

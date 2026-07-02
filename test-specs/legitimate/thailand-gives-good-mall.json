@@ -5,7 +5,7 @@
     "html": {
       "indicators": [
         { "severity": "low", "category": "Hidden Text" },
-        { "severity": "low", "category": "Tracking Pixels" }
+        { "severity": "info", "category": "Tracking Pixels" }
       ]
     },
     "urgency": {

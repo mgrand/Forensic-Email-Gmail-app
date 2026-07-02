@@ -16,7 +16,7 @@
     "attachments": { "noIndicators": true },
     "html": {
       "indicators": [
-        { "severity": "low", "category": "Tracking Pixels", "description": "1×1 pixel" }
+        { "severity": "info", "category": "Tracking Pixels", "description": "1×1 pixel" }
       ],
       "absentCategories": ["Hidden Text", "Possible Hidden Text", "Image-Only Email"]
     }

@@ -4,7 +4,7 @@
   "modules": {
     "routing": {
       "indicators": [
-        { "severity": "low", "category": "Mass Marketing" }
+        { "severity": "info", "category": "Mass Marketing" }
       ]
     },
     "links": {

@@ -372,10 +372,11 @@ function checkHtmlManipulation(htmlBody, fromHeader, body, trustState) {
 
   if (pixelCount > 0) {
     indicators.push({
-      module: 'HTML Manipulation', severity: 'low',
+      module: 'HTML Manipulation', severity: 'info',
       category: 'Tracking Pixels',
-      description: pixelCount + ' 1\u00D71 pixel ' + _plural(pixelCount, 'image') + ' found. ' +
-                   _agree(pixelCount, 'It is used', 'These are used') + ' to silently notify the sender when you open the email, confirming your address is active.'
+      description: pixelCount + ' 1\u00D71 pixel ' + _plural(pixelCount, 'image') + ' detected in this email\'s HTML. ' +
+                   'Tracking pixels are tiny invisible images designed to notify the sender when you view the email, confirming your address is active. ' +
+                   'Forensic Email has removed ' + _agree(pixelCount, 'it', 'them') + ' before display \u2014 ' + _agree(pixelCount, 'it was', 'they were') + ' not able to phone home.'
     });
   }
 

@@ -4,7 +4,7 @@
   "modules": {
     "routing": {
       "indicators": [
-        { "severity": "low", "category": "BCC Recipient", "description": "Bcc header" }
+        { "severity": "info", "category": "BCC Recipient", "description": "Bcc header" }
       ],
       "absentCategories": ["Recipient Address Mismatch"]
     }
