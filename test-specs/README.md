@@ -78,7 +78,7 @@ needed when adding a new spec.
 | `"routing"` | Email Routing |
 | `"typosquatting"` | Typosquatting |
 | `"links"` | Suspicious Links |
-| `"urgency"` | Urgency Language |
+| `"urgency"` | Content Analysis (urgency tactics, threats, prize scams, word-salad text) |
 | `"credentials"` | Credential Harvesting |
 | `"attachments"` | Dangerous Attachments |
 | `"html"` | HTML Manipulation |

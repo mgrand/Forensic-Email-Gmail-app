@@ -68,7 +68,7 @@ src/
     CheckRouting.gs    Module 2 — Email Routing
     CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
     CheckLinks.gs      Module 4 — Suspicious Links
-    CheckUrgency.gs    Module 5 — Urgency & Threat Language
+    CheckUrgency.gs    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
     CheckCredentials.gs  Module 6 — Credential Harvesting
     CheckAttachments.gs  Module 7 — Dangerous Attachments
     CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers

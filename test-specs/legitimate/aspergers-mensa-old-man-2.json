@@ -2,7 +2,7 @@
   "email": "legitimate/[Aspergers-Mensa] Am I an old man_2.eml",
   "_description": "Plain-text mailing-list reply with long quoted prior thread — quoted prose split by quote-only lines must not aggregate into a single salad-tripping paragraph",
   "modules": {
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

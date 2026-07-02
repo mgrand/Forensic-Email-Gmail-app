@@ -319,14 +319,14 @@ var TRUST_KEYS = {
 //   - the options page — label and hint text
 //   - _buildSummary() — human-readable module names
 var DETECTION_MODULES = [
-  { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks',                            summaryLabel: 'authentication' },
-  { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address', summaryLabel: 'email routing' },
-  { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks',     summaryLabel: 'typosquatting' },
-  { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch',                summaryLabel: 'link analysis' },
-  { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers',                 summaryLabel: 'credential harvesting' },
-  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks',               summaryLabel: 'attachments' },
-  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails',            summaryLabel: 'HTML manipulation' },
-  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Urgency Language',      hint: 'Pressure tactics, threats, and prize scams',                    summaryLabel: 'urgency language' }
+  { key: 'mod_auth',          modKey: 'auth',          label: 'Authentication',        hint: 'SPF, DKIM, and DMARC header checks',                              summaryLabel: 'authentication' },
+  { key: 'mod_routing',       modKey: 'routing',       label: 'Email Routing',         hint: 'Display name vs. domain, Reply-To mismatch, recipient address',   summaryLabel: 'email routing' },
+  { key: 'mod_typosquatting', modKey: 'typosquatting', label: 'Typosquatting',         hint: 'Lookalike sender domains and character substitution tricks',       summaryLabel: 'typosquatting' },
+  { key: 'mod_links',         modKey: 'links',         label: 'Link Analysis',         hint: 'IP links, URL shorteners, anchor text mismatch',                  summaryLabel: 'link analysis' },
+  { key: 'mod_credentials',   modKey: 'credentials',   label: 'Credential Harvesting', hint: 'Requests for passwords, SSN, and card numbers',                   summaryLabel: 'credential harvesting', defaultOn: false },
+  { key: 'mod_attachments',   modKey: 'attachments',   label: 'Attachments',           hint: 'High-risk file types and double-extension tricks',                 summaryLabel: 'attachments' },
+  { key: 'mod_html',          modKey: 'html',          label: 'HTML Manipulation',     hint: 'Hidden text, tracking pixels, and image-only emails',              summaryLabel: 'HTML manipulation' },
+  { key: 'mod_urgency',       modKey: 'urgency',       label: 'Content Analysis',      hint: 'Urgency tactics, threats, prize scams, and word-salad text',      summaryLabel: 'content analysis', defaultOn: false }
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -338,7 +338,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 609;
+var BUILD_NUMBER = 610;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection

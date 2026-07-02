@@ -2,7 +2,7 @@
   "email": "legitimate/Drama that gets you.eml",
   "_description": "Netflix drama recommendations — high per-item vocabulary diversity must not trigger Word Salad",
   "modules": {
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

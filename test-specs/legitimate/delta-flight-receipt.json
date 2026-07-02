@@ -3,7 +3,7 @@
   "_description": "Delta Air Lines flight receipt — Canadian bilingual policy text (English + French) with HTML comment duplicate must not trigger Word Salad",
   "modules": {
     "auth": { "noIndicators": true },
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

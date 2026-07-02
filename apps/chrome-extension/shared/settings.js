@@ -11,13 +11,16 @@
 export const DOM_MOD_KEY = 'fe_dom_modification';
 
 // Returns { auth, routing, typosquatting, … } — true when enabled.
-// A key absent from storage means the module is enabled (default-on).
+// Modules with defaultOn: false in DETECTION_MODULES are disabled unless
+// explicitly set to 'true' in storage; all others default to enabled.
 export async function getModuleSettings() {
   const keys   = DETECTION_MODULES.map(m => m.key);
   const stored = await chrome.storage.sync.get(keys);
   const mods   = {};
   for (const m of DETECTION_MODULES) {
-    mods[m.modKey] = stored[m.key] !== 'false';
+    mods[m.modKey] = m.defaultOn === false
+      ? stored[m.key] === 'true'
+      : stored[m.key] !== 'false';
   }
   return mods;
 }

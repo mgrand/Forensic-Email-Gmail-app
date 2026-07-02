@@ -1,4 +1,4 @@
-// CheckUrgency.gs — Module 5: Urgency & Threat Language
+// CheckUrgency.gs — Module 5: Content Analysis
 //
 // Detection strategy
 // ─────────────────────────────────────────────────────────────────────────────
@@ -26,8 +26,13 @@
 //
 // Structural checks (phone number in subject, vishing, transaction injection,
 // fake support hotline) are unchanged — they test non-wording signals.
+//
+// Word Salad / Bayesian Poisoning detection runs at the end of this function
+// so that it is enabled and disabled with the same Content Analysis toggle as
+// the other wording-based checks.  Helper functions (_wordSaladSignals,
+// _wordSaladVotes) are defined in CheckHtml.gs and are in scope by call time.
 
-function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
+function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
   trustState = trustState || {};
   var indicators = [];
   if (!body) return indicators;
@@ -49,7 +54,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
       NON_PHONE_LABEL_RE.lastIndex = 0;
       if (!NON_PHONE_LABEL_RE.test(subjectLookback)) {
         indicators.push({
-          module: 'Urgency Language', severity: 'high',
+          module: 'Content Analysis', severity: 'high',
           category: 'Phone Number in Subject Line',
           description: 'The subject line contains a phone number (' + subjectPhoneM[0] + '). ' +
                        'Legitimate transactional emails rarely embed support contact numbers ' +
@@ -106,7 +111,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
     var score = _nbScore(catFeatures, cat.weights, cat.dedup) * multiplier;
     if (score >= CONFIG.URGENCY_NB_STRONG_THRESHOLD) {
       indicators.push({
-        module:      'Urgency Language',
+        module:      'Content Analysis',
         severity:    cat.severity,
         category:    cat.label,
         description: 'Detected language ' + cat.context,
@@ -134,7 +139,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
   if (threatsMatched.length > 0) {
     var trustInd = _trustAwareIndicator('high', 'Threats & Intimidation', threatsTrusted);
     var ind = {
-      module:      'Urgency Language',
+      module:      'Content Analysis',
       severity:    trustInd.severity,
       category:    trustInd.category,
       description: 'Found ' + threatsMatched.length +
@@ -158,7 +163,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
 
   if (obfuscatedMatched.length > 0) {
     indicators.push({
-      module:      'Urgency Language',
+      module:      'Content Analysis',
       severity:    'high',
       category:    'Obfuscated Phone Number',
       description: 'Found ' + obfuscatedMatched.length +
@@ -181,7 +186,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
   if (totalWeak >= CONFIG.URGENCY_NB_WEAK_THRESHOLD) {
     if (weakUrgencyScore > 0) {
       indicators.push({
-        module:      'Urgency Language',
+        module:      'Content Analysis',
         severity:    'low',
         category:    'Weak Urgency Signals',
         description: 'Detected language associated with high-pressure sales or social engineering',
@@ -189,7 +194,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
     }
     if (fearAlertScore > 0) {
       indicators.push({
-        module:      'Urgency Language',
+        module:      'Content Analysis',
         severity:    'medium',
         category:    'Fear / Security Alert',
         description: 'Detected language used to create fear of a security failure',
@@ -222,7 +227,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
       }
       if (!suppressVishing) {
         indicators.push({
-          module: 'Urgency Language', severity: 'high',
+          module: 'Content Analysis', severity: 'high',
           category: 'Vishing Phone Number',
           description: 'Found a phone number (' + phoneNum + ') alongside fraud-related ' +
                        'language ("' + fraudM[0] + '") — a technique used to pressure victims ' +
@@ -249,7 +254,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
       }).length;
       if (contactSignalCount < 2) {
         indicators.push({
-          module: 'Urgency Language', severity: 'high',
+          module: 'Content Analysis', severity: 'high',
           category: 'Phone Number in Transaction Details',
           description: 'A phone number (' + phoneNum + ') appears alongside transaction ' +
                        'field language ("' + txM[0] + '"). Attackers sometimes abuse ' +
@@ -271,7 +276,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
       HOTLINE_PASSIVE_RE.lastIndex = 0;
       if (!HOTLINE_PASSIVE_RE.test(hotlineLookback)) {
         indicators.push({
-          module: 'Urgency Language', severity: 'high',
+          module: 'Content Analysis', severity: 'high',
           category: 'Fake Customer Support Hotline',
           description: 'A phone number (' + phoneNum + ') appears alongside a customer ' +
                        'support label ("' + hotlineM[0] + '"). Fake support hotline numbers ' +
@@ -294,13 +299,102 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState) {
   });
   if (pharmaMatched.length > 0) {
     indicators.push({
-      module:      'Urgency Language',
+      module:      'Content Analysis',
       severity:    'medium',
       category:    'Pharmaceutical Spam',
       description: 'Body contains deliberately obfuscated drug names that use extra inserted ' +
                    'characters to evade content filters: "' +
                    pharmaMatched.slice(0, 3).join('", "') + '"',
     });
+  }
+
+  // ── Word Salad / Bayesian Poisoning ──────────────────────────────────────
+  // Detects text whose vocabulary statistics match Bayesian poisoning: randomly
+  // assembled content injected to confuse spam filters.
+  //
+  // Track 4a: visible paragraph text (HTML-source or plain-text fallback).
+  // Track 4b: content hidden inside <textarea> elements.
+  //
+  // _wordSaladSignals() and _wordSaladVotes() are defined in CheckHtml.gs and
+  // are in scope by the time this function is called (all source files load
+  // into the same context before any analysis runs).
+
+  var _wsRaw;
+  if (htmlBody) {
+    _wsRaw = htmlBody
+      .replace(/<style[\s\S]*?<\/style>/gi, '')
+      .replace(/<script[\s\S]*?<\/script>/gi, '')
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<\/?textarea\b[^>]*>/gi, '')
+      .replace(/<\/(?:p|div|td|th|li|blockquote|h[1-6]|section|article|header|footer|main)\b[^>]*>/gi, '\n\n')
+      .replace(
+        /(<br\b[^>]*>)(?:[ \t]*(?:>|&gt;)(?:[ \t]*(?:>|&gt;))*[ \t]*<br\b[^>]*>)+/gi,
+        '$1<br>'
+      )
+      .replace(/(?:<br\b[^>]*>\s*){2,}/gi, '\n\n')
+      .replace(/<br\b[^>]*>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ');
+  } else {
+    _wsRaw = body || '';
+  }
+  var _wsSource = _wsRaw
+    .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
+  _wsSource = _wsSource.replace(/^[ \t]*(?:>|&gt;)(?:[ \t]*(?:>|&gt;))*[ \t]*$/gm, '');
+
+  var _wsParas = _wsSource.split(/\n[ \t]*\n+/);
+  for (var _wsPi = 0; _wsPi < _wsParas.length; _wsPi++) {
+    if (/^\s*-- /.test(_wsParas[_wsPi])) break;
+    var _wsSigs = _wordSaladSignals(_wsParas[_wsPi]);
+    if (!_wsSigs || _wsSigs.contentCount < CONFIG.WORD_SALAD_MIN_WORDS) continue;
+    if (_wordSaladVotes(_wsSigs) >= CONFIG.WORD_SALAD_MIN_VOTES) {
+      indicators.push({
+        module:      'Content Analysis',
+        severity:    'medium',
+        category:    'Word Salad / Bayesian Poisoning',
+        description: 'This email body contains ' + _wsSigs.contentCount + ' content words with ' +
+          'vocabulary structure consistent with Bayesian poisoning: ' +
+          Math.round(_wsSigs.hapaxRatio * 100) + '% of content words appear only once, ' +
+          'the ten most common terms account for ' + Math.round(_wsSigs.top10Share * 100) + '% ' +
+          'of the text, and ' + Math.round(_wsSigs.stopDensity * 100) + '% of all tokens are ' +
+          'common function words. Legitimate prose of this length follows a Zipfian ' +
+          'distribution with abundant connective grammar; this pattern suggests randomly-' +
+          'assembled text injected to confuse spam filters. The actual content may be ' +
+          'hidden in an image or link.'
+      });
+      break;
+    }
+  }
+
+  // Track 4b: word salad hidden inside <textarea> elements.
+  if (!indicators.some(function(i) { return i.category === 'Word Salad / Bayesian Poisoning'; })) {
+    var _wsTaParts = [];
+    if (htmlBody) {
+      var _wsTaRe = /<textarea\b[^>]*>([\s\S]*?)<\/textarea>/gi;
+      var _wsTaM;
+      while ((_wsTaM = _wsTaRe.exec(htmlBody)) !== null) {
+        _wsTaParts.push(_wsTaM[1]);
+      }
+    }
+    if (_wsTaParts.length > 0) {
+      var _wsHidden = _wsTaParts.join(' ')
+        .replace(/(?:https?|ftp|ftps|mailto|sftp|ssh|tel|sms):\/?\/?[^\s]*/g, ' ');
+      var _wsHSigs = _wordSaladSignals(_wsHidden);
+      if (_wsHSigs && _wsHSigs.contentCount >= CONFIG.WORD_SALAD_HIDDEN_MIN_WORDS &&
+          _wordSaladVotes(_wsHSigs) >= CONFIG.WORD_SALAD_MIN_VOTES) {
+        indicators.push({
+          module:      'Content Analysis',
+          severity:    'medium',
+          category:    'Word Salad / Bayesian Poisoning',
+          description: 'This email contains ' + _wsHSigs.contentCount + ' hidden content words ' +
+            'with vocabulary structure consistent with Bayesian poisoning: ' +
+            Math.round(_wsHSigs.hapaxRatio * 100) + '% of content words appear only once and ' +
+            Math.round(_wsHSigs.stopDensity * 100) + '% of tokens are common function words. ' +
+            'Legitimate emails do not hide significant amounts of diverse text; this pattern ' +
+            'suggests randomly-assembled text injected into invisible elements to confuse ' +
+            'spam filters.'
+        });
+      }
+    }
   }
 
   return indicators;

@@ -2,7 +2,7 @@
   "email": "phishing/Collection 1/000cc8c7152c7c368cef376e8a0e4139.eml",
   "_description": "Bayesian poisoning / word salad: random multi-topic text injected to confuse spam filters; payload is a linked image",
   "modules": {
-    "html": {
+    "urgency": {
       "indicators": [
         { "severity": "medium", "category": "Word Salad / Bayesian Poisoning" }
       ]

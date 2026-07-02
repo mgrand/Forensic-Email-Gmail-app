@@ -2,7 +2,7 @@
   "email": "legitimate/Major Good News_ Rape Kit Reform Reaches all 50 States, Kids Hailed as Heroes for Saving Bus, Building Real Commun….eml",
   "_description": "Good news roundup newsletter (Substack) — dense journalism paragraphs with high proper-noun density must not trigger Word Salad",
   "modules": {
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

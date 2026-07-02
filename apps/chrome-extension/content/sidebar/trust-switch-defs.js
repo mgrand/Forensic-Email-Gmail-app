@@ -103,7 +103,7 @@ export const TRUST_SWITCH_DEFS = [
     textFn: ind => 'Trust image-heavy emails from ' + ind.fromAddress + '.',
   },
   {
-    module: 'Urgency Language', category: 'Threats & Intimidation',
+    module: 'Content Analysis', category: 'Threats & Intimidation',
     keyField: 'senderDomain', prefixName: 'THREATS',
     textFn: ind => 'Trust threat-language emails from ' + ind.senderDomain + '.',
   },

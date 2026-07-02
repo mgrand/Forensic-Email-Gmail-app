@@ -2,7 +2,7 @@
   "email": "legitimate/[Aspergers-Mensa] Am I an old man_.eml",
   "_description": "Mailing list reply with long autobiographical email signature — signature prose must not trigger word salad",
   "modules": {
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

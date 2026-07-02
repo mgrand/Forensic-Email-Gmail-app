@@ -187,8 +187,8 @@ Analyzes every link extracted from the email HTML for eleven issue types:
 | Low | Opaque Redirect Tracking URL |
 | Low | Unencrypted HTTP Links |
 
-### Urgency Language
-Scans the email subject line and plain-text body for twelve categories of manipulative language and vishing techniques. Most categories are scored with a Naive Bayes classifier trained on characteristic phrase patterns; structural phone-number checks and threat patterns use regular expressions.
+### Content Analysis
+Scans the email subject line and plain-text body for twelve categories of manipulative language and vishing techniques, and scans the email body for word-salad text inserted to poison Bayesian spam filters. Most categories are scored with a Naive Bayes classifier trained on characteristic phrase patterns; structural phone-number checks and threat patterns use regular expressions.
 
 1. Urgency tactics that pressure hasty action (e.g. "act now", "within 24 hours", "account suspended") — scored by Naive Bayes
 2. Threats and intimidation with second-person targeting (e.g. "legal action will be taken against you", "arrest warrant") — regex
@@ -377,7 +377,7 @@ User opens an email
       → checkEmailRouting()         — display name, Reply-To, recipient mismatch, and relay tricks
       → checkTyposquatting()        — lookalike sender domain
       → checkLinks()                — IP links, shorteners, anchor mismatch
-      → checkUrgencyLanguage()      — pressure tactics and threats
+      → checkUrgencyLanguage()      — pressure tactics, threats, and word-salad detection
       → checkCredentialHarvesting() — requests for sensitive data
       → checkAttachments()          — dangerous file types
       → checkHtmlManipulation()     — hidden text and tracking pixels
@@ -428,7 +428,7 @@ src/
     CheckRouting.gs    Module 2 — Email Routing
     CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
     CheckLinks.gs      Module 4 — Suspicious Links; exports _extractRedirectTarget()
-    CheckUrgency.gs    Module 5 — Urgency & Threat Language
+    CheckUrgency.gs    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
     CheckCredentials.gs  Module 6 — Credential Harvesting
     CheckAttachments.gs  Module 7 — Dangerous Attachments
     CheckHtml.gs       Module 8 — HTML Manipulation; exports _isTrackingPixelAttrs()

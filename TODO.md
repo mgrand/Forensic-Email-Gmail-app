@@ -25,7 +25,7 @@ production requires Google verification (~4–8 weeks). See
 - [ ] Respond promptly to Google's verification emails; be ready to argue against a
       CASA security assessment using the on-device / no-transmission rationale.
 - [ ] After Google marks the scope **Verified**: bump `version` in `manifest.json`
-      (`0.9.1` → next), run `npm run package`.
+      (`0.10.0` → next), run `npm run package`.
 - [ ] Resubmit to the Chrome Web Store with the video link and a note explaining the
       prior "Access blocked" was due to the unverified Testing-status consent screen,
       now resolved.

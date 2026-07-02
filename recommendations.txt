@@ -111,7 +111,7 @@
   platforms also use these patterns.
 
   ---
-  Module 5 — Urgency Language
+  Module 5 — Content Analysis
 
   Generic Phishing Greetings
 
@@ -251,13 +251,13 @@
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ HTML Manipulation │ Form in Email Body             │ High     │ high/critical │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Urgency Language  │ Sextortion / Extortion Threats │ High     │ critical      │ Low     │
+  │ Content Analysis  │ Sextortion / Extortion Threats │ High     │ critical      │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Urgency Language  │ IT / Quota Phishing Lures      │ High     │ high          │ Low     │
+  │ Content Analysis  │ IT / Quota Phishing Lures      │ High     │ high          │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Urgency Language  │ Generic Phishing Greetings     │ High     │ medium        │ Low     │
+  │ Content Analysis  │ Generic Phishing Greetings     │ High     │ medium        │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Urgency Language  │ Advance Fee / Unclaimed Money  │ High     │ medium        │ Low     │
+  │ Content Analysis  │ Advance Fee / Unclaimed Money  │ High     │ medium        │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ Email Routing     │ Missing From Header            │ Medium   │ high          │ Low     │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
@@ -275,7 +275,7 @@
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ HTML Manipulation │ Base64 Text Content            │ Medium   │ medium        │ Medium  │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
-  │ Urgency Language  │ Credit/Debt Solicitation       │ Medium   │ low           │ Medium  │
+  │ Content Analysis  │ Credit/Debt Solicitation       │ Medium   │ low           │ Medium  │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤
   │ Link Analysis     │ Non-Standard Port in URL       │ Medium   │ medium        │ Medium  │
   ├───────────────────┼────────────────────────────────┼──────────┼───────────────┼─────────┤

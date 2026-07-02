@@ -16,7 +16,7 @@ Typosquatting — Compares the sender domain against 25+ commonly impersonated b
 
 Suspicious Links — Checks for IP-address links, URL shorteners, punycode domains, invisible Unicode in URLs, anchor text mismatch, excessive subdomains, redirect trackers, and percent-encoded hostnames.
 
-Urgency Language — Naive Bayes scoring for urgency tactics, prize scams, fear-based security alerts, phone-number vishing patterns, and obfuscated drug names.
+Content Analysis — Naive Bayes scoring for urgency tactics, prize scams, fear-based security alerts, phone-number vishing patterns, obfuscated drug names, and word-salad text inserted to poison spam filters.
 
 Credential Harvesting — Identifies requests for passwords, Social Security numbers, credit card numbers, OTPs, PINs, and bank account numbers.
 

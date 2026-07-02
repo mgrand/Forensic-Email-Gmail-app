@@ -15,6 +15,7 @@
  * @param {{ subject, from, date, body, bodyForUrgency, htmlBody, links, headers }} emailData
  * @param {GmailMessage} message - Raw GmailMessage (needed for attachments)
  * @param {{ auth, routing, typosquatting, links, urgency, credentials, attachments, html }} mods
+ *   (urgency = Content Analysis module; includes urgency-language checks and word-salad detection)
  * @param {{ mismatch, embeddedSuffix, replyTo, replyToAddr, sender, returnPath,
  *           recipientMismatch, massRecipient, threats, imageHeavy }} [trustState]
  *   Pre-loaded trust decisions keyed by suffix. Omit or pass {} for no trusted items.
@@ -36,7 +37,7 @@ function analyzeEmailLocally(emailData, message, mods, trustState) {
   if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from, emailData.subject, emailData.body, emailData.htmlBody, trustState); },             indicators);
   if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
   if (mods.links)         _runModuleWithDetail('Links',      function() { return checkLinks(emailData.links, trustState); },                                                        indicators, detailData);
-  if (mods.urgency)       _runModule('Urgency',              function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain, trustState); },     indicators);
+  if (mods.urgency)       _runModule('Content Analysis',      function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain, trustState, emailData.htmlBody); }, indicators);
   if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(normalizedBody); },                                                         indicators);
   if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);
   if (mods.html)          _runModuleWithDetail('HTML',        function() { return checkHtmlManipulation(emailData.htmlBody, emailData.from, emailData.body, trustState); },             indicators, detailData);

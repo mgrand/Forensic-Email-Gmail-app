@@ -2,7 +2,7 @@
   "email": "legitimate/Premium TRUE 1664_ My Dinner with Andre.eml",
   "_description": "This Is True newsletter — dense news-roundup paragraphs (up to 126 content words) with high hapax ratio must not trigger Word Salad / Bayesian Poisoning",
   "modules": {
-    "html": {
+    "urgency": {
       "absentCategories": ["Word Salad / Bayesian Poisoning"]
     }
   }

@@ -85,8 +85,8 @@ if !ERRORLEVEL!==0 (set /a PASS+=1 & echo   PASS  lists Threat Indicators sectio
 findstr /L /C:"[ Authentication ]" "%OUT%" >nul 2>&1
 if !ERRORLEVEL!==0 (set /a PASS+=1 & echo   PASS  has Authentication indicators) else (set /a FAIL+=1 & echo   FAIL  has Authentication indicators)
 
-findstr /L /C:"[ Urgency Language ]" "%OUT%" >nul 2>&1
-if !ERRORLEVEL!==0 (set /a PASS+=1 & echo   PASS  has Urgency Language indicators) else (set /a FAIL+=1 & echo   FAIL  has Urgency Language indicators)
+findstr /L /C:"[ Content Analysis ]" "%OUT%" >nul 2>&1
+if !ERRORLEVEL!==0 (set /a PASS+=1 & echo   PASS  has Content Analysis indicators) else (set /a FAIL+=1 & echo   FAIL  has Content Analysis indicators)
 
 findstr /L /C:"[ Credential Harvesting ]" "%OUT%" >nul 2>&1
 if !ERRORLEVEL!==0 (set /a PASS+=1 & echo   PASS  has Credential Harvesting indicators) else (set /a FAIL+=1 & echo   FAIL  has Credential Harvesting indicators)
