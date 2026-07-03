@@ -101,3 +101,86 @@ production requires Google verification (~4–8 weeks). See
       purporting to be from a US company (Intuit, PayPal, etc.) but bearing a +0530
       UTC offset is suspicious. Flag when a recognized brand name is present and the
       offset is inconsistent with that brand's known headquarters region.
+
+## Ideas Backlog
+
+Speculative improvements and new features not yet committed to a release milestone.
+
+### Sidebar UX
+
+- [ ] **Learn-more popovers per indicator**: Combine with the pending indicator
+      reword pass (see "Before Beta Release"). Add a small "info" glyph next to
+      each indicator that opens a popover explaining what the pattern is, why it
+      matters, and one concrete example. Gives the pending
+      "documentation links in indicator descriptions" TODO a landing surface.
+- [ ] **"Copy report" button**: One-click plain-text export of the full risk
+      rating, summary, and indicator list to the clipboard, so users can paste
+      into a ticket or forward to a security team. No new permissions required.
+
+### Detection engine
+
+- [ ] **Anchor Text Mismatch — Punycode-aware compare**: Compare eTLD+1 after
+      IDNA normalization on both the displayed anchor text and the resolved
+      href, so `https://xn--pypal-4ve.com` shown as `paypal.com` still trips
+      the anchor-mismatch flag.
+- [ ] **Typosquatting — dictionary expansion + user-added brands**: Combine
+      with the existing "Enlarge the brand name list" GA item. Also add a
+      small "user-added brand" list in the Options page so power users can
+      extend `KNOWN_BRANDS` / `PHISHING_TARGET_DOMAINS` without a code change.
+- [ ] **HTML — quoted-reply zone tagging**: Attackers occasionally slip hidden
+      text into a quoted-reply chain. Either strip `blockquote.gmail_quote`
+      before hidden-text scoring, or score the two zones separately and tag
+      which zone flagged in the indicator description.
+- [ ] **Attachments — filename Unicode confusables**: Extend the existing
+      confusables set (used for domain checks) to attachment filenames. The
+      current double-extension check catches `invoice.pdf.exe`, but not
+      right-to-left-override tricks like `invoice.pdf‮exe.doc`.
+- [ ] **Config profile presets (Strict / Balanced / Relaxed)**: Add an Options
+      dropdown that flips module toggles and threshold constants together as a
+      single preset. Currently the only tuning is per-module on/off.
+
+### Testing / dev workflow
+
+- [ ] **`npm run corpus-stats`**: A small script that dumps total emails, count
+      by risk rating, indicator hit counts, and false-positive rate on
+      `test-emails/legitimate/`. Catches drift that isn't a spec-level
+      regression (e.g. a tweak that quietly raises FP rate across the corpus).
+- [ ] **MIME parser boundary fuzz fixtures**: Add a couple of malformed
+      multipart / malformed-header `.eml` fixtures with a "must not throw"
+      assertion. Malformed headers are a common crash vector for MIME parsers.
+
+### Extension packaging
+
+- [ ] **CSP tightening in `manifest.json`**: Pin an explicit
+      `content_security_policy` block — no `wasm-unsafe-eval`, explicit
+      `object-src 'none'`. Defense-in-depth over the MV3 defaults.
+- [ ] **Storage schema versioning**: Add a `version:` field to the
+      `chrome.storage.sync` payloads (module settings, trust state). Costs
+      nothing now and avoids a migration headache the first time either shape
+      changes.
+
+### New features
+
+- [ ] **"Explain this email" export button**: A one-click composed report —
+      headers of interest, the indicator list, and a plain-language summary —
+      that opens as a downloadable `.txt` file. Directly useful for forwarding
+      a suspicious message to an IT/security team without a screenshot.
+- [ ] **Attachment sandbox preview**: For `.pdf`, `.docx`, and similar formats,
+      surface risky metadata without opening the file: PDF `/OpenAction`,
+      embedded JavaScript, embedded files; DOCX external template references;
+      Office macro presence. All parseable client-side via `pdf.js` / `JSZip`.
+      No new permissions; no cloud upload.
+- [ ] **VirusTotal / URLhaus lookup (opt-in per link)**: Keep the default
+      zero-external-call posture, but let the user click a per-link action in
+      the sidebar to consult a URL reputation service. Because the call is
+      user-initiated per link, the "no data leaves your machine" claim remains
+      accurate for the default configuration.
+- [ ] **Enterprise policy JSON (managed storage)**: Read module toggles and
+      trust-state defaults from `chrome.storage.managed` so admins can
+      pre-configure the extension via a Group Policy / MDM JSON. Small change,
+      opens SMB/enterprise deployment.
+- [ ] **Periodic re-scan of trusted senders**: Trust decisions become stale —
+      a trusted vendor's domain gets compromised and the extension silently
+      ignores it. Once a month, quietly re-run analysis on messages from
+      trusted domains and downgrade or flag trust entries when new indicators
+      appear.
