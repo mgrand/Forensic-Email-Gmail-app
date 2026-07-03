@@ -1,14 +1,15 @@
 {
   "email": "legitimate/We hope you enjoyed your stay at the DoubleTree by Hilton Washington Dulles Airport - come again soon!.eml",
-  "_description": "Hilton post-stay receipt — legitimate Customer Care Line mention must not trigger Fake Customer Support Hotline; only anchor text mismatch (HiltonHonors.com → hilton.com) expected",
+  "_description": "Hilton post-stay receipt — legitimate Customer Care Line mention must not trigger Fake Customer Support Hotline; anchor text mismatch (HiltonHonors.com → hilton.com) actually routes to the sender's own domain, so it should be MEDIUM Anchor Text Mismatch (Sender Domain)",
   "modules": {
     "auth":          { "noIndicators": true },
     "routing":       { "noIndicators": true },
     "typosquatting": { "noIndicators": true },
     "links": {
       "indicators": [
-        { "severity": "high", "category": "Anchor Text Mismatch" }
-      ]
+        { "severity": "medium", "category": "Anchor Text Mismatch (Sender Domain)" }
+      ],
+      "absentCategories": ["Anchor Text Mismatch"]
     },
     "urgency":       { "noIndicators": true },
     "credentials":   { "noIndicators": true },

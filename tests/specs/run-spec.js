@@ -132,7 +132,7 @@ module.exports = function runSpec(specFilePath) {
               result = ctx[fnName](emailData.from, _fromDomain);
               break;
             case 'links':
-              result = ctx[fnName](emailData.links, trustState);
+              result = ctx[fnName](emailData.links, trustState, _fromDomain);
               break;
             case 'urgency':
               result = ctx[fnName](emailData.bodyForUrgency || emailData.body, emailData.subject, _fromDomain, trustState, emailData.htmlBody);

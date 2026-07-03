@@ -36,7 +36,7 @@ function analyzeEmailLocally(emailData, message, mods, trustState) {
   if (mods.auth)          _runModule('Authentication',       function() { return checkAuthentication(emailData.headers, emailData.from); },                                              indicators);
   if (mods.routing)       _runModule('Routing',              function() { return checkEmailRouting(emailData.headers, emailData.from, emailData.subject, emailData.body, emailData.htmlBody, trustState); },             indicators);
   if (mods.typosquatting) _runModule('Typosquatting',        function() { return checkTyposquatting(emailData.from, fromDomain); },                                                    indicators);
-  if (mods.links)         _runModuleWithDetail('Links',      function() { return checkLinks(emailData.links, trustState); },                                                        indicators, detailData);
+  if (mods.links)         _runModuleWithDetail('Links',      function() { return checkLinks(emailData.links, trustState, fromDomain); },                                            indicators, detailData);
   if (mods.urgency)       _runModule('Content Analysis',      function() { return checkUrgencyLanguage(normalizedBodyForUrgency, emailData.subject, fromDomain, trustState, emailData.htmlBody); }, indicators);
   if (mods.credentials)   _runModule('Credentials',          function() { return checkCredentialHarvesting(normalizedBody); },                                                         indicators);
   if (mods.attachments)   _runModule('Attachments',          function() { return checkAttachments(message); },                                                                         indicators);

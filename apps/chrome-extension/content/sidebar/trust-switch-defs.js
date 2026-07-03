@@ -37,6 +37,12 @@ export const TRUST_SWITCH_DEFS = [
     textFn: ind => 'Trust links actually going to ' + ind.trustDomain,
   },
   {
+    module: 'Link Analysis', category: 'Anchor Text Mismatch (Sender Domain)',
+    keyField: 'trustDomain', prefixName: 'MISMATCH',
+    iconUrl: ANCHOR_MISMATCH_ICON_URL,
+    textFn: ind => 'Trust links actually going to ' + ind.trustDomain,
+  },
+  {
     module: 'Link Analysis', category: 'Embedded Public Suffix',
     keyField: 'trustDomain', prefixName: 'EMBEDDED_SUFFIX',
     iconUrl: ANCHOR_MISMATCH_ICON_URL,

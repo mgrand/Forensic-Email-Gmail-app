@@ -161,6 +161,131 @@ describe('checkLinks() — Anchor Text Mismatch trust awareness', function () {
 });
 
 // ---------------------------------------------------------------------------
+// checkLinks() — Anchor Text Mismatch severity downgrade when the actual
+// destination is the sender's own registered domain.
+// ---------------------------------------------------------------------------
+
+describe('checkLinks() — Anchor Text Mismatch (Sender Domain) downgrade', function () {
+
+  test('actual destination shares the sender\'s registered domain → MEDIUM Anchor Text Mismatch (Sender Domain)', function () {
+    var ctx        = createAnalyzerContext();
+    // Anchor text says boot.dev; link actually goes to linkedin.com.
+    // From-domain is www.linkedin.com — same registered domain (linkedin.com).
+    var indicators = ctx.checkLinks(
+      [mismatchLink('linkedin.com', 'boot.dev')],
+      {},
+      'www.linkedin.com'
+    ).indicators;
+
+    var high        = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+
+    expect(high).toHaveLength(0);
+    expect(senderMedium).toHaveLength(1);
+    expect(senderMedium[0].severity).toBe('medium');
+    expect(senderMedium[0].trustDomain).toBe('linkedin.com');
+  });
+
+  test('actual destination differs from sender\'s domain → HIGH Anchor Text Mismatch (unchanged)', function () {
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks(
+      [mismatchLink('evil.com', 'google.com')],
+      {},
+      'linkedin.com'
+    ).indicators;
+
+    var high        = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+
+    expect(high).toHaveLength(1);
+    expect(high[0].severity).toBe('high');
+    expect(senderMedium).toHaveLength(0);
+  });
+
+  test('mixed pairs (one to sender domain, one elsewhere) → both HIGH and MEDIUM indicators', function () {
+    var ctx        = createAnalyzerContext();
+    var links      = [
+      mismatchLink('evil.com',     'google.com'),   // different domain → HIGH
+      mismatchLink('linkedin.com', 'boot.dev')      // sender domain    → MEDIUM
+    ];
+    var indicators = ctx.checkLinks(links, {}, 'linkedin.com').indicators;
+
+    var high        = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+
+    expect(high).toHaveLength(1);
+    expect(high[0].severity).toBe('high');
+    expect(high[0].trustDomain).toBe('evil.com');
+    expect(senderMedium).toHaveLength(1);
+    expect(senderMedium[0].severity).toBe('medium');
+    expect(senderMedium[0].trustDomain).toBe('linkedin.com');
+  });
+
+  test('sender-domain match compares registered domain, not full hostname', function () {
+    var ctx        = createAnalyzerContext();
+    // href goes to www.linkedin.com; sender is noreply@mail.linkedin.com.
+    // Registered domain (linkedin.com) matches → MEDIUM.
+    var indicators = ctx.checkLinks(
+      [mismatchLink('www.linkedin.com', 'boot.dev')],
+      {},
+      'mail.linkedin.com'
+    ).indicators;
+
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+    expect(senderMedium).toHaveLength(1);
+    expect(senderMedium[0].severity).toBe('medium');
+  });
+
+  test('trust wins over sender-domain match → ALLOWLISTED, not MEDIUM', function () {
+    var ctx        = createAnalyzerContext();
+    var indicators = ctx.checkLinks(
+      [mismatchLink('linkedin.com', 'boot.dev')],
+      mismatchTrustState('linkedin.com'),
+      'linkedin.com'
+    ).indicators;
+
+    var high         = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+    var trusted      = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (trusted)'; });
+
+    expect(high).toHaveLength(0);
+    expect(senderMedium).toHaveLength(0);
+    expect(trusted).toHaveLength(1);
+    expect(trusted[0].severity).toBe('allowlisted');
+  });
+
+  test('no fromDomain supplied → all untrusted pairs stay HIGH (backwards compatible)', function () {
+    var ctx        = createAnalyzerContext();
+    // Without fromDomain the analyzer cannot make the sender-domain comparison.
+    var indicators = ctx.checkLinks([mismatchLink('linkedin.com', 'boot.dev')]).indicators;
+
+    var high        = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch'; });
+    var senderMedium = indicators.filter(function (i) { return i.category === 'Anchor Text Mismatch (Sender Domain)'; });
+
+    expect(high).toHaveLength(1);
+    expect(high[0].severity).toBe('high');
+    expect(senderMedium).toHaveLength(0);
+  });
+
+  test('detailData.linkIndicators stores sender-domain links under "Anchor Text Mismatch (Sender Domain)"', function () {
+    var ctx      = createAnalyzerContext();
+    var links    = [
+      mismatchLink('evil.com',     'google.com'),   // → HIGH
+      mismatchLink('linkedin.com', 'boot.dev')      // → MEDIUM
+    ];
+    var linkData = ctx.checkLinks(links, {}, 'linkedin.com').detailData.linkIndicators;
+
+    expect(linkData['Anchor Text Mismatch']).toBeDefined();
+    expect(linkData['Anchor Text Mismatch']).toHaveLength(1);
+    expect(linkData['Anchor Text Mismatch'][0].urlDomain).toBe('evil.com');
+
+    expect(linkData['Anchor Text Mismatch (Sender Domain)']).toBeDefined();
+    expect(linkData['Anchor Text Mismatch (Sender Domain)']).toHaveLength(1);
+    expect(linkData['Anchor Text Mismatch (Sender Domain)'][0].urlDomain).toBe('linkedin.com');
+  });
+});
+
+// ---------------------------------------------------------------------------
 // _buildAnchorMismatchIndicators()
 // ---------------------------------------------------------------------------
 
@@ -235,6 +360,74 @@ describe('_buildAnchorMismatchIndicators()', function () {
     result.indicators.forEach(function (ind) {
       expect(ind.allAnchorMismatches).toHaveLength(2);
     });
+  });
+
+  // ---- fromDomain (sender-domain downgrade) ----
+
+  var PAIR_SENDER = {
+    textDomain: 'boot.dev', urlDomain: 'www.linkedin.com',
+    display:    'boot.dev', actual:    'https://www.linkedin.com'
+  };
+
+  test('fromDomain matching a pair\'s registered domain → MEDIUM Anchor Text Mismatch (Sender Domain)', function () {
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_SENDER], {}, 'linkedin.com');
+
+    expect(result.indicators).toHaveLength(1);
+    expect(result.indicators[0].severity).toBe('medium');
+    expect(result.indicators[0].category).toBe('Anchor Text Mismatch (Sender Domain)');
+    expect(result.untrustedLinks).toHaveLength(0);
+    expect(result.senderDomainLinks).toHaveLength(1);
+    expect(result.senderDomainLinks[0].urlDomain).toBe('www.linkedin.com');
+    expect(result.trustedLinks).toHaveLength(0);
+  });
+
+  test('mixed pairs with fromDomain → three indicators (HIGH + MEDIUM + ALLOWLISTED)', function () {
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildAnchorMismatchIndicators(
+      [PAIR_A, PAIR_B, PAIR_SENDER],
+      { mismatch: { 'tracker.net': '2026-03-08T12:00:00Z' } },
+      'linkedin.com'
+    );
+
+    var high         = result.indicators.filter(function (i) { return i.severity === 'high'; });
+    var senderMedium = result.indicators.filter(function (i) { return i.severity === 'medium'; });
+    var trusted      = result.indicators.filter(function (i) { return i.severity === 'allowlisted'; });
+
+    expect(high).toHaveLength(1);
+    expect(high[0].trustDomain).toBe('evil.com');
+    expect(senderMedium).toHaveLength(1);
+    expect(senderMedium[0].trustDomain).toBe('www.linkedin.com');
+    expect(trusted).toHaveLength(1);
+    expect(trusted[0].trustDomain).toBe('tracker.net');
+
+    expect(result.untrustedLinks).toHaveLength(1);
+    expect(result.senderDomainLinks).toHaveLength(1);
+    expect(result.trustedLinks).toHaveLength(1);
+  });
+
+  test('empty fromDomain → no sender-domain split (all untrusted stay HIGH)', function () {
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildAnchorMismatchIndicators([PAIR_SENDER], {}, '');
+
+    expect(result.indicators).toHaveLength(1);
+    expect(result.indicators[0].severity).toBe('high');
+    expect(result.senderDomainLinks).toHaveLength(0);
+    expect(result.untrustedLinks).toHaveLength(1);
+  });
+
+  test('trust wins over sender-domain match → ALLOWLISTED (not MEDIUM)', function () {
+    var ctx    = createAnalyzerContext();
+    var result = ctx._buildAnchorMismatchIndicators(
+      [PAIR_SENDER],
+      { mismatch: { 'www.linkedin.com': '2026-03-08T12:00:00Z' } },
+      'linkedin.com'
+    );
+
+    expect(result.indicators).toHaveLength(1);
+    expect(result.indicators[0].severity).toBe('allowlisted');
+    expect(result.senderDomainLinks).toHaveLength(0);
+    expect(result.trustedLinks).toHaveLength(1);
   });
 });
 

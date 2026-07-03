@@ -1,6 +1,6 @@
 // CheckLinks.gs — Module 4: Suspicious Links
 
-function checkLinks(links, trustState) {
+function checkLinks(links, trustState, fromDomain) {
   trustState = trustState || {};
   var indicators = [];
   if (!links || links.length === 0) return { indicators: indicators, detailData: { linkIndicators: {} } };
@@ -205,7 +205,7 @@ function checkLinks(links, trustState) {
     return l.embeddedDomain;
   });
 
-  var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, trustState);
+  var anchorMismatchResult    = _buildAnchorMismatchIndicators(anchorAllUnique, trustState, fromDomain);
   var embeddedSuffixResult    = _buildEmbeddedSuffixIndicators(embeddedAllUnique, trustState);
 
   // Build the link-indicator detail map for the "View Links" button.
@@ -217,8 +217,9 @@ function checkLinks(links, trustState) {
   if (ipLinks.length > 0)             linkIndicators['IP Address Links']             = ipLinks;
   if (shortenerLinks.length > 0)      linkIndicators['URL Shorteners']               = shortenerLinks;
   if (punycodeLinks.length > 0)       linkIndicators['Homograph / Punycode Domains'] = punycodeLinks;
-  if (anchorMismatchResult.untrustedLinks.length > 0) linkIndicators['Anchor Text Mismatch']           = anchorMismatchResult.untrustedLinks;
-  if (anchorMismatchResult.trustedLinks.length > 0)   linkIndicators['Anchor Text Mismatch (trusted)'] = anchorMismatchResult.trustedLinks;
+  if (anchorMismatchResult.untrustedLinks.length > 0)     linkIndicators['Anchor Text Mismatch']                 = anchorMismatchResult.untrustedLinks;
+  if (anchorMismatchResult.senderDomainLinks.length > 0)  linkIndicators['Anchor Text Mismatch (Sender Domain)'] = anchorMismatchResult.senderDomainLinks;
+  if (anchorMismatchResult.trustedLinks.length > 0)       linkIndicators['Anchor Text Mismatch (trusted)']       = anchorMismatchResult.trustedLinks;
   if (embeddedSuffixResult.untrustedLinks.length > 0) linkIndicators['Embedded Public Suffix']           = embeddedSuffixResult.untrustedLinks;
   if (embeddedSuffixResult.trustedLinks.length > 0)   linkIndicators['Embedded Public Suffix (trusted)'] = embeddedSuffixResult.trustedLinks;
   if (excessiveSubdomainLinks.length > 0) linkIndicators['Excessive Subdomains']   = excessiveSubdomainLinks;
@@ -347,24 +348,38 @@ function checkLinks(links, trustState) {
 
 /**
  * Builds Anchor Text Mismatch indicator objects from a deduplicated list of
- * mismatch pairs, splitting them into untrusted (HIGH) and trusted (ALLOWLISTED)
- * groups based on the 'trustedMismatch.<domain>' keys in userProps.
+ * mismatch pairs.  Splits pairs into three groups by trust state and by
+ * whether the actual destination shares the sender's registered domain:
  *
- * Returns up to two indicators — one per group — and the two link arrays for
- * storing in fe_link_indicators.  Called by both checkLinks() and
- * revokeTrustDomain() so that the indicator descriptions are always consistent.
+ *   - trusted             -> ALLOWLISTED 'Anchor Text Mismatch (trusted)'
+ *   - same as fromDomain  -> MEDIUM      'Anchor Text Mismatch (Sender Domain)'
+ *   - other               -> HIGH        'Anchor Text Mismatch'
+ *
+ * A mismatch whose actual destination is the sender's own registered domain
+ * (e.g. LinkedIn sending an anchor labeled "boot.dev" that routes through
+ * linkedin.com) is a common internal-tracking pattern, so its severity is
+ * lowered from HIGH to MEDIUM.  When fromDomain is empty this split is
+ * skipped and all untrusted pairs fall through to the HIGH group.
+ *
+ * Returns up to three indicators — one per non-empty group — and the three
+ * link arrays for storing in fe_link_indicators.
  *
  * @param {{textDomain: string, urlDomain: string}[]} allPairs - deduplicated pairs
  * @param {Object} trustState - structured trust object (trustState.mismatch keyed by domain)
- * @returns {{ indicators: Object[], untrustedLinks: Object[], trustedLinks: Object[] }}
+ * @param {string} [fromDomain] - the sender's From-header domain, for the same-domain check
+ * @returns {{ indicators: Object[], untrustedLinks: Object[], senderDomainLinks: Object[], trustedLinks: Object[] }}
  */
-function _buildAnchorMismatchIndicators(allPairs, trustState) {
+function _buildAnchorMismatchIndicators(allPairs, trustState, fromDomain) {
   var mismatchTrust = (trustState && trustState.mismatch) || {};
-  var untrusted = [];
-  var trusted   = [];
+  var senderRegistered = fromDomain ? _registeredDomain(fromDomain) : '';
+  var untrusted    = [];
+  var senderDomain = [];
+  var trusted      = [];
   allPairs.forEach(function(pair) {
     if (mismatchTrust[pair.urlDomain]) {
       trusted.push(pair);
+    } else if (senderRegistered && _registeredDomain(pair.urlDomain) === senderRegistered) {
+      senderDomain.push(pair);
     } else {
       untrusted.push(pair);
     }
@@ -374,7 +389,7 @@ function _buildAnchorMismatchIndicators(allPairs, trustState) {
 
   // Group pairs by destination domain and emit one indicator per group.
   // severity, category, and an optional extra sentence vary between the
-  // untrusted (HIGH) and trusted (allowlisted) cases; everything else is shared.
+  // HIGH, MEDIUM (sender-domain), and ALLOWLISTED cases; everything else is shared.
   function _emitGrouped(pairs, severity, category, extraSentence) {
     var groups = {};
     var groupOrder = [];
@@ -409,10 +424,18 @@ function _buildAnchorMismatchIndicators(allPairs, trustState) {
     });
   }
 
-  _emitGrouped(untrusted, 'high',        'Anchor Text Mismatch',          '');
-  _emitGrouped(trusted,   'allowlisted', 'Anchor Text Mismatch (trusted)', ' These mismatches have been marked as trusted by you.');
+  _emitGrouped(untrusted,    'high',        'Anchor Text Mismatch',                 '');
+  _emitGrouped(senderDomain, 'medium',      'Anchor Text Mismatch (Sender Domain)',
+    ' However, the actual destination is the same domain the email was sent from — a common pattern for branded redirects, click tracking, or interstitial pages inside the sender’s own site.');
+  _emitGrouped(trusted,      'allowlisted', 'Anchor Text Mismatch (trusted)',
+    ' These mismatches have been marked as trusted by you.');
 
-  return { indicators: newIndicators, untrustedLinks: untrusted, trustedLinks: trusted };
+  return {
+    indicators:        newIndicators,
+    untrustedLinks:    untrusted,
+    senderDomainLinks: senderDomain,
+    trustedLinks:      trusted
+  };
 }
 
 /**

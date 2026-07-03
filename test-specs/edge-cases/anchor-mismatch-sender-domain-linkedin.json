@@ -1,0 +1,16 @@
+{
+  "email": "edge-cases/Lane Wagner and others share their thoughts on LinkedIn.eml",
+  "_description": "LinkedIn digest — anchor text says 'boot.dev' but link routes through www.linkedin.com, which is the sender's own domain. Should fire as MEDIUM Anchor Text Mismatch (Sender Domain), not HIGH.",
+  "modules": {
+    "links": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Anchor Text Mismatch (Sender Domain)",
+          "description": "/actually go to www\\.linkedin\\.com/"
+        }
+      ],
+      "absentCategories": ["Anchor Text Mismatch"]
+    }
+  }
+}
