@@ -133,10 +133,14 @@ function checkLinks(links, trustState, fromDomain) {
       var normLinkRoot = linkRoot.replace(/^www\./, '');
       var normTextRoot = textRoot.replace(/^www\./, '');
       if (normLinkRoot !== normTextRoot) {
-        if (EMAIL_CLICK_TRACKING_DOMAINS_SET[_registeredDomain(linkDomain)]) {
-          // Known ESP click-tracking domain: anchor text mismatch is expected
-          // (anchor shows final destination; href routes through tracker).
-          // Flag as Opaque Redirect Tracking URL instead of Anchor Text Mismatch.
+        if (EMAIL_CLICK_TRACKING_DOMAINS_SET[_registeredDomain(linkDomain)] ||
+            BRAND_CLICK_TRACKING_HOSTS_SET[linkDomain]) {
+          // Known ESP click-tracking domain, or a brand's own click-tracking
+          // subdomain (BRAND_CLICK_TRACKING_HOSTS_SET matches the full
+          // hostname, so sibling subdomains like www.delta.com stay untouched).
+          // Anchor text mismatch is expected — the anchor shows the final
+          // destination while the href routes through the tracker — so flag
+          // as Opaque Redirect Tracking URL instead of Anchor Text Mismatch.
           espTrackingLinks.push({ url: url, text: text, tracker: linkDomain });
         } else {
           // Suppress false positives from redirect tracking URLs where the anchor

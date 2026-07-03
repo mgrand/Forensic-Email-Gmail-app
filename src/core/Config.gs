@@ -335,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 614;
+var BUILD_NUMBER = 615;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
@@ -587,6 +587,30 @@ var EMAIL_CLICK_TRACKING_DOMAINS_SET = (function () {
   // Object.create(null) so a registered domain that happens to match an
   // Object.prototype property name (e.g. a hypothetical "constructor.com")
   // cannot resolve to the inherited function via prototype lookup.
+  var set = Object.create(null);
+  s.forEach(function (v) { set[v] = true; });
+  return set;
+}());
+
+// BRAND_CLICK_TRACKING_HOSTS_SET — O(1) lookup set of full hostnames that
+// serve as dedicated click-tracking / redirect infrastructure for a
+// specific brand whose main website lives on a sibling subdomain of the
+// same registered domain.  Unlike EMAIL_CLICK_TRACKING_DOMAINS_SET (which
+// matches whole ESP-owned registered domains), entries here are matched
+// against the link's full lowercase hostname, so www.delta.com and
+// delta.com remain untouched while click.t.delta.com is flagged as an
+// Opaque Redirect Tracking URL.
+//
+// Invariant: never add a brand's bare registered domain (e.g. delta.com)
+// here — doing so would flag every link to the brand's main website.
+var BRAND_CLICK_TRACKING_HOSTS_SET = (function () {
+  var s = [
+    // Delta Airlines click-tracking subdomain used by their marketing email
+    'click.t.delta.com'
+  ];
+  // Object.create(null) so a hostname whose label sequence happens to
+  // match an Object.prototype property name cannot resolve to the
+  // inherited function via prototype lookup.
   var set = Object.create(null);
   s.forEach(function (v) { set[v] = true; });
   return set;
