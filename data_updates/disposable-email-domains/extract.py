@@ -106,7 +106,7 @@ def format_snippet(domains: list[str]) -> str:
     lines.append("//")
     lines.append("// Sourced from github.com/disposable-email-domains/disposable-email-domains")
     lines.append("// (MIT), DNS-verified locally.  Refresh procedure:")
-    lines.append("// research/disposable-email-domains/README.md.")
+    lines.append("// data_updates/disposable-email-domains/README.md.")
     lines.append("var DISPOSABLE_EMAIL_PROVIDERS_SET = (function () {")
     lines.append("  var s = [")
 
@@ -291,7 +291,7 @@ def main() -> None:
         lines.append(f"- Removed: **{len(removed)}**")
         lines.append("")
         lines.append("For the full delta, run "
-                     "`git diff research/disposable-email-domains/disposable-domains.txt`.")
+                     "`git diff data_updates/disposable-email-domains/disposable-domains.txt`.")
 
         def _dump(section: str, items: list[str]) -> None:
             if not items:

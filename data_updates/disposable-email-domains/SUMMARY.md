@@ -1,6 +1,6 @@
 # Disposable Email Providers — extraction summary
 
-Extracted: 2026-07-04T13:13:18+00:00
+Extracted: 2026-07-05T02:52:25+00:00
 
 ## Source
 
@@ -22,7 +22,7 @@ Extracted: 2026-07-04T13:13:18+00:00
 - Added: **0**
 - Removed: **0**
 
-For the full delta, run `git diff research/disposable-email-domains/disposable-domains.txt`.
+For the full delta, run `git diff data_updates/disposable-email-domains/disposable-domains.txt`.
 
 ## Sample (first 20)
 
@@ -56,7 +56,7 @@ For the full delta, run `git diff research/disposable-email-domains/disposable-d
   will never match. The lookup should try the full
   hostname first, then optionally fall back to the
   registered domain.
-- **Snippet file size: 59,309 bytes.** Larger
+- **Snippet file size: 59,313 bytes.** Larger
   than initially estimated. Inline paste into Config.gs
   will materially bloat the file; consider a separate
   `src/core/DisposableDomains.gs` for review ergonomics.

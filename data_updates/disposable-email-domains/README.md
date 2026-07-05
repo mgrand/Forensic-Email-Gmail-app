@@ -39,7 +39,7 @@ fixed.
 ## Running the extraction
 
 ```bash
-cd research/disposable-email-domains
+cd data_updates/disposable-email-domains
 python extract.py
 ```
 
@@ -70,8 +70,8 @@ NXDOMAIN can't receive mail and shouldn't consume space in
 `DISPOSABLE_EMAIL_PROVIDERS_SET`. Filtering here keeps the shipped set
 lean and evidence-based.
 
-**Force re-verification:** `del research\disposable-email-domains\dns-cache.json`
-(PowerShell) or `rm research/disposable-email-domains/dns-cache.json`
+**Force re-verification:** `del data_updates\disposable-email-domains\dns-cache.json`
+(PowerShell) or `rm data_updates/disposable-email-domains/dns-cache.json`
 (bash), then re-run `python extract.py`.
 
 **Tuning knobs (in `extract.py`):** `DNS_TIMEOUT_SEC` (default 5),
@@ -85,16 +85,16 @@ like `mailinator.com` survives.
 
 ## Refresh procedure
 
-1. `cd research/disposable-email-domains && python extract.py`
+1. `cd data_updates/disposable-email-domains && python extract.py`
    - Fetches upstream, DNS-verifies each candidate, writes outputs.
    - Fast if `dns-cache.json` exists and entries are fresh.
-2. `git diff research/disposable-email-domains/` — review the delta.
+2. `git diff data_updates/disposable-email-domains/` — review the delta.
    `SUMMARY.md` has the added/removed lists as expandable sections.
 3. Open `disposable-domains-set.js.txt` and replace the corresponding
    `DISPOSABLE_EMAIL_PROVIDERS_SET` block in `src/core/Config.gs`.
 4. `cd tests && npm test` — confirm no regressions.
-5. Commit `research/disposable-email-domains/disposable-domains.txt`,
-   `research/disposable-email-domains/SUMMARY.md`, and
+5. Commit `data_updates/disposable-email-domains/disposable-domains.txt`,
+   `data_updates/disposable-email-domains/SUMMARY.md`, and
    `src/core/Config.gs` together.
 
 ## Design notes

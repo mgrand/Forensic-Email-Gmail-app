@@ -335,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 616;
+var BUILD_NUMBER = 617;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
@@ -449,7 +449,7 @@ var FREE_EMAIL_PROVIDERS = [
 //
 // Sourced from github.com/disposable-email-domains/disposable-email-domains
 // (MIT), DNS-verified locally.  Refresh procedure:
-// research/disposable-email-domains/README.md.
+// data_updates/disposable-email-domains/README.md.
 var DISPOSABLE_EMAIL_PROVIDERS_SET = (function () {
   var s = [
     // 0
