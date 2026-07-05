@@ -43,7 +43,29 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 3: From domain ≠ Reply-To domain (compared at registered-domain level so that
+  // Check 3: sender uses a disposable / temporary email provider (mailinator,
+  // guerrillamail, etc.).  Disposable providers exist to enable untraceable
+  // messaging and are frequently used for phishing and low-effort scams.
+  // Two-tier lookup because DISPOSABLE_EMAIL_PROVIDERS_SET contains a mix of
+  // registered domains and specific FQDNs (see the comment above the set in
+  // Config.gs) — the full hostname is tried first, and only if that misses
+  // do we fall back to _registeredDomain() so subdomains of a listed reg
+  // domain still match.
+  if (fromDomain) {
+    var isDisposable = !!DISPOSABLE_EMAIL_PROVIDERS_SET[fromDomain] ||
+                       !!DISPOSABLE_EMAIL_PROVIDERS_SET[_registeredDomain(fromDomain)];
+    if (isDisposable) {
+      indicators.push({
+        module: 'Email Routing', severity: 'medium',
+        category: 'Disposable Email Sender',
+        description: 'This email was sent from ' + fromDomain + ', a disposable ' +
+                     'or temporary email service.  Such providers are commonly ' +
+                     'used to send untraceable phishing or low-effort scam mail.'
+      });
+    }
+  }
+
+  // Check 4: From domain ≠ Reply-To domain (compared at registered-domain level so that
   // subdomains of the same organisation — e.g. adk.capitalone.com vs capitalone.com,
   // or dore.house.co.uk vs house.co.uk — are not flagged as mismatches).
   var replyTo = headers.replyTo || '';
@@ -76,7 +98,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 4: Delivered-To address differs from the To address.
+  // Check 5: Delivered-To address differs from the To address.
   // Delivered-To is stamped by the receiving mail server and shows who the
   // message was actually delivered to.  If it differs from the To header, the
   // recipient was hidden — a technique used in mass phishing to send one
@@ -186,7 +208,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 5: Forwarding headers reveal the email passed through a free email
+  // Check 6: Forwarding headers reveal the email passed through a free email
   // provider before reaching the recipient.  X-Yahoo-Forwarded and
   // X-Google-Original-From are proprietary headers stamped when a free-provider
   // account auto-forwards a message.  Resent-From / Resent-Sender are the RFC
@@ -223,7 +245,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 6: display name is itself formatted as an email address but differs
+  // Check 7: display name is itself formatted as an email address but differs
   // from the actual From address. Mail clients that show only the display name
   // would present a misleading identity.
   // Both displayName and emailAddress are already lowercased above, so the
@@ -263,7 +285,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     });
   }
 
-  // Check 7: To header is absent or contains the RFC group syntax for undisclosed
+  // Check 8: To header is absent or contains the RFC group syntax for undisclosed
   // recipients, meaning the sender hid the full recipient list — a hallmark of
   // mass phishing campaigns.
   var toHeaderRaw = (headers.to || '').trim();
@@ -280,7 +302,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
   // single Mass Marketing indicator can be emitted after both checks run.
   var marketingEspDomain = null;
 
-  // Check 8: RFC 5322 Sender header identifies who actually submitted the message,
+  // Check 9: RFC 5322 Sender header identifies who actually submitted the message,
   // distinct from the From author. When present and from a different registered
   // domain, the submission agent is a third party — common with ESPs, but also
   // a spoofing signal worth surfacing.
@@ -310,7 +332,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 9: Return-Path (the envelope bounce address) should generally match the
+  // Check 10: Return-Path (the envelope bounce address) should generally match the
   // From domain for a legitimate sender. A mismatch means delivery failures go to
   // a different organization — common with bulk ESPs, but also a routing anomaly.
   // Skip the null bounce path (<>) used by auto-generated messages.
@@ -340,7 +362,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 8/9 follow-up: if either the Sender or Return-Path domain belongs to a
+  // Check 9/10 follow-up: if either the Sender or Return-Path domain belongs to a
   // known marketing ESP, surface a single informational Mass Marketing indicator.
   if (marketingEspDomain) {
     indicators.push({
@@ -353,7 +375,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     });
   }
 
-  // Check 10: Mass multi-domain recipient list. When the To header contains
+  // Check 11: Mass multi-domain recipient list. When the To header contains
   // recipients from more than CONFIG.MASS_RECIPIENT_DOMAIN_THRESHOLD distinct
   // registered domains, the email is almost certainly a bulk mailing — a
   // hallmark of phishing campaigns that blast identical messages to harvested
@@ -386,7 +408,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     });
   }
 
-  // Check 11: From domain is itself a known marketing ESP. When the From address
+  // Check 12: From domain is itself a known marketing ESP. When the From address
   // uses the ESP's own domain (e.g. anytime_...@app.usehatchapp.com) instead of
   // the sender's organization domain, the actual sender is not identifiable from
   // the From address. This is distinct from checks 8/9, which detect ESP routing
@@ -403,7 +425,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     });
   }
 
-  // Check 12: Local-part of the From address contains a long hexadecimal
+  // Check 13: Local-part of the From address contains a long hexadecimal
   // token (with optional embedded '.' or '-' separators, covering UUIDs and
   // dotted tracking IDs), indicating the address was auto-generated by an
   // email platform (CRM, ESP, or similar) rather than assigned to or chosen
@@ -434,7 +456,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     });
   }
 
-  // Check 13: Signature name in the plain-text body doesn't match the implied
+  // Check 14: Signature name in the plain-text body doesn't match the implied
   // sender name.  Skipped when: (a) the local part matches the generic-sender
   // list (noreply, info, support, etc.), or (b) there is no display name and
   // the local part does not look like a person's name (e.g. "thank-you",
@@ -467,7 +489,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 14: HTML/script injection in displayed header values.
+  // Check 15: HTML/script injection in displayed header values.
   // A mail client that renders header values as HTML (or that passes them
   // to a WebView/browser component) can be exploited if an attacker embeds
   // an HTML tag or event-handler attribute in a header such as To, From,
@@ -482,7 +504,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     { name: 'Cc',       value: headers.cc      || ''        },
     { name: 'Subject',  value: subject         || ''        }
   ];
-  // Check 15: RFC-violating control characters in displayed header values.
+  // Check 16: RFC-violating control characters in displayed header values.
   // Null bytes and other C0 control characters are prohibited by RFC 5322.
   // Their presence in a header is a deliberate obfuscation technique: security
   // tools that stop at a null byte see a different value than mail clients that
@@ -526,7 +548,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 16: Message-ID domain disagrees with the sender's claimed identity
+  // Check 17: Message-ID domain disagrees with the sender's claimed identity
   // on an unauthenticated email.
   //
   // Modern legitimate email almost always routes through a third-party mail
@@ -594,7 +616,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
     }
   }
 
-  // Check 17: Message-ID host reused as the local-part of a contact email in
+  // Check 18: Message-ID host reused as the local-part of a contact email in
   // the body.  Legitimate Message-IDs encode the originating mail server's
   // hostname.  When that same identifier turns up as the local-part of a
   // different email address printed in the signature ("Email: xrrdg@walla.com"

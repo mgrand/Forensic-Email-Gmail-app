@@ -1,0 +1,15 @@
+{
+  "email": "phishing/disposable-sender-mailinator.eml",
+  "_description": "Sender is at mailinator.com — a registered-domain entry in DISPOSABLE_EMAIL_PROVIDERS_SET. Should trigger the Disposable Email Sender indicator via the full-hostname branch of the two-tier lookup.",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Disposable Email Sender",
+          "description": "/mailinator\\.com/"
+        }
+      ]
+    }
+  }
+}

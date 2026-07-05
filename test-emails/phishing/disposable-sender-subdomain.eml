@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Wed, 15 Apr 2026 09:15:00 +0000
+Message-ID: <20260415091500.disposablesubdomain@sub.mailinator.com>
+From: Alerts <alerts@sub.mailinator.com>
+To: victim@example.com
+Subject: Verify your identity
+Authentication-Results: mx.google.com;
+  spf=pass smtp.mailfrom=sub.mailinator.com;
+  dkim=pass header.d=sub.mailinator.com;
+  dmarc=pass header.from=sub.mailinator.com
+Content-Type: text/plain; charset=UTF-8
+
+Verify at the link below.

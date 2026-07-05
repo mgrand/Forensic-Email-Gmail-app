@@ -1,0 +1,13 @@
+MIME-Version: 1.0
+Date: Wed, 15 Apr 2026 09:00:00 +0000
+Message-ID: <20260415090000.disposablesender@mailinator.com>
+From: Support <support@mailinator.com>
+To: victim@example.com
+Subject: Please confirm your account
+Authentication-Results: mx.google.com;
+  spf=pass smtp.mailfrom=mailinator.com;
+  dkim=pass header.d=mailinator.com;
+  dmarc=pass header.from=mailinator.com
+Content-Type: text/plain; charset=UTF-8
+
+Click here to confirm your account.

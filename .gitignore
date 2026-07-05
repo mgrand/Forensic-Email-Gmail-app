@@ -28,3 +28,10 @@ terraform/terraform.tfvars
 # Editor backup files
 *~
 *.orig
+
+# Transient extraction artifact: pre-formatted Config.gs snippet that
+# gets copy-pasted once and thereafter tracked inside Config.gs itself.
+# See research/disposable-email-domains/README.md.
+research/disposable-email-domains/disposable-domains-set.js.txt
+# Per-user DNS resolvability cache. Regenerated on each run.
+research/disposable-email-domains/dns-cache.json

@@ -1,0 +1,15 @@
+{
+  "email": "phishing/disposable-sender-subdomain.eml",
+  "_description": "Sender at sub.mailinator.com — the FQDN is not literally in DISPOSABLE_EMAIL_PROVIDERS_SET but the registered domain mailinator.com is. Exercises the _registeredDomain() fallback branch of the two-tier lookup.",
+  "modules": {
+    "routing": {
+      "indicators": [
+        {
+          "severity": "medium",
+          "category": "Disposable Email Sender",
+          "description": "/sub\\.mailinator\\.com/"
+        }
+      ]
+    }
+  }
+}
