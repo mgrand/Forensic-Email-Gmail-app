@@ -72,7 +72,7 @@
   Priority: Medium | Severity: high (upgrade from existing medium) | FP Risk: Low
   Sources: Rspamd FREEMAIL_REPLYTO_NEQ_FROM_DOM
 
-  The existing Reply-To Mismatch check (Check 3) already flags any From/Reply-To domain mismatch at medium. Refinement:
+  The existing Reply-To Mismatch check (Check 4) already flags any From/Reply-To domain mismatch at medium. Refinement:
   when both From and Reply-To are in FREE_EMAIL_PROVIDERS but are different providers (e.g., From is @gmail.com,
   Reply-To is @yahoo.com), upgrade to high severity. A real user sending from Gmail essentially never sets a Yahoo
   Reply-To. The existing trust-pair allowlisting mechanism still applies.

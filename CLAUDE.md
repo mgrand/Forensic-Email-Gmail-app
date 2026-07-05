@@ -88,6 +88,9 @@ icons/               16×16 / 48×48 / 128×128 brand icons
 test-emails/         .eml fixture files
 test-specs/          JSON spec files — one per test scenario, auto-discovered by Jest
 tests/               Jest test runner and supporting libraries
+data_updates/        Scripts + committed artifacts for refreshing bundled data sources
+                     (currently: DISPOSABLE_EMAIL_PROVIDERS_SET).  See each subdir's
+                     README.md for its refresh procedure.
 ```
 
 The `.gs` extension on `src/core/` files is historical — they are pure JavaScript that runs identically in Node.js (CLI + tests) and in the extension's service worker (via the bundled `core-bundle.js`). For tests, `tests/setup/context.js` loads files in dependency order: `core/Config.gs` → `core/BayesWeights.gs` → `core/Analyzer.gs` → `core/Check*.gs`.
