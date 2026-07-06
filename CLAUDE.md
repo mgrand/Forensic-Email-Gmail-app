@@ -77,7 +77,9 @@ apps/
   chrome-extension/  Browser surface — service worker, content scripts, popup, options page
     background/        Service worker entry points (Gmail REST fetch, OAuth, cache, analyzer glue)
     content/           Injected into mail.google.com — state detector, inline dots, sidebar, modifiers
-    shared/            Cross-context utilities (settings, trust state)
+    shared/            Cross-context utilities (settings, trust state, paid-feature
+                       entitlements — feature code calls isFeatureAvailable(), never
+                       reads the interim fe_paid_features switch directly)
     popup/             Toolbar popup (sign-in, refresh, show-risk-assessment)
     options/           Module-toggle + trust state UI
     build/             esbuild scripts → dist/

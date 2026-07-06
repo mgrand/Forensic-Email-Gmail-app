@@ -13,6 +13,10 @@ import {
   setCompactIndicatorsEnabled,
 } from '../shared/settings.js';
 import { getTrustEntries, removeTrustEntry } from '../shared/trust-state.js';
+import {
+  getPaidFeaturesEnabled,
+  setPaidFeaturesEnabled,
+} from '../shared/entitlements.js';
 
 // ─── Module toggles ──────────────────────────────────────────────────────────
 
@@ -135,6 +139,16 @@ async function init() {
   compactToggle.checked = compactEnabled;
   compactToggle.addEventListener('change', async (e) => {
     await setCompactIndicatorsEnabled(e.target.checked);
+  });
+
+  // Paid-features switch — auto-saves on change. Temporary: writes the
+  // interim fe_paid_features switch that shared/entitlements.js reads; to
+  // be replaced by a real licensing mechanism in a future release.
+  const paidEnabled = await getPaidFeaturesEnabled();
+  const paidToggle  = document.getElementById('paid-features-toggle');
+  paidToggle.checked = paidEnabled;
+  paidToggle.addEventListener('change', async (e) => {
+    await setPaidFeaturesEnabled(e.target.checked);
   });
 
   // Trust list

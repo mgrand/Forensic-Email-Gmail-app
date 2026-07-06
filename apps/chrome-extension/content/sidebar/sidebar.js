@@ -11,6 +11,11 @@
 // clause and moves the explanation into a per-indicator ⓘ popover (see
 // indicator-explanations.cjs).
 //
+// When the paid copy-report feature is available (shared/entitlements.js),
+// the risk-rating section's title row gains a "Copy report" button that
+// copies a plain-text version of the full card — all detail disclosures
+// expanded — to the clipboard (see report-text.cjs).
+//
 // CSS is bundled into the JS at build time via esbuild's text loader so it
 // can be injected directly into the shadow root.
 
@@ -18,6 +23,7 @@ import sidebarCss from './sidebar.css';
 import { TRUST_SWITCH_DEFS, applyTrustToggle } from './trust-switch-defs.js';
 import { computePositionStyle, computeMaxHeightStyle } from './sidebar-position.cjs';
 import { getIndicatorExplanation, splitIndicatorFinding } from './indicator-explanations.cjs';
+import { buildReportText } from './report-text.cjs';
 import {
   COMPACT_INDICATORS_KEY,
   getCompactIndicatorsEnabled,
@@ -25,6 +31,11 @@ import {
   getExplanationHintDismissed,
   setExplanationHintDismissed,
 } from '../../shared/settings.js';
+import {
+  PAID_FEATURES_KEY,
+  PAID_FEATURE_COPY_REPORT,
+  isFeatureAvailable,
+} from '../../shared/entitlements.js';
 
 // CONFIG is a global from core-bundle.js (loaded as a separate content script).
 /* global CONFIG */
@@ -212,17 +223,34 @@ export function mountSidebar() {
   let lastResult    = null;
   let lastMods      = null;
 
+  // Paid feature: the "Copy report" button in the Risk Assessment title row.
+  // Present only while the entitlement is granted (see shared/entitlements.js).
+  let copyReportAvailable = false;
+
   getCompactIndicatorsEnabled().then(v => {
     if (v !== compactMode) { compactMode = v; rerenderResult(); }
   }).catch(() => {});
   getExplanationHintDismissed().then(v => { hintDismissed = v; }).catch(() => {});
+  isFeatureAvailable(PAID_FEATURE_COPY_REPORT).then(v => {
+    if (v !== copyReportAvailable) { copyReportAvailable = v; rerenderResult(); }
+  }).catch(() => {});
 
   // Follow preference changes made elsewhere (e.g. the Options page) while
   // the sidebar is open.
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area !== 'sync' || !changes[COMPACT_INDICATORS_KEY]) return;
-    const v = changes[COMPACT_INDICATORS_KEY].newValue === 'true';
-    if (v !== compactMode) { compactMode = v; rerenderResult(); }
+    if (area !== 'sync') return;
+    if (changes[COMPACT_INDICATORS_KEY]) {
+      const v = changes[COMPACT_INDICATORS_KEY].newValue === 'true';
+      if (v !== compactMode) { compactMode = v; rerenderResult(); }
+    }
+    if (changes[PAID_FEATURES_KEY]) {
+      // Re-check through the entitlement layer rather than reading the raw
+      // switch value, so this stays correct when the licensing mechanism
+      // replaces the switch.
+      isFeatureAvailable(PAID_FEATURE_COPY_REPORT).then(v => {
+        if (v !== copyReportAvailable) { copyReportAvailable = v; rerenderResult(); }
+      }).catch(() => {});
+    }
   });
 
   function rerenderResult() {
@@ -731,6 +759,55 @@ export function mountSidebar() {
     ]);
   }
 
+  // Clipboard fallback for contexts where navigator.clipboard is unavailable
+  // or rejects: a temporary off-screen textarea + execCommand('copy').
+  function fallbackCopyToClipboard(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity  = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    ta.remove();
+    return ok;
+  }
+
+  const COPY_REPORT_LABEL = '📋 Copy report';
+
+  // Builds the "Risk Assessment" title row. When the paid copy-report
+  // feature is available, a link-style button on the right copies the
+  // plain-text report (see report-text.cjs) to the clipboard and shows
+  // transient "✓ Copied" feedback.
+  function buildRiskSectionTitle(result) {
+    if (!copyReportAvailable) {
+      return el('div', { className: 'fe-section-title', text: 'Risk Assessment' });
+    }
+    const copyBtn = el('button', {
+      className: 'fe-explain-mode-toggle fe-copy-report', type: 'button',
+      text: COPY_REPORT_LABEL,
+    });
+    let revertTimer = null;
+    copyBtn.addEventListener('click', async () => {
+      const text = buildReportText(result);
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        ok = fallbackCopyToClipboard(text);
+      }
+      copyBtn.textContent = ok ? '✓ Copied' : 'Copy failed';
+      clearTimeout(revertTimer);
+      revertTimer = setTimeout(() => { copyBtn.textContent = COPY_REPORT_LABEL; }, 2000);
+    });
+    return el('div', { className: 'fe-section-title-row' }, [
+      el('div', { className: 'fe-section-title', text: 'Risk Assessment' }),
+      copyBtn,
+    ]);
+  }
+
   function setResult(result) {
     ensureAttached();
     show();
@@ -746,7 +823,7 @@ export function mountSidebar() {
     const risk = formatRiskRating(result.riskRating, indicators);
 
     const riskSection = el('div', { className: 'fe-section' }, [
-      el('div', { className: 'fe-section-title', text: 'Risk Assessment' }),
+      buildRiskSectionTitle(result),
       el('div', { className: risk.className, text: risk.text }),
       el('div', { className: 'fe-summary', text: result.summary || '' }),
     ]);

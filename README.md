@@ -34,6 +34,7 @@ All analysis runs locally inside the extension's service worker. No email conten
 - **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
 - **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
 - **Result cache** — analyzed results cached locally for 30 days; inbox icons reappear instantly on return visits
+- **Copy report** (paid feature) — one-click plain-text export of the full risk assessment — rating, summary, and every indicator with its link, hidden-element, tracking-pixel, and addressee details — to the clipboard for pasting into a ticket or forwarding to a security team; enabled by the "Paid Features" switch on the options page
 
 ---
 

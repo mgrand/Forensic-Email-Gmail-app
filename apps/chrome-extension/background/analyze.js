@@ -165,5 +165,17 @@ export async function analyzeMessage(rawBase64url) {
   };
 
   const [mods, trustState] = await Promise.all([getModuleSettings(), loadTrustState()]);
-  return analyzeEmailLocally(emailData, messageMock, mods, trustState);
+  const result = analyzeEmailLocally(emailData, messageMock, mods, trustState);
+
+  // From/Subject/Date ride along with the (cached) result so the sidebar's
+  // paid "Copy report" export can identify the email. The raw Date header is
+  // used because emailData.date is reduced to a date-only string. Report
+  // formatting tolerates absence — cache entries written before this field
+  // existed simply omit the lines.
+  result.emailMeta = {
+    from:    emailData.from,
+    subject: emailData.subject,
+    date:    getHeader(parsed.headers || [], 'Date'),
+  };
+  return result;
 }

@@ -114,9 +114,13 @@ Speculative improvements and new features not yet committed to a release milesto
       `apps/chrome-extension/content/sidebar/indicator-explanations.cjs`). The
       pending indicator-reword pass (see "Before Beta Release") can now be done
       by editing that explanation table and/or the core description strings.
-- [ ] **"Copy report" button**: One-click plain-text export of the full risk
-      rating, summary, and indicator list to the clipboard, so users can paste
-      into a ticket or forward to a security team. No new permissions required.
+- [x] **"Copy report" button**: Done — one-click plain-text export of the full
+      risk rating, summary, indicator list, and all expanded detail data
+      (links, hidden elements, tracking pixels, addressees) to the clipboard
+      (see `apps/chrome-extension/content/sidebar/report-text.cjs`). Gated as
+      a paid feature behind the interim `fe_paid_features` switch in
+      `shared/entitlements.js` — a real licensing mechanism will replace the
+      body of `isFeatureAvailable()` in a future release.
 
 ### Detection engine
 
