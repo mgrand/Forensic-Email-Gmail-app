@@ -83,6 +83,7 @@ All 8 detection modules are enabled by default. To adjust:
 1. Open Gmail. Each inbox row gets a colored risk dot once analysis completes (the dot pulses while analyzing).
 2. Open any email — the risk assessment card pops up in the top-right with the risk rating, summary, and all detected threat indicators.
 3. Click a risk dot in the inbox list to see the assessment without opening the email.
+4. Experienced users can shrink the card by clicking **Hide explanations** in the Threat Indicators title bar. Each indicator then shows only its finding; the full explanation stays one click away behind the ⓘ icon (which also offers **Always show explanations** to switch back). The preference syncs across your Chrome installs and can also be changed on the Options page.
 
 ---
 
@@ -452,7 +453,8 @@ apps/
                          and storage-change listener for live settings propagation
       state-detector.js  URL hash + MutationObserver state machine
       sidebar/           Shadow DOM risk assessment pop-up card — setLoading / setResult / setError /
-                         setModifications / hide API
+                         setModifications / hide API; compact mode hides per-indicator
+                         explanations behind ⓘ popovers (indicator-explanations.cjs)
       inline/            Inbox-list risk icons — batch cache lookup, queued analysis
       modifier/
         pixel-remover.js   Removes 1×1 tracking images from rendered email bodies;
@@ -460,11 +462,11 @@ apps/
         link-rewriter.js   Rewrites redirect-tracker hrefs to real destinations;
                            calls _extractRedirectTarget() from core-bundle.js
     popup/             Toolbar popup — sign-in status, context-aware action button
-    options/           Options page — module toggles, DOM mod toggle,
-                       trust list management, sign-out
+    options/           Options page — module toggles, DOM mod toggle, compact
+                       risk-card toggle, trust list management, sign-out
     shared/
-      settings.js        chrome.storage.sync wrapper for module toggles and DOM
-                         modification flag
+      settings.js        chrome.storage.sync wrapper for module toggles, the DOM
+                         modification flag, and the compact risk-card preference
       trust-state.js     chrome.storage.sync wrapper for trust state; uses TRUST_KEYS
                          from core-bundle.js
     build/

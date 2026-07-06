@@ -9,6 +9,8 @@ import {
   saveModuleSettings,
   getDomModificationEnabled,
   setDomModificationEnabled,
+  getCompactIndicatorsEnabled,
+  setCompactIndicatorsEnabled,
 } from '../shared/settings.js';
 import { getTrustEntries, removeTrustEntry } from '../shared/trust-state.js';
 
@@ -125,6 +127,14 @@ async function init() {
   domToggle.checked = domEnabled;
   domToggle.addEventListener('change', async (e) => {
     await setDomModificationEnabled(e.target.checked);
+  });
+
+  // Compact risk-card toggle — auto-saves on change
+  const compactEnabled = await getCompactIndicatorsEnabled();
+  const compactToggle  = document.getElementById('compact-indicators-toggle');
+  compactToggle.checked = compactEnabled;
+  compactToggle.addEventListener('change', async (e) => {
+    await setCompactIndicatorsEnabled(e.target.checked);
   });
 
   // Trust list

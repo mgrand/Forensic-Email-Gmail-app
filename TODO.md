@@ -108,11 +108,12 @@ Speculative improvements and new features not yet committed to a release milesto
 
 ### Sidebar UX
 
-- [ ] **Learn-more popovers per indicator**: Combine with the pending indicator
-      reword pass (see "Before Beta Release"). Add a small "info" glyph next to
-      each indicator that opens a popover explaining what the pattern is, why it
-      matters, and one concrete example. Gives the pending
-      "documentation links in indicator descriptions" TODO a landing surface.
+- [x] **Learn-more popovers per indicator**: Done — the risk card now has a
+      "Hide explanations" compact mode; each indicator gets a ⓘ popover with a
+      per-category "What this means" text (see
+      `apps/chrome-extension/content/sidebar/indicator-explanations.cjs`). The
+      pending indicator-reword pass (see "Before Beta Release") can now be done
+      by editing that explanation table and/or the core description strings.
 - [ ] **"Copy report" button**: One-click plain-text export of the full risk
       rating, summary, and indicator list to the clipboard, so users can paste
       into a ticket or forward to a security team. No new permissions required.

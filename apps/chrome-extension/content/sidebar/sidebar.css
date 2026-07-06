@@ -139,6 +139,138 @@
 .fe-badge-info        { color: #0277BD; }
 .fe-badge-allowlisted { color: #2E7D32; }
 
+/* ── Compact mode: explanation toggle, ⓘ popovers, one-time hint ─────────── */
+
+.fe-section-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.fe-section-title-row .fe-section-title {
+  margin-bottom: 0;
+}
+.fe-explain-mode-toggle {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0;
+}
+.fe-explain-mode-toggle:hover {
+  text-decoration: underline;
+}
+
+/* Compact-mode indicator title: whole row is the popover trigger; the
+ * dotted underline and ⓘ glyph mark that an explanation is available. */
+.fe-indicator-label-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-bottom: 2px;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  font-size: 11px;
+  color: #5f6368;
+}
+.fe-indicator-label-text {
+  text-decoration: underline dotted #9aa0a6;
+  text-underline-offset: 2px;
+}
+.fe-indicator-label-btn:hover .fe-indicator-label-text {
+  color: #202124;
+}
+.fe-info-glyph {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: #1a73e8;
+}
+.fe-indicator-label-btn[aria-expanded="true"] .fe-info-glyph {
+  color: #174ea6;
+  font-weight: 700;
+}
+
+.fe-explain-panel {
+  margin-top: 6px;
+  padding: 8px;
+  background: #f8f9fa;
+  border-left: 3px solid #1a73e8;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.fe-explain-panel[hidden] {
+  display: none !important;
+}
+.fe-explain-detail {
+  color: #3c4043;
+  margin-bottom: 6px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.fe-explain-title {
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #5f6368;
+  margin-bottom: 2px;
+}
+.fe-explain-text {
+  color: #3c4043;
+}
+.fe-explain-always {
+  display: block;
+  margin-top: 8px;
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 0;
+}
+.fe-explain-always:hover {
+  text-decoration: underline;
+}
+
+.fe-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 6px 0;
+  padding: 8px;
+  background: #e8f0fe;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #174ea6;
+}
+.fe-hint-text {
+  flex: 1;
+}
+.fe-hint-gotit {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.fe-hint-gotit:hover {
+  text-decoration: underline;
+}
+
 .fe-trust-switch {
   display: flex;
   align-items: center;

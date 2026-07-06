@@ -4,12 +4,27 @@
 // setLoading / setResult / setError methods.  The card is structured as:
 // header, risk-rating section, threat-indicator list, legal notice.
 //
+// The threat-indicator list has two presentations, switched by the
+// "Hide explanations" / "Show explanations" button in its title row and
+// persisted in chrome.storage.sync: the detailed default shows each
+// indicator's full description, while compact mode shows only the finding
+// clause and moves the explanation into a per-indicator ⓘ popover (see
+// indicator-explanations.cjs).
+//
 // CSS is bundled into the JS at build time via esbuild's text loader so it
 // can be injected directly into the shadow root.
 
 import sidebarCss from './sidebar.css';
 import { TRUST_SWITCH_DEFS, applyTrustToggle } from './trust-switch-defs.js';
 import { computePositionStyle, computeMaxHeightStyle } from './sidebar-position.cjs';
+import { getIndicatorExplanation, splitIndicatorFinding } from './indicator-explanations.cjs';
+import {
+  COMPACT_INDICATORS_KEY,
+  getCompactIndicatorsEnabled,
+  setCompactIndicatorsEnabled,
+  getExplanationHintDismissed,
+  setExplanationHintDismissed,
+} from '../../shared/settings.js';
 
 // CONFIG is a global from core-bundle.js (loaded as a separate content script).
 /* global CONFIG */
@@ -182,6 +197,53 @@ export function mountSidebar() {
   function ensureAttached() {
     if (host.isConnected) return;
     attachHost();
+  }
+
+  // ── Compact-indicator (hidden explanations) mode ───────────────────────────
+  //
+  // When compactMode is true, each indicator shows only its finding clause;
+  // the explanation text moves into a per-indicator popover opened from the
+  // ⓘ icon. The preference is persisted in chrome.storage.sync and mirrored
+  // on the Options page. lastResult / lastMods let a mode change re-render
+  // the current card in place.
+
+  let compactMode   = false;
+  let hintDismissed = true;
+  let lastResult    = null;
+  let lastMods      = null;
+
+  getCompactIndicatorsEnabled().then(v => {
+    if (v !== compactMode) { compactMode = v; rerenderResult(); }
+  }).catch(() => {});
+  getExplanationHintDismissed().then(v => { hintDismissed = v; }).catch(() => {});
+
+  // Follow preference changes made elsewhere (e.g. the Options page) while
+  // the sidebar is open.
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'sync' || !changes[COMPACT_INDICATORS_KEY]) return;
+    const v = changes[COMPACT_INDICATORS_KEY].newValue === 'true';
+    if (v !== compactMode) { compactMode = v; rerenderResult(); }
+  });
+
+  function rerenderResult() {
+    if (!lastResult || !isVisible()) return;
+    setResult(lastResult);
+    if (lastMods) setModifications(lastMods);
+  }
+
+  function setCompactModePref(enabled) {
+    compactMode = enabled;
+    setCompactIndicatorsEnabled(enabled)
+      .catch(err => console.error('[Forensic Email] saving explanation mode failed:', err));
+    rerenderResult();
+  }
+
+  function dismissHint() {
+    if (hintDismissed) return;
+    hintDismissed = true;
+    setExplanationHintDismissed().catch(() => {});
+    const hint = root.querySelector('.fe-hint');
+    if (hint) hint.remove();
   }
 
   // Computes "just right of the dot cell" left coordinate, clamped so the
@@ -517,6 +579,48 @@ export function mountSidebar() {
     }
   }
 
+  // Builds the collapsible per-indicator explanation panel used in compact
+  // mode: the truncated remainder of the description (per-email specifics),
+  // the generic "What this means" text, and the escape hatch back to
+  // detailed mode.
+  function buildExplanationPanel(explanation, remainder) {
+    const nodes = [];
+    if (remainder) {
+      nodes.push(el('div', { className: 'fe-explain-detail', text: remainder }));
+    }
+    if (explanation) {
+      nodes.push(el('div', { className: 'fe-explain-title', text: 'What this means' }));
+      nodes.push(el('div', { className: 'fe-explain-text', text: explanation }));
+    }
+    const alwaysBtn = el('button', {
+      className: 'fe-explain-always', type: 'button',
+      text: 'Always show explanations',
+    });
+    alwaysBtn.addEventListener('click', () => setCompactModePref(false));
+    nodes.push(alwaysBtn);
+
+    const panel = el('div', { className: 'fe-explain-panel' }, nodes);
+    panel.hidden = true;
+    return panel;
+  }
+
+  // Opens/closes an explanation panel. At most one panel is open at a time
+  // so the compact card stays short.
+  function toggleExplanationPanel(labelBtn, panel) {
+    const opening = panel.hidden;
+    for (const other of root.querySelectorAll('.fe-explain-panel')) {
+      other.hidden = true;
+    }
+    for (const btn of root.querySelectorAll('.fe-indicator-label-btn')) {
+      btn.setAttribute('aria-expanded', 'false');
+    }
+    if (opening) {
+      panel.hidden = false;
+      labelBtn.setAttribute('aria-expanded', 'true');
+      dismissHint(); // the user has found the popovers; the hint has done its job
+    }
+  }
+
   function buildIndicatorEntry(ind, detailData) {
     const moduleTag = ind.module ? '[' + ind.module + '] ' : '';
     const label     = moduleTag + formatCategory(ind.category);
@@ -526,13 +630,39 @@ export function mountSidebar() {
       className: 'fe-badge',
     };
 
-    const entry = el('div', { className: 'fe-indicator' }, [
-      el('div', { className: 'fe-indicator-label', text: label }),
-      el('p',   { className: 'fe-indicator-body' }, [
+    const entry = el('div', { className: 'fe-indicator' });
+
+    const explanation = getIndicatorExplanation(ind.category);
+    const split       = compactMode
+      ? splitIndicatorFinding(ind.description || '')
+      : null;
+    const hasPanel    = compactMode && !!(explanation || split.remainder);
+
+    if (hasPanel) {
+      const labelBtn = el('button', {
+        className: 'fe-indicator-label fe-indicator-label-btn',
+        type: 'button',
+        'aria-expanded': 'false',
+        title: 'What does this mean?',
+      }, [
+        el('span', { className: 'fe-indicator-label-text', text: label }),
+        el('span', { className: 'fe-info-glyph', 'aria-hidden': 'true', text: 'ⓘ' }),
+      ]);
+      entry.append(labelBtn);
+      entry.append(el('p', { className: 'fe-indicator-body' }, [
         el('span', { className: badge.className, text: badge.label }),
-        document.createTextNode(' ' + (ind.description || '')),
-      ]),
-    ]);
+        document.createTextNode(' ' + split.finding),
+      ]));
+      const panel = buildExplanationPanel(explanation, split.remainder);
+      labelBtn.addEventListener('click', () => toggleExplanationPanel(labelBtn, panel));
+      entry.append(panel);
+    } else {
+      entry.append(el('div', { className: 'fe-indicator-label', text: label }));
+      entry.append(el('p', { className: 'fe-indicator-body' }, [
+        el('span', { className: badge.className, text: badge.label }),
+        document.createTextNode(' ' + (compactMode ? split.finding : (ind.description || ''))),
+      ]));
+    }
 
     for (const def of TRUST_SWITCH_DEFS) {
       const sw = buildTrustSwitch(def, ind);
@@ -565,10 +695,47 @@ export function mountSidebar() {
     return el('div', { className: 'fe-legal' }, [toggle, body]);
   }
 
+  // Builds the "Threat Indicators" title row. When the card has indicators,
+  // a link-style button on the right toggles between the detailed (default)
+  // and compact presentations; its label always names the action that
+  // reverses the current state.
+  function buildIndicatorsSectionTitle(hasIndicators) {
+    if (!hasIndicators) {
+      return el('div', { className: 'fe-section-title', text: 'Threat Indicators' });
+    }
+    const toggleBtn = el('button', {
+      className: 'fe-explain-mode-toggle', type: 'button',
+      text: compactMode ? 'Show explanations' : 'Hide explanations',
+    });
+    toggleBtn.addEventListener('click', () => setCompactModePref(!compactMode));
+    return el('div', { className: 'fe-section-title-row' }, [
+      el('div', { className: 'fe-section-title', text: 'Threat Indicators' }),
+      toggleBtn,
+    ]);
+  }
+
+  // One-time hint shown the first time the card renders in compact mode,
+  // teaching that explanations moved behind the ⓘ icons. Dismissed by its
+  // "Got it" button or by opening any explanation popover.
+  function buildCompactHint() {
+    const gotItBtn = el('button', {
+      className: 'fe-hint-gotit', type: 'button', text: 'Got it',
+    });
+    gotItBtn.addEventListener('click', () => dismissHint());
+    return el('div', { className: 'fe-hint' }, [
+      el('span', {
+        className: 'fe-hint-text',
+        text: '💡 Explanations are now behind the ⓘ icons — click one to try it.',
+      }),
+      gotItBtn,
+    ]);
+  }
+
   function setResult(result) {
     ensureAttached();
     show();
     clear();
+    lastResult = result;
 
     const indicators = (result.indicators || []).slice().sort((a, b) => {
       const av = SEVERITY_ORDER[a.severity] != null ? SEVERITY_ORDER[a.severity] : 9;
@@ -585,8 +752,11 @@ export function mountSidebar() {
     ]);
 
     const indicatorsSection = el('div', { className: 'fe-section' }, [
-      el('div', { className: 'fe-section-title', text: 'Threat Indicators' }),
+      buildIndicatorsSectionTitle(indicators.length > 0),
     ]);
+    if (compactMode && !hintDismissed && indicators.length > 0) {
+      indicatorsSection.append(buildCompactHint());
+    }
 
     if (indicators.length === 0) {
       indicatorsSection.append(
@@ -615,6 +785,7 @@ export function mountSidebar() {
   // Safe to call multiple times as counts grow (lazy-rendered content, thread
   // expansion). No-op when both counts are zero.
   function setModifications({ pixelsRemoved = 0, linksRewritten = 0 } = {}) {
+    lastMods = { pixelsRemoved, linksRewritten };
     if (pixelsRemoved <= 0 && linksRewritten <= 0) return;
     let section = root.querySelector('.fe-modifications');
     if (!section) {

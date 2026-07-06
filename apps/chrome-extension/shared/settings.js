@@ -34,6 +34,33 @@ export async function saveModuleSettings(mods) {
   await chrome.storage.sync.set(data);
 }
 
+// Storage key for the compact-indicator preference: 'true' hides the
+// per-indicator explanation text in the risk card, leaving it available
+// through the ⓘ popover on each indicator.
+export const COMPACT_INDICATORS_KEY = 'fe_compact_indicators';
+
+// Storage key recording that the one-time "explanations are now behind
+// the ⓘ icons" hint has been dismissed and must not be shown again.
+export const EXPLANATION_HINT_DISMISSED_KEY = 'fe_explanation_hint_dismissed';
+
+export async function getCompactIndicatorsEnabled() {
+  const stored = await chrome.storage.sync.get(COMPACT_INDICATORS_KEY);
+  return stored[COMPACT_INDICATORS_KEY] === 'true';
+}
+
+export async function setCompactIndicatorsEnabled(enabled) {
+  await chrome.storage.sync.set({ [COMPACT_INDICATORS_KEY]: enabled ? 'true' : 'false' });
+}
+
+export async function getExplanationHintDismissed() {
+  const stored = await chrome.storage.sync.get(EXPLANATION_HINT_DISMISSED_KEY);
+  return stored[EXPLANATION_HINT_DISMISSED_KEY] === 'true';
+}
+
+export async function setExplanationHintDismissed() {
+  await chrome.storage.sync.set({ [EXPLANATION_HINT_DISMISSED_KEY]: 'true' });
+}
+
 export async function getDomModificationEnabled() {
   const stored = await chrome.storage.sync.get(DOM_MOD_KEY);
   return stored[DOM_MOD_KEY] !== 'false';
