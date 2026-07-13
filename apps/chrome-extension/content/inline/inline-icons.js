@@ -124,21 +124,24 @@ function getOrCreateDotCell(row) {
 function setDotOnRow(row, riskRating) {
   const cell  = getOrCreateDotCell(row);
   const color = RISK_COLOR[riskRating] || '#9e9e9e';
-  cell.innerHTML =
-    `<span class="fe-risk-dot" style="background:${color}" ` +
-    `title="Forensic Email: ${riskRating} risk"></span>`;
+  const dot   = document.createElement('span');
+  dot.className = 'fe-risk-dot';
+  dot.style.background = color;
+  dot.title = `Forensic Email: ${riskRating} risk`;
+  cell.replaceChildren(dot);
 }
 
 function setPulsingDotOnRow(row) {
   const cell = getOrCreateDotCell(row);
-  cell.innerHTML =
-    '<span class="fe-risk-dot fe-risk-dot-analyzing" ' +
-    'title="Forensic Email: Analyzing…"></span>';
+  const dot  = document.createElement('span');
+  dot.className = 'fe-risk-dot fe-risk-dot-analyzing';
+  dot.title = 'Forensic Email: Analyzing…';
+  cell.replaceChildren(dot);
 }
 
 function clearDotCell(row) {
   const cell = row.querySelector('td.fe-dot-cell');
-  if (cell) cell.innerHTML = '';
+  if (cell) cell.replaceChildren();
 }
 
 async function drainQueue() {

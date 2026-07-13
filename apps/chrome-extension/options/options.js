@@ -22,7 +22,7 @@ import {
 
 function renderModules(mods) {
   const list = document.getElementById('module-list');
-  list.innerHTML = '';
+  list.replaceChildren();
   for (const m of DETECTION_MODULES) {
     const label = document.createElement('label');
     label.className = 'fe-toggle';
@@ -66,7 +66,7 @@ async function renderTrust() {
   const entries = await getTrustEntries();
   const emptyEl = document.getElementById('trust-empty');
   const listEl  = document.getElementById('trust-list');
-  listEl.innerHTML = '';
+  listEl.replaceChildren();
 
   if (entries.length === 0) {
     emptyEl.style.display = '';
