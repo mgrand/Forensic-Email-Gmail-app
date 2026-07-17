@@ -223,6 +223,14 @@ export function mountSidebar() {
   let lastResult    = null;
   let lastMods      = null;
 
+  // Notified whenever the card's visibility actually changes (see show/hide).
+  // main.js uses this to toggle the minimized "Risk Analysis" button so the
+  // card and the button are never shown at the same time. lastVisible guards
+  // against redundant fires (applyModeStyle can reset display without a real
+  // state change).
+  let onVisibilityChange = null;
+  let lastVisible        = null;
+
   // Paid feature: the "Copy report" button in the Risk Assessment title row.
   // Present only while the entitlement is granted (see shared/entitlements.js).
   let copyReportAvailable = false;
@@ -373,9 +381,9 @@ export function mountSidebar() {
     ]);
   }
 
-  function setLoading() {
+  function setLoading({ reveal = true } = {}) {
     ensureAttached();
-    show();
+    if (reveal) show(); else hide();
     clear();
     const header = renderHeader('Analyzing…');
     root.append(
@@ -385,9 +393,9 @@ export function mountSidebar() {
     makeDraggable(host, header);
   }
 
-  function setError(message) {
+  function setError(message, { reveal = true } = {}) {
     ensureAttached();
-    show();
+    if (reveal) show(); else hide();
     clear();
     const header = renderHeader('Error');
     root.append(
@@ -808,9 +816,9 @@ export function mountSidebar() {
     ]);
   }
 
-  function setResult(result) {
+  function setResult(result, { reveal = true } = {}) {
     ensureAttached();
-    show();
+    if (reveal) show(); else hide();
     clear();
     lastResult = result;
 
@@ -882,9 +890,25 @@ export function mountSidebar() {
     section.replaceChildren(...items);
   }
 
-  function show() { host.style.display = 'block'; }
-  function hide() { host.style.display = 'none'; }
+  function emitVisibility(visible) {
+    if (visible === lastVisible) return;
+    lastVisible = visible;
+    if (onVisibilityChange) {
+      try { onVisibilityChange(visible); }
+      catch (err) { console.error('[Forensic Email] visibility listener error:', err); }
+    }
+  }
+
+  function show() { host.style.display = 'block'; emitVisibility(true); }
+  function hide() { host.style.display = 'none';  emitVisibility(false); }
   function isVisible() { return host.isConnected && host.style.display !== 'none'; }
 
-  return { show, hide, setLoading, setResult, setError, setModifications, setMode, isVisible };
+  // Registers a single listener invoked with `true`/`false` when the card is
+  // shown or hidden. Replaces any previously registered listener.
+  function setOnVisibilityChange(cb) { onVisibilityChange = cb; }
+
+  return {
+    show, hide, setLoading, setResult, setError, setModifications, setMode,
+    isVisible, setOnVisibilityChange,
+  };
 }

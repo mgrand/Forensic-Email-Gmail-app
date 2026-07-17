@@ -5,6 +5,7 @@ import { mountSidebar } from './sidebar/sidebar.js';
 import {
   startInlineIcons, stopInlineIcons, setOnDotClick, resetAllRowsAndReprocess,
 } from './inline/inline-icons.js';
+import { showRiskButton, setRiskButton, hideRiskButton } from './risk-button/risk-button.js';
 import { startPixelRemover, stopPixelRemover } from './modifier/pixel-remover.js';
 import { startLinkRewriter, stopLinkRewriter } from './modifier/link-rewriter.js';
 import { getDomModificationEnabled, DOM_MOD_KEY } from '../shared/settings.js';
@@ -30,26 +31,61 @@ let currentThreadId = null;
 // Monotonically increasing token used to ignore stale analysis responses when
 // the user navigates between emails before the previous request returns.
 let analysisToken = 0;
+// Risk rating of the currently open email, used to color the minimized
+// "Risk Analysis" button when the card is closed.
+let lastRiskRating = null;
+
+// Clicking the minimized button re-reveals the already-rendered card (no
+// re-analysis); the sidebar's visibility callback then hides the button.
+function onButtonClick() {
+  if (sidebarApi) sidebarApi.show();
+}
+
+// Keeps the card and the minimized button mutually exclusive. Only shows the
+// button while an email is open — in the inbox/other views it stays hidden.
+function onSidebarVisibilityChange(visible) {
+  if (getCurrentState().state !== STATE.EMAIL_OPEN) {
+    hideRiskButton();
+    return;
+  }
+  if (visible) hideRiskButton();
+  else showRiskButton(lastRiskRating, onButtonClick);
+}
 
 function ensureSidebar() {
-  if (!sidebarApi) sidebarApi = mountSidebar();
+  if (!sidebarApi) {
+    sidebarApi = mountSidebar();
+    sidebarApi.setOnVisibilityChange(onSidebarVisibilityChange);
+  }
   return sidebarApi;
 }
 
-async function analyzeAndShow(threadId) {
+// Analyzes the thread and renders the risk-assessment card. When reveal is
+// false (the default on opening an email) the card is prepared but kept
+// hidden, and the minimized "Risk Analysis" button is shown instead — colored
+// grey while analysis is in flight, then recolored to the result's rating.
+// reveal:true (the popup's "Show risk assessment" action) opens the card
+// directly, which hides the button.
+async function analyzeAndShow(threadId, { reveal = true } = {}) {
   const sidebar = ensureSidebar();
-  sidebar.setLoading();
+  lastRiskRating = null;
+  if (!reveal) showRiskButton('PENDING', onButtonClick);
+  sidebar.setLoading({ reveal });
 
   const myToken = ++analysisToken;
   try {
     const response = await sendMessage({ type: 'ANALYZE_MESSAGE', threadId });
     if (myToken !== analysisToken) return;
     if (!response) {
-      sidebar.setError('Empty response from analyzer.');
+      sidebar.setError('Empty response from analyzer.', { reveal });
+      if (!reveal) setRiskButton(null);
     } else if (response.status === 'error') {
-      sidebar.setError(response.message || 'Analyzer reported an error.');
+      sidebar.setError(response.message || 'Analyzer reported an error.', { reveal });
+      if (!reveal) setRiskButton(null);
     } else if (response.result) {
-      sidebar.setResult(response.result);
+      lastRiskRating = response.result.riskRating;
+      sidebar.setResult(response.result, { reveal });
+      if (!reveal) setRiskButton(lastRiskRating);
       // Both modifiers run after the result is displayed so risk indicators
       // reflect the original email, not the cleaned version. Local counters
       // accumulate independently and are merged into a single sidebar update.
@@ -63,11 +99,13 @@ async function analyzeAndShow(threadId) {
         startLinkRewriter((count) => { modLinks  = count; updateMods(); });
       }
     } else {
-      sidebar.setError('Unexpected response from analyzer.');
+      sidebar.setError('Unexpected response from analyzer.', { reveal });
+      if (!reveal) setRiskButton(null);
     }
   } catch (err) {
     if (myToken !== analysisToken) return;
-    sidebar.setError(err.message);
+    sidebar.setError(err.message, { reveal });
+    if (!reveal) setRiskButton(null);
   }
 }
 
@@ -111,12 +149,15 @@ onStateChange(({ state, threadId }) => {
     currentThreadId = threadId;
     stopPixelRemover();
     stopLinkRewriter();
-    analyzeAndShow(threadId);
+    // Opening an email shows only the minimized button by default; the card is
+    // prepared but stays hidden until the user clicks the button.
+    analyzeAndShow(threadId, { reveal: false });
   } else if (state === STATE.INBOX_LIST) {
     stopPixelRemover();
     stopLinkRewriter();
     currentThreadId = null;
     analysisToken++;
+    hideRiskButton();
     if (sidebarApi) sidebarApi.hide();
     startInlineIcons();
   } else {
@@ -125,6 +166,7 @@ onStateChange(({ state, threadId }) => {
     stopLinkRewriter();
     currentThreadId = null;
     analysisToken++;
+    hideRiskButton();
     if (sidebarApi) sidebarApi.hide();
   }
 });
@@ -156,7 +198,10 @@ onStateChange(({ state, threadId }) => {
     if (analysisAffected && currentThreadId !== null) {
       stopPixelRemover();
       stopLinkRewriter();
-      analyzeAndShow(currentThreadId);
+      // Preserve whatever the user was looking at: re-reveal the card if it was
+      // open, otherwise keep the minimized button.
+      const reveal = !!sidebarApi && sidebarApi.isVisible();
+      analyzeAndShow(currentThreadId, { reveal });
     } else if (domModDisabled && currentThreadId !== null) {
       stopPixelRemover();
       stopLinkRewriter();
@@ -176,7 +221,7 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       await sendMessage({ type: 'CLEAR_CACHE_ALL' });
       resetAllRowsAndReprocess();
     },
-    showRiskAssessment: (threadId) => analyzeAndShow(threadId || currentThreadId),
+    showRiskAssessment: (threadId) => analyzeAndShow(threadId || currentThreadId, { reveal: true }),
   });
   if (result === null) return false;
   Promise.resolve(result)

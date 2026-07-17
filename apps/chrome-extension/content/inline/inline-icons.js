@@ -4,16 +4,10 @@
 // Cached results are shown immediately via a batch storage lookup; uncached
 // threads are queued for background analysis with a concurrency cap of 4.
 
+import { RISK_COLOR, RISK_COLOR_FALLBACK } from '../shared-risk-colors.cjs';
+
 const SEEN_ATTR    = 'data-fe-seen';   // value = threadId, marks rows already processed
 const MAX_CONCURRENT = 4;
-
-// Risk level → dot background color (mirrors the severity palette).
-const RISK_COLOR = {
-  LOW:      '#4caf50',
-  MEDIUM:   '#ffc107',
-  HIGH:     '#ff5722',
-  CRITICAL: '#dc143c',
-};
 
 let active        = false;
 let observer      = null;
@@ -123,7 +117,7 @@ function getOrCreateDotCell(row) {
 
 function setDotOnRow(row, riskRating) {
   const cell  = getOrCreateDotCell(row);
-  const color = RISK_COLOR[riskRating] || '#9e9e9e';
+  const color = RISK_COLOR[riskRating] || RISK_COLOR_FALLBACK;
   const dot   = document.createElement('span');
   dot.className = 'fe-risk-dot';
   dot.style.background = color;

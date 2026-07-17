@@ -13,6 +13,45 @@ Gmail's classes are obfuscated and change occasionally, so query selectors must 
 | Open email body     | `div.a3s` (one or more — multi-message threads have one per message) |
 | Right rail (sidebar)| `[role="complementary"]` or the DOM sibling of `[role="main"]` |
 | URL hash for open   | `window.location.hash` matches `#inbox/THREAD_ID` or `#label/.../THREAD_ID` |
+| Pagination "n of m" | No stable class. Recognized by a **locale-independent text pattern** (`looksLikePaginationText` in `content/risk-button/pagination-anchor.cjs`), not a selector — see below |
+
+### Minimized "Risk Analysis" button and the "n of m" anchor
+
+`content/risk-button/risk-button.js` shows a colored "Risk Analysis" pill just
+left of Gmail's per-email pagination indicator (the "1 of 50" / "1–50 of 200"
+range shown top-right while reading an email). Because Gmail exposes **no stable
+selector, id, aria-label, or `gh` attribute** for that indicator, the anchor is
+found structurally:
+
+- **Overlay, not injection.** The button is a `position:fixed` element in
+  `document.body`, positioned from the pagination indicator's `getBoundingClientRect()`.
+  **Do not insert it into Gmail's toolbar:** an earlier version inserted it as a
+  sibling of the count, which disturbed Gmail's width-managed pagination
+  container and *clipped the "n of m" count*. Reading the rect (never writing to
+  Gmail's DOM) keeps the count intact.
+- **Finding the anchor (Tier 1, primary):** scan `span, div` for a small,
+  **displayed** element whose trimmed text matches the pagination pattern in
+  `pagination-anchor.cjs`. The pattern matches a number (or `start–end` range) +
+  a short 1–5-char separator token + a total, so it works across localizations
+  (`of` / `von` / `de` / `/`) and copy tweaks without depending on the English
+  word "of". Gmail keeps the inbox-list toolbar (with its own count) in the page
+  as a `display:none` subtree while an email is open, so matches **must** be
+  filtered by `isDisplayed()` or the button anchors to an invisible element.
+- **Graceful degradation:** if no displayed anchor is found, the button pins to
+  the top-right corner so it never disappears; a one-time `console.warn` fires so
+  selector drift is noticeable.
+- **Gmail only renders the "n of m" count when an email is opened *from the
+  list*.** Deep-linking or reloading directly into an email URL (no list
+  context) shows just the ‹ › arrows with no count — so the button legitimately
+  uses the top-right fallback in that case. This is expected, not a bug.
+- Repositioned on each debounced (150 ms) `MutationObserver` pass and on
+  `window` resize. The `document.querySelectorAll('span, div')` sweep is cheap
+  (early length/regex rejects) and bounded by the debounce.
+- All work is wrapped in try/catch so an unexpected DOM shape can never crash the
+  content script.
+
+**If Gmail changes this UI, `findPaginationAnchor()` in `risk-button.js` is the
+single place to update.**
 
 Implementation guidance:
 
