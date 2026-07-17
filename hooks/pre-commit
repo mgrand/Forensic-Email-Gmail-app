@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Auto-increment BUILD_NUMBER in src/Config.gs on every commit.
+# Auto-increment BUILD_NUMBER in src/core/Config.js on every commit.
 set -euo pipefail
 
-FILE="src/core/Config.gs"
+FILE="src/core/Config.js"
 CURRENT=$(grep -oE 'var BUILD_NUMBER = [0-9]+' "$FILE" | grep -oE '[0-9]+$')
 NEXT=$((CURRENT + 1))
 sed -i "s/var BUILD_NUMBER = ${CURRENT};/var BUILD_NUMBER = ${NEXT};/" "$FILE"

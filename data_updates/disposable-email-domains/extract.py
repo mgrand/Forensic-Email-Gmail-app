@@ -14,7 +14,7 @@ Pipeline:
 Outputs (all next to this script):
     disposable-domains.txt         Flat one-per-line sorted list.
                                    The auditable artifact for diff review.
-    disposable-domains-set.js.txt  Ready-to-paste IIFE block for Config.gs.
+    disposable-domains-set.js.txt  Ready-to-paste IIFE block for Config.js.
                                    Transient; gitignored.
     SUMMARY.md                     Counts, source URLs, diff-vs-previous run.
     dns-cache.json                 Per-domain resolvability + last-check
@@ -24,7 +24,7 @@ Usage:
     python extract.py
 
 Refresh: re-run the script; review the diff on disposable-domains.txt;
-replace the corresponding block in src/core/Config.gs.  The first run
+replace the corresponding block in src/core/Config.js.  The first run
 does ~7,800 DNS queries and takes ~5-10 minutes; later runs within
 DNS_CACHE_TTL_DAYS reuse cached results and finish in seconds.
 """
@@ -333,9 +333,9 @@ def main() -> None:
     lines.append(f"  hostname first, then optionally fall back to the")
     lines.append(f"  registered domain.")
     lines.append(f"- **Snippet file size: {snippet_bytes:,} bytes.** Larger")
-    lines.append(f"  than initially estimated. Inline paste into Config.gs")
+    lines.append(f"  than initially estimated. Inline paste into Config.js")
     lines.append(f"  will materially bloat the file; consider a separate")
-    lines.append(f"  `src/core/DisposableDomains.gs` for review ergonomics.")
+    lines.append(f"  `src/core/DisposableDomains.js` for review ergonomics.")
     lines.append("")
     SUMMARY_OUT.write_text("\n".join(lines), encoding="utf-8")
 

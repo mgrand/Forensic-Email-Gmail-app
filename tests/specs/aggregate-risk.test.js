@@ -3,7 +3,7 @@
 /**
  * aggregate-risk.test.js
  *
- * Unit tests for _aggregateRisk() in Analyzer.gs.
+ * Unit tests for _aggregateRisk() in Analyzer.js.
  *
  * Risk escalation uses a weighted sum: each indicator contributes its
  * INDICATOR_WEIGHTS value (default 1.0) to its severity level's running

@@ -13,7 +13,7 @@ const actionBtn    = document.getElementById('action-btn');
 const versionInfo  = document.getElementById('version-info');
 
 // __VERSION__ and __BUILD_NUMBER__ are injected at build time from
-// src/core/Config.gs by apps/chrome-extension/build/build.mjs.
+// src/core/Config.js by apps/chrome-extension/build/build.mjs.
 versionInfo.textContent = 'Version ' + __VERSION__ + ', Build ' + __BUILD_NUMBER__;
 
 function showAuthState(authStatus) {

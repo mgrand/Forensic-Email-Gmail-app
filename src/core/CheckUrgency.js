@@ -1,4 +1,4 @@
-// CheckUrgency.gs — Module 5: Content Analysis
+// CheckUrgency.js — Module 5: Content Analysis
 //
 // Detection strategy
 // ─────────────────────────────────────────────────────────────────────────────
@@ -6,7 +6,7 @@
 // Wording-based categories (Urgency Tactics, Weak Urgency Signals, Prize /
 // Lottery Scam, Fear / Security Alert) use the Naive Bayes scorer:
 //   _nbTokenize() produces unigrams, bigrams, and trigrams from the body text.
-//   _nbScore() sums the log-likelihood weights from BayesWeights.gs.
+//   _nbScore() sums the log-likelihood weights from BayesWeights.js.
 //
 // Strong categories fire independently when their NB score meets
 // CONFIG.URGENCY_NB_STRONG_THRESHOLD.
@@ -30,7 +30,7 @@
 // Word Salad / Bayesian Poisoning detection runs at the end of this function
 // so that it is enabled and disabled with the same Content Analysis toggle as
 // the other wording-based checks.  Helper functions (_wordSaladSignals,
-// _wordSaladVotes) are defined in CheckHtml.gs and are in scope by call time.
+// _wordSaladVotes) are defined in CheckHtml.js and are in scope by call time.
 
 function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
   trustState = trustState || {};
@@ -315,7 +315,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
   // Track 4a: visible paragraph text (HTML-source or plain-text fallback).
   // Track 4b: content hidden inside <textarea> elements.
   //
-  // _wordSaladSignals() and _wordSaladVotes() are defined in CheckHtml.gs and
+  // _wordSaladSignals() and _wordSaladVotes() are defined in CheckHtml.js and
   // are in scope by the time this function is called (all source files load
   // into the same context before any analysis runs).
 

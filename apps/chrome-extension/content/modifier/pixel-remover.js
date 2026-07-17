@@ -3,7 +3,7 @@
 // Removes 1×1 tracking-pixel <img> elements from Gmail email bodies.
 //
 // Detection delegates to _isTrackingPixelAttrs() from core-bundle.js (the same
-// function used by CheckHtml.gs) so the filter rules stay in lockstep with
+// function used by CheckHtml.js) so the filter rules stay in lockstep with
 // analysis. Runs *after* analysis completes so the sidebar's risk indicators
 // reflect the original, unmodified email.
 //
@@ -16,7 +16,7 @@ function domImgToAttrs(img) {
     width:  img.getAttribute('width')  || '',
     height: img.getAttribute('height') || '',
     // Pass raw attribute string — _isTrackingPixelAttrs uses regex on it,
-    // matching the tokenizer path in CheckHtml.gs.
+    // matching the tokenizer path in CheckHtml.js.
     style:  img.getAttribute('style')  || '',
     // Browser has already decoded HTML entities in attribute values, so the
     // entity-stripping step inside _isTrackingPixelAttrs is a no-op here.

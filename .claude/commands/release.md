@@ -10,7 +10,7 @@ Perform a release of Forensic Email.
         asking the user.
      2. Otherwise, ask the user for a commit message.
      The pre-commit hook (`hooks/pre-commit`) will auto-increment
-     `BUILD_NUMBER` in `src/core/Config.gs` and include it in the commit
+     `BUILD_NUMBER` in `src/core/Config.js` and include it in the commit
      automatically.
 2. Build the Chrome extension by running `npm run build` in
    `apps/chrome-extension/`. The build output goes to
@@ -18,5 +18,5 @@ Perform a release of Forensic Email.
    esbuild error as a release failure.
 3. Only if the Chrome extension build completed without errors, run
    `git push` to push the new commits to the remote git repo.
-4. Report the new `BUILD_NUMBER` value read from `src/core/Config.gs` and confirm
+4. Report the new `BUILD_NUMBER` value read from `src/core/Config.js` and confirm
    that the Chrome extension build completed without errors.

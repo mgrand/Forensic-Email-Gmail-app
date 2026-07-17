@@ -1,4 +1,4 @@
-// CheckLinks.gs — Module 4: Suspicious Links
+// CheckLinks.js — Module 4: Suspicious Links
 
 function checkLinks(links, trustState, fromDomain) {
   trustState = trustState || {};

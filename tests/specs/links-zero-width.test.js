@@ -3,7 +3,7 @@
 /**
  * links-zero-width.test.js
  *
- * Unit tests for the Invisible Unicode in URL check in CheckLinks.gs.
+ * Unit tests for the Invisible Unicode in URL check in CheckLinks.js.
  * One test per invisible character covered by the detection regex, plus a
  * clean-URL regression test to verify no false positives.
  */

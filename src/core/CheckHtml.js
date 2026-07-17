@@ -1,4 +1,4 @@
-// CheckHtml.gs — Module 8: HTML Manipulation
+// CheckHtml.js — Module 8: HTML Manipulation
 
 // Matches layout-spacer filenames that are NOT tracking pixels (F3 filter).
 var SPACER_FILENAME_RE =

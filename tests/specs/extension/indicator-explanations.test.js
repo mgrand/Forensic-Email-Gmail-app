@@ -21,16 +21,16 @@ const CORE_DIR = path.join(__dirname, '..', '..', '..', 'src', 'core');
 // Collects every indicator category the core modules can emit:
 //   - category: '…' literals anywhere in src/core/,
 //   - _trustAwareIndicator(severity, '…') second arguments,
-//   - label: '…' entries in CheckUrgency.gs and CheckCredentials.gs, whose
+//   - label: '…' entries in CheckUrgency.js and CheckCredentials.js, whose
 //     NB category tables assign cat.label to the indicator category.
-// (label: is not scanned in other files — Config.gs uses label: for module
+// (label: is not scanned in other files — Config.js uses label: for module
 // display names, which are not indicator categories.)
 function collectCoreCategories() {
   const categories = new Set();
-  const labelFiles = ['CheckUrgency.gs', 'CheckCredentials.gs'];
+  const labelFiles = ['CheckUrgency.js', 'CheckCredentials.js'];
 
   for (const file of fs.readdirSync(CORE_DIR)) {
-    if (!file.endsWith('.gs')) continue;
+    if (!file.endsWith('.js')) continue;
     const src = fs.readFileSync(path.join(CORE_DIR, file), 'utf8');
 
     for (const m of src.matchAll(/category:\s*'([^']+)'/g)) {

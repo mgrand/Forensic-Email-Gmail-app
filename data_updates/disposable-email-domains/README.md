@@ -4,7 +4,7 @@ Extracts a curated list of disposable / temporary email providers (mailinator,
 guerrillamail, 10minutemail, etc.) from the upstream
 [disposable-email-domains/disposable-email-domains](https://github.com/disposable-email-domains/disposable-email-domains)
 repository (MIT license), for inclusion in
-`DISPOSABLE_EMAIL_PROVIDERS_SET` in `src/core/Config.gs`.
+`DISPOSABLE_EMAIL_PROVIDERS_SET` in `src/core/Config.js`.
 
 ## Upstream
 
@@ -12,7 +12,7 @@ repository (MIT license), for inclusion in
   https://raw.githubusercontent.com/disposable-email-domains/disposable-email-domains/main/disposable_email_blocklist.conf
 
 Upstream is MIT-licensed. Redistribution within this project is permitted;
-attribution is preserved in the Config.gs source-comment and in this README.
+attribution is preserved in the Config.js source-comment and in this README.
 
 **False-positive handling upstream:** the project does not publish a
 separate allowlist file. Removals are handled by community PRs against
@@ -33,7 +33,7 @@ fixed.
 | `extract.py` | yes | The extraction script (Python 3.9+, stdlib only). |
 | `disposable-domains.txt` | yes | Flat sorted list, DNS-verified. The auditable diff target across refreshes. |
 | `SUMMARY.md` | yes | Counts, source URLs, `Last-Modified` timestamps, DNS-verification stats, diff-vs-previous. |
-| `disposable-domains-set.js.txt` | no (gitignored) | Ready-to-paste IIFE for Config.gs. Transient once landed. |
+| `disposable-domains-set.js.txt` | no (gitignored) | Ready-to-paste IIFE for Config.js. Transient once landed. |
 | `dns-cache.json` | no (gitignored) | Per-user cache of `{domain: {resolvable, checked}}` — makes refresh runs fast. |
 
 ## Running the extraction
@@ -91,23 +91,23 @@ like `mailinator.com` survives.
 2. `git diff data_updates/disposable-email-domains/` — review the delta.
    `SUMMARY.md` has the added/removed lists as expandable sections.
 3. Open `disposable-domains-set.js.txt` and replace the corresponding
-   `DISPOSABLE_EMAIL_PROVIDERS_SET` block in `src/core/Config.gs`.
+   `DISPOSABLE_EMAIL_PROVIDERS_SET` block in `src/core/Config.js`.
 4. `cd tests && npm test` — confirm no regressions.
 5. Commit `data_updates/disposable-email-domains/disposable-domains.txt`,
    `data_updates/disposable-email-domains/SUMMARY.md`, and
-   `src/core/Config.gs` together.
+   `src/core/Config.js` together.
 
 ## Design notes
 
 **Why alphabetical grouping by first letter in the snippet?** The existing
-`MARKETING_ESPS_SET` and `EMAIL_CLICK_TRACKING_DOMAINS_SET` in `Config.gs`
+`MARKETING_ESPS_SET` and `EMAIL_CLICK_TRACKING_DOMAINS_SET` in `Config.js`
 group by ESP company (`// Mailchimp`, `// SendGrid`, etc.) because those
 sets are curated per-vendor. Disposable providers are largely unbranded
 throwaways with no natural semantic grouping, so first-letter sections
 (`// A`, `// B`, ...) are the closest readable analogue.
 
 **Why the `Object.create(null)` pattern?** Matches
-`EMAIL_CLICK_TRACKING_DOMAINS_SET` (`Config.gs:530`) — a listed domain
+`EMAIL_CLICK_TRACKING_DOMAINS_SET` (`Config.js:530`) — a listed domain
 that matches an `Object.prototype` property name cannot resolve to the
 inherited function via prototype lookup.
 

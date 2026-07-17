@@ -7,8 +7,8 @@
 //   _isSocialShareIntent    — link-rewriter.js (suppress share-intent rewrites)
 //   _registeredDomain       — link-rewriter.js (suppress first-party rewrites)
 //
-// These functions are extracted to module scope in CheckHtml.gs and
-// CheckLinks.gs so the extension can reuse them without duplicating
+// These functions are extracted to module scope in CheckHtml.js and
+// CheckLinks.js so the extension can reuse them without duplicating
 // detection logic. These tests verify they behave correctly as globals
 // in a plain vm context — the same way core-bundle.js exposes them in
 // the extension's service worker and content scripts.

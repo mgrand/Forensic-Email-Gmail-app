@@ -57,6 +57,6 @@ For the full delta, run `git diff data_updates/disposable-email-domains/disposab
   hostname first, then optionally fall back to the
   registered domain.
 - **Snippet file size: 59,313 bytes.** Larger
-  than initially estimated. Inline paste into Config.gs
+  than initially estimated. Inline paste into Config.js
   will materially bloat the file; consider a separate
-  `src/core/DisposableDomains.gs` for review ergonomics.
+  `src/core/DisposableDomains.js` for review ergonomics.

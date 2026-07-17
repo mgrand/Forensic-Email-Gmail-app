@@ -14,17 +14,17 @@ const SRC_DIR = path.resolve(__dirname, '../../src');
 // BayesWeights (NB lookup tables), then Analyzer (shared helpers), then all
 // Check* modules.
 var ANALYZER_FILES = [
-  'core/Config.gs',
-  'core/BayesWeights.gs',
-  'core/Analyzer.gs',
-  'core/CheckAuth.gs',
-  'core/CheckRouting.gs',
-  'core/CheckTyposquatting.gs',
-  'core/CheckLinks.gs',
-  'core/CheckUrgency.gs',
-  'core/CheckCredentials.gs',
-  'core/CheckAttachments.gs',
-  'core/CheckHtml.gs'
+  'core/Config.js',
+  'core/BayesWeights.js',
+  'core/Analyzer.js',
+  'core/CheckAuth.js',
+  'core/CheckRouting.js',
+  'core/CheckTyposquatting.js',
+  'core/CheckLinks.js',
+  'core/CheckUrgency.js',
+  'core/CheckCredentials.js',
+  'core/CheckAttachments.js',
+  'core/CheckHtml.js'
 ];
 
 /**
@@ -44,7 +44,7 @@ var ANALYZER_FILES = [
 function createAnalyzerContext(overrides) {
   var loggerMock = require('../mocks/logger');
 
-  // Share Jest's coverage object with the vm so that instrumented .gs source
+  // Share Jest's coverage object with the vm so that instrumented core source
   // files write their hit-counts into the same store Jest reports on.
   global.__coverage__ = global.__coverage__ || {};
 

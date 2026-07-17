@@ -1,11 +1,11 @@
-// CheckCredentials.gs — Module 6: Credential Harvesting Language
+// CheckCredentials.js — Module 6: Credential Harvesting Language
 //
 // Detection strategy
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // Primary detection uses the Naive Bayes scorer: _nbTokenize() produces
 // unigrams, bigrams, and trigrams from the body text; _nbScore() sums the
-// log-likelihood weights from BAYES_CREDENTIAL_WEIGHTS in BayesWeights.gs.
+// log-likelihood weights from BAYES_CREDENTIAL_WEIGHTS in BayesWeights.js.
 //
 // Each credential category has its own weight table.  Verb-anchored trigrams
 // ("enter_your_password", weight 4.0) fire immediately on a single match.

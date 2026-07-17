@@ -8,7 +8,7 @@ Always use American English (USA) spelling in all code, comments, documentation,
 
 ## Project Overview
 
-**Forensic Email** is a Chrome extension that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely in the extension's service worker — no external API calls, no API key required. It shows inline risk dots on every inbox row and a pop-up "risk assessment card" alongside any open email. The detection engine is plain JavaScript (`.gs` files under `src/core/`); the browser surface lives under `apps/chrome-extension/`.
+**Forensic Email** is a Chrome extension that integrates with Gmail to analyze emails for security threats using a built-in rule-based detection engine. Analysis runs entirely in the extension's service worker — no external API calls, no API key required. It shows inline risk dots on every inbox row and a pop-up "risk assessment card" alongside any open email. The detection engine is plain JavaScript under `src/core/`; the browser surface lives under `apps/chrome-extension/`.
 
 **Website:** https://forensic-email.markgrand.com/home — the public-facing Google Sites website. Use this as context for user-facing copy, feature descriptions, and marketing language.
 
@@ -61,17 +61,17 @@ Icons are custom-designed PNGs (16×16, 48×48, 128×128) located in `icons/` (a
 ```
 src/
   core/              Pure analysis engine — plain JavaScript, no DOM or chrome.* references
-    Config.gs          Shared constants, domain/pattern lists, and CONFIG thresholds object
-    BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
-    Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
-    CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-    CheckRouting.gs    Module 2 — Email Routing
-    CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-    CheckLinks.gs      Module 4 — Suspicious Links
-    CheckUrgency.gs    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
-    CheckCredentials.gs  Module 6 — Credential Harvesting
-    CheckAttachments.gs  Module 7 — Dangerous Attachments
-    CheckHtml.gs       Module 8 — HTML Manipulation + HTML tokenizer helpers
+    Config.js          Shared constants, domain/pattern lists, and CONFIG thresholds object
+    BayesWeights.js    Naive Bayes weight tables for urgency and credential scoring
+    Analyzer.js        Orchestrator (analyzeEmailLocally), risk aggregation, shared utility helpers
+    CheckAuth.js       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+    CheckRouting.js    Module 2 — Email Routing
+    CheckTyposquatting.js  Module 3 — Typosquatting / Lookalike Domains
+    CheckLinks.js      Module 4 — Suspicious Links
+    CheckUrgency.js    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
+    CheckCredentials.js  Module 6 — Credential Harvesting
+    CheckAttachments.js  Module 7 — Dangerous Attachments
+    CheckHtml.js       Module 8 — HTML Manipulation + HTML tokenizer helpers
 
 apps/
   chrome-extension/  Browser surface — service worker, content scripts, popup, options page
@@ -95,7 +95,7 @@ data_updates/        Scripts + committed artifacts for refreshing bundled data s
                      README.md for its refresh procedure.
 ```
 
-The `.gs` extension on `src/core/` files is historical — they are pure JavaScript that runs identically in Node.js (CLI + tests) and in the extension's service worker (via the bundled `core-bundle.js`). For tests, `tests/setup/context.js` loads files in dependency order: `core/Config.gs` → `core/BayesWeights.gs` → `core/Analyzer.gs` → `core/Check*.gs`.
+The `src/core/` files are pure JavaScript that runs identically in Node.js (CLI + tests) and in the extension's service worker (via the bundled `core-bundle.js`). (They carried a historical `.gs` extension from the project's Google Apps Script origin until July 2026.) For tests, `tests/setup/context.js` loads files in dependency order: `core/Config.js` → `core/BayesWeights.js` → `core/Analyzer.js` → `core/Check*.js`.
 
 ### Data flow (Chrome extension)
 
@@ -151,25 +151,25 @@ Risk roll-up logic in `_aggregateRisk()`:
 
 Module enablement and trust state are persisted in `chrome.storage.sync` (per Google account, synced across the user's Chrome installs). `apps/chrome-extension/shared/settings.js` and `shared/trust-state.js` read these keys and convert them to the structured `mods` and `trustState` objects that `analyzeEmailLocally` accepts. `src/core/` files contain **no** `chrome.*` references — trust decisions flow in as plain JavaScript objects.
 
-### CONFIG thresholds (Config.gs)
+### CONFIG thresholds (Config.js)
 
-All tunable magic numbers are centralized in the `CONFIG` object in `Config.gs`. Each constant has a full-sentence comment explaining its purpose. Key values:
+All tunable magic numbers are centralized in the `CONFIG` object in `Config.js`. Each constant has a full-sentence comment explaining its purpose. Key values:
 
 | Constant | Value | Used by |
 |---|---|---|
 | `ANCHOR_TEXT_MAX_LENGTH` | 100 | Chrome extension link extraction — anchor text truncation |
-| `NEGATION_WINDOW` | 80 | CheckUrgency.gs — window width passed to `_isInformationalContext` around threat-pattern matches |
-| `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.gs — min domain base length for Levenshtein |
-| `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.gs — max edit distance |
-| `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.gs — prefix labels count to flag |
-| `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.gs — word count threshold separating Hidden Text (LOW) from Possible Hidden Text (LOW) |
-| `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.gs — image-only heuristic |
-| `WORD_SALAD_MIN_WORDS` | 150 | CheckHtml.gs — minimum content-word count per paragraph for the word-salad three-signal vote to run |
-| `WORD_SALAD_HAPAX_RATIO_MIN` / `WORD_SALAD_TOP10_SHARE_MAX` / `WORD_SALAD_STOP_DENSITY_MAX` | 0.70 / 0.20 / 0.55 | CheckHtml.gs — per-signal thresholds for the salad-likeness vote |
-| `WORD_SALAD_MIN_VOTES` | 2 | CheckHtml.gs — number of three signals (hapax, top-10 share, stop-word density) that must vote salad-like |
-| `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.gs — snippet truncation |
-| `PHONE_CONTEXT_WINDOW` | 300 | CheckUrgency.gs — chars to scan on each side of a body phone match for fraud/transaction/hotline context |
-| `PHONE_SUBJECT_LABEL_WINDOW` | 40 | CheckUrgency.gs — lookback chars before a subject phone match for non-phone labels (e.g. "account", "order") |
+| `NEGATION_WINDOW` | 80 | CheckUrgency.js — window width passed to `_isInformationalContext` around threat-pattern matches |
+| `MIN_TYPO_BASE_LENGTH` | 4 | CheckTyposquatting.js — min domain base length for Levenshtein |
+| `MAX_LEVENSHTEIN_DISTANCE` | 2 | CheckTyposquatting.js — max edit distance |
+| `EXCESSIVE_SUBDOMAIN_THRESHOLD` | 4 | CheckLinks.js — prefix labels count to flag |
+| `HIDDEN_TEXT_WORD_THRESHOLD` | 10 | CheckHtml.js — word count threshold separating Hidden Text (LOW) from Possible Hidden Text (LOW) |
+| `IMAGE_ONLY_MIN_IMAGES` / `IMAGE_ONLY_MAX_WORDS` | 2 / 30 | CheckHtml.js — image-only heuristic |
+| `WORD_SALAD_MIN_WORDS` | 150 | CheckHtml.js — minimum content-word count per paragraph for the word-salad three-signal vote to run |
+| `WORD_SALAD_HAPAX_RATIO_MIN` / `WORD_SALAD_TOP10_SHARE_MAX` / `WORD_SALAD_STOP_DENSITY_MAX` | 0.70 / 0.20 / 0.55 | CheckHtml.js — per-signal thresholds for the salad-likeness vote |
+| `WORD_SALAD_MIN_VOTES` | 2 | CheckHtml.js — number of three signals (hapax, top-10 share, stop-word density) that must vote salad-like |
+| `SNIPPET_STYLE_MAX` / `SNIPPET_CLASS_MAX` / `SNIPPET_TEXT_MAX` | 300 / 100 / 250 | CheckHtml.js — snippet truncation |
+| `PHONE_CONTEXT_WINDOW` | 300 | CheckUrgency.js — chars to scan on each side of a body phone match for fraud/transaction/hotline context |
+| `PHONE_SUBJECT_LABEL_WINDOW` | 40 | CheckUrgency.js — lookback chars before a subject phone match for non-phone labels (e.g. "account", "order") |
 
 ### Key implementation notes
 
@@ -177,11 +177,11 @@ All tunable magic numbers are centralized in the `CONFIG` object in `Config.gs`.
 - `chrome.storage.sync` is per-Google-account and synced across the user's Chrome installs; `chrome.storage.local` is per-device and used for the per-threadId result cache.
 - Cached results are invalidated on any trust-state change (see the storage listener in `content/main.js`).
 
-#### Naive Bayes detection (`BayesWeights.gs`)
+#### Naive Bayes detection (`BayesWeights.js`)
 
-`_nbTokenize()` and `_nbScore()` in `Analyzer.gs` implement a log-likelihood ratio scorer used by `CheckUrgency.gs` and `CheckCredentials.gs`. Apostrophes (`'`, `´`, `'`, `` ` ``) are stripped before tokenizing so contractions normalize consistently. Features are unigrams, bigrams, and trigrams joined by `_`.
+`_nbTokenize()` and `_nbScore()` in `Analyzer.js` implement a log-likelihood ratio scorer used by `CheckUrgency.js` and `CheckCredentials.js`. Apostrophes (`'`, `´`, `'`, `` ` ``) are stripped before tokenizing so contractions normalize consistently. Features are unigrams, bigrams, and trigrams joined by `_`.
 
-**`CheckUrgency.gs`** — four NB categories:
+**`CheckUrgency.js`** — four NB categories:
 - `BAYES_URGENCY_TACTICS_WEIGHTS` → "Urgency Tactics" (strong — fires independently when score ≥ `URGENCY_NB_STRONG_THRESHOLD`)
 - `BAYES_PRIZE_SCAM_WEIGHTS` → "Prize / Lottery Scam" (strong — fires independently)
 - `BAYES_WEAK_URGENCY_WEIGHTS` → "Weak Urgency Signals" (weak — fires only when combined weak score ≥ `URGENCY_NB_WEAK_THRESHOLD`)
@@ -189,7 +189,7 @@ All tunable magic numbers are centralized in the `CONFIG` object in `Config.gs`.
 
 All urgency NB scores are halved when `URGENCY_INFORMATIONAL_RE` matches the body (passive/notification framing).
 
-**`CheckCredentials.gs`** — six NB sub-tables inside `BAYES_CREDENTIAL_WEIGHTS`, one per category: `password`, `ssn`, `creditCard`, `otp`, `pin`, `bankAccount`. Each fires independently when its score ≥ `CREDENTIAL_NB_THRESHOLD`. After NB fires, the corresponding `CREDENTIAL_CHECKS` regex entry is tried to extract a matched example phrase for the description.
+**`CheckCredentials.js`** — six NB sub-tables inside `BAYES_CREDENTIAL_WEIGHTS`, one per category: `password`, `ssn`, `creditCard`, `otp`, `pin`, `bankAccount`. Each fires independently when its score ≥ `CREDENTIAL_NB_THRESHOLD`. After NB fires, the corresponding `CREDENTIAL_CHECKS` regex entry is tried to extract a matched example phrase for the description.
 
 **Still regex-based (not converted to NB):**
 - Threats & Intimidation — requires second-person proximity that bag-of-words cannot capture
@@ -236,7 +236,7 @@ tests/
     spec-loader.js       Recursively finds all .json files under test-specs/
     matcher.js           matchIndicators() — compares expected vs actual with regex support
   setup/
-    context.js           createAnalyzerContext() — loads core/*.gs into a vm sandbox
+    context.js           createAnalyzerContext() — loads core/*.js into a vm sandbox
     generate-tests.js    Pre-generates one .test.js per spec for Jest parallelism
   mocks/
     logger.js            Logger.log → console.log

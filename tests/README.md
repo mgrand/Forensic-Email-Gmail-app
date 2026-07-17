@@ -42,7 +42,7 @@ changes to test code are needed when adding new spec files.
 ```
 tests/
   setup/
-    context.js          createAnalyzerContext() — loads src/core/*.gs into a
+    context.js          createAnalyzerContext() — loads src/core/*.js into a
                         Node.js vm context.  Trust state is passed directly
                         to check functions.  Provides a fresh isolated
                         context per run.

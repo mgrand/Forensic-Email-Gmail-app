@@ -1,4 +1,4 @@
-// Config.gs — Shared constants and tunable thresholds for the Forensic Email engine.
+// Config.js — Shared constants and tunable thresholds for the Forensic Email engine.
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Tunable thresholds
@@ -335,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 622;
+var BUILD_NUMBER = 623;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
@@ -347,7 +347,7 @@ var BUILD_NUMBER = 622;
 //
 // Includes contractions in their apostrophe-stripped form ("dont", "isnt",
 // "youre") because the tokenizer in _wordSaladSignals() strips apostrophes
-// before splitting, mirroring _nbTokenize() in Analyzer.gs.
+// before splitting, mirroring _nbTokenize() in Analyzer.js.
 //
 // Stored as an object literal for O(1) hash lookups. Values are 1 — only
 // key membership matters.
@@ -1724,7 +1724,7 @@ var ARCHIVE_EXTENSIONS = ['.zip', '.rar', '.7z', '.tar', '.gz', '.tgz'];
 //
 // Wording-based urgency categories (Urgency Tactics, Weak Urgency Signals,
 // Prize / Lottery Scam, Fear / Security Alert, Fake Order Bait) are detected by
-// the Naive Bayes scorer using weight tables in BayesWeights.gs.  The three
+// the Naive Bayes scorer using weight tables in BayesWeights.js.  The three
 // categories below require regex matching because they depend on second-person
 // proximity context or structural character patterns that a bag-of-words scorer
 // cannot capture.
@@ -1874,7 +1874,7 @@ var HOTLINE_PASSIVE_RE = /\bdirected\s+to\b|\bfor\s+(?:your\s+)?(?:questions?|as
 
 // UNICODE_CONFUSABLES — maps Unicode characters commonly used in homoglyph
 // phishing attacks to their visually equivalent ASCII characters.  Used by
-// _normalizeForHomoglyph() in Analyzer.gs to detect spoofed sender domains.
+// _normalizeForHomoglyph() in Analyzer.js to detect spoofed sender domains.
 //
 // Characters are encoded as Unicode escapes (\uXXXX) so that the source file
 // remains unambiguously ASCII and any character whose glyph is identical to a
@@ -1998,7 +1998,7 @@ var URGENCY_INFORMATIONAL_RE = /\b(?:we\s+(?:have\s+)?detected|we(?:[´']re|\s+a
 
 // CREDENTIAL_CHECKS — pattern groups for the credential harvesting detection module.
 //
-// Detection is Naive-Bayes based (see BAYES_CREDENTIAL_WEIGHTS in BayesWeights.gs);
+// Detection is Naive-Bayes based (see BAYES_CREDENTIAL_WEIGHTS in BayesWeights.js);
 // these regexes are used only by checkCredentialHarvesting() to pull a matched
 // example phrase into the indicator description after NB fires.  Patterns are
 // verb-anchored (enter, provide, send, share, submit, confirm, verify, input,

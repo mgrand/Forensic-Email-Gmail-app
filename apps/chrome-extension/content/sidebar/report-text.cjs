@@ -14,7 +14,7 @@
 // cover each detail shape so drift breaks a test rather than silently
 // truncating reports.
 
-// Mirrors SEVERITY_ORDER in sidebar.js and src/core/Config.gs.
+// Mirrors SEVERITY_ORDER in sidebar.js and src/core/Config.js.
 const SEVERITY_ORDER = {
   critical: 0, high: 1, medium: 2, low: 3, allowlisted: 4, info: 5,
 };

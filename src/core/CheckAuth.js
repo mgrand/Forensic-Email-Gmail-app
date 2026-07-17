@@ -1,4 +1,4 @@
-// CheckAuth.gs — Module 1: Email Authentication (SPF / DKIM / DMARC)
+// CheckAuth.js — Module 1: Email Authentication (SPF / DKIM / DMARC)
 
 /**
  * @param {{ authResults, arcAuthResults, fromValues, dateValues, messageIdValues, subjectValues }} headers

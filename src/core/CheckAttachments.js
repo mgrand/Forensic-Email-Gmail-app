@@ -1,4 +1,4 @@
-// CheckAttachments.gs — Module 7: Dangerous Attachments
+// CheckAttachments.js — Module 7: Dangerous Attachments
 
 function checkAttachments(message) {
   var indicators = [];

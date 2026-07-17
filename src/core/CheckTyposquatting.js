@@ -1,4 +1,4 @@
-// CheckTyposquatting.gs — Module 3: Typosquatting / Lookalike Domains
+// CheckTyposquatting.js — Module 3: Typosquatting / Lookalike Domains
 
 function checkTyposquatting(from, fromDomain) {
   var indicators = [];

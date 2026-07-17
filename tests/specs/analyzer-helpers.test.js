@@ -3,7 +3,7 @@
 /**
  * analyzer-helpers.test.js
  *
- * Unit tests for shared helper functions defined in Analyzer.gs.
+ * Unit tests for shared helper functions defined in Analyzer.js.
  */
 
 const { createAnalyzerContext } = require('../setup/context');
@@ -182,7 +182,7 @@ describe('checkHtmlManipulation() tracking-pixel detailData', function () {
 });
 
 // ---------------------------------------------------------------------------
-// checkTyposquatting — hyphen brand trick (lines 45-53 of CheckTyposquatting.gs)
+// checkTyposquatting — hyphen brand trick (lines 45-53 of CheckTyposquatting.js)
 // ---------------------------------------------------------------------------
 
 describe('checkTyposquatting() — hyphen brand trick', function () {

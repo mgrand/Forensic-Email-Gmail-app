@@ -287,7 +287,7 @@ After a build, reload the extension at `chrome://extensions` to pick up the chan
 
 ## Release process
 
-Each commit automatically increments the `BUILD_NUMBER` constant in `src/core/Config.gs` via a pre-commit git hook. The hook must be installed once per clone:
+Each commit automatically increments the `BUILD_NUMBER` constant in `src/core/Config.js` via a pre-commit git hook. The hook must be installed once per clone:
 
 ```bash
 bash install-hooks.sh
@@ -424,18 +424,18 @@ Module settings (on/off toggles) and trust state are stored in `chrome.storage.s
 ```
 src/
   core/              Pure analysis engine — plain JavaScript, no DOM or chrome.* references
-    Config.gs          Shared constants, domain lists, pattern groups, CONFIG thresholds,
+    Config.js          Shared constants, domain lists, pattern groups, CONFIG thresholds,
                        DETECTION_MODULES registry, and TRUST_KEYS prefixes
-    BayesWeights.gs    Naive Bayes weight tables for urgency and credential scoring
-    Analyzer.gs        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
-    CheckAuth.gs       Module 1 — Email Authentication (SPF / DKIM / DMARC)
-    CheckRouting.gs    Module 2 — Email Routing
-    CheckTyposquatting.gs  Module 3 — Typosquatting / Lookalike Domains
-    CheckLinks.gs      Module 4 — Suspicious Links; exports _extractRedirectTarget()
-    CheckUrgency.gs    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
-    CheckCredentials.gs  Module 6 — Credential Harvesting
-    CheckAttachments.gs  Module 7 — Dangerous Attachments
-    CheckHtml.gs       Module 8 — HTML Manipulation; exports _isTrackingPixelAttrs()
+    BayesWeights.js    Naive Bayes weight tables for urgency and credential scoring
+    Analyzer.js        Orchestrator (analyzeEmailLocally), risk aggregation, shared helpers
+    CheckAuth.js       Module 1 — Email Authentication (SPF / DKIM / DMARC)
+    CheckRouting.js    Module 2 — Email Routing
+    CheckTyposquatting.js  Module 3 — Typosquatting / Lookalike Domains
+    CheckLinks.js      Module 4 — Suspicious Links; exports _extractRedirectTarget()
+    CheckUrgency.js    Module 5 — Content Analysis (urgency tactics, threats, prize scams, word-salad detection)
+    CheckCredentials.js  Module 6 — Credential Harvesting
+    CheckAttachments.js  Module 7 — Dangerous Attachments
+    CheckHtml.js       Module 8 — HTML Manipulation; exports _isTrackingPixelAttrs()
 apps/
   cli/               Command-line analysis tool (Node.js, standalone)
     forensic-email-cli.js  Analyzes a .eml file and prints a formatted threat report
@@ -471,7 +471,7 @@ apps/
       trust-state.js     chrome.storage.sync wrapper for trust state; uses TRUST_KEYS
                          from core-bundle.js
     build/
-      build.mjs          esbuild script — concatenates src/core/*.gs into
+      build.mjs          esbuild script — concatenates src/core/*.js into
                          core-bundle.js; bundles and copies to dist/
       package.mjs        Cross-platform zip packager → forensic-email.zip
       test.mjs           Delegates npm test to the project-level Jest suite

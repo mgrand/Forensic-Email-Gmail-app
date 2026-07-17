@@ -35,17 +35,17 @@ async function main() {
 var SRC_DIR = path.resolve(__dirname, '../../src');
 
 var ANALYZER_FILES = [
-  'core/Config.gs',
-  'core/BayesWeights.gs',
-  'core/Analyzer.gs',
-  'core/CheckAuth.gs',
-  'core/CheckRouting.gs',
-  'core/CheckTyposquatting.gs',
-  'core/CheckLinks.gs',
-  'core/CheckUrgency.gs',
-  'core/CheckCredentials.gs',
-  'core/CheckAttachments.gs',
-  'core/CheckHtml.gs',
+  'core/Config.js',
+  'core/BayesWeights.js',
+  'core/Analyzer.js',
+  'core/CheckAuth.js',
+  'core/CheckRouting.js',
+  'core/CheckTyposquatting.js',
+  'core/CheckLinks.js',
+  'core/CheckUrgency.js',
+  'core/CheckCredentials.js',
+  'core/CheckAttachments.js',
+  'core/CheckHtml.js',
 ];
 
 function buildContext() {

@@ -4,7 +4,7 @@
 // Uses DETECTION_MODULES from core-bundle.js (a global in all three contexts:
 // service worker via importScripts, content scripts via manifest content_scripts,
 // and options page via an explicit <script> tag) so the module list has a single
-// source of truth in src/core/Config.gs.
+// source of truth in src/core/Config.js.
 /* global DETECTION_MODULES */
 
 // Storage key for the pixel-removal + link-rewriting toggle.

@@ -126,7 +126,7 @@ dist/                  Build output (gitignored) — load this folder as unpacke
 
 ## Testing
 
-Extension-specific smoke tests live in `tests/specs/extension/` and run as part of the project-level Jest suite. They load `src/core/*.gs` in a Node vm and verify that `_isTrackingPixelAttrs` and `_extractRedirectTarget` — the shared globals the content scripts call — behave correctly.
+Extension-specific smoke tests live in `tests/specs/extension/` and run as part of the project-level Jest suite. They load `src/core/*.js` in a Node vm and verify that `_isTrackingPixelAttrs` and `_extractRedirectTarget` — the shared globals the content scripts call — behave correctly.
 
 ```bash
 # From apps/chrome-extension/ (runs only the extension smoke tests):

@@ -45,7 +45,7 @@ const HOST_ID = 'fe-sidebar-host';
 const FORENSIC_EMAIL_ICON_URL =
   'https://raw.githubusercontent.com/mgrand/forensic-email-public-artifacts/master/icons/icon128.png';
 
-// Severity sort order — mirrors SEVERITY_ORDER in src/core/Config.gs.
+// Severity sort order — mirrors SEVERITY_ORDER in src/core/Config.js.
 const SEVERITY_ORDER = {
   critical: 0, high: 1, medium: 2, low: 3, allowlisted: 4, info: 5,
 };

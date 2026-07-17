@@ -1,4 +1,4 @@
-// BayesWeights.gs — Naive Bayes log-likelihood ratio tables for urgency and
+// BayesWeights.js — Naive Bayes log-likelihood ratio tables for urgency and
 // credential detection.
 //
 // Each entry maps a token (unigram, bigram, or trigram) to a log-likelihood
@@ -233,7 +233,7 @@ var BAYES_FAKE_ORDER_WEIGHTS = {
 // never ask for your password"), suppressing the indicator without a
 // separate negation guard pass.
 //
-// CREDENTIAL_CHECKS regex patterns are preserved in Config.gs and used as a
+// CREDENTIAL_CHECKS regex patterns are preserved in Config.js and used as a
 // secondary pass after NB fires: the first matching regex provides the
 // "Matched: '...'" example text in the indicator description.
 
@@ -268,7 +268,7 @@ var BAYES_CREDENTIAL_WEIGHTS = {
     'will_not':            -1.5,
   },
 
-  // SSN scoring uses dedup=true in CheckCredentials.gs so each unique token counts
+  // SSN scoring uses dedup=true in CheckCredentials.js so each unique token counts
   // at most once, regardless of how many times the phrase appears in the email.
   ssn: {
     // Verb-anchored trigrams using SSN abbreviation

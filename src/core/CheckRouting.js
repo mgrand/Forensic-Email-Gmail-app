@@ -1,4 +1,4 @@
-// CheckRouting.gs — Module 2: Email Routing
+// CheckRouting.js — Module 2: Email Routing
 
 function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustState) {
   trustState = trustState || {};
@@ -48,7 +48,7 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
   // messaging and are frequently used for phishing and low-effort scams.
   // Two-tier lookup because DISPOSABLE_EMAIL_PROVIDERS_SET contains a mix of
   // registered domains and specific FQDNs (see the comment above the set in
-  // Config.gs) — the full hostname is tried first, and only if that misses
+  // Config.js) — the full hostname is tried first, and only if that misses
   // do we fall back to _registeredDomain() so subdomains of a listed reg
   // domain still match.
   if (fromDomain) {

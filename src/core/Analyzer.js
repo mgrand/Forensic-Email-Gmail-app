@@ -1,7 +1,7 @@
-// Analyzer.gs — Orchestrator and shared helpers for the Forensic Email engine.
+// Analyzer.js — Orchestrator and shared helpers for the Forensic Email engine.
 //
-// Constants and pattern groups live in Config.gs.
-// Individual detection modules live in Check*.gs files.
+// Constants and pattern groups live in Config.js.
+// Individual detection modules live in Check*.js files.
 // This file provides the entry point (analyzeEmailLocally), risk aggregation,
 // summary builder, and utility functions shared across modules.
 

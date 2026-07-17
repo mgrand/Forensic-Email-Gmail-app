@@ -50,7 +50,7 @@ function buildTrustState(userProperties) {
 }
 
 // ---------------------------------------------------------------------------
-// Module key → Analyzer.gs function name mapping
+// Module key → Analyzer.js function name mapping
 // ---------------------------------------------------------------------------
 
 var MODULE_FUNCTION = {
