@@ -15,13 +15,6 @@ function decideActionButton({ authStatus, isGmailTab, viewState, sidebarVisible 
   if (viewState.state === 'inbox-list') {
     return { label: 'Refresh', action: 'REFRESH_INBOX' };
   }
-  if (viewState.state === 'email-open' && !sidebarVisible) {
-    return {
-      label:    'Show risk assessment',
-      action:   'SHOW_RISK_ASSESSMENT',
-      threadId: viewState.threadId || null,
-    };
-  }
   return null;
 }
 

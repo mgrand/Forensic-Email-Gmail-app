@@ -80,7 +80,7 @@ apps/
     shared/            Cross-context utilities (settings, trust state, paid-feature
                        entitlements — feature code calls isFeatureAvailable(), never
                        reads the interim fe_paid_features switch directly)
-    popup/             Toolbar popup (sign-in, refresh, show-risk-assessment)
+    popup/             Toolbar popup (sign-in, refresh)
     options/           Module-toggle + trust state UI
     build/             esbuild scripts → dist/
   cli/               Command-line analyzer (Node.js, no extension dependency)

@@ -56,17 +56,13 @@ describe('decideActionButton', () => {
     })).toEqual({ label: 'Refresh', action: 'REFRESH_INBOX' });
   });
 
-  test('signed-in, Gmail email open, sidebar hidden: Show risk assessment with threadId', () => {
+  test('signed-in, Gmail email open, sidebar hidden: no button', () => {
     expect(decideActionButton({
       authStatus:     'signed_in',
       isGmailTab:     true,
       viewState:      { state: 'email-open', threadId: 'abc123' },
       sidebarVisible: false,
-    })).toEqual({
-      label:    'Show risk assessment',
-      action:   'SHOW_RISK_ASSESSMENT',
-      threadId: 'abc123',
-    });
+    })).toBeNull();
   });
 
   test('signed-in, Gmail email open, sidebar visible: no button', () => {
@@ -85,19 +81,5 @@ describe('decideActionButton', () => {
       viewState:      { state: 'other', threadId: null },
       sidebarVisible: false,
     })).toBeNull();
-  });
-
-  test('email-open with missing threadId still returns the button (threadId null)', () => {
-    // main.js falls back to currentThreadId when the popup passes null.
-    expect(decideActionButton({
-      authStatus:     'signed_in',
-      isGmailTab:     true,
-      viewState:      { state: 'email-open', threadId: null },
-      sidebarVisible: false,
-    })).toEqual({
-      label:    'Show risk assessment',
-      action:   'SHOW_RISK_ASSESSMENT',
-      threadId: null,
-    });
   });
 });

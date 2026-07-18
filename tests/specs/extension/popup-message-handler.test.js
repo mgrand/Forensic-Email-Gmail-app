@@ -1,8 +1,8 @@
 'use strict';
 
 // Tests the content-script message router that responds to popup-originated
-// messages (GET_VIEW_STATE, REFRESH_INBOX, SHOW_RISK_ASSESSMENT). Dependencies
-// are injected, so no chrome.* mocks are needed.
+// messages (GET_VIEW_STATE, REFRESH_INBOX). Dependencies are injected, so no
+// chrome.* mocks are needed.
 
 const { handlePopupMessage } = require(
   '../../../apps/chrome-extension/content/popup-message-handler.cjs'
@@ -10,10 +10,9 @@ const { handlePopupMessage } = require(
 
 function makeDeps(overrides = {}) {
   return {
-    getViewState:       jest.fn(() => ({ state: 'inbox-list', threadId: null })),
-    isSidebarVisible:   jest.fn(() => false),
-    refreshInbox:       jest.fn(async () => {}),
-    showRiskAssessment: jest.fn(async () => {}),
+    getViewState:     jest.fn(() => ({ state: 'inbox-list', threadId: null })),
+    isSidebarVisible: jest.fn(() => false),
+    refreshInbox:     jest.fn(async () => {}),
     ...overrides,
   };
 }
@@ -44,23 +43,6 @@ describe('handlePopupMessage', () => {
     const reply = await handlePopupMessage({ type: 'REFRESH_INBOX' }, deps);
     expect(reply).toEqual({ status: 'ok' });
     expect(deps.refreshInbox).toHaveBeenCalledTimes(1);
-    expect(deps.showRiskAssessment).not.toHaveBeenCalled();
-  });
-
-  test('SHOW_RISK_ASSESSMENT with explicit threadId forwards it', async () => {
-    const deps = makeDeps();
-    const reply = await handlePopupMessage(
-      { type: 'SHOW_RISK_ASSESSMENT', threadId: 'abc' }, deps
-    );
-    expect(reply).toEqual({ status: 'ok' });
-    expect(deps.showRiskAssessment).toHaveBeenCalledTimes(1);
-    expect(deps.showRiskAssessment).toHaveBeenCalledWith('abc');
-  });
-
-  test('SHOW_RISK_ASSESSMENT without threadId passes null (main.js fills in current thread)', async () => {
-    const deps = makeDeps();
-    await handlePopupMessage({ type: 'SHOW_RISK_ASSESSMENT' }, deps);
-    expect(deps.showRiskAssessment).toHaveBeenCalledWith(null);
   });
 
   test('unknown message type returns null and calls no deps', async () => {
@@ -70,7 +52,6 @@ describe('handlePopupMessage', () => {
     expect(deps.getViewState).not.toHaveBeenCalled();
     expect(deps.isSidebarVisible).not.toHaveBeenCalled();
     expect(deps.refreshInbox).not.toHaveBeenCalled();
-    expect(deps.showRiskAssessment).not.toHaveBeenCalled();
   });
 
   test('null/undefined message returns null without throwing', async () => {

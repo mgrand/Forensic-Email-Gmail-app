@@ -64,8 +64,8 @@ function ensureSidebar() {
 // false (the default on opening an email) the card is prepared but kept
 // hidden, and the minimized "Risk Analysis" button is shown instead — colored
 // grey while analysis is in flight, then recolored to the result's rating.
-// reveal:true (the popup's "Show risk assessment" action) opens the card
-// directly, which hides the button.
+// reveal:true opens the card directly (e.g. re-analysis while the card is
+// already open), which hides the button.
 async function analyzeAndShow(threadId, { reveal = true } = {}) {
   const sidebar = ensureSidebar();
   lastRiskRating = null;
@@ -221,7 +221,6 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
       await sendMessage({ type: 'CLEAR_CACHE_ALL' });
       resetAllRowsAndReprocess();
     },
-    showRiskAssessment: (threadId) => analyzeAndShow(threadId || currentThreadId, { reveal: true }),
   });
   if (result === null) return false;
   Promise.resolve(result)
