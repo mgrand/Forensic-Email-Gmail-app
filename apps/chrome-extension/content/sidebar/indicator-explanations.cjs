@@ -64,10 +64,11 @@ const INDICATOR_EXPLANATIONS = {
     'violates the claimed sender\'s own published policy.',
 
   'DMARC Not Configured':
-    'DMARC lets a domain owner instruct receiving servers to reject mail ' +
-    'that fails identity checks. This sender\'s domain has no such ' +
-    'policy, which makes forged mail claiming to come from it harder to ' +
-    'detect.',
+    'DMARC is like a lock a domain owner puts on their own name: it tells ' +
+    'receiving mail services to throw away messages that pretend to come ' +
+    'from the domain but fail identity checks. This domain has no lock — ' +
+    'common among smaller organizations, but it means anyone can send ' +
+    'mail in its name with a better chance of reaching an inbox.',
 
   'Complete Authentication Failure':
     'Every standard email identity check (SPF, DKIM, and DMARC) failed, ' +

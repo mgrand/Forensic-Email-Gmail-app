@@ -213,7 +213,7 @@ function checkAuthentication(headers, from) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DMARC Not Configured',
-      description: 'No DMARC policy was found for the sender domain. Without this protection, it is harder to detect emails that falsely claim to come from this address.'
+      description: 'Sender\'s domain is unprotected against impersonation — it publishes no DMARC policy, the safeguard that tells mail services to discard messages that fake this address.'
     });
   }
 

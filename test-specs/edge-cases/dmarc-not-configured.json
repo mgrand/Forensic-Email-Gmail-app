@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "DMARC Not Configured",
-          "description": "/No DMARC policy/"
+          "description": "/publishes no DMARC policy/"
         }
       ]
     }

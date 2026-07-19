@@ -33,7 +33,7 @@ production requires Google verification (~4–8 weeks). See
 ## Before Beta Release
 - [x] Reword "No Authentication Headers" indicator — needs an explanation that will make sense to a layman
 - [x] Reword "DKIM Missing" indicator — needs clarification
-- [ ] Reword "DMARC Not Configured" indicator — needs clarification
+- [x] Reword "DMARC Not Configured" indicator — needs clarification
 - [ ] Reword "Complete Authentication Failure" indicator — needs editing
 - [ ] Investigate adding documentation links to indicator descriptions
 - [ ] Reword "IP Address Links" indicator — needs clarification
