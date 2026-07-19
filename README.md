@@ -30,7 +30,7 @@ All analysis runs locally inside the extension's service worker. No email conten
 - **8 independent detection modules** — each targeting a distinct class of threat (see below)
 - **Module toggles** — enable or disable individual checks from the extension's options page
 - **No API key required** — analysis runs locally in the extension's service worker; no email content is transmitted to any external service
-- **Inline risk icons** — colored dot on every inbox row so you can spot suspicious messages before opening them
+- **Inline risk icons** — color + shape + glyph icon on every inbox row so you can spot suspicious messages before opening them; the shape and glyph carry the rating for users with color vision deficiency
 - **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
 - **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
 - **Result cache** — analyzed results cached locally for 30 days; inbox icons reappear instantly on return visits
@@ -81,7 +81,7 @@ All 8 detection modules are enabled by default. To adjust:
 
 ## Usage
 
-1. Open Gmail. Each inbox row gets a colored risk dot once analysis completes (the dot pulses while analyzing).
+1. Open Gmail. Each inbox row gets a risk icon once analysis completes (a grey dot pulses while analyzing). The icon encodes the rating in color, shape, and glyph — circle-check, triangle-!, diamond-!, octagon-✕ — so it is readable with any kind of color vision.
 2. Open any email — the risk assessment card pops up in the top-right with the risk rating, summary, and all detected threat indicators.
 3. Click a risk dot in the inbox list to see the assessment without opening the email.
 4. Experienced users can shrink the card by clicking **Hide explanations** in the Threat Indicators title bar. Each indicator then shows only its finding; the full explanation stays one click away behind the ⓘ icon (which also offers **Always show explanations** to switch back). The preference syncs across your Chrome installs and can also be changed on the Options page.

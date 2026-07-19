@@ -6,9 +6,12 @@
 // main.js keeps the two mutually exclusive (card visible ⇒ button hidden, and
 // vice-versa).
 //
-// The button's background is the same color as that email's inbox risk dot
+// The button's background is the same color as that email's inbox risk icon
 // (shared RISK_COLOR palette); the label color is chosen for legibility on
-// whatever background is used.
+// whatever background is used. For colorblind accessibility the rating is also
+// carried by two non-color channels: the rating word in the label ("Risk
+// Analysis — HIGH") and the same shape+glyph icon the inbox rows use (drawn
+// inverted: shape in the label color, glyph showing through in the pill color).
 //
 // PLACEMENT: the button is a position:fixed overlay in document.body, placed
 // relative to the pagination indicator's live bounding rect — it does NOT get
@@ -33,10 +36,12 @@
 // "<" (Newer) arrow instead.
 
 import { RISK_COLOR, RISK_COLOR_FALLBACK, readableTextColor } from '../shared-risk-colors.cjs';
+import { buildRiskIconSvg } from '../shared-risk-icons.cjs';
 import { looksLikePaginationText } from './pagination-anchor.cjs';
 
 const BTN_ID = 'fe-risk-analysis-btn';
 const LABEL  = 'Risk Analysis';
+const BTN_ICON_SIZE_PX = 14;
 
 // Fixed-position fallback coordinates (top-right, roughly level with Gmail's
 // per-email navigation arrows) used only when no pagination anchor is found.
@@ -69,22 +74,36 @@ const BASE_STYLE = [
   'font:500 12px/1 Roboto,Arial,sans-serif',
   'white-space:nowrap',
   'cursor:pointer',
+  'gap:6px',
 ].join(';');
 
-function applyColors(btn, rating) {
-  const bg = (rating && RISK_COLOR[rating]) || RISK_COLOR_FALLBACK;
+// Applies everything rating-dependent: pill/label colors, the label text
+// (rating word included for known ratings), the aria-label, and the inverted
+// shape+glyph icon. Skips the rebuild when the rating hasn't changed —
+// ensureInjected re-runs on every debounced mutation pass.
+function applyRating(btn, rating) {
+  const known = !!(rating && RISK_COLOR[rating]);
+  if (btn.dataset.feRating === String(rating)) return;
+  btn.dataset.feRating = String(rating);
+
+  const bg = known ? RISK_COLOR[rating] : RISK_COLOR_FALLBACK;
   btn.style.background = bg;
   btn.style.color      = readableTextColor(bg);
+  btn.setAttribute('aria-label',
+    known ? `Show risk analysis — ${rating} risk` : 'Show risk analysis');
+
+  const children = [];
+  if (known) children.push(buildRiskIconSvg(document, rating, BTN_ICON_SIZE_PX, true));
+  children.push(document.createTextNode(known ? `${LABEL} — ${rating}` : LABEL));
+  btn.replaceChildren(...children);
 }
 
 function createButton() {
   const btn = document.createElement('button');
   btn.id = BTN_ID;
   btn.type = 'button';
-  btn.textContent = LABEL;
-  btn.setAttribute('aria-label', 'Show risk analysis');
   btn.style.cssText = BASE_STYLE;
-  applyColors(btn, currentRating);
+  applyRating(btn, currentRating);
   btn.addEventListener('click', (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -247,7 +266,7 @@ function ensureInjected() {
   let btn = document.getElementById(BTN_ID);
   if (!btn) btn = createButton();
   if (!btn.isConnected) document.body.appendChild(btn);
-  applyColors(btn, currentRating);
+  applyRating(btn, currentRating);
   positionButton(btn);
 }
 
@@ -302,13 +321,13 @@ export function showRiskButton(rating, onClick) {
   startObserver();
 }
 
-// Recolors the button in place (e.g. PENDING → the resolved rating). No-op when
-// the button is not currently shown.
+// Restyles the button in place (e.g. PENDING → the resolved rating): colors,
+// label text, icon, aria-label. No-op when the button is not currently shown.
 export function setRiskButton(rating) {
   currentRating = rating;
   if (!shown) return;
   const btn = document.getElementById(BTN_ID);
-  if (btn) applyColors(btn, rating);
+  if (btn) applyRating(btn, rating);
 }
 
 // Removes the button and stops watching for re-injection.

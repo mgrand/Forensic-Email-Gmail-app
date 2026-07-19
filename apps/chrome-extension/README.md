@@ -4,7 +4,7 @@ A Chrome Extension that runs the Forensic Email detection engine directly in you
 
 ## Features
 
-- **Inline risk icons** — colored dot on every conversation row in the inbox list (● green LOW, ● yellow MEDIUM, ● orange HIGH, ● crimson red CRITICAL)
+- **Inline risk icons** — color + shape + glyph icon on every conversation row in the inbox list, readable without color perception (green circle-check LOW, yellow triangle-! MEDIUM, orange diamond-! HIGH, crimson octagon-✕ CRITICAL)
 - **Risk assessment pop-up card** — full 8-module risk report in a Shadow DOM panel when you open an email
 - **Tracking-pixel removal** — 1×1 tracking images removed from the rendered email body before they load
 - **Redirect-link rewriting** — tracking redirect `href`s replaced with their real destinations; a ✎ badge marks each rewritten link
@@ -155,7 +155,7 @@ Run these steps in a fresh Chrome profile after each release build:
    - The risk assessment pop-up card appears with a risk rating and indicator list.
    - Tracking pixels (`<img width="1" height="1">`) are absent from the rendered email (check DevTools Elements panel).
    - Redirect-tracker links show a ✎ badge; hovering reveals the rewritten `href`.
-5. Return to the inbox. Confirm a colored risk dot appears on the row for the email you just analyzed. Unanalyzed rows show a pulsing gray dot while analysis runs.
+5. Return to the inbox. Confirm a risk icon (colored shape with a check/!/✕ glyph) appears on the row for the email you just analyzed. Unanalyzed rows show a pulsing gray dot while analysis runs.
 6. Open the **Options** page. Toggle off one detection module, then reopen the phishing email. Confirm the corresponding indicators no longer appear in the risk assessment pop-up card (re-analysis is automatic).
 7. In the Options page, remove a trusted item (if any). Confirm the risk assessment pop-up card re-analyzes instantly.
 8. Toggle **DOM Modifications** off while viewing the phishing email. Confirm the risk assessment pop-up card's "tracking pixels removed / links rewritten" counts clear immediately.

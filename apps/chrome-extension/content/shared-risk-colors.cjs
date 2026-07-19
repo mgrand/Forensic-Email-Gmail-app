@@ -1,10 +1,11 @@
 'use strict';
 
-// Single source of truth for the risk-level color palette shared by the inbox
-// dots (content/inline/inline-icons.js) and the minimized "Risk Analysis"
-// button (content/risk-button/risk-button.js). Kept in a standalone CJS module
-// so Jest can require() it directly and esbuild can import it with named
-// specifiers (mirrors sidebar/sidebar-position.cjs).
+// Single source of truth for the risk-level color palette, consumed by
+// shared-risk-icons.cjs (which builds the color+shape+glyph icons for the
+// inbox dots and the minimized "Risk Analysis" button) and by
+// content/risk-button/risk-button.js for the button pill itself. Kept in a
+// standalone CJS module so Jest can require() it directly and esbuild can
+// import it with named specifiers (mirrors sidebar/sidebar-position.cjs).
 
 // Risk level → background color. An unknown/missing rating (e.g. the button's
 // PENDING placeholder) falls back to RISK_COLOR_FALLBACK.

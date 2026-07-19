@@ -1,10 +1,12 @@
 'use strict';
 
-// Inserts a small colored risk dot into each Gmail inbox thread row.
-// Cached results are shown immediately via a batch storage lookup; uncached
-// threads are queued for background analysis with a concurrency cap of 4.
+// Inserts a small risk icon into each Gmail inbox thread row. Risk level is
+// encoded redundantly in color + shape + glyph (see shared-risk-icons.cjs) so
+// the rating is readable without color perception. Cached results are shown
+// immediately via a batch storage lookup; uncached threads are queued for
+// background analysis with a concurrency cap of 4.
 
-import { RISK_COLOR, RISK_COLOR_FALLBACK } from '../shared-risk-colors.cjs';
+import { buildRiskIconSvg, riskTooltip } from '../shared-risk-icons.cjs';
 
 const SEEN_ATTR    = 'data-fe-seen';   // value = threadId, marks rows already processed
 const MAX_CONCURRENT = 4;
@@ -115,13 +117,16 @@ function getOrCreateDotCell(row) {
   return cell;
 }
 
+const DOT_ICON_SIZE_PX = 14;
+
+// The .fe-risk-dot element stays a <span> wrapper (SVG elements don't support
+// the title-attribute tooltip) holding the shape+glyph icon.
 function setDotOnRow(row, riskRating) {
-  const cell  = getOrCreateDotCell(row);
-  const color = RISK_COLOR[riskRating] || RISK_COLOR_FALLBACK;
-  const dot   = document.createElement('span');
+  const cell = getOrCreateDotCell(row);
+  const dot  = document.createElement('span');
   dot.className = 'fe-risk-dot';
-  dot.style.background = color;
-  dot.title = `Forensic Email: ${riskRating} risk`;
+  dot.title = riskTooltip(riskRating);
+  dot.appendChild(buildRiskIconSvg(document, riskRating, DOT_ICON_SIZE_PX));
   cell.replaceChildren(dot);
 }
 
