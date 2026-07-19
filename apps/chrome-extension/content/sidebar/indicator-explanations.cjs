@@ -457,7 +457,9 @@ function getIndicatorExplanation(category) {
 //     a continuation of the truncated finding line,
 //   - a sentence boundary: a period followed by whitespace and a capital
 //     letter, digit, or quote. Periods inside domains and addresses are
-//     not followed by whitespace, so they do not match.
+//     not followed by whitespace, so they do not match; periods after a
+//     single-letter word (initials like "J. Smith", the "g" in "e.g.")
+//     are excluded by the lookbehind.
 //
 // Returns { finding, remainder }; remainder is '' when the description
 // has no break point (the whole description is shown in compact mode).
@@ -466,7 +468,7 @@ function splitIndicatorFinding(description) {
 
   const newlineIdx  = desc.indexOf('\n');
   const emDashMatch = desc.match(/ — /);
-  const sentenceMatch = desc.match(/\.\s+(?=["'“0-9A-Z])/);
+  const sentenceMatch = desc.match(/(?<!\b[A-Za-z])\.\s+(?=["'“0-9A-Z])/);
 
   const candidates = [];
   if (newlineIdx !== -1) {

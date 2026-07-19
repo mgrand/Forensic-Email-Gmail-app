@@ -167,9 +167,9 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
         var recipientDesc;
         if (intermediates.length >= 2) {
           recipientDesc = 'This email was addressed to ' + toDesc +
-                          ', forwarded through the following third parties:\n\u2022 ' +
-                          intermediates.join('\n\u2022 ') +
-                          '\nand ultimately delivered to ' + deliveredTo + '.';
+                          ' but was ultimately delivered to ' + deliveredTo +
+                          ' after being forwarded through the following third parties:\n\u2022 ' +
+                          intermediates.join('\n\u2022 ');
         } else if (intermediates.length === 1) {
           recipientDesc = 'This email was addressed to ' + toDesc +
                           ', forwarded through ' + intermediates[0] +
@@ -179,7 +179,10 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
                           ' but was delivered to ' + deliveredTo + '.';
         }
         if (recipientSeverity !== 'low') {
-          recipientDesc += ' Phishing campaigns often hide the real recipient list ' +
+          // The multi-hop variant ends with a bullet list; start a new line so
+          // the explanation does not read as part of the last bullet.
+          recipientDesc += (recipientDesc.indexOf('\n') !== -1 ? '\n' : ' ') +
+                           'Phishing campaigns often hide the real recipient list ' +
                            'by placing a decoy address in the "To" field.';
         }
         // Trust is keyed on the To address so the user can approve a specific
@@ -323,9 +326,9 @@ function checkEmailRouting(headers, from, subject, plainBody, htmlBody, trustSta
           module: 'Email Routing',
           severity:    senderInd.severity,
           category:    senderInd.category,
-          description: 'The "From" address is ' + emailAddress + ', but the "Sender" header — which ' +
-                       'identifies who actually submitted the message — shows ' + senderEmail +
-                       ' (' + senderDomain + '), a different organization.',
+          description: 'The "From" address is ' + emailAddress + ', but the "Sender" header shows ' +
+                       senderEmail + ' (' + senderDomain + '), a different organization. ' +
+                       'The Sender header identifies who actually submitted the message.',
           domainPair: senderPair
         });
       }

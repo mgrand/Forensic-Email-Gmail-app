@@ -137,6 +137,15 @@ describe('splitIndicatorFinding', () => {
       'visually similar letters');
   });
 
+  test('does not split at the period after an initial in a name', () => {
+    const desc = 'The email is signed by "Barrister J. Smith" but was sent ' +
+      'from sender@example.com — the names do not match.';
+    const { finding, remainder } = splitIndicatorFinding(desc);
+    expect(finding).toBe('The email is signed by "Barrister J. Smith" but ' +
+      'was sent from sender@example.com');
+    expect(remainder).toBe('— the names do not match.');
+  });
+
   test('returns the whole description with empty remainder when unsplittable', () => {
     const desc = 'This email requests your password.';
     expect(splitIndicatorFinding(desc))

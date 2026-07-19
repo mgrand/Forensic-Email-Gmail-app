@@ -168,9 +168,9 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
       category:    'Obfuscated Phone Number',
       description: 'Found ' + obfuscatedMatched.length +
                    (obfuscatedMatched.length === 1 ? ' number ' : ' numbers ') +
-                   'where digits are replaced with visually similar letters — a technique ' +
-                   'used to include fake support numbers that bypass automated detection: "' +
-                   obfuscatedMatched.slice(0, 3).join('", "') + '"',
+                   'where digits are replaced with visually similar letters: "' +
+                   obfuscatedMatched.slice(0, 3).join('", "') + '" — a technique ' +
+                   'used to include fake support numbers that bypass automated detection.',
     });
   }
 

@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "Recipient Address Mismatch",
-          "description": "/forwarded through the following third parties[\\s\\S]*relay1@forwarder1\\.net[\\s\\S]*relay2@forwarder2\\.net[\\s\\S]*ultimately delivered to final@markgrand\\.com/"
+          "description": "/addressed to decoy@example\\.com but was ultimately delivered to final@markgrand\\.com after being forwarded through the following third parties[\\s\\S]*relay1@forwarder1\\.net[\\s\\S]*relay2@forwarder2\\.net/"
         }
       ]
     }
