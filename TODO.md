@@ -154,6 +154,22 @@ Speculative improvements and new features not yet committed to a release milesto
       multipart / malformed-header `.eml` fixtures with a "must not throw"
       assertion. Malformed headers are a common crash vector for MIME parsers.
 
+### Content-script lifecycle
+
+- [ ] **Orphan teardown on extension reload/update**: When the extension is
+      reloaded, updated, or re-enabled over a live Gmail tab, the old content
+      script is orphaned — its `chrome.*` APIs are dead but its MutationObservers
+      and risk-button code keep running. The startup injection sweep is therefore
+      restricted to `chrome.runtime.onStartup` (commit `1758103`), so mid-session
+      updates still require a manual Gmail refresh. Enhancement: on initialization,
+      have `content/main.js` dispatch a DOM `CustomEvent` (visible across isolated
+      worlds) that any older copy listens for and responds to by tearing itself
+      down completely — disconnect the state-detector, inline-icons, and
+      risk-button observers, remove the button and sidebar, stop the modifiers.
+      With that in place the sweep can safely run on every service-worker start
+      again, making extension reloads and Web Store updates seamless over open
+      Gmail tabs.
+
 ### Extension packaging
 
 - [ ] **CSP tightening in `manifest.json`**: Pin an explicit
