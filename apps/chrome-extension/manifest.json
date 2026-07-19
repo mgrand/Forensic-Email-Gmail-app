@@ -16,7 +16,7 @@
   "background": {
     "service_worker": "background/service-worker.js"
   },
-  "permissions": ["identity", "storage"],
+  "permissions": ["identity", "storage", "scripting"],
   "host_permissions": [
     "https://mail.google.com/*",
     "https://gmail.googleapis.com/*"

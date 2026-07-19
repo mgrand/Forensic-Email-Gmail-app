@@ -13,6 +13,50 @@ import { getCachedResults, setCachedResult, evictStaleEntries, clearAllCachedEnt
 /* global TRUST_KEYS */
 importScripts(chrome.runtime.getURL('core-bundle.js'));
 
+// ─── Startup content-script injection sweep ────────────────────────────────
+// Chrome injects manifest-declared content scripts only into pages that load
+// after the extension has initialized. At browser startup with session
+// restore, a Gmail tab is often rendered before that happens, so the content
+// script never lands in it and no risk indicators appear until the user
+// refreshes the page. This sweep runs at service-worker top level (every
+// worker start, including cold browser startup) and programmatically injects
+// the content script into any already-open Gmail tab that doesn't have it.
+// The probe checks the marker set by content/main.js so tabs that got the
+// manifest injection are skipped; main.js also guards itself, so a lost race
+// between the probe and a mid-load manifest injection stays harmless.
+async function injectIntoOpenGmailTabs() {
+  let tabs;
+  try {
+    tabs = await chrome.tabs.query({ url: 'https://mail.google.com/*' });
+  } catch (err) {
+    console.warn('[Forensic Email] Gmail tab query failed:', err.message);
+    return;
+  }
+  for (const tab of tabs) {
+    try {
+      const [probe] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        func: () => window.__forensicEmailLoaded === true,
+      });
+      if (probe?.result) continue;
+      await chrome.scripting.insertCSS({
+        target: { tabId: tab.id },
+        files: ['content/inline/inline-icons.css'],
+      });
+      await chrome.scripting.executeScript({
+        target: { tabId: tab.id },
+        files: ['core-bundle.js', 'content/main.js'],
+      });
+      console.log('[Forensic Email] Injected content script into restored Gmail tab', tab.id);
+    } catch (err) {
+      // Discarded or still-loading tabs can't always be scripted; they get the
+      // normal manifest injection when they (re)load, so skipping is safe.
+      console.warn('[Forensic Email] Injection skipped for tab', tab.id, '—', err.message);
+    }
+  }
+}
+injectIntoOpenGmailTabs();
+
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
   evictStaleEntries().catch(() => {});

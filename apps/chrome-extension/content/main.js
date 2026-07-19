@@ -14,6 +14,15 @@ import { handlePopupMessage } from './popup-message-handler.cjs';
 // DETECTION_MODULES and TRUST_KEYS are globals from core-bundle.js (content script).
 /* global DETECTION_MODULES, TRUST_KEYS */
 
+// This script can be injected twice into the same page: once by the
+// manifest's content_scripts entry, and once by the service worker's startup
+// sweep, which covers Gmail tabs restored at browser startup before the
+// extension initialized (the manifest injection never happens for those).
+// Whichever copy runs second must register nothing, or listeners, sidebars,
+// and dots would be duplicated.
+const alreadyLoaded = window.__forensicEmailLoaded === true;
+window.__forensicEmailLoaded = true;
+
 function sendMessage(msg) {
   return new Promise((resolve, reject) => {
     chrome.runtime.sendMessage(msg, response => {
@@ -109,74 +118,74 @@ async function analyzeAndShow(threadId, { reveal = true } = {}) {
   }
 }
 
-// Inbox-list dot click — pops the sidebar with the clicked thread's analysis
-// without opening the email. ANALYZE_THREAD is cache-first, so previously
-// scored threads render instantly. currentThreadId is deliberately NOT set
-// here: the trust-toggle storage listener uses it to drive analyzeAndShow,
-// which starts the pixel/link modifiers — wrong for an email that isn't open.
-setOnDotClick(async (threadId, cellEl) => {
-  const sidebar = ensureSidebar();
-  sidebar.setMode('inbox-list', { anchorEl: cellEl });
-  sidebar.setLoading();
+if (!alreadyLoaded) {
+  // Inbox-list dot click — pops the sidebar with the clicked thread's analysis
+  // without opening the email. ANALYZE_THREAD is cache-first, so previously
+  // scored threads render instantly. currentThreadId is deliberately NOT set
+  // here: the trust-toggle storage listener uses it to drive analyzeAndShow,
+  // which starts the pixel/link modifiers — wrong for an email that isn't open.
+  setOnDotClick(async (threadId, cellEl) => {
+    const sidebar = ensureSidebar();
+    sidebar.setMode('inbox-list', { anchorEl: cellEl });
+    sidebar.setLoading();
 
-  const myToken = ++analysisToken;
-  try {
-    const response = await sendMessage({ type: 'ANALYZE_THREAD', threadId });
-    if (myToken !== analysisToken) return;
-    if (!response) {
-      sidebar.setError('Empty response from analyzer.');
-    } else if (response.status === 'error') {
-      sidebar.setError(response.message || 'Analyzer reported an error.');
-    } else if (response.result) {
-      sidebar.setResult(response.result);
-    } else {
-      sidebar.setError('Unexpected response from analyzer.');
+    const myToken = ++analysisToken;
+    try {
+      const response = await sendMessage({ type: 'ANALYZE_THREAD', threadId });
+      if (myToken !== analysisToken) return;
+      if (!response) {
+        sidebar.setError('Empty response from analyzer.');
+      } else if (response.status === 'error') {
+        sidebar.setError(response.message || 'Analyzer reported an error.');
+      } else if (response.result) {
+        sidebar.setResult(response.result);
+      } else {
+        sidebar.setError('Unexpected response from analyzer.');
+      }
+    } catch (err) {
+      if (myToken !== analysisToken) return;
+      sidebar.setError(err.message);
     }
-  } catch (err) {
-    if (myToken !== analysisToken) return;
-    sidebar.setError(err.message);
-  }
-});
+  });
 
-onStateChange(({ state, threadId }) => {
-  if (state === STATE.EMAIL_OPEN) {
-    stopInlineIcons();
-    // Snap the sidebar back to its top-right placement before the
-    // currentThreadId guard so that opening the same thread that was just
-    // inspected via an inbox-dot click still re-anchors correctly.
-    if (sidebarApi) sidebarApi.setMode('email-open');
-    if (threadId === currentThreadId) return;
-    currentThreadId = threadId;
-    stopPixelRemover();
-    stopLinkRewriter();
-    // Opening an email shows only the minimized button by default; the card is
-    // prepared but stays hidden until the user clicks the button.
-    analyzeAndShow(threadId, { reveal: false });
-  } else if (state === STATE.INBOX_LIST) {
-    stopPixelRemover();
-    stopLinkRewriter();
-    currentThreadId = null;
-    analysisToken++;
-    hideRiskButton();
-    if (sidebarApi) sidebarApi.hide();
-    startInlineIcons();
-  } else {
-    stopInlineIcons();
-    stopPixelRemover();
-    stopLinkRewriter();
-    currentThreadId = null;
-    analysisToken++;
-    hideRiskButton();
-    if (sidebarApi) sidebarApi.hide();
-  }
-});
+  onStateChange(({ state, threadId }) => {
+    if (state === STATE.EMAIL_OPEN) {
+      stopInlineIcons();
+      // Snap the sidebar back to its top-right placement before the
+      // currentThreadId guard so that opening the same thread that was just
+      // inspected via an inbox-dot click still re-anchors correctly.
+      if (sidebarApi) sidebarApi.setMode('email-open');
+      if (threadId === currentThreadId) return;
+      currentThreadId = threadId;
+      stopPixelRemover();
+      stopLinkRewriter();
+      // Opening an email shows only the minimized button by default; the card is
+      // prepared but stays hidden until the user clicks the button.
+      analyzeAndShow(threadId, { reveal: false });
+    } else if (state === STATE.INBOX_LIST) {
+      stopPixelRemover();
+      stopLinkRewriter();
+      currentThreadId = null;
+      analysisToken++;
+      hideRiskButton();
+      if (sidebarApi) sidebarApi.hide();
+      startInlineIcons();
+    } else {
+      stopInlineIcons();
+      stopPixelRemover();
+      stopLinkRewriter();
+      currentThreadId = null;
+      analysisToken++;
+      hideRiskButton();
+      if (sidebarApi) sidebarApi.hide();
+    }
+  });
 
-// ─── Settings / trust propagation ───────────────────────────────────────────
-// When the options page changes module settings or trust state, re-analyze
-// the currently open email so the sidebar reflects the new configuration
-// without requiring the user to navigate away and back.
-{
-  const moduleKeys   = new Set(DETECTION_MODULES.map(m => m.key));
+  // ─── Settings / trust propagation ─────────────────────────────────────────
+  // When the options page changes module settings or trust state, re-analyze
+  // the currently open email so the sidebar reflects the new configuration
+  // without requiring the user to navigate away and back.
+  const moduleKeys    = new Set(DETECTION_MODULES.map(m => m.key));
   const trustPrefixes = Object.values(TRUST_KEYS);
 
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -208,26 +217,26 @@ onStateChange(({ state, threadId }) => {
       if (sidebarApi) sidebarApi.setModifications({ pixelsRemoved: 0, linksRewritten: 0 });
     }
   });
-}
 
-// ─── Popup-originated messages (popup → content script) ────────────────────
-// The popup uses chrome.tabs.sendMessage to drive context-aware actions.
-// Returning true keeps the channel open so the async reply lands.
-chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
-  const result = handlePopupMessage(message, {
-    getViewState:     getCurrentState,
-    isSidebarVisible: () => !!sidebarApi && sidebarApi.isVisible(),
-    refreshInbox: async () => {
-      await sendMessage({ type: 'CLEAR_CACHE_ALL' });
-      resetAllRowsAndReprocess();
-    },
+  // ─── Popup-originated messages (popup → content script) ───────────────────
+  // The popup uses chrome.tabs.sendMessage to drive context-aware actions.
+  // Returning true keeps the channel open so the async reply lands.
+  chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+    const result = handlePopupMessage(message, {
+      getViewState:     getCurrentState,
+      isSidebarVisible: () => !!sidebarApi && sidebarApi.isVisible(),
+      refreshInbox: async () => {
+        await sendMessage({ type: 'CLEAR_CACHE_ALL' });
+        resetAllRowsAndReprocess();
+      },
+    });
+    if (result === null) return false;
+    Promise.resolve(result)
+      .then(sendResponse)
+      .catch(err => sendResponse({ status: 'error', message: err.message }));
+    return true;
   });
-  if (result === null) return false;
-  Promise.resolve(result)
-    .then(sendResponse)
-    .catch(err => sendResponse({ status: 'error', message: err.message }));
-  return true;
-});
 
-console.log('[Forensic Email] Content script loaded on:', window.location.href);
-startStateDetector();
+  console.log('[Forensic Email] Content script loaded on:', window.location.href);
+  startStateDetector();
+}
