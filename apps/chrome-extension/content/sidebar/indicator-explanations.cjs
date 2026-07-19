@@ -20,10 +20,12 @@ const INDICATOR_EXPLANATIONS = {
   // ── Authentication ────────────────────────────────────────────────────────
 
   'No Authentication Headers':
-    'Mail servers normally attach the results of three identity checks ' +
-    '(SPF, DKIM, and DMARC) to every message they deliver. This email ' +
-    'arrived with no authentication results at all, so nothing confirms ' +
-    'the sender is who they claim to be.',
+    'Legitimate mail services stamp every message with the results of ' +
+    'identity checks (SPF, DKIM, and DMARC) that verify it really came ' +
+    'from the address shown. This message has none of those stamps. That ' +
+    'can happen with mail from small or misconfigured servers, but it ' +
+    'also means a forged sender address would go undetected. Treat the ' +
+    'sender\'s identity as unverified.',
 
   'SPF Failure':
     'SPF (Sender Policy Framework) is a public list, published by each ' +

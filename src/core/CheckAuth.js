@@ -134,7 +134,7 @@ function checkAuthentication(headers, from) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'No Authentication Headers',
-      description: 'No email authentication results were found. The standard checks that verify a sender\'s identity (SPF, DKIM, and DMARC) may have been bypassed.'
+      description: 'This email carries no record of the standard sender-identity checks (SPF, DKIM, and DMARC), so there is no way to confirm the sender is who they claim to be.'
     });
     return indicators;
   }
