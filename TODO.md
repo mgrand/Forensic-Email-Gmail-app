@@ -35,7 +35,10 @@ production requires Google verification (~4–8 weeks). See
 - [x] Reword "DKIM Missing" indicator — needs clarification
 - [x] Reword "DMARC Not Configured" indicator — needs clarification
 - [x] Reword "Complete Authentication Failure" indicator — needs editing
-- [ ] Investigate adding documentation links to indicator descriptions
+- [x] Investigate adding documentation links to indicator descriptions — concluded:
+      link belongs in the ⓘ popover, not the core description strings (those are
+      shared with the CLI and must stay plain text). See the "Learn more links"
+      entry under Ideas Backlog → Sidebar UX for the implementation task.
 - [ ] Reword "IP Address Links" indicator — needs clarification
 - [ ] Reword "Homograph / Punycode Domains" indicator — needs clarification
 - [ ] Reword "Redirect Tracking URLs" indicator — needs clarification
@@ -108,6 +111,17 @@ Speculative improvements and new features not yet committed to a release milesto
 
 ### Sidebar UX
 
+- [ ] **Learn more links per indicator**: Add an `INDICATOR_DOC_LINKS` table
+      (per-category URL) alongside `INDICATOR_EXPLANATIONS` in
+      `indicator-explanations.cjs`, and have `buildExplanationPanel` in
+      `sidebar.js` append a "Learn more →" anchor (`target="_blank"
+      rel="noopener"`) when a URL exists for the category. Point URLs at a
+      new "Indicator reference" page on forensic-email.markgrand.com with
+      one heading per category (new Google Sites auto-generates heading
+      anchors, so per-category deep links work). The approved popover texts
+      from the beta reword pass can seed the page content. A user-initiated
+      click preserves the no-data-leaves-your-machine posture — just never
+      prefetch.
 - [x] **Learn-more popovers per indicator**: Done — the risk card now has a
       "Hide explanations" compact mode; each indicator gets a ⓘ popover with a
       per-category "What this means" text (see
