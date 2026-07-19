@@ -86,6 +86,9 @@
 .fe-summary {
   margin: 4px 0 0;
   color: #3c4043;
+  /* Summaries are multi-line: a lead sentence followed by "• Category" bullet
+     lines. Honor the newlines so the bullets don't collapse inline. */
+  white-space: pre-line;
 }
 
 .fe-status {
@@ -124,6 +127,10 @@
 .fe-indicator-body {
   margin: 0;
   word-break: break-word;
+  /* Some descriptions embed newline-separated "• item" bullet lines (e.g.
+     Anchor Text Mismatch, Redirect Tracking URLs). Honor the newlines so the
+     bullets don't collapse into the sentence. */
+  white-space: pre-line;
 }
 
 .fe-badge {
