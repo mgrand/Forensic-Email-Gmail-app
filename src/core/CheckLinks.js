@@ -285,7 +285,7 @@ function checkLinks(links, trustState, fromDomain) {
     indicators.push({
       module: 'Link Analysis', severity: 'medium',
       category: 'Homograph / Punycode Domains',
-      description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' ' + _agree(punycodeLinks.length, 'uses', 'use') + ' domain names with special international characters — a technique that can make a fake site look identical to a real one in your browser\'s address bar.'
+      description: punycodeLinks.length + ' ' + _plural(punycodeLinks.length, 'link') + ' ' + _agree(punycodeLinks.length, 'uses', 'use') + ' look-alike international characters in the website name — a trick that can make a fake web address appear identical to a real one.'
     });
   }
   anchorMismatchResult.indicators.forEach(function(ind) { indicators.push(ind); });

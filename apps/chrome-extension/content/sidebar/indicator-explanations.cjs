@@ -235,10 +235,12 @@ const INDICATOR_EXPLANATIONS = {
     'a standard way to disguise a malicious address.',
 
   'Homograph / Punycode Domains':
-    'One or more links use internationalized domain names, which can ' +
-    'contain characters visually identical to ordinary letters. A link ' +
-    'that looks like a familiar site may actually lead somewhere ' +
-    'completely different.',
+    'Some letters from other alphabets look exactly like ordinary ones. ' +
+    'The Cyrillic \'а\' in \'аpple.com\' is a different letter from the ' +
+    'Latin \'a\' — and a completely different website. These links use ' +
+    'such characters, a classic trick for imitating well-known ' +
+    'addresses. Don\'t trust your eyes here: the link may not go where ' +
+    'it appears to go.',
 
   'Excessive Subdomains':
     'One or more links bury the real destination under a long chain of ' +
