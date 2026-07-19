@@ -18,12 +18,23 @@ importScripts(chrome.runtime.getURL('core-bundle.js'));
 // after the extension has initialized. At browser startup with session
 // restore, a Gmail tab is often rendered before that happens, so the content
 // script never lands in it and no risk indicators appear until the user
-// refreshes the page. This sweep runs at service-worker top level (every
-// worker start, including cold browser startup) and programmatically injects
-// the content script into any already-open Gmail tab that doesn't have it.
-// The probe checks the marker set by content/main.js so tabs that got the
-// manifest injection are skipped; main.js also guards itself, so a lost race
-// between the probe and a mid-load manifest injection stays harmless.
+// refreshes the page. On chrome.runtime.onStartup this sweep programmatically
+// injects the content script into any already-open Gmail tab that doesn't
+// have it.
+//
+// The sweep runs ONLY at browser startup — never on ordinary service-worker
+// restarts. When the worker starts because the extension was reloaded,
+// updated, or re-enabled over a live Gmail tab, the previous content script
+// is orphaned in the page: its chrome.* APIs are dead but its DOM observers
+// and risk-button code are still running, and its loaded-marker lives in the
+// old isolated world where the new context's probe cannot see it. Injecting
+// a fresh copy alongside that orphan makes the two fight over the risk-
+// button element (the orphan repaints it gray, the live copy repaints it the
+// risk color, each repaint retriggering the other's MutationObserver — a
+// continuous flash). At browser startup no orphan can exist, so injecting is
+// safe. The probe skips tabs that already got the manifest injection;
+// main.js also guards itself, so a lost race between the probe and a
+// mid-load manifest injection stays harmless.
 async function injectIntoOpenGmailTabs() {
   let tabs;
   try {
@@ -55,7 +66,6 @@ async function injectIntoOpenGmailTabs() {
     }
   }
 }
-injectIntoOpenGmailTabs();
 
 chrome.runtime.onInstalled.addListener(() => {
   console.log('[Forensic Email] Extension installed.');
@@ -64,6 +74,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 chrome.runtime.onStartup.addListener(() => {
+  injectIntoOpenGmailTabs();
   evictStaleEntries().catch(() => {});
   refreshTrustHash().catch(() => {});
 });
