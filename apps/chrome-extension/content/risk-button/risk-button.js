@@ -20,11 +20,17 @@
 // The ONLY dependency on Gmail's (obfuscated, volatile) DOM is finding the
 // pagination anchor — that knowledge is isolated in findPaginationAnchor()
 // below. Everything else (the element, its styling, show/hide) is self-owned.
-// Resilience provisions: a locale-independent text-pattern primary anchor, a
-// fixed top-right graceful-degradation fallback so the button never disappears
-// if Gmail restructures its toolbar, defensive try/catch so an unexpected DOM
-// shape can never crash the content script, and a one-time console warning when
-// the fallback is used so selector drift is noticeable.
+// Resilience provisions: two locale-independent anchors tried in order (Tier 1,
+// the "n of m" text pattern; Tier 2, the per-email navigation arrows), a fixed
+// top-right graceful-degradation fallback so the button never disappears if
+// Gmail restructures its toolbar, defensive try/catch so an unexpected DOM shape
+// can never crash the content script, and a one-time console warning when the
+// fallback is used so selector drift is noticeable.
+//
+// Tier 2 exists because after a page refresh with an email open, Gmail renders
+// the "Newer"/"Older" navigation arrows but omits the "n of m" text entirely —
+// so Tier 1 finds nothing. In that state the button anchors to the LEFT of the
+// "<" (Newer) arrow instead.
 
 import { RISK_COLOR, RISK_COLOR_FALLBACK, readableTextColor } from '../shared-risk-colors.cjs';
 import { looksLikePaginationText } from './pagination-anchor.cjs';
@@ -135,10 +141,72 @@ function findByText() {
   return null;
 }
 
-// Returns the element to insert the button *before*, or null if none found.
+// Tier 2: after a refresh with an email open, Gmail renders the per-email
+// navigation arrows (◀ ▶, "Newer"/"Older") but omits the "n of m" text, so
+// Tier 1 finds nothing. Anchor to the LEFT ("Newer") arrow instead. Located
+// structurally, with NO dependence on the localized "Newer"/"Older" labels
+// (consistent with Tier 1's locale independence): within the message-view
+// toolbar (div[gh="tm"] — a stable, non-obfuscated semantic marker), find the
+// isolated pair of small, square, icon-only <div role=button> siblings whose
+// parent holds nothing but that pair (plus, optionally, the pagination-text
+// span). That "only children" rule is what tells the arrows apart from the
+// message action-button row (many buttons) and the search box's input-tools
+// pair (which are <a>, and sit further right). Returns the left arrow of the
+// rightmost such pair. Only runs when Tier 1 misses, so the query is infrequent.
+const NAV_ARROW_MIN_PX = 12;             // arrows are small square icon buttons…
+const NAV_ARROW_MAX_PX = 40;             // …roughly 20px each in current Gmail
+const NAV_ARROW_SQUARE_TOLERANCE_PX = 10;// |width − height| must stay under this
+const NAV_ARROW_ROW_TOLERANCE_PX = 6;    // the pair sits on one row (similar top)
+const NAV_ARROW_ADJACENT_GAP_PX = 30;    // max horizontal gap between the pair
+
+function isNavArrowButton(el) {
+  if (el.tagName !== 'DIV' || el.getAttribute('role') !== 'button') return false;
+  if ((el.textContent || '').trim().length !== 0) return false;   // icon-only
+  if (!isDisplayed(el)) return false;
+  const r = el.getBoundingClientRect();
+  return r.width  >= NAV_ARROW_MIN_PX && r.width  <= NAV_ARROW_MAX_PX &&
+         r.height >= NAV_ARROW_MIN_PX && r.height <= NAV_ARROW_MAX_PX &&
+         Math.abs(r.width - r.height) <= NAV_ARROW_SQUARE_TOLERANCE_PX;
+}
+
+function findNavArrowAnchor() {
+  const toolbar = document.querySelector('div[gh="tm"]');
+  if (!toolbar) return null;
+  let bestLeftArrow = null;
+  let bestLeftPx = -Infinity;
+  const seenParents = new Set();
+  for (const btn of toolbar.querySelectorAll('[role="button"]')) {
+    const parent = btn.parentElement;
+    if (!parent || seenParents.has(parent)) continue;
+    seenParents.add(parent);
+    const arrows = Array.prototype.filter.call(parent.children, isNavArrowButton);
+    if (arrows.length !== 2) continue;
+    // The container must hold nothing but the arrow pair, save for the optional
+    // pagination-text span — this is what separates the arrows from the message
+    // action-button row and other multi-button toolbar clusters.
+    const extras = Array.prototype.filter.call(
+      parent.children,
+      (c) => !arrows.includes(c) && (c.textContent || '').trim().length > 0
+    );
+    if (extras.length > 1) continue;
+    arrows.sort((a, b) => a.getBoundingClientRect().left - b.getBoundingClientRect().left);
+    const [left, right] = arrows;
+    const rl = left.getBoundingClientRect();
+    const rr = right.getBoundingClientRect();
+    if (Math.abs(rl.top - rr.top) > NAV_ARROW_ROW_TOLERANCE_PX) continue;
+    if (rr.left - rl.right > NAV_ARROW_ADJACENT_GAP_PX) continue;
+    // Prefer the rightmost qualifying pair — the nav arrows live at the far
+    // right of the toolbar, past the action buttons.
+    if (rl.left > bestLeftPx) { bestLeftArrow = left; bestLeftPx = rl.left; }
+  }
+  return bestLeftArrow;
+}
+
+// Returns the element to place the button to the left of, or null if none
+// found. Tier 1 (the "n of m" text) then Tier 2 (the "<" navigation arrow).
 // Isolated so a future Gmail change is a one-function fix.
 function findPaginationAnchor() {
-  return findByText();
+  return findByText() || findNavArrowAnchor();
 }
 
 // ── Placement (fixed overlay — never mutates Gmail's DOM) ───────────────────
