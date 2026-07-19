@@ -134,7 +134,7 @@ function checkAuthentication(headers, from) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'No Authentication Headers',
-      description: 'This email carries no record of the standard sender-identity checks (SPF, DKIM, and DMARC), so there is no way to confirm the sender is who they claim to be.'
+      description: 'No sender-identity checks recorded — this email carries no record of the standard checks (SPF, DKIM, and DMARC), so there is no way to confirm the sender is who they claim to be.'
     });
     return indicators;
   }
@@ -167,7 +167,7 @@ function checkAuthentication(headers, from) {
     indicators.push({
       module: 'Authentication', severity: 'medium',
       category: 'DKIM Missing',
-      description: 'No DKIM signature was found. The sender\'s domain does not digitally sign its outgoing mail, so there is no way to verify this email came from them and wasn\'t altered.'
+      description: 'No DKIM digital signature — there is no way to confirm this email really came from the sender\'s domain or that its content wasn\'t changed along the way.'
     });
   } else if (_seenInAuth(/dkim=pass/) && !_seenInAuth(/dmarc=pass/)) {
     // One or more DKIM signatures passed, but DMARC did not independently verify

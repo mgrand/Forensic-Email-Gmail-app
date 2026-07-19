@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "DKIM Missing",
-          "description": "/No DKIM signature/"
+          "description": "/No DKIM digital signature/"
         }
       ]
     }

@@ -46,10 +46,12 @@ const INDICATOR_EXPLANATIONS = {
     'it was sent, or was never signed by the real domain.',
 
   'DKIM Missing':
-    'DKIM (DomainKeys Identified Mail) is a digital signature that proves ' +
-    'a message really came from its claimed domain and arrived unaltered. ' +
-    'Most legitimate senders sign their mail, so a missing signature ' +
-    'removes an important proof of authenticity.',
+    'DKIM (DomainKeys Identified Mail) works like a tamper-evident seal: ' +
+    'the sender\'s mail service signs each outgoing message, proving it ' +
+    'came from that domain and arrived unchanged. This message has no ' +
+    'seal. Some smaller senders still don\'t sign their mail, but without ' +
+    'a signature a forged or altered message would look no different from ' +
+    'a real one.',
 
   'DKIM Unaligned Signing Domain':
     'The message carries a valid digital signature, but it was applied by ' +
