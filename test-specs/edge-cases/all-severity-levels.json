@@ -4,7 +4,7 @@
   "modules": {
     "auth": {
       "indicators": [
-        { "severity": "critical", "description": "SPF, DKIM, and DMARC all fail" }
+        { "severity": "critical", "description": "All sender-identity checks failed" }
       ]
     },
     "urgency": {

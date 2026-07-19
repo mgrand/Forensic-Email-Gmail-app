@@ -71,9 +71,12 @@ const INDICATOR_EXPLANATIONS = {
     'mail in its name with a better chance of reaching an inbox.',
 
   'Complete Authentication Failure':
-    'Every standard email identity check (SPF, DKIM, and DMARC) failed, ' +
-    'and the domain\'s own policy says such mail should be rejected. ' +
-    'Treat both the sender identity and the contents as untrustworthy.',
+    'Every standard identity check failed at once: the sending server ' +
+    'isn\'t authorized for this domain (SPF), the message\'s ' +
+    'tamper-evident seal is invalid (DKIM), and the domain\'s own rules ' +
+    'say mail like this should be rejected (DMARC). Legitimate mail ' +
+    'almost never fails all three. Do not trust the sender, the links, ' +
+    'or the attachments in this message.',
 
   'Multiple From Addresses':
     'A legitimate email has exactly one address in its From header. More ' +

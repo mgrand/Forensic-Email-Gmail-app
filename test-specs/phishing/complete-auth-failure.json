@@ -7,7 +7,7 @@
         { "severity": "high", "category": "SPF Failure" },
         { "severity": "high", "category": "DKIM Failure" },
         { "severity": "high", "category": "DMARC Failure" },
-        { "severity": "critical", "category": "Complete Authentication Failure", "description": "not who it appears to be from" }
+        { "severity": "critical", "category": "Complete Authentication Failure", "description": "All sender-identity checks failed" }
       ]
     }
   }

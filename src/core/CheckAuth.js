@@ -227,8 +227,8 @@ function checkAuthentication(headers, from) {
     indicators.push({
       module: 'Authentication', severity: 'critical',
       category: 'Complete Authentication Failure',
-      description: 'SPF, DKIM, and DMARC all failed, and the sender domain\'s own policy explicitly declares that emails like this one should be rejected. '
-        + 'You should assume this email is not who it appears to be from, and that its contents may not be authentic.'
+      description: 'All sender-identity checks failed — SPF, DKIM, and DMARC each rejected this message, and the sender domain\'s own policy says mail like this should be discarded. '
+        + 'Assume the sender address is forged and the contents are not to be trusted.'
     });
   }
 
