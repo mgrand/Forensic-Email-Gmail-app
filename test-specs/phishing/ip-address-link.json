@@ -7,7 +7,7 @@
         {
           "severity": "high",
           "category": "IP Address Links",
-          "description": "/raw IP address/"
+          "description": "/bare numeric internet address/"
         }
       ]
     }

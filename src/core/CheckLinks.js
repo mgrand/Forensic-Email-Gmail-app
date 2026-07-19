@@ -271,7 +271,7 @@ function checkLinks(links, trustState, fromDomain) {
     indicators.push({
       module: 'Link Analysis', severity: 'high',
       category: 'IP Address Links',
-      description: ipLinks.length + ' ' + _plural(ipLinks.length, 'link') + ' ' + _agree(ipLinks.length, 'points', 'point') + ' directly to a raw IP address instead of a named domain. Legitimate services rarely do this.'
+      description: ipLinks.length + ' ' + _plural(ipLinks.length, 'link') + ' ' + _agree(ipLinks.length, 'points', 'point') + ' to a bare numeric internet address (like http://203.0.113.5) instead of a named website. Legitimate services almost never do this.'
     });
   }
   if (shortenerLinks.length > 0) {

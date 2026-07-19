@@ -223,10 +223,11 @@ const INDICATOR_EXPLANATIONS = {
   // ── Link Analysis ─────────────────────────────────────────────────────────
 
   'IP Address Links':
-    'One or more links point to a raw numeric internet address (like ' +
-    'http://203.0.113.5) instead of a named website. Legitimate services ' +
-    'almost never do this; attackers do it to avoid registering a ' +
-    'traceable domain.',
+    'Every legitimate website has a name, like amazon.com. A link that ' +
+    'goes straight to the underlying numbers — for example ' +
+    'http://203.0.113.5 — skips the naming system entirely. Attackers do ' +
+    'this to avoid registering a traceable website name and to slip past ' +
+    'blocklists. Treat these links as dangerous and do not click them.',
 
   'URL Shorteners':
     'Shortened links (bit.ly and similar) hide their true destination ' +

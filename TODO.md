@@ -39,7 +39,7 @@ production requires Google verification (~4–8 weeks). See
       link belongs in the ⓘ popover, not the core description strings (those are
       shared with the CLI and must stay plain text). See the "Learn more links"
       entry under Ideas Backlog → Sidebar UX for the implementation task.
-- [ ] Reword "IP Address Links" indicator — needs clarification
+- [x] Reword "IP Address Links" indicator — needs clarification
 - [ ] Reword "Homograph / Punycode Domains" indicator — needs clarification
 - [ ] Reword "Redirect Tracking URLs" indicator — needs clarification
 - [ ] Reword "Urgency Tactics" indicator — needs clarification
