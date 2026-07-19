@@ -11,12 +11,23 @@ import { buildRiskIconSvg, riskTooltip } from '../shared-risk-icons.cjs';
 const SEEN_ATTR    = 'data-fe-seen';   // value = threadId, marks rows already processed
 const MAX_CONCURRENT = 4;
 
+// Bounded retry for transient analysis failures (network still down during
+// browser startup, Gmail 429/5xx, service worker unreachable). Each thread
+// gets at most MAX_ANALYZE_ATTEMPTS total tries; failed threads are collected
+// and requeued together in one delayed pass rather than immediately, so a
+// cold-start burst of failures doesn't hammer the API while it's unhappy.
+const MAX_ANALYZE_ATTEMPTS = 2;
+const RETRY_DELAY_MS       = 15000;
+
 let active        = false;
 let observer      = null;
 let debounceTimer = null;
 const pendingQueue = []; // thread IDs awaiting analysis
 let inFlight      = 0;
 const inFlightSet = new Set();  // thread IDs currently being analyzed
+const failCounts   = new Map(); // threadId → failed attempts so far
+const retryPending = new Set(); // thread IDs awaiting the delayed retry pass
+let retryTimer     = null;
 
 let onDotClick           = null;  // callback registered by main.js
 let clickListenerAttached = false;
@@ -154,23 +165,61 @@ async function drainQueue() {
   }
 }
 
+// Records a failed attempt and, while the per-thread attempt budget lasts,
+// books the thread onto the shared delayed retry pass. Returns false once the
+// budget is exhausted so the caller can clear the dot and give up.
+function scheduleRetry(threadId) {
+  const attempts = (failCounts.get(threadId) || 0) + 1;
+  if (attempts >= MAX_ANALYZE_ATTEMPTS) return false;
+  failCounts.set(threadId, attempts);
+  retryPending.add(threadId);
+  if (!retryTimer) retryTimer = setTimeout(runRetryPass, RETRY_DELAY_MS);
+  return true;
+}
+
+function runRetryPass() {
+  retryTimer = null;
+  const threadIds = [...retryPending];
+  retryPending.clear();
+  if (!active) return;
+  for (const threadId of threadIds) {
+    if (inFlightSet.has(threadId)) continue;
+    if (!findRow(threadId)) continue;
+    pendingQueue.push(threadId);
+  }
+  drainQueue();
+}
+
 async function analyzeThread(threadId) {
   inFlightSet.add(threadId);
+  let riskRating = null;
+  let retryable  = false;
   try {
     const response = await sendMessage({ type: 'ANALYZE_THREAD', threadId });
-    const row = findRow(threadId);
-    if (!row) return;
     if (response?.status === 'ok' && response.result?.riskRating) {
-      setDotOnRow(row, response.result.riskRating);
+      riskRating = response.result.riskRating;
     } else {
-      clearDotCell(row);
+      retryable = response?.status === 'error' && response.retryable === true;
     }
   } catch {
-    const row = findRow(threadId);
-    if (row) clearDotCell(row);
+    // No response at all — service worker unreachable, the classic
+    // still-booting failure. Always worth one retry.
+    retryable = true;
   } finally {
     inFlightSet.delete(threadId);
   }
+
+  const row = findRow(threadId);
+  if (riskRating) {
+    failCounts.delete(threadId);
+    if (row) setDotOnRow(row, riskRating);
+    return;
+  }
+  // Keep the pulsing dot in place while a retry is booked; it becomes a real
+  // dot or gets cleared when the retry resolves.
+  if (retryable && row && scheduleRetry(threadId)) return;
+  failCounts.delete(threadId);
+  if (row) clearDotCell(row);
 }
 
 // Walks every SEEN row and resets the ones whose dot has gone missing or is
@@ -180,13 +229,14 @@ async function analyzeThread(threadId) {
 // the <tr> itself survives — so without this sweep, processRows would skip
 // those rows permanently and they'd stay dot-less until a full page refresh.
 // Runs on every processRows pass to catch in-inbox mutations, not just on
-// startInlineIcons. Rows whose analysis is still in flight are left alone so
-// the response can land.
+// startInlineIcons. Rows whose analysis is still in flight — or booked on the
+// delayed retry pass — are left alone so the response (or retry) can land.
 function _resetIncompleteRows() {
   const rows = document.querySelectorAll('tr[' + SEEN_ATTR + ']');
   for (const row of rows) {
     const tid = row.getAttribute(SEEN_ATTR);
     if (inFlightSet.has(tid)) continue;
+    if (retryPending.has(tid)) continue;
     const dot = row.querySelector('.fe-risk-dot');
     const isComplete = dot && !dot.classList.contains('fe-risk-dot-analyzing');
     if (!isComplete) {
@@ -273,6 +323,13 @@ export function stopInlineIcons() {
   active = false;
   pendingQueue.length = 0;
   clearTimeout(debounceTimer);
+  // Drop retry bookkeeping — rows still pulsing are recovered from scratch by
+  // _resetIncompleteRows on the next startInlineIcons, with a fresh attempt
+  // budget.
+  clearTimeout(retryTimer);
+  retryTimer = null;
+  retryPending.clear();
+  failCounts.clear();
 }
 
 // Strips SEEN_ATTR + dot cells from every row and re-runs processRows so the
@@ -283,6 +340,10 @@ export function resetAllRowsAndReprocess() {
   if (!active) return;
   pendingQueue.length = 0;
   inFlightSet.clear();
+  clearTimeout(retryTimer);
+  retryTimer = null;
+  retryPending.clear();
+  failCounts.clear();
   for (const row of document.querySelectorAll('tr[' + SEEN_ATTR + ']')) {
     row.removeAttribute(SEEN_ATTR);
     clearDotCell(row);

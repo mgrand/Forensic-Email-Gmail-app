@@ -160,13 +160,25 @@ async function handleMessage(message) {
   }
 }
 
+// Classifies a failure for the content script's bounded retry (inline inbox
+// dots). Only genuinely transient failures report retryable: Gmail rate
+// limiting (429), Gmail server errors (5xx), and network unavailability
+// (fetch's "Failed to fetch", typical while the machine is still coming up
+// after browser startup). Everything else — auth failures, other HTTP 4xx,
+// analyzer errors — would fail identically on retry, so retrying only burns
+// API quota.
+function isTransientError(err) {
+  if (typeof err.code === 'number') return err.code === 429 || err.code >= 500;
+  return /failed to fetch|network/i.test(err.message || '');
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   console.log('[Forensic Email] Service worker received message:', message.type);
   handleMessage(message)
     .then(sendResponse)
     .catch(err => {
       console.error('[Forensic Email] handleMessage failed for', message.type, err);
-      sendResponse({ status: 'error', message: err.message });
+      sendResponse({ status: 'error', message: err.message, retryable: isTransientError(err) });
     });
   return true;
 });

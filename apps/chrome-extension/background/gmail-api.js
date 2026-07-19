@@ -1,7 +1,9 @@
 'use strict';
 
 // Fetches the full RFC 822 message, base64url-encoded, from the Gmail REST API.
-// Throws an error with code 401 on authentication failure so callers can retry.
+// HTTP errors carry the status in err.code: 401 lets callers refresh the token
+// and retry; the service worker uses other codes to classify transient
+// failures (429/5xx) for the inline-icon retry pass.
 export async function fetchRawMessage(messageId, token) {
   const url =
     'https://gmail.googleapis.com/gmail/v1/users/me/messages/' +
@@ -13,7 +15,11 @@ export async function fetchRawMessage(messageId, token) {
     err.code = 401;
     throw err;
   }
-  if (!res.ok) throw new Error('Gmail API error: ' + res.status);
+  if (!res.ok) {
+    const err = new Error('Gmail API error: ' + res.status);
+    err.code = res.status;
+    throw err;
+  }
   const data = await res.json();
   return data.raw;
 }
@@ -30,7 +36,11 @@ export async function fetchLatestMessageId(threadId, token) {
     err.code = 401;
     throw err;
   }
-  if (!res.ok) throw new Error('Gmail API error: ' + res.status);
+  if (!res.ok) {
+    const err = new Error('Gmail API error: ' + res.status);
+    err.code = res.status;
+    throw err;
+  }
   const data = await res.json();
   const messages = data.messages || [];
   if (messages.length === 0) throw new Error('Thread contains no messages');
