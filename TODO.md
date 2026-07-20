@@ -42,10 +42,10 @@ production requires Google verification (~4–8 weeks). See
 - [x] Reword "IP Address Links" indicator — needs clarification
 - [x] Reword "Homograph / Punycode Domains" indicator — needs clarification
 - [x] Reword "Redirect Tracking URLs" indicator — needs clarification
-- [ ] Reword "Urgency Tactics" indicator — needs clarification
-- [ ] Reword "Threats & Intimidation" indicator — needs clarification
-- [ ] Reword "Prize / Lottery Scam" indicator — needs clarification
-- [ ] Reword "Fear / Security Alert" indicator — needs clarification
+- [x] Reword "Urgency Tactics" indicator — needs clarification
+- [x] Reword "Threats & Intimidation" indicator — needs clarification
+- [x] Reword "Prize / Lottery Scam" indicator — needs clarification
+- [x] Reword "Fear / Security Alert" indicator — needs clarification
 - [ ] Reword "Password Request" indicator — needs clarification
 - [ ] Reword "SSN Request" indicator — needs clarification
 - [ ] Reword "Credit / Debit Card Request" indicator — needs clarification

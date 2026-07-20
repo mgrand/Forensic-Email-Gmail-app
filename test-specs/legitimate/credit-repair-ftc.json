@@ -13,7 +13,7 @@
     },
     "urgency": {
       "indicators": [
-        { "severity": "high", "category": "Threats & Intimidation", "description": "meant to coerce you into acting quickly" }
+        { "severity": "high", "category": "Threats & Intimidation", "description": "wording that warns of consequences" }
       ],
       "absentCategories": ["Urgency Tactics", "Prize / Lottery Scam", "Weak Urgency Signals", "Fear / Security Alert"]
     },

@@ -83,13 +83,13 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
       weights:  BAYES_URGENCY_TACTICS_WEIGHTS,
       label:    'Urgency Tactics',
       severity: 'medium',
-      context:  'intended to rush you',
+      description: 'High-pressure wording — the language leans on deadlines and act-now demands to rush you into clicking before you have time to think.',
     },
     {
       weights:  BAYES_PRIZE_SCAM_WEIGHTS,
       label:    'Prize / Lottery Scam',
       severity: 'medium',
-      context:  'typical of prize or lottery scams',
+      description: 'Prize-scam wording — the classic "you have won, act now to claim it" pattern, which typically ends in an advance fee or a request for your personal details.',
       // Deduplicate tokens so that legitimate contest-winner announcements
       // (which may say "congratulations" and "winner" multiple times) cannot
       // reach threshold purely by repetition.  Real scam signals — "you have
@@ -101,7 +101,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
       weights:   BAYES_FAKE_ORDER_WEIGHTS,
       label:     'Fake Order Bait',
       severity:  'low',
-      context:   'typical of fake order or transaction confirmation scams designed to prompt a click',
+      description: 'Detected language typical of fake order or transaction confirmation scams designed to prompt a click',
       scoreText: (subject || '') + ' ' + body,
     },
   ];
@@ -114,7 +114,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
         module:      'Content Analysis',
         severity:    cat.severity,
         category:    cat.label,
-        description: 'Detected language ' + cat.context,
+        description: cat.description,
       });
     }
   });
@@ -143,8 +143,8 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
       severity:    trustInd.severity,
       category:    trustInd.category,
       description: 'Found ' + threatsMatched.length +
-                   (threatsMatched.length === 1 ? ' phrase ' : ' phrases ') +
-                   THREATS_CONTEXT + ': "' + threatsMatched.slice(0, 3).join('", "') + '"',
+                   (threatsMatched.length === 1 ? ' threatening phrase' : ' threatening phrases') +
+                   ' — ' + THREATS_CONTEXT + ': "' + threatsMatched.slice(0, 3).join('", "') + '"',
     };
     if (fromDomain) ind.senderDomain = fromDomain;
     indicators.push(ind);
@@ -197,7 +197,7 @@ function checkUrgencyLanguage(body, subject, fromDomain, trustState, htmlBody) {
         module:      'Content Analysis',
         severity:    'medium',
         category:    'Fear / Security Alert',
-        description: 'Detected language used to create fear of a security failure',
+        description: 'Alarming security wording — language crafted to frighten you about a supposed account problem or breach so that you click before thinking.',
       });
     }
   }

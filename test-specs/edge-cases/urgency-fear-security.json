@@ -7,7 +7,7 @@
         {
           "severity": "medium",
           "category": "Fear / Security Alert",
-          "description": "used to create fear of a security failure"
+          "description": "Alarming security wording"
         }
       ]
     }
