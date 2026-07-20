@@ -37,12 +37,12 @@ function checkCredentialHarvesting(body) {
   // Metadata that ties each NB weight table to its indicator fields and to the
   // corresponding entry in CREDENTIAL_CHECKS (for example text extraction).
   var categories = [
-    { key: 'password',   weights: BAYES_CREDENTIAL_WEIGHTS.password,   severity: 'high',   label: 'Password',              checkIndex: 0 },
-    { key: 'ssn',        weights: BAYES_CREDENTIAL_WEIGHTS.ssn,        severity: 'high',   label: 'SSN',                   checkIndex: 1, dedup: true },
-    { key: 'creditCard', weights: BAYES_CREDENTIAL_WEIGHTS.creditCard, severity: 'high',   label: 'Credit / Debit Card',   checkIndex: 2, dedup: true },
-    { key: 'otp',        weights: BAYES_CREDENTIAL_WEIGHTS.otp,        severity: 'medium', label: 'OTP / Verification Code', checkIndex: 3 },
-    { key: 'pin',        weights: BAYES_CREDENTIAL_WEIGHTS.pin,        severity: 'medium', label: 'PIN',                   checkIndex: 4 },
-    { key: 'bankAccount',weights: BAYES_CREDENTIAL_WEIGHTS.bankAccount,severity: 'high',   label: 'Bank Account',          checkIndex: 5 },
+    { key: 'password',   weights: BAYES_CREDENTIAL_WEIGHTS.password,   severity: 'high',   label: 'Password',              checkIndex: 0, noun: 'your password' },
+    { key: 'ssn',        weights: BAYES_CREDENTIAL_WEIGHTS.ssn,        severity: 'high',   label: 'SSN',                   checkIndex: 1, dedup: true, noun: 'your Social Security number' },
+    { key: 'creditCard', weights: BAYES_CREDENTIAL_WEIGHTS.creditCard, severity: 'high',   label: 'Credit / Debit Card',   checkIndex: 2, dedup: true, noun: 'your credit or debit card details' },
+    { key: 'otp',        weights: BAYES_CREDENTIAL_WEIGHTS.otp,        severity: 'medium', label: 'OTP / Verification Code', checkIndex: 3, noun: 'a one-time passcode or verification code' },
+    { key: 'pin',        weights: BAYES_CREDENTIAL_WEIGHTS.pin,        severity: 'medium', label: 'PIN',                   checkIndex: 4, noun: 'your PIN' },
+    { key: 'bankAccount',weights: BAYES_CREDENTIAL_WEIGHTS.bankAccount,severity: 'high',   label: 'Bank Account',          checkIndex: 5, noun: 'your bank account details' },
   ];
 
   categories.forEach(function(cat) {
@@ -61,8 +61,8 @@ function checkCredentialHarvesting(body) {
       });
     }
 
-    var description = 'This email requests your ' + cat.label.toLowerCase() + '.';
-    if (exampleMatch) description += ' Matched: "' + exampleMatch + '"';
+    var description = 'This email asks for ' + cat.noun + ' — a detail no legitimate organization requests by email.';
+    if (exampleMatch) description += ' Matched phrase: "' + exampleMatch + '"';
 
     indicators.push({
       module:      'Credential Harvesting',

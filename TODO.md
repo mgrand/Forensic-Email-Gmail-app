@@ -46,12 +46,12 @@ production requires Google verification (~4–8 weeks). See
 - [x] Reword "Threats & Intimidation" indicator — needs clarification
 - [x] Reword "Prize / Lottery Scam" indicator — needs clarification
 - [x] Reword "Fear / Security Alert" indicator — needs clarification
-- [ ] Reword "Password Request" indicator — needs clarification
-- [ ] Reword "SSN Request" indicator — needs clarification
-- [ ] Reword "Credit / Debit Card Request" indicator — needs clarification
-- [ ] Reword "OTP / Verification Code Request" indicator — needs clarification
-- [ ] Reword "PIN Request" indicator — needs clarification
-- [ ] Reword "Bank Account Request" indicator — needs clarification
+- [x] Reword "Password Request" indicator — needs clarification
+- [x] Reword "SSN Request" indicator — needs clarification
+- [x] Reword "Credit / Debit Card Request" indicator — needs clarification
+- [x] Reword "OTP / Verification Code Request" indicator — needs clarification
+- [x] Reword "PIN Request" indicator — needs clarification
+- [x] Reword "Bank Account Request" indicator — needs clarification
 - [ ] Review "High-Risk File Type" indicator — check scope of the executable extensions list
 
 ## Before GA Release
