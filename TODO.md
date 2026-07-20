@@ -52,7 +52,7 @@ production requires Google verification (~4–8 weeks). See
 - [x] Reword "OTP / Verification Code Request" indicator — needs clarification
 - [x] Reword "PIN Request" indicator — needs clarification
 - [x] Reword "Bank Account Request" indicator — needs clarification
-- [ ] Review "High-Risk File Type" indicator — check scope of the executable extensions list
+- [x] Review "High-Risk File Type" indicator — check scope of the executable extensions list
 
 ## Before GA Release
 - [ ] Enlarge the brand name list (KNOWN_BRANDS / PHISHING_TARGET_DOMAINS)

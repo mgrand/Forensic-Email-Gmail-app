@@ -335,7 +335,7 @@ var VERSION = 'Beta 1';
 
 // Monotonically increasing build number — auto-incremented by the pre-commit
 // hook in hooks/pre-commit on every commit.
-var BUILD_NUMBER = 642;
+var BUILD_NUMBER = 643;
 
 // ─────────────────────────────────────────────────────────────────────────────
 // English stop words (function words) for word-salad detection
@@ -1711,7 +1711,15 @@ var TEXT_DOMAIN_RE, TEXT_EMAIL_RE;
 var HIGH_RISK_EXTENSIONS = [
   '.exe', '.bat', '.cmd', '.vbs', '.vba', '.ps1', '.psm1',
   '.jar', '.msi', '.scr', '.hta', '.ws', '.wsf', '.jse',
-  '.vbe', '.pif', '.reg', '.com', '.dll'
+  '.vbe', '.pif', '.reg', '.com', '.dll',
+  // Script hosts and Windows-executable formats heavily used in phishing
+  // campaigns (.lnk shortcuts became the dominant vector after Office
+  // macros were blocked by default; .js runs under Windows Script Host).
+  '.js', '.lnk', '.vb', '.wsh', '.wsc', '.sct', '.cpl', '.msc',
+  '.chm', '.scf', '.application', '.jnlp', '.msp', '.mst', '.gadget',
+  // Container and package formats used to smuggle executables past mail
+  // filters (disk images bypass Mark-of-the-Web on Windows).
+  '.iso', '.img', '.vhd', '.msix', '.appx', '.dmg', '.apk'
 ];
 
 var MACRO_EXTENSIONS = ['.xlsm', '.docm', '.pptm', '.xlam', '.dotm', '.potm', '.ppam'];

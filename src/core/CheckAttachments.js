@@ -1,5 +1,15 @@
 // CheckAttachments.js — Module 7: Dangerous Attachments
 
+// Double-extension pattern derived from HIGH_RISK_EXTENSIONS so the two
+// lists cannot drift apart: any high-risk extension appended after an
+// innocuous-looking one (e.g. invoice.pdf.exe, statement.docx.js) is the
+// Double Extension Trick.
+var DOUBLE_EXTENSION_RE = new RegExp(
+  '\\.\\w{2,4}\\.(?:' +
+  HIGH_RISK_EXTENSIONS.map(function(e) { return e.slice(1); }).join('|') +
+  ')$', 'i'
+);
+
 function checkAttachments(message) {
   var indicators = [];
   var attachments;
@@ -21,7 +31,7 @@ function checkAttachments(message) {
     var nameLow = name.toLowerCase();
 
     // Double extension trick  (e.g. invoice.pdf.exe)
-    if (/\.\w{2,4}\.(exe|bat|cmd|vbs|ps1|scr|hta|jar|msi|pif)$/i.test(nameLow)) {
+    if (DOUBLE_EXTENSION_RE.test(nameLow)) {
       doubleExt.push(name);
       return; // already flagged at highest severity
     }
