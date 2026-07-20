@@ -249,10 +249,12 @@ const INDICATOR_EXPLANATIONS = {
     'familiar-looking front is decoration.',
 
   'Redirect Tracking URLs':
-    'One or more links pass through an intermediary service before ' +
-    'arriving at their final destination. Marketers use redirects to ' +
-    'count clicks, but the same technique can conceal where a link really ' +
-    'goes.',
+    'Instead of leading directly to a page, these links first pass ' +
+    'through a service that records that you clicked and then sends your ' +
+    'browser on. Email marketers do this routinely to count clicks, so ' +
+    'by itself it is only a mild warning sign — but the detour also ' +
+    'hides the true destination from a casual glance. Check the ' +
+    'destination shown in the link details before trusting it.',
 
   'Opaque Redirect Tracking URL':
     'One or more links route through a bulk-email click-tracking domain ' +

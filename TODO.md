@@ -41,7 +41,7 @@ production requires Google verification (~4–8 weeks). See
       entry under Ideas Backlog → Sidebar UX for the implementation task.
 - [x] Reword "IP Address Links" indicator — needs clarification
 - [x] Reword "Homograph / Punycode Domains" indicator — needs clarification
-- [ ] Reword "Redirect Tracking URLs" indicator — needs clarification
+- [x] Reword "Redirect Tracking URLs" indicator — needs clarification
 - [ ] Reword "Urgency Tactics" indicator — needs clarification
 - [ ] Reword "Threats & Intimidation" indicator — needs clarification
 - [ ] Reword "Prize / Lottery Scam" indicator — needs clarification

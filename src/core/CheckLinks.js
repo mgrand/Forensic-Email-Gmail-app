@@ -320,7 +320,7 @@ function checkLinks(links, trustState, fromDomain) {
     indicators.push({
       module: 'Link Analysis', severity: 'low',
       category: 'Redirect Tracking URLs',
-      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'passes', 'pass') + ' through a third-party tracking service before reaching the final destination.\n' +
+      description: redirectTrackingLinks.length + ' ' + _plural(redirectTrackingLinks.length, 'link') + ' ' + _agree(redirectTrackingLinks.length, 'doesn\'t', 'don\'t') + ' go straight to ' + _agree(redirectTrackingLinks.length, 'its', 'their') + ' destination — ' + _agree(redirectTrackingLinks.length, 'it', 'each') + ' first stops at a click-tracking service that records the click and then forwards you.\n' +
                    rtBlocks.join('\n')
     });
   }
