@@ -7,7 +7,8 @@
     "forensic-email": "./forensic-email-cli.js"
   },
   "dependencies": {
-    "mailparser": "^3.7.1"
+    "mailparser": "^3.7.1",
+    "postal-mime": "^2.7.6"
   },
   "engines": {
     "node": ">=18.0.0"
