@@ -5,6 +5,7 @@
 /* global analyzeEmailLocally, CONFIG, _safeSubstring */
 
 import { parseRawMessage } from './mime-parser.js';
+import { buildFromStringForAnalyzer } from './from-address.cjs';
 import { getModuleSettings } from '../shared/settings.js';
 import { loadTrustState }    from '../shared/trust-state.js';
 
@@ -87,13 +88,6 @@ function countHeaders(headers, name) {
   return getAllHeaders(headers, name).length;
 }
 
-function formatAddress(addrObj) {
-  if (!addrObj) return '';
-  const name = addrObj.name || '';
-  const addr = addrObj.address || '';
-  return name ? `${name} <${addr}>` : addr;
-}
-
 // ─── emailData construction ───────────────────────────────────────────────────
 
 function buildEmailData(parsed) {
@@ -104,9 +98,6 @@ function buildEmailData(parsed) {
   const body = _normalizeQuoteChars(plainText);
   const bodyForUrgency = _plainBodyWithoutAltText(htmlBody);
 
-  const fromRaw = parsed.from;
-  const fromObj = Array.isArray(fromRaw) ? fromRaw[0] : fromRaw;
-
   const dateRaw  = parsed.date;
   const dateStr  = dateRaw
     ? (dateRaw instanceof Date ? dateRaw : new Date(dateRaw)).toDateString()
@@ -114,7 +105,7 @@ function buildEmailData(parsed) {
 
   return {
     subject:        parsed.subject || '',
-    from:           formatAddress(fromObj),
+    from:           buildFromStringForAnalyzer(parsed.from, getHeader(hdrs, 'From')),
     date:           dateStr,
     body,
     bodyForUrgency,

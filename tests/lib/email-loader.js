@@ -3,6 +3,9 @@
 const fs           = require('fs');
 const path         = require('path');
 const { simpleParser } = require('mailparser');
+const PostalMime   = require('postal-mime').default || require('postal-mime');
+const { buildFromStringForAnalyzer } =
+  require('../../apps/chrome-extension/background/from-address.cjs');
 
 const EMAIL_DIR = path.resolve(__dirname, '../../test-emails');
 
@@ -31,6 +34,13 @@ async function loadEmail(relativePath) {
   var raw    = fs.readFileSync(fullPath);
   var rawStr = raw.toString();
   var parsed = await simpleParser(raw);
+  // The From address is built exactly as the Chrome extension builds it —
+  // postal-mime plus buildFromStringForAnalyzer() — because mailparser
+  // handles malformed From headers differently (e.g. it strips parenthesized
+  // comments that postal-mime keeps as part of the display name), and those
+  // headers are exactly what the analyzer's sender checks are meant to catch.
+  var postalParsed = await PostalMime.parse(raw);
+  var rawFromHeader = _getAllHeaderRaw(rawStr, 'From')[0] || '';
 
   var htmlBody       = parsed.html || parsed.textAsHtml || '';
   var body           = _normalizeQuoteChars((parsed.text || '').substring(0, 8000));
@@ -38,7 +48,7 @@ async function loadEmail(relativePath) {
 
   var emailData = {
     subject:        parsed.subject  || '',
-    from:           parsed.from     ? parsed.from.text : '',
+    from:           buildFromStringForAnalyzer(postalParsed.from, rawFromHeader),
     date:           parsed.date     ? parsed.date.toDateString() : '',
     body:           body,
     bodyForUrgency: bodyForUrgency,
