@@ -21,6 +21,7 @@ All analysis runs locally inside the extension's service worker. No email conten
 - [Permissions](#permissions)
 - [Project structure](#project-structure)
 - [Limitations](#limitations)
+- [License](#license)
 
 ---
 
@@ -503,3 +504,9 @@ tests/               Jest test runner and supporting libraries
 - **Pattern-based content analysis** — the urgency, credential harvesting, and HTML manipulation modules use Naive Bayes scoring and regular-expression pattern matching that can produce false positives on legitimate emails. Adjust sensitivity by disabling specific modules in the options page.
 - **HTML-embedded text images** — text rendered as an image (e.g. a screenshot of a phishing form) cannot be read by the HTML manipulation or content modules.
 - **Web-only** — the extension only runs on `mail.google.com` in Chromium-based desktop browsers. The mobile Gmail apps are not covered.
+
+---
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).

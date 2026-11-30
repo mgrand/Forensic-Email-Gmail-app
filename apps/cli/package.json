@@ -2,6 +2,7 @@
   "name": "forensic-email-cli",
   "version": "1.0.0",
   "description": "CLI runner for the Forensic Email analysis engine",
+  "license": "Apache-2.0",
   "private": true,
   "bin": {
     "forensic-email": "./forensic-email-cli.js"
